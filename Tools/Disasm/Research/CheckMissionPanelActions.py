@@ -2,7 +2,8 @@
 import collections,hashlib,json
 from ProbeShipPreviewCallbacks import Fixture,ROOT,make_context,put
 from CheckShipModelActions import remove
-from skoolkit.simutils import SP
+from skoolkit.simutils import SP,PC
+from CheckPreviewFrame import FrameRefreshTrace
 
 
 def prepare(base,selector=0,page=0x10):
@@ -17,7 +18,16 @@ def prepare(base,selector=0,page=0x10):
 
 
 def main():
- _,_,base=make_context();counts=collections.Counter();rom_hash=None
+ station,_,base=make_context();counts=collections.Counter();rom_hash=None
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+ refresh_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xAA3D<=row['address']<0xAA4F]
+ assert len(refresh_rows)==6
+ for row in refresh_rows:
+  raw=bytes.fromhex(row['hex']);assert station[row['offset']:row['offset']+len(raw)]==raw
+ refresh_seeds=set();action_costs=collections.defaultdict(set);action_full_costs=set()
+ action_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xAA58<=row['address']<0xAA82]
+ for row in action_rows:
+  raw=bytes.fromhex(row['hex']);assert station[row['offset']:row['offset']+len(raw)]==raw
  # Проверка полного обновления и его совпадения с отдельно исполненным генератором предложения.
  for seed in range(0,256,17):
   for active in (0,1,2,255):
@@ -28,7 +38,15 @@ def main():
     if active==1:assert expected[2:4]!=bytes((0xF3,0x4A))
     def observe(f,pc):
      if pc in (0xAC14,0xA49F,0x6FC5,0xAA85,0x7F35,0xA496):calls.append(pc)
-    f.run(0xAA3D,observe)
+    r[15]=(counts['complete_offer_and_panels']*73+19)&255;refresh_seeds.add(r[15]);proof=FrameRefreshTrace(refresh_rows,r[15]);original_step=f.sim.run
+    def step():
+     own=r[PC] in proof.instructions
+     if own:proof.before(m,r[PC],r[15])
+     result=original_step()
+     if own:proof.after(r[15])
+     return result
+    f.sim.run=step;f.run(0xAA3D,observe)
+    assert proof.m1==proof.steps==6
     assert calls[-5:]==[0xA49F,0x6FC5,0xAA85,0x7F35,0xA496] and calls[:-5] and set(calls[:-5])=={0xAC14},calls
     assert bytes(m[0x98B0:0x98C0])==expected and bytes(m[0xA8AF:0xA8B2])==bytes(g.memory[0xA8AF:0xA8B2])
     assert m[0x99A3]==active and m[0x99A4]==0 and bytes(m[0x984E:0x9850])==bytes((0xE8,3))
@@ -42,7 +60,22 @@ def main():
    f=prepare(base,selector);m=f.memory;r=f.sim.registers;put(m,0x6307,(50,3 if same else 80));m[0xAEC7]=3;put(m,0x9A89,(0x20,0x5F));states=[]
    def observe(f,pc):
     if pc==0xAA5B:states.append(bytes(m[0xF3DE:0xF5DE]))
-   f.run(0xAA58,observe);assert len(states)==1
+   r[15]=selector;proof=FrameRefreshTrace(action_rows,selector);original_step=f.sim.run;whole=0
+   def step():
+    nonlocal whole
+    pc=r[PC];own=pc in proof.instructions
+    if own:proof.before(m,pc,r[15])
+    opcode=m[pc];increment=2 if opcode in (0xCB,0xED,0xDD,0xFD) else 1
+    assert not (opcode==0xED and m[pc+1] in (0x4F,0x5F))
+    previous_r=r[15];result=original_step();whole+=increment
+    assert r[15]==(previous_r&128)|((previous_r+increment)&127)
+    if own:proof.after(r[15])
+    return result
+   f.sim.run=step;f.run(0xAA58,observe);assert len(states)==1
+   path='carry' if selector>=128 else 'selector_one' if selector==1 else 'close' if same else 'different_row'
+   assert proof.m1=={'carry':2,'selector_one':5,'different_row':7,'close':17}[path]
+   assert r[15]==(selector&128)|((selector+whole)&127)
+   action_costs[path].add(proof.m1);action_full_costs.add(whole)
    closed=selector<128 and selector!=1 and same
    if closed:
     wanted,flags,_=remove(states[0],keys,[33,31,32,33],0)
@@ -52,7 +85,16 @@ def main():
     assert bytes(m[0xF3DE:0xF5DE])==states[0] and bytes(m[0x9A89:0x9A8B])==bytes((0x20,0x5F))
     counts['selector_or_row_no_close']+=1
    assert f.wakes==0 and m[0x99A3]==0 and r[SP]==0x8000
- report=dict(passed=True,cases_by_path=dict(counts),generator_checked_by_existing_independent_mission_offer_model=True,
+ # Проверка всех AF с Carry на границе после общего префикса, RET C сохраняет контекст кроме R и обычного возврата.
+ f=prepare(base);m=f.memory;r=f.sim.registers;before=[bytes(bank) for bank in m.banks];guard_cases=0
+ for af in range(1,65536,2):
+  r[:]=f.initial;r[0:2]=[af>>8,af&255];seed=(af>>8)^(af&255);r[15]=seed;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;r[PC]=0xAA5B;wanted=r.copy()
+  assert m[r[PC]]==0xD8
+  f.sim.run();wanted[SP]=0x8000;wanted[PC]=0x3FFF;wanted[15]=(seed&128)|((seed+1)&127)
+  assert all(r[index]==value for index,value in enumerate(wanted) if index!=25)
+  guard_cases+=1
+ assert [bytes(bank) for bank in m.banks]==before
+ report=dict(passed=True,post_prefix_carry_all_AF_full_context_except_time_and_RAM_cases=guard_cases,action_own_original_full_bytes_each_R_checked=True,action_own_M1_by_path={key:sorted(value) for key,value in action_costs.items()},action_whole_execution_each_R_checked_without_IRQ=True,action_full_M1_min=min(action_full_costs),action_full_M1_max=max(action_full_costs),action_initial_R_values=256,refresh_own_original_full_bytes_each_R_checked=True,refresh_own_M1=6,refresh_initial_R_values=len(refresh_seeds),whole_generator_draw_and_ISR_R_not_checked=True,cases_by_path=dict(counts),generator_checked_by_existing_independent_mission_offer_model=True,
   actual_generator_and_draws=True,full_offer_matches_separate_generator=True,all_selector_bytes=True,exact_close_order_and_physical_tails=True,
   native_rom_verified=False,model_rom_sha256=rom_hash,rom_only_read_as_data=True,independent_whole_redraw_bitmap=False,
   irq_only_at_caption_halt=True,music_disabled=True,native_execution=False,assembly_executed=False)

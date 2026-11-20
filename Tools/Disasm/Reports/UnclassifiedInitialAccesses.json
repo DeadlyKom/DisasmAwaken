@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "actual_cpu_accesses_at_initial_physical_load_addresses",
-  "source_map_sha256": "9a37fbccac5150d5a83e593c8490d82336f525ba6f2ebd0b5885b3c1d4fce455",
+  "source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
   "profiles": {
     "station": {
       "frame_entries": 8,
@@ -10,7 +10,7 @@
     },
     "flight": {
       "frame_entries": 65,
-      "checked_ranges": 42,
+      "checked_ranges": 41,
       "touched_ranges": []
     }
   },

@@ -52,7 +52,7 @@ Entry:          LD (@FieldSuffixState.DefaultTarget), HL
                 JR C, @Text.ParseFieldSuffix.ReadIndex                          ; переход, если символ является ASCII-цифрой 0..9, прочитать явный индекс
 
                 ; передача управления по входному HL, сохранённому в DefaultTarget, новый возврат не создаётся
-UseDefault:     JP #0000
+UseDefault:     JP @ModifiedCodeTemplateConst.ZeroTarget
 
                 ; сохранение контекста и базы таблицы перед настоящим чтением десятичного числа
 ReadIndex:      PUSH BC

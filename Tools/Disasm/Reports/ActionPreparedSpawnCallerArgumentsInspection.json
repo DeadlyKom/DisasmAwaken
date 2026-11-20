@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "cases": 7905,
+  "registered_instructions_scanned": 50957,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "registered_direct_callers": [
+    {
+      "region": "Action",
+      "pc": 30147,
+      "operation": "CALL #6441"
+    },
+    {
+      "region": "Action",
+      "pc": 30193,
+      "operation": "CALL #6441"
+    }
+  ],
+  "cargo_positions": 30,
+  "cargo_nonzero_source_values": 255,
+  "cargo_argument_range": [
+    1,
+    255
+  ],
+  "mine_nonzero_stock_values": 255,
+  "mine_argument_values": [
+    1
+  ],
+  "all_CPU_write_events_compared": true,
+  "commands_equal_for_all_amounts_at_each_position": true,
+  "stop_before_CALL": true,
+  "zero_CommandDelay_is_fixture": true,
+  "default_action_bank0_address_context": true,
+  "physical_paging_executed": false,
+  "generated_modified_or_indirect_callers_exhausted": false,
+  "ordinary_Entry_fallthrough_not_a_direct_CALL": true,
+  "child_allocation_and_queue_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

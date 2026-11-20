@@ -10,5 +10,25 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "zero_alternate_BC_cases": 16,
+  "all_initial_R_values_per_prefix": true,
+  "all_input_alternate_C_values_per_prefix": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "own_M1_formula": "47 + 5*prefix_length",
+  "skip_M1_formula": "9 + 2*(prefix_index+1) + 2*(prefix_start-E721)",
+  "decimal_M1_formula": "24 + 3*(hundreds+tens+(hundreds>0)+(tens>0)) for each number",
+  "independent_full_M1_formula_checked": true,
+  "observed_own_M1_range": [
+    57,
+    82
+  ],
+  "observed_full_M1_range": [
+    128,
+    391
+  ],
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "varied_AF_and_alternate_AF_checked": true,
+  "interrupt_delivery_executed": false
 }

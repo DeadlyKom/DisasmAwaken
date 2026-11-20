@@ -82,10 +82,10 @@ NextRecord:     ADD HL, DE
                 CP #11
                 JR NZ, @Action.ActivateAntimissileSystem.NextRecord             ; переход, если ClassCode не равен 11, продолжить поиск
 
-                ; Проверка цели ракеты, только код 1A выбирается противоракетной командой.
+                ; Проверка цели ракеты, противоракетная команда выбирает цель PLAYER.
                 LD A, B
-                CP #1A
-                JR NZ, @Action.ActivateAntimissileSystem.NextRecord             ; переход, если Phase2OrTarget не равен 1A, продолжить поиск
+                CP @ActionRecordIndexConst.PlayerIndex
+                JR NZ, @Action.ActivateAntimissileSystem.NextRecord             ; переход, если Phase2OrTarget не равен PlayerIndex, продолжить поиск
 
                 ; Сохранение вызывающего IX и выбор найденной физической FActionRecord.
                 PUSH IX

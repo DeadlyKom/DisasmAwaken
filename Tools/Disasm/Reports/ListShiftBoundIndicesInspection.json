@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "method": "original_instruction_backed_conditional_interval_analysis",
+  "source_script_sha256": "a5b395211e80dc8a21a78349bc84b4fb7ff065a9cad7532d3b8cd33094fa7d3f",
+  "physical_helper_sha256": "c233004b3ca7f64bd7e1e1a49e30b333742abc90b1b04245b564cbf4b05deb4c",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_report_sha256": {
+    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "StationBootBoundItemIndicesVerification.json": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+    "RebuildBlockIndexWritesInspection.json": "02d61282b775cb4889d74d0975933051fa6a7d8735ed7c3a41e659ee6dd59899"
+  },
+  "checked_sources": [
+    {
+      "path": "Source/Station/MoveItemToTail.asm",
+      "sha256": "9096d85f72640d906811c4af59438b3ab26c4d95a1b9af68d94115d7007fd74c",
+      "original_instructions_checked": 73
+    },
+    {
+      "path": "Source/Station/RemoveItemDraw.asm",
+      "sha256": "f517cead69f4f1f9c131c97f4b422bfe21ef1551831310f5019dbd546e22db70",
+      "original_instructions_checked": 36
+    }
+  ],
+  "newly_covered_block_sites": [
+    48734,
+    52040
+  ],
+  "geometries_per_LDIR": 2016,
+  "required_head_operand": 62430,
+  "required_upper_bank": 0,
+  "list_length_domain": [
+    0,
+    63
+  ],
+  "destination_envelope": [
+    62430,
+    62681
+  ],
+  "maximum_source_address": 62683,
+  "physical_alias_profiles": [
+    {
+      "upper_bank": 0,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 1,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 2,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 3,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 4,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 5,
+      "overlapping_destinations": [
+        62611,
+        62612
+      ]
+    },
+    {
+      "upper_bank": 6,
+      "overlapping_destinations": []
+    },
+    {
+      "upper_bank": 7,
+      "overlapping_destinations": []
+    }
+  ],
+  "arbitrary_upper_bank_disjointness": false,
+  "bound_index_bytes": 92,
+  "no_index_overlap_under_preconditions": true,
+  "preconditions": [
+    "HeadOperand stays F3DE",
+    "upper bank stays 0 during transfer",
+    "aligned list has at most 63 handlers and a high-byte-1 terminator",
+    "search reaches the selected aligned entry without external list changes"
+  ],
+  "only_two_block_writes_excluded": true,
+  "append_stores_and_stack_or_callees_excluded": false,
+  "all_normal_callers_or_global_list_invariant_proved": false,
+  "new_CPU_execution": false,
+  "covered_block_sites_under_stated_conditions": 293,
+  "remaining_block_sites": [
+    {
+      "region": "Station",
+      "PC": 40728,
+      "operation": "LDDR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40860,
+      "operation": "LDIR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40885,
+      "operation": "LDI",
+      "function": "UnpackResource"
+    }
+  ],
+  "whole_station_list_invariant_or_tail_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

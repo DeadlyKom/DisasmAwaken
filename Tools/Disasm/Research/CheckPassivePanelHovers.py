@@ -41,7 +41,7 @@ def main():
   end=p
   while m[end]!=10:end+=1
   assert bytes(m[p:end]).decode('cp866').rstrip('\r')==caption
-  roles.append(dict(index=index,hover_entry=entry,noop_entry=noop,caption=caption))
+  roles.append(dict(index=index,hover_entry=entry,action_entry=entry+3,noop_entry=noop,caption=caption))
   # Проверка всех AF с настоящим исходным JP и непосредственным RET, GPR и обе альтернативные пары сохраняются.
   for start in (entry,noop):
    for af in range(65536):

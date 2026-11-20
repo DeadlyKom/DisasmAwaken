@@ -917,7 +917,7 @@
     "mirror_lookup_bytes": 256,
     "busy_buffer_and_frame_wrap_checked": true
   },
-  "residual_unclassified_bank_ranges": [
+  "unused_bank_ranges": [
     {
       "page": 8,
       "start": 56823,
@@ -955,8 +955,8 @@
       "bytes": 536
     }
   ],
-  "residual_unclassified_bank_reads_in_all_routes": 0,
-  "residual_unclassified_bank_writes_in_all_routes": 0,
+  "unused_bank_reads_in_all_routes": 0,
+  "unused_bank_writes_in_all_routes": 0,
   "original_start": {
     "loads": [
       {

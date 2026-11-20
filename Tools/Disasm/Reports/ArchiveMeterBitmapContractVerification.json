@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "cases": 6648,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_engine_matches_disk": true,
+  "own_original_instruction_bytes_checked": 17,
+  "all_valid_bitmap_starts_for_first_template": {
+    "y_inclusive": [
+      0,
+      182
+    ],
+    "column_inclusive": [
+      0,
+      17
+    ]
+  },
+  "physical_source_addresses": [
+    19791,
+    19941,
+    20091,
+    20241
+  ],
+  "background_patterns": 2,
+  "exact_RAM_write_values_and_multiplicity_checked": true,
+  "byte_writes_per_call": 210,
+  "bitmap_byte_writes_per_call": 150,
+  "stack_byte_writes_per_call": 60,
+  "max_stack_depth_below_entry_SP": 4,
+  "main_preserved_registers_SP_R_and_base_T_checked": true,
+  "M1_formula": "372+sum(NextMeterRow_M1)",
+  "base_T_formula": "3932+sum(NextMeterRow_base_T)",
+  "observed_M1_values": [
+    416,
+    420,
+    424,
+    428
+  ],
+  "observed_base_T_values": [
+    4212,
+    4231,
+    4251,
+    4270
+  ],
+  "scope": "Исходный 4CC6..4CD6 с настоящим NextMeterRow, стек 7F40, подготовленный экран C000 и четыре исходных шаблона. Полный домен положений проверен для первого шаблона, остальные проверены на выбранных границах. Без IRQ/NMI, задержек памяти, селектора страниц и полного InitializeMeters.",
+  "assembly_executed": false,
+  "native_execution": false
+}

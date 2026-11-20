@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "rom": "128-1.rom",
+  "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "original_irq_graph_instructions": 564,
+  "abstract_states": 3622,
+  "initial_BC_DE_unknown": true,
+  "all_conditions_both_followed": true,
+  "push_pop_BC_DE_values_preserved": true,
+  "ports": [
+    {
+      "pc": 14472,
+      "operation": "OUT (C),A",
+      "possible_ports": [
+        65533
+      ],
+      "output_value": 7,
+      "value_register": "A"
+    },
+    {
+      "pc": 14478,
+      "operation": "OUT (C),A",
+      "possible_ports": [
+        65533
+      ],
+      "output_value": 14,
+      "value_register": "A"
+    },
+    {
+      "pc": 14489,
+      "operation": "OUT (C),A",
+      "possible_ports": [
+        65533
+      ],
+      "output_value": 14,
+      "value_register": "A"
+    },
+    {
+      "pc": 14492,
+      "operation": "OUT (C),L",
+      "possible_ports": [
+        49149
+      ],
+      "output_value": null,
+      "value_register": "L"
+    },
+    {
+      "pc": 14498,
+      "operation": "OUT (C),A",
+      "possible_ports": [
+        65533
+      ],
+      "output_value": 14,
+      "value_register": "A"
+    }
+  ],
+  "no_output_to_7FFD": true,
+  "no_output_matching_7FFD_decode_mask_8002": true,
+  "scope": "Граф IRQ неизменной ROM 128-1 со штатной неперекрывающейся рамкой стека. Неизвестные результаты снимают константы BC/DE, флаги не ограничивают ветви. Адреса OUT доказаны, значения входа AY, достижимость ветвей и нативная периферия не проверены.",
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

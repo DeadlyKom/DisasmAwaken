@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "d1b23bae838d735071cdd86946d5766d9c4d66c38e593be6e378f1bbfe1a79e2",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_prefix_instructions": 19,
+  "initial_angles": [
+    0,
+    0,
+    0
+  ],
+  "reachable_angle_states": 33024,
+  "reachable_without_special": 256,
+  "reachable_after_special": 32768,
+  "shortest_path_maximum": 383,
+  "original_CPU_transitions": 66048,
+  "reachable_states_sha256": "1a9400ba892a6709aa8a3f0749b7309f055439addb39fec1cbd76074a4255b36",
+  "exact_finite_closure_and_constructive_reachability_checked": true,
+  "all_reachable_states_both_original_prefixes_checked": true,
+  "second_component_even_in_all_states": true,
+  "mixed_state_outside_separate_periods": [
+    9,
+    4,
+    3
+  ],
+  "mixed_example_steps": [
+    1,
+    0
+  ],
+  "only_three_angle_bytes_written": true,
+  "prefix_stop_before_queue": 57517,
+  "fixed_initial_D3D_state_and_original_commands_required": true,
+  "queue_and_render_effects_on_angles_proved": false,
+  "arbitrary_external_writers_or_full_frame_reachability_proved": false,
+  "full_frames_or_contour_bounds_for_all_states_checked": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

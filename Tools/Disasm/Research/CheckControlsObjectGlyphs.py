@@ -13,6 +13,76 @@ SHAPES = ((7,2,7),(2,2,7),(7,4,7),(7,7,7),(4,6,7),(7,0,7),
           (3,3,3),(7,5,7),(5,5,5),(1,2,4),(5,2,5),(2,7,2))
 
 
+def inspect_clear_tail_absolute_operands():
+    """Абсолютные RAM-операнды с учётом второго байта слова и физического банка.
+
+    Документация: ../../../Docs/ControlsObjectProjection.md#абсолютные-операнды-и-разные-банки
+    """
+    import re
+    from hashlib import sha256
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    targets={0xE68D+6*phase+offset for phase in range(8) for offset in range(2,6)}
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    source_banks={'Action':0,'D3D':4,'Controls':1}
+    checked=absolute=0
+    hits=[]
+    def operand(operation):
+        match=re.fullmatch(r'LD (A|HL|DE|BC|SP|IX|IY),\(#([0-9A-F]{4})\)',operation)
+        if match:
+            register,address=match.groups()
+            direction='read'
+        else:
+            match=re.fullmatch(r'LD \(#([0-9A-F]{4})\),(A|HL|DE|BC|SP|IX|IY)',operation)
+            if not match:return None
+            address,register=match.groups()
+            direction='write'
+        width=1 if register=='A' else 2
+        address=int(address,16)
+        return direction,address,width,targets.intersection((address+i)&65535 for i in range(width))
+    # Проверка словного перекрытия справа от известной маски и исключения соседнего байта.
+    assert operand('LD HL,(#E68E)')[3]=={0xE68F}
+    assert operand('LD (#E68E),HL')[3]=={0xE68F}
+    assert not operand('LD A,(#E68E)')[3]
+    # Сверка всех зарегистрированных инструкций до анализа абсолютных RAM-обращений.
+    for group in json.loads(flow_bytes):
+        for row in group['instructions']:
+            raw=bytes.fromhex(row['hex'])
+            offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw
+            checked+=1
+            decoded=operand(row['operation'])
+            if decoded is None:continue
+            absolute+=1
+            direction,address,width,overlap=decoded
+            if not overlap:continue
+            bank=source_banks[group['name']]
+            # Записывающая инструкция и её операнд здесь находятся в одном верхнем окне.
+            assert row['address']>=0xC000 and address>=0xC000
+            hits.append(dict(region=group['name'],source_slot=row['slot'],source_bank=bank,
+                             pc=row['address'],operation=row['operation'],direction=direction,
+                             absolute_base=address,width=width,overlap=sorted(overlap),
+                             aliases_controls_bank=bank==1))
+    assert len(hits)==6 and all(not row['aliases_controls_bank'] for row in hits)
+    report=dict(passed=True,method='all_registered_absolute_RAM_LD_operands_with_word_overlap',
+                original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                original_instructions_checked=checked,absolute_RAM_LD_instructions=absolute,
+                target_bank=1,target_bytes=32,target_addresses=sorted(targets),
+                same_address_other_bank_hits=hits,physical_target_hits=[],
+                source_bank_for_same_window_instruction_used=True,
+                decoded_numeric_original_operands_used=True,
+                word_beginning_before_target_included=True,
+                indirect_or_block_accesses_excluded=False,
+                global_unused_status_proven=False,field_roles_proven=False,
+                CPU_execution=False,assembly_executed=False,native_execution=False)
+    (reports/'ObjectClearTailAbsoluteOperandsInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+    print(json.dumps(dict(passed=True,instructions=checked,other_bank_hits=len(hits),target_hits=0)))
+
+
 def phase_index_evidence(original):
     flow = next(row for row in json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
                 if row['name']=='Controls')['instructions']

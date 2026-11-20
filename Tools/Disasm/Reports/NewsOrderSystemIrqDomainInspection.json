@@ -1,0 +1,3193 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "NEWS_ORDER_CPU_range_end_exclusive": [
+    40001,
+    40072
+  ],
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "instructions": 193,
+      "control_states": 194,
+      "IY": 23610,
+      "indexed": [
+        {
+          "pc": 69,
+          "address": 23674,
+          "writes": true
+        },
+        {
+          "pc": 764,
+          "address": 23617,
+          "writes": false
+        },
+        {
+          "pc": 767,
+          "address": 23611,
+          "writes": false
+        },
+        {
+          "pc": 779,
+          "address": 23611,
+          "writes": true
+        },
+        {
+          "pc": 858,
+          "address": 23658,
+          "writes": false
+        }
+      ],
+      "other_indirect_accesses": [
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            23552,
+            23559
+          ],
+          "pcs": [
+            710,
+            715,
+            719,
+            735,
+            742,
+            745,
+            750,
+            754,
+            756,
+            762,
+            775,
+            785,
+            788,
+            793,
+            795
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            517,
+            555
+          ],
+          "pcs": [
+            816
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            491,
+            808
+          ],
+          "pcs": [
+            845
+          ]
+        }
+      ],
+      "absolute": [
+        {
+          "pc": 58,
+          "addresses": [
+            23672,
+            23673
+          ]
+        },
+        {
+          "pc": 62,
+          "addresses": [
+            23672,
+            23673
+          ]
+        },
+        {
+          "pc": 759,
+          "addresses": [
+            23561,
+            23562
+          ]
+        },
+        {
+          "pc": 776,
+          "addresses": [
+            23560,
+            23561
+          ]
+        },
+        {
+          "pc": 790,
+          "addresses": [
+            23562,
+            23563
+          ]
+        }
+      ],
+      "incoming_SP_ranges_inclusive": [
+        [
+          20224,
+          20480
+        ],
+        [
+          24320,
+          24576
+        ]
+      ],
+      "stack_intervals_end_exclusive": [
+        [
+          20208,
+          20480
+        ],
+        [
+          24304,
+          24576
+        ]
+      ],
+      "maximum_stack_bytes": 16,
+      "NEWS_ORDER_possible_accesses": []
+    },
+    {
+      "rom": "128-1.rom",
+      "sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "instructions": 564,
+      "control_states": 975,
+      "IY": 23610,
+      "indexed": [
+        {
+          "pc": 69,
+          "address": 23674,
+          "writes": true
+        },
+        {
+          "pc": 764,
+          "address": 23617,
+          "writes": false
+        },
+        {
+          "pc": 767,
+          "address": 23611,
+          "writes": false
+        },
+        {
+          "pc": 779,
+          "address": 23611,
+          "writes": true
+        },
+        {
+          "pc": 858,
+          "address": 23658,
+          "writes": false
+        },
+        {
+          "pc": 14448,
+          "address": 23611,
+          "writes": false
+        }
+      ],
+      "other_indirect_accesses": [
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            23552,
+            23559
+          ],
+          "pcs": [
+            710,
+            715,
+            719,
+            735,
+            742,
+            745,
+            750,
+            754,
+            756,
+            762,
+            775,
+            785,
+            788,
+            793,
+            795,
+            14930,
+            14934,
+            14940,
+            14944,
+            14961,
+            14968,
+            14971,
+            14976,
+            14980,
+            14982,
+            14990,
+            14995,
+            15007,
+            15010,
+            15017,
+            15019
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            517,
+            555
+          ],
+          "pcs": [
+            816
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            491,
+            808
+          ],
+          "pcs": [
+            845
+          ]
+        },
+        {
+          "register": "IX",
+          "addresses_inclusive": [
+            23432,
+            23434
+          ],
+          "pcs": [
+            14787,
+            14809,
+            14832
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            14911,
+            14913
+          ],
+          "pcs": [
+            14835
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            23611,
+            23611
+          ],
+          "pcs": [
+            15003
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            23398,
+            23398
+          ],
+          "pcs": [
+            15026,
+            15073
+          ]
+        },
+        {
+          "register": "HL",
+          "addresses_inclusive": [
+            15123,
+            15396
+          ],
+          "pcs": [
+            15120
+          ]
+        }
+      ],
+      "absolute": [
+        {
+          "pc": 58,
+          "addresses": [
+            23672,
+            23673
+          ]
+        },
+        {
+          "pc": 62,
+          "addresses": [
+            23672,
+            23673
+          ]
+        },
+        {
+          "pc": 14916,
+          "addresses": [
+            23672,
+            23673
+          ]
+        },
+        {
+          "pc": 14651,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14665,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14672,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14677,
+          "addresses": [
+            23433,
+            23434
+          ]
+        },
+        {
+          "pc": 14755,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14887,
+          "addresses": [
+            23434,
+            23435
+          ]
+        },
+        {
+          "pc": 14985,
+          "addresses": [
+            23561,
+            23562
+          ]
+        },
+        {
+          "pc": 14997,
+          "addresses": [
+            23560,
+            23561
+          ]
+        },
+        {
+          "pc": 759,
+          "addresses": [
+            23561,
+            23562
+          ]
+        },
+        {
+          "pc": 776,
+          "addresses": [
+            23560,
+            23561
+          ]
+        },
+        {
+          "pc": 790,
+          "addresses": [
+            23562,
+            23563
+          ]
+        },
+        {
+          "pc": 15012,
+          "addresses": [
+            23562,
+            23563
+          ]
+        },
+        {
+          "pc": 14641,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14682,
+          "addresses": [
+            23433,
+            23434
+          ]
+        },
+        {
+          "pc": 14686,
+          "addresses": [
+            23433,
+            23434
+          ]
+        },
+        {
+          "pc": 14692,
+          "addresses": [
+            23432,
+            23433
+          ]
+        },
+        {
+          "pc": 14695,
+          "addresses": [
+            23433,
+            23434
+          ]
+        },
+        {
+          "pc": 14698,
+          "addresses": [
+            23434,
+            23435
+          ]
+        },
+        {
+          "pc": 14738,
+          "addresses": [
+            23432,
+            23433
+          ]
+        }
+      ],
+      "incoming_SP_ranges_inclusive": [
+        [
+          20224,
+          20480
+        ],
+        [
+          24320,
+          24576
+        ]
+      ],
+      "stack_intervals_end_exclusive": [
+        [
+          20192,
+          20480
+        ],
+        [
+          24288,
+          24576
+        ]
+      ],
+      "maximum_stack_bytes": 32,
+      "NEWS_ORDER_possible_accesses": []
+    },
+    {
+      "rom": "trdos504t.rom",
+      "sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+      "instructions": 2,
+      "control_states": 3,
+      "IY": 23610,
+      "indexed": [],
+      "other_indirect_accesses": [],
+      "absolute": [],
+      "incoming_SP_ranges_inclusive": [
+        [
+          20224,
+          20480
+        ],
+        [
+          24320,
+          24576
+        ]
+      ],
+      "stack_intervals_end_exclusive": [
+        [
+          20222,
+          20480
+        ],
+        [
+          24318,
+          24576
+        ]
+      ],
+      "maximum_stack_bytes": 2,
+      "NEWS_ORDER_possible_accesses": []
+    }
+  ],
+  "incorrect_IY_probe_detects_NEWS_alias": true,
+  "ROM128_outputs_cannot_switch_7FFD": true,
+  "ROM128_port_report": "ActionNoiseRom128IrqOutputPortsInspection.json",
+  "ordinary_indirect_ranges_reused_from_verified_ROM_analysis": true,
+  "observed_context_coverage": [
+    {
+      "epoch": 0,
+      "enabled_boundaries": 260444,
+      "contexts": [
+        {
+          "IM": 1,
+          "IY": 23610,
+          "vector": "fbc9b7ed52192330",
+          "observed_boundaries": 259245,
+          "incoming_SP_inclusive": [
+            24539,
+            24573
+          ],
+          "matched_rom": "trdos504t.rom",
+          "matched_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+        },
+        {
+          "IM": 1,
+          "IY": 23610,
+          "vector": "f5e52a785c232278",
+          "observed_boundaries": 1199,
+          "incoming_SP_inclusive": [
+            24541,
+            24575
+          ],
+          "matched_rom": "128-1.rom",
+          "matched_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3"
+        }
+      ]
+    },
+    {
+      "epoch": 1,
+      "enabled_boundaries": 261674,
+      "contexts": [
+        {
+          "IM": 1,
+          "IY": 23610,
+          "vector": "fbc9b7ed52192330",
+          "observed_boundaries": 261265,
+          "incoming_SP_inclusive": [
+            20444,
+            20478
+          ],
+          "matched_rom": "trdos504t.rom",
+          "matched_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+        },
+        {
+          "IM": 1,
+          "IY": 23610,
+          "vector": "f5e52a785c232278",
+          "observed_boundaries": 409,
+          "incoming_SP_inclusive": [
+            20446,
+            20480
+          ],
+          "matched_rom": "128-1.rom",
+          "matched_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3"
+        }
+      ]
+    }
+  ],
+  "all_observed_IFF1_enabled_groups_covered": true,
+  "previous_trace_report": "ActionOriginalNewsOrderHyperEpochBothRomIrqVerification.json",
+  "previous_trace_sha256": "04a105e03b17e444e2fa2ac82c8b29aa9244adf05ad206be0883b14535cad38e",
+  "previous_loader_trace_rerun": false,
+  "TRDOS_IY_candidate_inspection": {
+    "byte_scan_includes_data_and_operand_positions": true,
+    "possible_opcode_candidates": [
+      {
+        "pc": 161,
+        "operation": "LD IY,#5C3A",
+        "hex": "fd213a5c",
+        "meaning": "literal_system_IY_assignment"
+      },
+      {
+        "pc": 10587,
+        "operation": "ADD IY,DE",
+        "hex": "fd19",
+        "meaning": "inside_CALL_operand_in_decoding_from_294A"
+      },
+      {
+        "pc": 11989,
+        "operation": "POP IY",
+        "hex": "fde1",
+        "meaning": "IY_restored_from_stack_in_decoding_from_2EC4"
+      }
+    ],
+    "code_context_294A": [
+      {
+        "pc": 10570,
+        "operation": "PUSH HL",
+        "hex": "e5"
+      },
+      {
+        "pc": 10571,
+        "operation": "PUSH DE",
+        "hex": "d5"
+      },
+      {
+        "pc": 10572,
+        "operation": "PUSH BC",
+        "hex": "c5"
+      },
+      {
+        "pc": 10573,
+        "operation": "PUSH AF",
+        "hex": "f5"
+      },
+      {
+        "pc": 10574,
+        "operation": "LD HL,#5D0C",
+        "hex": "210c5d"
+      },
+      {
+        "pc": 10577,
+        "operation": "LD A,(HL)",
+        "hex": "7e"
+      },
+      {
+        "pc": 10578,
+        "operation": "OR A",
+        "hex": "b7"
+      },
+      {
+        "pc": 10579,
+        "operation": "JR Z,#2992",
+        "hex": "283d"
+      },
+      {
+        "pc": 10581,
+        "operation": "PUSH HL",
+        "hex": "e5"
+      },
+      {
+        "pc": 10582,
+        "operation": "LD BC,#0101",
+        "hex": "010101"
+      },
+      {
+        "pc": 10585,
+        "operation": "PUSH BC",
+        "hex": "c5"
+      },
+      {
+        "pc": 10586,
+        "operation": "CALL #19FD",
+        "hex": "cdfd19"
+      },
+      {
+        "pc": 10589,
+        "operation": "POP BC",
+        "hex": "c1"
+      },
+      {
+        "pc": 10590,
+        "operation": "POP HL",
+        "hex": "e1"
+      },
+      {
+        "pc": 10591,
+        "operation": "LD (HL),#00",
+        "hex": "3600"
+      }
+    ],
+    "code_context_2EC4": [
+      {
+        "pc": 11972,
+        "operation": "DI",
+        "hex": "f3"
+      },
+      {
+        "pc": 11973,
+        "operation": "LD A,#FF",
+        "hex": "3eff"
+      },
+      {
+        "pc": 11975,
+        "operation": "JP PO,#2ECC",
+        "hex": "e2cc2e"
+      },
+      {
+        "pc": 11978,
+        "operation": "LD A,#00",
+        "hex": "3e00"
+      },
+      {
+        "pc": 11980,
+        "operation": "LD (#5C00),A",
+        "hex": "32005c"
+      },
+      {
+        "pc": 11983,
+        "operation": "POP AF",
+        "hex": "f1"
+      },
+      {
+        "pc": 11984,
+        "operation": "POP HL",
+        "hex": "e1"
+      },
+      {
+        "pc": 11985,
+        "operation": "POP DE",
+        "hex": "d1"
+      },
+      {
+        "pc": 11986,
+        "operation": "POP BC",
+        "hex": "c1"
+      },
+      {
+        "pc": 11987,
+        "operation": "EXX",
+        "hex": "d9"
+      },
+      {
+        "pc": 11988,
+        "operation": "EX AF,AF'",
+        "hex": "08"
+      },
+      {
+        "pc": 11989,
+        "operation": "POP IY",
+        "hex": "fde1"
+      },
+      {
+        "pc": 11991,
+        "operation": "POP IX",
+        "hex": "dde1"
+      },
+      {
+        "pc": 11993,
+        "operation": "POP HL",
+        "hex": "e1"
+      },
+      {
+        "pc": 11994,
+        "operation": "POP DE",
+        "hex": "d1"
+      },
+      {
+        "pc": 11995,
+        "operation": "POP BC",
+        "hex": "c1"
+      },
+      {
+        "pc": 11996,
+        "operation": "LD A,(#5C48)",
+        "hex": "3a485c"
+      }
+    ],
+    "alternate_entries_or_indirect_control_transfers_excluded": false,
+    "POP_IY_stack_word_provenance_established": false,
+    "whole_file_load_IY_invariant_proved": false
+  },
+  "TRDOS_saved_IY_frame": {
+    "IY_values": 65536,
+    "save_entry": 10838,
+    "save_stop": 10863,
+    "restore_entry": 11964,
+    "restore_stop": 11991,
+    "prepared_entry_SP": 24575,
+    "frame_SP": 24549,
+    "IY_word_offset": 14,
+    "PUSH_IY": 10844,
+    "POP_IY": 11989,
+    "current_IY_inverted_before_restore": true,
+    "original_CPU_fragments_executed": true,
+    "all_IY_values_restored": true,
+    "full_disk_snapshot_cycle_executed": false,
+    "active_file_load_path_reaching_restore_proved": false
+  },
+  "TRDOS_command_dispatch": {
+    "entry": 10342,
+    "table_address": 10380,
+    "terminator_address": 10455,
+    "table": [
+      {
+        "address": 10380,
+        "command": 0,
+        "target": 15768
+      },
+      {
+        "address": 10383,
+        "command": 1,
+        "target": 15819
+      },
+      {
+        "address": 10386,
+        "command": 2,
+        "target": 15971
+      },
+      {
+        "address": 10389,
+        "command": 3,
+        "target": 16130
+      },
+      {
+        "address": 10392,
+        "command": 4,
+        "target": 16134
+      },
+      {
+        "address": 10395,
+        "command": 5,
+        "target": 7741
+      },
+      {
+        "address": 10398,
+        "command": 6,
+        "target": 7757
+      },
+      {
+        "address": 10401,
+        "command": 7,
+        "target": 10456
+      },
+      {
+        "address": 10404,
+        "command": 8,
+        "target": 5724
+      },
+      {
+        "address": 10407,
+        "command": 9,
+        "target": 5732
+      },
+      {
+        "address": 10410,
+        "command": 10,
+        "target": 7408
+      },
+      {
+        "address": 10413,
+        "command": 11,
+        "target": 10491
+      },
+      {
+        "address": 10416,
+        "command": 12,
+        "target": 10482
+      },
+      {
+        "address": 10419,
+        "command": 13,
+        "target": 467
+      },
+      {
+        "address": 10422,
+        "command": 14,
+        "target": 10511
+      },
+      {
+        "address": 10425,
+        "command": 15,
+        "target": 467
+      },
+      {
+        "address": 10428,
+        "command": 16,
+        "target": 467
+      },
+      {
+        "address": 10431,
+        "command": 17,
+        "target": 467
+      },
+      {
+        "address": 10434,
+        "command": 18,
+        "target": 10534
+      },
+      {
+        "address": 10437,
+        "command": 19,
+        "target": 10464
+      },
+      {
+        "address": 10440,
+        "command": 20,
+        "target": 10467
+      },
+      {
+        "address": 10443,
+        "command": 21,
+        "target": 10041
+      },
+      {
+        "address": 10446,
+        "command": 22,
+        "target": 8171
+      },
+      {
+        "address": 10449,
+        "command": 23,
+        "target": 8182
+      },
+      {
+        "address": 10452,
+        "command": 24,
+        "target": 1029
+      }
+    ],
+    "command_values": 256,
+    "profiles": [
+      {
+        "command": 0,
+        "target": 15768,
+        "SP": 24320,
+        "instructions": 15,
+        "terminator_alias": false
+      },
+      {
+        "command": 1,
+        "target": 15819,
+        "SP": 24320,
+        "instructions": 24,
+        "terminator_alias": false
+      },
+      {
+        "command": 2,
+        "target": 15971,
+        "SP": 24320,
+        "instructions": 33,
+        "terminator_alias": false
+      },
+      {
+        "command": 3,
+        "target": 16130,
+        "SP": 24320,
+        "instructions": 42,
+        "terminator_alias": false
+      },
+      {
+        "command": 4,
+        "target": 16134,
+        "SP": 24320,
+        "instructions": 51,
+        "terminator_alias": false
+      },
+      {
+        "command": 5,
+        "target": 7741,
+        "SP": 24320,
+        "instructions": 60,
+        "terminator_alias": false
+      },
+      {
+        "command": 6,
+        "target": 7757,
+        "SP": 24320,
+        "instructions": 69,
+        "terminator_alias": false
+      },
+      {
+        "command": 7,
+        "target": 10456,
+        "SP": 24320,
+        "instructions": 78,
+        "terminator_alias": false
+      },
+      {
+        "command": 8,
+        "target": 5724,
+        "SP": 24320,
+        "instructions": 87,
+        "terminator_alias": false
+      },
+      {
+        "command": 9,
+        "target": 5732,
+        "SP": 24320,
+        "instructions": 96,
+        "terminator_alias": false
+      },
+      {
+        "command": 10,
+        "target": 7408,
+        "SP": 24320,
+        "instructions": 105,
+        "terminator_alias": false
+      },
+      {
+        "command": 11,
+        "target": 10491,
+        "SP": 24320,
+        "instructions": 114,
+        "terminator_alias": false
+      },
+      {
+        "command": 12,
+        "target": 10482,
+        "SP": 24320,
+        "instructions": 123,
+        "terminator_alias": false
+      },
+      {
+        "command": 13,
+        "target": 467,
+        "SP": 24320,
+        "instructions": 132,
+        "terminator_alias": false
+      },
+      {
+        "command": 14,
+        "target": 10511,
+        "SP": 24320,
+        "instructions": 141,
+        "terminator_alias": false
+      },
+      {
+        "command": 15,
+        "target": 467,
+        "SP": 24320,
+        "instructions": 150,
+        "terminator_alias": false
+      },
+      {
+        "command": 16,
+        "target": 467,
+        "SP": 24320,
+        "instructions": 159,
+        "terminator_alias": false
+      },
+      {
+        "command": 17,
+        "target": 467,
+        "SP": 24320,
+        "instructions": 168,
+        "terminator_alias": false
+      },
+      {
+        "command": 18,
+        "target": 10534,
+        "SP": 24320,
+        "instructions": 177,
+        "terminator_alias": false
+      },
+      {
+        "command": 19,
+        "target": 10464,
+        "SP": 24320,
+        "instructions": 186,
+        "terminator_alias": false
+      },
+      {
+        "command": 20,
+        "target": 10467,
+        "SP": 24320,
+        "instructions": 195,
+        "terminator_alias": false
+      },
+      {
+        "command": 21,
+        "target": 10041,
+        "SP": 24320,
+        "instructions": 204,
+        "terminator_alias": false
+      },
+      {
+        "command": 22,
+        "target": 8171,
+        "SP": 24320,
+        "instructions": 213,
+        "terminator_alias": false
+      },
+      {
+        "command": 23,
+        "target": 8182,
+        "SP": 24320,
+        "instructions": 222,
+        "terminator_alias": false
+      },
+      {
+        "command": 24,
+        "target": 1029,
+        "SP": 24320,
+        "instructions": 231,
+        "terminator_alias": false
+      },
+      {
+        "command": 25,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 26,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 27,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 28,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 29,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 30,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 31,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 32,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 33,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 34,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 35,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 36,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 37,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 38,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 39,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 40,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 41,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 42,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 43,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 44,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 45,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 46,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 47,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 48,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 49,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 50,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 51,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 52,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 53,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 54,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 55,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 56,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 57,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 58,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 59,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 60,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 61,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 62,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 63,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 64,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 65,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 66,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 67,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 68,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 69,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 70,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 71,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 72,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 73,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 74,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 75,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 76,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 77,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 78,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 79,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 80,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 81,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 82,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 83,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 84,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 85,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 86,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 87,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 88,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 89,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 90,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 91,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 92,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 93,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 94,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 95,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 96,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 97,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 98,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 99,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 100,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 101,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 102,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 103,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 104,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 105,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 106,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 107,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 108,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 109,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 110,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 111,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 112,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 113,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 114,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 115,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 116,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 117,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 118,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 119,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 120,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 121,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 122,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 123,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 124,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 125,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 126,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 127,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 128,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 129,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 130,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 131,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 132,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 133,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 134,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 135,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 136,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 137,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 138,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 139,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 140,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 141,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 142,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 143,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 144,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 145,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 146,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 147,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 148,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 149,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 150,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 151,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 152,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 153,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 154,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 155,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 156,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 157,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 158,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 159,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 160,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 161,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 162,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 163,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 164,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 165,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 166,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 167,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 168,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 169,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 170,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 171,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 172,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 173,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 174,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 175,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 176,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 177,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 178,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 179,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 180,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 181,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 182,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 183,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 184,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 185,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 186,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 187,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 188,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 189,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 190,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 191,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 192,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 193,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 194,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 195,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 196,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 197,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 198,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 199,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 200,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 201,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 202,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 203,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 204,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 205,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 206,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 207,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 208,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 209,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 210,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 211,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 212,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 213,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 214,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 215,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 216,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 217,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 218,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 219,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 220,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 221,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 222,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 223,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 224,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 225,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 226,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 227,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 228,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 229,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 230,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 231,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 232,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 233,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 234,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 235,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 236,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 237,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 238,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 239,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 240,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 241,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 242,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 243,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 244,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 245,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 246,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 247,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 248,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 249,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 250,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 251,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 252,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 253,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 254,
+        "target": 467,
+        "SP": 24322,
+        "instructions": 233,
+        "terminator_alias": false
+      },
+      {
+        "command": 255,
+        "target": 52725,
+        "SP": 24320,
+        "instructions": 240,
+        "terminator_alias": true
+      }
+    ],
+    "C0E_target": 10511,
+    "handler_not_executed": true,
+    "saved_AF_and_IY_preserved": true,
+    "HL_DE_restored_for_registered_commands": true,
+    "selected_handler_return_word": 467,
+    "dispatcher_prologue_not_executed": true,
+    "CFF_target_from_bytes_following_terminator": 52725,
+    "nested_file_handler_reachability_or_IY_invariant_proved": false
+  },
+  "TRDOS_CODE_preparation": {
+    "entry": 6315,
+    "stop": 16383,
+    "prepared_external_return": true,
+    "CODE_headers": 33,
+    "cases": 16896,
+    "input_mode": 0,
+    "all_256_input_F": true,
+    "IY_samples": [
+      23610,
+      40000
+    ],
+    "files": [
+      {
+        "slot": 4,
+        "name": "STATIONF",
+        "deleted": false,
+        "header_hex": "53544154494f4e4643006000a0a00e14",
+        "load_address": 24576,
+        "logical_length": 40960,
+        "catalogue_sector_count": 160,
+        "prepared_length": 40960,
+        "prepared_full_sectors": 160,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 5,
+        "name": "LANG",
+        "deleted": false,
+        "header_hex": "4c414e47202020204300c0180f100e1e",
+        "load_address": 49152,
+        "logical_length": 3864,
+        "catalogue_sector_count": 16,
+        "prepared_length": 3864,
+        "prepared_full_sectors": 15,
+        "remainder_bytes": 24,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 6,
+        "name": "D3D",
+        "deleted": false,
+        "header_hex": "44334420202020204300c06a3e3f0e1f",
+        "load_address": 49152,
+        "logical_length": 15978,
+        "catalogue_sector_count": 63,
+        "prepared_length": 15978,
+        "prepared_full_sectors": 62,
+        "remainder_bytes": 106,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 7,
+        "name": "KARTA",
+        "deleted": false,
+        "header_hex": "4b415254412020204300c0002e2e0d23",
+        "load_address": 49152,
+        "logical_length": 11776,
+        "catalogue_sector_count": 46,
+        "prepared_length": 11776,
+        "prepared_full_sectors": 46,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 8,
+        "name": "HELP",
+        "deleted": false,
+        "header_hex": "48454c50202020204300db2117180b26",
+        "load_address": 56064,
+        "logical_length": 5921,
+        "catalogue_sector_count": 24,
+        "prepared_length": 5921,
+        "prepared_full_sectors": 23,
+        "remainder_bytes": 33,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 9,
+        "name": "stscr",
+        "deleted": false,
+        "header_hex": "73747363722020204300c09e0cef0328",
+        "load_address": 49152,
+        "logical_length": 3230,
+        "catalogue_sector_count": 239,
+        "prepared_length": 61184,
+        "prepared_full_sectors": 239,
+        "remainder_bytes": 0,
+        "resulting_mode": 0
+      },
+      {
+        "slot": 10,
+        "name": "MUZ1",
+        "deleted": false,
+        "header_hex": "4d555a31202020204300db291c1d0237",
+        "load_address": 56064,
+        "logical_length": 7209,
+        "catalogue_sector_count": 29,
+        "prepared_length": 7209,
+        "prepared_full_sectors": 28,
+        "remainder_bytes": 41,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 17,
+        "name": "ACTION",
+        "deleted": false,
+        "header_hex": "414354494f4e202043006000a0a00b39",
+        "load_address": 24576,
+        "logical_length": 40960,
+        "catalogue_sector_count": 160,
+        "prepared_length": 40960,
+        "prepared_full_sectors": 160,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 18,
+        "name": "DATAS",
+        "deleted": false,
+        "header_hex": "444154415320202043008c2d1c1d0b43",
+        "load_address": 35840,
+        "logical_length": 7213,
+        "catalogue_sector_count": 29,
+        "prepared_length": 7213,
+        "prepared_full_sectors": 28,
+        "remainder_bytes": 45,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 19,
+        "name": "3DPART",
+        "deleted": false,
+        "header_hex": "33445041525420204300c02020210845",
+        "load_address": 49152,
+        "logical_length": 8224,
+        "catalogue_sector_count": 33,
+        "prepared_length": 8224,
+        "prepared_full_sectors": 32,
+        "remainder_bytes": 32,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 20,
+        "name": "VOXAL0",
+        "deleted": false,
+        "header_hex": "564f58414c3020204300c0002c2c0947",
+        "load_address": 49152,
+        "logical_length": 11264,
+        "catalogue_sector_count": 44,
+        "prepared_length": 11264,
+        "prepared_full_sectors": 44,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 21,
+        "name": "VOXAL",
+        "deleted": false,
+        "header_hex": "564f58414c2020204300ecc80e0f054a",
+        "load_address": 60416,
+        "logical_length": 3784,
+        "catalogue_sector_count": 15,
+        "prepared_length": 3784,
+        "prepared_full_sectors": 14,
+        "remainder_bytes": 200,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 22,
+        "name": "CONTROL0",
+        "deleted": false,
+        "header_hex": "434f4e54524f4c304300c0de1a1b044b",
+        "load_address": 49152,
+        "logical_length": 6878,
+        "catalogue_sector_count": 27,
+        "prepared_length": 6878,
+        "prepared_full_sectors": 26,
+        "remainder_bytes": 222,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 23,
+        "name": "CONTROL",
+        "deleted": false,
+        "header_hex": "434f4e54524f4c2043deda4a191a0f4c",
+        "load_address": 56030,
+        "logical_length": 6474,
+        "catalogue_sector_count": 26,
+        "prepared_length": 6474,
+        "prepared_full_sectors": 25,
+        "remainder_bytes": 74,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 24,
+        "name": "OBJECT3D",
+        "deleted": false,
+        "header_hex": "4f424a45435433444300c054292a094e",
+        "load_address": 49152,
+        "logical_length": 10580,
+        "catalogue_sector_count": 42,
+        "prepared_length": 10580,
+        "prepared_full_sectors": 41,
+        "remainder_bytes": 84,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 25,
+        "name": "PANEL",
+        "deleted": false,
+        "header_hex": "50414e454c202020437363b705060351",
+        "load_address": 25459,
+        "logical_length": 1463,
+        "catalogue_sector_count": 6,
+        "prepared_length": 1463,
+        "prepared_full_sectors": 5,
+        "remainder_bytes": 183,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 26,
+        "name": "PANELF",
+        "deleted": false,
+        "header_hex": "50414e454c4620204320209c05060951",
+        "load_address": 8224,
+        "logical_length": 1436,
+        "catalogue_sector_count": 6,
+        "prepared_length": 1436,
+        "prepared_full_sectors": 5,
+        "remainder_bytes": 156,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 27,
+        "name": "PANELMET",
+        "deleted": false,
+        "header_hex": "50414e454c4d45544320208f05060f51",
+        "load_address": 8224,
+        "logical_length": 1423,
+        "catalogue_sector_count": 6,
+        "prepared_length": 1423,
+        "prepared_full_sectors": 5,
+        "remainder_bytes": 143,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 28,
+        "name": "PANELFF",
+        "deleted": false,
+        "header_hex": "50414e454c4646204363720706070552",
+        "load_address": 29283,
+        "logical_length": 1543,
+        "catalogue_sector_count": 7,
+        "prepared_length": 1543,
+        "prepared_full_sectors": 6,
+        "remainder_bytes": 7,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 29,
+        "name": "FINALF",
+        "deleted": false,
+        "header_hex": "46494e414c462020430060aa4a4b0c52",
+        "load_address": 24576,
+        "logical_length": 19114,
+        "catalogue_sector_count": 75,
+        "prepared_length": 19114,
+        "prepared_full_sectors": 74,
+        "remainder_bytes": 170,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 31,
+        "name": "choose1",
+        "deleted": false,
+        "header_hex": "63686f6f73653120432020001b1b005c",
+        "load_address": 8224,
+        "logical_length": 6912,
+        "catalogue_sector_count": 27,
+        "prepared_length": 6912,
+        "prepared_full_sectors": 27,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 32,
+        "name": "choose2",
+        "deleted": false,
+        "header_hex": "63686f6f73653220432020001b1b0b5d",
+        "load_address": 8224,
+        "logical_length": 6912,
+        "catalogue_sector_count": 27,
+        "prepared_length": 6912,
+        "prepared_full_sectors": 27,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 33,
+        "name": "BANK0",
+        "deleted": false,
+        "header_hex": "42414e4b302020204300c0004040065f",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 34,
+        "name": "BANK1",
+        "deleted": false,
+        "header_hex": "42414e4b312020204300c00040400663",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 35,
+        "name": "BANK2",
+        "deleted": false,
+        "header_hex": "42414e4b322020204300c00040400667",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 36,
+        "name": "BANK3",
+        "deleted": false,
+        "header_hex": "42414e4b332020204300c0004040066b",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 37,
+        "name": "BANK4",
+        "deleted": false,
+        "header_hex": "42414e4b342020204300c0004040066f",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 38,
+        "name": "BANK5",
+        "deleted": false,
+        "header_hex": "42414e4b352020204300c00040400673",
+        "load_address": 49152,
+        "logical_length": 16384,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16384,
+        "prepared_full_sectors": 64,
+        "remainder_bytes": 0,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 39,
+        "name": "BAR",
+        "deleted": false,
+        "header_hex": "4241522020202020430080040c0d0677",
+        "load_address": 32768,
+        "logical_length": 3076,
+        "catalogue_sector_count": 13,
+        "prepared_length": 3076,
+        "prepared_full_sectors": 12,
+        "remainder_bytes": 4,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 40,
+        "name": "BD0",
+        "deleted": false,
+        "header_hex": "42443020202020204300c08c3f400378",
+        "load_address": 49152,
+        "logical_length": 16268,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16268,
+        "prepared_full_sectors": 63,
+        "remainder_bytes": 140,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 41,
+        "name": "BD1",
+        "deleted": false,
+        "header_hex": "42443120202020204300c0183f40037c",
+        "load_address": 49152,
+        "logical_length": 16152,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16152,
+        "prepared_full_sectors": 63,
+        "remainder_bytes": 24,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 42,
+        "name": "BD2",
+        "deleted": false,
+        "header_hex": "42443220202020204300c0783f400380",
+        "load_address": 49152,
+        "logical_length": 16248,
+        "catalogue_sector_count": 64,
+        "prepared_length": 16248,
+        "prepared_full_sectors": 63,
+        "remainder_bytes": 120,
+        "resulting_mode": 3
+      },
+      {
+        "slot": 43,
+        "name": "BD3",
+        "deleted": false,
+        "header_hex": "42443320202020204300c0102f300384",
+        "load_address": 49152,
+        "logical_length": 12048,
+        "catalogue_sector_count": 48,
+        "prepared_length": 12048,
+        "prepared_full_sectors": 47,
+        "remainder_bytes": 16,
+        "resulting_mode": 3
+      }
+    ],
+    "real_helper_entry_counts": {
+      "6427": 16384,
+      "7852": 16896
+    },
+    "helper_calls_not_stubbed": true,
+    "disk_io_or_file_search_executed": false,
+    "whole_C0E_path_proved": false,
+    "usage_of_each_catalogue_file_by_active_game_proved": false
+  },
+  "limitations": [
+    "Доказательство требует IM1, системного IY и указанных диапазонов входного SP",
+    "Границы остальных косвенных адресов взяты из существующего разбора этих точных ROM",
+    "Предпосылки сопоставлены со всеми группами опубликованной трассы, все возможные загрузочные пути не доказаны",
+    "Код основного дискового чтения, NMI, иные ROM и аппаратные тайминги здесь не анализируются",
+    "Отсутствие обращений этих обработчиков не устанавливает назначения полей NEWS/ORDER"
+  ],
+  "CPU_executed": true,
+  "IRQ_address_graph_CPU_executed": false,
+  "original_CPU_fragment_checks": [
+    "TRDOS_saved_IY_frame",
+    "TRDOS_command_dispatch",
+    "TRDOS_CODE_preparation"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

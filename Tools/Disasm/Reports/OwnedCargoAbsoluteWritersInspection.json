@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 50957,
+  "absolute_LD_candidates": [
+    {
+      "region": "Station",
+      "pc": 28416,
+      "slot": 4,
+      "offset": 4524,
+      "path": "Source/Station/ProcessMissionAction.asm",
+      "operation": "LD (#9852),A",
+      "target": 38994,
+      "size": 1,
+      "numeric_range": "station",
+      "touched_bytes": [
+        38994
+      ],
+      "role": "байтовое увеличение количества первой строки при принятии миссии",
+      "cargo_writer": true
+    },
+    {
+      "region": "Station",
+      "pc": 28433,
+      "slot": 4,
+      "offset": 4541,
+      "path": "Source/Station/ProcessMissionAction.asm",
+      "operation": "LD (#9853),A",
+      "target": 38995,
+      "size": 1,
+      "numeric_range": "station",
+      "touched_bytes": [
+        38995
+      ],
+      "role": "цена первой строки 0A при принятии миссии",
+      "cargo_writer": true
+    },
+    {
+      "region": "Station",
+      "pc": 28528,
+      "slot": 4,
+      "offset": 4636,
+      "path": "Source/Station/CancelMission.asm",
+      "operation": "LD (#9852),A",
+      "target": 38994,
+      "size": 1,
+      "numeric_range": "station",
+      "touched_bytes": [
+        38994
+      ],
+      "role": "младший байт полного вычитания при отмене миссии",
+      "cargo_writer": true
+    },
+    {
+      "region": "Station",
+      "pc": 28582,
+      "slot": 4,
+      "offset": 4690,
+      "path": "Source/Station/CancelMission.asm",
+      "operation": "LD (#9852),A",
+      "target": 38994,
+      "size": 1,
+      "numeric_range": "station",
+      "touched_bytes": [
+        38994
+      ],
+      "role": "обнуление количества при полном заёме отмены миссии",
+      "cargo_writer": true
+    },
+    {
+      "region": "Station",
+      "pc": 39659,
+      "slot": 4,
+      "offset": 15083,
+      "path": "Source/Station/Interrupt.asm",
+      "operation": "LD (#9C0D),SP",
+      "target": 39949,
+      "size": 2,
+      "numeric_range": "action",
+      "touched_bytes": [
+        39949,
+        39950
+      ],
+      "role": "сохранение SP в операнде станционного IRQ, другой образ RAM",
+      "cargo_writer": false
+    },
+    {
+      "region": "Station",
+      "pc": 39873,
+      "slot": 4,
+      "offset": 15297,
+      "path": "Source/Station/Interrupt.asm",
+      "operation": "LD (#9C0D),HL",
+      "target": 39949,
+      "size": 2,
+      "numeric_range": "action",
+      "touched_bytes": [
+        39949,
+        39950
+      ],
+      "role": "обновление сохранённого SP станционного IRQ, другой образ RAM",
+      "cargo_writer": false
+    },
+    {
+      "region": "Station",
+      "pc": 43805,
+      "slot": 4,
+      "offset": 19229,
+      "path": "Source/Station/DrawMissionConditions.asm",
+      "operation": "LD (#9852),A",
+      "target": 38994,
+      "size": 1,
+      "numeric_range": "station",
+      "touched_bytes": [
+        38994
+      ],
+      "role": "вычитание требуемого груза при завершении миссии",
+      "cargo_writer": true
+    }
+  ],
+  "confirmed_station_cargo_store_sites": 5,
+  "other_overlay_store_sites": 2,
+  "scope": "registered_absolute_LD_nn_A_BC_DE_HL_SP_IX_IY_only",
+  "computed_indexed_block_and_loader_writes_covered": false,
+  "cargo_bit7_game_meaning_proved": false,
+  "writer_inventory_globally_complete": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,3414 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 50957,
+  "resource_address_interval": [
+    52675,
+    53443
+  ],
+  "preceding_word_overlap_address_included": 52674,
+  "candidate_count": 407,
+  "candidates_by_region": {
+    "Intro": 2,
+    "Station": 1,
+    "Text": 1,
+    "Action": 148,
+    "ThreeD": 136,
+    "Controls": 74,
+    "D3D": 45
+  },
+  "candidates": [
+    {
+      "region": "Intro",
+      "address": 27229,
+      "operation": "CALL #CDCD",
+      "hex": "cdcdcd",
+      "slot": 3,
+      "offset": 1885,
+      "reviewed_role": "изменяемый CALL RunTimedEffect, CDCD заменяется до исполнения"
+    },
+    {
+      "region": "Intro",
+      "address": 27332,
+      "operation": "LD DE,#D000",
+      "hex": "1100d0",
+      "slot": 3,
+      "offset": 1988,
+      "reviewed_role": "адрес создаваемого столбцового обработчика D000, не указатель фазы маркера"
+    },
+    {
+      "region": "Station",
+      "address": 28306,
+      "operation": "LD HL,#CE19",
+      "hex": "2119ce",
+      "slot": 4,
+      "offset": 4414,
+      "reviewed_role": "QueuedMessageText.Entry, текст уведомления в станционном образе"
+    },
+    {
+      "region": "Text",
+      "address": 49429,
+      "operation": "LD HL,#CF18",
+      "hex": "2118cf",
+      "slot": 5,
+      "offset": 277,
+      "reviewed_role": "начало ресурса после MarketScript в LANG банка 6"
+    },
+    {
+      "region": "Action",
+      "address": 27405,
+      "operation": "CALL #CEFA",
+      "hex": "cdface",
+      "slot": 17,
+      "offset": 3402
+    },
+    {
+      "region": "Action",
+      "address": 27782,
+      "operation": "CALL #CEFA",
+      "hex": "cdface",
+      "slot": 17,
+      "offset": 3779
+    },
+    {
+      "region": "Action",
+      "address": 43513,
+      "operation": "LD (#CDC3),A",
+      "hex": "32c3cd",
+      "slot": 17,
+      "offset": 18937
+    },
+    {
+      "region": "Action",
+      "address": 43516,
+      "operation": "LD (#CE28),A",
+      "hex": "3228ce",
+      "slot": 17,
+      "offset": 18940
+    },
+    {
+      "region": "Action",
+      "address": 43519,
+      "operation": "LD (#CE6C),A",
+      "hex": "326cce",
+      "slot": 17,
+      "offset": 18943
+    },
+    {
+      "region": "Action",
+      "address": 43522,
+      "operation": "LD (#CE9D),A",
+      "hex": "329dce",
+      "slot": 17,
+      "offset": 18946
+    },
+    {
+      "region": "Action",
+      "address": 43525,
+      "operation": "LD (#CF47),A",
+      "hex": "3247cf",
+      "slot": 17,
+      "offset": 18949
+    },
+    {
+      "region": "Action",
+      "address": 43528,
+      "operation": "LD (#CF9C),A",
+      "hex": "329ccf",
+      "slot": 17,
+      "offset": 18952
+    },
+    {
+      "region": "Action",
+      "address": 43531,
+      "operation": "LD (#CFEF),A",
+      "hex": "32efcf",
+      "slot": 17,
+      "offset": 18955
+    },
+    {
+      "region": "Action",
+      "address": 43534,
+      "operation": "LD (#D083),A",
+      "hex": "3283d0",
+      "slot": 17,
+      "offset": 18958
+    },
+    {
+      "region": "Action",
+      "address": 43641,
+      "operation": "LD (#CE0E),A",
+      "hex": "320ece",
+      "slot": 17,
+      "offset": 19065
+    },
+    {
+      "region": "Action",
+      "address": 43644,
+      "operation": "LD (#CE1C),A",
+      "hex": "321cce",
+      "slot": 17,
+      "offset": 19068
+    },
+    {
+      "region": "Action",
+      "address": 49153,
+      "operation": "LD (#CF03),A",
+      "hex": "3203cf",
+      "slot": 17,
+      "offset": 24577
+    },
+    {
+      "region": "Action",
+      "address": 49159,
+      "operation": "LD (#CF07),A",
+      "hex": "3207cf",
+      "slot": 17,
+      "offset": 24583
+    },
+    {
+      "region": "Action",
+      "address": 49178,
+      "operation": "LD (#CF1B),DE",
+      "hex": "ed531bcf",
+      "slot": 17,
+      "offset": 24602
+    },
+    {
+      "region": "Action",
+      "address": 49186,
+      "operation": "LD (#CF1D),DE",
+      "hex": "ed531dcf",
+      "slot": 17,
+      "offset": 24610
+    },
+    {
+      "region": "Action",
+      "address": 49191,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 17,
+      "offset": 24615
+    },
+    {
+      "region": "Action",
+      "address": 49194,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 17,
+      "offset": 24618
+    },
+    {
+      "region": "Action",
+      "address": 49197,
+      "operation": "LD (#CF0B),HL",
+      "hex": "220bcf",
+      "slot": 17,
+      "offset": 24621
+    },
+    {
+      "region": "Action",
+      "address": 49200,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 17,
+      "offset": 24624
+    },
+    {
+      "region": "Action",
+      "address": 49203,
+      "operation": "LD (#CF0D),HL",
+      "hex": "220dcf",
+      "slot": 17,
+      "offset": 24627
+    },
+    {
+      "region": "Action",
+      "address": 49206,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 17,
+      "offset": 24630
+    },
+    {
+      "region": "Action",
+      "address": 49209,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 17,
+      "offset": 24633
+    },
+    {
+      "region": "Action",
+      "address": 49224,
+      "operation": "LD (#CF1B),DE",
+      "hex": "ed531bcf",
+      "slot": 17,
+      "offset": 24648
+    },
+    {
+      "region": "Action",
+      "address": 49232,
+      "operation": "LD (#CF1D),DE",
+      "hex": "ed531dcf",
+      "slot": 17,
+      "offset": 24656
+    },
+    {
+      "region": "Action",
+      "address": 49237,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 17,
+      "offset": 24661
+    },
+    {
+      "region": "Action",
+      "address": 49240,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 17,
+      "offset": 24664
+    },
+    {
+      "region": "Action",
+      "address": 49247,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 17,
+      "offset": 24671
+    },
+    {
+      "region": "Action",
+      "address": 49290,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 24714
+    },
+    {
+      "region": "Action",
+      "address": 49316,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 24740
+    },
+    {
+      "region": "Action",
+      "address": 49342,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 24766
+    },
+    {
+      "region": "Action",
+      "address": 49368,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 24792
+    },
+    {
+      "region": "Action",
+      "address": 49688,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25112
+    },
+    {
+      "region": "Action",
+      "address": 49723,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25147
+    },
+    {
+      "region": "Action",
+      "address": 49742,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25166
+    },
+    {
+      "region": "Action",
+      "address": 49792,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25216
+    },
+    {
+      "region": "Action",
+      "address": 49817,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25241
+    },
+    {
+      "region": "Action",
+      "address": 49854,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25278
+    },
+    {
+      "region": "Action",
+      "address": 49884,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25308
+    },
+    {
+      "region": "Action",
+      "address": 49915,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25339
+    },
+    {
+      "region": "Action",
+      "address": 50049,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25473
+    },
+    {
+      "region": "Action",
+      "address": 50065,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25489
+    },
+    {
+      "region": "Action",
+      "address": 50109,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25533
+    },
+    {
+      "region": "Action",
+      "address": 50146,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25570
+    },
+    {
+      "region": "Action",
+      "address": 50178,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25602
+    },
+    {
+      "region": "Action",
+      "address": 50206,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25630
+    },
+    {
+      "region": "Action",
+      "address": 50265,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25689
+    },
+    {
+      "region": "Action",
+      "address": 50278,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 17,
+      "offset": 25702
+    },
+    {
+      "region": "Action",
+      "address": 50295,
+      "operation": "LD BC,(#CF1B)",
+      "hex": "ed4b1bcf",
+      "slot": 17,
+      "offset": 25719
+    },
+    {
+      "region": "Action",
+      "address": 50299,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 17,
+      "offset": 25723
+    },
+    {
+      "region": "Action",
+      "address": 50309,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 17,
+      "offset": 25733
+    },
+    {
+      "region": "Action",
+      "address": 50318,
+      "operation": "LD (#CF37),DE",
+      "hex": "ed5337cf",
+      "slot": 17,
+      "offset": 25742
+    },
+    {
+      "region": "Action",
+      "address": 50322,
+      "operation": "LD (#CF39),HL",
+      "hex": "2239cf",
+      "slot": 17,
+      "offset": 25746
+    },
+    {
+      "region": "Action",
+      "address": 50326,
+      "operation": "LD BC,(#CF1B)",
+      "hex": "ed4b1bcf",
+      "slot": 17,
+      "offset": 25750
+    },
+    {
+      "region": "Action",
+      "address": 50330,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 17,
+      "offset": 25754
+    },
+    {
+      "region": "Action",
+      "address": 50340,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 17,
+      "offset": 25764
+    },
+    {
+      "region": "Action",
+      "address": 50349,
+      "operation": "LD (#CF33),DE",
+      "hex": "ed5333cf",
+      "slot": 17,
+      "offset": 25773
+    },
+    {
+      "region": "Action",
+      "address": 50353,
+      "operation": "LD (#CF35),HL",
+      "hex": "2235cf",
+      "slot": 17,
+      "offset": 25777
+    },
+    {
+      "region": "Action",
+      "address": 50360,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 17,
+      "offset": 25784
+    },
+    {
+      "region": "Action",
+      "address": 50367,
+      "operation": "LD BC,(#CF1D)",
+      "hex": "ed4b1dcf",
+      "slot": 17,
+      "offset": 25791
+    },
+    {
+      "region": "Action",
+      "address": 50371,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 17,
+      "offset": 25795
+    },
+    {
+      "region": "Action",
+      "address": 50380,
+      "operation": "LD (#CF2F),DE",
+      "hex": "ed532fcf",
+      "slot": 17,
+      "offset": 25804
+    },
+    {
+      "region": "Action",
+      "address": 50384,
+      "operation": "LD (#CF31),HL",
+      "hex": "2231cf",
+      "slot": 17,
+      "offset": 25808
+    },
+    {
+      "region": "Action",
+      "address": 50391,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 17,
+      "offset": 25815
+    },
+    {
+      "region": "Action",
+      "address": 50398,
+      "operation": "LD BC,(#CF1D)",
+      "hex": "ed4b1dcf",
+      "slot": 17,
+      "offset": 25822
+    },
+    {
+      "region": "Action",
+      "address": 50402,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 17,
+      "offset": 25826
+    },
+    {
+      "region": "Action",
+      "address": 50411,
+      "operation": "LD (#CF2B),DE",
+      "hex": "ed532bcf",
+      "slot": 17,
+      "offset": 25835
+    },
+    {
+      "region": "Action",
+      "address": 50415,
+      "operation": "LD (#CF2D),HL",
+      "hex": "222dcf",
+      "slot": 17,
+      "offset": 25839
+    },
+    {
+      "region": "Action",
+      "address": 50422,
+      "operation": "LD A,(#CF37)",
+      "hex": "3a37cf",
+      "slot": 17,
+      "offset": 25846
+    },
+    {
+      "region": "Action",
+      "address": 50426,
+      "operation": "LD A,(#CF38)",
+      "hex": "3a38cf",
+      "slot": 17,
+      "offset": 25850
+    },
+    {
+      "region": "Action",
+      "address": 50429,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 17,
+      "offset": 25853
+    },
+    {
+      "region": "Action",
+      "address": 50432,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 17,
+      "offset": 25856
+    },
+    {
+      "region": "Action",
+      "address": 50440,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 17,
+      "offset": 25864
+    },
+    {
+      "region": "Action",
+      "address": 50446,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 17,
+      "offset": 25870
+    },
+    {
+      "region": "Action",
+      "address": 50496,
+      "operation": "LD A,(#CF33)",
+      "hex": "3a33cf",
+      "slot": 17,
+      "offset": 25920
+    },
+    {
+      "region": "Action",
+      "address": 50500,
+      "operation": "LD A,(#CF34)",
+      "hex": "3a34cf",
+      "slot": 17,
+      "offset": 25924
+    },
+    {
+      "region": "Action",
+      "address": 50503,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 17,
+      "offset": 25927
+    },
+    {
+      "region": "Action",
+      "address": 50506,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 17,
+      "offset": 25930
+    },
+    {
+      "region": "Action",
+      "address": 50514,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 17,
+      "offset": 25938
+    },
+    {
+      "region": "Action",
+      "address": 50520,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 17,
+      "offset": 25944
+    },
+    {
+      "region": "Action",
+      "address": 50571,
+      "operation": "LD A,(#CF2F)",
+      "hex": "3a2fcf",
+      "slot": 17,
+      "offset": 25995
+    },
+    {
+      "region": "Action",
+      "address": 50575,
+      "operation": "LD A,(#CF30)",
+      "hex": "3a30cf",
+      "slot": 17,
+      "offset": 25999
+    },
+    {
+      "region": "Action",
+      "address": 50578,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 17,
+      "offset": 26002
+    },
+    {
+      "region": "Action",
+      "address": 50581,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 17,
+      "offset": 26005
+    },
+    {
+      "region": "Action",
+      "address": 50589,
+      "operation": "LD HL,(#CF31)",
+      "hex": "2a31cf",
+      "slot": 17,
+      "offset": 26013
+    },
+    {
+      "region": "Action",
+      "address": 50595,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 17,
+      "offset": 26019
+    },
+    {
+      "region": "Action",
+      "address": 50663,
+      "operation": "LD A,(#CF2B)",
+      "hex": "3a2bcf",
+      "slot": 17,
+      "offset": 26087
+    },
+    {
+      "region": "Action",
+      "address": 50667,
+      "operation": "LD A,(#CF2C)",
+      "hex": "3a2ccf",
+      "slot": 17,
+      "offset": 26091
+    },
+    {
+      "region": "Action",
+      "address": 50670,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 17,
+      "offset": 26094
+    },
+    {
+      "region": "Action",
+      "address": 50673,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 17,
+      "offset": 26097
+    },
+    {
+      "region": "Action",
+      "address": 50681,
+      "operation": "LD HL,(#CF2D)",
+      "hex": "2a2dcf",
+      "slot": 17,
+      "offset": 26105
+    },
+    {
+      "region": "Action",
+      "address": 50687,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 17,
+      "offset": 26111
+    },
+    {
+      "region": "Action",
+      "address": 50753,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 17,
+      "offset": 26177
+    },
+    {
+      "region": "Action",
+      "address": 50764,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 17,
+      "offset": 26188
+    },
+    {
+      "region": "Action",
+      "address": 50775,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 17,
+      "offset": 26199
+    },
+    {
+      "region": "Action",
+      "address": 50786,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 17,
+      "offset": 26210
+    },
+    {
+      "region": "Action",
+      "address": 50797,
+      "operation": "LD HL,(#CF37)",
+      "hex": "2a37cf",
+      "slot": 17,
+      "offset": 26221
+    },
+    {
+      "region": "Action",
+      "address": 50800,
+      "operation": "LD BC,(#CF2F)",
+      "hex": "ed4b2fcf",
+      "slot": 17,
+      "offset": 26224
+    },
+    {
+      "region": "Action",
+      "address": 50807,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 17,
+      "offset": 26231
+    },
+    {
+      "region": "Action",
+      "address": 50810,
+      "operation": "LD BC,(#CF31)",
+      "hex": "ed4b31cf",
+      "slot": 17,
+      "offset": 26234
+    },
+    {
+      "region": "Action",
+      "address": 50817,
+      "operation": "LD HL,(#CF37)",
+      "hex": "2a37cf",
+      "slot": 17,
+      "offset": 26241
+    },
+    {
+      "region": "Action",
+      "address": 50820,
+      "operation": "LD BC,(#CF2B)",
+      "hex": "ed4b2bcf",
+      "slot": 17,
+      "offset": 26244
+    },
+    {
+      "region": "Action",
+      "address": 50827,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 17,
+      "offset": 26251
+    },
+    {
+      "region": "Action",
+      "address": 50830,
+      "operation": "LD BC,(#CF2D)",
+      "hex": "ed4b2dcf",
+      "slot": 17,
+      "offset": 26254
+    },
+    {
+      "region": "Action",
+      "address": 50837,
+      "operation": "LD HL,(#CF33)",
+      "hex": "2a33cf",
+      "slot": 17,
+      "offset": 26261
+    },
+    {
+      "region": "Action",
+      "address": 50840,
+      "operation": "LD BC,(#CF2F)",
+      "hex": "ed4b2fcf",
+      "slot": 17,
+      "offset": 26264
+    },
+    {
+      "region": "Action",
+      "address": 50847,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 17,
+      "offset": 26271
+    },
+    {
+      "region": "Action",
+      "address": 50850,
+      "operation": "LD BC,(#CF31)",
+      "hex": "ed4b31cf",
+      "slot": 17,
+      "offset": 26274
+    },
+    {
+      "region": "Action",
+      "address": 50857,
+      "operation": "LD HL,(#CF33)",
+      "hex": "2a33cf",
+      "slot": 17,
+      "offset": 26281
+    },
+    {
+      "region": "Action",
+      "address": 50860,
+      "operation": "LD BC,(#CF2B)",
+      "hex": "ed4b2bcf",
+      "slot": 17,
+      "offset": 26284
+    },
+    {
+      "region": "Action",
+      "address": 50867,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 17,
+      "offset": 26291
+    },
+    {
+      "region": "Action",
+      "address": 50870,
+      "operation": "LD BC,(#CF2D)",
+      "hex": "ed4b2dcf",
+      "slot": 17,
+      "offset": 26294
+    },
+    {
+      "region": "Action",
+      "address": 50877,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 17,
+      "offset": 26301
+    },
+    {
+      "region": "Action",
+      "address": 50880,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 17,
+      "offset": 26304
+    },
+    {
+      "region": "Action",
+      "address": 50888,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 17,
+      "offset": 26312
+    },
+    {
+      "region": "Action",
+      "address": 50891,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 17,
+      "offset": 26315
+    },
+    {
+      "region": "Action",
+      "address": 50899,
+      "operation": "LD A,(#CF1B)",
+      "hex": "3a1bcf",
+      "slot": 17,
+      "offset": 26323
+    },
+    {
+      "region": "Action",
+      "address": 50903,
+      "operation": "LD A,(#CF1D)",
+      "hex": "3a1dcf",
+      "slot": 17,
+      "offset": 26327
+    },
+    {
+      "region": "Action",
+      "address": 51523,
+      "operation": "LD (#CF03),A",
+      "hex": "3203cf",
+      "slot": 17,
+      "offset": 26947
+    },
+    {
+      "region": "Action",
+      "address": 51526,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 17,
+      "offset": 26950
+    },
+    {
+      "region": "Action",
+      "address": 51534,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 17,
+      "offset": 26958
+    },
+    {
+      "region": "Action",
+      "address": 51537,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 17,
+      "offset": 26961
+    },
+    {
+      "region": "Action",
+      "address": 51541,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 17,
+      "offset": 26965
+    },
+    {
+      "region": "Action",
+      "address": 51544,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 17,
+      "offset": 26968
+    },
+    {
+      "region": "Action",
+      "address": 51547,
+      "operation": "LD DE,(#CF1B)",
+      "hex": "ed5b1bcf",
+      "slot": 17,
+      "offset": 26971
+    },
+    {
+      "region": "Action",
+      "address": 51551,
+      "operation": "LD (#CF1B),HL",
+      "hex": "221bcf",
+      "slot": 17,
+      "offset": 26975
+    },
+    {
+      "region": "Action",
+      "address": 51554,
+      "operation": "LD (#CF0B),DE",
+      "hex": "ed530bcf",
+      "slot": 17,
+      "offset": 26978
+    },
+    {
+      "region": "Action",
+      "address": 51558,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 17,
+      "offset": 26982
+    },
+    {
+      "region": "Action",
+      "address": 51561,
+      "operation": "LD DE,(#CF1D)",
+      "hex": "ed5b1dcf",
+      "slot": 17,
+      "offset": 26985
+    },
+    {
+      "region": "Action",
+      "address": 51565,
+      "operation": "LD (#CF1D),HL",
+      "hex": "221dcf",
+      "slot": 17,
+      "offset": 26989
+    },
+    {
+      "region": "Action",
+      "address": 51568,
+      "operation": "LD (#CF0D),DE",
+      "hex": "ed530dcf",
+      "slot": 17,
+      "offset": 26992
+    },
+    {
+      "region": "Action",
+      "address": 51576,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 17,
+      "offset": 27000
+    },
+    {
+      "region": "Action",
+      "address": 51583,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 17,
+      "offset": 27007
+    },
+    {
+      "region": "Action",
+      "address": 52020,
+      "operation": "JP Z,#CE19",
+      "hex": "ca19ce",
+      "slot": 17,
+      "offset": 27444
+    },
+    {
+      "region": "Action",
+      "address": 52510,
+      "operation": "JP NZ,#CE06",
+      "hex": "c206ce",
+      "slot": 17,
+      "offset": 27934
+    },
+    {
+      "region": "Action",
+      "address": 52701,
+      "operation": "JP PO,#CDE6",
+      "hex": "e2e6cd",
+      "slot": 17,
+      "offset": 28125
+    },
+    {
+      "region": "Action",
+      "address": 52706,
+      "operation": "JP PO,#CDE6",
+      "hex": "e2e6cd",
+      "slot": 17,
+      "offset": 28130
+    },
+    {
+      "region": "Action",
+      "address": 52729,
+      "operation": "JP PO,#CE02",
+      "hex": "e202ce",
+      "slot": 17,
+      "offset": 28153
+    },
+    {
+      "region": "Action",
+      "address": 52734,
+      "operation": "JP PO,#CE02",
+      "hex": "e202ce",
+      "slot": 17,
+      "offset": 28158
+    },
+    {
+      "region": "Action",
+      "address": 52783,
+      "operation": "JR Z,#CE62",
+      "hex": "2831",
+      "slot": 17,
+      "offset": 28207
+    },
+    {
+      "region": "Action",
+      "address": 52785,
+      "operation": "JP P,#CE87",
+      "hex": "f287ce",
+      "slot": 17,
+      "offset": 28209
+    },
+    {
+      "region": "Action",
+      "address": 52788,
+      "operation": "JP PO,#CEB2",
+      "hex": "e2b2ce",
+      "slot": 17,
+      "offset": 28212
+    },
+    {
+      "region": "Action",
+      "address": 56544,
+      "operation": "LD (#CF0B),HL",
+      "hex": "220bcf",
+      "slot": 17,
+      "offset": 31968
+    },
+    {
+      "region": "Action",
+      "address": 56550,
+      "operation": "LD (#CF0D),HL",
+      "hex": "220dcf",
+      "slot": 17,
+      "offset": 31974
+    },
+    {
+      "region": "Action",
+      "address": 56556,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 17,
+      "offset": 31980
+    },
+    {
+      "region": "Action",
+      "address": 56562,
+      "operation": "LD (#CF1B),HL",
+      "hex": "221bcf",
+      "slot": 17,
+      "offset": 31986
+    },
+    {
+      "region": "Action",
+      "address": 56568,
+      "operation": "LD (#CF1D),HL",
+      "hex": "221dcf",
+      "slot": 17,
+      "offset": 31992
+    },
+    {
+      "region": "Action",
+      "address": 56574,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 17,
+      "offset": 31998
+    },
+    {
+      "region": "ThreeD",
+      "address": 49153,
+      "operation": "LD (#CF03),A",
+      "hex": "3203cf",
+      "slot": 19,
+      "offset": 1
+    },
+    {
+      "region": "ThreeD",
+      "address": 49159,
+      "operation": "LD (#CF07),A",
+      "hex": "3207cf",
+      "slot": 19,
+      "offset": 7
+    },
+    {
+      "region": "ThreeD",
+      "address": 49178,
+      "operation": "LD (#CF1B),DE",
+      "hex": "ed531bcf",
+      "slot": 19,
+      "offset": 26
+    },
+    {
+      "region": "ThreeD",
+      "address": 49186,
+      "operation": "LD (#CF1D),DE",
+      "hex": "ed531dcf",
+      "slot": 19,
+      "offset": 34
+    },
+    {
+      "region": "ThreeD",
+      "address": 49191,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 19,
+      "offset": 39
+    },
+    {
+      "region": "ThreeD",
+      "address": 49194,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 19,
+      "offset": 42
+    },
+    {
+      "region": "ThreeD",
+      "address": 49197,
+      "operation": "LD (#CF0B),HL",
+      "hex": "220bcf",
+      "slot": 19,
+      "offset": 45
+    },
+    {
+      "region": "ThreeD",
+      "address": 49200,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 19,
+      "offset": 48
+    },
+    {
+      "region": "ThreeD",
+      "address": 49203,
+      "operation": "LD (#CF0D),HL",
+      "hex": "220dcf",
+      "slot": 19,
+      "offset": 51
+    },
+    {
+      "region": "ThreeD",
+      "address": 49206,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 19,
+      "offset": 54
+    },
+    {
+      "region": "ThreeD",
+      "address": 49209,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 19,
+      "offset": 57
+    },
+    {
+      "region": "ThreeD",
+      "address": 49224,
+      "operation": "LD (#CF1B),DE",
+      "hex": "ed531bcf",
+      "slot": 19,
+      "offset": 72
+    },
+    {
+      "region": "ThreeD",
+      "address": 49232,
+      "operation": "LD (#CF1D),DE",
+      "hex": "ed531dcf",
+      "slot": 19,
+      "offset": 80
+    },
+    {
+      "region": "ThreeD",
+      "address": 49237,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 19,
+      "offset": 85
+    },
+    {
+      "region": "ThreeD",
+      "address": 49240,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 19,
+      "offset": 88
+    },
+    {
+      "region": "ThreeD",
+      "address": 49247,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 19,
+      "offset": 95
+    },
+    {
+      "region": "ThreeD",
+      "address": 49290,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 138
+    },
+    {
+      "region": "ThreeD",
+      "address": 49316,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 164
+    },
+    {
+      "region": "ThreeD",
+      "address": 49342,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 190
+    },
+    {
+      "region": "ThreeD",
+      "address": 49368,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 216
+    },
+    {
+      "region": "ThreeD",
+      "address": 49688,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 536
+    },
+    {
+      "region": "ThreeD",
+      "address": 49723,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 571
+    },
+    {
+      "region": "ThreeD",
+      "address": 49742,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 590
+    },
+    {
+      "region": "ThreeD",
+      "address": 49792,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 640
+    },
+    {
+      "region": "ThreeD",
+      "address": 49817,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 665
+    },
+    {
+      "region": "ThreeD",
+      "address": 49854,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 702
+    },
+    {
+      "region": "ThreeD",
+      "address": 49884,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 732
+    },
+    {
+      "region": "ThreeD",
+      "address": 49915,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 763
+    },
+    {
+      "region": "ThreeD",
+      "address": 50049,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 897
+    },
+    {
+      "region": "ThreeD",
+      "address": 50065,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 913
+    },
+    {
+      "region": "ThreeD",
+      "address": 50109,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 957
+    },
+    {
+      "region": "ThreeD",
+      "address": 50146,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 994
+    },
+    {
+      "region": "ThreeD",
+      "address": 50178,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 1026
+    },
+    {
+      "region": "ThreeD",
+      "address": 50206,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 1054
+    },
+    {
+      "region": "ThreeD",
+      "address": 50265,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 1113
+    },
+    {
+      "region": "ThreeD",
+      "address": 50278,
+      "operation": "LD HL,#CF07",
+      "hex": "2107cf",
+      "slot": 19,
+      "offset": 1126
+    },
+    {
+      "region": "ThreeD",
+      "address": 50295,
+      "operation": "LD BC,(#CF1B)",
+      "hex": "ed4b1bcf",
+      "slot": 19,
+      "offset": 1143
+    },
+    {
+      "region": "ThreeD",
+      "address": 50299,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 19,
+      "offset": 1147
+    },
+    {
+      "region": "ThreeD",
+      "address": 50309,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 19,
+      "offset": 1157
+    },
+    {
+      "region": "ThreeD",
+      "address": 50318,
+      "operation": "LD (#CF37),DE",
+      "hex": "ed5337cf",
+      "slot": 19,
+      "offset": 1166
+    },
+    {
+      "region": "ThreeD",
+      "address": 50322,
+      "operation": "LD (#CF39),HL",
+      "hex": "2239cf",
+      "slot": 19,
+      "offset": 1170
+    },
+    {
+      "region": "ThreeD",
+      "address": 50326,
+      "operation": "LD BC,(#CF1B)",
+      "hex": "ed4b1bcf",
+      "slot": 19,
+      "offset": 1174
+    },
+    {
+      "region": "ThreeD",
+      "address": 50330,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 19,
+      "offset": 1178
+    },
+    {
+      "region": "ThreeD",
+      "address": 50340,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 19,
+      "offset": 1188
+    },
+    {
+      "region": "ThreeD",
+      "address": 50349,
+      "operation": "LD (#CF33),DE",
+      "hex": "ed5333cf",
+      "slot": 19,
+      "offset": 1197
+    },
+    {
+      "region": "ThreeD",
+      "address": 50353,
+      "operation": "LD (#CF35),HL",
+      "hex": "2235cf",
+      "slot": 19,
+      "offset": 1201
+    },
+    {
+      "region": "ThreeD",
+      "address": 50360,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 19,
+      "offset": 1208
+    },
+    {
+      "region": "ThreeD",
+      "address": 50367,
+      "operation": "LD BC,(#CF1D)",
+      "hex": "ed4b1dcf",
+      "slot": 19,
+      "offset": 1215
+    },
+    {
+      "region": "ThreeD",
+      "address": 50371,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 19,
+      "offset": 1219
+    },
+    {
+      "region": "ThreeD",
+      "address": 50380,
+      "operation": "LD (#CF2F),DE",
+      "hex": "ed532fcf",
+      "slot": 19,
+      "offset": 1228
+    },
+    {
+      "region": "ThreeD",
+      "address": 50384,
+      "operation": "LD (#CF31),HL",
+      "hex": "2231cf",
+      "slot": 19,
+      "offset": 1232
+    },
+    {
+      "region": "ThreeD",
+      "address": 50391,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 19,
+      "offset": 1239
+    },
+    {
+      "region": "ThreeD",
+      "address": 50398,
+      "operation": "LD BC,(#CF1D)",
+      "hex": "ed4b1dcf",
+      "slot": 19,
+      "offset": 1246
+    },
+    {
+      "region": "ThreeD",
+      "address": 50402,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 19,
+      "offset": 1250
+    },
+    {
+      "region": "ThreeD",
+      "address": 50411,
+      "operation": "LD (#CF2B),DE",
+      "hex": "ed532bcf",
+      "slot": 19,
+      "offset": 1259
+    },
+    {
+      "region": "ThreeD",
+      "address": 50415,
+      "operation": "LD (#CF2D),HL",
+      "hex": "222dcf",
+      "slot": 19,
+      "offset": 1263
+    },
+    {
+      "region": "ThreeD",
+      "address": 50422,
+      "operation": "LD A,(#CF37)",
+      "hex": "3a37cf",
+      "slot": 19,
+      "offset": 1270
+    },
+    {
+      "region": "ThreeD",
+      "address": 50426,
+      "operation": "LD A,(#CF38)",
+      "hex": "3a38cf",
+      "slot": 19,
+      "offset": 1274
+    },
+    {
+      "region": "ThreeD",
+      "address": 50429,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 19,
+      "offset": 1277
+    },
+    {
+      "region": "ThreeD",
+      "address": 50432,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 19,
+      "offset": 1280
+    },
+    {
+      "region": "ThreeD",
+      "address": 50440,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 19,
+      "offset": 1288
+    },
+    {
+      "region": "ThreeD",
+      "address": 50446,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 19,
+      "offset": 1294
+    },
+    {
+      "region": "ThreeD",
+      "address": 50496,
+      "operation": "LD A,(#CF33)",
+      "hex": "3a33cf",
+      "slot": 19,
+      "offset": 1344
+    },
+    {
+      "region": "ThreeD",
+      "address": 50500,
+      "operation": "LD A,(#CF34)",
+      "hex": "3a34cf",
+      "slot": 19,
+      "offset": 1348
+    },
+    {
+      "region": "ThreeD",
+      "address": 50503,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 19,
+      "offset": 1351
+    },
+    {
+      "region": "ThreeD",
+      "address": 50506,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 19,
+      "offset": 1354
+    },
+    {
+      "region": "ThreeD",
+      "address": 50514,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 19,
+      "offset": 1362
+    },
+    {
+      "region": "ThreeD",
+      "address": 50520,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 19,
+      "offset": 1368
+    },
+    {
+      "region": "ThreeD",
+      "address": 50571,
+      "operation": "LD A,(#CF2F)",
+      "hex": "3a2fcf",
+      "slot": 19,
+      "offset": 1419
+    },
+    {
+      "region": "ThreeD",
+      "address": 50575,
+      "operation": "LD A,(#CF30)",
+      "hex": "3a30cf",
+      "slot": 19,
+      "offset": 1423
+    },
+    {
+      "region": "ThreeD",
+      "address": 50578,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 19,
+      "offset": 1426
+    },
+    {
+      "region": "ThreeD",
+      "address": 50581,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 19,
+      "offset": 1429
+    },
+    {
+      "region": "ThreeD",
+      "address": 50589,
+      "operation": "LD HL,(#CF31)",
+      "hex": "2a31cf",
+      "slot": 19,
+      "offset": 1437
+    },
+    {
+      "region": "ThreeD",
+      "address": 50595,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 19,
+      "offset": 1443
+    },
+    {
+      "region": "ThreeD",
+      "address": 50663,
+      "operation": "LD A,(#CF2B)",
+      "hex": "3a2bcf",
+      "slot": 19,
+      "offset": 1511
+    },
+    {
+      "region": "ThreeD",
+      "address": 50667,
+      "operation": "LD A,(#CF2C)",
+      "hex": "3a2ccf",
+      "slot": 19,
+      "offset": 1515
+    },
+    {
+      "region": "ThreeD",
+      "address": 50670,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 19,
+      "offset": 1518
+    },
+    {
+      "region": "ThreeD",
+      "address": 50673,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 19,
+      "offset": 1521
+    },
+    {
+      "region": "ThreeD",
+      "address": 50681,
+      "operation": "LD HL,(#CF2D)",
+      "hex": "2a2dcf",
+      "slot": 19,
+      "offset": 1529
+    },
+    {
+      "region": "ThreeD",
+      "address": 50687,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 19,
+      "offset": 1535
+    },
+    {
+      "region": "ThreeD",
+      "address": 50753,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 19,
+      "offset": 1601
+    },
+    {
+      "region": "ThreeD",
+      "address": 50764,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 19,
+      "offset": 1612
+    },
+    {
+      "region": "ThreeD",
+      "address": 50775,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 19,
+      "offset": 1623
+    },
+    {
+      "region": "ThreeD",
+      "address": 50786,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 19,
+      "offset": 1634
+    },
+    {
+      "region": "ThreeD",
+      "address": 50797,
+      "operation": "LD HL,(#CF37)",
+      "hex": "2a37cf",
+      "slot": 19,
+      "offset": 1645
+    },
+    {
+      "region": "ThreeD",
+      "address": 50800,
+      "operation": "LD BC,(#CF2F)",
+      "hex": "ed4b2fcf",
+      "slot": 19,
+      "offset": 1648
+    },
+    {
+      "region": "ThreeD",
+      "address": 50807,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 19,
+      "offset": 1655
+    },
+    {
+      "region": "ThreeD",
+      "address": 50810,
+      "operation": "LD BC,(#CF31)",
+      "hex": "ed4b31cf",
+      "slot": 19,
+      "offset": 1658
+    },
+    {
+      "region": "ThreeD",
+      "address": 50817,
+      "operation": "LD HL,(#CF37)",
+      "hex": "2a37cf",
+      "slot": 19,
+      "offset": 1665
+    },
+    {
+      "region": "ThreeD",
+      "address": 50820,
+      "operation": "LD BC,(#CF2B)",
+      "hex": "ed4b2bcf",
+      "slot": 19,
+      "offset": 1668
+    },
+    {
+      "region": "ThreeD",
+      "address": 50827,
+      "operation": "LD HL,(#CF39)",
+      "hex": "2a39cf",
+      "slot": 19,
+      "offset": 1675
+    },
+    {
+      "region": "ThreeD",
+      "address": 50830,
+      "operation": "LD BC,(#CF2D)",
+      "hex": "ed4b2dcf",
+      "slot": 19,
+      "offset": 1678
+    },
+    {
+      "region": "ThreeD",
+      "address": 50837,
+      "operation": "LD HL,(#CF33)",
+      "hex": "2a33cf",
+      "slot": 19,
+      "offset": 1685
+    },
+    {
+      "region": "ThreeD",
+      "address": 50840,
+      "operation": "LD BC,(#CF2F)",
+      "hex": "ed4b2fcf",
+      "slot": 19,
+      "offset": 1688
+    },
+    {
+      "region": "ThreeD",
+      "address": 50847,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 19,
+      "offset": 1695
+    },
+    {
+      "region": "ThreeD",
+      "address": 50850,
+      "operation": "LD BC,(#CF31)",
+      "hex": "ed4b31cf",
+      "slot": 19,
+      "offset": 1698
+    },
+    {
+      "region": "ThreeD",
+      "address": 50857,
+      "operation": "LD HL,(#CF33)",
+      "hex": "2a33cf",
+      "slot": 19,
+      "offset": 1705
+    },
+    {
+      "region": "ThreeD",
+      "address": 50860,
+      "operation": "LD BC,(#CF2B)",
+      "hex": "ed4b2bcf",
+      "slot": 19,
+      "offset": 1708
+    },
+    {
+      "region": "ThreeD",
+      "address": 50867,
+      "operation": "LD HL,(#CF35)",
+      "hex": "2a35cf",
+      "slot": 19,
+      "offset": 1715
+    },
+    {
+      "region": "ThreeD",
+      "address": 50870,
+      "operation": "LD BC,(#CF2D)",
+      "hex": "ed4b2dcf",
+      "slot": 19,
+      "offset": 1718
+    },
+    {
+      "region": "ThreeD",
+      "address": 50877,
+      "operation": "LD HL,(#CF1B)",
+      "hex": "2a1bcf",
+      "slot": 19,
+      "offset": 1725
+    },
+    {
+      "region": "ThreeD",
+      "address": 50880,
+      "operation": "LD DE,(#CF0B)",
+      "hex": "ed5b0bcf",
+      "slot": 19,
+      "offset": 1728
+    },
+    {
+      "region": "ThreeD",
+      "address": 50888,
+      "operation": "LD HL,(#CF1D)",
+      "hex": "2a1dcf",
+      "slot": 19,
+      "offset": 1736
+    },
+    {
+      "region": "ThreeD",
+      "address": 50891,
+      "operation": "LD DE,(#CF0D)",
+      "hex": "ed5b0dcf",
+      "slot": 19,
+      "offset": 1739
+    },
+    {
+      "region": "ThreeD",
+      "address": 50899,
+      "operation": "LD A,(#CF1B)",
+      "hex": "3a1bcf",
+      "slot": 19,
+      "offset": 1747
+    },
+    {
+      "region": "ThreeD",
+      "address": 50903,
+      "operation": "LD A,(#CF1D)",
+      "hex": "3a1dcf",
+      "slot": 19,
+      "offset": 1751
+    },
+    {
+      "region": "ThreeD",
+      "address": 51523,
+      "operation": "LD (#CF03),A",
+      "hex": "3203cf",
+      "slot": 19,
+      "offset": 2371
+    },
+    {
+      "region": "ThreeD",
+      "address": 51526,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 19,
+      "offset": 2374
+    },
+    {
+      "region": "ThreeD",
+      "address": 51534,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 19,
+      "offset": 2382
+    },
+    {
+      "region": "ThreeD",
+      "address": 51537,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 19,
+      "offset": 2385
+    },
+    {
+      "region": "ThreeD",
+      "address": 51541,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 19,
+      "offset": 2389
+    },
+    {
+      "region": "ThreeD",
+      "address": 51544,
+      "operation": "LD HL,(#CF0B)",
+      "hex": "2a0bcf",
+      "slot": 19,
+      "offset": 2392
+    },
+    {
+      "region": "ThreeD",
+      "address": 51547,
+      "operation": "LD DE,(#CF1B)",
+      "hex": "ed5b1bcf",
+      "slot": 19,
+      "offset": 2395
+    },
+    {
+      "region": "ThreeD",
+      "address": 51551,
+      "operation": "LD (#CF1B),HL",
+      "hex": "221bcf",
+      "slot": 19,
+      "offset": 2399
+    },
+    {
+      "region": "ThreeD",
+      "address": 51554,
+      "operation": "LD (#CF0B),DE",
+      "hex": "ed530bcf",
+      "slot": 19,
+      "offset": 2402
+    },
+    {
+      "region": "ThreeD",
+      "address": 51558,
+      "operation": "LD HL,(#CF0D)",
+      "hex": "2a0dcf",
+      "slot": 19,
+      "offset": 2406
+    },
+    {
+      "region": "ThreeD",
+      "address": 51561,
+      "operation": "LD DE,(#CF1D)",
+      "hex": "ed5b1dcf",
+      "slot": 19,
+      "offset": 2409
+    },
+    {
+      "region": "ThreeD",
+      "address": 51565,
+      "operation": "LD (#CF1D),HL",
+      "hex": "221dcf",
+      "slot": 19,
+      "offset": 2413
+    },
+    {
+      "region": "ThreeD",
+      "address": 51568,
+      "operation": "LD (#CF0D),DE",
+      "hex": "ed530dcf",
+      "slot": 19,
+      "offset": 2416
+    },
+    {
+      "region": "ThreeD",
+      "address": 51576,
+      "operation": "LD A,(#CF0F)",
+      "hex": "3a0fcf",
+      "slot": 19,
+      "offset": 2424
+    },
+    {
+      "region": "ThreeD",
+      "address": 51583,
+      "operation": "LD A,(#CF1F)",
+      "hex": "3a1fcf",
+      "slot": 19,
+      "offset": 2431
+    },
+    {
+      "region": "ThreeD",
+      "address": 52020,
+      "operation": "JP Z,#CE19",
+      "hex": "ca19ce",
+      "slot": 19,
+      "offset": 2868
+    },
+    {
+      "region": "ThreeD",
+      "address": 52510,
+      "operation": "JP NZ,#CE06",
+      "hex": "c206ce",
+      "slot": 19,
+      "offset": 3358
+    },
+    {
+      "region": "ThreeD",
+      "address": 52701,
+      "operation": "JP PO,#CDE6",
+      "hex": "e2e6cd",
+      "slot": 19,
+      "offset": 3549
+    },
+    {
+      "region": "ThreeD",
+      "address": 52706,
+      "operation": "JP PO,#CDE6",
+      "hex": "e2e6cd",
+      "slot": 19,
+      "offset": 3554
+    },
+    {
+      "region": "ThreeD",
+      "address": 52729,
+      "operation": "JP PO,#CE02",
+      "hex": "e202ce",
+      "slot": 19,
+      "offset": 3577
+    },
+    {
+      "region": "ThreeD",
+      "address": 52734,
+      "operation": "JP PO,#CE02",
+      "hex": "e202ce",
+      "slot": 19,
+      "offset": 3582
+    },
+    {
+      "region": "ThreeD",
+      "address": 52783,
+      "operation": "JR Z,#CE62",
+      "hex": "2831",
+      "slot": 19,
+      "offset": 3631
+    },
+    {
+      "region": "ThreeD",
+      "address": 52785,
+      "operation": "JP P,#CE87",
+      "hex": "f287ce",
+      "slot": 19,
+      "offset": 3633
+    },
+    {
+      "region": "ThreeD",
+      "address": 52788,
+      "operation": "JP PO,#CEB2",
+      "hex": "e2b2ce",
+      "slot": 19,
+      "offset": 3636
+    },
+    {
+      "region": "ThreeD",
+      "address": 56544,
+      "operation": "LD (#CF0B),HL",
+      "hex": "220bcf",
+      "slot": 19,
+      "offset": 7392
+    },
+    {
+      "region": "ThreeD",
+      "address": 56550,
+      "operation": "LD (#CF0D),HL",
+      "hex": "220dcf",
+      "slot": 19,
+      "offset": 7398
+    },
+    {
+      "region": "ThreeD",
+      "address": 56556,
+      "operation": "LD (#CF0F),A",
+      "hex": "320fcf",
+      "slot": 19,
+      "offset": 7404
+    },
+    {
+      "region": "ThreeD",
+      "address": 56562,
+      "operation": "LD (#CF1B),HL",
+      "hex": "221bcf",
+      "slot": 19,
+      "offset": 7410
+    },
+    {
+      "region": "ThreeD",
+      "address": 56568,
+      "operation": "LD (#CF1D),HL",
+      "hex": "221dcf",
+      "slot": 19,
+      "offset": 7416
+    },
+    {
+      "region": "ThreeD",
+      "address": 56574,
+      "operation": "LD (#CF1F),A",
+      "hex": "321fcf",
+      "slot": 19,
+      "offset": 7422
+    },
+    {
+      "region": "Controls",
+      "address": 52295,
+      "operation": "LD (#CE1E),A",
+      "hex": "321ece",
+      "slot": 22,
+      "offset": 3143
+    },
+    {
+      "region": "Controls",
+      "address": 52298,
+      "operation": "LD (#CE65),A",
+      "hex": "3265ce",
+      "slot": 22,
+      "offset": 3146
+    },
+    {
+      "region": "Controls",
+      "address": 52326,
+      "operation": "LD HL,#CE16",
+      "hex": "2116ce",
+      "slot": 22,
+      "offset": 3174
+    },
+    {
+      "region": "Controls",
+      "address": 52332,
+      "operation": "LD HL,#CE5D",
+      "hex": "215dce",
+      "slot": 22,
+      "offset": 3180
+    },
+    {
+      "region": "Controls",
+      "address": 52338,
+      "operation": "LD (#CDFC),HL",
+      "hex": "22fccd",
+      "slot": 22,
+      "offset": 3186
+    },
+    {
+      "region": "Controls",
+      "address": 52528,
+      "operation": "CALL #CE16",
+      "hex": "cd16ce",
+      "slot": 22,
+      "offset": 3376
+    },
+    {
+      "region": "Controls",
+      "address": 52543,
+      "operation": "LD (#CE0B),A",
+      "hex": "320bce",
+      "slot": 22,
+      "offset": 3391
+    },
+    {
+      "region": "Controls",
+      "address": 52671,
+      "operation": "JR NC,#CDC2",
+      "hex": "3001",
+      "slot": 22,
+      "offset": 3519
+    },
+    {
+      "region": "Controls",
+      "address": 52677,
+      "operation": "JR NC,#CDC8",
+      "hex": "3001",
+      "slot": 22,
+      "offset": 3525
+    },
+    {
+      "region": "Controls",
+      "address": 52683,
+      "operation": "JR NC,#CDCE",
+      "hex": "3001",
+      "slot": 22,
+      "offset": 3531
+    },
+    {
+      "region": "Controls",
+      "address": 52689,
+      "operation": "JR NC,#CDD4",
+      "hex": "3001",
+      "slot": 22,
+      "offset": 3537
+    },
+    {
+      "region": "Controls",
+      "address": 52695,
+      "operation": "JR NC,#CDDA",
+      "hex": "3001",
+      "slot": 22,
+      "offset": 3543
+    },
+    {
+      "region": "Controls",
+      "address": 52704,
+      "operation": "JP P,#CDE8",
+      "hex": "f2e8cd",
+      "slot": 22,
+      "offset": 3552
+    },
+    {
+      "region": "Controls",
+      "address": 52719,
+      "operation": "JR NZ,#CDFA",
+      "hex": "2009",
+      "slot": 22,
+      "offset": 3567
+    },
+    {
+      "region": "Controls",
+      "address": 52724,
+      "operation": "JR C,#CDFA",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3572
+    },
+    {
+      "region": "Controls",
+      "address": 52728,
+      "operation": "JR C,#CE09",
+      "hex": "380f",
+      "slot": 22,
+      "offset": 3576
+    },
+    {
+      "region": "Controls",
+      "address": 52731,
+      "operation": "CALL #CE16",
+      "hex": "cd16ce",
+      "slot": 22,
+      "offset": 3579
+    },
+    {
+      "region": "Controls",
+      "address": 52762,
+      "operation": "LD (#CE17),A",
+      "hex": "3217ce",
+      "slot": 22,
+      "offset": 3610
+    },
+    {
+      "region": "Controls",
+      "address": 52767,
+      "operation": "JR NZ,#CE3F",
+      "hex": "201e",
+      "slot": 22,
+      "offset": 3615
+    },
+    {
+      "region": "Controls",
+      "address": 52772,
+      "operation": "JR C,#CE2A",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3620
+    },
+    {
+      "region": "Controls",
+      "address": 52775,
+      "operation": "JP #CE23",
+      "hex": "c323ce",
+      "slot": 22,
+      "offset": 3623
+    },
+    {
+      "region": "Controls",
+      "address": 52780,
+      "operation": "JR C,#CE30",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3628
+    },
+    {
+      "region": "Controls",
+      "address": 52793,
+      "operation": "JR C,#CE3D",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3641
+    },
+    {
+      "region": "Controls",
+      "address": 52802,
+      "operation": "JR C,#CE48",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3650
+    },
+    {
+      "region": "Controls",
+      "address": 52805,
+      "operation": "JP #CE41",
+      "hex": "c341ce",
+      "slot": 22,
+      "offset": 3653
+    },
+    {
+      "region": "Controls",
+      "address": 52810,
+      "operation": "JR C,#CE4E",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3658
+    },
+    {
+      "region": "Controls",
+      "address": 52823,
+      "operation": "JR NC,#CE5B",
+      "hex": "3002",
+      "slot": 22,
+      "offset": 3671
+    },
+    {
+      "region": "Controls",
+      "address": 52833,
+      "operation": "LD (#CE5E),A",
+      "hex": "325ece",
+      "slot": 22,
+      "offset": 3681
+    },
+    {
+      "region": "Controls",
+      "address": 52838,
+      "operation": "JR NZ,#CE84",
+      "hex": "201c",
+      "slot": 22,
+      "offset": 3686
+    },
+    {
+      "region": "Controls",
+      "address": 52843,
+      "operation": "JR C,#CE71",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3691
+    },
+    {
+      "region": "Controls",
+      "address": 52846,
+      "operation": "JP #CE6A",
+      "hex": "c36ace",
+      "slot": 22,
+      "offset": 3694
+    },
+    {
+      "region": "Controls",
+      "address": 52851,
+      "operation": "JR C,#CE77",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3699
+    },
+    {
+      "region": "Controls",
+      "address": 52862,
+      "operation": "JR NC,#CE82",
+      "hex": "3002",
+      "slot": 22,
+      "offset": 3710
+    },
+    {
+      "region": "Controls",
+      "address": 52871,
+      "operation": "JR C,#CE8D",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3719
+    },
+    {
+      "region": "Controls",
+      "address": 52874,
+      "operation": "JP #CE86",
+      "hex": "c386ce",
+      "slot": 22,
+      "offset": 3722
+    },
+    {
+      "region": "Controls",
+      "address": 52879,
+      "operation": "JR C,#CE93",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3727
+    },
+    {
+      "region": "Controls",
+      "address": 52894,
+      "operation": "JR C,#CEA2",
+      "hex": "3802",
+      "slot": 22,
+      "offset": 3742
+    },
+    {
+      "region": "Controls",
+      "address": 52902,
+      "operation": "JR Z,#CEF4",
+      "hex": "284c",
+      "slot": 22,
+      "offset": 3750
+    },
+    {
+      "region": "Controls",
+      "address": 52910,
+      "operation": "LD (#CEB4),A",
+      "hex": "32b4ce",
+      "slot": 22,
+      "offset": 3758
+    },
+    {
+      "region": "Controls",
+      "address": 52915,
+      "operation": "JR #CEB3",
+      "hex": "18fe",
+      "slot": 22,
+      "offset": 3763
+    },
+    {
+      "region": "Controls",
+      "address": 52991,
+      "operation": "LD (#CEF9),A",
+      "hex": "32f9ce",
+      "slot": 22,
+      "offset": 3839
+    },
+    {
+      "region": "Controls",
+      "address": 53008,
+      "operation": "LD A,(#CEF9)",
+      "hex": "3af9ce",
+      "slot": 22,
+      "offset": 3856
+    },
+    {
+      "region": "Controls",
+      "address": 53012,
+      "operation": "JP NZ,#CFBF",
+      "hex": "c2bfcf",
+      "slot": 22,
+      "offset": 3860
+    },
+    {
+      "region": "Controls",
+      "address": 53046,
+      "operation": "JR NZ,#CF3C",
+      "hex": "2004",
+      "slot": 22,
+      "offset": 3894
+    },
+    {
+      "region": "Controls",
+      "address": 53080,
+      "operation": "JR NZ,#CF5E",
+      "hex": "2004",
+      "slot": 22,
+      "offset": 3928
+    },
+    {
+      "region": "Controls",
+      "address": 53106,
+      "operation": "JR NZ,#CF83",
+      "hex": "200f",
+      "slot": 22,
+      "offset": 3954
+    },
+    {
+      "region": "Controls",
+      "address": 53117,
+      "operation": "JR C,#CF83",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 3965
+    },
+    {
+      "region": "Controls",
+      "address": 53121,
+      "operation": "JR #CFBC",
+      "hex": "1839",
+      "slot": 22,
+      "offset": 3969
+    },
+    {
+      "region": "Controls",
+      "address": 53140,
+      "operation": "JR Z,#CFB2",
+      "hex": "281c",
+      "slot": 22,
+      "offset": 3988
+    },
+    {
+      "region": "Controls",
+      "address": 53154,
+      "operation": "JR C,#CFA9",
+      "hex": "3805",
+      "slot": 22,
+      "offset": 4002
+    },
+    {
+      "region": "Controls",
+      "address": 53159,
+      "operation": "JR #CF9E",
+      "hex": "18f5",
+      "slot": 22,
+      "offset": 4007
+    },
+    {
+      "region": "Controls",
+      "address": 53168,
+      "operation": "JR #CFBC",
+      "hex": "180a",
+      "slot": 22,
+      "offset": 4016
+    },
+    {
+      "region": "Controls",
+      "address": 53180,
+      "operation": "JP #D0BD",
+      "hex": "c3bdd0",
+      "slot": 22,
+      "offset": 4028
+    },
+    {
+      "region": "Controls",
+      "address": 53184,
+      "operation": "JR NZ,#CFED",
+      "hex": "202b",
+      "slot": 22,
+      "offset": 4032
+    },
+    {
+      "region": "Controls",
+      "address": 53217,
+      "operation": "JR Z,#CFEA",
+      "hex": "2807",
+      "slot": 22,
+      "offset": 4065
+    },
+    {
+      "region": "Controls",
+      "address": 53226,
+      "operation": "JP #CF3C",
+      "hex": "c33ccf",
+      "slot": 22,
+      "offset": 4074
+    },
+    {
+      "region": "Controls",
+      "address": 53230,
+      "operation": "JP NZ,#D09A",
+      "hex": "c29ad0",
+      "slot": 22,
+      "offset": 4078
+    },
+    {
+      "region": "Controls",
+      "address": 53264,
+      "operation": "JR NZ,#D016",
+      "hex": "2004",
+      "slot": 22,
+      "offset": 4112
+    },
+    {
+      "region": "Controls",
+      "address": 53298,
+      "operation": "JR NZ,#D038",
+      "hex": "2004",
+      "slot": 22,
+      "offset": 4146
+    },
+    {
+      "region": "Controls",
+      "address": 53324,
+      "operation": "JR NZ,#D05D",
+      "hex": "200f",
+      "slot": 22,
+      "offset": 4172
+    },
+    {
+      "region": "Controls",
+      "address": 53335,
+      "operation": "JR C,#D05D",
+      "hex": "3804",
+      "slot": 22,
+      "offset": 4183
+    },
+    {
+      "region": "Controls",
+      "address": 53339,
+      "operation": "JR #D097",
+      "hex": "183a",
+      "slot": 22,
+      "offset": 4187
+    },
+    {
+      "region": "Controls",
+      "address": 53358,
+      "operation": "JR Z,#D08D",
+      "hex": "281d",
+      "slot": 22,
+      "offset": 4206
+    },
+    {
+      "region": "Controls",
+      "address": 53372,
+      "operation": "JR C,#D084",
+      "hex": "3806",
+      "slot": 22,
+      "offset": 4220
+    },
+    {
+      "region": "Controls",
+      "address": 53377,
+      "operation": "JP #D078",
+      "hex": "c378d0",
+      "slot": 22,
+      "offset": 4225
+    },
+    {
+      "region": "Controls",
+      "address": 53387,
+      "operation": "JR #D097",
+      "hex": "180a",
+      "slot": 22,
+      "offset": 4235
+    },
+    {
+      "region": "Controls",
+      "address": 53399,
+      "operation": "JP #D0BD",
+      "hex": "c3bdd0",
+      "slot": 22,
+      "offset": 4247
+    },
+    {
+      "region": "Controls",
+      "address": 53428,
+      "operation": "JR Z,#D0BA",
+      "hex": "2804",
+      "slot": 22,
+      "offset": 4276
+    },
+    {
+      "region": "Controls",
+      "address": 53434,
+      "operation": "JP #D016",
+      "hex": "c316d0",
+      "slot": 22,
+      "offset": 4282
+    },
+    {
+      "region": "Controls",
+      "address": 54899,
+      "operation": "CALL #CEA4",
+      "hex": "cda4ce",
+      "slot": 22,
+      "offset": 5747
+    },
+    {
+      "region": "Controls",
+      "address": 55155,
+      "operation": "CALL #CEA4",
+      "hex": "cda4ce",
+      "slot": 22,
+      "offset": 6003
+    },
+    {
+      "region": "Controls",
+      "address": 55405,
+      "operation": "CALL #CEA4",
+      "hex": "cda4ce",
+      "slot": 22,
+      "offset": 6253
+    },
+    {
+      "region": "Controls",
+      "address": 55647,
+      "operation": "CALL #CF0B",
+      "hex": "cd0bcf",
+      "slot": 22,
+      "offset": 6495
+    },
+    {
+      "region": "Controls",
+      "address": 55777,
+      "operation": "LD A,(#CEF9)",
+      "hex": "3af9ce",
+      "slot": 22,
+      "offset": 6625
+    },
+    {
+      "region": "D3D",
+      "address": 54606,
+      "operation": "LD IY,#CEFA",
+      "hex": "fd21face",
+      "slot": 6,
+      "offset": 5454
+    },
+    {
+      "region": "D3D",
+      "address": 55350,
+      "operation": "LD A,(#CEFB)",
+      "hex": "3afbce",
+      "slot": 6,
+      "offset": 6198
+    },
+    {
+      "region": "D3D",
+      "address": 55446,
+      "operation": "LD A,(#CEFB)",
+      "hex": "3afbce",
+      "slot": 6,
+      "offset": 6294
+    },
+    {
+      "region": "D3D",
+      "address": 57476,
+      "operation": "LD (#CDC7),A",
+      "hex": "32c7cd",
+      "slot": 6,
+      "offset": 8324
+    },
+    {
+      "region": "D3D",
+      "address": 57480,
+      "operation": "LD (#CDC9),A",
+      "hex": "32c9cd",
+      "slot": 6,
+      "offset": 8328
+    },
+    {
+      "region": "D3D",
+      "address": 57483,
+      "operation": "LD A,(#CDC8)",
+      "hex": "3ac8cd",
+      "slot": 6,
+      "offset": 8331
+    },
+    {
+      "region": "D3D",
+      "address": 57488,
+      "operation": "LD (#CDC8),A",
+      "hex": "32c8cd",
+      "slot": 6,
+      "offset": 8336
+    },
+    {
+      "region": "D3D",
+      "address": 57493,
+      "operation": "LD A,(#CDC7)",
+      "hex": "3ac7cd",
+      "slot": 6,
+      "offset": 8341
+    },
+    {
+      "region": "D3D",
+      "address": 57498,
+      "operation": "LD (#CDC7),A",
+      "hex": "32c7cd",
+      "slot": 6,
+      "offset": 8346
+    },
+    {
+      "region": "D3D",
+      "address": 57501,
+      "operation": "LD A,(#CDC8)",
+      "hex": "3ac8cd",
+      "slot": 6,
+      "offset": 8349
+    },
+    {
+      "region": "D3D",
+      "address": 57506,
+      "operation": "LD (#CDC8),A",
+      "hex": "32c8cd",
+      "slot": 6,
+      "offset": 8354
+    },
+    {
+      "region": "D3D",
+      "address": 57509,
+      "operation": "LD A,(#CDC9)",
+      "hex": "3ac9cd",
+      "slot": 6,
+      "offset": 8357
+    },
+    {
+      "region": "D3D",
+      "address": 57514,
+      "operation": "LD (#CDC9),A",
+      "hex": "32c9cd",
+      "slot": 6,
+      "offset": 8362
+    },
+    {
+      "region": "D3D",
+      "address": 57525,
+      "operation": "LD DE,(#CDC4)",
+      "hex": "ed5bc4cd",
+      "slot": 6,
+      "offset": 8373
+    },
+    {
+      "region": "D3D",
+      "address": 57537,
+      "operation": "LD (#CDC4),HL",
+      "hex": "22c4cd",
+      "slot": 6,
+      "offset": 8385
+    },
+    {
+      "region": "D3D",
+      "address": 57545,
+      "operation": "LD (#CE8C),A",
+      "hex": "328cce",
+      "slot": 6,
+      "offset": 8393
+    },
+    {
+      "region": "D3D",
+      "address": 57554,
+      "operation": "LD HL,#CECE",
+      "hex": "21cece",
+      "slot": 6,
+      "offset": 8402
+    },
+    {
+      "region": "D3D",
+      "address": 57568,
+      "operation": "LD HL,#CE40",
+      "hex": "2140ce",
+      "slot": 6,
+      "offset": 8416
+    },
+    {
+      "region": "D3D",
+      "address": 57573,
+      "operation": "LD HL,#CE99",
+      "hex": "2199ce",
+      "slot": 6,
+      "offset": 8421
+    },
+    {
+      "region": "D3D",
+      "address": 57591,
+      "operation": "LD (#CE8C),A",
+      "hex": "328cce",
+      "slot": 6,
+      "offset": 8439
+    },
+    {
+      "region": "D3D",
+      "address": 57680,
+      "operation": "LD (#CDC6),A",
+      "hex": "32c6cd",
+      "slot": 6,
+      "offset": 8528
+    },
+    {
+      "region": "D3D",
+      "address": 60570,
+      "operation": "LD (#CF02),HL",
+      "hex": "2202cf",
+      "slot": 6,
+      "offset": 11418
+    },
+    {
+      "region": "D3D",
+      "address": 60600,
+      "operation": "LD (#CEFC),HL",
+      "hex": "22fcce",
+      "slot": 6,
+      "offset": 11448
+    },
+    {
+      "region": "D3D",
+      "address": 60618,
+      "operation": "LD (#CEFE),HL",
+      "hex": "22fece",
+      "slot": 6,
+      "offset": 11466
+    },
+    {
+      "region": "D3D",
+      "address": 60636,
+      "operation": "LD (#CF00),HL",
+      "hex": "2200cf",
+      "slot": 6,
+      "offset": 11484
+    },
+    {
+      "region": "D3D",
+      "address": 60655,
+      "operation": "LD (#CEFB),A",
+      "hex": "32fbce",
+      "slot": 6,
+      "offset": 11503
+    },
+    {
+      "region": "D3D",
+      "address": 60679,
+      "operation": "LD (#CEFA),A",
+      "hex": "32face",
+      "slot": 6,
+      "offset": 11527
+    },
+    {
+      "region": "D3D",
+      "address": 60717,
+      "operation": "LD A,(#CEFB)",
+      "hex": "3afbce",
+      "slot": 6,
+      "offset": 11565
+    },
+    {
+      "region": "D3D",
+      "address": 60725,
+      "operation": "LD (#CEFB),A",
+      "hex": "32fbce",
+      "slot": 6,
+      "offset": 11573
+    },
+    {
+      "region": "D3D",
+      "address": 60730,
+      "operation": "LD A,(#CEFB)",
+      "hex": "3afbce",
+      "slot": 6,
+      "offset": 11578
+    },
+    {
+      "region": "D3D",
+      "address": 60741,
+      "operation": "LD HL,#CEFA",
+      "hex": "21face",
+      "slot": 6,
+      "offset": 11589
+    },
+    {
+      "region": "D3D",
+      "address": 60972,
+      "operation": "LD A,(#CF02)",
+      "hex": "3a02cf",
+      "slot": 6,
+      "offset": 11820
+    },
+    {
+      "region": "D3D",
+      "address": 60984,
+      "operation": "LD A,(#CEFA)",
+      "hex": "3aface",
+      "slot": 6,
+      "offset": 11832
+    },
+    {
+      "region": "D3D",
+      "address": 61030,
+      "operation": "LD A,(#CEFA)",
+      "hex": "3aface",
+      "slot": 6,
+      "offset": 11878
+    },
+    {
+      "region": "D3D",
+      "address": 61075,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 6,
+      "offset": 11923
+    },
+    {
+      "region": "D3D",
+      "address": 61086,
+      "operation": "LD A,(#CF02)",
+      "hex": "3a02cf",
+      "slot": 6,
+      "offset": 11934
+    },
+    {
+      "region": "D3D",
+      "address": 61091,
+      "operation": "LD (#CF02),A",
+      "hex": "3202cf",
+      "slot": 6,
+      "offset": 11939
+    },
+    {
+      "region": "D3D",
+      "address": 61097,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 6,
+      "offset": 11945
+    },
+    {
+      "region": "D3D",
+      "address": 61115,
+      "operation": "LD A,(#CF03)",
+      "hex": "3a03cf",
+      "slot": 6,
+      "offset": 11963
+    },
+    {
+      "region": "D3D",
+      "address": 61135,
+      "operation": "LD (#CF03),A",
+      "hex": "3203cf",
+      "slot": 6,
+      "offset": 11983
+    },
+    {
+      "region": "D3D",
+      "address": 61159,
+      "operation": "LD HL,(#CEFA)",
+      "hex": "2aface",
+      "slot": 6,
+      "offset": 12007
+    },
+    {
+      "region": "D3D",
+      "address": 61169,
+      "operation": "LD A,(#CF02)",
+      "hex": "3a02cf",
+      "slot": 6,
+      "offset": 12017
+    },
+    {
+      "region": "D3D",
+      "address": 61183,
+      "operation": "LD (#CEFA),DE",
+      "hex": "ed53face",
+      "slot": 6,
+      "offset": 12031
+    },
+    {
+      "region": "D3D",
+      "address": 61232,
+      "operation": "LD HL,#CEFA",
+      "hex": "21face",
+      "slot": 6,
+      "offset": 12080
+    },
+    {
+      "region": "D3D",
+      "address": 61278,
+      "operation": "LD HL,#CEFA",
+      "hex": "21face",
+      "slot": 6,
+      "offset": 12126
+    }
+  ],
+  "reviewed_fixed_or_nonmodule_context_candidates": [
+    {
+      "region": "Intro",
+      "address": 27229,
+      "operation": "CALL #CDCD",
+      "hex": "cdcdcd",
+      "slot": 3,
+      "offset": 1885,
+      "reviewed_role": "изменяемый CALL RunTimedEffect, CDCD заменяется до исполнения"
+    },
+    {
+      "region": "Intro",
+      "address": 27332,
+      "operation": "LD DE,#D000",
+      "hex": "1100d0",
+      "slot": 3,
+      "offset": 1988,
+      "reviewed_role": "адрес создаваемого столбцового обработчика D000, не указатель фазы маркера"
+    },
+    {
+      "region": "Station",
+      "address": 28306,
+      "operation": "LD HL,#CE19",
+      "hex": "2119ce",
+      "slot": 4,
+      "offset": 4414,
+      "reviewed_role": "QueuedMessageText.Entry, текст уведомления в станционном образе"
+    },
+    {
+      "region": "Text",
+      "address": 49429,
+      "operation": "LD HL,#CF18",
+      "hex": "2118cf",
+      "slot": 5,
+      "offset": 277,
+      "reviewed_role": "начало ресурса после MarketScript в LANG банка 6"
+    }
+  ],
+  "fixed_action_candidates_qualified": [
+    {
+      "writer": 27405,
+      "target": 52986,
+      "target_bank": 1,
+      "target_image": "CONTROL",
+      "role": "ProjectAndDrawBody.Entry"
+    },
+    {
+      "writer": 27782,
+      "target": 52986,
+      "target_bank": 1,
+      "target_image": "CONTROL",
+      "role": "ProjectAndDrawBody.Entry"
+    },
+    {
+      "writer": 43513,
+      "target": 52675,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0D8B_09.Header"
+    },
+    {
+      "writer": 43516,
+      "target": 52776,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0DC9_0E.Header"
+    },
+    {
+      "writer": 43519,
+      "target": 52844,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0E36_07.Header"
+    },
+    {
+      "writer": 43522,
+      "target": 52893,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0E82_00.Header"
+    },
+    {
+      "writer": 43525,
+      "target": 53063,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0F11_06.Header"
+    },
+    {
+      "writer": 43528,
+      "target": 53148,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0F61_06.Header"
+    },
+    {
+      "writer": 43531,
+      "target": 53231,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0FA2_0E.Header"
+    },
+    {
+      "writer": 43534,
+      "target": 53379,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R1047_09.Header"
+    },
+    {
+      "writer": 43641,
+      "target": 52750,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0DC9_08.Header"
+    },
+    {
+      "writer": 43644,
+      "target": 52764,
+      "target_bank": 4,
+      "target_image": "OBJECT3D",
+      "role": "ActionModels.R0DC9_0B.Header"
+    }
+  ],
+  "fixed_action_qualification_scope": "исходные селекторы, договоры загруженных CONTROL и OBJECT3D, paging не заблокирован",
+  "candidate_is_not_proof_of_bank1_marker_access": true,
+  "controls_bank1_contains_different_module_image": true,
+  "fixed_window_contexts_and_computed_addresses_exhausted": false,
+  "marker_tail_global_usage_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,810 @@
+{
+  "passed": true,
+  "method": "original_boot_with_instruction_only_generation_observer",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "source_script_sha256": "16e82445214a56e3113444320e781d08da3529a6b8317e6e11a4cbbdf36c9482",
+  "displacement": 573,
+  "source_start": 25149,
+  "target_start": 24576,
+  "copied_bytes": 8079,
+  "LDIR_PC": 16906,
+  "profiles": [
+    {
+      "target": 30657,
+      "original_source": 31230,
+      "original_file_offset": 6654,
+      "original_value": 255,
+      "earlier_target_value": 96,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30657,
+        "value": 96,
+        "kind": "instruction",
+        "HL": 30657,
+        "DE": 30084,
+        "BC": 2571
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31230,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31230,
+        "DE": 30657,
+        "BC": 1998
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30657,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31230,
+        "DE": 30657,
+        "BC": 1998
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31230,
+        "value": 203,
+        "kind": "instruction",
+        "HL": 31803,
+        "DE": 31230,
+        "BC": 1425
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30667,
+      "original_source": 31240,
+      "original_file_offset": 6664,
+      "original_value": 255,
+      "earlier_target_value": 242,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30667,
+        "value": 242,
+        "kind": "instruction",
+        "HL": 30667,
+        "DE": 30094,
+        "BC": 2561
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31240,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31240,
+        "DE": 30667,
+        "BC": 1988
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30667,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31240,
+        "DE": 30667,
+        "BC": 1988
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31240,
+        "value": 229,
+        "kind": "instruction",
+        "HL": 31813,
+        "DE": 31240,
+        "BC": 1415
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30677,
+      "original_source": 31250,
+      "original_file_offset": 6674,
+      "original_value": 255,
+      "earlier_target_value": 192,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30677,
+        "value": 192,
+        "kind": "instruction",
+        "HL": 30677,
+        "DE": 30104,
+        "BC": 2551
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31250,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31250,
+        "DE": 30677,
+        "BC": 1978
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30677,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31250,
+        "DE": 30677,
+        "BC": 1978
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31250,
+        "value": 0,
+        "kind": "instruction",
+        "HL": 31823,
+        "DE": 31250,
+        "BC": 1405
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30687,
+      "original_source": 31260,
+      "original_file_offset": 6684,
+      "original_value": 255,
+      "earlier_target_value": 95,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30687,
+        "value": 95,
+        "kind": "instruction",
+        "HL": 30687,
+        "DE": 30114,
+        "BC": 2541
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31260,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31260,
+        "DE": 30687,
+        "BC": 1968
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30687,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31260,
+        "DE": 30687,
+        "BC": 1968
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31260,
+        "value": 217,
+        "kind": "instruction",
+        "HL": 31833,
+        "DE": 31260,
+        "BC": 1395
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30697,
+      "original_source": 31270,
+      "original_file_offset": 6694,
+      "original_value": 255,
+      "earlier_target_value": 32,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30697,
+        "value": 32,
+        "kind": "instruction",
+        "HL": 30697,
+        "DE": 30124,
+        "BC": 2531
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31270,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31270,
+        "DE": 30697,
+        "BC": 1958
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30697,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31270,
+        "DE": 30697,
+        "BC": 1958
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31270,
+        "value": 57,
+        "kind": "instruction",
+        "HL": 31843,
+        "DE": 31270,
+        "BC": 1385
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30707,
+      "original_source": 31280,
+      "original_file_offset": 6704,
+      "original_value": 255,
+      "earlier_target_value": 96,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30707,
+        "value": 96,
+        "kind": "instruction",
+        "HL": 30707,
+        "DE": 30134,
+        "BC": 2521
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31280,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31280,
+        "DE": 30707,
+        "BC": 1948
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30707,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31280,
+        "DE": 30707,
+        "BC": 1948
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31280,
+        "value": 26,
+        "kind": "instruction",
+        "HL": 31853,
+        "DE": 31280,
+        "BC": 1375
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30717,
+      "original_source": 31290,
+      "original_file_offset": 6714,
+      "original_value": 255,
+      "earlier_target_value": 33,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30717,
+        "value": 33,
+        "kind": "instruction",
+        "HL": 30717,
+        "DE": 30144,
+        "BC": 2511
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31290,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31290,
+        "DE": 30717,
+        "BC": 1938
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30717,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31290,
+        "DE": 30717,
+        "BC": 1938
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31290,
+        "value": 235,
+        "kind": "instruction",
+        "HL": 31863,
+        "DE": 31290,
+        "BC": 1365
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30727,
+      "original_source": 31300,
+      "original_file_offset": 6724,
+      "original_value": 255,
+      "earlier_target_value": 205,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30727,
+        "value": 205,
+        "kind": "instruction",
+        "HL": 30727,
+        "DE": 30154,
+        "BC": 2501
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31300,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31300,
+        "DE": 30727,
+        "BC": 1928
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30727,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31300,
+        "DE": 30727,
+        "BC": 1928
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31300,
+        "value": 132,
+        "kind": "instruction",
+        "HL": 31873,
+        "DE": 31300,
+        "BC": 1355
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30737,
+      "original_source": 31310,
+      "original_file_offset": 6734,
+      "original_value": 255,
+      "earlier_target_value": 33,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30737,
+        "value": 33,
+        "kind": "instruction",
+        "HL": 30737,
+        "DE": 30164,
+        "BC": 2491
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31310,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31310,
+        "DE": 30737,
+        "BC": 1918
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30737,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31310,
+        "DE": 30737,
+        "BC": 1918
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31310,
+        "value": 221,
+        "kind": "instruction",
+        "HL": 31883,
+        "DE": 31310,
+        "BC": 1345
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30747,
+      "original_source": 31320,
+      "original_file_offset": 6744,
+      "original_value": 255,
+      "earlier_target_value": 168,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30747,
+        "value": 168,
+        "kind": "instruction",
+        "HL": 30747,
+        "DE": 30174,
+        "BC": 2481
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31320,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31320,
+        "DE": 30747,
+        "BC": 1908
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30747,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31320,
+        "DE": 30747,
+        "BC": 1908
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31320,
+        "value": 124,
+        "kind": "instruction",
+        "HL": 31893,
+        "DE": 31320,
+        "BC": 1335
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30757,
+      "original_source": 31330,
+      "original_file_offset": 6754,
+      "original_value": 255,
+      "earlier_target_value": 156,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30757,
+        "value": 156,
+        "kind": "instruction",
+        "HL": 30757,
+        "DE": 30184,
+        "BC": 2471
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31330,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31330,
+        "DE": 30757,
+        "BC": 1898
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30757,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31330,
+        "DE": 30757,
+        "BC": 1898
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31330,
+        "value": 119,
+        "kind": "instruction",
+        "HL": 31903,
+        "DE": 31330,
+        "BC": 1325
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30767,
+      "original_source": 31340,
+      "original_file_offset": 6764,
+      "original_value": 255,
+      "earlier_target_value": 65,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30767,
+        "value": 65,
+        "kind": "instruction",
+        "HL": 30767,
+        "DE": 30194,
+        "BC": 2461
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31340,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31340,
+        "DE": 30767,
+        "BC": 1888
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30767,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31340,
+        "DE": 30767,
+        "BC": 1888
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31340,
+        "value": 54,
+        "kind": "instruction",
+        "HL": 31913,
+        "DE": 31340,
+        "BC": 1315
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30777,
+      "original_source": 31350,
+      "original_file_offset": 6774,
+      "original_value": 255,
+      "earlier_target_value": 201,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30777,
+        "value": 201,
+        "kind": "instruction",
+        "HL": 30777,
+        "DE": 30204,
+        "BC": 2451
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31350,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31350,
+        "DE": 30777,
+        "BC": 1878
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30777,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31350,
+        "DE": 30777,
+        "BC": 1878
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31350,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31923,
+        "DE": 31350,
+        "BC": 1305
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30787,
+      "original_source": 31360,
+      "original_file_offset": 6784,
+      "original_value": 255,
+      "earlier_target_value": 58,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30787,
+        "value": 58,
+        "kind": "instruction",
+        "HL": 30787,
+        "DE": 30214,
+        "BC": 2441
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31360,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31360,
+        "DE": 30787,
+        "BC": 1868
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30787,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31360,
+        "DE": 30787,
+        "BC": 1868
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31360,
+        "value": 13,
+        "kind": "instruction",
+        "HL": 31933,
+        "DE": 31360,
+        "BC": 1295
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30797,
+      "original_source": 31370,
+      "original_file_offset": 6794,
+      "original_value": 255,
+      "earlier_target_value": 236,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30797,
+        "value": 236,
+        "kind": "instruction",
+        "HL": 30797,
+        "DE": 30224,
+        "BC": 2431
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31370,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31370,
+        "DE": 30797,
+        "BC": 1858
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30797,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31370,
+        "DE": 30797,
+        "BC": 1858
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31370,
+        "value": 181,
+        "kind": "instruction",
+        "HL": 31943,
+        "DE": 31370,
+        "BC": 1285
+      },
+      "marker_target_reads_after_write": 0
+    },
+    {
+      "target": 30807,
+      "original_source": 31380,
+      "original_file_offset": 6804,
+      "original_value": 255,
+      "earlier_target_value": 200,
+      "target_read_before_marker_write": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 30807,
+        "value": 200,
+        "kind": "instruction",
+        "HL": 30807,
+        "DE": 30234,
+        "BC": 2421
+      },
+      "marker_source_read": {
+        "operation": "read",
+        "PC": 16906,
+        "address": 31380,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31380,
+        "DE": 30807,
+        "BC": 1848
+      },
+      "marker_target_write": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 30807,
+        "value": 255,
+        "kind": "instruction",
+        "HL": 31380,
+        "DE": 30807,
+        "BC": 1848
+      },
+      "source_address_overwritten_later": {
+        "operation": "write",
+        "PC": 16906,
+        "address": 31380,
+        "value": 124,
+        "kind": "instruction",
+        "HL": 31953,
+        "DE": 31380,
+        "BC": 1275
+      },
+      "marker_target_reads_after_write": 0
+    }
+  ],
+  "kernel_entry": {
+    "HL": 25149,
+    "DE": 24576,
+    "BC": 8079
+  },
+  "kernel_exit": {
+    "HL": 33228,
+    "DE": 32655,
+    "BC": 0
+  },
+  "kernel_LDIR_iterations": 8079,
+  "observed_addresses": 32,
+  "observer_positive_read_control_PC": 25204,
+  "observer_positive_read_controls": 32,
+  "CPU_only_memory_observation": true,
+  "diagnostic_and_host_loader_accesses_excluded": true,
+  "marker_target_reads_after_own_write": 0,
+  "accepted_interrupts": 0,
+  "complete_flight_frames": 1,
+  "stop_PC": 43102,
+  "earlier_target_bytes_not_interpreted_as_relocated_marker_values": true,
+  "old_source_addresses_not_interpreted_as_permanent_marker_storage": true,
+  "trdos_substituted": true,
+  "hardware_boot_verified": false,
+  "code_sources_unchanged": true,
+  "global_low_byte_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

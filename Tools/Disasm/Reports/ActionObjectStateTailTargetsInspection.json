@@ -1,0 +1,2604 @@
+{
+  "passed": true,
+  "method": "all_byte_state_targets_and_original_dispatch_suffix",
+  "source_script_sha256": "01b94ba18836a94fa4cee1a3caa5f34c4365c08a3cebc9f47a1d99484f10cca4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "unresolved_ranges_sha256": "9a9a7498187dc811bb14242bcd2c4ddc5e2aea5a55868cd7517a06be5a1e81e2",
+  "cases": [
+    {
+      "StateCode": 0,
+      "wrapped_index": 0,
+      "pointer_address": 61264,
+      "target": 63103,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 1,
+      "wrapped_index": 2,
+      "pointer_address": 61266,
+      "target": 61630,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 2,
+      "wrapped_index": 4,
+      "pointer_address": 61268,
+      "target": 61752,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 3,
+      "wrapped_index": 6,
+      "pointer_address": 61270,
+      "target": 61569,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 4,
+      "wrapped_index": 8,
+      "pointer_address": 61272,
+      "target": 63147,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 5,
+      "wrapped_index": 10,
+      "pointer_address": 61274,
+      "target": 62089,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 6,
+      "wrapped_index": 12,
+      "pointer_address": 61276,
+      "target": 63212,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 7,
+      "wrapped_index": 14,
+      "pointer_address": 61278,
+      "target": 63082,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 8,
+      "wrapped_index": 16,
+      "pointer_address": 61280,
+      "target": 62847,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 9,
+      "wrapped_index": 18,
+      "pointer_address": 61282,
+      "target": 62750,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 10,
+      "wrapped_index": 20,
+      "pointer_address": 61284,
+      "target": 62620,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 11,
+      "wrapped_index": 22,
+      "pointer_address": 61286,
+      "target": 62448,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 12,
+      "wrapped_index": 24,
+      "pointer_address": 61288,
+      "target": 62294,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 13,
+      "wrapped_index": 26,
+      "pointer_address": 61290,
+      "target": 61514,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 14,
+      "wrapped_index": 28,
+      "pointer_address": 61292,
+      "target": 61449,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 15,
+      "wrapped_index": 30,
+      "pointer_address": 61294,
+      "target": 61564,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 16,
+      "wrapped_index": 32,
+      "pointer_address": 61296,
+      "target": 62408,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 17,
+      "wrapped_index": 34,
+      "pointer_address": 61298,
+      "target": 62369,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 18,
+      "wrapped_index": 36,
+      "pointer_address": 61300,
+      "target": 63165,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 19,
+      "wrapped_index": 38,
+      "pointer_address": 61302,
+      "target": 61365,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 20,
+      "wrapped_index": 40,
+      "pointer_address": 61304,
+      "target": 61309,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 21,
+      "wrapped_index": 42,
+      "pointer_address": 61306,
+      "target": 61338,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 22,
+      "wrapped_index": 44,
+      "pointer_address": 61308,
+      "target": 56777,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 23,
+      "wrapped_index": 46,
+      "pointer_address": 61310,
+      "target": 1918,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 24,
+      "wrapped_index": 48,
+      "pointer_address": 61312,
+      "target": 710,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 25,
+      "wrapped_index": 50,
+      "pointer_address": 61314,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 26,
+      "wrapped_index": 52,
+      "pointer_address": 61316,
+      "target": 56583,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 27,
+      "wrapped_index": 54,
+      "pointer_address": 61318,
+      "target": 6014,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 28,
+      "wrapped_index": 56,
+      "pointer_address": 61320,
+      "target": 56637,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 29,
+      "wrapped_index": 58,
+      "pointer_address": 61322,
+      "target": 6007,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 30,
+      "wrapped_index": 60,
+      "pointer_address": 61324,
+      "target": 63682,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 31,
+      "wrapped_index": 62,
+      "pointer_address": 61326,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 32,
+      "wrapped_index": 64,
+      "pointer_address": 61328,
+      "target": 2614,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 33,
+      "wrapped_index": 66,
+      "pointer_address": 61330,
+      "target": 56597,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 34,
+      "wrapped_index": 68,
+      "pointer_address": 61332,
+      "target": 5942,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 35,
+      "wrapped_index": 70,
+      "pointer_address": 61334,
+      "target": 49950,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 36,
+      "wrapped_index": 72,
+      "pointer_address": 61336,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 37,
+      "wrapped_index": 74,
+      "pointer_address": 61338,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 38,
+      "wrapped_index": 76,
+      "pointer_address": 61340,
+      "target": 54791,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 39,
+      "wrapped_index": 78,
+      "pointer_address": 61342,
+      "target": 56578,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 40,
+      "wrapped_index": 80,
+      "pointer_address": 61344,
+      "target": 1911,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 41,
+      "wrapped_index": 82,
+      "pointer_address": 61346,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 42,
+      "wrapped_index": 84,
+      "pointer_address": 61348,
+      "target": 15639,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 43,
+      "wrapped_index": 86,
+      "pointer_address": 61350,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 44,
+      "wrapped_index": 88,
+      "pointer_address": 61352,
+      "target": 49687,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 45,
+      "wrapped_index": 90,
+      "pointer_address": 61354,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 46,
+      "wrapped_index": 92,
+      "pointer_address": 61356,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 47,
+      "wrapped_index": 94,
+      "pointer_address": 61358,
+      "target": 56598,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 48,
+      "wrapped_index": 96,
+      "pointer_address": 61360,
+      "target": 2679,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 49,
+      "wrapped_index": 98,
+      "pointer_address": 61362,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 50,
+      "wrapped_index": 100,
+      "pointer_address": 61364,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 51,
+      "wrapped_index": 102,
+      "pointer_address": 61366,
+      "target": 4734,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 52,
+      "wrapped_index": 104,
+      "pointer_address": 61368,
+      "target": 2302,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 53,
+      "wrapped_index": 106,
+      "pointer_address": 61370,
+      "target": 14896,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 54,
+      "wrapped_index": 108,
+      "pointer_address": 61372,
+      "target": 4414,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 55,
+      "wrapped_index": 110,
+      "pointer_address": 61374,
+      "target": 12815,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 56,
+      "wrapped_index": 112,
+      "pointer_address": 61376,
+      "target": 61373,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 57,
+      "wrapped_index": 114,
+      "pointer_address": 61378,
+      "target": 2864,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 58,
+      "wrapped_index": 116,
+      "pointer_address": 61380,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 59,
+      "wrapped_index": 118,
+      "pointer_address": 61382,
+      "target": 65060,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 60,
+      "wrapped_index": 120,
+      "pointer_address": 61384,
+      "target": 12303,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 61,
+      "wrapped_index": 122,
+      "pointer_address": 61386,
+      "target": 15364,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 62,
+      "wrapped_index": 124,
+      "pointer_address": 61388,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 63,
+      "wrapped_index": 126,
+      "pointer_address": 61390,
+      "target": 56612,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 64,
+      "wrapped_index": 128,
+      "pointer_address": 61392,
+      "target": 382,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 65,
+      "wrapped_index": 130,
+      "pointer_address": 61394,
+      "target": 62135,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 66,
+      "wrapped_index": 132,
+      "pointer_address": 61396,
+      "target": 61399,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 67,
+      "wrapped_index": 134,
+      "pointer_address": 61398,
+      "target": 20271,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 68,
+      "wrapped_index": 136,
+      "pointer_address": 61400,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 69,
+      "wrapped_index": 138,
+      "pointer_address": 61402,
+      "target": 46851,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 70,
+      "wrapped_index": 140,
+      "pointer_address": 61404,
+      "target": 57586,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 71,
+      "wrapped_index": 142,
+      "pointer_address": 61406,
+      "target": 12271,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 72,
+      "wrapped_index": 144,
+      "pointer_address": 61408,
+      "target": 56647,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 73,
+      "wrapped_index": 146,
+      "pointer_address": 61410,
+      "target": 1406,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 74,
+      "wrapped_index": 148,
+      "pointer_address": 61412,
+      "target": 62135,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 75,
+      "wrapped_index": 150,
+      "pointer_address": 61414,
+      "target": 61417,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 76,
+      "wrapped_index": 152,
+      "pointer_address": 61416,
+      "target": 47151,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 77,
+      "wrapped_index": 154,
+      "pointer_address": 61418,
+      "target": 304,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 78,
+      "wrapped_index": 156,
+      "pointer_address": 61420,
+      "target": 47480,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 79,
+      "wrapped_index": 158,
+      "pointer_address": 61422,
+      "target": 304,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 80,
+      "wrapped_index": 160,
+      "pointer_address": 61424,
+      "target": 65145,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 81,
+      "wrapped_index": 162,
+      "pointer_address": 61426,
+      "target": 53780,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 82,
+      "wrapped_index": 164,
+      "pointer_address": 61428,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 83,
+      "wrapped_index": 166,
+      "pointer_address": 61430,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 84,
+      "wrapped_index": 168,
+      "pointer_address": 61432,
+      "target": 56598,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 85,
+      "wrapped_index": 170,
+      "pointer_address": 61434,
+      "target": 2679,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 86,
+      "wrapped_index": 172,
+      "pointer_address": 61436,
+      "target": 14045,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 87,
+      "wrapped_index": 174,
+      "pointer_address": 61438,
+      "target": 36,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 88,
+      "wrapped_index": 176,
+      "pointer_address": 61440,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 89,
+      "wrapped_index": 178,
+      "pointer_address": 61442,
+      "target": 52720,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 90,
+      "wrapped_index": 180,
+      "pointer_address": 61444,
+      "target": 25823,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 91,
+      "wrapped_index": 182,
+      "pointer_address": 61446,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 92,
+      "wrapped_index": 184,
+      "pointer_address": 61448,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 93,
+      "wrapped_index": 186,
+      "pointer_address": 61450,
+      "target": 2942,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 94,
+      "wrapped_index": 188,
+      "pointer_address": 61452,
+      "target": 42957,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 95,
+      "wrapped_index": 190,
+      "pointer_address": 61454,
+      "target": 11494,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 96,
+      "wrapped_index": 192,
+      "pointer_address": 61456,
+      "target": 65150,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 97,
+      "wrapped_index": 194,
+      "pointer_address": 61458,
+      "target": 10368,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 98,
+      "wrapped_index": 196,
+      "pointer_address": 61460,
+      "target": 32238,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 99,
+      "wrapped_index": 198,
+      "pointer_address": 61462,
+      "target": 4550,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 100,
+      "wrapped_index": 200,
+      "pointer_address": 61464,
+      "target": 20079,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 101,
+      "wrapped_index": 202,
+      "pointer_address": 61466,
+      "target": 4822,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 102,
+      "wrapped_index": 204,
+      "pointer_address": 61468,
+      "target": 31087,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 103,
+      "wrapped_index": 206,
+      "pointer_address": 61470,
+      "target": 5118,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 104,
+      "wrapped_index": 208,
+      "pointer_address": 61472,
+      "target": 57632,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 105,
+      "wrapped_index": 210,
+      "pointer_address": 61474,
+      "target": 64997,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 106,
+      "wrapped_index": 212,
+      "pointer_address": 61476,
+      "target": 52705,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 107,
+      "wrapped_index": 214,
+      "pointer_address": 61478,
+      "target": 60137,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 108,
+      "wrapped_index": 216,
+      "pointer_address": 61480,
+      "target": 510,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 109,
+      "wrapped_index": 218,
+      "pointer_address": 61482,
+      "target": 26066,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 110,
+      "wrapped_index": 220,
+      "pointer_address": 61484,
+      "target": 65011,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 111,
+      "wrapped_index": 222,
+      "pointer_address": 61486,
+      "target": 6347,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 112,
+      "wrapped_index": 224,
+      "pointer_address": 61488,
+      "target": 52582,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 113,
+      "wrapped_index": 226,
+      "pointer_address": 61490,
+      "target": 61501,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 114,
+      "wrapped_index": 228,
+      "pointer_address": 61492,
+      "target": 970,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 115,
+      "wrapped_index": 230,
+      "pointer_address": 61494,
+      "target": 52720,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 116,
+      "wrapped_index": 232,
+      "pointer_address": 61496,
+      "target": 59945,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 117,
+      "wrapped_index": 234,
+      "pointer_address": 61498,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 118,
+      "wrapped_index": 236,
+      "pointer_address": 61500,
+      "target": 65008,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 119,
+      "wrapped_index": 238,
+      "pointer_address": 61502,
+      "target": 310,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 120,
+      "wrapped_index": 240,
+      "pointer_address": 61504,
+      "target": 64896,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 121,
+      "wrapped_index": 242,
+      "pointer_address": 61506,
+      "target": 54,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 122,
+      "wrapped_index": 244,
+      "pointer_address": 61508,
+      "target": 64768,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 123,
+      "wrapped_index": 246,
+      "pointer_address": 61510,
+      "target": 6198,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 124,
+      "wrapped_index": 248,
+      "pointer_address": 61512,
+      "target": 51711,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 125,
+      "wrapped_index": 250,
+      "pointer_address": 61514,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 126,
+      "wrapped_index": 252,
+      "pointer_address": 61516,
+      "target": 52512,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 127,
+      "wrapped_index": 254,
+      "pointer_address": 61518,
+      "target": 59038,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 128,
+      "wrapped_index": 0,
+      "pointer_address": 61264,
+      "target": 63103,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 129,
+      "wrapped_index": 2,
+      "pointer_address": 61266,
+      "target": 61630,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 130,
+      "wrapped_index": 4,
+      "pointer_address": 61268,
+      "target": 61752,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 131,
+      "wrapped_index": 6,
+      "pointer_address": 61270,
+      "target": 61569,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 132,
+      "wrapped_index": 8,
+      "pointer_address": 61272,
+      "target": 63147,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 133,
+      "wrapped_index": 10,
+      "pointer_address": 61274,
+      "target": 62089,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 134,
+      "wrapped_index": 12,
+      "pointer_address": 61276,
+      "target": 63212,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 135,
+      "wrapped_index": 14,
+      "pointer_address": 61278,
+      "target": 63082,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 136,
+      "wrapped_index": 16,
+      "pointer_address": 61280,
+      "target": 62847,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 137,
+      "wrapped_index": 18,
+      "pointer_address": 61282,
+      "target": 62750,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 138,
+      "wrapped_index": 20,
+      "pointer_address": 61284,
+      "target": 62620,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 139,
+      "wrapped_index": 22,
+      "pointer_address": 61286,
+      "target": 62448,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 140,
+      "wrapped_index": 24,
+      "pointer_address": 61288,
+      "target": 62294,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 141,
+      "wrapped_index": 26,
+      "pointer_address": 61290,
+      "target": 61514,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 142,
+      "wrapped_index": 28,
+      "pointer_address": 61292,
+      "target": 61449,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 143,
+      "wrapped_index": 30,
+      "pointer_address": 61294,
+      "target": 61564,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 144,
+      "wrapped_index": 32,
+      "pointer_address": 61296,
+      "target": 62408,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 145,
+      "wrapped_index": 34,
+      "pointer_address": 61298,
+      "target": 62369,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 146,
+      "wrapped_index": 36,
+      "pointer_address": 61300,
+      "target": 63165,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 147,
+      "wrapped_index": 38,
+      "pointer_address": 61302,
+      "target": 61365,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 148,
+      "wrapped_index": 40,
+      "pointer_address": 61304,
+      "target": 61309,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 149,
+      "wrapped_index": 42,
+      "pointer_address": 61306,
+      "target": 61338,
+      "outside_22_records": false,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 150,
+      "wrapped_index": 44,
+      "pointer_address": 61308,
+      "target": 56777,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 151,
+      "wrapped_index": 46,
+      "pointer_address": 61310,
+      "target": 1918,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 152,
+      "wrapped_index": 48,
+      "pointer_address": 61312,
+      "target": 710,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 153,
+      "wrapped_index": 50,
+      "pointer_address": 61314,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 154,
+      "wrapped_index": 52,
+      "pointer_address": 61316,
+      "target": 56583,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 155,
+      "wrapped_index": 54,
+      "pointer_address": 61318,
+      "target": 6014,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 156,
+      "wrapped_index": 56,
+      "pointer_address": 61320,
+      "target": 56637,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 157,
+      "wrapped_index": 58,
+      "pointer_address": 61322,
+      "target": 6007,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 158,
+      "wrapped_index": 60,
+      "pointer_address": 61324,
+      "target": 63682,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 159,
+      "wrapped_index": 62,
+      "pointer_address": 61326,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 160,
+      "wrapped_index": 64,
+      "pointer_address": 61328,
+      "target": 2614,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 161,
+      "wrapped_index": 66,
+      "pointer_address": 61330,
+      "target": 56597,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 162,
+      "wrapped_index": 68,
+      "pointer_address": 61332,
+      "target": 5942,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 163,
+      "wrapped_index": 70,
+      "pointer_address": 61334,
+      "target": 49950,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 164,
+      "wrapped_index": 72,
+      "pointer_address": 61336,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 165,
+      "wrapped_index": 74,
+      "pointer_address": 61338,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 166,
+      "wrapped_index": 76,
+      "pointer_address": 61340,
+      "target": 54791,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 167,
+      "wrapped_index": 78,
+      "pointer_address": 61342,
+      "target": 56578,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 168,
+      "wrapped_index": 80,
+      "pointer_address": 61344,
+      "target": 1911,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 169,
+      "wrapped_index": 82,
+      "pointer_address": 61346,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 170,
+      "wrapped_index": 84,
+      "pointer_address": 61348,
+      "target": 15639,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 171,
+      "wrapped_index": 86,
+      "pointer_address": 61350,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 172,
+      "wrapped_index": 88,
+      "pointer_address": 61352,
+      "target": 49687,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 173,
+      "wrapped_index": 90,
+      "pointer_address": 61354,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 174,
+      "wrapped_index": 92,
+      "pointer_address": 61356,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 175,
+      "wrapped_index": 94,
+      "pointer_address": 61358,
+      "target": 56598,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 176,
+      "wrapped_index": 96,
+      "pointer_address": 61360,
+      "target": 2679,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 177,
+      "wrapped_index": 98,
+      "pointer_address": 61362,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 178,
+      "wrapped_index": 100,
+      "pointer_address": 61364,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 179,
+      "wrapped_index": 102,
+      "pointer_address": 61366,
+      "target": 4734,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 180,
+      "wrapped_index": 104,
+      "pointer_address": 61368,
+      "target": 2302,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 181,
+      "wrapped_index": 106,
+      "pointer_address": 61370,
+      "target": 14896,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 182,
+      "wrapped_index": 108,
+      "pointer_address": 61372,
+      "target": 4414,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 183,
+      "wrapped_index": 110,
+      "pointer_address": 61374,
+      "target": 12815,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 184,
+      "wrapped_index": 112,
+      "pointer_address": 61376,
+      "target": 61373,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 185,
+      "wrapped_index": 114,
+      "pointer_address": 61378,
+      "target": 2864,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 186,
+      "wrapped_index": 116,
+      "pointer_address": 61380,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 187,
+      "wrapped_index": 118,
+      "pointer_address": 61382,
+      "target": 65060,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 188,
+      "wrapped_index": 120,
+      "pointer_address": 61384,
+      "target": 12303,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 189,
+      "wrapped_index": 122,
+      "pointer_address": 61386,
+      "target": 15364,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 190,
+      "wrapped_index": 124,
+      "pointer_address": 61388,
+      "target": 30685,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 191,
+      "wrapped_index": 126,
+      "pointer_address": 61390,
+      "target": 56612,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 192,
+      "wrapped_index": 128,
+      "pointer_address": 61392,
+      "target": 382,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 193,
+      "wrapped_index": 130,
+      "pointer_address": 61394,
+      "target": 62135,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 194,
+      "wrapped_index": 132,
+      "pointer_address": 61396,
+      "target": 61399,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 195,
+      "wrapped_index": 134,
+      "pointer_address": 61398,
+      "target": 20271,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 196,
+      "wrapped_index": 136,
+      "pointer_address": 61400,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 197,
+      "wrapped_index": 138,
+      "pointer_address": 61402,
+      "target": 46851,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 198,
+      "wrapped_index": 140,
+      "pointer_address": 61404,
+      "target": 57586,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 199,
+      "wrapped_index": 142,
+      "pointer_address": 61406,
+      "target": 12271,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 200,
+      "wrapped_index": 144,
+      "pointer_address": 61408,
+      "target": 56647,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 201,
+      "wrapped_index": 146,
+      "pointer_address": 61410,
+      "target": 1406,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 202,
+      "wrapped_index": 148,
+      "pointer_address": 61412,
+      "target": 62135,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 203,
+      "wrapped_index": 150,
+      "pointer_address": 61414,
+      "target": 61417,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 204,
+      "wrapped_index": 152,
+      "pointer_address": 61416,
+      "target": 47151,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 205,
+      "wrapped_index": 154,
+      "pointer_address": 61418,
+      "target": 304,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 206,
+      "wrapped_index": 156,
+      "pointer_address": 61420,
+      "target": 47480,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 207,
+      "wrapped_index": 158,
+      "pointer_address": 61422,
+      "target": 304,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 208,
+      "wrapped_index": 160,
+      "pointer_address": 61424,
+      "target": 65145,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 209,
+      "wrapped_index": 162,
+      "pointer_address": 61426,
+      "target": 53780,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 210,
+      "wrapped_index": 164,
+      "pointer_address": 61428,
+      "target": 61688,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 211,
+      "wrapped_index": 166,
+      "pointer_address": 61430,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 212,
+      "wrapped_index": 168,
+      "pointer_address": 61432,
+      "target": 56598,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 213,
+      "wrapped_index": 170,
+      "pointer_address": 61434,
+      "target": 2679,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 214,
+      "wrapped_index": 172,
+      "pointer_address": 61436,
+      "target": 14045,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 215,
+      "wrapped_index": 174,
+      "pointer_address": 61438,
+      "target": 36,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 216,
+      "wrapped_index": 176,
+      "pointer_address": 61440,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 217,
+      "wrapped_index": 178,
+      "pointer_address": 61442,
+      "target": 52720,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 218,
+      "wrapped_index": 180,
+      "pointer_address": 61444,
+      "target": 25823,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 219,
+      "wrapped_index": 182,
+      "pointer_address": 61446,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 220,
+      "wrapped_index": 184,
+      "pointer_address": 61448,
+      "target": 56816,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 221,
+      "wrapped_index": 186,
+      "pointer_address": 61450,
+      "target": 2942,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 222,
+      "wrapped_index": 188,
+      "pointer_address": 61452,
+      "target": 42957,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 223,
+      "wrapped_index": 190,
+      "pointer_address": 61454,
+      "target": 11494,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 224,
+      "wrapped_index": 192,
+      "pointer_address": 61456,
+      "target": 65150,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 225,
+      "wrapped_index": 194,
+      "pointer_address": 61458,
+      "target": 10368,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 226,
+      "wrapped_index": 196,
+      "pointer_address": 61460,
+      "target": 32238,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 227,
+      "wrapped_index": 198,
+      "pointer_address": 61462,
+      "target": 4550,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 228,
+      "wrapped_index": 200,
+      "pointer_address": 61464,
+      "target": 20079,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 229,
+      "wrapped_index": 202,
+      "pointer_address": 61466,
+      "target": 4822,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 230,
+      "wrapped_index": 204,
+      "pointer_address": 61468,
+      "target": 31087,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 231,
+      "wrapped_index": 206,
+      "pointer_address": 61470,
+      "target": 5118,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 232,
+      "wrapped_index": 208,
+      "pointer_address": 61472,
+      "target": 57632,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 233,
+      "wrapped_index": 210,
+      "pointer_address": 61474,
+      "target": 64997,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 234,
+      "wrapped_index": 212,
+      "pointer_address": 61476,
+      "target": 52705,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 235,
+      "wrapped_index": 214,
+      "pointer_address": 61478,
+      "target": 60137,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 236,
+      "wrapped_index": 216,
+      "pointer_address": 61480,
+      "target": 510,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 237,
+      "wrapped_index": 218,
+      "pointer_address": 61482,
+      "target": 26066,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 238,
+      "wrapped_index": 220,
+      "pointer_address": 61484,
+      "target": 65011,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 239,
+      "wrapped_index": 222,
+      "pointer_address": 61486,
+      "target": 6347,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 240,
+      "wrapped_index": 224,
+      "pointer_address": 61488,
+      "target": 52582,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 241,
+      "wrapped_index": 226,
+      "pointer_address": 61490,
+      "target": 61501,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 242,
+      "wrapped_index": 228,
+      "pointer_address": 61492,
+      "target": 970,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 243,
+      "wrapped_index": 230,
+      "pointer_address": 61494,
+      "target": 52720,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 244,
+      "wrapped_index": 232,
+      "pointer_address": 61496,
+      "target": 59945,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 245,
+      "wrapped_index": 234,
+      "pointer_address": 61498,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 246,
+      "wrapped_index": 236,
+      "pointer_address": 61500,
+      "target": 65008,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 247,
+      "wrapped_index": 238,
+      "pointer_address": 61502,
+      "target": 310,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 248,
+      "wrapped_index": 240,
+      "pointer_address": 61504,
+      "target": 64896,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 249,
+      "wrapped_index": 242,
+      "pointer_address": 61506,
+      "target": 54,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 250,
+      "wrapped_index": 244,
+      "pointer_address": 61508,
+      "target": 64768,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 251,
+      "wrapped_index": 246,
+      "pointer_address": 61510,
+      "target": 6198,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 252,
+      "wrapped_index": 248,
+      "pointer_address": 61512,
+      "target": 51711,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 253,
+      "wrapped_index": 250,
+      "pointer_address": 61514,
+      "target": 32477,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 254,
+      "wrapped_index": 252,
+      "pointer_address": 61516,
+      "target": 52512,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    },
+    {
+      "StateCode": 255,
+      "wrapped_index": 254,
+      "pointer_address": 61518,
+      "target": 59038,
+      "outside_22_records": true,
+      "CPU_steps": 15
+    }
+  ],
+  "CPU_cases": 256,
+  "tail_target_cases": 26,
+  "tail_targets": [
+    {
+      "StateCode": 30,
+      "wrapped_index": 60,
+      "pointer_address": 61324,
+      "target": 63682,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61324,
+          "operation": "JP NZ,#F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 49,
+      "wrapped_index": 98,
+      "pointer_address": 61362,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61362,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 59,
+      "wrapped_index": 118,
+      "pointer_address": 61382,
+      "target": 65060,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61380,
+          "operation": "LD A,(IX+#24)"
+        },
+        {
+          "PC": 61383,
+          "operation": "CP #0F"
+        }
+      ],
+      "unresolved_resource_paths": [],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 80,
+      "wrapped_index": 160,
+      "pointer_address": 61424,
+      "target": 65145,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61424,
+          "operation": "LD A,C"
+        },
+        {
+          "PC": 61425,
+          "operation": "CP #14"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 88,
+      "wrapped_index": 176,
+      "pointer_address": 61440,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61440,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 91,
+      "wrapped_index": 182,
+      "pointer_address": 61446,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61446,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 96,
+      "wrapped_index": 192,
+      "pointer_address": 61456,
+      "target": 65150,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61456,
+          "operation": "LD A,(HL)"
+        },
+        {
+          "PC": 61457,
+          "operation": "CP #80"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 105,
+      "wrapped_index": 210,
+      "pointer_address": 61474,
+      "target": 64997,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61474,
+          "operation": "PUSH HL"
+        },
+        {
+          "PC": 61475,
+          "operation": "POP IY"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 110,
+      "wrapped_index": 220,
+      "pointer_address": 61484,
+      "target": 65011,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61482,
+          "operation": "JP NC,#F365"
+        },
+        {
+          "PC": 61485,
+          "operation": "BIT 4,(IY+#18)"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 117,
+      "wrapped_index": 234,
+      "pointer_address": 61498,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61498,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 118,
+      "wrapped_index": 236,
+      "pointer_address": 61500,
+      "target": 65008,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61498,
+          "operation": "JP #F0F8"
+        },
+        {
+          "PC": 61501,
+          "operation": "LD (IY+#01),#80"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 120,
+      "wrapped_index": 240,
+      "pointer_address": 61504,
+      "target": 64896,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61501,
+          "operation": "LD (IY+#01),#80"
+        },
+        {
+          "PC": 61505,
+          "operation": "LD (IY+#00),#00"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 122,
+      "wrapped_index": 244,
+      "pointer_address": 61508,
+      "target": 64768,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61505,
+          "operation": "LD (IY+#00),#00"
+        },
+        {
+          "PC": 61509,
+          "operation": "LD (IY+#18),#FF"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 158,
+      "wrapped_index": 60,
+      "pointer_address": 61324,
+      "target": 63682,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61324,
+          "operation": "JP NZ,#F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 177,
+      "wrapped_index": 98,
+      "pointer_address": 61362,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61362,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 187,
+      "wrapped_index": 118,
+      "pointer_address": 61382,
+      "target": 65060,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61380,
+          "operation": "LD A,(IX+#24)"
+        },
+        {
+          "PC": 61383,
+          "operation": "CP #0F"
+        }
+      ],
+      "unresolved_resource_paths": [],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 208,
+      "wrapped_index": 160,
+      "pointer_address": 61424,
+      "target": 65145,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61424,
+          "operation": "LD A,C"
+        },
+        {
+          "PC": 61425,
+          "operation": "CP #14"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 216,
+      "wrapped_index": 176,
+      "pointer_address": 61440,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61440,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 219,
+      "wrapped_index": 182,
+      "pointer_address": 61446,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61446,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 224,
+      "wrapped_index": 192,
+      "pointer_address": 61456,
+      "target": 65150,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61456,
+          "operation": "LD A,(HL)"
+        },
+        {
+          "PC": 61457,
+          "operation": "CP #80"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 233,
+      "wrapped_index": 210,
+      "pointer_address": 61474,
+      "target": 64997,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61474,
+          "operation": "PUSH HL"
+        },
+        {
+          "PC": 61475,
+          "operation": "POP IY"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 238,
+      "wrapped_index": 220,
+      "pointer_address": 61484,
+      "target": 65011,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61482,
+          "operation": "JP NC,#F365"
+        },
+        {
+          "PC": 61485,
+          "operation": "BIT 4,(IY+#18)"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 245,
+      "wrapped_index": 234,
+      "pointer_address": 61498,
+      "target": 63683,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61498,
+          "operation": "JP #F0F8"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9866_9A21.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 246,
+      "wrapped_index": 236,
+      "pointer_address": 61500,
+      "target": 65008,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61498,
+          "operation": "JP #F0F8"
+        },
+        {
+          "PC": 61501,
+          "operation": "LD (IY+#01),#80"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 248,
+      "wrapped_index": 240,
+      "pointer_address": 61504,
+      "target": 64896,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61501,
+          "operation": "LD (IY+#01),#80"
+        },
+        {
+          "PC": 61505,
+          "operation": "LD (IY+#00),#00"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin"
+      ],
+      "original_target_byte": 0
+    },
+    {
+      "StateCode": 250,
+      "wrapped_index": 244,
+      "pointer_address": 61508,
+      "target": 64768,
+      "outside_22_records": true,
+      "CPU_steps": 15,
+      "raw_pointer_instruction_owners": [
+        {
+          "PC": 61505,
+          "operation": "LD (IY+#00),#00"
+        },
+        {
+          "PC": 61509,
+          "operation": "LD (IY+#18),#FF"
+        }
+      ],
+      "unresolved_resource_paths": [
+        "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin"
+      ],
+      "original_target_byte": 0
+    }
+  ],
+  "original_instruction_positions_checked": 33,
+  "original_lookup_bytes_checked": 256,
+  "original_zero_tail_bytes_checked": 1946,
+  "exact_all_eight_banks_compared": true,
+  "exact_five_RAM_writes_compared": true,
+  "hardware_bus_write_order_proved": false,
+  "final_page": 16,
+  "StateCode_prepared": true,
+  "continuous_game_origin_of_invalid_states_proved": false,
+  "target_instruction_executed": false,
+  "new_handlers_or_tail_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

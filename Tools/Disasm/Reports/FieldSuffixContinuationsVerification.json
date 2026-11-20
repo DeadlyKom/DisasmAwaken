@@ -1,0 +1,452 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "checked_Text_instructions": 1325,
+  "continuations": [
+    {
+      "tail_jump": 49621,
+      "load_HL": 49618,
+      "target": 49624,
+      "target_name": "Text.ReadEquipmentQuantity.ReadDirect",
+      "path": "Source/Text/ReadEquipmentQuantity.asm"
+    },
+    {
+      "tail_jump": 49657,
+      "load_HL": 49654,
+      "target": 49660,
+      "target_name": "Text.ReadSecondQuantity.ReadDirect",
+      "path": "Source/Text/ReadSecondQuantity.asm"
+    },
+    {
+      "tail_jump": 49687,
+      "load_HL": 49684,
+      "target": 49690,
+      "target_name": "Text.ReadSelectedPrimaryFields.NoSuffix",
+      "path": "Source/Text/ReadSelectedPrimaryFields.asm"
+    },
+    {
+      "tail_jump": 49719,
+      "load_HL": 49716,
+      "target": 49722,
+      "target_name": "Text.ReadSelectedSecondaryFields.NoSuffix",
+      "path": "Source/Text/ReadSelectedSecondaryFields.asm"
+    },
+    {
+      "tail_jump": 49786,
+      "load_HL": 49783,
+      "target": 49789,
+      "target_name": "Text.ReadMarketField.ReadStock",
+      "path": "Source/Text/ReadMarketField.asm"
+    },
+    {
+      "tail_jump": 49820,
+      "load_HL": 49817,
+      "target": 49823,
+      "target_name": "Text.CheckEquipmentThreshold.ReadDirect",
+      "path": "Source/Text/CheckEquipmentThreshold.asm"
+    },
+    {
+      "tail_jump": 49864,
+      "load_HL": 49861,
+      "target": 49867,
+      "target_name": "Text.CheckSecondEntryThreshold.ReadDirect",
+      "path": "Source/Text/CheckSecondEntryThreshold.asm"
+    },
+    {
+      "tail_jump": 49891,
+      "load_HL": 49888,
+      "target": 49894,
+      "target_name": "Text.ReadBank4PrimaryFields.NoSuffix",
+      "path": "Source/Text/ReadBank4PrimaryFields.asm"
+    },
+    {
+      "tail_jump": 49917,
+      "load_HL": 49914,
+      "target": 49920,
+      "target_name": "Text.ReadBank4SecondaryFields.NoSuffix",
+      "path": "Source/Text/ReadBank4SecondaryFields.asm"
+    },
+    {
+      "tail_jump": 49943,
+      "load_HL": 49940,
+      "target": 49946,
+      "target_name": "Text.ReadCargoField.ReadFirstByte",
+      "path": "Source/Text/ReadCargoField.asm"
+    },
+    {
+      "tail_jump": 50063,
+      "load_HL": 50060,
+      "target": 50066,
+      "target_name": "Text.ReadCurrentKeyParams.NoSuffix",
+      "path": "Source/Text/ReadCurrentKeyParams.asm"
+    },
+    {
+      "tail_jump": 50085,
+      "load_HL": 50082,
+      "target": 50088,
+      "target_name": "Text.ReadOtherKeyParams.NoSuffix",
+      "path": "Source/Text/ReadOtherKeyParams.asm"
+    },
+    {
+      "tail_jump": 50107,
+      "load_HL": 50104,
+      "target": 50110,
+      "target_name": "Text.ReadCurrentKeyCodes.NoSuffix",
+      "path": "Source/Text/ReadCurrentKeyCodes.asm"
+    },
+    {
+      "tail_jump": 50129,
+      "load_HL": 50126,
+      "target": 50132,
+      "target_name": "Text.ReadOtherKeyCodes.NoSuffix",
+      "path": "Source/Text/ReadOtherKeyCodes.asm"
+    }
+  ],
+  "cases": [
+    {
+      "tail_jump": 49621,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49624,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49621,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49624,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49621,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49657,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49660,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49657,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49660,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49657,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49687,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49690,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49687,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49690,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49687,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49719,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49722,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49719,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49722,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49719,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49786,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49789,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49786,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49789,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49786,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49820,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49823,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49820,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49823,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49820,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49864,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49867,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49864,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49867,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49864,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49891,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49894,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49891,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49894,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49891,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49917,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49920,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49917,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49920,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49917,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49943,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 49946,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49943,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 49946,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 49943,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50063,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 50066,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50063,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 50066,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50063,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50085,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 50088,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50085,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 50088,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50085,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50107,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 50110,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50107,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 50110,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50107,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50129,
+      "text_hex": "3b",
+      "suffix": false,
+      "stopped_before": 50132,
+      "instructions": 13,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50129,
+      "text_hex": "323b",
+      "suffix": false,
+      "stopped_before": 50132,
+      "instructions": 35,
+      "original_return_word_preserved": true
+    },
+    {
+      "tail_jump": 50129,
+      "text_hex": "322e63",
+      "suffix": true,
+      "stopped_before": 51162,
+      "instructions": 42,
+      "original_return_word_preserved": true
+    }
+  ],
+  "prepared_cases": 42,
+  "caller_prefix_before_load_HL_executed": false,
+  "dispatch_or_continuation_body_executed": false,
+  "indirect_or_generated_callers_exhausted": false,
+  "CPU_executed": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

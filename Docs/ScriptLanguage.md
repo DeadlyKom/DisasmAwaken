@@ -87,13 +87,13 @@ CPU-стек при таком обработчике восстанавлива
 | #C944 | `+` | [Text.ApplyAddFieldOperation](../Source/Text/ApplyAddFieldOperation.asm) |
 | #C947 | `-` | [Text.ApplyRemoveFieldOperation](../Source/Text/ApplyRemoveFieldOperation.asm) |
 | #C94A | `=` | [Text.AssignValue](../Source/Text/AssignValue.asm) |
-| #C94D | `,` | [Text.Command2C](../Source/Text/Command2C.asm) |
+| #C94D | `,` | [Text.ContinueAfterComma](../Source/Text/ContinueAfterComma.asm) |
 | #C950 | `T` | [Text.RecomputeTonnage](../Source/Text/RecomputeTonnage.asm) |
 | #C953 | `M` | [Text.QueueTextAndStopAtLine](../Source/Text/QueueTextAndStopAtLine.asm) |
 | #C956 | `m` | [Text.QueueTextCommand](../Source/Text/QueueTextCommand.asm) |
 | #C959 | `^` | [Text.FinishScript](../Source/Text/FinishScript.asm) |
-| #C95C | `#` | [Text.Command23](../Source/Text/Command23.asm) |
-| #C95F | `W` | [Text.Command57](../Source/Text/Command57.asm) |
+| #C95C | `#` | [Text.ContinueAfterHash](../Source/Text/ContinueAfterHash.asm) |
+| #C95F | `W` | [Text.RequestFlightTransition](../Source/Text/RequestFlightTransition.asm) |
 | #C962 | `=` | [Text.CompareEqual](../Source/Text/CompareEqual.asm) |
 | #C965 | `*` | [Text.MultiplyWithChecks](../Source/Text/MultiplyWithChecks.asm) |
 | #C968 | `+` | [Text.AddSaturated](../Source/Text/AddSaturated.asm) |

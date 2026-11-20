@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "method": "original_z80_mission_slices_all_independent_cargo_requirement_byte_pairs",
+  "cases": 262144,
+  "profiles": [
+    {
+      "mode": "accept",
+      "cases": 65536,
+      "bit7_transitions": {
+        "0_to_0": 16384,
+        "0_to_1": 16384,
+        "1_to_0": 16384,
+        "1_to_1": 16384
+      }
+    },
+    {
+      "mode": "cancel_equal_high",
+      "cases": 65536,
+      "bit7_transitions": {
+        "0_to_0": 32768,
+        "0_to_1": 0,
+        "1_to_0": 24512,
+        "1_to_1": 8256
+      }
+    },
+    {
+      "mode": "cancel_greater_high",
+      "cases": 65536,
+      "bit7_transitions": {
+        "0_to_0": 16384,
+        "0_to_1": 16384,
+        "1_to_0": 16384,
+        "1_to_1": 16384
+      }
+    },
+    {
+      "mode": "cancel_lower_high",
+      "cases": 65536,
+      "bit7_transitions": {
+        "0_to_0": 32768,
+        "0_to_1": 0,
+        "1_to_0": 32768,
+        "1_to_1": 0
+      }
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_slices": [
+    {
+      "start": 28374,
+      "end_exclusive": 28436,
+      "slot": 4,
+      "file_offset": 4482,
+      "hex": "3aa399fe01ca5d6f2a5098ed5bbe98193a519865bcda346f3e0132a399af32a4992a5298ed5bbe98197d3252982a5098ed5bbe98197d3250983e0a325398"
+    },
+    {
+      "start": 28509,
+      "end_exclusive": 28531,
+      "slot": 4,
+      "file_offset": 4617,
+      "hex": "af32a3993a52986f3abe985fafed52daa56f7d325298"
+    }
+  ],
+  "active_code_reset_each_case": true,
+  "accept_used": 0,
+  "accept_capacity": 255,
+  "cancellation_high_profiles": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "quantity_values": 256,
+  "required_values": 256,
+  "checked_outputs": [
+    "QuantityAndMark",
+    "ActiveCode",
+    "CompletionCode",
+    "UsedTonnage",
+    "Capacity",
+    "Price",
+    "SP"
+  ],
+  "full_register_context_checked": false,
+  "all_memory_writes_checked": false,
+  "script_executed": false,
+  "drawers_executed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "all_full_game_entry_states_reachable_proved": false,
+  "cargo_bit7_gameplay_purpose_proved": false
+}

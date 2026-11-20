@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "cases": 66560,
+  "cases_by_path": {
+    "different_row": 63488,
+    "removed": 2048,
+    "missing_index": 1024
+  },
+  "own_M1": 17,
+  "full_M1": [
+    17,
+    59,
+    322
+  ],
+  "initial_R_values": 256,
+  "each_original_own_instruction_checked": true,
+  "whole_chain_each_step_R_without_IRQ": true,
+  "exact_all_RAM_writes_and_entire_512_byte_list_checked": true,
+  "all_registers_and_external_return_checked": true,
+  "matching_row_removal_and_missing_index_executed": true,
+  "synthetic_handler_and_list_never_executed": true,
+  "removal_scan_fixture_entries": 1,
+  "callbacks_stubbed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,0 +1,1405 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "b1fac2f9ba70070c598230f40dc3f0c7b4d820a18b8213b2891ead3b71a8eaee",
+  "original_Action_instructions_checked": 12040,
+  "CPU_cases": 1024,
+  "groups": [
+    {
+      "parent_state": 2,
+      "parent_class": 1,
+      "initial_R_cases": 256,
+      "outcomes": {
+        "spawn_called": 50,
+        "fallback": 50,
+        "state06": 156
+      },
+      "created_kind_amount_pairs": [
+        {
+          "kind": 0,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 0,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 18,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 19,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 20,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 21,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 22,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 23,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 24,
+          "amount": 2,
+          "occurrences": 1
+        },
+        {
+          "kind": 24,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 25,
+          "amount": 2,
+          "occurrences": 1
+        },
+        {
+          "kind": 25,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 26,
+          "amount": 2,
+          "occurrences": 1
+        },
+        {
+          "kind": 26,
+          "amount": 4,
+          "occurrences": 2
+        }
+      ],
+      "kind18_inputs": [
+        {
+          "initial_R": 19,
+          "parent_read_R": 21,
+          "creator_read_R": 50,
+          "amount": 4,
+          "parent_state_after": 15
+        }
+      ]
+    },
+    {
+      "parent_state": 2,
+      "parent_class": 8,
+      "initial_R_cases": 256,
+      "outcomes": {
+        "spawn_called": 50,
+        "fallback": 206
+      },
+      "created_kind_amount_pairs": [
+        {
+          "kind": 0,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 0,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 18,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 19,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 20,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 21,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 22,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 23,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 24,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 25,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 26,
+          "amount": 4,
+          "occurrences": 2
+        }
+      ],
+      "kind18_inputs": [
+        {
+          "initial_R": 16,
+          "parent_read_R": 18,
+          "creator_read_R": 50,
+          "amount": 4,
+          "parent_state_after": 2
+        }
+      ]
+    },
+    {
+      "parent_state": 16,
+      "parent_class": 1,
+      "initial_R_cases": 256,
+      "outcomes": {
+        "fallback": 40,
+        "spawn_called": 60,
+        "state06": 156
+      },
+      "created_kind_amount_pairs": [
+        {
+          "kind": 0,
+          "amount": 1,
+          "occurrences": 1
+        },
+        {
+          "kind": 0,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 7,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 18,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 18,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 19,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 19,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 20,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 20,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 21,
+          "amount": 6,
+          "occurrences": 1
+        },
+        {
+          "kind": 21,
+          "amount": 8,
+          "occurrences": 1
+        },
+        {
+          "kind": 22,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 22,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 23,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 23,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 24,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 24,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 25,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 25,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 26,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 26,
+          "amount": 8,
+          "occurrences": 2
+        }
+      ],
+      "kind18_inputs": [
+        {
+          "initial_R": 51,
+          "parent_read_R": 53,
+          "creator_read_R": 82,
+          "amount": 6,
+          "parent_state_after": 15
+        },
+        {
+          "initial_R": 83,
+          "parent_read_R": 85,
+          "creator_read_R": 114,
+          "amount": 8,
+          "parent_state_after": 15
+        }
+      ]
+    },
+    {
+      "parent_state": 16,
+      "parent_class": 8,
+      "initial_R_cases": 256,
+      "outcomes": {
+        "fallback": 40,
+        "spawn_called": 216
+      },
+      "created_kind_amount_pairs": [
+        {
+          "kind": 0,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 0,
+          "amount": 3,
+          "occurrences": 2
+        },
+        {
+          "kind": 0,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 0,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 1,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 1,
+          "amount": 3,
+          "occurrences": 2
+        },
+        {
+          "kind": 1,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 1,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 2,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 2,
+          "amount": 3,
+          "occurrences": 2
+        },
+        {
+          "kind": 2,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 2,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 3,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 3,
+          "amount": 3,
+          "occurrences": 2
+        },
+        {
+          "kind": 3,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 3,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 4,
+          "amount": 1,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 4,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 5,
+          "amount": 1,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 5,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 6,
+          "amount": 1,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 6,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 7,
+          "amount": 1,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 5,
+          "occurrences": 1
+        },
+        {
+          "kind": 7,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 8,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 8,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 8,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 8,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 9,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 9,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 9,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 9,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 10,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 10,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 10,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 10,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 11,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 11,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 11,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 11,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 12,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 12,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 12,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 12,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 13,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 13,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 13,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 13,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 14,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 14,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 14,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 14,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 15,
+          "amount": 1,
+          "occurrences": 2
+        },
+        {
+          "kind": 15,
+          "amount": 3,
+          "occurrences": 1
+        },
+        {
+          "kind": 15,
+          "amount": 5,
+          "occurrences": 2
+        },
+        {
+          "kind": 15,
+          "amount": 7,
+          "occurrences": 2
+        },
+        {
+          "kind": 16,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 16,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 16,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 16,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 17,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 17,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 17,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 17,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 18,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 18,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 18,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 18,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 19,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 19,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 19,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 19,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 20,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 20,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 20,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 20,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 21,
+          "amount": 2,
+          "occurrences": 2
+        },
+        {
+          "kind": 21,
+          "amount": 4,
+          "occurrences": 1
+        },
+        {
+          "kind": 21,
+          "amount": 6,
+          "occurrences": 2
+        },
+        {
+          "kind": 21,
+          "amount": 8,
+          "occurrences": 2
+        },
+        {
+          "kind": 22,
+          "amount": 2,
+          "occurrences": 4
+        },
+        {
+          "kind": 22,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 22,
+          "amount": 6,
+          "occurrences": 4
+        },
+        {
+          "kind": 22,
+          "amount": 8,
+          "occurrences": 4
+        },
+        {
+          "kind": 23,
+          "amount": 2,
+          "occurrences": 4
+        },
+        {
+          "kind": 23,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 23,
+          "amount": 6,
+          "occurrences": 4
+        },
+        {
+          "kind": 23,
+          "amount": 8,
+          "occurrences": 4
+        },
+        {
+          "kind": 24,
+          "amount": 2,
+          "occurrences": 4
+        },
+        {
+          "kind": 24,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 24,
+          "amount": 6,
+          "occurrences": 4
+        },
+        {
+          "kind": 24,
+          "amount": 8,
+          "occurrences": 4
+        },
+        {
+          "kind": 25,
+          "amount": 2,
+          "occurrences": 4
+        },
+        {
+          "kind": 25,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 25,
+          "amount": 6,
+          "occurrences": 4
+        },
+        {
+          "kind": 25,
+          "amount": 8,
+          "occurrences": 4
+        },
+        {
+          "kind": 26,
+          "amount": 2,
+          "occurrences": 4
+        },
+        {
+          "kind": 26,
+          "amount": 4,
+          "occurrences": 2
+        },
+        {
+          "kind": 26,
+          "amount": 6,
+          "occurrences": 4
+        },
+        {
+          "kind": 26,
+          "amount": 8,
+          "occurrences": 4
+        }
+      ],
+      "kind18_inputs": [
+        {
+          "initial_R": 48,
+          "parent_read_R": 50,
+          "creator_read_R": 82,
+          "amount": 6,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 80,
+          "parent_read_R": 82,
+          "creator_read_R": 114,
+          "amount": 8,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 108,
+          "parent_read_R": 110,
+          "creator_read_R": 18,
+          "amount": 2,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 140,
+          "parent_read_R": 142,
+          "creator_read_R": 178,
+          "amount": 4,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 172,
+          "parent_read_R": 174,
+          "creator_read_R": 210,
+          "amount": 6,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 204,
+          "parent_read_R": 206,
+          "creator_read_R": 242,
+          "amount": 8,
+          "parent_state_after": 16
+        },
+        {
+          "initial_R": 236,
+          "parent_read_R": 238,
+          "creator_read_R": 146,
+          "amount": 2,
+          "parent_state_after": 16
+        }
+      ]
+    }
+  ],
+  "all_256_initial_R_values_per_group": true,
+  "actual_child_creator_search_and_record_writes": true,
+  "zero_counter_class8_repeat_executions": 266,
+  "zero_counter_class8_repeats_full_RAM_unchanged": true,
+  "total_parent_suffix_executions": 1290,
+  "conditional_suffix_entries": [
+    61832,
+    62159
+  ],
+  "stop_before_continuation": 61688,
+  "stop_before_fallbacks": [
+    61901,
+    62228
+  ],
+  "parent_ReuseByte_prepared": 1,
+  "ordinary_class_changes_to_State0F_after_attempt": true,
+  "class8_retains_parent_state_after_attempt": true,
+  "one_attempt_decrements_low_counter": true,
+  "full_parent_prefix_and_continuations_executed": false,
+  "all_parent_class_codes_or_real_frame_R_schedule_exhausted": false,
+  "natural_repeated_parent_request_source_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

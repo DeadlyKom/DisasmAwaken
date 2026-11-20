@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "snapshot_frame_entry": 2,
+  "forced_ModelOffset": 61,
+  "original_pointer_table_unchanged": true,
+  "source": 33486,
+  "copy_bytes": 2372,
+  "copy_end_exclusive": 43104,
+  "original_instruction_sites_checked": 36,
+  "watched_writes": [
+    {
+      "pc": 43772,
+      "address": 42816,
+      "value": 170
+    },
+    {
+      "pc": 43774,
+      "address": 42817,
+      "value": 170
+    },
+    {
+      "pc": 43774,
+      "address": 42893,
+      "value": 255
+    },
+    {
+      "pc": 43768,
+      "address": 42894,
+      "value": 255
+    },
+    {
+      "pc": 43774,
+      "address": 42897,
+      "value": 255
+    },
+    {
+      "pc": 43768,
+      "address": 42898,
+      "value": 255
+    },
+    {
+      "pc": 43770,
+      "address": 42899,
+      "value": 255
+    }
+  ],
+  "marker_before_hex": "8080",
+  "marker_after_hex": "aaaa",
+  "player_before_hex": "00000000000000000000ff00000000140000ff002e",
+  "player_after_hex": "aaaaaaaaaaaaaffbffffffffffffffffffffffffff",
+  "full_RAM_except_temporary_stack_compared": true,
+  "all_copy_writes_ordered_and_compared": true,
+  "marker_or_PLAYER_not_modified_in_fixture": true,
+  "copy_returned": true,
+  "natural_odd_index_reachability_proved": false,
+  "subsequent_frame_or_allocator_executed": false,
+  "trdos_stub": true,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

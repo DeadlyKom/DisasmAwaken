@@ -122,7 +122,7 @@ AddBases:       DEC HL
                 ADD A, (HL)
                 EX DE, HL
                 ; обновление очередного физического байта Parameters
-                LD (IX+#00), A
+                LD (IX + @ControlsParameterTablesConst.OutputByte), A
                 ; переход к следующему шаблонному байту, выходному байту и коду наклона, физический шаг правила равен трём
                 INC DE
                 INC IX

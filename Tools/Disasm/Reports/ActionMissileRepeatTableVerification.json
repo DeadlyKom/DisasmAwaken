@@ -33,7 +33,7 @@
   "archived_sp_file_offset": 37513,
   "archived_sp_address": 62089,
   "rco_record_offset": 20,
-  "current_field": "FActionRecord.MissileRepeatDelay",
+  "current_field": "FActionRecord.MissileDelay",
   "current_reload_operations": [
     {
       "address": 62020,

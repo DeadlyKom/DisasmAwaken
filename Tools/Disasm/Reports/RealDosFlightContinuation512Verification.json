@@ -1,0 +1,1816 @@
+{
+  "passed": true,
+  "checkpoint_complete_frames": 64,
+  "final_complete_frames": 512,
+  "additional_complete_frames": 448,
+  "continuation_instructions": 11605390,
+  "checkpoint_RAM_sha256": "18aed7177f467859e5dca1b20281146491206995293b279debff6133f6459d48",
+  "checkpoint_registers": [
+    16,
+    66,
+    143,
+    255,
+    0,
+    64,
+    231,
+    88,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    34,
+    87,
+    16,
+    213,
+    156,
+    0,
+    2,
+    231,
+    82,
+    43102,
+    87409902,
+    0,
+    1,
+    0,
+    0
+  ],
+  "final_registers": [
+    16,
+    66,
+    31,
+    255,
+    0,
+    64,
+    231,
+    82,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    67,
+    7,
+    16,
+    0,
+    161,
+    0,
+    0,
+    231,
+    94,
+    43102,
+    180576104,
+    0,
+    1,
+    0,
+    0
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1891249c6dd892b57040ef12a3ca5c0fd7744047f300d69d37595dd3b286650c",
+  "checkpoint_model_path": "Tools/Disasm/Research/CheckRealDosSpawnGate.py",
+  "checkpoint_report_path": "Tools/Disasm/Reports/RealDosSpawnGateVerification.json",
+  "checkpoint_model_sha256": "97cef9736406c3a30828db902426276087335b43a973a6cba71fdcc6dce81990",
+  "checkpoint_report_sha256": "156b12687c60192c4c8b8b2d9df30d0238f2db05216d73010e689cd48e619a75",
+  "events": [
+    {
+      "kind": "read",
+      "field_offset": 12,
+      "pc": 63321,
+      "code_bank": 0,
+      "count": 931,
+      "values": {
+        "0": 931
+      },
+      "records": [
+        0,
+        1,
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 32232,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "0": 2
+      },
+      "records": [
+        0
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 63555,
+      "code_bank": 0,
+      "count": 931,
+      "values": {
+        "0": 931
+      },
+      "records": [
+        0,
+        1,
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 17,
+      "pc": 32229,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "68": 2
+      },
+      "records": [
+        0
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "final_target_bytes_match_initial_and_observed_writes": true,
+  "model_write_values": {
+    "40": 240,
+    "64": 218,
+    "84": 1,
+    "204": 448
+  },
+  "odd_model_writes": 0,
+  "accepted_interrupts": 0,
+  "timed_interrupts_requested": true,
+  "input_profile": "idle",
+  "key_bindings": {
+    "target_request": {
+      "index": 10,
+      "row": 191,
+      "mask": 16,
+      "handler": 29410
+    },
+    "laser": {
+      "index": 6,
+      "row": 253,
+      "mask": 1,
+      "handler": 29463
+    },
+    "eject_mine": {
+      "index": 22,
+      "row": 251,
+      "mask": 4,
+      "handler": 30159
+    }
+  },
+  "input_schedule": [],
+  "watched_entry_visits": {
+    "Action.ToggleTargetRequest.Entry": 0,
+    "Action.RequestAimOrCollectTarget.Entry": 0,
+    "Action.RequestPairedAimLines.Entry": 0,
+    "Action.DrawLinearLine.DrawPacked": 0,
+    "Action.ToggleTargetRequest.ToggleRequest": 0,
+    "Action.RequestPairedAimLines.SetX": 0,
+    "Action.RequestPairedAimLines.SetY": 0,
+    "Action.HandleLinkedTargetState.Entry": 247,
+    "Action.HandleLinkedTargetState.CheckListGate": 247,
+    "Action.HandleLinkedTargetState.CheckLinked": 0,
+    "Action.HandleLinkedTargetState.RefreshClass": 247,
+    "Action.CheckCandidateListReady.Entry": 39,
+    "Action.FindNearestListedRecord.Entry": 0,
+    "Action.EjectMine.Entry": 0,
+    "Action.CreateCargoAndUpdateList.SpawnPrepared": 0
+  },
+  "target_request_values": [
+    {
+      "frame": 64,
+      "value": 0
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 512,
+      "value": 0
+    }
+  ],
+  "mine_stock_values": [
+    {
+      "frame": 64,
+      "value": 0
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 512,
+      "value": 0
+    }
+  ],
+  "final_records": [
+    {
+      "index": 0,
+      "ClassCode": 1,
+      "StateCode": 12,
+      "LinkedIndex": 255,
+      "LinkFlags": 0,
+      "Unknown11": 68
+    },
+    {
+      "index": 1,
+      "ClassCode": 18,
+      "StateCode": 9,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 2,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "LinkFlags": 0,
+      "Unknown11": 68
+    },
+    {
+      "index": 3,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 4,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 5,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 6,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 7,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 8,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 9,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 10,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 11,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 12,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 13,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 14,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 15,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 16,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 17,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 18,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 19,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 20,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 21,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 22,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 23,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 24,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    }
+  ],
+  "keyboard_condition_and_pointer_tables_unchanged": true,
+  "candidate_list": {
+    "initial_hex": "fffffffffffffffffffffe",
+    "final_hex": "fffffffffffffffffffffe",
+    "final_bytes_replayed_from_observed_writes": true,
+    "events": [
+      {
+        "kind": "read",
+        "pc": 59936,
+        "code_bank": 0,
+        "count": 176,
+        "values": {
+          "254": 16,
+          "255": 160
+        },
+        "addresses": {
+          "40988": 16,
+          "40989": 16,
+          "40990": 16,
+          "40991": 16,
+          "40992": 16,
+          "40993": 16,
+          "40994": 16,
+          "40995": 16,
+          "40996": 16,
+          "40997": 16,
+          "40998": 16
+        },
+        "record_contexts": [
+          [
+            41216,
+            1,
+            1,
+            255
+          ]
+        ]
+      }
+    ]
+  },
+  "state02_entry_contexts": [
+    {
+      "IX": 41216,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 246
+    }
+  ],
+  "state02_gate_contexts": [
+    {
+      "IX": 41216,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 111,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 0,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 1,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 2,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 3,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 4,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 5,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 6,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 7,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 8,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 9,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 10,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 11,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 12,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 13,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 14,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 15,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 16,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 18,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 19,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 20,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 21,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 22,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 23,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 24,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 25,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 26,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 28,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 29,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 31,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 32,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 33,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 34,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 35,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 36,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 37,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 38,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 39,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 40,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 41,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 42,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 43,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 5
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 46,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 47,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 48,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 49,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 50,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 51,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 52,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 53,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 55,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 56,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 57,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 58,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 60,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 61,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 62,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 6
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 63,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 7
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 65,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 66,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 67,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 69,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 70,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 72,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 73,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 74,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 75,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 6
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 76,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 77,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 5
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 79,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 80,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 81,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 82,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 83,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 84,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 86,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 87,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 88,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 90,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 91,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 92,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 95,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 96,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 97,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 98,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 100,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 101,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 102,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 103,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 104,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 105,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 106,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 107,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 108,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 109,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 111,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 113,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 114,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 115,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 116,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 117,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 3
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 118,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 119,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 120,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 121,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 122,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 2
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 123,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 4
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 124,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 125,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 5
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 126,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 127,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 6
+    }
+  ],
+  "candidate_query_contexts": [
+    {
+      "IX": 41216,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 255,
+      "count": 16
+    },
+    {
+      "IX": 41344,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 23
+    }
+  ],
+  "candidate_indirection": {
+    "enabled": false,
+    "alias_base": 44672,
+    "initial_alias_hex": "cb1d04cb2c2821cb1d04cb2c281acb1d04cb2c2813cb1d04cb2c280ccb1d04cb2c2805cb1d04cb2ccb1d26917e24666f09eb7c1730087d2f6f7c2f6723370801",
+    "final_alias_hex": "cb1d04cb2c2821cb1d04cb2c281acb1d04cb2c2813cb1d04cb2c280ccb1d04cb2c2805cb1d04cb2ccb1d26917e24666f09eb7c1730087d2f6f7c2f6723370801",
+    "conversions": [],
+    "selection_results": [],
+    "alias_reads": [],
+    "linked_index_stores": []
+  },
+  "checkpoint_controller_state_restored": true,
+  "same_checkpoint_port_model_and_state_restored": true,
+  "new_disk_reads": 0,
+  "game_fields_prepared_after_checkpoint": false,
+  "observation_scope": "opcode_body_memory_accesses",
+  "hardware_interrupt_entry_writes_not_claimed": true,
+  "all_game_paths_and_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

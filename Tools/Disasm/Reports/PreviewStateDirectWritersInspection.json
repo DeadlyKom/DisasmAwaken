@@ -1,0 +1,225 @@
+{
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "registered_instructions_checked": 50957,
+  "absolute_stores_checked": 2514,
+  "target_bytes": [
+    49676,
+    49677,
+    49678,
+    49679,
+    49680,
+    49681,
+    49682,
+    49683,
+    49684,
+    49685,
+    49686,
+    49687,
+    49688,
+    49689,
+    49690,
+    49691,
+    49692,
+    49693,
+    52672,
+    52673,
+    52674,
+    52675,
+    52676,
+    52677
+  ],
+  "stores": [
+    {
+      "region": "StationBoot",
+      "writer": 16617,
+      "slot": 4,
+      "offset": 1026,
+      "hex": "220ec2",
+      "operation": "LD (#C20E),HL",
+      "target": 49678,
+      "size": 2,
+      "overlapped_bytes": [
+        49678,
+        49679
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16620,
+      "slot": 4,
+      "offset": 1029,
+      "hex": "2212c2",
+      "operation": "LD (#C212),HL",
+      "target": 49682,
+      "size": 2,
+      "overlapped_bytes": [
+        49682,
+        49683
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16623,
+      "slot": 4,
+      "offset": 1032,
+      "hex": "2218c2",
+      "operation": "LD (#C218),HL",
+      "target": 49688,
+      "size": 2,
+      "overlapped_bytes": [
+        49688,
+        49689
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16626,
+      "slot": 4,
+      "offset": 1035,
+      "hex": "221ac2",
+      "operation": "LD (#C21A),HL",
+      "target": 49690,
+      "size": 2,
+      "overlapped_bytes": [
+        49690,
+        49691
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16629,
+      "slot": 4,
+      "offset": 1038,
+      "hex": "2210c2",
+      "operation": "LD (#C210),HL",
+      "target": 49680,
+      "size": 2,
+      "overlapped_bytes": [
+        49680,
+        49681
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16632,
+      "slot": 4,
+      "offset": 1041,
+      "hex": "2216c2",
+      "operation": "LD (#C216),HL",
+      "target": 49686,
+      "size": 2,
+      "overlapped_bytes": [
+        49686,
+        49687
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16638,
+      "slot": 4,
+      "offset": 1047,
+      "hex": "220cc2",
+      "operation": "LD (#C20C),HL",
+      "target": 49676,
+      "size": 2,
+      "overlapped_bytes": [
+        49676,
+        49677
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16641,
+      "slot": 4,
+      "offset": 1050,
+      "hex": "2214c2",
+      "operation": "LD (#C214),HL",
+      "target": 49684,
+      "size": 2,
+      "overlapped_bytes": [
+        49684,
+        49685
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "StationBoot",
+      "writer": 16644,
+      "slot": 4,
+      "offset": 1053,
+      "hex": "221cc2",
+      "operation": "LD (#C21C),HL",
+      "target": 49692,
+      "size": 2,
+      "overlapped_bytes": [
+        49692,
+        49693
+      ],
+      "source": "Source/StationBoot/StartStation.asm"
+    },
+    {
+      "region": "Map",
+      "writer": 49505,
+      "slot": 7,
+      "offset": 353,
+      "hex": "3211c2",
+      "operation": "LD (#C211),A",
+      "target": 49681,
+      "size": 1,
+      "overlapped_bytes": [
+        49681
+      ],
+      "source": "Source/Map/DrawMapScene.asm"
+    },
+    {
+      "region": "Action",
+      "writer": 43513,
+      "slot": 17,
+      "offset": 18937,
+      "hex": "32c3cd",
+      "operation": "LD (#CDC3),A",
+      "target": 52675,
+      "size": 1,
+      "overlapped_bytes": [
+        52675
+      ],
+      "source": "Source/Action/UpdateFrame.asm"
+    },
+    {
+      "region": "D3D",
+      "writer": 57537,
+      "slot": 6,
+      "offset": 8385,
+      "hex": "22c4cd",
+      "operation": "LD (#CDC4),HL",
+      "target": 52676,
+      "size": 2,
+      "overlapped_bytes": [
+        52676,
+        52677
+      ],
+      "source": "Source/D3D/AdjustPreviewThird.asm"
+    }
+  ],
+  "contexts": {
+    "StationBoot": "Инициализация матрицы банка 4 после загрузки D3D",
+    "D3D": "Изменение третьего слова через AdjustPreviewThird",
+    "Map": "KARTA исполняется в окне банка 1, CPU-адрес совпадает с полем D3D",
+    "Action": "Тот же физический банк 4, но загрузчик уже заменил D3D ресурсом OBJECT3D слота 24"
+  },
+  "action_context_evidence": "Tools/Disasm/Reports/ActionBank4DataWrites.json",
+  "limitations": [
+    "Реестр охватывает только зарегистрированные исходные инструкции",
+    "Косвенные LD, INC/DEC, битовые записи, блоковые команды и стек не исключены",
+    "Сгенерированные инструкции и изменённые во время игры адреса не охвачены",
+    "Контексты банка не означают доказательства всех игровых переходов",
+    "Проверка статическая, сборка, IRQ и нативная игра не выполнялись"
+  ]
+}

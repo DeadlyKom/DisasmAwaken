@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 1536,
+  "profiles": [
+    {
+      "slot": 11,
+      "name": "SAVE1",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000010101010101010100",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    },
+    {
+      "slot": 12,
+      "name": "SAVE2",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000010101010101010100",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    },
+    {
+      "slot": 13,
+      "name": "SAVE3",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000010101010101010100",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    },
+    {
+      "slot": 14,
+      "name": "SAVE4",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000010101010101010100",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    },
+    {
+      "slot": 15,
+      "name": "SAVE5",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000000000000000000000",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    },
+    {
+      "slot": 16,
+      "name": "SAVE0",
+      "initial_destination_variants": 256,
+      "copied_codes": "0000010101010101010100",
+      "early_target_reads": 0,
+      "each_target_byte_written_once": true
+    }
+  ],
+  "start": 16950,
+  "stop": 24576,
+  "source_start": 16384,
+  "destination_start": 39869,
+  "bytes_copied": 512,
+  "watched_destination_start": 40229,
+  "watched_destination_bytes": 11,
+  "original_post_load_instructions_checked": 7,
+  "full_eight_bank_RAM_and_write_order_checked": true,
+  "before_first_read_observer_positive_control_passed": true,
+  "old_initializers_overwritten_before_ACTION_entry": true,
+  "disk_load_success_and_staged_context_are_explicit_fixtures": true,
+  "DOS_executed": false,
+  "ACTION_entry_executed": false,
+  "all_joint_initial_byte_values_not_exhausted": true,
+  "later_field_roles_not_proved": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

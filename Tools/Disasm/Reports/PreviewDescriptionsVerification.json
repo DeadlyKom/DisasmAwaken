@@ -13,6 +13,20 @@
   "direct_count_carry_and_low_height_exit_checked": true,
   "all_input_B_at_low_height_checked": true,
   "I_IM_IFF_preservation_checked": true,
+  "own_M1_by_entry": {
+    "E124": [
+      10,
+      11
+    ],
+    "E154": [
+      13,
+      14
+    ]
+  },
+  "every_own_instruction_and_R_step_checked": true,
+  "all_initial_R_values": true,
+  "child_R_modulo_contributions_observed": true,
+  "full_child_M1_count_proved": false,
   "complete_joint_input_product_exhausted": false,
   "R_proved": false,
   "irq_executed": false,

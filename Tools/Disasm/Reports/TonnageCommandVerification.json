@@ -1,5 +1,17 @@
 {
   "passed": true,
+  "own_M1": 4,
+  "full_M1_range": [
+    3639,
+    12305
+  ],
+  "initial_R_values": 256,
+  "every_original_own_instruction_checked": true,
+  "whole_command_each_step_R_checked": true,
+  "dispatch_R_excluded": true,
+  "exact_109_RAM_writes_checked": true,
+  "full_alternate_AF_checked": true,
+  "all_preserved_registers_checked_at_command_entry": true,
   "direct_cases": 256,
   "command_dispatch_cases": 256,
   "method": "original_command_T_dispatch_and_complete_weighted_load",

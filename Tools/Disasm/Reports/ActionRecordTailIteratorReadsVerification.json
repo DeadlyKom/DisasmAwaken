@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "source_script_sha256": "38e405514f54a246827be718000f0d28d33d67aee16794fa5f809b847a0827d5",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 4,
+  "cases": 650,
+  "initial_IY": 41152,
+  "BC_formula": "target_minus_1_minus_A0C0",
+  "BC_interval_inclusive": [
+    102,
+    1726
+  ],
+  "target_read_PC": 59091,
+  "physical_records": 26,
+  "tail_bytes_per_record": 25,
+  "all_650_original_zero_bytes_read": true,
+  "all_returns_A_0_F_87": true,
+  "full_RAM_unchanged": true,
+  "CPU_writes": 0,
+  "offset_profiles": [
+    {
+      "field": "Unknown27",
+      "offset": 39,
+      "records": 26,
+      "first_target": 41255,
+      "last_target": 42855,
+      "first_BC": 102,
+      "last_BC": 1702
+    },
+    {
+      "field": "Unknown28",
+      "offset": 40,
+      "records": 26,
+      "first_target": 41256,
+      "last_target": 42856,
+      "first_BC": 103,
+      "last_BC": 1703
+    },
+    {
+      "field": "Unknown29",
+      "offset": 41,
+      "records": 26,
+      "first_target": 41257,
+      "last_target": 42857,
+      "first_BC": 104,
+      "last_BC": 1704
+    },
+    {
+      "field": "Unknown2A",
+      "offset": 42,
+      "records": 26,
+      "first_target": 41258,
+      "last_target": 42858,
+      "first_BC": 105,
+      "last_BC": 1705
+    },
+    {
+      "field": "Unknown2B",
+      "offset": 43,
+      "records": 26,
+      "first_target": 41259,
+      "last_target": 42859,
+      "first_BC": 106,
+      "last_BC": 1706
+    },
+    {
+      "field": "Unknown2C",
+      "offset": 44,
+      "records": 26,
+      "first_target": 41260,
+      "last_target": 42860,
+      "first_BC": 107,
+      "last_BC": 1707
+    },
+    {
+      "field": "Unknown2D",
+      "offset": 45,
+      "records": 26,
+      "first_target": 41261,
+      "last_target": 42861,
+      "first_BC": 108,
+      "last_BC": 1708
+    },
+    {
+      "field": "Unknown2E",
+      "offset": 46,
+      "records": 26,
+      "first_target": 41262,
+      "last_target": 42862,
+      "first_BC": 109,
+      "last_BC": 1709
+    },
+    {
+      "field": "Unknown2F",
+      "offset": 47,
+      "records": 26,
+      "first_target": 41263,
+      "last_target": 42863,
+      "first_BC": 110,
+      "last_BC": 1710
+    },
+    {
+      "field": "Unknown30",
+      "offset": 48,
+      "records": 26,
+      "first_target": 41264,
+      "last_target": 42864,
+      "first_BC": 111,
+      "last_BC": 1711
+    },
+    {
+      "field": "Unknown31",
+      "offset": 49,
+      "records": 26,
+      "first_target": 41265,
+      "last_target": 42865,
+      "first_BC": 112,
+      "last_BC": 1712
+    },
+    {
+      "field": "Unknown32",
+      "offset": 50,
+      "records": 26,
+      "first_target": 41266,
+      "last_target": 42866,
+      "first_BC": 113,
+      "last_BC": 1713
+    },
+    {
+      "field": "Unknown33",
+      "offset": 51,
+      "records": 26,
+      "first_target": 41267,
+      "last_target": 42867,
+      "first_BC": 114,
+      "last_BC": 1714
+    },
+    {
+      "field": "Unknown34",
+      "offset": 52,
+      "records": 26,
+      "first_target": 41268,
+      "last_target": 42868,
+      "first_BC": 115,
+      "last_BC": 1715
+    },
+    {
+      "field": "Unknown35",
+      "offset": 53,
+      "records": 26,
+      "first_target": 41269,
+      "last_target": 42869,
+      "first_BC": 116,
+      "last_BC": 1716
+    },
+    {
+      "field": "Unknown36",
+      "offset": 54,
+      "records": 26,
+      "first_target": 41270,
+      "last_target": 42870,
+      "first_BC": 117,
+      "last_BC": 1717
+    },
+    {
+      "field": "Unknown37",
+      "offset": 55,
+      "records": 26,
+      "first_target": 41271,
+      "last_target": 42871,
+      "first_BC": 118,
+      "last_BC": 1718
+    },
+    {
+      "field": "Unknown38",
+      "offset": 56,
+      "records": 26,
+      "first_target": 41272,
+      "last_target": 42872,
+      "first_BC": 119,
+      "last_BC": 1719
+    },
+    {
+      "field": "Unknown39",
+      "offset": 57,
+      "records": 26,
+      "first_target": 41273,
+      "last_target": 42873,
+      "first_BC": 120,
+      "last_BC": 1720
+    },
+    {
+      "field": "Unknown3A",
+      "offset": 58,
+      "records": 26,
+      "first_target": 41274,
+      "last_target": 42874,
+      "first_BC": 121,
+      "last_BC": 1721
+    },
+    {
+      "field": "Unknown3B",
+      "offset": 59,
+      "records": 26,
+      "first_target": 41275,
+      "last_target": 42875,
+      "first_BC": 122,
+      "last_BC": 1722
+    },
+    {
+      "field": "Unknown3C",
+      "offset": 60,
+      "records": 26,
+      "first_target": 41276,
+      "last_target": 42876,
+      "first_BC": 123,
+      "last_BC": 1723
+    },
+    {
+      "field": "Unknown3D",
+      "offset": 61,
+      "records": 26,
+      "first_target": 41277,
+      "last_target": 42877,
+      "first_BC": 124,
+      "last_BC": 1724
+    },
+    {
+      "field": "Unknown3E",
+      "offset": 62,
+      "records": 26,
+      "first_target": 41278,
+      "last_target": 42878,
+      "first_BC": 125,
+      "last_BC": 1725
+    },
+    {
+      "field": "Unknown3F",
+      "offset": 63,
+      "records": 26,
+      "first_target": 41279,
+      "last_target": 42879,
+      "first_BC": 126,
+      "last_BC": 1726
+    }
+  ],
+  "BC_values_prepared_not_derived_from_original_callers": true,
+  "all_registers_refresh_or_timing_compared": false,
+  "hardware_banking_executed": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

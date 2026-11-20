@@ -1,0 +1,2363 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "e2771a59f0893dbe8ea6243df1c04cd74793ddc7c9a46e09fbfa9ff443a889dd",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_instructions_physically_checked": 50957,
+  "prefix_interval": [
+    56711,
+    56842
+  ],
+  "reference_categories": {
+    "other_region_numeric_overlap": 42,
+    "legacy_loader_external_reference": 1,
+    "prefix_internal_reference": 8
+  },
+  "prefix_numeric_references": [
+    {
+      "region": "Map",
+      "PC": 56710,
+      "slot": 7,
+      "file_offset": 7558,
+      "operation": "JR NC,#DD89",
+      "hex": "3001",
+      "source": "Source/Map/DivideSigned32To16.asm",
+      "targets": [
+        56713
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Map",
+      "PC": 56718,
+      "slot": 7,
+      "file_offset": 7566,
+      "operation": "JR NC,#DD91",
+      "hex": "3001",
+      "source": "Source/Map/DivideSigned32To16.asm",
+      "targets": [
+        56721
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Map",
+      "PC": 56726,
+      "slot": 7,
+      "file_offset": 7574,
+      "operation": "JR NC,#DD99",
+      "hex": "3001",
+      "source": "Source/Map/DivideSigned32To16.asm",
+      "targets": [
+        56729
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Map",
+      "PC": 56734,
+      "slot": 7,
+      "file_offset": 7582,
+      "operation": "JR NC,#DDA1",
+      "hex": "3001",
+      "source": "Source/Map/DivideSigned32To16.asm",
+      "targets": [
+        56737
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Map",
+      "PC": 56740,
+      "slot": 7,
+      "file_offset": 7588,
+      "operation": "JR NZ,#DDAA",
+      "hex": "2004",
+      "source": "Source/Map/DivideSigned32To16.asm",
+      "targets": [
+        56746
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Music",
+      "PC": 56780,
+      "slot": 10,
+      "file_offset": 716,
+      "operation": "JR #DDD2",
+      "hex": "1804",
+      "source": "Source/Music/ReadGateTimingA.asm",
+      "targets": [
+        56786
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Music",
+      "PC": 56812,
+      "slot": 10,
+      "file_offset": 748,
+      "operation": "JR #DDF2",
+      "hex": "1804",
+      "source": "Source/Music/ReadGateTimingB.asm",
+      "targets": [
+        56818
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Music",
+      "PC": 58454,
+      "slot": 10,
+      "file_offset": 2390,
+      "operation": "LD HL,#DDDE",
+      "hex": "21dedd",
+      "source": "Source/Music/DecodePatternA.asm",
+      "targets": [
+        56798
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Music",
+      "PC": 58629,
+      "slot": 10,
+      "file_offset": 2565,
+      "operation": "LD HL,#DDFE",
+      "hex": "21fedd",
+      "source": "Source/Music/DecodePatternB.asm",
+      "targets": [
+        56830
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 25613,
+      "slot": 17,
+      "file_offset": 1610,
+      "operation": "CALL #DDFC",
+      "hex": "cdfcdd",
+      "source": "Source/Action/RequestPairedAimLines.asm",
+      "targets": [
+        56828
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 25620,
+      "slot": 17,
+      "file_offset": 1617,
+      "operation": "JP #DDFC",
+      "hex": "c3fcdd",
+      "source": "Source/Action/RequestPairedAimLines.asm",
+      "targets": [
+        56828
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56272,
+      "slot": 17,
+      "file_offset": 31696,
+      "operation": "CALL #DDD1",
+      "hex": "cdd1dd",
+      "source": "Source/Action/RenderClippedRecords.asm",
+      "targets": [
+        56785
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56531,
+      "slot": 17,
+      "file_offset": 31955,
+      "operation": "CALL #DDF0",
+      "hex": "cdf0dd",
+      "source": "Source/Action/RenderClippedRecords.asm",
+      "targets": [
+        56816
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56705,
+      "slot": 17,
+      "file_offset": 32129,
+      "operation": "JR Z,#DD8F",
+      "hex": "280c",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56719
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56709,
+      "slot": 17,
+      "file_offset": 32133,
+      "operation": "JR Z,#DD97",
+      "hex": "2810",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56727
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56716,
+      "slot": 17,
+      "file_offset": 32140,
+      "operation": "JP #DD9C",
+      "hex": "c39cdd",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56732
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56724,
+      "slot": 17,
+      "file_offset": 32148,
+      "operation": "JP #DD9C",
+      "hex": "c39cdd",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56732
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56775,
+      "slot": 17,
+      "file_offset": 32199,
+      "operation": "CALL #DDF0",
+      "hex": "cdf0dd",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56816
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56780,
+      "slot": 17,
+      "file_offset": 32204,
+      "operation": "DJNZ #DDB1",
+      "hex": "10e3",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "targets": [
+        56753
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56801,
+      "slot": 17,
+      "file_offset": 32225,
+      "operation": "JR Z,#DDEB",
+      "hex": "2808",
+      "source": "Source/Action/CombineListedVertexCodes.asm",
+      "targets": [
+        56811
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Action",
+      "PC": 56805,
+      "slot": 17,
+      "file_offset": 32229,
+      "operation": "DJNZ #DDDA",
+      "hex": "10f3",
+      "source": "Source/Action/CombineListedVertexCodes.asm",
+      "targets": [
+        56794
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56272,
+      "slot": 19,
+      "file_offset": 7120,
+      "operation": "CALL #DDD1",
+      "hex": "cdd1dd",
+      "source": "Source/ThreeD/RenderClippedRecords.asm",
+      "targets": [
+        56785
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56531,
+      "slot": 19,
+      "file_offset": 7379,
+      "operation": "CALL #DDF0",
+      "hex": "cdf0dd",
+      "source": "Source/ThreeD/RenderClippedRecords.asm",
+      "targets": [
+        56816
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56705,
+      "slot": 19,
+      "file_offset": 7553,
+      "operation": "JR Z,#DD8F",
+      "hex": "280c",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56719
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56709,
+      "slot": 19,
+      "file_offset": 7557,
+      "operation": "JR Z,#DD97",
+      "hex": "2810",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56727
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56716,
+      "slot": 19,
+      "file_offset": 7564,
+      "operation": "JP #DD9C",
+      "hex": "c39cdd",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56732
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56724,
+      "slot": 19,
+      "file_offset": 7572,
+      "operation": "JP #DD9C",
+      "hex": "c39cdd",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56732
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56775,
+      "slot": 19,
+      "file_offset": 7623,
+      "operation": "CALL #DDF0",
+      "hex": "cdf0dd",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56816
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56780,
+      "slot": 19,
+      "file_offset": 7628,
+      "operation": "DJNZ #DDB1",
+      "hex": "10e3",
+      "source": "Source/ThreeD/RenderInsideRecords.asm",
+      "targets": [
+        56753
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56801,
+      "slot": 19,
+      "file_offset": 7649,
+      "operation": "JR Z,#DDEB",
+      "hex": "2808",
+      "source": "Source/ThreeD/CombineListedVertexCodes.asm",
+      "targets": [
+        56811
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56805,
+      "slot": 19,
+      "file_offset": 7653,
+      "operation": "DJNZ #DDDA",
+      "hex": "10f3",
+      "source": "Source/ThreeD/CombineListedVertexCodes.asm",
+      "targets": [
+        56794
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "Controls",
+      "PC": 24121,
+      "slot": 23,
+      "file_offset": 153,
+      "operation": "CALL #DD87",
+      "hex": "cd87dd",
+      "source": "Source/Controls/LoadLegacyPackedBlock.asm",
+      "targets": [
+        56711
+      ],
+      "category": "legacy_loader_external_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56718,
+      "slot": 23,
+      "file_offset": 688,
+      "operation": "JR Z,#DD92",
+      "hex": "2802",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56722
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56738,
+      "slot": 23,
+      "file_offset": 708,
+      "operation": "JR Z,#DDA7",
+      "hex": "2803",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56743
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56765,
+      "slot": 23,
+      "file_offset": 735,
+      "operation": "JR NZ,#DDC4",
+      "hex": "2005",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56772
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56770,
+      "slot": 23,
+      "file_offset": 740,
+      "operation": "JR Z,#DDD2",
+      "hex": "280e",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56786
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56784,
+      "slot": 23,
+      "file_offset": 754,
+      "operation": "JR #DDB6",
+      "hex": "18e4",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56758
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56799,
+      "slot": 23,
+      "file_offset": 769,
+      "operation": "JP M,#DDE8",
+      "hex": "fae8dd",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56808
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56806,
+      "slot": 23,
+      "file_offset": 776,
+      "operation": "JR #DDD9",
+      "hex": "18f1",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56793
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "Controls",
+      "PC": 56834,
+      "slot": 23,
+      "file_offset": 804,
+      "operation": "JR NZ,#DE06",
+      "hex": "2002",
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "targets": [
+        56838
+      ],
+      "category": "prefix_internal_reference"
+    },
+    {
+      "region": "D3D",
+      "PC": 56316,
+      "slot": 6,
+      "file_offset": 7164,
+      "operation": "CALL #DDFD",
+      "hex": "cdfddd",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "targets": [
+        56829
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56658,
+      "slot": 6,
+      "file_offset": 7506,
+      "operation": "JP M,#DD9B",
+      "hex": "fa9bdd",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56731
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56667,
+      "slot": 6,
+      "file_offset": 7515,
+      "operation": "JP P,#DD8E",
+      "hex": "f28edd",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56718
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56736,
+      "slot": 6,
+      "file_offset": 7584,
+      "operation": "JR Z,#DDA8",
+      "hex": "2806",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56744
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56742,
+      "slot": 6,
+      "file_offset": 7590,
+      "operation": "JR NZ,#DD93",
+      "hex": "20eb",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56723
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56749,
+      "slot": 6,
+      "file_offset": 7597,
+      "operation": "JR Z,#DDBB",
+      "hex": "280c",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56763
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56753,
+      "slot": 6,
+      "file_offset": 7601,
+      "operation": "JR Z,#DDC3",
+      "hex": "2810",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56771
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56760,
+      "slot": 6,
+      "file_offset": 7608,
+      "operation": "JP #DDC8",
+      "hex": "c3c8dd",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56776
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56768,
+      "slot": 6,
+      "file_offset": 7616,
+      "operation": "JP #DDC8",
+      "hex": "c3c8dd",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56776
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56824,
+      "slot": 6,
+      "file_offset": 7672,
+      "operation": "DJNZ #DDDD",
+      "hex": "10e3",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "targets": [
+        56797
+      ],
+      "category": "other_region_numeric_overlap"
+    },
+    {
+      "region": "D3D",
+      "PC": 56849,
+      "slot": 6,
+      "file_offset": 7697,
+      "operation": "DJNZ #DE06",
+      "hex": "10f3",
+      "source": "Source/D3D/CollectPreviewFaceCodes.asm",
+      "targets": [
+        56838
+      ],
+      "category": "other_region_numeric_overlap"
+    }
+  ],
+  "direct_activation_references": [
+    {
+      "region": "Action",
+      "PC": 27011,
+      "slot": 17,
+      "file_offset": 3008,
+      "operation": "JP #DE0A",
+      "hex": "c30ade",
+      "source": "Source/Action/BuildBankedParameterSet.asm"
+    },
+    {
+      "region": "Action",
+      "PC": 43083,
+      "slot": 17,
+      "file_offset": 18507,
+      "operation": "CALL #DE0A",
+      "hex": "cd0ade",
+      "source": "Source/Action/StartFlight.asm"
+    }
+  ],
+  "activation_entry_skips_prefix_opcode_store": true,
+  "control_logical_bytes_scanned": 6474,
+  "control_adjacent_word_candidates": [
+    {
+      "file_offset": 154,
+      "value": 56711,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/LoadLegacyPackedBlock.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/LoadLegacyPackedBlock.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 305,
+      "value": 56777,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ReadLegacySectors.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/WriteLegacyDiskPort.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 755,
+      "value": 56804,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 770,
+      "value": 56808,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 771,
+      "value": 56797,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ResetFlightContext.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 858,
+      "value": 56799,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/BuildParameterTables.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/BuildParameterTables.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 906,
+      "value": 56811,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/BuildParameterTables.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/BuildParameterTables.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 1970,
+      "value": 56804,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/Data/RasterReturns.asm",
+          "kind": "typed_data"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2514,
+      "value": 56804,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2532,
+      "value": 56814,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2543,
+      "value": 56812,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2561,
+      "value": 56794,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2575,
+      "value": 56780,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/DrawRadar.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 2958,
+      "value": 56808,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/Data/ObjectGlyphPointers.asm",
+          "kind": "typed_data"
+        },
+        {
+          "path": "Source/Controls/Data/ObjectGlyphPointers.asm",
+          "kind": "typed_data"
+        }
+      ]
+    },
+    {
+      "file_offset": 3884,
+      "value": 56810,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 3902,
+      "value": 56814,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 3909,
+      "value": 56807,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 3932,
+      "value": 56790,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/ToggleTargetOverlay.asm",
+          "kind": "code"
+        }
+      ]
+    },
+    {
+      "file_offset": 4416,
+      "value": 56812,
+      "byte_owners": [
+        {
+          "path": "Source/Controls/InitializeTextWindow.asm",
+          "kind": "code"
+        },
+        {
+          "path": "Source/Controls/InitializeTextWindow.asm",
+          "kind": "code"
+        }
+      ]
+    }
+  ],
+  "typed_candidate_scope": "both_bytes_within_same_typed_source_span",
+  "sole_typed_candidate": {
+    "file_offset": 2958,
+    "value": 56808,
+    "table_origin": 58973,
+    "relative_offset": 15,
+    "crosses_pointer_entries": [
+      7,
+      8
+    ],
+    "complete_pointer_words": [
+      59549,
+      59213,
+      59261,
+      59597,
+      59405,
+      59549,
+      59453,
+      59453,
+      59357,
+      59309,
+      59213,
+      59213,
+      59213,
+      59213,
+      59213,
+      59213,
+      59501,
+      59117,
+      59165,
+      59069
+    ],
+    "aligned_pointer_in_prefix_range": false,
+    "reachable_by_doubled_byte_index": false
+  },
+  "glyph_pointer_reader_instructions": [
+    {
+      "address": 58876,
+      "operation": "SLA A",
+      "hex": "cb27",
+      "slot": 23,
+      "offset": 2846
+    },
+    {
+      "address": 58878,
+      "operation": "ADD A,#5D",
+      "hex": "c65d",
+      "slot": 23,
+      "offset": 2848
+    },
+    {
+      "address": 58880,
+      "operation": "LD L,A",
+      "hex": "6f",
+      "slot": 23,
+      "offset": 2850
+    },
+    {
+      "address": 58881,
+      "operation": "LD A,#E6",
+      "hex": "3ee6",
+      "slot": 23,
+      "offset": 2851
+    },
+    {
+      "address": 58883,
+      "operation": "ADC A,#00",
+      "hex": "ce00",
+      "slot": 23,
+      "offset": 2853
+    },
+    {
+      "address": 58885,
+      "operation": "LD H,A",
+      "hex": "67",
+      "slot": 23,
+      "offset": 2855
+    },
+    {
+      "address": 58886,
+      "operation": "LD A,(HL)",
+      "hex": "7e",
+      "slot": 23,
+      "offset": 2856
+    },
+    {
+      "address": 58887,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 23,
+      "offset": 2857
+    },
+    {
+      "address": 58888,
+      "operation": "LD H,(HL)",
+      "hex": "66",
+      "slot": 23,
+      "offset": 2858
+    }
+  ],
+  "glyph_pointer_all_byte_index_results": [
+    {
+      "input_index": 0,
+      "address": 58973,
+      "value": 59549
+    },
+    {
+      "input_index": 1,
+      "address": 58975,
+      "value": 59213
+    },
+    {
+      "input_index": 2,
+      "address": 58977,
+      "value": 59261
+    },
+    {
+      "input_index": 3,
+      "address": 58979,
+      "value": 59597
+    },
+    {
+      "input_index": 4,
+      "address": 58981,
+      "value": 59405
+    },
+    {
+      "input_index": 5,
+      "address": 58983,
+      "value": 59549
+    },
+    {
+      "input_index": 6,
+      "address": 58985,
+      "value": 59453
+    },
+    {
+      "input_index": 7,
+      "address": 58987,
+      "value": 59453
+    },
+    {
+      "input_index": 8,
+      "address": 58989,
+      "value": 59357
+    },
+    {
+      "input_index": 9,
+      "address": 58991,
+      "value": 59309
+    },
+    {
+      "input_index": 10,
+      "address": 58993,
+      "value": 59213
+    },
+    {
+      "input_index": 11,
+      "address": 58995,
+      "value": 59213
+    },
+    {
+      "input_index": 12,
+      "address": 58997,
+      "value": 59213
+    },
+    {
+      "input_index": 13,
+      "address": 58999,
+      "value": 59213
+    },
+    {
+      "input_index": 14,
+      "address": 59001,
+      "value": 59213
+    },
+    {
+      "input_index": 15,
+      "address": 59003,
+      "value": 59213
+    },
+    {
+      "input_index": 16,
+      "address": 59005,
+      "value": 59501
+    },
+    {
+      "input_index": 17,
+      "address": 59007,
+      "value": 59117
+    },
+    {
+      "input_index": 18,
+      "address": 59009,
+      "value": 59165
+    },
+    {
+      "input_index": 19,
+      "address": 59011,
+      "value": 59069
+    },
+    {
+      "input_index": 20,
+      "address": 59013,
+      "value": 16512
+    },
+    {
+      "input_index": 21,
+      "address": 59015,
+      "value": 4128
+    },
+    {
+      "input_index": 22,
+      "address": 59017,
+      "value": 1032
+    },
+    {
+      "input_index": 23,
+      "address": 59019,
+      "value": 258
+    },
+    {
+      "input_index": 24,
+      "address": 59021,
+      "value": 65311
+    },
+    {
+      "input_index": 25,
+      "address": 59023,
+      "value": 0
+    },
+    {
+      "input_index": 26,
+      "address": 59025,
+      "value": 0
+    },
+    {
+      "input_index": 27,
+      "address": 59027,
+      "value": 65423
+    },
+    {
+      "input_index": 28,
+      "address": 59029,
+      "value": 0
+    },
+    {
+      "input_index": 29,
+      "address": 59031,
+      "value": 0
+    },
+    {
+      "input_index": 30,
+      "address": 59033,
+      "value": 65479
+    },
+    {
+      "input_index": 31,
+      "address": 59035,
+      "value": 0
+    },
+    {
+      "input_index": 32,
+      "address": 59037,
+      "value": 0
+    },
+    {
+      "input_index": 33,
+      "address": 59039,
+      "value": 65507
+    },
+    {
+      "input_index": 34,
+      "address": 59041,
+      "value": 0
+    },
+    {
+      "input_index": 35,
+      "address": 59043,
+      "value": 0
+    },
+    {
+      "input_index": 36,
+      "address": 59045,
+      "value": 65521
+    },
+    {
+      "input_index": 37,
+      "address": 59047,
+      "value": 0
+    },
+    {
+      "input_index": 38,
+      "address": 59049,
+      "value": 0
+    },
+    {
+      "input_index": 39,
+      "address": 59051,
+      "value": 65528
+    },
+    {
+      "input_index": 40,
+      "address": 59053,
+      "value": 0
+    },
+    {
+      "input_index": 41,
+      "address": 59055,
+      "value": 0
+    },
+    {
+      "input_index": 42,
+      "address": 59057,
+      "value": 32764
+    },
+    {
+      "input_index": 43,
+      "address": 59059,
+      "value": 0
+    },
+    {
+      "input_index": 44,
+      "address": 59061,
+      "value": 0
+    },
+    {
+      "input_index": 45,
+      "address": 59063,
+      "value": 16382
+    },
+    {
+      "input_index": 46,
+      "address": 59065,
+      "value": 0
+    },
+    {
+      "input_index": 47,
+      "address": 59067,
+      "value": 0
+    },
+    {
+      "input_index": 48,
+      "address": 59069,
+      "value": 224
+    },
+    {
+      "input_index": 49,
+      "address": 59071,
+      "value": 64
+    },
+    {
+      "input_index": 50,
+      "address": 59073,
+      "value": 224
+    },
+    {
+      "input_index": 51,
+      "address": 59075,
+      "value": 112
+    },
+    {
+      "input_index": 52,
+      "address": 59077,
+      "value": 32
+    },
+    {
+      "input_index": 53,
+      "address": 59079,
+      "value": 112
+    },
+    {
+      "input_index": 54,
+      "address": 59081,
+      "value": 56
+    },
+    {
+      "input_index": 55,
+      "address": 59083,
+      "value": 16
+    },
+    {
+      "input_index": 56,
+      "address": 59085,
+      "value": 56
+    },
+    {
+      "input_index": 57,
+      "address": 59087,
+      "value": 28
+    },
+    {
+      "input_index": 58,
+      "address": 59089,
+      "value": 8
+    },
+    {
+      "input_index": 59,
+      "address": 59091,
+      "value": 28
+    },
+    {
+      "input_index": 60,
+      "address": 59093,
+      "value": 14
+    },
+    {
+      "input_index": 61,
+      "address": 59095,
+      "value": 4
+    },
+    {
+      "input_index": 62,
+      "address": 59097,
+      "value": 14
+    },
+    {
+      "input_index": 63,
+      "address": 59099,
+      "value": 7
+    },
+    {
+      "input_index": 64,
+      "address": 59101,
+      "value": 2
+    },
+    {
+      "input_index": 65,
+      "address": 59103,
+      "value": 7
+    },
+    {
+      "input_index": 66,
+      "address": 59105,
+      "value": 32771
+    },
+    {
+      "input_index": 67,
+      "address": 59107,
+      "value": 1
+    },
+    {
+      "input_index": 68,
+      "address": 59109,
+      "value": 32771
+    },
+    {
+      "input_index": 69,
+      "address": 59111,
+      "value": 49153
+    },
+    {
+      "input_index": 70,
+      "address": 59113,
+      "value": 32768
+    },
+    {
+      "input_index": 71,
+      "address": 59115,
+      "value": 49153
+    },
+    {
+      "input_index": 72,
+      "address": 59117,
+      "value": 64
+    },
+    {
+      "input_index": 73,
+      "address": 59119,
+      "value": 64
+    },
+    {
+      "input_index": 74,
+      "address": 59121,
+      "value": 224
+    },
+    {
+      "input_index": 75,
+      "address": 59123,
+      "value": 32
+    },
+    {
+      "input_index": 76,
+      "address": 59125,
+      "value": 32
+    },
+    {
+      "input_index": 77,
+      "address": 59127,
+      "value": 112
+    },
+    {
+      "input_index": 78,
+      "address": 59129,
+      "value": 16
+    },
+    {
+      "input_index": 79,
+      "address": 59131,
+      "value": 16
+    },
+    {
+      "input_index": 80,
+      "address": 59133,
+      "value": 56
+    },
+    {
+      "input_index": 81,
+      "address": 59135,
+      "value": 8
+    },
+    {
+      "input_index": 82,
+      "address": 59137,
+      "value": 8
+    },
+    {
+      "input_index": 83,
+      "address": 59139,
+      "value": 28
+    },
+    {
+      "input_index": 84,
+      "address": 59141,
+      "value": 4
+    },
+    {
+      "input_index": 85,
+      "address": 59143,
+      "value": 4
+    },
+    {
+      "input_index": 86,
+      "address": 59145,
+      "value": 14
+    },
+    {
+      "input_index": 87,
+      "address": 59147,
+      "value": 2
+    },
+    {
+      "input_index": 88,
+      "address": 59149,
+      "value": 2
+    },
+    {
+      "input_index": 89,
+      "address": 59151,
+      "value": 7
+    },
+    {
+      "input_index": 90,
+      "address": 59153,
+      "value": 1
+    },
+    {
+      "input_index": 91,
+      "address": 59155,
+      "value": 1
+    },
+    {
+      "input_index": 92,
+      "address": 59157,
+      "value": 32771
+    },
+    {
+      "input_index": 93,
+      "address": 59159,
+      "value": 32768
+    },
+    {
+      "input_index": 94,
+      "address": 59161,
+      "value": 32768
+    },
+    {
+      "input_index": 95,
+      "address": 59163,
+      "value": 49153
+    },
+    {
+      "input_index": 96,
+      "address": 59165,
+      "value": 224
+    },
+    {
+      "input_index": 97,
+      "address": 59167,
+      "value": 128
+    },
+    {
+      "input_index": 98,
+      "address": 59169,
+      "value": 224
+    },
+    {
+      "input_index": 99,
+      "address": 59171,
+      "value": 112
+    },
+    {
+      "input_index": 100,
+      "address": 59173,
+      "value": 64
+    },
+    {
+      "input_index": 101,
+      "address": 59175,
+      "value": 112
+    },
+    {
+      "input_index": 102,
+      "address": 59177,
+      "value": 56
+    },
+    {
+      "input_index": 103,
+      "address": 59179,
+      "value": 32
+    },
+    {
+      "input_index": 104,
+      "address": 59181,
+      "value": 56
+    },
+    {
+      "input_index": 105,
+      "address": 59183,
+      "value": 28
+    },
+    {
+      "input_index": 106,
+      "address": 59185,
+      "value": 16
+    },
+    {
+      "input_index": 107,
+      "address": 59187,
+      "value": 28
+    },
+    {
+      "input_index": 108,
+      "address": 59189,
+      "value": 14
+    },
+    {
+      "input_index": 109,
+      "address": 59191,
+      "value": 8
+    },
+    {
+      "input_index": 110,
+      "address": 59193,
+      "value": 14
+    },
+    {
+      "input_index": 111,
+      "address": 59195,
+      "value": 7
+    },
+    {
+      "input_index": 112,
+      "address": 59197,
+      "value": 4
+    },
+    {
+      "input_index": 113,
+      "address": 59199,
+      "value": 7
+    },
+    {
+      "input_index": 114,
+      "address": 59201,
+      "value": 32771
+    },
+    {
+      "input_index": 115,
+      "address": 59203,
+      "value": 2
+    },
+    {
+      "input_index": 116,
+      "address": 59205,
+      "value": 32771
+    },
+    {
+      "input_index": 117,
+      "address": 59207,
+      "value": 49153
+    },
+    {
+      "input_index": 118,
+      "address": 59209,
+      "value": 1
+    },
+    {
+      "input_index": 119,
+      "address": 59211,
+      "value": 49153
+    },
+    {
+      "input_index": 120,
+      "address": 59213,
+      "value": 224
+    },
+    {
+      "input_index": 121,
+      "address": 59215,
+      "value": 224
+    },
+    {
+      "input_index": 122,
+      "address": 59217,
+      "value": 224
+    },
+    {
+      "input_index": 123,
+      "address": 59219,
+      "value": 112
+    },
+    {
+      "input_index": 124,
+      "address": 59221,
+      "value": 112
+    },
+    {
+      "input_index": 125,
+      "address": 59223,
+      "value": 112
+    },
+    {
+      "input_index": 126,
+      "address": 59225,
+      "value": 56
+    },
+    {
+      "input_index": 127,
+      "address": 59227,
+      "value": 56
+    },
+    {
+      "input_index": 128,
+      "address": 58973,
+      "value": 59549
+    },
+    {
+      "input_index": 129,
+      "address": 58975,
+      "value": 59213
+    },
+    {
+      "input_index": 130,
+      "address": 58977,
+      "value": 59261
+    },
+    {
+      "input_index": 131,
+      "address": 58979,
+      "value": 59597
+    },
+    {
+      "input_index": 132,
+      "address": 58981,
+      "value": 59405
+    },
+    {
+      "input_index": 133,
+      "address": 58983,
+      "value": 59549
+    },
+    {
+      "input_index": 134,
+      "address": 58985,
+      "value": 59453
+    },
+    {
+      "input_index": 135,
+      "address": 58987,
+      "value": 59453
+    },
+    {
+      "input_index": 136,
+      "address": 58989,
+      "value": 59357
+    },
+    {
+      "input_index": 137,
+      "address": 58991,
+      "value": 59309
+    },
+    {
+      "input_index": 138,
+      "address": 58993,
+      "value": 59213
+    },
+    {
+      "input_index": 139,
+      "address": 58995,
+      "value": 59213
+    },
+    {
+      "input_index": 140,
+      "address": 58997,
+      "value": 59213
+    },
+    {
+      "input_index": 141,
+      "address": 58999,
+      "value": 59213
+    },
+    {
+      "input_index": 142,
+      "address": 59001,
+      "value": 59213
+    },
+    {
+      "input_index": 143,
+      "address": 59003,
+      "value": 59213
+    },
+    {
+      "input_index": 144,
+      "address": 59005,
+      "value": 59501
+    },
+    {
+      "input_index": 145,
+      "address": 59007,
+      "value": 59117
+    },
+    {
+      "input_index": 146,
+      "address": 59009,
+      "value": 59165
+    },
+    {
+      "input_index": 147,
+      "address": 59011,
+      "value": 59069
+    },
+    {
+      "input_index": 148,
+      "address": 59013,
+      "value": 16512
+    },
+    {
+      "input_index": 149,
+      "address": 59015,
+      "value": 4128
+    },
+    {
+      "input_index": 150,
+      "address": 59017,
+      "value": 1032
+    },
+    {
+      "input_index": 151,
+      "address": 59019,
+      "value": 258
+    },
+    {
+      "input_index": 152,
+      "address": 59021,
+      "value": 65311
+    },
+    {
+      "input_index": 153,
+      "address": 59023,
+      "value": 0
+    },
+    {
+      "input_index": 154,
+      "address": 59025,
+      "value": 0
+    },
+    {
+      "input_index": 155,
+      "address": 59027,
+      "value": 65423
+    },
+    {
+      "input_index": 156,
+      "address": 59029,
+      "value": 0
+    },
+    {
+      "input_index": 157,
+      "address": 59031,
+      "value": 0
+    },
+    {
+      "input_index": 158,
+      "address": 59033,
+      "value": 65479
+    },
+    {
+      "input_index": 159,
+      "address": 59035,
+      "value": 0
+    },
+    {
+      "input_index": 160,
+      "address": 59037,
+      "value": 0
+    },
+    {
+      "input_index": 161,
+      "address": 59039,
+      "value": 65507
+    },
+    {
+      "input_index": 162,
+      "address": 59041,
+      "value": 0
+    },
+    {
+      "input_index": 163,
+      "address": 59043,
+      "value": 0
+    },
+    {
+      "input_index": 164,
+      "address": 59045,
+      "value": 65521
+    },
+    {
+      "input_index": 165,
+      "address": 59047,
+      "value": 0
+    },
+    {
+      "input_index": 166,
+      "address": 59049,
+      "value": 0
+    },
+    {
+      "input_index": 167,
+      "address": 59051,
+      "value": 65528
+    },
+    {
+      "input_index": 168,
+      "address": 59053,
+      "value": 0
+    },
+    {
+      "input_index": 169,
+      "address": 59055,
+      "value": 0
+    },
+    {
+      "input_index": 170,
+      "address": 59057,
+      "value": 32764
+    },
+    {
+      "input_index": 171,
+      "address": 59059,
+      "value": 0
+    },
+    {
+      "input_index": 172,
+      "address": 59061,
+      "value": 0
+    },
+    {
+      "input_index": 173,
+      "address": 59063,
+      "value": 16382
+    },
+    {
+      "input_index": 174,
+      "address": 59065,
+      "value": 0
+    },
+    {
+      "input_index": 175,
+      "address": 59067,
+      "value": 0
+    },
+    {
+      "input_index": 176,
+      "address": 59069,
+      "value": 224
+    },
+    {
+      "input_index": 177,
+      "address": 59071,
+      "value": 64
+    },
+    {
+      "input_index": 178,
+      "address": 59073,
+      "value": 224
+    },
+    {
+      "input_index": 179,
+      "address": 59075,
+      "value": 112
+    },
+    {
+      "input_index": 180,
+      "address": 59077,
+      "value": 32
+    },
+    {
+      "input_index": 181,
+      "address": 59079,
+      "value": 112
+    },
+    {
+      "input_index": 182,
+      "address": 59081,
+      "value": 56
+    },
+    {
+      "input_index": 183,
+      "address": 59083,
+      "value": 16
+    },
+    {
+      "input_index": 184,
+      "address": 59085,
+      "value": 56
+    },
+    {
+      "input_index": 185,
+      "address": 59087,
+      "value": 28
+    },
+    {
+      "input_index": 186,
+      "address": 59089,
+      "value": 8
+    },
+    {
+      "input_index": 187,
+      "address": 59091,
+      "value": 28
+    },
+    {
+      "input_index": 188,
+      "address": 59093,
+      "value": 14
+    },
+    {
+      "input_index": 189,
+      "address": 59095,
+      "value": 4
+    },
+    {
+      "input_index": 190,
+      "address": 59097,
+      "value": 14
+    },
+    {
+      "input_index": 191,
+      "address": 59099,
+      "value": 7
+    },
+    {
+      "input_index": 192,
+      "address": 59101,
+      "value": 2
+    },
+    {
+      "input_index": 193,
+      "address": 59103,
+      "value": 7
+    },
+    {
+      "input_index": 194,
+      "address": 59105,
+      "value": 32771
+    },
+    {
+      "input_index": 195,
+      "address": 59107,
+      "value": 1
+    },
+    {
+      "input_index": 196,
+      "address": 59109,
+      "value": 32771
+    },
+    {
+      "input_index": 197,
+      "address": 59111,
+      "value": 49153
+    },
+    {
+      "input_index": 198,
+      "address": 59113,
+      "value": 32768
+    },
+    {
+      "input_index": 199,
+      "address": 59115,
+      "value": 49153
+    },
+    {
+      "input_index": 200,
+      "address": 59117,
+      "value": 64
+    },
+    {
+      "input_index": 201,
+      "address": 59119,
+      "value": 64
+    },
+    {
+      "input_index": 202,
+      "address": 59121,
+      "value": 224
+    },
+    {
+      "input_index": 203,
+      "address": 59123,
+      "value": 32
+    },
+    {
+      "input_index": 204,
+      "address": 59125,
+      "value": 32
+    },
+    {
+      "input_index": 205,
+      "address": 59127,
+      "value": 112
+    },
+    {
+      "input_index": 206,
+      "address": 59129,
+      "value": 16
+    },
+    {
+      "input_index": 207,
+      "address": 59131,
+      "value": 16
+    },
+    {
+      "input_index": 208,
+      "address": 59133,
+      "value": 56
+    },
+    {
+      "input_index": 209,
+      "address": 59135,
+      "value": 8
+    },
+    {
+      "input_index": 210,
+      "address": 59137,
+      "value": 8
+    },
+    {
+      "input_index": 211,
+      "address": 59139,
+      "value": 28
+    },
+    {
+      "input_index": 212,
+      "address": 59141,
+      "value": 4
+    },
+    {
+      "input_index": 213,
+      "address": 59143,
+      "value": 4
+    },
+    {
+      "input_index": 214,
+      "address": 59145,
+      "value": 14
+    },
+    {
+      "input_index": 215,
+      "address": 59147,
+      "value": 2
+    },
+    {
+      "input_index": 216,
+      "address": 59149,
+      "value": 2
+    },
+    {
+      "input_index": 217,
+      "address": 59151,
+      "value": 7
+    },
+    {
+      "input_index": 218,
+      "address": 59153,
+      "value": 1
+    },
+    {
+      "input_index": 219,
+      "address": 59155,
+      "value": 1
+    },
+    {
+      "input_index": 220,
+      "address": 59157,
+      "value": 32771
+    },
+    {
+      "input_index": 221,
+      "address": 59159,
+      "value": 32768
+    },
+    {
+      "input_index": 222,
+      "address": 59161,
+      "value": 32768
+    },
+    {
+      "input_index": 223,
+      "address": 59163,
+      "value": 49153
+    },
+    {
+      "input_index": 224,
+      "address": 59165,
+      "value": 224
+    },
+    {
+      "input_index": 225,
+      "address": 59167,
+      "value": 128
+    },
+    {
+      "input_index": 226,
+      "address": 59169,
+      "value": 224
+    },
+    {
+      "input_index": 227,
+      "address": 59171,
+      "value": 112
+    },
+    {
+      "input_index": 228,
+      "address": 59173,
+      "value": 64
+    },
+    {
+      "input_index": 229,
+      "address": 59175,
+      "value": 112
+    },
+    {
+      "input_index": 230,
+      "address": 59177,
+      "value": 56
+    },
+    {
+      "input_index": 231,
+      "address": 59179,
+      "value": 32
+    },
+    {
+      "input_index": 232,
+      "address": 59181,
+      "value": 56
+    },
+    {
+      "input_index": 233,
+      "address": 59183,
+      "value": 28
+    },
+    {
+      "input_index": 234,
+      "address": 59185,
+      "value": 16
+    },
+    {
+      "input_index": 235,
+      "address": 59187,
+      "value": 28
+    },
+    {
+      "input_index": 236,
+      "address": 59189,
+      "value": 14
+    },
+    {
+      "input_index": 237,
+      "address": 59191,
+      "value": 8
+    },
+    {
+      "input_index": 238,
+      "address": 59193,
+      "value": 14
+    },
+    {
+      "input_index": 239,
+      "address": 59195,
+      "value": 7
+    },
+    {
+      "input_index": 240,
+      "address": 59197,
+      "value": 4
+    },
+    {
+      "input_index": 241,
+      "address": 59199,
+      "value": 7
+    },
+    {
+      "input_index": 242,
+      "address": 59201,
+      "value": 32771
+    },
+    {
+      "input_index": 243,
+      "address": 59203,
+      "value": 2
+    },
+    {
+      "input_index": 244,
+      "address": 59205,
+      "value": 32771
+    },
+    {
+      "input_index": 245,
+      "address": 59207,
+      "value": 49153
+    },
+    {
+      "input_index": 246,
+      "address": 59209,
+      "value": 1
+    },
+    {
+      "input_index": 247,
+      "address": 59211,
+      "value": 49153
+    },
+    {
+      "input_index": 248,
+      "address": 59213,
+      "value": 224
+    },
+    {
+      "input_index": 249,
+      "address": 59215,
+      "value": 224
+    },
+    {
+      "input_index": 250,
+      "address": 59217,
+      "value": 224
+    },
+    {
+      "input_index": 251,
+      "address": 59219,
+      "value": 112
+    },
+    {
+      "input_index": 252,
+      "address": 59221,
+      "value": 112
+    },
+    {
+      "input_index": 253,
+      "address": 59223,
+      "value": 112
+    },
+    {
+      "input_index": 254,
+      "address": 59225,
+      "value": 56
+    },
+    {
+      "input_index": 255,
+      "address": 59227,
+      "value": 56
+    }
+  ],
+  "glyph_pointer_reader_returns_prefix_address_for_any_byte_index": false,
+  "arbitrary_pointer_tables_computed_or_generated_entries_exhausted": false,
+  "caller_paging_contracts_globally_proved": false,
+  "legacy_relocation_or_full_game_unreachability_proved": false,
+  "prefix_classified_unused_by_this_inspection": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

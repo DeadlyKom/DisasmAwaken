@@ -1,0 +1,202 @@
+{
+  "passed": true,
+  "source_script_sha256": "b05f6272ed96cc85d1a70dc5c08ceca02f689a1dcd04c3770994e4d0759a9268",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "absolute_LD_stores_checked": 2514,
+  "absolute_LD_stores_by_region": {
+    "Intro": 41,
+    "IntroUnpack": 2,
+    "StationBoot": 30,
+    "Station": 457,
+    "Text": 22,
+    "Map": 210,
+    "Help": 6,
+    "Music": 269,
+    "ActionBoot": 15,
+    "Action": 754,
+    "ThreeD": 211,
+    "Voxel": 65,
+    "Controls": 111,
+    "Final": 19,
+    "StationExit": 1,
+    "StationFinalExit": 1,
+    "D3D": 300
+  },
+  "physical_EventHandler_words": 46,
+  "numeric_overlap_count": 1,
+  "numeric_overlaps": [
+    {
+      "region": "Station",
+      "writer": 25461,
+      "target": 61764,
+      "size": 1,
+      "operation": "LD (#F144),A",
+      "numeric_field_overlaps": [
+        {
+          "address": 61764,
+          "index": 4,
+          "EventHandler_byte": 1
+        }
+      ],
+      "known_direct_caller_region": "D3D",
+      "known_direct_caller": 57521,
+      "required_window_bank": 4,
+      "Station_interface_table_bank": 0,
+      "runtime_target_in_known_context": "PreviewFaceHeaders.Quad4",
+      "writes_Station_EventHandler_in_known_context": false,
+      "arbitrary_entry_with_bank0_excluded": false
+    }
+  ],
+  "direct_absolute_Station_table_writer_in_known_caller_context_found": false,
+  "GetItemField_direct_call_count": 14,
+  "GetItemField_prepared_inputs": [
+    {
+      "region": "StationBoot",
+      "call": 17021,
+      "A_load": 17019,
+      "field_offset": 10,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 30818,
+      "A_load": 30817,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 30964,
+      "A_load": 30960,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 32309,
+      "A_load": 32307,
+      "field_offset": 4,
+      "transitive_memory_effects_exhausted": false,
+      "own_following_store_field_offsets": [
+        4
+      ],
+      "own_following_store_bit": 0,
+      "own_following_store_changes_EventHandler": false
+    },
+    {
+      "region": "Station",
+      "call": 32319,
+      "A_load": 32317,
+      "field_offset": 4,
+      "transitive_memory_effects_exhausted": false,
+      "own_following_store_field_offsets": [
+        4
+      ],
+      "own_following_store_bit": 0,
+      "own_following_store_changes_EventHandler": false
+    },
+    {
+      "region": "Station",
+      "call": 40429,
+      "A_load": 40428,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 42693,
+      "A_load": 42692,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 48684,
+      "A_load": 48682,
+      "field_offset": 12,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 49071,
+      "A_load": 49070,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 49143,
+      "A_load": 49142,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 49807,
+      "A_load": 49806,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 49897,
+      "A_load": 49896,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false
+    },
+    {
+      "region": "Station",
+      "call": 51363,
+      "A_load": 51362,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false,
+      "model_report": "Tools/Disasm/Reports/TrackGeometryVerification.json",
+      "model_report_sha256": "237a2cb48eafd6c1a5a5e33358eb52ead10f4d74b134641cd58e204063a87106",
+      "model_cases": 18432,
+      "model_selected_record_store_offsets_by_action": {
+        "move": [
+          0,
+          1
+        ],
+        "resize": [
+          2,
+          3
+        ],
+        "none": []
+      },
+      "model_selected_EventHandler_never_written": true,
+      "model_reexecuted_in_this_inspector": false,
+      "IRQ_and_arbitrary_stack_aliases_proved": false
+    },
+    {
+      "region": "Station",
+      "call": 52157,
+      "A_load": 52156,
+      "field_offset": 0,
+      "transitive_memory_effects_exhausted": false,
+      "own_following_store_field_offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_following_read_field_offsets": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "own_following_store_changes_EventHandler": false,
+      "stack_frame_integrity_and_no_IRQ_required": true
+    }
+  ],
+  "GetItemField_three_local_writer_fragments_preserve_EventHandler": true,
+  "GetItemField_tracker_model_evidence_current": true,
+  "all_indirect_stores_block_transfers_stack_and_generated_writers_exhausted": false,
+  "arbitrary_bank_state_or_entry_safety_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

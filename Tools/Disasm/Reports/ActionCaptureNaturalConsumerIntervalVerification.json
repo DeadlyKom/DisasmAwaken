@@ -1,0 +1,2397 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "slot": 0,
+      "record": 41216,
+      "captured_pointer": 41216,
+      "visited_records": [
+        41216
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1004,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16203,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 1,
+      "record": 41280,
+      "captured_pointer": 41280,
+      "visited_records": [
+        41216,
+        41280
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1020,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16187,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 2,
+      "record": 41344,
+      "captured_pointer": 41344,
+      "visited_records": [
+        41216,
+        41280,
+        41344
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1036,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16171,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 3,
+      "record": 41408,
+      "captured_pointer": 41408,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1052,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16155,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 4,
+      "record": 41472,
+      "captured_pointer": 41472,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1068,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16139,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 5,
+      "record": 41536,
+      "captured_pointer": 41536,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1084,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16123,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 6,
+      "record": 41600,
+      "captured_pointer": 41600,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1100,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16107,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 7,
+      "record": 41664,
+      "captured_pointer": 41664,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1116,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16091,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 8,
+      "record": 41728,
+      "captured_pointer": 41728,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1132,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16075,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 9,
+      "record": 41792,
+      "captured_pointer": 41792,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1148,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16059,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 10,
+      "record": 41856,
+      "captured_pointer": 41856,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1164,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16043,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 11,
+      "record": 41920,
+      "captured_pointer": 41920,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1180,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16027,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 12,
+      "record": 41984,
+      "captured_pointer": 41984,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1196,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 16011,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 13,
+      "record": 42048,
+      "captured_pointer": 42048,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1212,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15995,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 14,
+      "record": 42112,
+      "captured_pointer": 42112,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1228,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15979,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 15,
+      "record": 42176,
+      "captured_pointer": 42176,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1244,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15963,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 16,
+      "record": 42240,
+      "captured_pointer": 42240,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1260,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15947,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 17,
+      "record": 42304,
+      "captured_pointer": 42304,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1276,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15931,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 18,
+      "record": 42368,
+      "captured_pointer": 42368,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1292,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15915,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 19,
+      "record": 42432,
+      "captured_pointer": 42432,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1308,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15899,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 20,
+      "record": 42496,
+      "captured_pointer": 42496,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1324,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15883,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 21,
+      "record": 42560,
+      "captured_pointer": 42560,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1340,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15867,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 22,
+      "record": 42624,
+      "captured_pointer": 42624,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1356,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15851,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 23,
+      "record": 42688,
+      "captured_pointer": 42688,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1372,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15835,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    },
+    {
+      "slot": 24,
+      "record": 42752,
+      "captured_pointer": 42752,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688,
+        42752
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 1388,
+      "paging_writes": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49150,
+        "interval_CPU_steps": 15819,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 1,
+        "pool_preserved_except_expected_consumer_fields": true
+      }
+    }
+  ],
+  "working_slot_count": 25,
+  "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+  "start": 43133,
+  "all_preparatory_children_executed": true,
+  "captured_pointer_matches_selected_slot": true,
+  "fixture_Gate": 0,
+  "fixture_reference_xy": [
+    119,
+    43
+  ],
+  "fixture_vector": [
+    0,
+    0,
+    4096
+  ],
+  "fixture_model_offset": 0,
+  "fixture_angles": [
+    0,
+    0,
+    0
+  ],
+  "fixture_record_other_fields_zero": true,
+  "fixture_scene_basis_diagonal": 127,
+  "original_end_marker_8080_retained": true,
+  "ApplyPendingRecordLink_executed": true,
+  "full_frame_after_capture_executed": false,
+  "all_geometries_and_matrices_exhausted": false,
+  "natural_enable_event_proved": false,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "capture_write_at": 58214,
+  "stop": 43243,
+  "segmented_consumer_call": false,
+  "natural_consumer_return": 43243,
+  "remaining_frame_between_producer_and_consumer_executed": true,
+  "original_CONTROL_bank1_loaded": true,
+  "non_AY_input_ports_return_FF": true,
+  "AY_input_reads_current_register_latch": true,
+  "complete_UpdateFrame_entry_and_tail_executed": false,
+  "full_game_reachability_proved": false
+}

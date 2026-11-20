@@ -1,0 +1,649 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "17e36d3b7faefb09b166b9f8644882e0051b068964d55563e630c68cbd57c199",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "original_instructions_checked": 22066,
+  "regions": [
+    "D3D",
+    "Help",
+    "Map",
+    "Station",
+    "StationBoot",
+    "StationExit",
+    "Text"
+  ],
+  "counts": {
+    "D3D": 20,
+    "Help": 0,
+    "Map": 10,
+    "Station": 4,
+    "StationBoot": 0,
+    "StationExit": 1,
+    "Text": 3
+  },
+  "explicit_SP_sites": 38,
+  "sites": [
+    {
+      "region": "Station",
+      "PC": 39663,
+      "slot": 4,
+      "operation": "LD SP,#9C43",
+      "function": "Interrupt",
+      "path": "Source/Station/Interrupt.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 40003
+    },
+    {
+      "region": "Station",
+      "PC": 39948,
+      "slot": 4,
+      "operation": "LD SP,#0000",
+      "function": "Interrupt",
+      "path": "Source/Station/Interrupt.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "Station",
+      "PC": 41119,
+      "slot": 4,
+      "operation": "LD SP,#A104",
+      "function": "FillWindowBody",
+      "path": "Source/Station/FillWindowBody.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 41220
+    },
+    {
+      "region": "Station",
+      "PC": 41152,
+      "slot": 4,
+      "operation": "LD SP,#0000",
+      "function": "FillWindowBody",
+      "path": "Source/Station/FillWindowBody.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "Text",
+      "PC": 49164,
+      "slot": 5,
+      "operation": "LD SP,(#C01C)",
+      "function": "NextCommand",
+      "path": "Source/Text/NextCommand.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Text",
+      "PC": 49179,
+      "slot": 5,
+      "operation": "LD SP,#0000",
+      "function": "SkipLine",
+      "path": "Source/Text/SkipLine.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "Text",
+      "PC": 49383,
+      "slot": 5,
+      "operation": "LD SP,(#C01C)",
+      "function": "FinishScript",
+      "path": "Source/Text/FinishScript.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 49526,
+      "slot": 7,
+      "operation": "LD SP,#F1FE",
+      "function": "DrawMapScene",
+      "path": "Source/Map/DrawMapScene.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 61950
+    },
+    {
+      "region": "Map",
+      "PC": 49709,
+      "slot": 7,
+      "operation": "LD SP,#0000",
+      "function": "DrawMapScene",
+      "path": "Source/Map/DrawMapScene.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "Map",
+      "PC": 50451,
+      "slot": 7,
+      "operation": "LD SP,#F200",
+      "function": "BuildVisibleMapPoints",
+      "path": "Source/Map/BuildVisibleMapPoints.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 61952
+    },
+    {
+      "region": "Map",
+      "PC": 50613,
+      "slot": 7,
+      "operation": "LD SP,#0000",
+      "function": "BuildVisibleMapPoints",
+      "path": "Source/Map/BuildVisibleMapPoints.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "Map",
+      "PC": 58139,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "RasterizeArcEdges",
+      "path": "Source/Map/RasterizeArcEdges.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 58311,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "RasterizeArcEdges",
+      "path": "Source/Map/RasterizeArcEdges.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 58323,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "RasterizeArcEdges",
+      "path": "Source/Map/RasterizeArcEdges.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 58586,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "RasterizeArcEdges",
+      "path": "Source/Map/RasterizeArcEdges.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 58790,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "PreviousRasterRow",
+      "path": "Source/Map/PreviousRasterRow.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "Map",
+      "PC": 58834,
+      "slot": 7,
+      "operation": "LD SP,(#DFB4)",
+      "function": "NextRasterRow",
+      "path": "Source/Map/NextRasterRow.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "StationExit",
+      "PC": 16962,
+      "slot": 4,
+      "operation": "LD SP,#6000",
+      "function": "LoadAction",
+      "path": "Source/StationExit/LoadAction.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 24576
+    },
+    {
+      "region": "D3D",
+      "PC": 53885,
+      "slot": 6,
+      "operation": "LD SP,#0000",
+      "function": "StepPreviewPolygonRow",
+      "path": "Source/D3D/StepPreviewPolygonRow.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "D3D",
+      "PC": 54489,
+      "slot": 6,
+      "operation": "LD SP,#FFE0",
+      "function": "FillPreviewPolygon",
+      "path": "Source/D3D/FillPreviewPolygon.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 65504
+    },
+    {
+      "region": "D3D",
+      "PC": 55564,
+      "slot": 6,
+      "operation": "LD SP,#C600",
+      "function": "ProjectPreviewVertexGroup",
+      "path": "Source/D3D/ProjectPreviewVertexGroup.asm",
+      "source_kind": "nonzero_immediate",
+      "immediate": 50688
+    },
+    {
+      "region": "D3D",
+      "PC": 55824,
+      "slot": 6,
+      "operation": "LD SP,#0000",
+      "function": "ProjectPreviewVertexGroup",
+      "path": "Source/D3D/ProjectPreviewVertexGroup.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    },
+    {
+      "region": "D3D",
+      "PC": 56253,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "ProjectPreviewVertex",
+      "path": "Source/D3D/ProjectPreviewVertex.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 56268,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "ProjectPreviewVertex",
+      "path": "Source/D3D/ProjectPreviewVertex.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 56278,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "ProjectPreviewVertex",
+      "path": "Source/D3D/ProjectPreviewVertex.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60299,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60318,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60354,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60374,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60411,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60431,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "TransformPreviewCoords",
+      "path": "Source/D3D/TransformPreviewCoords.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60592,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "BuildPreviewQueue",
+      "path": "Source/D3D/BuildPreviewQueue.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60734,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "BuildPreviewQueue",
+      "path": "Source/D3D/BuildPreviewQueue.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60736,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "BuildPreviewQueue",
+      "path": "Source/D3D/BuildPreviewQueue.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 60770,
+      "slot": 6,
+      "operation": "LD SP,(#EEEF)",
+      "function": "BuildPreviewQueue",
+      "path": "Source/D3D/BuildPreviewQueue.asm",
+      "source_kind": "memory_word",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 61139,
+      "slot": 6,
+      "operation": "LD SP,HL",
+      "function": "InsertPreviewQueue",
+      "path": "Source/D3D/InsertPreviewQueue.asm",
+      "source_kind": "register",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 61154,
+      "slot": 6,
+      "operation": "INC SP",
+      "function": "InsertPreviewQueue",
+      "path": "Source/D3D/InsertPreviewQueue.asm",
+      "source_kind": "increment",
+      "immediate": null
+    },
+    {
+      "region": "D3D",
+      "PC": 61166,
+      "slot": 6,
+      "operation": "LD SP,#0000",
+      "function": "RestorePreviewStack",
+      "path": "Source/D3D/RestorePreviewStack.asm",
+      "source_kind": "zero_immediate_operand",
+      "immediate": 0
+    }
+  ],
+  "station_local_stack_contracts": {
+    "station_explicit_sites": [
+      39663,
+      39948,
+      41119,
+      41152
+    ],
+    "original_operations_checked": 17,
+    "Interrupt": {
+      "saved_operand": 39949,
+      "temporary_stack_top": 40003,
+      "captured_value": "SP_after_hardware_PC_push",
+      "resumed_SP": "captured_SP_plus_2_mod_65536",
+      "hardware_PC_source": "captured_SP_and_captured_SP_plus_1",
+      "continuation_operand": 39953,
+      "return_uses_JP_not_RET": true
+    },
+    "FillWindowBody": {
+      "saved_operand": 41153,
+      "temporary_stack_top": 41220,
+      "restored_SP_before_final_RET": "captured_entry_SP",
+      "SP_after_final_RET": "captured_entry_SP_plus_2_mod_65536",
+      "eight_RET_source_interval": [
+        41220,
+        41236
+      ],
+      "eight_RET_chain_required": true
+    },
+    "direct_temporary_stack_tops_outside_station_tail": true,
+    "every_callee_stack_depth_proved": false,
+    "saved_operands_and_return_words_intact_required": true,
+    "arbitrary_entry_SP_outside_tail_not_proved": true,
+    "all_implicit_stack_accesses_or_bank_contexts_closed": false
+  },
+  "Text_local_stack_contracts": {
+    "Text_explicit_sites": [
+      49164,
+      49179,
+      49383
+    ],
+    "original_operations_checked": 15,
+    "save_writer": 49156,
+    "saved_operand": 49180,
+    "captured_value": "RunMarketScript_entry_SP",
+    "NextCommand": {
+      "restored_SP": "captured_entry_SP",
+      "NUL_return_PC_source": "captured_entry_SP_word",
+      "SP_after_NUL_RET": "captured_entry_SP_plus_2_mod_65536"
+    },
+    "SkipLine": {
+      "restored_SP": "captured_entry_SP",
+      "immediate_operand_is_same_bytes_as_saved_word": true,
+      "StopAtLine_nonzero_RET_SP": "captured_entry_SP_plus_2_mod_65536"
+    },
+    "FinishScript": {
+      "restored_SP": "captured_entry_SP",
+      "SP_after_RET": "captured_entry_SP_plus_2_mod_65536"
+    },
+    "nested_RunMarketScript_overwrites_shared_saved_SP": true,
+    "saved_operand_and_original_return_word_intact_required": true,
+    "all_script_memory_writers_or_reentry_excluded": false,
+    "entry_SP_and_physical_bank_context_not_proved": true
+  },
+  "Map_local_stack_contracts": {
+    "Map_explicit_sites": [
+      49526,
+      49709,
+      50451,
+      50613,
+      58139,
+      58311,
+      58323,
+      58586,
+      58790,
+      58834
+    ],
+    "original_operations_checked": 15,
+    "existing_proof_reports_sha256": {
+      "MapArcStackDomainInspection.json": "9c7e740833b050b6d9036cd2420a4089d236bb2335bef7845606ed777b8c8271",
+      "MapSectorStackDomainInspection.json": "6d61aad47ee58a75a2948e72fdcdde0fd6f0ca27a0bf838058cfc572a16c47eb"
+    },
+    "existing_abstract_walks_reexecuted": false,
+    "DrawMapScene": {
+      "save_writer": 49484,
+      "saved_operand": 49710,
+      "stack_top": 61950,
+      "POP_read_interval": [
+        61950,
+        62975
+      ],
+      "SP_before_restore": 62976
+    },
+    "BuildVisibleMapPoints": {
+      "save_writer": 50406,
+      "saved_operand": 50614,
+      "stack_top": 61952,
+      "POP_read_interval": [
+        61952,
+        62975
+      ],
+      "SP_before_restore": 62976
+    },
+    "RasterStack": {
+      "address": 57268,
+      "writers": [
+        58071,
+        58247,
+        58520
+      ],
+      "restore_sites": [
+        58139,
+        58311,
+        58323,
+        58586,
+        58790,
+        58834
+      ],
+      "saved_frame_and_return_words_intact_required": true
+    },
+    "numeric_POP_overlap_with_station_tail": [
+      62686,
+      62975
+    ],
+    "numeric_overlap_bytes": 290,
+    "KARTA_selected_page_1_required": true,
+    "station_tail_physical_page": 0,
+    "numeric_overlap_is_not_physical_provenance": true,
+    "actual_caller_SP_and_all_physical_bank_switch_paths_proved": false
+  },
+  "D3D_stack_sources": {
+    "D3D_explicit_sites": [
+      53885,
+      54489,
+      55564,
+      55824,
+      56253,
+      56268,
+      56278,
+      60299,
+      60318,
+      60354,
+      60374,
+      60411,
+      60431,
+      60592,
+      60734,
+      60736,
+      60770,
+      61139,
+      61154,
+      61166
+    ],
+    "groups": {
+      "polygon": [
+        53885,
+        54489
+      ],
+      "projection": [
+        55564,
+        55824,
+        56253,
+        56268,
+        56278
+      ],
+      "arithmetic": [
+        60299,
+        60318,
+        60354,
+        60374,
+        60411,
+        60431
+      ],
+      "queue": [
+        60592,
+        60734,
+        60736,
+        60770,
+        61139,
+        61154,
+        61166
+      ]
+    },
+    "arithmetic_procedure_instructions_checked": 146,
+    "arithmetic_procedure_CPU_stack_operations": [],
+    "arithmetic_SP_value_alone_does_not_imply_memory_access": true,
+    "arithmetic_hardware_IRQ_NMI_or_corrupted_control_flow_excluded": true,
+    "own_original_D3D_port_output_sites": [],
+    "projection_initial_C600_low_operand_is_mutable": true,
+    "original_D3D_physical_bank": 4,
+    "station_tail_physical_bank": 0,
+    "external_calls_IRQ_and_modified_code_bank_effects_exhausted": false,
+    "all_nonarithmetic_SP_values_and_memory_domains_proved": false
+  },
+  "arithmetic_CPU_stack_call_negative_control_rejected": true,
+  "StationExit_stack_transfer": {
+    "site": 16962,
+    "SP": 24576,
+    "tail_JP": 16965,
+    "target": 24576,
+    "previous_return_stack_discarded": true
+  },
+  "Intro_station_stack_setup": {
+    "path": "Source/Intro/LoadStation.asm",
+    "instructions_physically_checked": 38,
+    "SP_set_at": 26073,
+    "SP_value": 24575,
+    "station_target": 25344,
+    "target_PUSH": 26118,
+    "terminal_JP_TRDOS": 26130,
+    "normal_balanced_DOS_return_required": true,
+    "whole_station_runtime_stack_invariant_proved": false
+  },
+  "explicit_SP_source_coverage": {
+    "sites": 38,
+    "covered": 38,
+    "uncovered": [],
+    "duplicate_sites": [],
+    "groups": {
+      "Station": 4,
+      "Text": 3,
+      "Map": 10,
+      "D3D": 20,
+      "StationExit": 1
+    },
+    "complete_value_domains_or_memory_access_proof": false
+  },
+  "changed_Text_SP_source_negative_control_rejected": true,
+  "missing_second_increment_negative_control_rejected": true,
+  "station_tail_cpu_interval": [
+    62686,
+    65536
+  ],
+  "station_tail_physical_bank": 0,
+  "implicit_CALL_PUSH_RET_POP_RST_EX_SP_and_IRQ_sites_included": false,
+  "memory_register_and_patched_SP_values_proved": false,
+  "bank_context_at_each_stack_access_proved": false,
+  "station_tail_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

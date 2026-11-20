@@ -10,6 +10,20 @@
   "original_im2_only_at_caption_halt": true,
   "music_disabled": true,
   "independent_caption_bitmap": false,
+  "own_original_and_prepared_entry_bytes_checked": true,
+  "own_active_M1": [
+    8
+  ],
+  "own_each_instruction_R_checked": true,
+  "tail_after_caption_every_opcode_prefix_and_R_checked": true,
+  "tail_after_caption_M1_range": [
+    875,
+    14109
+  ],
+  "whole_caption_R_verified": false,
+  "all_tail_final_registers_except_time_checked": true,
+  "disabled_all_R_and_full_registers_except_time_checked": true,
+  "disabled_RET_M1": 1,
   "native_execution": false,
   "assembly_executed": false
 }

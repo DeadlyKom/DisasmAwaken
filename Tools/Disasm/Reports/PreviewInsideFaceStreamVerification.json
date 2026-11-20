@@ -21,5 +21,18 @@
   "convex_onscreen_zero_origin_profile": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values_across_fixtures": true,
+  "every_instruction_R_step_checked": true,
+  "immutable_opcode_and_prefix_bytes_checked": true,
+  "mutable_edge_opcode_pairs_checked_from_expected_events": true,
+  "final_mutable_operands_checked_by_existing_oracles": true,
+  "empty_stream_M1": 3,
+  "full_M1": {
+    "min": 3,
+    "max": 63040,
+    "distinct": 176
+  },
+  "maximum_observed_CPU_stack_bytes": 14,
+  "maximum_observed_FFE0_stack_bytes": 6
 }

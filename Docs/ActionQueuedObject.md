@@ -1,5 +1,8 @@
 # Подготовка и вывод текущего узла очереди
 
+Отдельное [наблюдение пропускаемых байтов узлов](ActionRenderQueueInsert.md#наблюдение-при-разных-фазах-и-базах)
+дополняет композиционную проверку, сохраняя её исходный отчёт.
+
 [RenderQueuedObject](../Source/Action/RenderQueuedObject.asm) занимает E4DB..E4FE ACTION банка 0. [ReadRenderQueue.LoadNode](ActionRenderQueueControl.md) уже восстановил параметры и оставил указатель FActionRenderNode на CPU-стеке. Этот фрагмент последовательно вызывает [BuildRenderCoefficients](ActionRenderCoefficients.md), [ComposeRenderMatrix](ActionRenderMatrix.md), [TransformObjectVertices](ActionObjectVertices.md) и [ClassifyProjectedVertices](ActionVertexCodes.md).
 
 Нулевой результат классификатора с Zero означает маркер отказа перспективы 80xx, такой объект не рисуется. Затем проверяется общий внешний предел, отсутствующий разряд инверсной старшей тетрады означает нахождение всех точек снаружи одной стороны. Только после этих отказов младшая тетрада выбирает [RenderInsideRecords](ActionPacketRenderer.md) либо [RenderClippedRecords](ActionClippedPacketRenderer.md).

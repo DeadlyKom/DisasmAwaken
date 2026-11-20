@@ -54,5 +54,8 @@
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false,
-  "full_game_loop_proved": false
+  "full_game_loop_proved": false,
+  "HALT_is_skipped_in_model": true,
+  "full_M1_R_proved": false,
+  "actual_IRQ_and_wait_time_proved": false
 }

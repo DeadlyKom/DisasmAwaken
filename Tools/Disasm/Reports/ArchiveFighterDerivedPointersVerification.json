@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_disk_offset": 569600,
+  "original_instructions_checked": 1325,
+  "opponent_prefix_cases": 1024,
+  "keyboard_cases": 1024,
+  "initialization_prefix_executed_to": 16402,
+  "initialized_other_record_XOR": 215,
+  "opponent_reads_only_offset": 20,
+  "opponent_comparisons_stop_before_following_branch": true,
+  "initial_L_values": 256,
+  "Side_values": 256,
+  "constant_keyboard_port_profiles": [
+    0,
+    255
+  ],
+  "original_keyboard_tables_preserved": true,
+  "exact_record_read_order_and_all_CPU_writes_checked": true,
+  "IX_and_SP_checked": true,
+  "observer_read_and_same_value_write_positive_control": true,
+  "unknown_field_accesses_in_these_profiles": 0,
+  "all_port_value_combinations_exhausted": false,
+  "remaining_indirect_record_accesses_exhausted": false,
+  "full_RAM_all_registers_compared": false,
+  "DOS_executed": false,
+  "IRQ_executed": false,
+  "global_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

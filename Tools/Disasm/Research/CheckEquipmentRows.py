@@ -6,7 +6,17 @@ from CheckKeyLabel import glyph
 from CheckNumberOutput import expected_codes
 from CheckEnvironmentRows import inc_flags
 from CheckGlyphRenderer import compare_flags
-from skoolkit.simutils import SP
+from skoolkit.simutils import SP,PC
+from skoolkit.simulator import Simulator
+from CheckPreviewFrame import FrameRefreshTrace
+
+
+class RowsCPU(Simulator):
+ refresh=None
+ def run(self,*args,**kwargs):
+  if self.refresh is None:return super().run(*args,**kwargs)
+  assert not args and not kwargs
+  r=self.registers;self.refresh.before(self.memory,r[PC],r[15]);result=super().run();self.refresh.after(r[15]);return result
 
 
 def reference(m,top,width,height,origin=(3,3),*,bases=(0x988E,0x9592,0x95F0,0x9400,0xEE57),ship_address=0x9849):
@@ -59,10 +69,20 @@ def reference(m,top,width,height,origin=(3,3),*,bases=(0x988E,0x9592,0x95F0,0x94
 
 
 def main():
- _,_,base=make_context();counts=collections.Counter();paths=collections.Counter()
+ station,_,base=make_context();counts=collections.Counter();paths=collections.Counter()
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes());prefixes=[]
+ for region in flow:
+  if region['name']!='Station':continue
+  for row in region['instructions']:
+   raw=bytes.fromhex(row['hex']);size=4 if raw[:2] in (b'\xdd\xcb',b'\xfd\xcb') else 2 if raw[0] in (0xCB,0xDD,0xED,0xFD) else 1
+   prefixes.append(dict(address=row['address'],hex=raw[:size].hex()))
+   if 0x724C<=row['address']<0x733F:assert station[row['offset']:row['offset']+len(raw)]==raw
+ serial=0;seeds=set();costs=set();context_cases=0
  def prepare(top,width,height,origin):
-  f=Fixture(base);m=f.memory;r=f.sim.registers;r[6:8]=[top>>8,top&255]
+  f=Fixture(base,cpu_type=RowsCPU);m=f.memory;r=f.sim.registers;r[6:8]=[top>>8,top&255]
   for a,v in ((0xAEB3,width),(0xAEAB,height),(0xAEBB,origin[0]&255),(0xAEBF,(origin[0]>>8)&255),(0xAEC7,origin[1]&255),(0xAECB,(origin[1]>>8)&255),(0xBD26,0),(0xBD73,116),(0xBD7E,134),(0xBD89,156),(0xBD94,174),(0x72DD,8)):m[a]=v
+  nonlocal serial
+  seed=(serial*73+19)&255;serial+=1;r[15]=seed;seeds.add(seed);f.sim.refresh=FrameRefreshTrace(prefixes,seed)
   return f
  def check(top=0,width=188,height=192,origin=(3,3),quantity=None,price=1,threshold=1,weight=1,ship=0,restriction=(1,2,3,4),synthetic=False):
   f=prepare(top,width,height,origin);m=f.memory;r=f.sim.registers;m[0x9849]=ship
@@ -71,7 +91,8 @@ def main():
    put(m,0xEE57,bytes([13])*257+b'A\rB\n')
    q=(0x988E+top)&65535;p=(0x9592+2*top)&65535;t=(0x95F0+2*top)&65535;c=(0x9400+4*top)&65535
    put(m,q,(quantity,128));put(m,p,price.to_bytes(2,'little'));put(m,t,(threshold,weight));put(m,c,restriction)
-  expected=reference(m,top,width,height,origin)
+  nonlocal context_cases
+  expected=reference(m,top,width,height,origin);before=r.copy()
   def observe(f,pc):
    sp=r[SP]
    if pc==0x726C:
@@ -91,6 +112,10 @@ def main():
   assert m[0x7306]==m[0x9849] and not f.trace.writes and f.wakes==0
   assert r[14]==f.initial[14] and r[26:28]==f.initial[26:28]
   for phase,*_ in expected['trace']:paths[phase]+=1
+  f.sim.refresh.finish(r[15]);costs.add(f.sim.refresh.m1)
+  wanted=before.copy();wanted[:2]=expected['af'];wanted[2:8]=words;wanted[16:18]=expected['counter'];wanted[18:24]=other
+  wanted[SP]=0x8000;wanted[PC]=0x3FFF;wanted[15]=(before[15]&128)|((before[15]+f.sim.refresh.m1)&127)
+  assert all(r[i]==wanted[i] for i in range(len(r)) if i!=25);context_cases+=1
   counts['swapped_register_early_return' if expected['swapped'] else 'ordinary_register_return']+=1
  # Проверка исходных тридцати смещений, полного и ограниченных окон.
  for top in range(30):
@@ -126,11 +151,17 @@ def main():
   assert reads==list(zip(range(0x988E+top,0x98B0),[255,0,255,128][top-30:]))
   assert tuple(r[:2])==expected['af']==(128,0x42)
   assert bytes(m[0x4000:0x5B00])==expected['screen']
+  f.sim.refresh.finish(r[15]);costs.add(f.sim.refresh.m1)
   tail_reads[top]=reads
  report=dict(passed=True,cases_by_path=dict(counts),field_phases=dict(paths),all_quantity_codes=True,all_ship_codes=True,
   exact_main_alternate_registers_and_counter=True,independent_all_bitmap_and_numeric_status_reference=True,
   sentinel_counted_before_test=True,early_marker_return_leaves_exx_swapped=True,original_tail_reads=tail_reads,
   irq_executed=False,native_execution=False,assembly_executed=False)
+ assert seeds==set(range(256))
+ report.update(all_registers_except_T_cases=context_cases,every_instruction_opcode_prefix_and_R_checked=True,
+  own_original_physical_bytes_checked=True,mutable_immediate_operands_checked_per_instruction=False,
+  all_initial_R_across_fixtures=True,R_bit7_preserved=True,full_M1_range=[min(costs),max(costs)],
+  all_input_register_values_proved=False,caption_or_gameplay_proved=False)
  (ROOT/'Tools/Disasm/Reports/EquipmentRowsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

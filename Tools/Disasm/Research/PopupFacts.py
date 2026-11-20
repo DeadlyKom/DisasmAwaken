@@ -29,7 +29,7 @@ CONTRACTS={
   'удаление не рисует фон и не закрывает ActiveItemState.Callback, оно только меняет список и запрос перестроения']),
  ('Station',0x9E4E):(
  ['AF - A записываемый код события, штатный вход из Dispatcher передаёт ноль',
-  'PointerXY содержит два пиксельных байта, изменяемый индекс DrawItem40 подготовлен загрузчиком и равен 40',
+  'PointerXY содержит два пиксельных байта, изменяемый индекс DrawContextMenu подготовлен загрузчиком и равен 40',
   'выполняется договор RestoreItemBounds, исходная запись Item40 имеет SavedWidth=9, SavedHeight=9'],
  ['SavedX элемента 40=min(PointerX>>3, 23), SavedY=min(PointerY>>3, 15)',
   'текущая геометрия восстановлена из SavedX..SavedHeight, исходные размеры дают видимый прямоугольник 9x9 знакомест',
@@ -37,11 +37,11 @@ CONTRACTS={
   'HL - выбранная обёртка того же индекса после переноса списка, DE=40, BC сохранён, AF=#09A4',
   'IX, IY и альтернативные регистры сохраняются, SP восстанавливается'],
  ["HL, DE, AF, R, EventCode, EventEnabled, SavedX/SavedY и текущая геометрия Item40, список обработчиков и временные слова CPU-стека"],
- ['при уже существующей обёртке того же индекса MoveItemToTail может вернуть её вместо переданного DrawItem40',
-  'HL=#7583 передаётся как указатель обёртки RestoreItemBounds, сама отрисовка DrawItem40 здесь не вызывается',
+ ['при уже существующей обёртке того же индекса MoveItemToTail может вернуть её вместо переданного DrawContextMenu',
+  'HL=#7583 передаётся как указатель обёртки RestoreItemBounds, сама отрисовка DrawContextMenu здесь не вызывается',
   'SavedX и SavedY записываются до восстановления текущей геометрии, SavedWidth и SavedHeight не меняются',
   'ограничения 23 и 15 фиксированные, при изменении сохранённых размеров общая видимость не гарантируется',
-  'название меню подтверждено указателем DrawItem40 на восемь команд ContextMenuText банка станции',
+  'название меню подтверждено указателем DrawContextMenu на восемь команд ContextMenuText банка станции',
   'I и IFF собственным кодом сохраняются, модель не исполняет IRQ и последующее рисование'])}
 COMMENTS={
  0x9E1F: (['выбор головы списка для первого прохода и для каждого повторного поиска после удаления'],None),
@@ -83,7 +83,7 @@ def name_operands(region,address,operation):
         operation=operation.replace('CP #0F','CP @PopupConst.MaxY').replace('LD H, #0F','LD H, @PopupConst.MaxY')
         operation=operation.replace('CP #17','CP @PopupConst.MaxX').replace('LD L, #17','LD L, @PopupConst.MaxX')
         operation=operation.replace('(#F385)','(@InterfaceItems.Item40 + FInterfaceItem.SavedX)')
-        operation=operation.replace('LD HL, #7583','LD HL, @Station.DrawItem40.Entry')
+        operation=operation.replace('LD HL, #7583','LD HL, @Station.DrawContextMenu.Entry')
         operation=operation.replace('JP #CBA9','JP @Station.RestoreItemBounds.Entry')
     if region=='Station' and address==0x7583:operation=operation.replace('LD HL, #E32E','LD HL, @ContextMenuText.Entry')
     return operation

@@ -1,6 +1,11 @@
-"""E9A1, поиск записи с пропуском FF в поле 18 и явным маркером конца."""
+"""E9A1, поиск записи с пропуском FF в поле 18 и явным маркером конца.
+
+Документация: ../../../Docs/ActionRecordSearch.md#исходный-маркер-и-граница-player
+"""
 from collections import Counter
 import json
+from hashlib import sha256
+import re
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import flat_action
 from CheckMusic import Simulator,get_registers,PC,SP
@@ -11,6 +16,131 @@ from ReferenceControlsPointRespawn import refresh
 def inc_flags(value,carry):
     result=(value+1)&255
     return (result&0xA8)|(64 if not result else 0)|(16 if value&15==15 else 0)|(4 if value==127 else 0)|carry
+
+
+def inspect_canonical_player_boundary():
+    """Исключение PLAYER при сохранённом исходном маркере, без выдуманного предела цикла."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    rows=[row for region in flow if region['name']=='Action' for row in region['instructions']
+          if 0xE9A1<=row['address']<0xE9C2]
+    expected=['LD IY,#A0C0','LD DE,#0040','ADD IY,DE','LD A,(IY+#01)','CP #80',
+              'JR NZ,#E9A8','LD A,(IY+#00)','CP #80','RET Z','LD A,(IY+#18)',
+              'LD (IY+#18),#00','INC A','JR Z,#E9A8','RET']
+    assert [row['operation'] for row in rows]==expected
+    base=flat_action()
+    for row in rows:
+        raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+        assert disk[start:start+len(raw)]==raw==bytes(base[row['address']:row['address']+len(raw)])
+    assert bytes(base[0xA740:0xA742])==b'\x80\x80'
+    # Продолжения увеличивают только номер записи, у исходного маркера продолжения нет.
+    abstract=[]
+    for index in range(26):
+        item=dict(index=index,IY=0xA100+64*index)
+        if index<25:item.update(continue_if_occupied_or_skip_FF_to=index+1,
+                               accepted_if_free_and_tag_not_FF=True,early_marker_can_return_Z=True)
+        else:item.update(fixed_original_marker_returns_Z=True,continuation_possible=False)
+        abstract.append(item)
+    cases=[]
+    for chosen in (*range(25),None,'damaged_marker'):
+        memory=list(base)
+        for index in range(25):
+            address=0xA100+64*index
+            skip=chosen is not None and chosen!='damaged_marker' and index<int(chosen) and index%2==0
+            memory[address:address+2]=[0,0x80 if skip else 1]
+            memory[address+0x18]=0xFF if skip else 0x37
+        if isinstance(chosen,int):
+            address=0xA100+64*chosen
+            memory[address:address+2]=[0,0x80];memory[address+0x18]=chosen
+            wanted=address;zero=False
+        elif chosen is None:wanted=0xA740;zero=True
+        else:
+            memory[0xA740:0xA742]=[0,1]
+            memory[0xA780:0xA782]=[0,0x80];memory[0xA798]=0
+            wanted=0xA780;zero=False
+        memory[0xBFFE:0xC000]=[255,63]
+        cpu=Simulator(memory,{'PC':0xE9A1,'SP':0xBFFE})
+        visited=[]
+        for _ in range(1000):
+            if cpu.registers[PC]==0x3FFF:break
+            if cpu.registers[PC]==0xE9AA:visited.append(cpu.registers[10]*256+cpu.registers[11])
+            cpu.run()
+        else:raise AssertionError('Не завершён поиск до канонической границы')
+        result=cpu.registers[10]*256+cpu.registers[11]
+        assert result==wanted and bool(cpu.registers[1]&64)==zero and cpu.registers[SP]==0xC000
+        if chosen!='damaged_marker':assert all(address<=0xA740 for address in visited)
+        else:assert 0xA780 in visited
+        cases.append(dict(chosen_slot=chosen,returned_IY=result,Z=zero,visited_record_bases=visited))
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],original_instructions_checked=len(rows),
+        record_stride=64,canonical_slots=25,original_marker=0xA740,PLAYER=0xA780,
+        abstract_record_positions=abstract,CPU_cases=cases,original_marker_excludes_PLAYER=True,
+        damaged_marker_fixture_allows_PLAYER=True,CPU_joint_header_and_tag_product_exhausted=False,
+        marker_integrity_in_every_game_state_proved=False,all_PLAYER_writers_excluded=False,
+        assembly_executed=False,IRQ_executed=False,native_execution=False)
+    (reports/'ActionRecordSearchPlayerBoundaryVerification.json').write_text(
+        json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print('25 свободных позиций, полный массив и повреждённый маркер, всего 27 CPU-профилей.')
+    return report
+
+
+def inspect_reusable_call_guards():
+    """Прямые вызывающие E9A1 и проверка Z до продолжения создания записи."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    functions=json.loads((reports/'Functions.json').read_bytes())
+    expected={0x60EC:['POP BC','RET Z'],0x617D:['RET Z'],0x6443:['RET Z'],
+              0x78A1:['RET Z'],0x79CC:['RET Z'],0x7B6F:['RET Z'],
+              0xE885:['RET Z'],0xF3FB:['JP Z,#F572']}
+    found=[];checked=0;physical_bytes=set()
+    for region in json.loads(flow_bytes):
+        code={row['address']:row for row in region['instructions']}
+        for row in region['instructions']:
+            raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+            assert disk[start:start+len(raw)]==raw
+            checked+=1
+            if not re.fullmatch(r'(?:CALL|JP|JR|DJNZ) (?:(?:[A-Z]+),)?#E9A1',row['operation']):continue
+            assert region['name']=='Action' and row['operation']=='CALL #E9A1'
+            owner=next(f for f in functions if f['region']==region['name'] and f['slot']==row['slot']
+                       and f['offset']<=row['offset']<f['end_offset'])
+            pc=row['address'];sequence=[]
+            for operation in ['CALL #E9A1']+expected[pc]:
+                current=code[pc]
+                assert current['operation']==operation
+                sequence.append(dict(pc=pc,operation=operation))
+                physical_bytes.update((current['slot'],offset) for offset in
+                                      range(current['offset'],current['offset']+len(bytes.fromhex(current['hex']))))
+                pc+=len(bytes.fromhex(current['hex']))
+            found.append(dict(call=row['address'],path=owner['path'],sequence=sequence,
+                              flags_preserving_intermediate_operations=expected[row['address']][:-1]))
+    assert {row['call'] for row in found}==set(expected) and checked==50957
+    registry_bytes=(reports/'ModifiedCode.json').read_bytes()
+    mutations=[]
+    for row in json.loads(registry_bytes):
+        if 'target_offset' not in row:continue
+        if any((row['target_slot'],offset) in physical_bytes for offset in
+               range(row['target_offset'],row['target_offset']+row['size'])):mutations.append(row)
+    assert not mutations
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),original_instructions_checked=checked,
+        direct_callers=found,modified_code_sha256=sha256(registry_bytes).hexdigest(),
+        registered_mutations_touching_calls_or_guards=mutations,
+        all_registered_direct_callers_guard_Z=True,POP_BC_preserves_returned_flags=True,
+        pre_search_side_effects_or_cleared_ReuseByte_not_excluded=True,
+        indirect_callers_or_unregistered_code_mutations_exhausted=False,
+        intact_canonical_end_marker_required_for_PLAYER_exclusion=True,
+        CPU_executed=False,assembly_executed=False,native_execution=False)
+    (reports/'ActionRecordSearchCallerGuardsInspection.json').write_text(
+        json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print('50957 инструкций, восемь прямых вызовов, все проверяют Z, зарегистрированных правок вызовов и проверок нет.')
+    return report
 
 
 def main():

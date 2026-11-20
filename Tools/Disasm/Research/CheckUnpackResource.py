@@ -64,4 +64,62 @@ def main():
  (ROOT/'Tools/Disasm/Reports/UnpackResourceVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps({k:v for k,v in report.items() if k not in ('profiles','lookahead_cases')},ensure_ascii=False,indent=2))
 
 
+def check_basic_return_word():
+ """Выходные хвосты распаковщиков и следующее чтение калькулятора ROM 48K."""
+ rom_path=ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/48.rom'
+ rom=rom_path.read_bytes()
+ assert len(rom)==16384 and rom[0x2756:0x2759]==bytes.fromhex('ef3b38')
+ assert rom[0x3369:0x336C]==bytes.fromhex('d97e23')
+ flow_bytes=(ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
+ flow=json.loads(flow_bytes)
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entries={entry['slot']:entry for entry in manifest['entries']}
+ profiles=[]
+ for region in flow:
+  body=region['instructions']
+  for index,row in enumerate(body):
+   if row['operation']!='LD HL,#2758':continue
+   tail=body[index:index+3]
+   assert [item['operation'] for item in tail]==['LD HL,#2758','EXX','RET']
+   memory=list(rom)+[0]*49152
+   expected_pc=row['address']
+   for item in tail:
+    assert item['address']==expected_pc
+    raw=bytes.fromhex(item['hex'])
+    position=entries[item['slot']]['offset']+item['offset']
+    assert raw==disk[position:position+len(raw)]
+    memory[expected_pc:expected_pc+len(raw)]=raw
+    expected_pc+=len(raw)
+   memory[0x7FFE:0x8000]=[255,63]
+   cpu=Simulator(memory)
+   cpu.registers[:]=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x2468,'BC':0x369A,
+                                 '^HL':0xABCD,'^DE':0x9876,'^BC':0x5432},None,False)
+   cpu.registers[PC]=row['address']
+   # Проверка трёх исходных инструкций, устанавливающих совместимое с BASIC значение HL'.
+   for _ in range(3):cpu.run()
+   assert cpu.registers[PC]==0x3FFF and cpu.registers[SP]==0x8000
+   assert cpu.registers[22]*256+cpu.registers[23]==0x2758
+   # Проверка реального чтения очередного литерала калькулятора, полный USR не исполняется.
+   cpu.registers[PC]=0x3369
+   for _ in range(3):cpu.run()
+   assert cpu.registers[0]==0x38 and cpu.registers[6]*256+cpu.registers[7]==0x2759
+   profiles.append(dict(region=region['name'],tail_pc=row['address'],
+                        hl_alternate_after_return=0x2758,calculator_literal=0x38,
+                        calculator_pointer_after_fetch=0x2759))
+ assert {profile['region'] for profile in profiles}=={'Station','Action','IntroUnpack'}
+ report=dict(passed=True,profiles=profiles,original_disk_sha256=manifest['sha256'],
+             control_flow_sha256=hashlib.sha256(flow_bytes).hexdigest(),
+             rom_path=rom_path.relative_to(ROOT).as_posix(),rom_sha256=hashlib.sha256(rom).hexdigest(),
+             rom_USR_contract_source='https://skoolkid.github.io/rom/asm/34B3.html',
+             rom_calculator_source='https://skoolkid.github.io/rom/asm/335B.html',
+             full_USR_or_BASIC_return_executed=False,game_callers_executed=False,
+             IRQ_executed=False,native_execution=False,assembly_executed=False)
+ destination=ROOT/'Tools/Disasm/Reports/UnpackBasicReturnWordVerification.json'
+ destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(dict(passed=True,tails=len(profiles),report=destination.relative_to(ROOT).as_posix())))
+ return report
+
+
 if __name__=='__main__':main()

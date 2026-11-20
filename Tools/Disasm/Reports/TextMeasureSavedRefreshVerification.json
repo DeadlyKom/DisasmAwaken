@@ -1,0 +1,29 @@
+{
+  "saved_refresh_cases": 110592,
+  "saved_initial_R_values": 256,
+  "saved_full_M1_range": [
+    13,
+    3848
+  ],
+  "saved_M1_distinct": 32,
+  "saved_each_original_instruction_and_R_checked": true,
+  "saved_exact_six_stack_writes_and_all_preserved_registers_checked": true,
+  "irq_executed": false,
+  "native_execution": false,
+  "method": "original_z80_text_measurers_against_independent_width_accumulator",
+  "cases": 110592,
+  "passed": true,
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "original_widths_sha256": "3d28d2d670f8d1917dfe2ed69d9e11fdb5d6987062528e474dea63945b26faed",
+  "original_width_min": 2,
+  "original_width_max": 8,
+  "synthetic_constant_widths": [
+    0,
+    1,
+    127,
+    128,
+    255
+  ],
+  "glyph_rendering_verified": false,
+  "assembly_executed": false
+}

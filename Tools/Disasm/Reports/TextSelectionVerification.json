@@ -2,10 +2,18 @@
   "method": "original_text_separator_search_against_separator_positions",
   "passed": true,
   "cases": 8192,
-  "exhausted_search_cases": 4,
+  "exhausted_search_cases": 8,
   "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
   "index_255_skips_256_separators": true,
   "search_success_flag_not_propagated": true,
+  "search_refresh_cases": 8200,
+  "search_full_m1_total": 10958716,
+  "independent_m1_formula": "9+2*(index+1)+2*scanned+(8 if CR else 0)",
+  "every_search_instruction_and_R_step_checked": true,
+  "all_initial_R_values_per_search_entry": true,
+  "I_IM_IFF_preserved_for_searches": true,
+  "exhausted_then_BC_zero_continuation_cases": 4,
+  "full_16_bit_scan_domain_exhausted": false,
   "selection_and_print_wrapper_cases": 300,
   "prepared_settings_indices_into_subscriber_text": [
     43,
@@ -28,7 +36,8 @@
     60
   ],
   "subscriber_text_drawn_by_prepared_indices": false,
-  "irq_enabled": false,
+  "irq_executed": false,
+  "searches_use_both_IFF_values": true,
   "native_execution_verified": false,
   "assembly_executed": false
 }

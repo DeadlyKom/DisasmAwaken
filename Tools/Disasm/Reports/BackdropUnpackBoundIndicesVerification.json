@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "59be78ded4b26f92ab008514279c33d5da3016e3e099defe80031b5f135fc621",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "screens_report_sha256": "f5ff6d2e83819d3329ba455516410e945bf687c92c9c0d3591ac21e4ade0fb5c",
+  "binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+  "previous_block_report_sha256": "373dbdb2f4f49901b3008c18edc5a0d18c0e33db22f906ed58ccdd683c68cdaf",
+  "direct_station_callers": [
+    {
+      "region": "StationBoot",
+      "PC": 16769
+    }
+  ],
+  "profiles": [
+    {
+      "index": 0,
+      "packed_size": 3230,
+      "output_size": 6912,
+      "relocated_base": 52834,
+      "block_writes_by_PC": {
+        "9F18": 3229,
+        "9F9C": 5049,
+        "9FB5": 41
+      },
+      "output_sha256": "da399f2940b2e17114eec2aaf7fc33e1eedbb8ba0da70dccddb7bcdc5f26130f",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 1,
+      "packed_size": 2725,
+      "output_size": 6912,
+      "relocated_base": 53339,
+      "block_writes_by_PC": {
+        "9F18": 2724,
+        "9F9C": 5519,
+        "9FB5": 28
+      },
+      "output_sha256": "519ba4782e7bacb65056007e2dbf42f17e0a25e1cc0729832b1cc378015e5d27",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 2,
+      "packed_size": 2708,
+      "output_size": 6912,
+      "relocated_base": 53356,
+      "block_writes_by_PC": {
+        "9F18": 2707,
+        "9F9C": 5574,
+        "9FB5": 38
+      },
+      "output_sha256": "51983d524e243776a734fce42bddadf7f0de034d9c4c782ac954b6e8c3e3e3ed",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 3,
+      "packed_size": 3056,
+      "output_size": 6912,
+      "relocated_base": 53008,
+      "block_writes_by_PC": {
+        "9F18": 3055,
+        "9F9C": 5645,
+        "9FB5": 55
+      },
+      "output_sha256": "36fefbc9e13cbb06411d04bca740284d0be1412dd52e8adb93fae5d861ffc050",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 4,
+      "packed_size": 2002,
+      "output_size": 6912,
+      "relocated_base": 54062,
+      "block_writes_by_PC": {
+        "9F18": 2001,
+        "9F9C": 5866,
+        "9FB5": 12
+      },
+      "output_sha256": "a107cd1bba08818374ce427c3c58c3a29063fe0645c77e169978d4d08989228e",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 5,
+      "packed_size": 3526,
+      "output_size": 6912,
+      "relocated_base": 52538,
+      "block_writes_by_PC": {
+        "9F18": 3525,
+        "9F9C": 5036,
+        "9FB5": 59
+      },
+      "output_sha256": "e597250ef149848f9a58b2eb41d375863210946c99d39a4627f80ac25e78a52a",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 6,
+      "packed_size": 4731,
+      "output_size": 6912,
+      "relocated_base": 51333,
+      "block_writes_by_PC": {
+        "9F18": 4730,
+        "9F9C": 4011,
+        "9FB5": 55
+      },
+      "output_sha256": "5ac91ad32f3bdec0e1e2cd3f9f02fb07ea8f6f5a553f31cab2abf79015aa34a1",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 7,
+      "packed_size": 3805,
+      "output_size": 6912,
+      "relocated_base": 52259,
+      "block_writes_by_PC": {
+        "9F18": 3804,
+        "9F9C": 5181,
+        "9FB5": 57
+      },
+      "output_sha256": "d456e7107e22e60e63ae0eebf763cc937af1b7fa5d9cf4fb0b0efaecf5a818db",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 8,
+      "packed_size": 3640,
+      "output_size": 6912,
+      "relocated_base": 52424,
+      "block_writes_by_PC": {
+        "9F18": 3639,
+        "9F9C": 5063,
+        "9FB5": 59
+      },
+      "output_sha256": "b76e9c63c25c677182983fa49ea15db23c9c2ae6fb06b6328be13eef76c91fea",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 9,
+      "packed_size": 3128,
+      "output_size": 6912,
+      "relocated_base": 52936,
+      "block_writes_by_PC": {
+        "9F18": 3127,
+        "9F9C": 5210,
+        "9FB5": 30
+      },
+      "output_sha256": "f3ea50f558db33327812f23173ecae90f3f2ba7f9f86d7d1af20973e645883c9",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 10,
+      "packed_size": 4774,
+      "output_size": 6912,
+      "relocated_base": 51290,
+      "block_writes_by_PC": {
+        "9F18": 4773,
+        "9F9C": 3881,
+        "9FB5": 68
+      },
+      "output_sha256": "f41bfb54f66dbb8b14cfa34d9bd9c0ae579352e3f24c7a67ac8ad3acb4916685",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 11,
+      "packed_size": 2990,
+      "output_size": 6912,
+      "relocated_base": 53074,
+      "block_writes_by_PC": {
+        "9F18": 2989,
+        "9F9C": 5372,
+        "9FB5": 47
+      },
+      "output_sha256": "f4462efadf7afb78ff41d83e9932525a821bdcb817697deb14895e11e4f200fb",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 12,
+      "packed_size": 4042,
+      "output_size": 6912,
+      "relocated_base": 52022,
+      "block_writes_by_PC": {
+        "9F18": 4041,
+        "9F9C": 4614,
+        "9FB5": 53
+      },
+      "output_sha256": "9909f2216708dd5d8491fc1becc02d35dc2e7795ce40a8b5e501a3a7eb0cfa5e",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 13,
+      "packed_size": 4940,
+      "output_size": 6912,
+      "relocated_base": 51124,
+      "block_writes_by_PC": {
+        "9F18": 4939,
+        "9F9C": 4280,
+        "9FB5": 73
+      },
+      "output_sha256": "ae2f84d5f27f2707e830a91c62afe5e1286011fafbd0a1c024ecf87ffc09eb58",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 14,
+      "packed_size": 5157,
+      "output_size": 6912,
+      "relocated_base": 50907,
+      "block_writes_by_PC": {
+        "9F18": 5156,
+        "9F9C": 4276,
+        "9FB5": 105
+      },
+      "output_sha256": "799658674ded908e9f0d02a4507f1f7c1699b371829de2812834bad017dccebe",
+      "all_bound_indices_preserved": true
+    },
+    {
+      "index": 15,
+      "packed_size": 4940,
+      "output_size": 6912,
+      "relocated_base": 51124,
+      "block_writes_by_PC": {
+        "9F18": 4939,
+        "9F9C": 4038,
+        "9FB5": 87
+      },
+      "output_sha256": "c34c60518313d24d212d018622c3e39a58f57597706accfb33626d0b1b7a0b42",
+      "all_bound_indices_preserved": true
+    }
+  ],
+  "newly_covered_block_sites": [
+    40728,
+    40860,
+    40885
+  ],
+  "block_writes_by_PC": {
+    "9F18": 59378,
+    "9F9C": 78615,
+    "9FB5": 867
+  },
+  "block_destination_envelope": [
+    49153,
+    56063
+  ],
+  "physical_index_overlap_for_eight_upper_banks": false,
+  "CPU_upper_bank": 3,
+  "source_and_output_C000_required": true,
+  "original_16_backdrop_streams_only": true,
+  "original_call_prefix_executed": true,
+  "disk_read_substituted": true,
+  "binding_prepared_before_unpack_for_observation": true,
+  "native_boot_order_reproduced": false,
+  "all_observed_writes_avoid_bound_indices": true,
+  "IRQ_execution": false,
+  "arbitrary_streams_or_indirect_call_contexts_exhausted": false,
+  "covered_block_sites_under_stated_conditions": 296,
+  "remaining_block_sites": [],
+  "whole_station_list_invariant_or_tail_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

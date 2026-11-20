@@ -16,7 +16,7 @@ from CheckStationFlightCycle import DISK, ENTRIES, ROOT, payload, prepare_hyperj
 from CheckMusic import PC, SP, IFF, Simulator
 from CheckWeightedLoad import reference as weighted_load
 from skoolkit.pagingtracer import SliceableMemory
-from skoolkit.simutils import F, IM
+from skoolkit.simutils import F, IM, H, L
 
 
 STATION_CALLS = (
@@ -248,10 +248,49 @@ def check_profile(basic, dos, boot_slot, file_call, cylinder, fill):
                 suffix_bytes_loaded=len(physical) - length)
 
 
-def check_controls_overlap(basic, dos):
+def check_controls_overlap(basic, dos, *, watch_suffix=False):
     memory = boot_memory(basic, 17)
+    accesses=[]
+    if watch_suffix:
+        class WatchedMemory(bytearray):
+            recording=False
+            registers=None
+            def observe(self,mode,address):
+                if self.recording and 0xDADE<=address<0xDB00:
+                    accesses.append((mode,address,self.registers[PC]))
+            def __getitem__(self,address):
+                if isinstance(address,slice):
+                    for current in range(*address.indices(len(self))):self.observe('read',current)
+                else:self.observe('read',address)
+                return super().__getitem__(address)
+            def __setitem__(self,address,value):
+                if isinstance(address,slice):
+                    for current in range(*address.indices(len(self))):self.observe('write',current)
+                else:self.observe('write',address)
+                return super().__setitem__(address,value)
+        class ObservedCPU(Simulator):
+            def run(self,*args,**kwargs):
+                self.memory.recording=True
+                try:return super().run(*args,**kwargs)
+                finally:self.memory.recording=False
+        memory=WatchedMemory(memory)
+        cpu_type=ObservedCPU
+    else:
+        cpu_type=Simulator
     ports = FileReadPorts(0)
-    cpu = Simulator(memory, {'SP': 0xBFFE, 'PC': 0x4261, 'IY': 0x5C3A})
+    cpu = cpu_type(memory, {'SP': 0xBFFE, 'PC': 0x4261, 'IY': 0x5C3A})
+    if watch_suffix:
+        memory.registers=cpu.registers
+        # Положительный контроль чтения настоящей LD A,(HL), затем полное снятие его следов.
+        saved_registers=cpu.registers.copy()
+        saved_opcode=memory[0x7FFC]
+        memory[0x7FFC]=0x7E
+        cpu.registers[PC],cpu.registers[H],cpu.registers[L]=0x7FFC,0xDA,0xDE
+        cpu.run()
+        assert accesses==[('read',0xDADE,0x7FFC)]
+        cpu.registers[:]=saved_registers
+        memory[0x7FFC]=saved_opcode
+        accesses.clear()
     cpu.set_tracer(ports)
 
     def set_rom(image):
@@ -264,12 +303,142 @@ def check_controls_overlap(basic, dos):
     before = bytes(memory[0xDADE:previous_end])
     assert overlap == 34 and before == DISK[control0['offset'] + control0['length']:
                                             control0['offset'] + control0['allocated_length']]
+    accesses.clear()
     run_with_rom(cpu, basic, dos, set_rom, 0x427C)
     control = ENTRIES[23]
     after = bytes(memory[0xDADE:previous_end])
     assert after == DISK[control['offset']:control['offset'] + overlap] and before != after
     assert memory[0xC000:0xDADE] == payload(22)
-    return dict(address=0xDADE, length=overlap, control0_suffix=before.hex(), control_prefix=after.hex())
+    result=dict(address=0xDADE, length=overlap, control0_suffix=before.hex(), control_prefix=after.hex())
+    if watch_suffix:
+        replaced=set()
+        stale_reads=[]
+        for mode,address,pc in accesses:
+            if mode=='write':replaced.add(address)
+            elif address not in replaced:stale_reads.append((address,pc))
+        assert not stale_reads
+        assert [address for mode,address,pc in accesses if mode=='write']==list(range(0xDADE,0xDB00))
+        result.update(CPU_accesses=accesses,original_suffix_reads_before_replacement=stale_reads,
+                      original_read_positive_control_passed=True,
+                      all_34_bytes_replaced_once_in_order=True)
+    return result
+
+
+def inspect_control0_suffix_overwrite():
+    """Старый секторный хвост CONTROL0 между двумя исходными загрузками.
+
+    Документация: ../../../Docs/AllocatedSectorSuffixes.md#перезапись-хвоста-control0-в-загрузчике
+    """
+    basic=(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+    dos=(ROOT/'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom').read_bytes()
+    assert sha256(dos).hexdigest()=='e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    report=check_controls_overlap(basic,dos,watch_suffix=True)
+    report.update(passed=True,method='original_boot_file_calls_with_ROM_and_CPU_suffix_access_trace',
+                  original_disk_sha256=sha256(DISK).hexdigest(),basic_ROM_sha256=sha256(basic).hexdigest(),
+                  dos_ROM_sha256=sha256(dos).hexdigest(),source_slot=22,replacing_slot=23,
+                  entry_after_page_selection=0x4261,stop_after_second_load=0x427C,
+                  upper_window_interpreted_as_preselected_bank=1,
+                  memory_model='flat 64K, fixed upper-window context for this loader fragment',
+                  original_DOS_ROM_executed=True,controller_modeled=True,
+                  full_hardware_paging_proven=False,global_resource_unusedness_proven=False,
+                  IRQ_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/Control0SuffixOverwriteVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+    print(json.dumps(dict(passed=True,overwritten_bytes=report['length'],
+                         original_suffix_reads=len(report['original_suffix_reads_before_replacement']))))
+
+
+def inspect_control0_suffix_banked(*, select_page=False):
+    """Две реальные загрузки с физическими банками вместо плоского верхнего окна.
+
+    Документация: ../../../Docs/AllocatedSectorSuffixes.md#банковая-проверка-перезаписи-control0
+    Выбор страницы: ../../../Docs/AllocatedSectorSuffixes.md#исходный-выбор-страницы-перед-control0
+    """
+    from CheckAwakenBasicRun import BasicLoadMemory
+    basic=(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+    dos=(ROOT/'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom').read_bytes()
+    assert sha256(dos).hexdigest()=='e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    flat=boot_memory(basic,17)
+    memory=BasicLoadMemory()
+    memory.roms=(basic,basic)
+    memory.out7ffd(0x19)
+    put(memory,0x4000,flat[0x4000:0xC000])
+    if select_page:
+        # Исходный фиксированный селектор должен быть доступен до первой смены верхнего окна.
+        put(memory,0xAB1B,payload(17)[0x4B1B:0x4B23])
+        assert bytes(memory[0xAB1B:0xAB23])==bytes.fromhex('C501FD7FED79C1C9')
+    untouched={bank:bytes(memory.banks[bank]) for bank in (0,3,4,6,7)}
+    paging=[]
+    class BankedPorts(FileReadPorts):
+        def write_port(self,registers,port,value,offset):
+            if port&0x8002==0:
+                paging.append((registers[PC],port,value))
+                memory.out7ffd(value)
+            else:super().write_port(registers,port,value,offset)
+    cpu=Simulator(memory,{'SP':0xBFFE,'PC':0x425C if select_page else 0x4261,'IY':0x5C3A})
+    cpu.set_tracer(BankedPorts(0))
+    # Проверка обнаружения чтения именно выбранного физического банка 1.
+    saved=cpu.registers.copy()
+    opcode=memory[0x7FFC]
+    memory[0x7FFC]=0x7E
+    cpu.registers[PC],cpu.registers[H],cpu.registers[L]=0x7FFC,0xDA,0xDE
+    with watch_addresses(cpu,range(0xDADE,0xDB00),1) as control:
+        cpu.run()
+    assert control==[('read',0xDADE,0x7FFC)]
+    # Такое же виртуальное чтение банка 0 не должно попадать в журнал банка 1.
+    memory.out7ffd(0x18)
+    cpu.registers[PC]=0x7FFC
+    with watch_addresses(cpu,range(0xDADE,0xDB00),1) as other_bank_control:
+        cpu.run()
+    assert not other_bank_control
+    memory.out7ffd(0x19)
+    cpu.registers[:]=saved
+    memory[0x7FFC]=opcode
+    if select_page:memory.out7ffd(0x10)
+    def set_rom(image):memory.memory[0]=image
+    run_with_rom(cpu,basic,dos,set_rom,0x4270)
+    first=ENTRIES[22]
+    before=bytes(memory[0xDADE:0xDB00])
+    assert before==DISK[first['offset']+first['length']:first['offset']+first['allocated_length']]
+    assert memory.o7ffd==0x19
+    # Наблюдение всех обращений CPU и ROM между двумя загрузками к физическому хвосту.
+    with watch_addresses(cpu,range(0xDADE,0xDB00),1) as accesses:
+        run_with_rom(cpu,basic,dos,set_rom,0x427C)
+    writes=[(address,pc) for mode,address,pc in accesses if mode=='write']
+    reads=[(address,pc) for mode,address,pc in accesses if mode=='read']
+    assert not reads and [address for address,pc in writes]==list(range(0xDADE,0xDB00))
+    second=ENTRIES[23]
+    after=bytes(memory[0xDADE:0xDB00])
+    assert after==DISK[second['offset']:second['offset']+34]
+    assert memory[0xC000:0xDADE]==list(payload(22))
+    assert memory.o7ffd==0x19
+    assert paging==([(0xAB1F,0x7FFD,0x19)] if select_page else [])
+    assert all(bytes(memory.banks[bank])==old for bank,old in untouched.items())
+    report=dict(passed=True,method='original_boot_ROM_reads_with_physical_bank1_suffix_trace',
+                original_disk_sha256=manifest['sha256'],basic_ROM_sha256=sha256(basic).hexdigest(),
+                dos_ROM_sha256=sha256(dos).hexdigest(),original_DOS_ROM_executed=True,
+                initial_page_preselected=0x19,final_page=memory.o7ffd,paging_port_writes=paging,
+                modeled_7FFD_port_decoding=True,physical_bank=1,range=[0xDADE,0xDB00],
+                source_slot=22,replacing_slot=23,before=before.hex(),after=after.hex(),
+                accesses=accesses,read_accesses=reads,write_accesses=writes,
+                untouched_upper_banks=[0,3,4,6,7],original_read_positive_control_passed=True,
+                other_bank_read_negative_control_passed=True,
+                original_control0_logical_bytes_preserved=True,controller_modeled=True,
+                IRQ_executed=False,native_execution=False,assembly_executed=False,
+                global_resource_unusedness_proven=False)
+    if select_page:
+        report.update(original_page_selection_executed=True,initial_page_preselected=None,
+                      initial_page=0x10,start_PC=0x425C,original_selector_PC=0xAB1B,
+                      original_selector_bytes_verified=True,paging_unlocked_at_entry=True)
+    filename=('Control0SuffixSelectedBankOverwriteVerification.json' if select_page else
+              'Control0SuffixBankedOverwriteVerification.json')
+    (ROOT/'Tools/Disasm/Reports'/filename).write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+    print(json.dumps(dict(passed=True,physical_bank=1,writes=len(writes),reads=len(reads))))
 
 
 def check_station_sector_read(basic, dos):
@@ -625,8 +794,11 @@ def check_flight_transition(cpu, ports, basic, dos, set_rom, *, mark_context):
                 inbound_backdrop_sectors=len(backdrop), trdos_calls_substituted=False)
 
 
-def check_intro_transition(basic, dos, frames, *, mark_context, flight_check=check_flight_transition):
-    cpu, ports, basic_run = load_basic(basic, dos)
+def check_intro_transition(basic, dos, frames, *, mark_context, flight_check=check_flight_transition,
+                           intro_tail=None, cpu_probe=None, basic_cpu_probe=None):
+    cpu, ports, basic_run = load_basic(basic, dos, cpu_probe=basic_cpu_probe)
+    if cpu_probe is not None:
+        cpu_probe(cpu)
     stack_returns = LegacyStackReturns(cpu)
     memory = cpu.memory
     first_intro = ENTRIES[3]['offset'] // 256 + 1
@@ -643,6 +815,14 @@ def check_intro_transition(basic, dos, frames, *, mark_context, flight_check=che
     assert ports.attempts == basic_sectors + intro_sectors
     tail_displacement = memory[0x9000]
     assert tail_displacement == 0
+    # Необязательная метка меняет только существующие 41 байт хвоста в RAM исследовательской модели.
+    if intro_tail is not None:
+        assert len(intro_tail)==41
+        # Хвост находится за логическим BASIC, его источник — выделенные сектора исходного TRD.
+        start = ENTRIES[3]['offset']+0x2C6B
+        assert bytes(memory[0x8F6B:0x8F94])==DISK[start:start+41]
+        put(memory,0x8F6B,intro_tail)
+        assert bytes(memory[0x8F6B:0x8F94])==bytes(intro_tail)
     set_rom(basic)
     inputs = IntroInput(cpu, frames)
     cpu.set_tracer(inputs)
@@ -706,6 +886,243 @@ def check_intro_transition(basic, dos, frames, *, mark_context, flight_check=che
     result['flight_transition'] = flight_check(cpu, ports, basic, dos, set_rom, mark_context=mark_context)
     result['legacy_stack_returns'] = stack_returns.result()
     return result
+
+
+def check_news_order_initialization_epoch(full_cycle=False, observe_irq_mask=False, inject_epoch_irq=False, observe_irq_context=False, inject_irq_contexts=False):
+    """Дисковые NEWS/ORDER между загрузкой ACTION и восстановлением станционного блока.
+
+    Документация: ../../../Docs/ActionNewsOrdersAndJumpCost.md
+    """
+    observe_irq_context=observe_irq_context or inject_irq_contexts
+    observe_irq_mask=observe_irq_mask or inject_epoch_irq or observe_irq_context
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    original=payload(17)[0x3C41:0x3C88]
+    assert len(original)==71
+    targets=frozenset(range(0x9C41,0x9C88))
+    restore={}
+    for region in flow:
+        if region['name'] not in ('StationExit','Action'):continue
+        for index,row in enumerate(region['instructions']):
+            if row['operation']=='LDIR' and [item['operation'] for item in region['instructions'][index-3:index]]==[
+                    'LD HL,#4000','LD DE,#9BBD',
+                    'LD BC,#0200' if region['name']=='StationExit' else 'LD BC,#01E1']:
+                assert region['name'] not in restore
+                restore[region['name']]=row['address']
+    assert restore=={'Action':0x423E,'StationExit':0x4240}
+    basic=(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom').read_bytes()
+    dos=(ROOT/'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom').read_bytes()
+    # В этом режиме загрузки байты сектора записывает INI приёмника, не побайтовый копировщик BASIC.
+    receive_pc=0x3FEC
+    assert dos[receive_pc:receive_pc+2]==bytes.fromhex('eda2')
+    def departure_only(cpu,ports,basic,dos,set_rom,*,mark_context):
+        assert not mark_context
+        memory=cpu.memory;registers=cpu.registers
+        if not full_cycle:purchase_return_system(cpu,True)
+        expected=bytes(memory[0x98BF:0x9906])
+        original_type=type(memory)
+        class EpochMemory(original_type):
+            def __getitem__(self,address):
+                value=super().__getitem__(address)
+                if isinstance(address,int) and address in targets:
+                    self.epoch_events.append(('read',address,cpu.registers[PC],value))
+                elif isinstance(address,slice):
+                    indices=range(address.start,min(address.stop,65536),address.step or 1)
+                    for current,byte in zip(indices,value):
+                        if current in targets:self.epoch_events.append(('read',current,cpu.registers[PC],byte))
+                return value
+            def __setitem__(self,address,value):
+                super().__setitem__(address,value)
+                if isinstance(address,int) and address in targets:
+                    pc=cpu.registers[PC];mode='write'
+                    if pc==receive_pc:
+                        key=bytes(self.banks[5][0x1CDD:0x1CE6])
+                        mode='load' if key==b'ACTION  C' else 'foreign_load'
+                    if address==0x9C41 and pc in restore.values():
+                        self.epoch_contexts.append((pc,bytes(self.banks[5][0x84:0xCB])))
+                    self.epoch_events.append((mode,address,pc,value))
+                    if observe_irq_mask:
+                        if mode=='load':
+                            if address==0x9C41:
+                                self.epoch_irq_windows.append(dict(instruction_boundaries=0,
+                                    IFF1_enabled_boundaries=0,first_enabled_PCs=[]))
+                            self.epoch_live_original.add(address)
+                        elif mode=='write' and pc in restore.values():
+                            self.epoch_live_original.discard(address)
+        memory.epoch_events=[];memory.epoch_contexts=[]
+        memory.epoch_live_original=set();memory.epoch_irq_windows=[]
+        memory.__class__=EpochMemory
+        original_run=cpu.run
+        try:
+            # Положительные контроли используют неизменённые LD A,(HL) и LD (HL),A станции.
+            saved=registers.copy();old=memory[0x9C41];memory.epoch_events.clear()
+            for operation,opcode in (('LD A,(HL)',0x7E),('LD (HL),A',0x77)):
+                pc=next(row['address'] for region in flow if region['name']=='Station'
+                        for row in region['instructions'] if row['operation']==operation
+                        and row['address'] not in targets and memory[row['address']]==opcode)
+                registers[:]=saved;registers[PC]=pc;registers[6:8]=[0x9C,0x41];registers[0]=old
+                cpu.run()
+            assert [(mode,address,value) for mode,address,_,value in memory.epoch_events]==[
+                ('read',0x9C41,old),('write',0x9C41,old)]
+            # Контроль среза нужен отдельно, SliceableMemory читает его напрямую из банков.
+            memory.epoch_events.clear()
+            expected_slice=list(memory.banks[2][0x1C41:0x1C43])
+            assert memory[0x9C41:0x9C43]==expected_slice
+            assert [(mode,address,value) for mode,address,_,value in memory.epoch_events]==[
+                ('read',0x9C41,expected_slice[0]),('read',0x9C42,expected_slice[1])]
+            registers[:]=saved;memory.epoch_events.clear()
+            if observe_irq_mask:
+                # Наблюдение границ инструкций, когда хотя бы один дисковый байт ещё не заменён.
+                previous_pc=None
+                active_irq=None
+                def run_with_irq_mask_observation(*args,**kwargs):
+                    nonlocal previous_pc,active_irq
+                    if active_irq is not None and registers[PC]==active_irq['return_PC'] and registers[SP]==active_irq['return_SP']:
+                        active_irq['returned_to_original_PC_and_SP']=True
+                        assert active_irq['handler_instructions']>0
+                        if active_irq['handler_hex'].startswith('fbc9'):
+                            assert active_irq['handler_instructions']==2
+                        active_irq=None
+                    if memory.epoch_live_original:
+                        window=memory.epoch_irq_windows[-1]
+                        window['instruction_boundaries']+=1
+                        if registers[26]:
+                            window['IFF1_enabled_boundaries']+=1
+                            if len(window['first_enabled_PCs'])<16:
+                                window['first_enabled_PCs'].append(registers[PC])
+                            if observe_irq_context:
+                                # Группировка без сохранения многомегабайтной трассы каждого шага.
+                                vector=bytes(memory[0x0038:0x0040]).hex()
+                                iy=registers[10]*256+registers[11]
+                                key=f'{registers[IM]}:{vector}:{iy}'
+                                contexts=window.setdefault('enabled_contexts',{})
+                                context=contexts.setdefault(key,dict(IM=registers[IM],IY=iy,
+                                    vector_0038_hex=vector,boundaries=0,first_PC=registers[PC],
+                                    last_PC=registers[PC],min_SP=registers[SP],max_SP=registers[SP]))
+                                context['boundaries']+=1;context['last_PC']=registers[PC]
+                                context['min_SP']=min(context['min_SP'],registers[SP])
+                                context['max_SP']=max(context['max_SP'],registers[SP])
+                        request_context=inject_irq_contexts and registers[IFF] and key not in window.setdefault('injected_IRQ_contexts',{})
+                        # В основной ROM запрос подаётся после команды RAM, когда смена ROM уже завершена.
+                        if request_context and not vector.startswith('fbc9') and previous_pc is not None and previous_pc<0x4000:
+                            request_context=False
+                        request_epoch=inject_epoch_irq and registers[IFF] and 'injected_IRQ' not in window
+                        if active_irq is None and (request_context or request_epoch):
+                            assert previous_pc is not None
+                            return_pc,return_sp=registers[PC],registers[SP]
+                            attempts=window.setdefault('IRQ_request_attempts',[])
+                            accepted=cpu.accept_interrupt(registers,memory,previous_pc)
+                            attempts.append(dict(PC=return_pc,previous_PC=previous_pc,accepted=accepted))
+                            if accepted:
+                                # Проверка реального вектора IM1 без подмены байтов обработчика.
+                                assert registers[IM]==1 and registers[PC]==0x0038
+                                handler=bytes(memory[0x0038:0x0040]).hex()
+                                if not inject_irq_contexts:assert handler.startswith('fbc9')
+                                active_irq=dict(return_PC=return_pc,return_SP=return_sp,
+                                    handler_entry=registers[PC],handler_hex=handler if inject_irq_contexts else 'fbc9',handler_instructions=0,
+                                    returned_to_original_PC_and_SP=False)
+                                if inject_irq_contexts:window['injected_IRQ_contexts'][key]=active_irq
+                                else:window['injected_IRQ']=active_irq
+                    step_pc=registers[PC]
+                    if active_irq is not None:active_irq['handler_instructions']+=1
+                    result=original_run(*args,**kwargs)
+                    previous_pc=step_pc
+                    return result
+                cpu.run=run_with_irq_mask_observation
+            cpu.set_tracer(ports)
+            if full_cycle:
+                check_flight_transition(cpu,ports,basic,dos,set_rom,mark_context=False)
+            else:
+                registers[PC]=0x7E5A
+                run_with_rom(cpu,basic,dos,set_rom,0x6000,step_limit=5000000)
+            events=memory.epoch_events.copy()
+            epochs=[];active={}
+            for mode,address,pc,value in events:
+                if mode=='load':
+                    if address==0x9C41:epochs.append(dict(loaded=set(),restored=set(),reads=[],other=[]))
+                    epoch=epochs[-1]
+                    assert address not in epoch['loaded'] and value==original[address-0x9C41]
+                    epoch['loaded'].add(address);active[address]=len(epochs)-1
+                elif mode=='write' and pc in restore.values():
+                    number=active.pop(address);epoch=epochs[number]
+                    writer,context=memory.epoch_contexts[number]
+                    assert writer==pc and address not in epoch['restored'] and value==context[address-0x9C41]
+                    epoch['restored'].add(address)
+                elif address in active:
+                    epoch=epochs[active[address]]
+                    (epoch['reads'] if mode=='read' else epoch['other']).append((mode,address,pc,value))
+            assert len(epochs)==len(memory.epoch_contexts)==(2 if full_cycle else 1) and not active
+            summaries=[]
+            for number,epoch in enumerate(epochs):
+                assert epoch['loaded']==epoch['restored']==targets and not epoch['reads'] and not epoch['other']
+                writer,context=memory.epoch_contexts[number]
+                summaries.append(dict(original_bytes_written=71,context_bytes_restored=71,
+                    read_between_original_write_and_context_restore=epoch['reads'],other_writes_in_that_epoch=epoch['other'],
+                    original_loader_write_pc=receive_pc,context_restore_pc=writer,stop_PC=registers[PC],
+                    replaced_with_different_value_byte_count=sum(a!=b for a,b in zip(original,context)),
+                    restored_context_hex=context.hex(),observer_CPU_read_and_same_value_write_controls_passed=True))
+            if observe_irq_mask:
+                assert not memory.epoch_live_original and len(memory.epoch_irq_windows)==len(summaries)
+                if inject_epoch_irq or inject_irq_contexts:
+                    assert active_irq is None
+                    if inject_irq_contexts:
+                        for window in memory.epoch_irq_windows:
+                            assert len(window['injected_IRQ_contexts'])==2
+                            assert all(irq['returned_to_original_PC_and_SP'] for irq in window['injected_IRQ_contexts'].values())
+                    else:
+                        assert all(window['injected_IRQ']['returned_to_original_PC_and_SP'] for window in memory.epoch_irq_windows)
+                for summary,window in zip(summaries,memory.epoch_irq_windows):
+                    assert window['instruction_boundaries']>0
+                    if observe_irq_context:
+                        window['enabled_contexts']=list(window.get('enabled_contexts',{}).values())
+                        assert sum(row['boundaries'] for row in window['enabled_contexts'])==window['IFF1_enabled_boundaries']
+                    summary['irq_mask_observation']=window
+            if not full_cycle:
+                assert bytes(memory[0x9C41:0x9C88])==expected and registers[PC]==0x6000
+                return summaries[0]
+            assert [row['context_restore_pc'] for row in summaries]==[restore['StationExit'],restore['Action']]
+            return dict(epochs=summaries,existing_full_flight_cycle_checker_completed=True)
+        finally:
+            cpu.run=original_run
+            memory.__class__=original_type
+    result=check_intro_transition(basic,dos,0,mark_context=False,flight_check=departure_only)
+    report=dict(passed=True,original_disk_sha256=sha256(DISK).hexdigest(),
+        basic_rom_sha256=sha256(basic).hexdigest(),dos_rom_sha256=sha256(dos).hexdigest(),
+        original_NEWS_ORDER_hex=original.hex(),departure=result['flight_transition'],
+        original_BASIC_intro_station_and_departure_executed=True,disk_calls_substituted=False,
+        interrupts_during_DOS_transfer=False,all_other_entry_paths_proved=False,
+        action_bootstrap_not_executed_after_stop=not full_cycle,assembly_executed=False,native_execution=False)
+    filename='ActionOriginalNewsOrderHyperEpochVerification.json' if full_cycle else 'ActionOriginalNewsOrderEpochVerification.json'
+    if full_cycle:
+        report['flight_cycle']=report.pop('departure')
+        report.pop('action_bootstrap_not_executed_after_stop')
+        report['action_bootstrap_and_flight_frames_executed']=True
+        report['observer_slice_read_control_passed']=True
+        for epoch in report['flight_cycle']['epochs']:epoch['cycle_stop_PC']=epoch.pop('stop_PC')
+    if observe_irq_mask:
+        filename='ActionOriginalNewsOrderHyperEpochIrqMaskVerification.json' if full_cycle else 'ActionOriginalNewsOrderEpochIrqMaskVerification.json'
+        report['IFF1_observed_at_instruction_boundaries_with_original_bytes_live']=True
+        report['IRQ_or_NMI_injection_added']=False
+        report['irq_mask_scope']='Наблюдение текущего IFF1 в этом профиле CPU. Не проверяет аппаратный INT, NMI и все варианты возврата TR-DOS.'
+    if inject_epoch_irq:
+        filename='ActionOriginalNewsOrderHyperEpochIrqExecutionVerification.json' if full_cycle else 'ActionOriginalNewsOrderEpochIrqExecutionVerification.json'
+        report['IRQ_or_NMI_injection_added']=True
+        report['interrupts_during_DOS_transfer']=True
+        report['injection_scope']='Один принятый запрос IRQ в каждом интервале NEWS/ORDER, после учёта запрета после EI. Нативные INT/NMI, все фазы, другие ROM и варианты CPU не проверены.'
+    if observe_irq_context:
+        filename='ActionOriginalNewsOrderHyperEpochIrqContextVerification.json' if full_cycle else 'ActionOriginalNewsOrderEpochIrqContextVerification.json'
+        report['enabled_IRQ_contexts_grouped_by_IM_IY_and_current_vector']=True
+        report['context_scope']='Текущий профиль загрузок, только границы с IFF1=1. Группы векторов и диапазоны SP не доказывают принятие IRQ, все варианты внутреннего состояния ROM или безопасность обработчиков.'
+    if inject_irq_contexts:
+        filename='ActionOriginalNewsOrderHyperEpochBothRomIrqVerification.json' if full_cycle else 'ActionOriginalNewsOrderEpochBothRomIrqVerification.json'
+        report['IRQ_or_NMI_injection_added']=True
+        report['interrupts_during_DOS_transfer']=True
+        report['injection_scope']='По одному принятому IRQ для каждой пары текущих IM/IY/вектора в двух ROM каждого интервала. Запросы не подаются внутри уже исполняемого обработчика. Все фазы, состояния ROM, NMI и нативный INT не проверены.'
+        report['basic_ROM_IRQ_waits_until_previous_instruction_is_in_RAM']=True
+    (ROOT/'Tools/Disasm/Reports'/filename).write_text(
+        json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print('Два интервала по 71 байту NEWS/ORDER, промежуточных чтений нет.' if full_cycle else
+          '71 дисковый байт NEWS/ORDER записан ROM и заменён контекстом без промежуточных чтений.')
+    return report
 
 
 def main():

@@ -1,7 +1,40 @@
 {
   "passed": true,
-  "cases": 512,
-  "keyboard_reads": 1022,
+  "own_M1_formula": "3122+4*N keyboard reads",
+  "full_M1_formula": "3730+4*N keyboard reads",
+  "own_M1": [
+    3126,
+    3130,
+    3134,
+    3154,
+    3250,
+    3634,
+    4146
+  ],
+  "full_M1": [
+    3734,
+    3738,
+    3742,
+    3762,
+    3858,
+    4242,
+    4754
+  ],
+  "keyboard_read_counts": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    256
+  ],
+  "initial_R_values": 256,
+  "every_original_own_instruction_checked": true,
+  "whole_chain_each_step_R_checked_before_DOS": true,
+  "DOS_R_excluded": true,
+  "cases": 526,
+  "keyboard_reads": 1882,
   "accepted_keyboard_byte": 190,
   "all_other_bytes_wait": true,
   "real_music_initializer": true,

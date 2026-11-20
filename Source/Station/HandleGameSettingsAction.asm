@@ -63,7 +63,7 @@ ScrollRows:     CALL @Station.SetupGameSettingsText.Entry
                 LD (@PanelHoverState.GameSettingsRow), A
                 ; обновление callback на внутренний RenderRows без новой рамки
                 LD HL, @Station.DrawGameSettings.RenderRows
-                LD (#A265), HL
+                LD (@ScrollState.RenderCall), HL
                 ; установка EndLimit=26 перед вычитанием высоты просмотра и текущего TopRow
                 LD HL, @SettingsEditConst.GameLastRow
                 LD (#A235), HL

@@ -12,12 +12,13 @@ sys.path.insert(0, str(ROOT / "Tools/Disasm/Research"))
 from MarketScriptTable import PATH as MARKET_SCRIPT_PATH, START as MARKET_SCRIPT_START, parse as parse_market_script
 
 
-def structure_symbols():
+def structure_symbols(source_path=None):
     """Чтение DB/DW/DS и вложенных STRUCT из фактических объявлений, без внешнего реестра."""
     symbols = {}
     current = None
     offset = 0
-    for line in (ROOT / "Includes/Structs/Include.inc").read_text(encoding="utf-8").splitlines():
+    source_path=Path(source_path) if source_path is not None else ROOT / "Includes/Structs/Include.inc"
+    for line in source_path.read_text(encoding="utf-8").splitlines():
         code = line.split(";", 1)[0].strip()
         declaration = re.fullmatch(r"struct\s+(\w+)", code, re.I)
         if declaration:
@@ -51,12 +52,45 @@ def read_json(name):
     return json.loads((ROOT / "Tools/Disasm/Reports" / name).read_text(encoding="utf-8"))
 
 
+def verify_source_allocations(manifest, sources, disk):
+    """Привязка извлечённых секторов к каталогу и байтам оригинального TRD."""
+    # Проверка полного оригинала до использования извлечённых копий как эталона.
+    digest = hashlib.sha256(disk).hexdigest()
+    if len(disk) != 655360 or len(disk) != manifest['size'] or digest != manifest['sha256']:
+        raise ValueError("Оригинальный TRD отличается от зарегистрированного образа")
+    entries = manifest['entries']
+    slots = [entry['slot'] for entry in entries]
+    actual_slots = {slot for slot in range(128) if disk[16 * slot] != 0}
+    if len(slots) != len(set(slots)) or set(slots) != actual_slots or set(sources) != actual_slots:
+        raise ValueError("Набор извлечённых записей отличается от каталога TRD")
+    verified_bytes = 0
+    for entry in entries:
+        header = disk[16 * entry['slot']:16 * entry['slot'] + 16]
+        # Расчёт физического диапазона по самому дисковому заголовку, не по копии манифеста.
+        offset = (header[15] * 16 + header[14]) * 256
+        length = header[13] * 256
+        if header[14] >= 16 or offset < 4096 or offset + length > len(disk):
+            raise ValueError("Диапазон записи выходит за область файлов TRD")
+        if (entry['offset'], entry['allocated_length']) != (offset, length):
+            raise ValueError("Физический диапазон манифеста отличается от каталога TRD")
+        data = sources[entry['slot']]
+        # Сверка всей выделенной области, включая хвост последнего сектора и удалённые записи.
+        if data != disk[offset:offset + length] or hashlib.sha256(data).hexdigest() != entry['sectors_sha256']:
+            raise ValueError("Извлечённые сектора отличаются от оригинального TRD, слот " + str(entry['slot']))
+        verified_bytes += length
+    return dict(original_disk_sha256=digest, original_disk_bytes=len(disk),
+                extracted_allocations_checked=len(entries), extracted_allocation_bytes_checked=verified_bytes,
+                allocation_offsets_derived_from_original_catalogue=True,
+                deleted_allocations_and_sector_tails_included=True)
+
+
 def main():
     source_map = read_json("SourceMap.json")
     flow = read_json("ControlFlow.json")
     instructions = {(i["slot"],i["offset"]):i for r in flow for i in r["instructions"]}
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     sources = {e["slot"]:(ROOT / (e["path"]+".sectors.bin")).read_bytes() for e in manifest["entries"]}
+    provenance = verify_source_allocations(manifest, sources, (ROOT / "Tools/Disasm/Disk/original.trd").read_bytes())
     symbols = read_json("Symbols.json")
     symbols.update({"TrDos.Dispatch":0x3D13,"StationState.CurrentPage":0x6306,
                     "StationState.ItemIndex":0x8500,"StationState.DirtyCells":0x8600,
@@ -404,13 +438,21 @@ def main():
     for owner,name,address,target in POLYGON_PHYSICAL_BINDINGS:assert symbols[(owner+'.'+name).upper()]==symbols[target.upper()]==address
 
     # Проверка физической роли выделенных суффиксов, чтение игрой не исключается.
-    from AllocatedSectorSuffixResources import RANGES as ALLOCATED_SUFFIX_RANGES, check_mirrors as check_suffix_mirrors
+    from AllocatedSectorSuffixResources import RANGES as ALLOCATED_SUFFIX_RANGES, TYPED_SUFFIX_PATHS, check_mirrors as check_suffix_mirrors
+    from BARDirectoryFragment import parse as parse_bar_directory, validate_layout as validate_bar_directory_layout
+    validate_bar_directory_layout(symbols)
     sector_suffix_mirror_bytes = check_suffix_mirrors(sources)
     for slot,start,end,path,declared in ALLOCATED_SUFFIX_RANGES:
         assert slot!=3 and start>=declared
         assert (ROOT/path).read_bytes()==sources[slot][start:end]
-        rows=[r for r in source_map if r['path']==path]
-        assert len(rows)==1 and (rows[0]['slot'],rows[0]['offset'],rows[0]['length'],rows[0]['kind'])==(slot,start,end-start,'binary_resource')
+        published_path=TYPED_SUFFIX_PATHS.get(slot,path)
+        if slot in TYPED_SUFFIX_PATHS:
+            raw,labels=parse_bar_directory((ROOT/published_path).read_text('utf-8'))
+            assert raw==sources[slot][start:end]
+            assert all(symbols.get(k.upper())==v for k,v in labels.items())
+        rows=[r for r in source_map if r['path']==published_path]
+        kind='typed_data' if slot in TYPED_SUFFIX_PATHS else 'binary_resource'
+        assert len(rows)==1 and (rows[0]['slot'],rows[0]['offset'],rows[0]['length'],rows[0]['kind'])==(slot,start,end-start,kind)
         assert rows[0]['format']=='ORIGINAL_ALLOCATED_SECTOR_SUFFIX'
 
     # Проверка физических записей, их полей и исходного расположения.
@@ -1584,6 +1626,7 @@ def main():
     # Проверка исходного bitmap вступления, физических строк атрибутов и всего прочитанного упакованного потока.
     from IntroScreenResources import BITMAP as intro_bitmap, ATTRIBUTES as intro_attributes
     from IntroScreenResources import PACKED as intro_packed, TAIL as intro_screen_tail
+    from IntroScreenResources import DETACHED_TAIL as intro_detached_tail
     from IntroScreenResources import parse_attributes as parse_intro_attributes, render_attributes as render_intro_attributes
     assert (ROOT/intro_bitmap).read_bytes()==sources[3][0xB31:0x2331]
     assert parse_intro_attributes((ROOT/intro_attributes).read_text('utf-8'))==sources[3][0x2331:0x2631]
@@ -1595,10 +1638,14 @@ def main():
     else:
         tail = [row for row in source_map if row['slot'] == 3 and 0x2C6B <= row['offset'] < 0x2D00]
         assert [(row['offset'], row['length'], row['kind']) for row in tail] == [
-            (0x2C6B, 41, 'unclassified'), (0x2C94, 3, 'code'), (0x2C97, 54, 'code'),
+            (0x2C6B, 41, 'binary_resource'), (0x2C94, 3, 'code'), (0x2C97, 54, 'code'),
             (0x2CCD, 11, 'code'), (0x2CD8, 12, 'code'),
             (0x2CE4, 8, 'code'), (0x2CEC, 19, 'code'), (0x2CFF, 1, 'binary_resource'),
         ]
+        assert tail[0]['path']==intro_detached_tail
+        assert tail[0]['format']=='UNUSED_DETACHED_INTRO_SCREEN_TAIL'
+        assert tail[0]['usage_status']=='unused_in_current_version'
+        assert (ROOT/intro_detached_tail).read_bytes()==sources[3][0x2C6B:0x2C94]
         assert (ROOT/tail[-1]['path']).read_bytes() == sources[3][0x2CFF:0x2D00] == b'\x28'
 
     # Проверка двух физических экранов выбора, без предположения об их загрузке.
@@ -1890,6 +1937,7 @@ def main():
     from PreviewDrawStateTable import TABLE as PREVIEW_DRAW_STATE_TABLE
     from PreviewEdgeData import TABLES as PREVIEW_EDGE_TABLES
     from PreviewPolygonData import TABLES as PREVIEWPOLYGONDATA_TABLES
+    from PreviewContourData import TABLES as PREVIEW_CONTOUR_TABLES
     from PreviewFaceGateData import TABLES as PREVIEWFACEGATEDATA_TABLES
     from PreviewClipWorkData import TABLES as PREVIEWCLIPWORKDATA_TABLES
     from PreviewClipProductData import TABLES as PREVIEWCLIPPRODUCTDATA_TABLES
@@ -1897,7 +1945,7 @@ def main():
     from PreviewQueueRenderData import TABLES as PREVIEWQUEUERENDERDATA_TABLES
     from PreviewFrameData import TABLES as PREVIEWFRAMEDATA_TABLES
     preview_scene_records = {}
-    for module,path,start,end,structure,fields,names in (*PREVIEW_SCENE_TABLES, PREVIEW_DRAW_STATE_TABLE, *PREVIEW_EDGE_TABLES, *PREVIEWPOLYGONDATA_TABLES, *PREVIEWFACEGATEDATA_TABLES, *PREVIEWCLIPWORKDATA_TABLES, *PREVIEWCLIPPRODUCTDATA_TABLES, *PREVIEWLINEWORKDATA_TABLES, *PREVIEWQUEUERENDERDATA_TABLES, *PREVIEWFRAMEDATA_TABLES):
+    for module,path,start,end,structure,fields,names in (*PREVIEW_SCENE_TABLES, PREVIEW_DRAW_STATE_TABLE, *PREVIEW_EDGE_TABLES, *PREVIEWPOLYGONDATA_TABLES, *PREVIEW_CONTOUR_TABLES, *PREVIEWFACEGATEDATA_TABLES, *PREVIEWCLIPWORKDATA_TABLES, *PREVIEWCLIPPRODUCTDATA_TABLES, *PREVIEWLINEWORKDATA_TABLES, *PREVIEWQUEUERENDERDATA_TABLES, *PREVIEWFRAMEDATA_TABLES):
         entries = [item for item in source_map if item['path'] == path]
         if not entries:
             continue
@@ -2716,6 +2764,7 @@ def main():
     if packed_final_byte_records not in (0, len(screens)):
         raise ValueError("Типизация финальных байтов должна охватывать все HR-ресурсы")
     report = dict(method="text_and_resource_comparison_without_assembly", passed=True,
+                  original_allocation_provenance=provenance,
                   instruction_count=code_count, active_allocations=len(coverage),
                   covered_bytes=sum(len(c) for c in coverage.values()),
                   interface_records=len(records), script_token_records=len(tokens), texture_phase_records=len(phases), glyph_route_records=len(glyph_routes), packed_screens=len(screens),

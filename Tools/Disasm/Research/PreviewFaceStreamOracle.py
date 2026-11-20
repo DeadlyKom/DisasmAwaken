@@ -4,7 +4,8 @@ from PreviewPolygonOracle import raster as polygon,registers as polygon_register
 from PreviewEdgeRasterOracle import raster as edge,registers as edge_registers,arithmetic
 
 
-def render(source,stream,vertices,initial_face_flag,initial):
+def render(source,stream,vertices,initial_face_flag,initial,*,polygon_raster=None,edge_raster=None):
+ draw_polygon=polygon_raster or polygon;draw_edge=edge_raster or edge
  bitmap=bytes(source);position=0;events=[];face_flag=initial_face_flag;fill_mode=0x5A;contour_size=0xF1;line_mode=None
  def word(offset):return initial[offset]*256+initial[offset+1]
  state=dict(de=word(4),bc=word(2),ix=word(8),iy=word(10),alt_af=tuple(initial[16:18]),alt_bc=word(18),alt_de=word(20),alt_hl=word(22))
@@ -23,7 +24,7 @@ def render(source,stream,vertices,initial_face_flag,initial):
    face_flag=0 if facing else 1
    if not facing:state['bc']=count+1;continue
    fill_mode=(header>>4)&7;contour_size=count*2;points=tuple(point(i) for i in indices)
-   events.append(('polygon',fill_mode,points));bitmap=polygon(bitmap,points,fill_mode)
+   events.append(('polygon',fill_mode,points));bitmap=draw_polygon(bitmap,points,fill_mode)
    out=polygon_registers(points,fill_mode)
    for key in ('de','bc'):state[key]=out[key]
    if out['degenerate']:
@@ -36,7 +37,7 @@ def render(source,stream,vertices,initial_face_flag,initial):
    operator=header&48;line_mode='and' if operator==0 else 'or' if operator==16 else 'xor'
    points=tuple(point(i) for i in indices)
    for first,second in zip(points,points[1:]):
-    events.append(('edge',line_mode,first,second));bitmap=edge(bitmap,first,second,line_mode)
+    events.append(('edge',line_mode,first,second));bitmap=draw_edge(bitmap,first,second,line_mode)
     if first==second:state['de']=second[0]*256+second[1]
     else:
      dy=abs(second[0]-first[0]);dx=abs(second[1]-first[1]);state['de']=max(dx,dy)*256+min(dx,dy)

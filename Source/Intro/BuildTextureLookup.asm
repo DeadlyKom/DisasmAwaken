@@ -86,7 +86,7 @@ StoreLookup:    LD H, #80
                 LD L, A
                 SRL L
                 LD E, (HL)
-                LD L, (IX + #00)
+                LD L, (IX + @IntroConst.TextureCoord)
                 SRL L
                 LD D, (HL)
                 ; расчёт адреса двухбайтовой записи, младшая координата умножается на два

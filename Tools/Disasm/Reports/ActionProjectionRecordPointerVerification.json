@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "total_cases": 6426,
+  "cases": {
+    "active_slot": 25,
+    "marker_continue": 3200,
+    "marker_stop": 3200,
+    "empty": 1
+  },
+  "start": 57553,
+  "stops": [
+    44867,
+    58534
+  ],
+  "first_record": 41216,
+  "record_stride": 64,
+  "working_records": 25,
+  "original_end_marker_address": 42816,
+  "original_end_marker_hex": "8080",
+  "exact_record_visit_order_checked": true,
+  "alternate_HL_equals_current_record_at_boundary": true,
+  "alternate_BC_equals_stride": true,
+  "all_256_marker_low_bytes_at_each_working_slot": true,
+  "before_compute_vector_only": true,
+  "full_capture_pointer_invariant_proved": false,
+  "fixtures_control_record_fields": true,
+  "no_helper_calls_substituted": true,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

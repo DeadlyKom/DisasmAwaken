@@ -11,6 +11,44 @@
 
 У торговой панели вызывающий код задаёт EndLimit=29 и RenderCall=708E. Последний является существующим хвостом её рисователя, который вызывает [DrawTradeNumericColumns](../Source/Station/DrawTradeNumericColumns.asm) с переданным HL, затем сохраняет число начатых строк в операнде подсветки. Это отдельный исходный вход, не добавленная процедура.
 
+## Установленные цели RenderCall
+
+Статический режим `inspect_render_call_targets()` в
+[CheckScrollWindow.py](../Tools/Disasm/Research/CheckScrollWindow.py)
+проверяет исходные байты всех 11622 зарегистрированных инструкций
+станции, затем ищет любые абсолютные записи, перекрывающие #A265
+или #A266. Найдены ровно девять записей полного слова. Их состав
+совпадает с реестром самомодификации, частичных прямых писателей
+в этой области кода нет.
+[Отчёт](../Tools/Disasm/Reports/ScrollRenderCallTargetsInspection.json).
+
+| Писатель | Цель RenderCall | Именованный вход |
+| --- | --- | --- |
+| #6927 | #6952 | [PrintModelDescription.Entry](../Source/Station/PrintModelDescription.asm) |
+| #6991 | #69CF | [PrintHelpLine.Entry](../Source/Station/PrintHelpLine.asm) |
+| #6A09 | #6A6C | [DrawHelpContents.RenderTitles](../Source/Station/DrawHelpContents.asm) |
+| #6A98 | #6ADE | [PrintEquipmentInfo.Entry](../Source/Station/PrintEquipmentInfo.asm) |
+| #6B17 | #6BB6 | [DrawEnvironmentPanel.RenderRows](../Source/Station/DrawEnvironmentPanel.asm) |
+| #701A | #708E | [DrawTradePanel.DrawColumns](../Source/Station/DrawTradePanel.asm) |
+| #71AD | #7244 | [DrawEquipmentList.RenderRows](../Source/Station/DrawEquipmentList.asm) |
+| #7371 | #73FB | [DrawSecondaryList.RenderRows](../Source/Station/DrawSecondaryList.asm) |
+| #75C7 | #7648 | [DrawGameSettings.RenderRows](../Source/Station/DrawGameSettings.asm) |
+
+Перед каждой записью непосредственно стоит трёхбайтовая LD HL
+с соответствующей константой. Обе инструкции сопоставлены с текущим
+исходником владельца, имя загрузки проверено по Symbols и по наличию
+инструкции в контексте Station. Совпадающие числовые адреса из других
+регионов не используются вместо станционного входа.
+
+Это множество значений девяти проверенных последовательных пар
+LD HL, LD (RenderCall),HL. Проверка не исполняет callback и не
+доказывает вход в писатель только через предшествующую загрузку.
+Не исчерпаны косвенные, блочные, стековые и генерируемые записи,
+произвольная порча кода и вмешательство прерываний. Поэтому девять
+значений не объявляются безусловным инвариантом всей игры, а исходное
+0000 не становится допустимым настроенным callback. CPU, сборка
+и нативный запуск новым статическим режимом не выполняются.
+
 ## Однократная подготовка
 
 TopOffset записывается до проверки высоты. С сохранением HL и BC выбирается полный байт страницы 17, атрибуты базового экрана 5800..5AFF копируются в банк 7 по D800..DAFF. Затем принудительно выбирается 10, даже если до входа показывался теневой экран. Старший B прежнего BC сохраняется, C становится TopOffset.

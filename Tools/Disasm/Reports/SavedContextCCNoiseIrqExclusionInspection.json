@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "fixed_bank": 2,
+  "fixed_addresses": [
+    39175,
+    40073
+  ],
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "instructions": 193,
+      "control_states": 194,
+      "access_candidates": [],
+      "positive_controls": [
+        64,
+        23552,
+        23673,
+        49130
+      ]
+    },
+    {
+      "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "instructions": 564,
+      "control_states": 975,
+      "access_candidates": [],
+      "positive_controls": [
+        64,
+        23552,
+        23673,
+        49114
+      ]
+    }
+  ],
+  "indexed_register_absolute_word_and_stack_domains_checked": true,
+  "all_256_noise_IY_values_and_initial_system_IY": true,
+  "reused_port_report": "Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json",
+  "reused_port_report_sha256": "43db9b97edce26003c1f10d42a863c840ed8a27e6ad6a3adce77ee0a6bf26476",
+  "requires_original_ROM_and_valid_noise_HALT_stack": true,
+  "other_game_consumers_exhausted": false,
+  "other_IRQ_frames_exhausted": false,
+  "global_unusedness_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "saved_context_offset": 204,
+  "station_field_address": 39175,
+  "flight_field_address": 40073,
+  "station_IRQ_checked": false,
+  "station_address_in_flight_is_not_the_transferred_field": true,
+  "research_model": "Tools/Disasm/Research/CheckActionNoiseIrqAddressDomain.py",
+  "research_model_sha256": "336ff029af5b29cbc34f1d857f439a52986c430b3d619035c6cfddb01768f9ff"
+}

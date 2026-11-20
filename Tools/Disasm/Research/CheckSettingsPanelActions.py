@@ -17,6 +17,49 @@ class Keys(Trace):
   return super().read_port(registers,port,offset)
 
 
+def check_hover_proxies():
+ from skoolkit.simutils import R,I,IM,IFF
+ station,_,base=make_context();cases=0;paths=collections.Counter();profiles=collections.defaultdict(set)
+ for game,wrapper,helper,draw,key,hover,column,offset in (
+  (False,0x6AE9,0x6B8E,0x6BA5,41,0x6B95,66,0xD95),
+  (True,0x7599,0x7620,0x7637,42,0x7627,110,0x1845)):
+  expected_jp=bytes([0xC3,helper&255,helper>>8]);assert station[offset:offset+3]==expected_jp
+  for seed in range(256):
+   profile=seed%36;previous=(255,0,2)[profile%3];y=(0,11,15,35,80,191)[(profile//3)%6];last=bool(profile//18);page=(0x10,0x18)[seed&1];outcomes=[]
+   for entry in (helper,wrapper):
+    f=Fixture(base,page=page);m=f.memory;r=f.sim.registers;p=0xF0FD+16*key
+    put(m,draw+1,(key,0));put(m,p,(0,0,20 if game else 12,5,6,m[p+5]));m[hover]=previous
+    put(m,0x9CA6,(0xDE,0xF3));put(m,0xF3DE,(*draw.to_bytes(2,'little'),1,1) if last else (0,0x5F,1,1))
+    put(m,0x5F00,(0x21,key,0,0xC9));m[0x9B16]=0;m[0x9A82]=0xA7;put(m,0x6307,(50,y))
+    for a,v in ((0xAEB3,156 if game else 92),(0xAEAB,29),(0xAEBB,3),(0xAEBF,0),(0xAEC7,3),(0xAECB,0),(0xBD26,0),(0xBD73,column)):m[a]=v
+    r[0]=1;r[1]=seed;r[6:8]=list(draw.to_bytes(2,'big'));r[4:6]=[0,key];r[8:10]=list(p.to_bytes(2,'big'))
+    r[R]=seed;r[I]=seed^0xA5;r[IM]=seed%3;r[IFF]=seed&1;system=(r[I],r[IM],r[IFF]);r[PC]=entry
+    # Проверка единственного JP до общего помощника без записи RAM и нового CPU-возврата.
+    if entry==wrapper:
+     before=r.copy();memory_before=[bytes(v) for v in m.banks];assert bytes(m[entry:entry+3])==expected_jp
+     f.sim.run();wanted=before.copy();wanted[PC]=helper;wanted[R]=(seed&128)|((seed+1)&127)
+     assert all(r[i]==wanted[i] for i in range(len(r)) if i!=25)
+     assert [bytes(v) for v in m.banks]==memory_before and not f.trace.writes
+    # Проверка полной эквивалентности реального хвоста, прерывания не доставляются.
+    f.run(helper);assert f.wakes==0 and (r[I],r[IM],r[IFF])==system
+    outcomes.append((r.copy(),[bytes(v) for v in m.banks],list(f.trace.writes),m.o7ffd))
+   direct,wrapped=outcomes;rd,rw=direct[0],wrapped[0]
+   assert all(rd[i]==rw[i] for i in range(len(rd)) if i not in (R,25))
+   assert rw[R]==(rd[R]&128)|((rd[R]+1)&127) and rw[25]-rd[25]==10
+   assert direct[1:]==wrapped[1:]
+   kind='update' if not rd[1]&0x40 else 'no_update';paths[kind]+=1;profiles[str(game)].add(profile);cases+=1
+ assert all(len(v)==36 for v in profiles.values())
+ report=dict(passed=True,paired_cases=cases,executed_calls=cases*2,cases_by_path=dict(paths),
+  original_JP_bytes_checked=True,JP_adds_one_M1_and_10_T=True,JP_has_no_RAM_or_port_writes=True,
+  all_initial_R_and_F_per_wrapper=True,all_36_profiles_per_wrapper=True,
+  full_cartesian_product_of_R_and_profiles_checked=False,all_final_registers_compared=True,
+  all_eight_RAM_banks_pages_and_ports_compared=True,varied_I_IM_IFF_preserved=True,
+  helper_algorithm_independently_predicted=False,interrupt_delivery_executed=False,
+  assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/SettingsHoverProxyVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(report,ensure_ascii=False,indent=2))
+
+
 def main():
  station,_,base=make_context();counts=collections.Counter();flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'));rows=next(g['instructions'] for g in flow if g['name']=='Station')
  key_delay=next(i['address'] for i in rows if 0xA116<=i['address']<0xA163 and i['operation']=='HALT')
@@ -258,4 +301,7 @@ def main():
  (ROOT/'Tools/Disasm/Reports/SettingsPanelActionsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import sys
+ if '--hover-proxies-only' in sys.argv:check_hover_proxies()
+ else:main()

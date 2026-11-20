@@ -11,5 +11,21 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_instructions_per_active_call": 15,
+  "own_M1": 16,
+  "own_runtime_instructions_checked": 15360,
+  "own_original_physical_and_prepared_Index31_bytes_checked": true,
+  "banked_name_and_print_tail_all_registers_except_T_checked": true,
+  "tail_every_instruction_opcode_prefix_bank_and_R_checked": true,
+  "tail_mutable_immediate_operands_checked_per_instruction": false,
+  "all_tail_initial_R_per_page_and_flags": true,
+  "tail_full_M1_range": [
+    2656,
+    4620
+  ],
+  "disabled_RET_all_R_and_registers_except_T_checked": true,
+  "disabled_RET_M1": 1,
+  "whole_frame_R_proved": false,
+  "HALT_is_skipped_in_model": true
 }

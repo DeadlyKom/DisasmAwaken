@@ -13,7 +13,10 @@
         "last_DB_line": 1468,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerSelected.asm",
+      "current_source_sha256": "64c9c1066cf68ea6aa554f6092700b3b5f015dd77a67fad88005a418e98e2bf5",
+      "current_initializer_bytes_matched": true
     },
     {
       "name": "Secondary",
@@ -27,7 +30,10 @@
         "last_DB_line": 1533,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerSecondary.asm",
+      "current_source_sha256": "fa99c4cc0a47c799b48ec9f6d42c7bfe10d031d56a7b151f7ab6c0e0c94cc181",
+      "current_initializer_bytes_matched": true
     },
     {
       "name": "ActiveAux",
@@ -41,7 +47,10 @@
         "last_DB_line": 1598,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerActiveAux.asm",
+      "current_source_sha256": "53a593a4014ac7d1c48bec7e7e1cbcee7d5c1e67b84f76ca21dc1e9cbf494125",
+      "current_initializer_bytes_matched": true
     },
     {
       "name": "Cursor",
@@ -55,7 +64,10 @@
         "last_DB_line": 1663,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerCursor.asm",
+      "current_source_sha256": "9821a79cddb50b7a6f8a178af3ad532ae13052b329df931dbc9cbc22bbc9926f",
+      "current_initializer_bytes_matched": true
     },
     {
       "name": "Primary",
@@ -69,7 +81,10 @@
         "last_DB_line": 1728,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerPrimary.asm",
+      "current_source_sha256": "3ee91848b948974e19bb84a4f551dc6dd061451adb5a761ae73b21548c53d8c3",
+      "current_initializer_bytes_matched": true
     },
     {
       "name": "Stored",
@@ -83,7 +98,10 @@
         "last_DB_line": 1795,
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
-      }
+      },
+      "current_source_path": "Source/Map/Resources/MarkerStored.asm",
+      "current_source_sha256": "bb120d19bfc9e88ad557fe8d63bc67059ed4a14e2924f2c85bc8b6a9f7628ba2",
+      "current_initializer_bytes_matched": true
     }
   ],
   "bytes_checked": 768,
@@ -96,6 +114,30 @@
   "source_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "all_authored_DB_bytes_matched": true,
   "exact_archived_compiled_marker_block_matched": true,
+  "current_initializer_bytes_checked": 768,
+  "current_phase_records_checked": 48,
+  "current_structure_path": "Includes/Structs/Include.inc",
+  "current_structure_sha256": "c862930d52f4c2cf74b0aa57174b20cced44cf2618bdef168345d8f5e3c43456",
+  "current_structure_fields": [
+    "Row0Left",
+    "Row0Right",
+    "Row1Left",
+    "Row1Right",
+    "Row2Left",
+    "Row2Right",
+    "Row3Left",
+    "Row3Right",
+    "Row4Left",
+    "Row4Right",
+    "Row5Left",
+    "Row5Right",
+    "Row6Left",
+    "Row6Right",
+    "UnknownTail0",
+    "UnknownTail1"
+  ],
+  "current_literal_source_layout_checked": true,
+  "current_source_check_scope": "strict_literal_declarations_only_not_assembler_or_include_placement_proof",
   "native_execution": false,
   "assembly_executed": false,
   "semantic_completeness_proved": false

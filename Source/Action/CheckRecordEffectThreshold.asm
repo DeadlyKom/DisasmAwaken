@@ -28,12 +28,12 @@
                 ;   136192 сценария выполняют реальный ApplyParameterSet и выбор ветви, тело эффекта в этой серии не исполняется
                 ;   прежняя сквозная серия подтверждает эффект класса 16 при исходных 0A/0A, полный R/T пути эффекта, IRQ и нативный запуск не доказаны
                 ; -----------------------------------------
-                ; Проверка индекса связи перед выбором ветви порога.
+                ; Проверка связи с PLAYER перед выбором ветви порога.
 Entry:          LD A, (IX + @FActionRecord.LinkedIndex)
-                CP #1A
+                CP @ActionRecordIndexConst.PlayerIndex
                 ; Чтение изменяемого OtherLinkLimit, исходный операнд равен 0A.
                 LD C, #0A
-                JR NZ, @Action.CheckRecordEffectThreshold.CompareValue          ; переход, если индекс связи отличается от #1A, использовать OtherLinkLimit
+                JR NZ, @Action.CheckRecordEffectThreshold.CompareValue          ; переход, если LinkedIndex не равен PlayerIndex, использовать OtherLinkLimit
 
                 ; Чтение изменяемого Link1ABaseLimit для связи 1A, исходный операнд равен 0A.
                 LD C, #0A

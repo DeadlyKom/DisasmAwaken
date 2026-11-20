@@ -23,10 +23,20 @@
   "text_window_restored_after_information_panel": true,
   "variant_panel_may_replace_final_text_window": true,
   "method": "original_selection_scene_and_optional_panels_with_independent_nearest_point_key_and_call_state_checks",
+  "fixture_list_uses_F3DE": true,
+  "glyph_code_preserved_when_list_installed": true,
   "whole_bitmap_independent_oracle": false,
   "calls_stubbed": false,
   "explicit_halt_wakeups": 288,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_original_physical_bytes_and_runtime_instructions_checked": true,
+  "own_instruction_R_increment_checked": true,
+  "own_instructions_per_call": 21,
+  "own_M1_per_call": 22,
+  "own_runtime_instructions_checked": 1680,
+  "full_helper_chain_R_proved": false,
+  "HALT_is_skipped_in_model": true,
+  "actual_IRQ_and_wait_time_proved": false
 }

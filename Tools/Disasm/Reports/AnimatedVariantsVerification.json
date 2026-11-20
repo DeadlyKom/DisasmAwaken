@@ -14,5 +14,119 @@
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false,
-  "full_game_loop_proved": false
+  "full_game_loop_proved": false,
+  "whole_cluster_refresh": {
+    "cases": 2048,
+    "all_initial_R_values": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "all_final_registers_except_T_checked": true,
+    "own_M1_values": [
+      55,
+      58
+    ],
+    "own_M1_formula": "58, or 55 when JR C to DrawCentreFoot is taken",
+    "observed_full_M1_range": [
+      79,
+      644
+    ],
+    "independent_whole_chain_M1_formula": false,
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "interrupt_delivery_executed": false
+  },
+  "standalone_wrappers": {
+    "passed": true,
+    "entries": [
+      {
+        "index": 0,
+        "cases": 1024,
+        "stream_wraps": 504,
+        "own_chain_M1_range": [
+          10,
+          65
+        ],
+        "full_M1_range": [
+          24,
+          586
+        ]
+      },
+      {
+        "index": 1,
+        "cases": 1024,
+        "stream_wraps": 432,
+        "own_chain_M1_range": [
+          10,
+          55
+        ],
+        "full_M1_range": [
+          24,
+          488
+        ]
+      },
+      {
+        "index": 2,
+        "cases": 1024,
+        "stream_wraps": 362,
+        "own_chain_M1_range": [
+          10,
+          45
+        ],
+        "full_M1_range": [
+          24,
+          395
+        ]
+      },
+      {
+        "index": 3,
+        "cases": 1024,
+        "stream_wraps": 294,
+        "own_chain_M1_range": [
+          10,
+          35
+        ],
+        "full_M1_range": [
+          24,
+          299
+        ]
+      },
+      {
+        "index": 4,
+        "cases": 1024,
+        "stream_wraps": 224,
+        "own_chain_M1_range": [
+          10,
+          25
+        ],
+        "full_M1_range": [
+          24,
+          203
+        ]
+      },
+      {
+        "index": 5,
+        "cases": 1024,
+        "stream_wraps": 148,
+        "own_chain_M1_range": [
+          10,
+          15
+        ],
+        "full_M1_range": [
+          24,
+          107
+        ]
+      }
+    ],
+    "cases": 6144,
+    "all_initial_R_values_per_entry": true,
+    "all_counter_bytes_and_both_carries_per_entry": true,
+    "own_M1_per_reached_wrapper": "10 + 5*cursor_at_End",
+    "whole_remaining_chain_executed_without_stubs": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "all_final_registers_except_T_checked": true,
+    "independent_bitmap_cursors_resources_and_blink_checked": true,
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "independent_whole_chain_M1_formula": false,
+    "interrupt_delivery_executed": false
+  }
 }

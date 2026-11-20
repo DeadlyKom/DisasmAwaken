@@ -1,0 +1,326 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 5377,
+  "original_CPU_steps": 4065712,
+  "physical_banks": true,
+  "original_KARTA_loaded_in_bank1": true,
+  "positive_tail_CPU_read_probes": 96,
+  "positive_tail_CPU_write_probes": 96,
+  "marker_resource_reads": 0,
+  "marker_resource_writes": 0,
+  "all_768_resource_bytes_preserved": true,
+  "original_pages": [
+    17
+  ],
+  "music_modes": [
+    129
+  ],
+  "blocked_values": [
+    0
+  ],
+  "pointer_owner_fixture": 0,
+  "music_81_branch_executed": true,
+  "hardware_PUSH_PC_supplied_explicitly": true,
+  "IM2_vector_or_IRQ_timing_executed": false,
+  "whole_game_or_all_resource_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "original_music_initialize_executed": true,
+  "music_initialize_steps": 566,
+  "real_music_frame_calls": 5377,
+  "music_frame_replaced": false,
+  "cached_mode_values": [
+    0,
+    129
+  ],
+  "observed_AY_ports": [
+    48893,
+    49149,
+    65533
+  ],
+  "each_case_starts_from_same_initialized_music_state": false,
+  "later_music_ticks_or_complete_composition_exhausted": false,
+  "sequential_IRQ_calls": true,
+  "position_list_loop_verified": true,
+  "positions": [
+    {
+      "tick": 0,
+      "next_position_pointer": 59338
+    },
+    {
+      "tick": 192,
+      "next_position_pointer": 59339
+    },
+    {
+      "tick": 384,
+      "next_position_pointer": 59340
+    },
+    {
+      "tick": 576,
+      "next_position_pointer": 59341
+    },
+    {
+      "tick": 768,
+      "next_position_pointer": 59342
+    },
+    {
+      "tick": 960,
+      "next_position_pointer": 59343
+    },
+    {
+      "tick": 1152,
+      "next_position_pointer": 59344
+    },
+    {
+      "tick": 1344,
+      "next_position_pointer": 59345
+    },
+    {
+      "tick": 1536,
+      "next_position_pointer": 59346
+    },
+    {
+      "tick": 1728,
+      "next_position_pointer": 59347
+    },
+    {
+      "tick": 1920,
+      "next_position_pointer": 59348
+    },
+    {
+      "tick": 2112,
+      "next_position_pointer": 59349
+    },
+    {
+      "tick": 2304,
+      "next_position_pointer": 59350
+    },
+    {
+      "tick": 2496,
+      "next_position_pointer": 59351
+    },
+    {
+      "tick": 2688,
+      "next_position_pointer": 59352
+    },
+    {
+      "tick": 2880,
+      "next_position_pointer": 59353
+    },
+    {
+      "tick": 3072,
+      "next_position_pointer": 59354
+    },
+    {
+      "tick": 3264,
+      "next_position_pointer": 59355
+    },
+    {
+      "tick": 3456,
+      "next_position_pointer": 59356
+    },
+    {
+      "tick": 3648,
+      "next_position_pointer": 59357
+    },
+    {
+      "tick": 3840,
+      "next_position_pointer": 59358
+    },
+    {
+      "tick": 4032,
+      "next_position_pointer": 59359
+    },
+    {
+      "tick": 4224,
+      "next_position_pointer": 59360
+    },
+    {
+      "tick": 4416,
+      "next_position_pointer": 59361
+    },
+    {
+      "tick": 4608,
+      "next_position_pointer": 59362
+    },
+    {
+      "tick": 4800,
+      "next_position_pointer": 59363
+    },
+    {
+      "tick": 4992,
+      "next_position_pointer": 59364
+    },
+    {
+      "tick": 5184,
+      "next_position_pointer": 59365
+    },
+    {
+      "tick": 5376,
+      "next_position_pointer": 59342
+    }
+  ],
+  "isolated_music_position_trace_matched": true,
+  "music_RAM_and_AY_preserved_between_IRQ_calls": true,
+  "only_PC_SP_IFF_and_hardware_stack_word_supplied_between_IRQ_calls": true,
+  "first_150_AY_frames_match_isolated_player": true,
+  "AY_register_frames_sha256": "c59c69f35e2b604e635de0d177b430877691af409d5a997970f16a70caa884fa",
+  "foreground_game_code_between_IRQ_calls_executed": false,
+  "music_stack_irq_gate": {
+    "initialize_entry_IFF": 1,
+    "initialize_exit_IFF": 0,
+    "observed_music_instructions_with_IFF_zero": 2213643,
+    "registered_SP_load_sites": [
+      56093,
+      56140,
+      57259,
+      57276,
+      57333,
+      57352,
+      57463,
+      57492,
+      57528,
+      57588,
+      57607,
+      57719,
+      57748,
+      57784,
+      57844,
+      57862,
+      57973,
+      58002,
+      58038,
+      58125
+    ],
+    "unobserved_SP_load_sites": [
+      57528,
+      57784,
+      58038
+    ],
+    "SP_load_observations": [
+      {
+        "phase": "frame",
+        "pc": 57259,
+        "count": 29,
+        "minimum_loaded_SP": 59366,
+        "maximum_loaded_SP": 59474
+      },
+      {
+        "phase": "frame",
+        "pc": 57276,
+        "count": 29,
+        "minimum_loaded_SP": 39979,
+        "maximum_loaded_SP": 39979
+      },
+      {
+        "phase": "frame",
+        "pc": 57333,
+        "count": 4358,
+        "minimum_loaded_SP": 62906,
+        "maximum_loaded_SP": 63150
+      },
+      {
+        "phase": "frame",
+        "pc": 57352,
+        "count": 4358,
+        "minimum_loaded_SP": 62908,
+        "maximum_loaded_SP": 63184
+      },
+      {
+        "phase": "frame",
+        "pc": 57463,
+        "count": 4358,
+        "minimum_loaded_SP": 63188,
+        "maximum_loaded_SP": 63266
+      },
+      {
+        "phase": "frame",
+        "pc": 57492,
+        "count": 4358,
+        "minimum_loaded_SP": 56588,
+        "maximum_loaded_SP": 56802
+      },
+      {
+        "phase": "frame",
+        "pc": 57588,
+        "count": 5374,
+        "minimum_loaded_SP": 62912,
+        "maximum_loaded_SP": 62912
+      },
+      {
+        "phase": "frame",
+        "pc": 57607,
+        "count": 5374,
+        "minimum_loaded_SP": 62914,
+        "maximum_loaded_SP": 62914
+      },
+      {
+        "phase": "frame",
+        "pc": 57719,
+        "count": 5374,
+        "minimum_loaded_SP": 63188,
+        "maximum_loaded_SP": 63201
+      },
+      {
+        "phase": "frame",
+        "pc": 57748,
+        "count": 5374,
+        "minimum_loaded_SP": 56596,
+        "maximum_loaded_SP": 56700
+      },
+      {
+        "phase": "frame",
+        "pc": 57844,
+        "count": 5164,
+        "minimum_loaded_SP": 62856,
+        "maximum_loaded_SP": 63026
+      },
+      {
+        "phase": "frame",
+        "pc": 57862,
+        "count": 5164,
+        "minimum_loaded_SP": 62858,
+        "maximum_loaded_SP": 63072
+      },
+      {
+        "phase": "frame",
+        "pc": 57973,
+        "count": 5164,
+        "minimum_loaded_SP": 63188,
+        "maximum_loaded_SP": 63201
+      },
+      {
+        "phase": "frame",
+        "pc": 58002,
+        "count": 5164,
+        "minimum_loaded_SP": 56620,
+        "maximum_loaded_SP": 56772
+      },
+      {
+        "phase": "frame",
+        "pc": 58125,
+        "count": 5377,
+        "minimum_loaded_SP": 39979,
+        "maximum_loaded_SP": 39979
+      },
+      {
+        "phase": "initialize",
+        "pc": 56093,
+        "count": 1,
+        "minimum_loaded_SP": 59237,
+        "maximum_loaded_SP": 59237
+      },
+      {
+        "phase": "initialize",
+        "pc": 56140,
+        "count": 1,
+        "minimum_loaded_SP": 49150,
+        "maximum_loaded_SP": 49150
+      }
+    ],
+    "all_observed_SP_loads_have_IFF_zero": true,
+    "arbitrary_music_callers_or_other_compositions_exhausted": false,
+    "NMI_or_hardware_interrupt_timing_executed": false
+  }
+}

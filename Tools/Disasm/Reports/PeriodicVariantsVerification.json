@@ -1,10 +1,122 @@
 {
   "passed": true,
+  "update_own_M1": {
+    "mask_reject": [
+      7
+    ],
+    "pointer_prefix_only": [
+      44
+    ],
+    "last_draw_reject": [
+      13
+    ],
+    "deferred_active": [
+      3
+    ],
+    "normal_complete": [
+      57,
+      61,
+      65,
+      71
+    ]
+  },
+  "update_real_instruction_M1_ranges": {
+    "mask_reject": [
+      7,
+      7
+    ],
+    "pointer_prefix_only": [
+      88,
+      88
+    ],
+    "last_draw_reject": [
+      32,
+      32
+    ],
+    "deferred_active": [
+      6,
+      6
+    ],
+    "normal_complete": [
+      942,
+      5475
+    ]
+  },
+  "update_initial_R_values": 256,
+  "update_every_executed_opcode_prefix_and_R_checked": true,
+  "update_mutable_immediates_checked_per_step": false,
+  "update_full_49152_pointer_R_checked": false,
+  "refresh_active": {
+    "cases": 256,
+    "active_codes": 255,
+    "all_initial_F_and_R": true,
+    "full_registers_except_time": true,
+    "no_RAM_writes": true,
+    "pending_preserved": true,
+    "M1": 3,
+    "pairs_not_cartesian": true
+  },
+  "refresh_own_M1": [
+    11
+  ],
+  "refresh_stepped_M1_range": [
+    16643,
+    18626
+  ],
+  "refresh_bank_aware_R_excluding_HALT_and_IRQ": true,
+  "refresh_full_native_R_verified": false,
   "cadence_and_last_draw_cases": 512,
   "deferred_active_item_cases": 255,
   "pointer_pixel_cases": 49152,
   "whole_normal_callback_cases": 256,
-  "panel_absence_cases": 4,
+  "panel_absence_cases": 1536,
+  "panel_gate": {
+    "cases": 2048,
+    "absent": 1536,
+    "found_at_body_boundary": 512,
+    "all_F_and_R": true,
+    "full_registers_except_time": true,
+    "exact_four_stack_bytes": true,
+    "opcode_prefix_and_R_each_step": true,
+    "own_M1": 3,
+    "full_gate_M1": [
+      12,
+      20,
+      24,
+      27,
+      43,
+      47
+    ],
+    "draw_body_executed": false,
+    "original_draw_list": 62430
+  },
+  "panel_draw": {
+    "cases": 96,
+    "paths": {
+      "zero": 24,
+      "prepared": 72,
+      "enabled": 64,
+      "disabled": 32
+    },
+    "own_original_instructions": 20,
+    "own_M1": [
+      11,
+      12,
+      19,
+      20
+    ],
+    "stepped_code_M1_range": [
+      3544,
+      7848
+    ],
+    "initial_R_values": 96,
+    "own_full_bytes_and_bank_aware_each_R": true,
+    "HALT_and_IRQ_M1_excluded": true,
+    "untouched_resource_operands_preserved": true,
+    "all_six_band_operands_restored": true,
+    "whole_bitmap_independent_oracle": false,
+    "full_native_frame_R_verified": false
+  },
   "port_writes": 512,
   "real_bank_1_cluster_calls": true,
   "all_variant_count_codes": true,
@@ -13,6 +125,8 @@
   "delayed_rebuild_cases": 96,
   "explicit_halt_wakeups": 96,
   "delayed_rebuild_pixel_check": "callee_integration_and_independent_final_pointer_and_shadow_snapshot",
+  "fixture_list_uses_F3DE": true,
+  "glyph_code_preserved_when_list_installed": true,
   "pointer_owner_code": 0,
   "irq_executed": false,
   "native_execution": false,

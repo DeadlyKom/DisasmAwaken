@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "entries": 63,
+      "popup_index": 40,
+      "end_marker_preserved": true,
+      "read_end_exclusive": 62684,
+      "write_end_exclusive": 62682
+    },
+    {
+      "entries": 64,
+      "popup_index": 40,
+      "end_marker_preserved": true,
+      "read_end_exclusive": 62686,
+      "write_end_exclusive": 62684
+    },
+    {
+      "entries": 65,
+      "popup_index": 40,
+      "end_marker_preserved": true,
+      "read_end_exclusive": 62688,
+      "write_end_exclusive": 62686
+    }
+  ],
+  "original_popup_filter_and_removal_executed": true,
+  "repeated_original_pointers_supplied": true,
+  "normal_game_list_proved": false,
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_filter_and_remove_instructions_checked": 97,
+  "context_tail_read_at_65_entries": [
+    62686,
+    62687
+  ],
+  "context_tail_writes_at_65_entries": [],
+  "exact_128_byte_LDIR_read_and_write_sequences_checked": true,
+  "all_46_original_wrappers_and_indices_checked": true,
+  "source_tail_bytes_original": true,
+  "original_station_boot_to_8_frame_entries": true,
+  "disk_calls_substituted": true,
+  "repeated_pointer_game_reachability_proved": false,
+  "full_RAM_all_registers_compared": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

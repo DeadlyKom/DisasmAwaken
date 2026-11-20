@@ -1,8 +1,8 @@
 {
   "method": "read_only_header_registry_comparison_single_function_files",
   "counts": {
-    "exact_match": 1334,
-    "note_order_only": 106
+    "exact_match": 1337,
+    "note_order_only": 103
   },
   "missing": [],
   "different": [
@@ -35,33 +35,6 @@
       "matching_source_contract_modules": [],
       "matching_current_contract_modules": [
         "ControlsSeededParametersFacts"
-      ]
-    },
-    {
-      "path": "Source/Map/ClassifyKeyRegion.asm",
-      "region": "Map",
-      "address": 59257,
-      "differences": [
-        {
-          "section": "Note",
-          "source": [
-            "собственных записей RAM и CPU-стека нет, RET увеличивает входной SP на два и не меняет исходное слово возврата",
-            "R зависит от пройденных проверок границ, старший бит сохраняется",
-            "старшие границы прямоугольников исключённые, геометрия проверяется во всех 65536 парах",
-            "числа областей доказаны, их игровые имена и единицы координат здесь не установлены"
-          ],
-          "registry": [
-            "старшие границы прямоугольников исключённые, геометрия проверяется во всех 65536 парах",
-            "числа областей доказаны, их игровые имена и единицы координат здесь не установлены",
-            "собственных записей RAM и CPU-стека нет, RET увеличивает входной SP на два и не меняет исходное слово возврата",
-            "R зависит от пройденных проверок границ, старший бит сохраняется"
-          ]
-        }
-      ],
-      "difference_kind": "note_order_only",
-      "matching_source_contract_modules": [],
-      "matching_current_contract_modules": [
-        "WorldSignatureFacts"
       ]
     },
     {
@@ -679,62 +652,6 @@
       "matching_source_contract_modules": [],
       "matching_current_contract_modules": [
         "InterfaceStateFacts"
-      ]
-    },
-    {
-      "path": "Source/Station/DescribeCurrentKey.asm",
-      "region": "Station",
-      "address": 42084,
-      "differences": [
-        {
-          "section": "Note",
-          "source": [
-            "через ядро MAP меняются четыре байта WorkKey, два раза CurrentPage и соответствующий порт, временные CALL и сохранения пишут CPU-стек",
-            "исходный возврат сохраняется, POP не очищает временные байты, полный R зависит от области и Variant",
-            "собственный префикс DescribeCurrentKey читает три поля за четыре M1 и последовательно входит в DescribeKeyBanked без записи RAM",
-            "входные HL, DE и A заменяются тремя физическими полями текущего ключа",
-            "последовательное исполнение идёт в DescribeKeyBanked.asm без дополнительного CALL"
-          ],
-          "registry": [
-            "входные HL, DE и A заменяются тремя физическими полями текущего ключа",
-            "последовательное исполнение идёт в DescribeKeyBanked.asm без дополнительного CALL",
-            "через ядро MAP меняются четыре байта WorkKey, два раза CurrentPage и соответствующий порт, временные CALL и сохранения пишут CPU-стек",
-            "исходный возврат сохраняется, POP не очищает временные байты, полный R зависит от области и Variant",
-            "собственный префикс DescribeCurrentKey читает три поля за четыре M1 и последовательно входит в DescribeKeyBanked без записи RAM"
-          ]
-        }
-      ],
-      "difference_kind": "note_order_only",
-      "matching_source_contract_modules": [],
-      "matching_current_contract_modules": [
-        "WorldSignatureFacts"
-      ]
-    },
-    {
-      "path": "Source/Station/DescribeKeyBanked.asm",
-      "region": "Station",
-      "address": 42094,
-      "differences": [
-        {
-          "section": "Note",
-          "source": [
-            "через ядро MAP меняются четыре байта WorkKey, два раза CurrentPage и соответствующий порт, временные CALL и сохранения пишут CPU-стек",
-            "исходный возврат сохраняется, POP не очищает временные байты, полный R зависит от области и Variant",
-            "старшие биты дисплея сохраняются, ROM 1 устанавливается принудительно, исходный номер банка не восстанавливается",
-            "результат AF ядра сохраняется в AF' вокруг второго переключения, затем возвращается основным AF"
-          ],
-          "registry": [
-            "старшие биты дисплея сохраняются, ROM 1 устанавливается принудительно, исходный номер банка не восстанавливается",
-            "результат AF ядра сохраняется в AF' вокруг второго переключения, затем возвращается основным AF",
-            "через ядро MAP меняются четыре байта WorkKey, два раза CurrentPage и соответствующий порт, временные CALL и сохранения пишут CPU-стек",
-            "исходный возврат сохраняется, POP не очищает временные байты, полный R зависит от области и Variant"
-          ]
-        }
-      ],
-      "difference_kind": "note_order_only",
-      "matching_source_contract_modules": [],
-      "matching_current_contract_modules": [
-        "WorldSignatureFacts"
       ]
     },
     {

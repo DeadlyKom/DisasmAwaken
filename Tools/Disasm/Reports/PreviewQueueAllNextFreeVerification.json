@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "cases": 1024,
+  "profiles": [
+    {
+      "profile": "empty",
+      "cases": 256,
+      "full_stops": 1,
+      "next_free_values_writing_C6": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        253,
+        254
+      ],
+      "queue_write_min": 50931,
+      "queue_write_max": 51199
+    },
+    {
+      "profile": "head",
+      "cases": 256,
+      "full_stops": 1,
+      "next_free_values_writing_C6": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        253,
+        254
+      ],
+      "queue_write_min": 50931,
+      "queue_write_max": 51199
+    },
+    {
+      "profile": "tail",
+      "cases": 256,
+      "full_stops": 1,
+      "next_free_values_writing_C6": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        253,
+        254
+      ],
+      "queue_write_min": 50931,
+      "queue_write_max": 51199
+    },
+    {
+      "profile": "middle",
+      "cases": 256,
+      "full_stops": 1,
+      "next_free_values_writing_C6": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        253,
+        254
+      ],
+      "queue_write_min": 50931,
+      "queue_write_max": 51199
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_insert_instructions_physically_checked": 86,
+  "full_memory_and_write_multiplicity_checked": true,
+  "queue_write_domain_inclusive": [
+    50931,
+    51199
+  ],
+  "header_and_free_index_writes": [
+    52994,
+    52995
+  ],
+  "exact_SP_checked": true,
+  "scope": "Все 256 NextFree при четырёх подготовленных коротких цепочках и неизменённых инструкциях. Не доказывает штатное возникновение испорченного индекса, все цепочки, аппаратный порядок байтов PUSH или последующее исполнение ECAE/EEEE.",
+  "corrupted_next_free_naturally_reachable_proved": false,
+  "IRQ_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

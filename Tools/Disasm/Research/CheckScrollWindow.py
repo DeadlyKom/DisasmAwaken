@@ -12,6 +12,90 @@ from CheckScrollBodyClear import rectangle
 from CheckTradeNumericColumns import expected as trade_expected
 
 
+def inspect_render_call_targets():
+    """Прямые писатели RenderCall и их именованные цели, без исполнения CPU.
+
+    Документация: ../../../Docs/ScrollWindow.md#установленные-цели-rendercall
+    """
+    from hashlib import sha256
+    import re
+    from CheckPreviewStateDirectWriters import absolute_store
+    from SourcePresentation import instructions
+
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    digest = sha256(disk).hexdigest()
+    assert digest == '55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    entries = {row['slot']: row for row in manifest['entries']}
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    code = {row['address']: row for region in json.loads(flow_bytes)
+            if region['name'] == 'Station' for row in region['instructions']}
+    functions = json.loads((reports / 'Functions.json').read_bytes())
+    owners = {row['path']: row for row in functions if row['region'] == 'Station'}
+    modified_bytes = (reports / 'ModifiedCode.json').read_bytes()
+    modified = json.loads(modified_bytes)
+    symbols = json.loads((reports / 'Symbols.json').read_bytes())
+    # Проверка происхождения всех инструкций станции до поиска прямых писателей.
+    for row in code.values():
+        raw = bytes.fromhex(row['hex'])
+        offset = entries[row['slot']]['offset'] + row['offset']
+        assert disk[offset:offset + len(raw)] == raw
+    # Поиск всех абсолютных записей, затрагивающих любой байт операнда CALL.
+    direct = {}
+    for pc, row in code.items():
+        store = absolute_store(bytes.fromhex(row['hex']))
+        if store:
+            address, size = store
+            if set(range(address, address + size)) & {0xA265, 0xA266}:
+                assert (address, size) == (0xA265, 2)
+                direct[pc] = row
+    registered = [row for row in modified
+                  if row.get('target_region', row['region']) == 'Station'
+                  and row['target'] < 0xA267 and row['target'] + row['size'] > 0xA265]
+    assert len(registered) == len(direct) == 9
+    assert {row['writer'] for row in registered} == set(direct)
+    assert code[0xA264]['operation'] == 'CALL #0000'
+    targets = []
+    for registration in sorted(registered, key=lambda row: row['writer']):
+        pc = registration['writer']
+        assert registration['target_instruction'] == 0xA264 and registration['size'] == 2
+        row = direct[pc]
+        assert row['operation'] == 'LD (#A265),HL'
+        previous = code[pc - 3]
+        match = re.fullmatch(r'LD HL,#([0-9A-F]{4})', previous['operation'])
+        assert match
+        target = int(match[1], 16)
+        assert target in code
+        # Сопоставление обеих команд с текущим символизованным исходником владельца.
+        owner = owners[registration['path']]
+        rows = sorted((item for item in code.values() if item['slot'] == owner['slot']
+                       and owner['offset'] <= item['offset'] < owner['end_offset']),
+                      key=lambda item: item['offset'])
+        source = instructions((ROOT / owner['path']).read_text(encoding='utf-8-sig'))
+        assert len(source) == len(rows)
+        index = next(i for i, item in enumerate(rows) if item['address'] == pc)
+        assert source[index] in ('LD (@ScrollState.RenderCall), HL', 'LD (#A265), HL')
+        name = re.fullmatch(r'LD HL,\s*@([A-Za-z0-9_.]+)', source[index - 1])
+        assert name and name[1].startswith('Station.')
+        assert symbols[name[1]] == target
+        targets.append(dict(writer=pc, path=owner['path'], loaded_at=pc - 3,
+                            target=target, target_name=name[1],
+                            target_slot=code[target]['slot'],
+                            target_file_offset=code[target]['offset']))
+    assert len({row['target'] for row in targets}) == 9
+    return dict(passed=True, original_disk_sha256=digest,
+                control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                modified_code_sha256=sha256(modified_bytes).hexdigest(),
+                checked_station_instructions=len(code), operand=0xA265,
+                call_instruction=0xA264, registered_direct_writers=targets,
+                direct_writer_set_matches_registry=True,
+                sequential_load_store_pairs_required=True,
+                arbitrary_indirect_block_stack_or_generated_writers_exhausted=False,
+                callback_execution_or_return_contracts_proved=False,
+                CPU_executed=False, assembly_executed=False, native_execution=False)
+
+
 def main():
     station,_,banks=make_context();initial=get_registers({'SP':0x7FFE,'HL':5,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
     flat=bytearray(65536);flat[0x4000:0x8000]=bytes(banks[5]);flat[0x8000:0xC000]=bytes(banks[2]);flat[0xC000:]=bytes(banks[0]);s=Simulator(flat);put(flat,0xA235,[29,0]);gates=accepted=0

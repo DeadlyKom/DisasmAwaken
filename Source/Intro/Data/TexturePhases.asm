@@ -1,6 +1,6 @@
                 module TexturePhases
-; Документация [фазы вступления](../../../Docs/Intro.md)
-; PhaseA управляет младшим байтом HL, PhaseB альтернативным BC, PhaseC альтернативным HL
+                ; Документация [фазы вступления](../../../Docs/Intro.md)
+                ; PhaseA управляет младшим байтом HL, PhaseB альтернативным BC, PhaseC альтернативным HL
                 assert $ == #6C8A
 PhaseA:         FTexturePhase {
                     #5080,                                                      ; FTexturePhase.Phase

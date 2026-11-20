@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "341c9223253156ab652ff41cff8989f1be229193b24d89fe4fb9e683ca3c0fd6",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "cases": 24,
+  "profiles": [
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": false,
+      "target": 39092,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": true,
+      "target": 39092,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": false,
+      "target": 39092,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": true,
+      "target": 39092,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": false,
+      "target": 39092,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 49,
+      "explicit_g_number": 50,
+      "explicit_number_used": true,
+      "target": 39092,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": false,
+      "target": 39094,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": true,
+      "target": 39094,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": false,
+      "target": 39094,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": true,
+      "target": 39094,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": false,
+      "target": 39094,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 50,
+      "explicit_g_number": 51,
+      "explicit_number_used": true,
+      "target": 39094,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": false,
+      "target": 39096,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": true,
+      "target": 39096,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": false,
+      "target": 39096,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": true,
+      "target": 39096,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": false,
+      "target": 39096,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 51,
+      "explicit_g_number": 52,
+      "explicit_number_used": true,
+      "target": 39096,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": false,
+      "target": 39098,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": true,
+      "target": 39098,
+      "read_value": 0,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": false,
+      "target": 39098,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": true,
+      "target": 39098,
+      "read_value": 35,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": false,
+      "target": 39098,
+      "read_value": 229,
+      "target_read_PC": 49951
+    },
+    {
+      "ui_index": 52,
+      "explicit_g_number": 53,
+      "explicit_number_used": true,
+      "target": 39098,
+      "read_value": 229,
+      "target_read_PC": 49951
+    }
+  ],
+  "original_reader_and_number_parser_executed": true,
+  "scripts_prepared_in_RAM_only": true,
+  "byte_bit7_preserved": true,
+  "save_state_preserved": true,
+  "ordinary_return_and_cursor_checked": true,
+  "natural_out_of_list_index_generation_proved": false,
+  "field_original_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

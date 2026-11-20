@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "cases": 10240,
+  "cases_by_path": {
+    "absent_return": 6144,
+    "found_original_body_boundary": 2048,
+    "found_disabled_return": 2048
+  },
+  "all_initial_R_and_F_per_fixture": true,
+  "all_registers_except_T_checked": true,
+  "original_entry_and_helper_bytes_checked": true,
+  "only_four_temporary_stack_bytes_changed": true,
+  "list_and_page_preserved": true,
+  "M1_formula": "3 + 8*S + 7*L + (6 if found else 9) + (1 if found and disabled else 0)",
+  "observed_M1_by_path": {
+    "absent_return": [
+      12,
+      20,
+      27,
+      28,
+      50
+    ],
+    "found_original_body_boundary": [
+      24,
+      32,
+      47
+    ],
+    "found_disabled_return": [
+      25,
+      33,
+      48
+    ]
+  },
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "original_draw_body_executed": false,
+  "disabled_drawer_RET_is_fixture": true,
+  "interrupt_delivery_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

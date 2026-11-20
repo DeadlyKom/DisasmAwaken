@@ -13,6 +13,22 @@ from skoolkit.simutils import get_registers, A, F, B, C, D, E, H, L, PC, SP, IXh
 from InspectZ80 import decoder
 from CheckPreviewCoordinateMultiply import Memory
 from ReferenceControlsPointRespawn import refresh
+from skoolkit.simutils import I, R, IFF, IM
+from PackedRefreshTrace import PackedRefreshTrace
+
+
+def pointer_search_cost(pointers,wanted):
+    # Поиск первого точного совпадения прекращается до сравнения ограничителя.
+    visited=[]
+    for pointer in pointers:
+        if pointer>>8==1:break
+        visited.append(pointer)
+        if pointer==wanted:break
+    found=bool(visited and visited[-1]==wanted)
+    low_compares=sum(pointer>>8==wanted>>8 for pointer in visited)
+    return dict(found=found,visited=len(visited),low_compares=low_compares,
+                last=visited[-1] if visited else None,
+                m1=(6 if found else 9)+8*len(visited)+7*low_compares)
 
 
 def main():
@@ -29,13 +45,21 @@ def main():
                              "^DE": 0x47AD, "^BC": 0x58BE, "^AF": 0x69CF}, None, False)
     counts = {}
     bounds_m1 = {start:set() for start in (0xA7B7,0xA7E0,0xCB7F)}
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text(encoding='utf-8'))
+    pointer_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xCB64<=row['address']<0xCB7F]
+    pointer_trace=PackedRefreshTrace(pointer_rows,0);pointer_total_m1=0;pointer_R_seeds=set()
 
-    def run(start, capture=False, length=None):
+    def run(start, capture=False, length=None, pointer_cost=None):
+        nonlocal pointer_total_m1
         memory[0x7FFE:0x8000] = [0xFF, 0x3F]
         traced = start in bounds_m1
         before = simulator.registers.copy()
-        m1 = 0; memory.writes = []; memory.recording = traced
-        if capture or traced:
+        pointer=start==0xCB64
+        if pointer:
+            assert pointer_cost is not None
+            pointer_trace.initial_r=before[R];pointer_trace.m1=pointer_trace.steps=0;pointer_trace.prefix_counts.clear();pointer_R_seeds.add(before[R])
+        m1 = 0; memory.writes = []; memory.recording = traced or pointer
+        if capture or traced or pointer:
             simulator.registers[PC] = start
             for _ in range(100000):
                 pc = simulator.registers[PC]
@@ -48,13 +72,20 @@ def main():
                         raise ValueError("Исполнена изменённая инструкция восстановления границ")
                     visited[pc] = raw.hex()
                 old_r = simulator.registers[15]
+                if pointer:pointer_trace.before(memory,pc,old_r)
                 simulator.run()
+                if pointer:pointer_trace.after(simulator.registers[R])
                 m1 += (simulator.registers[15]-old_r)&127
             else:
                 raise ValueError("Не завершился исследуемый интерфейсный вход")
         else:
             simulator.run(start=start, stop=0x3FFF)
         memory.recording = False
+        if pointer:
+            pointer_trace.finish(simulator.registers[R]);assert pointer_trace.m1==pointer_cost,(pointer_trace.m1,pointer_cost)
+            assert all(simulator.registers[i]==before[i] for i in (I,IFF,IM))
+            assert memory.writes==[(0x7FFC,before[L]),(0x7FFD,before[H])]
+            pointer_total_m1+=pointer_trace.m1
         if traced:
             expected_m1 = 7+23*length+int(start==0xA7E0)
             assert m1==expected_m1,(start,length,m1,expected_m1)
@@ -93,9 +124,13 @@ def main():
             simulator.registers[:] = initial
             simulator.registers[D], simulator.registers[E] = key >> 8, key & 255
             simulator.registers[F] = key & 255
+            simulator.registers[I],simulator.registers[R]=key&255,key>>8
+            simulator.registers[IFF],simulator.registers[IM]=key&1,(key>>8)%3
             before = simulator.registers.copy()
-            run(0xCB64, key in (0, 255, 512, 65535))
             found = key in selected
+            # Независимый подсчёт обработанных слов и сравнений младшего байта до первого совпадения.
+            pointer_cost=pointer_search_cost(selected,key)['m1']
+            run(0xCB64, key in (0, 255, 512, 65535),pointer_cost=pointer_cost)
             expected_f = 0x50 if found else int(selected[-1] < key) if selected else key & 1
             if (simulator.registers[A], simulator.registers[F]) != (0 if found else 1, expected_f):
                 raise ValueError("Не совпал признак наличия указателя в списке")
@@ -173,11 +208,16 @@ def main():
                             simulator.registers[A], simulator.registers[F]) != (selected, key, record[11], 0xA4):
                         raise ValueError("Не совпали регистры полного восстановления записи")
                     preserve(before, {H, L, D, E, A, F})
+    assert len(pointer_R_seeds)==256
     report = dict(method="original_draw_list_readers_and_saved_bounds_restore", passed=True,
                   cases=sum(counts.values()), by_entry=counts, source_sha256=hashlib.sha256(source).hexdigest(),
                   bounds_full_m1_by_entry={f"{k:04X}":sorted(v) for k,v in bounds_m1.items()},
                   bounds_exact_refresh_and_memory_writes=True,bounds_i_im_iff_preserved=True,bounds_iff_fixture=0,
-                  whole_table_and_list_tail_compared=True, irq_enabled=False, native_execution_verified=False,
+                  pointer_full_m1_total=pointer_total_m1,pointer_independent_m1_formula='8*visited+7*low_compares+(6 if found else 9)',
+                  pointer_every_instruction_and_R_step_checked=True,pointer_all_initial_R_values=True,
+                  pointer_I_IM_IFF_preserved=True,pointer_stack_model_writes_checked=True,
+                  hardware_stack_bus_order_proved=False,
+                  whole_table_and_list_tail_compared=True, irq_executed=False, native_execution_verified=False,
                   assembly_executed=False, original_visited={f"{p:04X}": value for p, value in sorted(visited.items())})
     (ROOT / "Tools/Disasm/Reports/InterfaceListsVerification.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

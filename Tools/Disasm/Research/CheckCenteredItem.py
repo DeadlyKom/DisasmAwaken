@@ -1,6 +1,7 @@
 """Проверка полного рисователя центрируемого элемента, рамки, карты и физического стека."""
 
 from pathlib import Path
+from CheckPreviewFrame import FrameRefreshTrace
 import hashlib
 import json
 import random
@@ -49,7 +50,7 @@ def reference(text, widths, width, height, origin):
     raise ValueError("Центрирование не достигло общего выхода")
 
 
-def main(caption=False, filled=False, unregistered=False, filled_all=False):
+def main(caption=False, filled=False, unregistered=False, filled_all=False, line_refresh=False):
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     entry = next(e for e in manifest["entries"] if e["slot"] == 4)
     source = (ROOT / (entry["path"]+".sectors.bin")).read_bytes()
@@ -78,6 +79,11 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
         simulator.registers[:] = initial
         simulator.run(start=0xCCAA if filled_all else 0xCCAF, stop=0x3FFF)
     cases = 0
+    line_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xC325<=row['address']<0xC34B]
+    for line in line_rows:
+        raw=bytes.fromhex(line['hex']);assert source[line['offset']:line['offset']+len(raw)]==raw
+    proof=FrameRefreshTrace(line_rows,0);own_costs=set();full_costs=set();seeds=set();paths={'center':0,'too_wide':0,'next_line':0,'final_words':0,'finish':0}
+
     texts = (b"A\rB\n", b"ONE TWO\rTHREE FOUR\n", b"A\rB\rC\rD\n", b"LAST WORDS WITHOUT CR\n")
     resource_base = 0xE399 if caption else 0xE4AA
 
@@ -167,6 +173,11 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
         if unregistered:
             memory[0xC2F9:0xC2FB] = [0, 0x7E] if cases & 1 else [0xAE, 0xBE]
         actual_positions = []
+        seed=(cases*73+19)&255
+        if line_refresh:
+            simulator.registers[15]=seed;simulator.registers[14]=seed^0x5A;simulator.registers[26]=seed&1;simulator.registers[27]=seed%3
+        proof.m1=proof.steps=0;proof.prefix_counts.clear();expected_own=0;total=0;own_before=None;seeds.add(seed)
+
         wakeups = 0
         bypasses = 0
         for _ in range(150000):
@@ -187,9 +198,30 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
                 bypasses += 1
             if unregistered:
                 assert pc != 0xBEAE
-            simulator.run()
+            if line_refresh:
+                r=simulator.registers;own=pc in proof.instructions
+                if own:
+                    if own_before is None:own_before=r.copy()
+                    proof.before(memory,pc,r[15])
+                    # Расчёт собственного пути по входной ширине и результату настоящей печати.
+                    if pc==0xC325:
+                        wide=r[C]>memory[0xAEB3];expected_own+=8+wide;paths['center']+=1;paths['too_wide']+=wide
+                    if pc==0xC334 and not (r[F]&1):expected_own+=1;paths['next_line']+=1
+                    if pc==0xC339:expected_own+=4;paths['final_words']+=1
+                    if pc==0xC341:expected_own+=7;paths['finish']+=1
+                opcode=memory[pc];old=r[15]
+                assert opcode!=0x76 and not (opcode==0xED and memory[pc+1] in (0x4F,0x5F))
+                simulator.run()
+                increment=2 if opcode in (0xCB,0xED,0xDD,0xFD) else 1
+                assert r[15]==((old&128)|((old+increment)&127));total+=increment
+                if own:proof.after(r[15])
+            else:simulator.run()
         else:
             raise ValueError("Центрируемый элемент не завершился")
+        if line_refresh:
+            assert own_before is not None and proof.m1==expected_own
+            assert all(simulator.registers[i]==own_before[i] for i in (*range(8,12),14,*range(16,24),26,27))
+            own_costs.add(proof.m1);full_costs.add(total)
         if actual_positions != positions or memory[0x4000:0x6000] != expected:
             raise ValueError(f"Не совпал bitmap либо поток глифов key={key}, geometry={column}/{row}/{width}/{height}, flags={flags:02X}, text={text}")
         expected_map = [0x33]*768
@@ -218,11 +250,11 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
         cases += 1
 
     for width, height, flags, text, key, text_index in product(
-            (2, 3, 8, 16, 32), ((3, 4, 8, 16, 24) if caption else (2, 3, 4, 8, 24)), (0, 1, 0xE0, 0xFF), texts, (0, 45), (0, 1)):
+            ((2,3,8,32) if line_refresh else (2, 3, 8, 16, 32)), ((2,4,24) if line_refresh else (3, 4, 8, 16, 24) if caption else (2, 3, 4, 8, 24)), ((0,1) if line_refresh else (0, 1, 0xE0, 0xFF)), texts, (0, 45), (0, 1)):
         for row, column in {(0, 0), (24-height, 32-width), ((24-height)//2, (32-width)//2)}:
             execute(key, row, column, width, height, flags, text, text_index)
     generator = random.Random(0xC2DF)
-    for _ in range(500):
+    for _ in range(128 if line_refresh else 500):
         width, height = generator.randrange(2, 33), generator.randrange(3 if caption else 2, 25)
         text = bytes(generator.choice([32, 32, 13, 65, 66, 67, 128, 255]) for _ in range(generator.randrange(1, 90)))+b"\n"
         execute(generator.choice((0, 45)), generator.randrange(25-height), generator.randrange(33-width),
@@ -231,6 +263,12 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
                   cases=cases, source_sha256=hashlib.sha256(source).hexdigest(), glyph_pixels_executed=True,
                   bitmap_and_attributes_compared=True, geometry_and_text_are_synthetic=True,
                   irq_enabled=False, native_execution_verified=False, assembly_executed=False)
+    if line_refresh:
+        assert seeds==set(range(256)) and all(paths.values())
+        report.update(line_each_original_instruction_checked=True,whole_chain_each_step_R_without_IRQ=True,
+                      initial_R_values=len(seeds),own_M1_range=[min(own_costs),max(own_costs)],
+                      full_M1_range=[min(full_costs),max(full_costs)],line_paths=paths,
+                      preserved_alternate_index_and_system_registers_checked_from_internal_entry=True)
     if caption:
         report.update(method="original_caption_item_after_modeled_halt_wakeup", halt_wakeup_is_fixture=True,
                       interrupt_handler_executed=False, interrupt_timing_verified=False)
@@ -239,7 +277,9 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
     if unregistered:
         report.update(registration_bypassed=True, fixed_registration_target_restored=True,
                       original_drawer_executed=True, normal_game_caller_proved=False)
-    if unregistered:
+    if line_refresh:
+        filename = 'CenterItemLineRefreshVerification.json'
+    elif unregistered:
         filename = 'DrawCenteredWithoutOwnerVerification.json'
     elif filled_all:
         filename = 'AllFilledCaptionItemVerification.json'
@@ -257,6 +297,7 @@ def main(caption=False, filled=False, unregistered=False, filled_all=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--line-refresh-only", action="store_true")
     parser.add_argument("--caption", action="store_true")
     parser.add_argument("--filled", action="store_true")
     parser.add_argument("--filled-all", action="store_true")
@@ -268,4 +309,6 @@ if __name__ == "__main__":
         parser.error("выберите один вариант заливки")
     if args.unregistered and args.caption:
         parser.error("--unregistered относится к центрируемому элементу")
-    main(args.caption, args.filled or args.filled_all, args.unregistered, args.filled_all)
+    if args.line_refresh_only and (args.caption or args.filled or args.filled_all or args.unregistered):
+        parser.error("--line-refresh-only используется отдельно")
+    main(args.caption, args.filled or args.filled_all, args.unregistered, args.filled_all, args.line_refresh_only)

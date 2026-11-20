@@ -10,7 +10,18 @@
   "scroll_stopped_at_entry": true,
   "child_scroll_report": "ScrollWindowVerification.json",
   "count_independently_calculated": true,
+  "fixture_list_uses_F3DE": true,
+  "glyph_code_B400_preserved_before_execution": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_M1_cases": {
+    "14": 127,
+    "6": 127,
+    "5": 2,
+    "2": 256
+  },
+  "every_own_instruction_and_R_step_checked": true,
+  "all_initial_R_values": true,
+  "full_callee_M1_proved": false
 }

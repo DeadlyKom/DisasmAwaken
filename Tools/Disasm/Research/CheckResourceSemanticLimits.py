@@ -2,7 +2,7 @@
 import hashlib,json
 import re
 from CheckIntro import ROOT
-from AllocatedSectorSuffixResources import RANGES
+from AllocatedSectorSuffixResources import RANGES, TYPED_SUFFIX_PATHS
 
 
 def model_name_provenance(sources):
@@ -67,10 +67,134 @@ def subscriber_base_words(disk, entries, source_map):
     return hits
 
 
+def archive_release_membership(sources):
+    """Физическое происхождение ресурсов отделено от достижимости архивного режима.
+
+    Документация: ../../../Docs/BankScreenStrips.md#происхождение-bank-и-граница-активного-запуска
+    """
+    from CheckArchiveFighterRelease import compare_release
+    archive=ROOT/'Tools/Disasm/Research/References/AuthorArchives/ArchiveMortalKombatDemo02.zip'
+    # Повторная побайтовая сверка опубликованных выделений с оригинальным TRD.
+    release=compare_release(archive)
+    assert release['passed'] and release['matching_allocated_bytes']==248832
+    members={r['trd_slot']:r for r in release['files']}
+    assert set(members)==set(range(30,48))
+    manifest_slots=sorted(set(sources)&set(members))
+    assert manifest_slots==list(range(30,44))
+    for slot in manifest_slots:
+        row=members[slot]
+        assert len(sources[slot])==row['allocated_bytes']
+        assert hashlib.sha256(sources[slot]).hexdigest()==row['physical_sha256']
+    return members,dict(archive_sha256=release['archive_sha256'],
+        scl_member=release['scl_member'],scl_sha256=release['scl_sha256'],
+        original_disk_sha256=release['original_disk_sha256'],
+        files_physically_matched=18,allocated_bytes_matched=248832,
+        extracted_manifest_members_additionally_checked=manifest_slots,
+        comparison_script='Tools/Disasm/Research/CheckArchiveFighterRelease.py',
+        comparison_script_sha256=hashlib.sha256(
+            (ROOT/'Tools/Disasm/Research/CheckArchiveFighterRelease.py').read_bytes()).hexdigest(),
+        active_Awaken_entry_proved=False,native_execution=False)
+
+
+def inspect_bank_direct_sector_domains():
+    """Известные прямые секторные запросы не являются всем множеством загрузчиков.
+
+    Документация: ../../../Docs/BankScreenStrips.md#известные-прямые-секторные-запросы
+    """
+    from pathlib import Path
+    from CheckArchiveMenuHandoff import inspect_original_sector_domains
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+    previous_bytes=(reports/'ArchiveOriginalCatalogueLookupVerification.json').read_bytes()
+    previous=json.loads(previous_bytes)
+    assert previous['passed'] and previous['original_disk_sha256']==manifest['sha256']
+    # Подготовка только ранее установленного слова системных переменных, ROM здесь не исполняется.
+    sysvars=bytearray(256)
+    sysvars[0xF4:0xF6]=bytes.fromhex('0212')
+    domains=inspect_original_sector_domains(sysvars)
+    assert domains==previous['original_direct_sector_domains']
+    ranges=domains['ranges']
+    assert len(ranges)==25
+    banks=[]
+    for index in range(6):
+        entry=next(e for e in manifest['entries'] if e['name']==f'BANK{index}')
+        assert entry['slot']==33+index and entry['sector_count']==64 and entry['length']==16384
+        header=disk[16*entry['slot']:16*entry['slot']+16]
+        assert (header[15]*16+header[14])*256==entry['offset'] and header[13]==64
+        start=entry['offset']
+        end=start+entry['sector_count']*256
+        # Поиск пересечений полных выделенных файлов, правая граница интервала исключена.
+        hits=[r for r in ranges if start<r['end_exclusive'] and r['start']<end]
+        assert not hits
+        banks.append(dict(slot=entry['slot'],name=entry['name'],start=start,end_exclusive=end,
+            allocated_bytes=end-start,intersections=hits,range_comparisons=len(ranges)))
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+        source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        sector_domain_helper_sha256=hashlib.sha256(
+            (ROOT/'Tools/Disasm/Research/CheckArchiveMenuHandoff.py').read_bytes()).hexdigest(),
+        previous_catalogue_report_sha256=hashlib.sha256(previous_bytes).hexdigest(),
+        original_catalogue_and_preparatory_sequences_rechecked=True,
+        prepared_basic_system_word=0x1202,ROM_context_reexecuted=False,
+        banks=banks,bank_count=6,allocated_bytes=98304,known_sector_ranges=ranges,
+        range_count=25,pairwise_comparisons=150,all_listed_ranges_disjoint=True,
+        named_loads_legacy_FDC_changed_catalogue_and_indirect_entries_exhausted=False,
+        banks_globally_unused_proved=False,CPU_execution=False,assembly_executed=False,native_execution=False)
+    (reports/'BankDirectSectorDomainsInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return report
+
+
+def inspect_bank_known_load_routes():
+    """Именованные подготовки и один условный FDC-запрос не замыкают все входы.
+
+    Документация: ../../../Docs/BankScreenStrips.md#известные-именованные-и-остаточные-загрузки
+    """
+    from pathlib import Path
+    from CheckArchiveMenuHandoff import inspect_registered_catalogue_indices,inspect_legacy_FDC_source_domain
+    reports=ROOT/'Tools/Disasm/Reports'
+    direct=inspect_bank_direct_sector_domains()
+    inventory=inspect_registered_catalogue_indices()
+    legacy=inspect_legacy_FDC_source_domain()
+    named=inventory['direct_file_load_key_sources']+inventory['shared_file_load_caller_key_sources']
+    assert len(named)==16 and inventory['original_instruction_sites_checked']==50957
+    assert len(inventory['direct_dispatch_sites'])==28
+    bank_slots={row['slot'] for row in direct['banks']}
+    assert bank_slots==set(range(33,39))
+    assert all(row['catalogue_slot'] not in bank_slots for row in named)
+    # Проверка только зарегистрированного запроса CONTROL0, исходный вход с E=0 допустимым запросом не объявляется.
+    start,end=legacy['conditional_CONTROL0_span']
+    assert (start,end)==(0x4B400,0x4CF00)
+    assert legacy['original_first_five_loader_bytes']=='1100000600'
+    overlaps=[row['name'] for row in direct['banks'] if start<row['end_exclusive'] and row['start']<end]
+    assert not overlaps
+    report=dict(passed=True,original_disk_sha256=direct['original_disk_sha256'],
+        source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        catalogue_helper_sha256=hashlib.sha256(
+            (ROOT/'Tools/Disasm/Research/CheckArchiveMenuHandoff.py').read_bytes()).hexdigest(),
+        direct_sector_report_sha256=hashlib.sha256(
+            (reports/'BankDirectSectorDomainsInspection.json').read_bytes()).hexdigest(),
+        original_instructions_checked=50957,registered_direct_TRDOS_dispatches=28,
+        named_load_preparations=named,named_load_preparation_count=16,
+        named_load_catalogue_slots=sorted({r['catalogue_slot'] for r in named}),
+        bank_catalogue_slots=sorted(bank_slots),named_preparations_select_no_BANK=True,
+        conditional_legacy_CONTROL0_span=[start,end],legacy_BANK_interval_comparisons=6,
+        conditional_legacy_request_selects_no_BANK=True,
+        malformed_initial_legacy_sector_zero_not_treated_as_valid_request=True,
+        descriptor_preservation_and_successful_lookup_between_preparation_and_load_assumed=True,
+        indirect_calls_generated_code_arbitrary_arguments_changed_catalogue_and_ROM_not_exhausted=True,
+        banks_globally_unused_proved=False,CPU_execution=False,assembly_executed=False,native_execution=False)
+    (reports/'BankKnownLoadRoutesInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return report
+
+
 def main():
     reports=ROOT/'Tools/Disasm/Reports';raw=(reports/'SourceMap.json').read_bytes();sm=json.loads(raw);groups=[]
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
     sources={e['slot']:(ROOT/(e['path']+'.sectors.bin')).read_bytes() for e in manifest['entries']}
+    archive_members,archive_provenance=archive_release_membership(sources)
     model_names = model_name_provenance(sources)
     from BankScreenStrips import verify_published
     verify_published(sources,sm)
@@ -82,7 +206,7 @@ def main():
     assert basic_run['passed'] and buffer_tail['file_offsets']==[0x7C,0x100]
     assert buffer_tail['overwritten_before_usr']==132 and buffer_tail['original_reads_until_usr']==0
     subscriber_words=subscriber_base_words((ROOT/'Tools/Disasm/Disk/original.trd').read_bytes(),manifest['entries'],sm)
-    suffixes={path for slot,start,end,path,declared in RANGES}
+    suffixes={TYPED_SUFFIX_PATHS.get(slot,path) for slot,start,end,path,declared in RANGES}
     definitions=(('bank_screen_strips',lambda r:r['slot'] in range(33,39) and r['kind']=='typed_data' and not r['path'].endswith(('/PartialStripCopy.asm','/ArchiveRouteCopies.asm')),
       'заголовки и растры доказаны, внекаталожный загрузчик и рисователь проверены, вход из активной игры неизвестен','Docs/BankScreenStrips.md'),
       ('bank_partial_strip_copies',lambda r:r['path'].endswith('/PartialStripCopy.asm'),
@@ -194,9 +318,35 @@ def main():
             if r['kind']=='binary_resource':assert (ROOT/r['path']).read_bytes()==data
         groups.append(dict(name=name,physical_bytes=sum(r['length'] for r in rows),ranges=len(rows),
             source_paths=[r['path'] for r in rows],limit=limit,document=doc,all_game_consumers_and_writers_proved=False))
+        # Привязка группы к совпавшим файлам релиза без объявления её достижимой из Awaken.
+        slots=sorted({r['slot'] for r in rows})
+        if all(slot in archive_members for slot in slots):
+            groups[-1]['published_release_membership']=dict(scl_member='MKDEMO2.SCL',
+                original_slots=slots,
+                files=[dict(slot=slot,published_key=archive_members[slot]['published_key'],
+                    physical_sha256=archive_members[slot]['physical_sha256']) for slot in slots],
+                ranges_within_matched_physical_allocations=True,
+                proves_active_Awaken_entry=False,
+                proves_every_consumer_or_writer=False)
+        if name=='basic_first_sector_buffer_tail':
+            # Привязка 112 байтов ресурса к полному наблюдаемому диапазону исходного RUN, не только к числу записей.
+            assert len(rows)==1 and rows[0]['slot']==3 and rows[0]['offset']==0x90 and rows[0]['length']==112
+            assert 0x7C<=rows[0]['offset'] and rows[0]['offset']+rows[0]['length']==0x100
+            assert buffer_tail['reads_before_autostart']==0 and buffer_tail['writes_before_autostart']==132
+            groups[-1]['bootstrap_scope']=dict(
+                report='Tools/Disasm/Reports/AwakenBasicRunVerification.json',
+                report_sha256=hashlib.sha256((reports/'AwakenBasicRunVerification.json').read_bytes()).hexdigest(),
+                resource_file_range=[0x90,0x100],observed_file_range=buffer_tail['file_offsets'],
+                original_values_read_before_overwrite=False,
+                all_resource_bytes_overwritten_before_USR=True,
+                USR_entry=basic_run['actual_basic_usr_entry'],
+                scope='original_tokenized_RUN_through_TRDOS_and_BASIC_to_first_USR',
+                later_disk_sector_reads_excluded=False,source_bytes_provenance_established=False,
+                whole_game_unusedness_proved=False,native_execution=False)
     assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,67]
     result=dict(passed=True,method='explicit_separation_of_format_proof_and_game_use_proof',
         source_map_sha256=hashlib.sha256(raw).hexdigest(),groups=groups,
+        archive_release_provenance=archive_provenance,
         classified_format_or_extent_bytes_with_unproved_game_use=sum(g['physical_bytes'] for g in groups),
         unclassified_bytes=sum(r['length'] for r in sm if r['kind']=='unclassified'),
         adjacent_control_header=adjacent_control_header,

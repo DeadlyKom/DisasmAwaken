@@ -1,0 +1,1027 @@
+{
+  "passed": true,
+  "method": "original_boot_snapshot_created_child_and_resumed_flight_frames",
+  "total_cases": 1,
+  "profiles": [
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 0,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 2,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0,
+      "first_State02_final_StateCode": 17,
+      "flight_resume": {
+        "complete_frames": 86,
+        "CPU_steps": 2339475,
+        "frame_entry_SP": 49148,
+        "frame_return_SP": 49150,
+        "restored_stack_bytes": 4,
+        "full_frame_call_sequences_checked": 86,
+        "expected_calls_per_frame": 32,
+        "initial_PhaseMoveTimer": 16,
+        "dispatches": [
+          {
+            "frame": 1,
+            "StateCode": 17,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 2,
+            "StateCode": 17,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 3,
+            "StateCode": 17,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 4,
+            "StateCode": 17,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 5,
+            "StateCode": 17,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 6,
+            "StateCode": 17,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 7,
+            "StateCode": 17,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 8,
+            "StateCode": 17,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 9,
+            "StateCode": 17,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 10,
+            "StateCode": 17,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 11,
+            "StateCode": 17,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 12,
+            "StateCode": 17,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 13,
+            "StateCode": 17,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 14,
+            "StateCode": 17,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 15,
+            "StateCode": 17,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 16,
+            "StateCode": 17,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 17,
+            "StateCode": 16,
+            "PhaseMoveTimer": 70
+          },
+          {
+            "frame": 18,
+            "StateCode": 16,
+            "PhaseMoveTimer": 69
+          },
+          {
+            "frame": 19,
+            "StateCode": 16,
+            "PhaseMoveTimer": 68
+          },
+          {
+            "frame": 20,
+            "StateCode": 16,
+            "PhaseMoveTimer": 67
+          },
+          {
+            "frame": 21,
+            "StateCode": 16,
+            "PhaseMoveTimer": 66
+          },
+          {
+            "frame": 22,
+            "StateCode": 16,
+            "PhaseMoveTimer": 65
+          },
+          {
+            "frame": 23,
+            "StateCode": 16,
+            "PhaseMoveTimer": 64
+          },
+          {
+            "frame": 24,
+            "StateCode": 16,
+            "PhaseMoveTimer": 63
+          },
+          {
+            "frame": 25,
+            "StateCode": 16,
+            "PhaseMoveTimer": 62
+          },
+          {
+            "frame": 26,
+            "StateCode": 16,
+            "PhaseMoveTimer": 61
+          },
+          {
+            "frame": 27,
+            "StateCode": 16,
+            "PhaseMoveTimer": 60
+          },
+          {
+            "frame": 28,
+            "StateCode": 16,
+            "PhaseMoveTimer": 59
+          },
+          {
+            "frame": 29,
+            "StateCode": 16,
+            "PhaseMoveTimer": 58
+          },
+          {
+            "frame": 30,
+            "StateCode": 16,
+            "PhaseMoveTimer": 57
+          },
+          {
+            "frame": 31,
+            "StateCode": 16,
+            "PhaseMoveTimer": 56
+          },
+          {
+            "frame": 32,
+            "StateCode": 16,
+            "PhaseMoveTimer": 55
+          },
+          {
+            "frame": 33,
+            "StateCode": 16,
+            "PhaseMoveTimer": 54
+          },
+          {
+            "frame": 34,
+            "StateCode": 16,
+            "PhaseMoveTimer": 53
+          },
+          {
+            "frame": 35,
+            "StateCode": 16,
+            "PhaseMoveTimer": 52
+          },
+          {
+            "frame": 36,
+            "StateCode": 16,
+            "PhaseMoveTimer": 51
+          },
+          {
+            "frame": 37,
+            "StateCode": 16,
+            "PhaseMoveTimer": 50
+          },
+          {
+            "frame": 38,
+            "StateCode": 16,
+            "PhaseMoveTimer": 49
+          },
+          {
+            "frame": 39,
+            "StateCode": 16,
+            "PhaseMoveTimer": 48
+          },
+          {
+            "frame": 40,
+            "StateCode": 16,
+            "PhaseMoveTimer": 47
+          },
+          {
+            "frame": 41,
+            "StateCode": 16,
+            "PhaseMoveTimer": 46
+          },
+          {
+            "frame": 42,
+            "StateCode": 16,
+            "PhaseMoveTimer": 45
+          },
+          {
+            "frame": 43,
+            "StateCode": 16,
+            "PhaseMoveTimer": 44
+          },
+          {
+            "frame": 44,
+            "StateCode": 16,
+            "PhaseMoveTimer": 43
+          },
+          {
+            "frame": 45,
+            "StateCode": 16,
+            "PhaseMoveTimer": 42
+          },
+          {
+            "frame": 46,
+            "StateCode": 16,
+            "PhaseMoveTimer": 41
+          },
+          {
+            "frame": 47,
+            "StateCode": 16,
+            "PhaseMoveTimer": 40
+          },
+          {
+            "frame": 48,
+            "StateCode": 16,
+            "PhaseMoveTimer": 39
+          },
+          {
+            "frame": 49,
+            "StateCode": 16,
+            "PhaseMoveTimer": 38
+          },
+          {
+            "frame": 50,
+            "StateCode": 16,
+            "PhaseMoveTimer": 37
+          },
+          {
+            "frame": 51,
+            "StateCode": 16,
+            "PhaseMoveTimer": 36
+          },
+          {
+            "frame": 52,
+            "StateCode": 16,
+            "PhaseMoveTimer": 35
+          },
+          {
+            "frame": 53,
+            "StateCode": 16,
+            "PhaseMoveTimer": 34
+          },
+          {
+            "frame": 54,
+            "StateCode": 16,
+            "PhaseMoveTimer": 33
+          },
+          {
+            "frame": 55,
+            "StateCode": 16,
+            "PhaseMoveTimer": 32
+          },
+          {
+            "frame": 56,
+            "StateCode": 16,
+            "PhaseMoveTimer": 31
+          },
+          {
+            "frame": 57,
+            "StateCode": 16,
+            "PhaseMoveTimer": 30
+          },
+          {
+            "frame": 58,
+            "StateCode": 16,
+            "PhaseMoveTimer": 29
+          },
+          {
+            "frame": 59,
+            "StateCode": 16,
+            "PhaseMoveTimer": 28
+          },
+          {
+            "frame": 60,
+            "StateCode": 16,
+            "PhaseMoveTimer": 27
+          },
+          {
+            "frame": 61,
+            "StateCode": 16,
+            "PhaseMoveTimer": 26
+          },
+          {
+            "frame": 62,
+            "StateCode": 16,
+            "PhaseMoveTimer": 25
+          },
+          {
+            "frame": 63,
+            "StateCode": 16,
+            "PhaseMoveTimer": 24
+          },
+          {
+            "frame": 64,
+            "StateCode": 16,
+            "PhaseMoveTimer": 23
+          },
+          {
+            "frame": 65,
+            "StateCode": 16,
+            "PhaseMoveTimer": 22
+          },
+          {
+            "frame": 66,
+            "StateCode": 16,
+            "PhaseMoveTimer": 21
+          },
+          {
+            "frame": 67,
+            "StateCode": 16,
+            "PhaseMoveTimer": 20
+          },
+          {
+            "frame": 68,
+            "StateCode": 16,
+            "PhaseMoveTimer": 19
+          },
+          {
+            "frame": 69,
+            "StateCode": 16,
+            "PhaseMoveTimer": 18
+          },
+          {
+            "frame": 70,
+            "StateCode": 16,
+            "PhaseMoveTimer": 17
+          },
+          {
+            "frame": 71,
+            "StateCode": 16,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 72,
+            "StateCode": 16,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 73,
+            "StateCode": 16,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 74,
+            "StateCode": 16,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 75,
+            "StateCode": 16,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 76,
+            "StateCode": 16,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 77,
+            "StateCode": 16,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 78,
+            "StateCode": 16,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 79,
+            "StateCode": 16,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 80,
+            "StateCode": 16,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 81,
+            "StateCode": 16,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 82,
+            "StateCode": 16,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 83,
+            "StateCode": 16,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 84,
+            "StateCode": 16,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 85,
+            "StateCode": 16,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 86,
+            "StateCode": 16,
+            "PhaseMoveTimer": 1
+          }
+        ],
+        "frame_states": [
+          {
+            "frame": 1,
+            "StateCode": 17,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 2,
+            "StateCode": 17,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 3,
+            "StateCode": 17,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 4,
+            "StateCode": 17,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 5,
+            "StateCode": 17,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 6,
+            "StateCode": 17,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 7,
+            "StateCode": 17,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 8,
+            "StateCode": 17,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 9,
+            "StateCode": 17,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 10,
+            "StateCode": 17,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 11,
+            "StateCode": 17,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 12,
+            "StateCode": 17,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 13,
+            "StateCode": 17,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 14,
+            "StateCode": 17,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 15,
+            "StateCode": 17,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 16,
+            "StateCode": 16,
+            "PhaseMoveTimer": 70
+          },
+          {
+            "frame": 17,
+            "StateCode": 16,
+            "PhaseMoveTimer": 69
+          },
+          {
+            "frame": 18,
+            "StateCode": 16,
+            "PhaseMoveTimer": 68
+          },
+          {
+            "frame": 19,
+            "StateCode": 16,
+            "PhaseMoveTimer": 67
+          },
+          {
+            "frame": 20,
+            "StateCode": 16,
+            "PhaseMoveTimer": 66
+          },
+          {
+            "frame": 21,
+            "StateCode": 16,
+            "PhaseMoveTimer": 65
+          },
+          {
+            "frame": 22,
+            "StateCode": 16,
+            "PhaseMoveTimer": 64
+          },
+          {
+            "frame": 23,
+            "StateCode": 16,
+            "PhaseMoveTimer": 63
+          },
+          {
+            "frame": 24,
+            "StateCode": 16,
+            "PhaseMoveTimer": 62
+          },
+          {
+            "frame": 25,
+            "StateCode": 16,
+            "PhaseMoveTimer": 61
+          },
+          {
+            "frame": 26,
+            "StateCode": 16,
+            "PhaseMoveTimer": 60
+          },
+          {
+            "frame": 27,
+            "StateCode": 16,
+            "PhaseMoveTimer": 59
+          },
+          {
+            "frame": 28,
+            "StateCode": 16,
+            "PhaseMoveTimer": 58
+          },
+          {
+            "frame": 29,
+            "StateCode": 16,
+            "PhaseMoveTimer": 57
+          },
+          {
+            "frame": 30,
+            "StateCode": 16,
+            "PhaseMoveTimer": 56
+          },
+          {
+            "frame": 31,
+            "StateCode": 16,
+            "PhaseMoveTimer": 55
+          },
+          {
+            "frame": 32,
+            "StateCode": 16,
+            "PhaseMoveTimer": 54
+          },
+          {
+            "frame": 33,
+            "StateCode": 16,
+            "PhaseMoveTimer": 53
+          },
+          {
+            "frame": 34,
+            "StateCode": 16,
+            "PhaseMoveTimer": 52
+          },
+          {
+            "frame": 35,
+            "StateCode": 16,
+            "PhaseMoveTimer": 51
+          },
+          {
+            "frame": 36,
+            "StateCode": 16,
+            "PhaseMoveTimer": 50
+          },
+          {
+            "frame": 37,
+            "StateCode": 16,
+            "PhaseMoveTimer": 49
+          },
+          {
+            "frame": 38,
+            "StateCode": 16,
+            "PhaseMoveTimer": 48
+          },
+          {
+            "frame": 39,
+            "StateCode": 16,
+            "PhaseMoveTimer": 47
+          },
+          {
+            "frame": 40,
+            "StateCode": 16,
+            "PhaseMoveTimer": 46
+          },
+          {
+            "frame": 41,
+            "StateCode": 16,
+            "PhaseMoveTimer": 45
+          },
+          {
+            "frame": 42,
+            "StateCode": 16,
+            "PhaseMoveTimer": 44
+          },
+          {
+            "frame": 43,
+            "StateCode": 16,
+            "PhaseMoveTimer": 43
+          },
+          {
+            "frame": 44,
+            "StateCode": 16,
+            "PhaseMoveTimer": 42
+          },
+          {
+            "frame": 45,
+            "StateCode": 16,
+            "PhaseMoveTimer": 41
+          },
+          {
+            "frame": 46,
+            "StateCode": 16,
+            "PhaseMoveTimer": 40
+          },
+          {
+            "frame": 47,
+            "StateCode": 16,
+            "PhaseMoveTimer": 39
+          },
+          {
+            "frame": 48,
+            "StateCode": 16,
+            "PhaseMoveTimer": 38
+          },
+          {
+            "frame": 49,
+            "StateCode": 16,
+            "PhaseMoveTimer": 37
+          },
+          {
+            "frame": 50,
+            "StateCode": 16,
+            "PhaseMoveTimer": 36
+          },
+          {
+            "frame": 51,
+            "StateCode": 16,
+            "PhaseMoveTimer": 35
+          },
+          {
+            "frame": 52,
+            "StateCode": 16,
+            "PhaseMoveTimer": 34
+          },
+          {
+            "frame": 53,
+            "StateCode": 16,
+            "PhaseMoveTimer": 33
+          },
+          {
+            "frame": 54,
+            "StateCode": 16,
+            "PhaseMoveTimer": 32
+          },
+          {
+            "frame": 55,
+            "StateCode": 16,
+            "PhaseMoveTimer": 31
+          },
+          {
+            "frame": 56,
+            "StateCode": 16,
+            "PhaseMoveTimer": 30
+          },
+          {
+            "frame": 57,
+            "StateCode": 16,
+            "PhaseMoveTimer": 29
+          },
+          {
+            "frame": 58,
+            "StateCode": 16,
+            "PhaseMoveTimer": 28
+          },
+          {
+            "frame": 59,
+            "StateCode": 16,
+            "PhaseMoveTimer": 27
+          },
+          {
+            "frame": 60,
+            "StateCode": 16,
+            "PhaseMoveTimer": 26
+          },
+          {
+            "frame": 61,
+            "StateCode": 16,
+            "PhaseMoveTimer": 25
+          },
+          {
+            "frame": 62,
+            "StateCode": 16,
+            "PhaseMoveTimer": 24
+          },
+          {
+            "frame": 63,
+            "StateCode": 16,
+            "PhaseMoveTimer": 23
+          },
+          {
+            "frame": 64,
+            "StateCode": 16,
+            "PhaseMoveTimer": 22
+          },
+          {
+            "frame": 65,
+            "StateCode": 16,
+            "PhaseMoveTimer": 21
+          },
+          {
+            "frame": 66,
+            "StateCode": 16,
+            "PhaseMoveTimer": 20
+          },
+          {
+            "frame": 67,
+            "StateCode": 16,
+            "PhaseMoveTimer": 19
+          },
+          {
+            "frame": 68,
+            "StateCode": 16,
+            "PhaseMoveTimer": 18
+          },
+          {
+            "frame": 69,
+            "StateCode": 16,
+            "PhaseMoveTimer": 17
+          },
+          {
+            "frame": 70,
+            "StateCode": 16,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 71,
+            "StateCode": 16,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 72,
+            "StateCode": 16,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 73,
+            "StateCode": 16,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 74,
+            "StateCode": 16,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 75,
+            "StateCode": 16,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 76,
+            "StateCode": 16,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 77,
+            "StateCode": 16,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 78,
+            "StateCode": 16,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 79,
+            "StateCode": 16,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 80,
+            "StateCode": 16,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 81,
+            "StateCode": 16,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 82,
+            "StateCode": 16,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 83,
+            "StateCode": 16,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 84,
+            "StateCode": 16,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 85,
+            "StateCode": 16,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 86,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          }
+        ],
+        "final_StateCode": 2,
+        "final_TimedResumeCode": 2,
+        "restoration_frame": 86,
+        "restored_State02_event": null,
+        "native_threshold_stop_reason": null,
+        "restored_State02_summaries": [],
+        "last_restored_State02_event": null,
+        "paging_event_count": 1762,
+        "paging_by_PC_and_value": [
+          {
+            "PC": 43807,
+            "value": 16,
+            "count": 881
+          },
+          {
+            "PC": 43807,
+            "value": 17,
+            "count": 535
+          },
+          {
+            "PC": 43807,
+            "value": 19,
+            "count": 86
+          },
+          {
+            "PC": 43807,
+            "value": 20,
+            "count": 260
+          }
+        ],
+        "all_object_dispatch_counts": [
+          {
+            "StateCode": 2,
+            "ClassCode": 3,
+            "count": 2
+          },
+          {
+            "StateCode": 9,
+            "ClassCode": 18,
+            "count": 70
+          },
+          {
+            "StateCode": 11,
+            "ClassCode": 18,
+            "count": 16
+          },
+          {
+            "StateCode": 16,
+            "ClassCode": 3,
+            "count": 70
+          },
+          {
+            "StateCode": 17,
+            "ClassCode": 3,
+            "count": 16
+          }
+        ],
+        "CPU_tail_reads": 0,
+        "CPU_tail_writes": 0,
+        "tail_events": [],
+        "tail_bytes_preserved": true,
+        "restored_frame_registers_and_return_word": true,
+        "objects_not_restored_to_boot_snapshot": true,
+        "IRQ_executed": false,
+        "trdos_calls_during_frames": 0
+      }
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "source_script_sha256": "813ff341133e053f54cc68d5876b5b0fe394758fa619e1d9d34294d3d7f40499",
+  "original_instruction_positions_checked": 525,
+  "boot_complete_frames": 8,
+  "parent": 41216,
+  "child": 41280,
+  "parent_StateCode_prepared": 11,
+  "link_prepared": 26,
+  "parent_counter_prepared": 2,
+  "SpawnPhase_prepared": 15,
+  "observer_controls": {
+    "original_instruction_controls": [
+      {
+        "operation": "read",
+        "PC": 25204,
+        "slot": 17,
+        "file_offset": 628,
+        "opcode": 126,
+        "addresses_checked": 650
+      },
+      {
+        "operation": "write",
+        "PC": 25048,
+        "slot": 17,
+        "file_offset": 472,
+        "opcode": 119,
+        "addresses_checked": 650
+      }
+    ],
+    "same_value_write_control": true,
+    "slice_read_all_pool_bytes": 1664,
+    "slice_read_tail_bytes": 650,
+    "outside_pool_slice_endpoints_excluded": true,
+    "registers_restored_and_controls_cleared": true
+  },
+  "watched_bytes": 650,
+  "State02_reached_EnterTimedPhaseFromMotion": true,
+  "State02_reached_common_F0F8": true,
+  "State02_reached_threshold_F211": true,
+  "inherited_OffsetScaleHigh_read_then_cleared": true,
+  "all_650_tail_bytes_preserved": true,
+  "geometry_not_replaced_between_two_handler_calls": true,
+  "child_first_state_invoked_directly": true,
+  "full_next_flight_frame_executed": true,
+  "restored_State02_invoked_by_frame_dispatcher": false,
+  "trdos_substituted_during_boot": true,
+  "hardware_boot_verified": false,
+  "IRQ_during_two_handler_calls": false,
+  "native_reachability_proved": false,
+  "all_State02_paths_exhausted": false,
+  "global_tail_unused_proved": false,
+  "assembly_executed": false
+}

@@ -16,5 +16,26 @@
   "original_im2_only_at_caption_halt": true,
   "music_disabled": true,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_physical_bytes_checked": true,
+  "own_every_opcode_prefix_and_R_increment_checked": true,
+  "own_mutable_immediate_operands_checked_per_instruction": false,
+  "own_M1_by_entry": {
+    "active": [
+      14,
+      16
+    ],
+    "callback": [
+      4
+    ],
+    "conditional": [
+      3,
+      4,
+      19
+    ]
+  },
+  "conditional_rejected_or_disabled_exact_R_and_four_stack_bytes_checked": true,
+  "disabled_RET_all_R_and_registers_except_T_checked": true,
+  "disabled_RET_M1": 1,
+  "whole_rows_graphics_and_ISR_R_proved": false
 }

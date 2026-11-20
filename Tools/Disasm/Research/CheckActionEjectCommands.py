@@ -13,6 +13,82 @@ from ReferenceActionClass19Spawn import Class19Machine
 from ReferenceControlsTextQueue import QUEUE,PRODUCER,insert
 
 
+def inspect_prepared_spawn_arguments():
+    """Аргументы двух прямых вызовов SpawnPrepared, остановка до исполнения создателя.
+
+    Документация: ../../../Docs/ActionPreparedClass19Spawn.md#диапазоны-аргументов-прямых-вызывающих-процедур
+    """
+    import re
+    from hashlib import sha256
+    from CheckMusicGateTicks import Memory as FlatMemory
+    flow_path=ROOT/'Tools/Disasm/Reports/ControlFlow.json'
+    flow=json.loads(flow_path.read_bytes())
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']=='55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    entries={row['slot']:row for row in manifest['entries']}
+    callers=[];checked=0
+    for region in flow:
+        for row in region['instructions']:
+            checked+=1
+            if re.fullmatch(r'(?:CALL|JP|JR|DJNZ) (?:(?:NZ|Z|NC|C|PO|PE|P|M),)?#6441',row['operation']):
+                callers.append(dict(region=region['name'],pc=row['address'],operation=row['operation']))
+    assert callers==[dict(region='Action',pc=0x75C3,operation='CALL #6441'),
+                    dict(region='Action',pc=0x75F1,operation='CALL #6441')]
+    # Сверка всех команд двух вызывающих префиксов непосредственно с диском.
+    prefix_code={}
+    for region in flow:
+        if region['name']!='Action':continue
+        for row in region['instructions']:
+            if 0x7594<=row['address']<0x75F4:
+                entry=entries[row['slot']];raw=bytes.fromhex(row['hex'])
+                assert disk[entry['offset']+row['offset']:entry['offset']+row['offset']+len(raw)]==raw
+                prefix_code[row['address']]=raw
+    memory=FlatMemory(flat_action());cpu=Simulator(memory)
+    for pc,raw in prefix_code.items():assert bytes(memory[pc:pc+len(raw)])==raw
+    initial=get_registers(dict(HL=0x1357,DE=0x2468,BC=0x369C,AF=0xA55A,
+        IX=0xABCD,IY=0x5C3A,SP=0xBFFE),None,False)
+    memory[0x9BD4:0x9BF2]=[0]*30
+    cases=0;quantities={'cargo':set(),'mine':set()}
+    for entry,stop,kind in ((0x7594,0x75C3,'cargo'),(0x75CF,0x75F1,'mine')):
+        for position in (range(30) if kind=='cargo' else (None,)):
+            baseline_commands=None
+            for amount in range(1,256):
+                memory.recording=False;memory[0xA85F]=0
+                source=0x9BD4+position if position is not None else 0x9C14
+                memory[source]=amount
+                cpu.registers[:]=initial;r=cpu.registers;r[PC]=entry
+                memory.writes=[];memory.recording=True;commands=[]
+                for _ in range(200):
+                    if r[PC]==stop:break
+                    commands.append(r[PC]);cpu.run()
+                else:raise AssertionError(('Не достигнут CALL SpawnPrepared',kind,position,amount))
+                memory.recording=False
+                argument=amount if kind=='cargo' else 1
+                assert r[0]==argument and r[SP]==0xBFFE
+                assert r[6]*256+r[7]==(position if position is not None else 0xEE80)
+                assert r[8:10]==[0xA7,0x80] and r[3]==0x9C
+                assert memory.writes==[(0xECA9,0x1B),(0xECAA,0xEE),(0xA85F,0x14),
+                                       (source,0 if kind=='cargo' else amount-1)]
+                if baseline_commands is None:baseline_commands=commands
+                else:assert commands==baseline_commands
+                quantities[kind].add(argument);cases+=1
+    assert cases==7905 and quantities['cargo']==set(range(1,256)) and quantities['mine']=={1}
+    result=dict(passed=True,cases=cases,registered_instructions_scanned=checked,
+        original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_path.read_bytes()).hexdigest(),
+        registered_direct_callers=callers,cargo_positions=30,cargo_nonzero_source_values=255,
+        cargo_argument_range=[1,255],mine_nonzero_stock_values=255,mine_argument_values=[1],
+        all_CPU_write_events_compared=True,commands_equal_for_all_amounts_at_each_position=True,
+        stop_before_CALL=True,zero_CommandDelay_is_fixture=True,
+        default_action_bank0_address_context=True,physical_paging_executed=False,
+        generated_modified_or_indirect_callers_exhausted=False,
+        ordinary_Entry_fallthrough_not_a_direct_CALL=True,
+        child_allocation_and_queue_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionPreparedSpawnCallerArgumentsInspection.json').write_text(
+        json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    return result
+
+
 def main():
     flat=flat_action();baseline=[bytearray([0xA0+i]*16384) for i in range(8)]
     baseline[5]=bytearray(flat[0x4000:0x8000]);baseline[2]=bytearray(flat[0x8000:0xC000])

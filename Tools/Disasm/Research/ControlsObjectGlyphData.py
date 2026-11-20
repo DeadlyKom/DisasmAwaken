@@ -12,7 +12,8 @@ POINTER_FIELDS = (('Target',2,'адрес восьми фаз значка кл�
 PIXEL_FIELDS = (('Mask',1,'одиночный бит X внутри экранного байта'),)
 CLEAR_FIELDS = (('LeftMask',1,'сохраняемые биты левой части строки'),
                 ('RightMask',1,'сохраняемые биты правой части строки')) + tuple(
-    ('Unknown'+format(i,'02d'),1,'исходный нулевой байт, этот потребитель его не читает') for i in range(2,6))
+    ('Unknown'+format(i,'02d'),1,
+     ('младший' if i%2==0 else 'старший')+' байт условного указателя за MOTAB, очиститель его не читает') for i in range(2,6))
 TABLES = (
     ('ControlsObjectGlyphPointers','Source/Controls/Data/ObjectGlyphPointers.asm',0xB7F,0xBA7,
      'FObjectGlyphPointer',POINTER_FIELDS,tuple('Kind'+format(i,'02X') for i in range(20))),
@@ -26,6 +27,24 @@ TABLES = (
 
 def render(source, table):
     text, symbols = render_records(source,table,0xDADE)
+    if table[0] == 'ControlsObjectClearMasks':
+        # Уточнение роли каждого физического байта без приписывания ему штатного игрового назначения.
+        lines=text.splitlines(keepends=True)
+        phase=None
+        for index,line in enumerate(lines):
+            if match:=re.match(r'Phase([0-9A-F]{2}):',line):
+                phase=int(match[1],16)
+            if match:=re.search(r'; Unknown(0[2-5]),',line):
+                assert phase is not None and 0<=phase<8
+                offset=int(match[1])
+                kind=25+3*phase+(offset-2)//2
+                comment=(f'; Unknown{offset:02d}, '+('младший' if offset%2==0 else 'старший')+
+                         f' байт условного указателя для ClassCode #{kind:02X}/#{kind+128:02X}, очиститель не читает')
+                lines[index]=line[:line.index(';')]+comment+('\n' if line.endswith('\n') else '')
+        text=''.join(lines)
+        # Сохранение доказанного общего шага фаз без переименования неизвестных байтов.
+        note = '                ; Шаг шесть байтов общий с фазами рисунка, DrawRadar использует только первые две маски на всех трёх строках\n                ; [Условные указатели](../../../Docs/ControlsObjectProjection.md#маски-очистки-как-условные-указатели), исходное назначение Unknown02..Unknown05 не установлено\n'
+        text=text.replace('                assert $ == #E68D',note+'                assert $ == #E68D',1)
     if table[0] == 'ControlsObjectGlyphPointers':
         for index,name in enumerate(ARCHIVED_POINTER_NAMES):
             old='исходная физическая запись Kind'+format(index,'02X')

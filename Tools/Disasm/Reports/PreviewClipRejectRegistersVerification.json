@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "cases": 4184,
+  "entries": {
+    "0xe497": 2076,
+    "0xe2c1": 2108
+  },
+  "profiles": [
+    [
+      15,
+      23,
+      16,
+      24
+    ],
+    [
+      127,
+      95,
+      128,
+      96
+    ],
+    [
+      255,
+      255,
+      256,
+      256
+    ]
+  ],
+  "original_dominating_call_and_jump_bytes_checked": true,
+  "real_eab6_products_and_unwind": true,
+  "exact_special_DE_AF_BC_HL_SP_and_preserved_alternates": true,
+  "varied_initial_AF_shadow_and_DE": true,
+  "all_initial_R_values_distributed_across_cases": true,
+  "R_full_oracle": false,
+  "other_case_entries_or_intersection_paths_not_claimed": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "irq_executed": false
+}

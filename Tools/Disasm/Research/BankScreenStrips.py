@@ -129,6 +129,8 @@ def render(data,table):
         if partial:
             assert len(payload) < ROW_BYTES*row['height']
             lines.append('                ; Неполная копия полосы BANK3, сохранены заголовок и '+str(len(payload))+' байтов растра')
+            lines.append('                ; Ни один из 12 проверенных маршрутов архивного рисователя не читает и не меняет эту копию после загрузки BANK.')
+            lines.append('                ; Другие потребители не исключены [наблюдение обращений](../../../Docs/BankScreenStrips.md#обращения-к-неполным-копиям-всех-маршрутов).')
         else:
             assert len(payload) == ROW_BYTES*row['height']
         height_note = 'высота из исходного заголовка' if partial else 'число строк растра'
@@ -189,6 +191,7 @@ def verify_published(sources,source_map,symbols=None):
     from BankArchiveRouteCopies import TABLES as route_tables
     from BankStagingTails import RANGES as staging_ranges, path_for, split_gap
     import BankArchiveTileCopies as tiles
+    import BankUnusedGaps as unused
 
     definitions=tables(sources)
     published = {row['path'] for row in source_map}
@@ -197,6 +200,7 @@ def verify_published(sources,source_map,symbols=None):
     routes = {slot: table for slot, _, table in route_tables if table[1] in published}
     additions = [table for table in additional_tables(sources) + partial_copy_tables(sources)
                  if table['path'] in published]
+    unused.verify_published(sources,source_map)
     if symbols is not None:
         assert symbols[STRUCTURE.upper()]==3
         assert symbols[(STRUCTURE+'.ScreenAddress').upper()]==0 and symbols[(STRUCTURE+'.Height').upper()]==2
@@ -231,6 +235,11 @@ def verify_published(sources,source_map,symbols=None):
             gap = next(row for row in expected if row[0] == tiles.RANGES[slot][0])
             assert gap[2] == 'unclassified'
             expected[expected.index(gap):expected.index(gap) + 1] = tiles.split_gap(slot, gap[0], gap[1])
+        if unused.path_for(slot) in published:
+            begin,end = unused.RANGES[slot]
+            gap = next(row for row in expected if row[0]==begin and row[1]==end-begin)
+            assert gap[2]=='unclassified'
+            expected[expected.index(gap)] = (begin,end-begin,'binary_resource',unused.path_for(slot))
         assert [(r['offset'],r['length'],r['kind'],r['path']) for r in current]==expected
         for table in groups:
             raw,labels=parse((ROOT/table['path']).read_text('utf-8'),table)

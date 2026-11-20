@@ -14,7 +14,16 @@ def main():
     path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
     digest = sha256(path.read_bytes()).hexdigest()
     assert digest == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
-    pattern = re.compile(r'\b(?:КИЛОМЕТР\w*|КМ|KM|МЕТРОВ|МЕТРАХ|МЕТРЫ|СЕКУНД\w*|ЕДИНИЦ\w*)\b', re.I)
+    pattern = re.compile(
+        r'\b(?:КИЛОМЕТР\w*|КМ|KM|МЕТР\w*|СЕКУНД\w*|ЕДИНИЦ\w*|'
+        r'MET(?:ER|RE)\w*|KILOMET\w*|MILES?|MPH|UNIT\w*|МИЛ[ЯЬИ]\w*)\b|'
+        r'\b(?:КМ|KM|М|M)\s*/\s*(?:С|Ч|S|H)\b', re.I)
+    # Проверка словаря на обозначениях единиц, которые не охватывал прежний русский список.
+    for example in ('метр', 'метрами', 'метры', 'meter', 'metres', 'kilometers',
+                    'miles', 'mph', 'units', 'мили', 'миль', 'м/с', 'км/ч', 'm/s', 'km/h'):
+        assert pattern.search(example), example
+    for example in ('параметры', 'симметрия', 'speed', 'масштаб', 'SPEED'):
+        assert not pattern.search(example), example
     hits = []
     sources, _, _ = load_sources()
     checked = len(sources)

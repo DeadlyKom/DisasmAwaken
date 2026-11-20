@@ -1,6 +1,6 @@
                 module MapMarkerSprites
                 module ActiveAux
-; Документация [источники и фазы маркеров](../../../Docs/MapMarkerSprites.md)
+                ; Документация [источники и фазы маркеров](../../../Docs/MapMarkerSprites.md)
                 assert $ == #CEC3
                 ; фаза X AND 7 = 0, семь пар строк и два сохранённых конечных байта
 Phase0:         FMapMarkerPhase { #10, #00, #28, #00, #44, #00, #82, #00, #44, #00, #28, #00, #10, #00, #00, #00 }

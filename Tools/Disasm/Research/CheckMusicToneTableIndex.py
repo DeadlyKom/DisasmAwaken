@@ -19,6 +19,72 @@ ASM_PERIODS = tuple(int(value, 16) for value in '''
 '''.split())
 
 
+def inspect_target_note_stack_domain():
+    """Адрес временного SP трёх ветвей ограничения тона, без исполнения самой композиции.
+
+    Документация: ../../../Docs/MusicToneTableIndex.md#временный-sp-для-периода-целевой-ноты
+    """
+    from skoolkit.simutils import H,L,SP,IFF
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    disk_hash=sha256(disk).hexdigest()
+    assert disk_hash==manifest['sha256']=='55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    entry=next(row for row in manifest['entries'] if row['slot']==10)
+    raw=(ROOT/'Tools/Disasm/Extracted/Active/10_MUZ1.C.bin').read_bytes()
+    assert sha256(raw).hexdigest()==entry['payload_sha256']
+    assert raw==disk[entry['offset']:entry['offset']+len(raw)]
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    code={row['address']:row for region in flow if region['name']=='Music' for row in region['instructions']}
+    memory=Memory([0]*65536);memory[0xDB00:0xDB00+len(raw)]=raw
+    cpu=Simulator(memory)
+    initial=get_registers(dict(HL=0x00A5,DE=0x2468,BC=0x369C,AF=0x5A54,
+        IX=0xABCD,IY=0x5C3A,SP=0xBFFE),None,False)
+    profiles=[]
+    for channel,start,load in (('A',0xE0B2,0xE0B8),('B',0xE1B2,0xE1B8),('C',0xE2B0,0xE2B6)):
+        # Проверка всех пяти соседних инструкций по независимому кодированию и оригинальным байтам.
+        pc=start
+        for operation,encoding in (('LD A,#00','3e00'),('LD L,A','6f'),('ADD HL,HL','29'),
+                                    ('LD H,#DD','26dd'),('LD SP,HL','f9')):
+            row=code[pc];data=bytes.fromhex(encoding)
+            assert row['operation']==operation and row['hex']==encoding and row['slot']==10
+            assert raw[row['offset']:row['offset']+len(data)]==data
+            pc+=len(data)
+        assert pc==load+1 and code[pc]['operation']=='POP HL'
+        cases=0;domains=set();memory.recording=False
+        for target in range(256):
+            memory[start+1]=target
+            for high in range(256):
+                for iff in (0,1):
+                    cpu.registers[:]=initial;r=cpu.registers
+                    r[PC]=start;r[H]=high;r[IFF]=iff
+                    memory.writes=[];memory.recording=True
+                    for _ in range(5):cpu.run()
+                    memory.recording=False
+                    expected=0xDD00|((target*2)&255)
+                    assert r[PC]==load+1 and r[SP]==expected
+                    assert r[H]==0xDD and r[L]==((target*2)&255) and r[IFF]==iff
+                    assert not memory.writes
+                    assert all(r[i]==initial[i] for i in (*range(2,6),*range(8,12),*range(16,24)))
+                    domains.add(expected);cases+=1
+        assert domains==set(range(0xDD00,0xDE00,2))
+        profiles.append(dict(channel=channel,entry=start,SP_load_pc=load,stop_before_POP=load+1,
+            cases=cases,loaded_SP_min=min(domains),loaded_SP_max=max(domains),
+            distinct_loaded_SP=len(domains),loaded_SP_stride=2))
+    expected_memory=[0]*65536;expected_memory[0xDB00:0xDB00+len(raw)]=raw
+    for row in profiles:expected_memory[row['entry']+1]=255
+    assert list(memory)==expected_memory
+    report=dict(passed=True,cases=sum(row['cases'] for row in profiles),profiles=profiles,
+        original_disk_sha256=disk_hash,source_music_sha256=sha256(raw).hexdigest(),
+        all_target_note_bytes_and_input_H_values=True,IFF_values=[0,1],IFF_preserved=True,
+        all_CPU_writes_absent=True,whole_64K_memory_compared_after_series=True,
+        target_note_operand_is_explicit_fixture=True,entry_starts_after_slide_arithmetic=True,
+        POP_period_read_not_executed=True,original_composition_reaches_these_branches_proved=False,
+        IRQ_hardware_or_music_callers_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/MusicTargetNoteStackDomainVerification.json').write_text(
+        json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    return report
+
+
 def main():
     raw = (ROOT / 'Tools/Disasm/Extracted/Active/10_MUZ1.C.bin').read_bytes()
     reference = b''.join(value.to_bytes(2, 'little') for value in ASM_PERIODS)

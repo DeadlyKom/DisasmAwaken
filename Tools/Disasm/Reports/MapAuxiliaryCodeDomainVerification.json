@@ -24,6 +24,47 @@
   "exact_marker_arguments_and_stop_pointers": true,
   "bitmap_and_attributes_compared": true,
   "input_keys_codes_and_adjacent_guard_preserved": true,
+  "settings_guard_after_label_parse": {
+    "passed": true,
+    "cases": 4,
+    "profiles": [
+      {
+        "old_value": 128,
+        "label_character": "N",
+        "guard": 128,
+        "marker_calls": 8,
+        "stop_index": 11
+      },
+      {
+        "old_value": 128,
+        "label_character": "Y",
+        "guard": 129,
+        "marker_calls": 8,
+        "stop_index": 11
+      },
+      {
+        "old_value": 129,
+        "label_character": "N",
+        "guard": 128,
+        "marker_calls": 8,
+        "stop_index": 11
+      },
+      {
+        "old_value": 129,
+        "label_character": "Y",
+        "guard": 129,
+        "marker_calls": 8,
+        "stop_index": 11
+      }
+    ],
+    "station_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+    "parser_instructions_verified": 41,
+    "actual_full_label_parser_and_marker_loop": true,
+    "label_character_substituted": true,
+    "settings_editor_executed": false,
+    "other_writers_exhausted": false,
+    "native_execution": false
+  },
   "full_joint_code_space_exhausted": false,
   "global_unknown_field_roles_proved": false,
   "IRQ_executed": false,

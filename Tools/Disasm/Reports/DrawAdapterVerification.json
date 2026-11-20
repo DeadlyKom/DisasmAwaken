@@ -1,78 +1,88 @@
 {
   "method": "original_loader_patch_and_draw_adapter_entry_verification",
   "passed": true,
-  "cases": 10752,
+  "cases": 11776,
   "initialized_handlers": 46,
   "adapters": [
     {
       "index": 30,
       "address": 31253,
-      "path": "Source/Station/DrawItem30.asm"
+      "path": "Source/Station/DrawShipTradeConfirmButton.asm"
     },
     {
       "index": 28,
       "address": 31317,
-      "path": "Source/Station/DrawItem28.asm"
+      "path": "Source/Station/DrawSaleModeButton.asm"
     },
     {
       "index": 29,
       "address": 31362,
-      "path": "Source/Station/DrawItem29.asm"
+      "path": "Source/Station/DrawPurchaseModeButton.asm"
     },
     {
       "index": 9,
       "address": 31390,
-      "path": "Source/Station/DrawItem09.asm"
+      "path": "Source/Station/DrawHelpButton.asm"
     },
     {
       "index": 2,
       "address": 31412,
-      "path": "Source/Station/DrawItem02.asm"
+      "path": "Source/Station/DrawGalaxyNewsButton.asm"
     },
     {
       "index": 3,
       "address": 31499,
-      "path": "Source/Station/DrawItem03.asm"
+      "path": "Source/Station/DrawGalaxyMapButton.asm"
     },
     {
       "index": 37,
       "address": 31525,
-      "path": "Source/Station/DrawItem37.asm"
+      "path": "Source/Station/DrawEquipmentPurchase.asm"
     },
     {
       "index": 36,
       "address": 31552,
-      "path": "Source/Station/DrawItem36.asm"
+      "path": "Source/Station/DrawEquipmentSale.asm"
     },
     {
       "index": 21,
       "address": 31569,
-      "path": "Source/Station/DrawItem21.asm"
+      "path": "Source/Station/DrawFlightButton.asm"
+    },
+    {
+      "index": 12,
+      "address": 31656,
+      "path": "Source/Station/DrawStoredPointToggle.asm"
+    },
+    {
+      "index": 13,
+      "address": 31774,
+      "path": "Source/Station/DrawSecondaryPointToggle.asm"
     },
     {
       "index": 14,
       "address": 31870,
-      "path": "Source/Station/DrawItem14.asm"
+      "path": "Source/Station/DrawClearRouteButton.asm"
     },
     {
       "index": 15,
       "address": 31926,
-      "path": "Source/Station/DrawItem15.asm"
+      "path": "Source/Station/DrawStoredPointCycleButton.asm"
     },
     {
       "index": 18,
       "address": 31992,
-      "path": "Source/Station/DrawItem18.asm"
+      "path": "Source/Station/DrawContractButton.asm"
     },
     {
       "index": 17,
       "address": 32036,
-      "path": "Source/Station/DrawItem17.asm"
+      "path": "Source/Station/DrawCurrentMapCenterButton.asm"
     },
     {
       "index": 16,
       "address": 32083,
-      "path": "Source/Station/DrawItem16.asm"
+      "path": "Source/Station/DrawRoutePositionButton.asm"
     },
     {
       "index": 35,
@@ -82,17 +92,17 @@
     {
       "index": 4,
       "address": 32153,
-      "path": "Source/Station/DrawItem04.asm"
+      "path": "Source/Station/DrawContractPanelsButton.asm"
     },
     {
       "index": 5,
       "address": 32181,
-      "path": "Source/Station/DrawItem05.asm"
+      "path": "Source/Station/DrawTradePanelsButton.asm"
     },
     {
       "index": 6,
       "address": 32225,
-      "path": "Source/Station/DrawItem06.asm"
+      "path": "Source/Station/DrawEquipmentPanelsButton.asm"
     },
     {
       "index": 7,
@@ -102,20 +112,26 @@
     {
       "index": 8,
       "address": 32529,
-      "path": "Source/Station/DrawItem08.asm"
+      "path": "Source/Station/DrawLaunchButton.asm"
     },
     {
       "index": 33,
       "address": 43599,
-      "path": "Source/Station/DrawItem33.asm"
+      "path": "Source/Station/DrawNewMissionOfferButton.asm"
     }
   ],
   "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
   "actual_low_code_relocation_used": true,
   "bank_zero_is_fixture_precondition": true,
   "common_renderer_executed_in_separate_model": true,
-  "disabled_adapter_cases": 10752,
+  "disabled_adapter_cases": 11776,
   "original_list_patchers_executed": true,
+  "physical_shape_and_interface_pointer_discovery": true,
+  "all_adapter_R_and_context_except_time_checked": true,
+  "active_prefix_M1": 2,
+  "disabled_RET_M1": 1,
+  "no_adapter_RAM_writes": true,
+  "common_renderer_R_not_checked_here": true,
   "irq_enabled": false,
   "native_execution_verified": false,
   "assembly_executed": false

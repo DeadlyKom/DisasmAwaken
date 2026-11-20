@@ -1,4 +1,5 @@
 """Стыки E4DB, реальные подготовители в эталоне, независимая маршрутизация и числовые рисователи."""
+# Наблюдение очереди ../../../Docs/ActionRenderQueueInsert.md#наблюдение-при-разных-фазах-и-базах
 from collections import Counter
 import json
 from ClassifyControlsTextDisplay import ROOT
@@ -11,12 +12,58 @@ from CheckActionVertexCodes import logic_flags
 from InspectZ80 import decoder
 
 
-def main():
+def main(*, observe_queue_skips=False):
     flat=flat_action();base=[bytearray([0xA0+i]*0x4000) for i in range(8)]
     base[5],base[2],base[0]=bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
     objects=(ROOT/'Tools/Disasm/Extracted/Active/24_OBJECT3D.C.bin').read_bytes();base[4][:len(objects)]=objects
     ops={i.address:dict(operation=i.operation,hex=i.bytes.hex()) for i in decoder(flat).disassemble(0xC07A,0xC477,'h')}
-    actual=RecordedBanks(banks=[bytearray(b) for b in base],out7ffd=16);sim=Simulator(actual)
+    unknown={0x8F00+14*node+field for node in range(18) for field in (1,2)}
+    queue_accesses=Counter()
+    class QueueMemory(RecordedBanks):
+        observing=False
+        observed_pc=0
+        def observe(self,kind,address):
+            if not self.observing:return
+            addresses=(address,) if isinstance(address,int) else range(*address.indices(65536))
+            for virtual in addresses:
+                if self.memory[virtual//0x4000] is self.banks[2]:
+                    canonical=0x8000+(virtual&0x3FFF)
+                    if 0x8F00<=canonical<0x8FFC:
+                        queue_accesses[kind,self.observed_pc,virtual,canonical]+=1
+        def __getitem__(self,address):
+            self.observe('read',address)
+            return super().__getitem__(address)
+        def __setitem__(self,address,value):
+            self.observe('write',address)
+            return super().__setitem__(address,value)
+    controls=0
+    if observe_queue_skips:
+        # Контроль наблюдателя через фиксированное окно и физический алиас банка 2.
+        probe=QueueMemory(banks=[bytearray(b) for b in base],out7ffd=16)
+        probe[0x4000],probe[0x4001]=0x7E,0x77
+        probe_cpu=Simulator(probe)
+        probe.out7ffd(0x12)
+        assert probe.memory[2] is probe.memory[3]
+        for canonical in sorted(unknown):
+            for virtual in (canonical,canonical+0x4000):
+                for pc,kind in ((0x4000,'read'),(0x4001,'write')):
+                    probe_cpu.registers[:]=get_registers({'PC':pc,'HL':virtual,'AF':0x5A00},None,False)
+                    before=queue_accesses[kind,pc,virtual,canonical]
+                    probe.observed_pc=pc;probe.observing=True
+                    try:probe_cpu.run()
+                    finally:probe.observing=False
+                    assert queue_accesses[kind,pc,virtual,canonical]==before+1
+                    controls+=1
+        # Виртуальный CF01 другой физической страницы не является байтом очереди.
+        probe.out7ffd(16);before=queue_accesses.copy()
+        probe_cpu.registers[:]=get_registers({'PC':0x4000,'HL':0xCF01},None,False)
+        probe.observed_pc=0x4000;probe.observing=True
+        try:probe_cpu.run()
+        finally:probe.observing=False
+        assert queue_accesses==before and controls==144
+        queue_accesses.clear()
+    memory_type=QueueMemory if observe_queue_skips else RecordedBanks
+    actual=memory_type(banks=[bytearray(b) for b in base],out7ffd=16);sim=Simulator(actual)
     counts=Counter();events=Counter()
 
     def check(index,mode,phases,bases):
@@ -31,6 +78,11 @@ def main():
         actual[0x8F00]=1 if counts.total()&1 else 14
         actual[0xBFFC],actual[0xBFFD]=0,0x8F
         actual[0xBFFE],actual[0xBFFF]=255,63
+        # Различимые ненулевые байты проверяют сохранность пропусков в каждом сценарии.
+        if observe_queue_skips:
+            templates={address:((index*73+position*17+counts.total())%255)+1
+                       for position,address in enumerate(sorted(unknown))}
+            for address,value in templates.items():actual[address]=value
         initial=get_registers({'AF':0xA55A,'HL':0x1357,'DE':0x2468,'BC':0x369C,'IX':0xABCD,'IY':0x5C3A,
             '^AF':0xDEF0,'^HL':0x1234,'^DE':0x5678,'^BC':0x9ABC,'SP':0xBFFC,'PC':0xE4DB},None,False)
         expected=RecordedBanks(banks=[bytearray(b) for b in actual.banks],out7ffd=16)
@@ -68,9 +120,15 @@ def main():
         actual.writes=[];actual.recording=True
         for _ in range(500000):
             if sim.registers[PC]==0xE4FF:break
-            sim.run()
+            if observe_queue_skips:
+                actual.observed_pc=sim.registers[PC];actual.observing=True
+                try:sim.run()
+                finally:actual.observing=False
+            else:sim.run()
         else:raise AssertionError(('продолжение',index,mode,phases,bases))
         actual.recording=False
+        if observe_queue_skips:
+            assert all(actual[address]==value for address,value in templates.items())
         compared=(*range(13),14,*range(16,24),PC,26,27)
         assert all(r[i]==sim.registers[i] for i in compared),(index,mode,phases,bases,path,[(i,r[i],sim.registers[i]) for i in compared if r[i]!=sim.registers[i]])
         assert all(a==b for a,b in zip(banks,actual.banks)),(index,mode,phases,bases,path,'RAM')
@@ -90,8 +148,22 @@ def main():
         real_paging_two_out_values_checked=True,stop=0xE4FF,
         subsequent_queue_selection_executed=False,all_scene_matrices_exhausted=False,
         assembly_executed=False,irq_executed=False,native_execution=False)
-    (ROOT/'Tools/Disasm/Reports/ActionRenderContinuationCompositionVerification.json').write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'))
+    name='ActionRenderContinuationCompositionVerification.json'
+    if observe_queue_skips:
+        unknown_accesses=[dict(kind=kind,pc=pc,virtual_address=virtual,canonical_address=canonical,count=count)
+                          for (kind,pc,virtual,canonical),count in sorted(queue_accesses.items()) if canonical in unknown]
+        assert not unknown_accesses
+        assert sum(count for (kind,pc,virtual,canonical),count in queue_accesses.items()
+                   if kind=='read' and pc==0xE4FE and canonical==0x8F00)==1920
+        report.update(unknown_byte_accesses=unknown_accesses,watched_unknown_bytes=len(unknown),
+            nonzero_templates_preserved=True,physical_aliases_observed=True,
+            only_original_CPU_run_observed=True,positive_probe_reads_and_writes=controls,
+            other_page_negative_control_passed=True,global_unusedness_proved=False,
+            queue_access_groups=len(queue_accesses))
+        name='ActionRenderContinuationQueueBytesVerification.json'
+    (ROOT/'Tools/Disasm/Reports'/name).write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'))
     print(json.dumps(report,indent=2))
+    return report
 
 
 if __name__=='__main__':main()

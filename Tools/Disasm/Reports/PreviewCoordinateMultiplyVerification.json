@@ -16,5 +16,22 @@
   "alternate_and_index_registers_checked": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "all_256_return_low_bytes": true,
+  "per_instruction_R_and_original_code_checked": true,
+  "return_opcode_checked_from_input_target": true,
+  "independent_M1_formula": true,
+  "R_bit7_and_I_IM_IFF_preserved": true,
+  "M1": {
+    "min": 34,
+    "max": 68,
+    "distinct": 30
+  },
+  "M1_zero_effective_coefficient_base": 34,
+  "M1_nonzero_effective_coefficient_base": "37 + highest_set_bit + 2*popcount",
+  "M1_negative_coordinate_extra": 7,
+  "M1_negative_coefficient_extra": 2,
+  "M1_negative_product_extra": 4
 }

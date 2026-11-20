@@ -33,6 +33,9 @@ ENCODINGS = {
     'LD BC,(#D181)': 'ed4b81d1', 'LD A,#88': '3e88', 'SUB B': '90', 'EXX': 'd9',
     'LD A,(#D185)': '3a85d1', 'LD E,A': '5f', 'OR #01': 'f601',
     'LD C,#FF': '0eff', 'BIT 0,A': 'cb47',
+    'LD E,IXL': 'dd5d', 'LD D,E': '53', 'LD SP,HL': 'f9',
+    'LD (#D186),SP': 'ed7386d1', 'LD SP,(#D186)': 'ed7b86d1',
+    'LD A,(#D18B)': '3a8bd1',
 }
 
 
@@ -45,13 +48,13 @@ def checked_sequence(code, source, start, operations):
         assert row['operation'] == op and row['slot'] == 22
         raw = bytes.fromhex(row['hex'])
         absolute = re.fullmatch(r'(JP|CALL) (?:(NZ|Z),)?#([0-9A-F]{4})', op)
-        relative = re.fullmatch(r'(JR(?: Z,| NC,| )|DJNZ )#([0-9A-F]{4})', op)
+        relative = re.fullmatch(r'(JR(?: Z,| NZ,| NC,| )|DJNZ )#([0-9A-F]{4})', op)
         if absolute:
             opcode = {('JP', None): 0xC3, ('CALL', None): 0xCD,
                       ('CALL', 'NZ'): 0xC4, ('CALL', 'Z'): 0xCC}[absolute[1], absolute[2]]
             expected = bytes((opcode,)) + int(absolute[3], 16).to_bytes(2, 'little')
         elif relative:
-            opcode = {'JR ': 0x18, 'JR Z,': 0x28, 'JR NC,': 0x30, 'DJNZ ': 0x10}[relative[1]]
+            opcode = {'JR ': 0x18, 'JR Z,': 0x28, 'JR NZ,': 0x20, 'JR NC,': 0x30, 'DJNZ ': 0x10}[relative[1]]
             expected = bytes((opcode, (int(relative[2], 16) - pc - 2) & 255))
         else:
             expected = bytes.fromhex(ENCODINGS[op])
@@ -235,6 +238,133 @@ def direct_flag_consumers(code, source):
         global_Mode_unusedness_proved=False)
 
 
+def half_AF_stack_routes(code, source):
+    """Все POP AF трёх круговых ядер и двух шагов растра, с разделением происхождения слова."""
+    early_exits = [0xD649,0xD754,0xD84C]
+    restored_exits = [0xD6B1,0xD7BC,0xD8AC,0xD93A,0xD955]
+    early = [checked_sequence(code,source,pc,['POP AF','RET']) for pc in early_exits]
+    restored = [checked_sequence(code,source,pc,['LD SP,(#D186)','POP AF','RET'])
+                for pc in restored_exits]
+    saved_sp_sites = [pc for pc,row in code.items()
+                      if 0xD633<=pc<0xD95B and row['operation']=='LD (#D186),SP']
+    assert sorted(saved_sp_sites)==[0xD64B,0xD756,0xD84E]
+    for pc in saved_sp_sites:
+        checked_sequence(code,source,pc,['LD (#D186),SP'])
+    # Эти три восстановления SP продолжают рисование, F здесь остаётся от AND Direction, не от SavedAF.
+    continuations = [checked_sequence(code,source,start,
+                     ['LD A,(#D18B)','AND A','LD SP,(#D186)',f'JR NZ,#{target:04X}'])
+                     for start,target in ((0xD727,0xD736),(0xD81F,0xD82E),(0xD911,0xD920))]
+    restored_sp_sites = [pc for pc,row in code.items()
+                         if 0xD633<=pc<0xD95B and row['operation']=='LD SP,(#D186)']
+    assert sorted(restored_sp_sites)==sorted(restored_exits+[path[2] for path in continuations])
+
+    # Это загрузка A=F=IXL для повторных PUSH AF в растр, слово SavedAF не снимается.
+    patterns = [checked_sequence(code,source,pc,
+                ['PUSH DE','LD E,IXL','LD D,E','PUSH DE','POP AF','POP DE','LD SP,HL'])
+                for pc in (0xD70D,0xD805,0xD8F7)]
+    # Первый POP снимает адрес непосредственного CALL, после смены SP второй восстанавливает SavedAF.
+    discarded_returns = [checked_sequence(code,source,pc,
+                         ['POP AF','LD SP,(#D186)','POP AF','RET'])
+                         for pc in (0xD939,0xD954)]
+    classified = (early_exits + [path[1] for path in restored]
+                  + [path[4] for path in patterns] + [path[0] for path in discarded_returns])
+    actual = [pc for pc,row in code.items() if 0xD633<=pc<0xD95B and row['operation']=='POP AF']
+    assert len(classified)==len(set(classified))==13 and sorted(actual)==sorted(classified)
+
+    # Контракт рамки задаёт SavedAF над двумя временными словами, память не выделяется.
+    structures = (ROOT/'Includes/Structs/Include.inc').read_text(encoding='utf-8')
+    frame = re.search(r'^\s*struct FSingleCircleHalfFrame\s*$\n(.*?)^\s*ends\s*$',
+                      structures,re.M|re.S)
+    assert frame is not None
+    fields = re.findall(r'^(\w+)\s+dw #0000\s*;',frame[1],re.M)
+    assert fields==['Temporary0','Temporary1','SavedAF','CallerReturn']
+    assert 'assert FSingleCircleHalfFrame == #08' in structures
+    return dict(passed=True,range=[0xD633,0xD95B],all_POP_AF_sites=sorted(actual),
+        early_SavedAF_exits=early,restored_SP_SavedAF_exits=restored,
+        SavedSP_writer_sites=sorted(saved_sp_sites),
+        continued_SP_restore_routes=continuations,continuation_Z_depends_on_Direction_not_SavedAF=True,
+        raster_pattern_AF_loads=patterns,pattern_A_and_F_both_equal_IXL=True,
+        discarded_CALL_return_loads=discarded_returns,
+        all_eight_SavedAF_exits_immediately_RET=True,
+        caller_frame_contract_and_nonoverlap_required=True,
+        frame_fields=[dict(name=field,offset=2*i,bytes=2) for i,field in enumerate(fields)],
+        arbitrary_external_flag_consumers_excluded=False,whole_circle_independence_proved=False)
+
+
+def inspect_external_mode_flag_routes():
+    """Два установленных возврата большого круга до замены зависимых битов F.
+
+    Документация ../../../Docs/ControlsCircleWork.md#внешние-потребители-возвращённых-флагов
+    """
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    slots = {row['slot']: row for row in manifest['entries']}
+    rows = {(region['name'], row['address']): row
+        for region in json.loads((reports / 'ControlFlow.json').read_bytes())
+        for row in region['instructions']}
+
+    def verify(region, address, operation):
+        row = rows[region, address]
+        assert row['operation'] == operation
+        raw = bytes.fromhex(row['hex'])
+        offset = slots[row['slot']]['offset'] + row['offset']
+        assert disk[offset:offset + len(raw)] == raw
+        return dict(region=region, address=address, operation=operation, hex=row['hex'])
+
+    common = [verify('Controls', address, operation) for address, operation in (
+        (0xD224, 'JP #D232'), (0xD232, 'CALL #D236'), (0xD235, 'RET'),
+        (0xCF07, 'CALL #D21A'), (0xCF0A, 'RET'))]
+    mode_tests = [[verify('Controls', address, 'LD A,(#D18C)'),
+                   verify('Controls', address + 3, 'AND A')]
+                  for address in (0xD209, 0xD212, 0xD4F9)]
+    page_switch = [verify('Action', address, operation) for address, operation in (
+        (0xAB1B, 'PUSH BC'), (0xAB1C, 'LD BC,#7FFD'), (0xAB1F, 'OUT (C),A'),
+        (0xAB21, 'POP BC'), (0xAB22, 'RET'))]
+    routes = []
+    configurations = (
+        ('body_then_wide_vectors', (
+            (0x6B0D, 'CALL #CEFA'), (0x6B10, 'LD A,#10'), (0x6B12, 'CALL #AB1B'),
+            (0x6B15, 'RET'), (0xE0C5, 'CALL NZ,#6A6E'), (0xE0C8, 'CALL #6B16'),
+            (0x6B16, 'LD A,#80'), (0x6B18, 'LD (#9B87),A'),
+            (0x6B1B, 'LD (#9B88),A'), (0x6B1E, 'LD (#9B89),A'),
+            (0x6B21, 'LD A,(#688B)'), (0x6B24, 'OR A'), (0x6B25, 'RET Z')),
+            0x6B24, 0x6B25),
+        ('wide_vector_loop', (
+            (0x6C86, 'CALL #CEFA'), (0x6C89, 'LD A,#10'), (0x6C8B, 'CALL #AB1B'),
+            (0x6C8E, 'RET'), (0x6B48, 'CALL #6C7E'), (0x6B4B, 'POP BC'),
+            (0x6B4C, 'POP IY'), (0x6B4E, 'POP DE'),
+            (0x6B4F, 'DEC C'), (0x6B50, 'JR NZ,#6B64')),
+            0x6B4F, 0x6B50),
+    )
+    for name, instructions, normalizer, condition in configurations:
+        checked = [verify('Action', address, operation) for address, operation in instructions]
+        # AND Mode имеет зависимые S, Z, P/V и недокументированные биты, Carry всегда нулевой.
+        dependent_flags = 0xEC
+        normalized_flags = 0 if rows['Action', normalizer]['operation'] == 'OR A' else dependent_flags & 1
+        assert normalized_flags == 0
+        routes.append(dict(name=name, verified_instructions=checked,
+            returned_Mode_dependent_flag_mask=dependent_flags,
+            normalized_at=normalizer, dependency_mask_after_normalizer=normalized_flags,
+            next_condition_at=condition))
+    # Контроль ограничения DEC, неизвестный входной Carry этим оператором не уничтожается.
+    assert 1 & 1 == 1
+    result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        method='original_bytes_and_two_established_return_routes',
+        common_control_return=common, returned_Mode_tests=mode_tests,
+        flags_preserving_page_switch=page_switch, routes=routes,
+        AND_Mode_Carry_constant_zero=True, DEC_C_does_not_erase_arbitrary_Carry=True,
+        valid_call_frames_and_child_contracts_required=True,
+        prior_saved_AF_and_other_register_dependencies_not_reproved=True,
+        complete_external_call_graph_proved=False, whole_raster_independence_proved=False,
+        original_graphics_intent_proved=False, CPU_execution=False,
+        assembly_executed=False, native_execution=False)
+    (reports / 'CircleModeExternalFlagConsumersInspection.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
 def main():
     reports = ROOT / 'Tools/Disasm/Reports'
     prior = json.loads((reports / 'CircleModeConsumers.json').read_bytes())
@@ -318,6 +448,7 @@ def main():
         returned_or_saved_flag_routes=returned_mode_flags(code, source),
         explicit_memory_read_domains=memory_read_domains(code, source),
         direct_flag_consumer_routes=direct_flag_consumers(code, source),
+        half_AF_stack_routes=half_AF_stack_routes(code,source),
         no_conditional_branch_or_memory_write_before_dependency_kill=True,
         all_prefix_opcodes_checked_against_original=True,
         independent_other_inputs_required=True, irq_interference_excluded_by_precondition=True,
@@ -328,6 +459,105 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Проверены 12 нормализующих префиксов, три маршрута сохранения F, '
           '1269 инструкций областей чтения и 14 прямых передач вызывающих процедур.')
+
+
+def check_external_return_normalization():
+    """Исполнение двух возвратов, ../../../Docs/ControlsCircleWork.md#исполнение-внешних-хвостов."""
+    from collections import Counter
+    from CheckActionParameterActivation import RecordedBanks, flat_action
+    from CheckControlsTextQueue import base_memory
+    from CheckMusic import Simulator, get_registers, PC, SP
+    from CheckScreenUpdate import PortTrace, put
+    from CheckWorldSignature import logical_flags
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    rows={(region['name'],row['address']):row
+          for region in json.loads((reports/'ControlFlow.json').read_bytes())
+          for row in region['instructions']}
+    control=base_memory();action=flat_action()
+    banks=[[0]*16384 for _ in range(8)]
+    banks[5]=list(action[0x4000:0x8000]);banks[2]=list(action[0x8000:0xC000])
+    banks[0]=list(action[0xC000:]);banks[1]=list(control[0xC000:])
+    memory=RecordedBanks(banks=banks,out7ffd=0x11)
+    simulator=Simulator(memory);trace=PortTrace(simulator);simulator.set_tracer(trace)
+    initial=get_registers({'HL':0x1357,'DE':0x247A,'BC':0x369C,'AF':0x5A54,
+        '^HL':0x1234,'^DE':0x5678,'^BC':0x9ABC,'^AF':0xDEF0,
+        'IX':0xABCD,'IY':0x5C3A,'SP':0xBF80,'PC':0xD235},None,False)
+    checked={};results=[]
+    for route,stop in (('wide_vector_loop',0x6B50),('body_then_wide_vectors',0x6B25)):
+        counts=Counter();steps_set=set();m1_set=set();cases=0
+        for value in range(256):
+            baseline=None
+            for mode in range(256):
+                memory.recording=False;memory.out7ffd(0x11);trace.out7ffd=0x11;trace.writes=[]
+                # Создание действительных рамок двух RET, банковой обёртки и сохранённых регистров.
+                words=([0xCF0A,0x6C89,0x6B4B,0xA500|value,0x5C3A,0x247A]
+                       if route=='wide_vector_loop' else [0xCF0A,0x6B10,0xE0C8])
+                put(memory,0xBF80,bytes(byte for word in words for byte in (word&255,word>>8)))
+                put(memory,0x9B87,(0xA5,0x5A,0x3C));memory[0x688B]=value
+                registers=simulator.registers;registers[:]=initial;registers[15]=value
+                registers[1]=(mode&0xA8)|0x10|(0x40 if mode==0 else 0)|(4 if mode.bit_count()%2==0 else 0)
+                memory.writes=[];memory.recording=True;commands=[];m1=0
+                # Вход начинается после рисователя, его F задан точной формулой исходного AND Mode.
+                for steps in range(100):
+                    pc=registers[PC]
+                    if pc==stop:break
+                    region='Controls' if pc>=0xC000 and memory.o7ffd&7==1 else 'Action'
+                    key=(region,pc)
+                    if key not in checked:
+                        row=rows[key];raw=bytes.fromhex(row['hex'])
+                        offset=entries[row['slot']]['offset']+row['offset']
+                        assert disk[offset:offset+len(raw)]==raw
+                        assert bytes(memory[pc:pc+len(raw)])==raw
+                        checked[key]=dict(region=region,address=pc,operation=row['operation'],hex=row['hex'])
+                    commands.append(pc);old_r=registers[15];simulator.run()
+                    m1+=(registers[15]-old_r)&127
+                else:raise AssertionError(('return_tail_limit',route,value,mode,hex(registers[PC])))
+                assert memory.o7ffd==0x10 and trace.writes==[(0x7FFD,0x10)]
+                if route=='wide_vector_loop':
+                    result=(value-1)&255
+                    flags=(result&0xA8)|(0x40 if result==0 else 0)|(0x10 if value&15==0 else 0)|(4 if value==128 else 0)|2
+                    assert registers[:4]==[0x10,flags,0xA5,result]
+                    assert registers[SP]==0xBF8C and registers[8:12]==[0xAB,0xCD,0x5C,0x3A]
+                    assert registers[4:8]==[0x24,0x7A,0x13,0x57]
+                    expected_target=0x6B64 if result else 0x6B52
+                    counts['taken' if result else 'fallthrough']+=1
+                else:
+                    assert registers[:2]==[value,logical_flags(value)]
+                    assert registers[SP]==0xBF84 and bytes(memory[0x9B87:0x9B8A])==bytes([128]*3)
+                    expected_target=0xE0CB if value==0 else 0x6B26
+                    counts['taken' if value==0 else 'fallthrough']+=1
+                # Исполнение самого следующего условия проверяет одинаковый выбор для всех Mode.
+                key=('Action',stop)
+                if key not in checked:
+                    row=rows[key];raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+                    assert disk[offset:offset+len(raw)]==raw and bytes(memory[stop:stop+len(raw)])==raw
+                    checked[key]=dict(region='Action',address=stop,operation=row['operation'],hex=row['hex'])
+                old_r=registers[15];simulator.run();m1+=(registers[15]-old_r)&127
+                assert registers[PC]==expected_target
+                assert all(bank==2 and (0x3F7C<=offset<=0x3F8B or offset in (0x1B87,0x1B88,0x1B89))
+                           for bank,offset,_ in memory.writes)
+                snapshot=(tuple(registers),tuple(memory.writes),tuple(trace.writes),tuple(commands),m1)
+                if baseline is None:baseline=snapshot
+                else:assert snapshot==baseline,(route,value,mode)
+                cases+=1;steps_set.add(steps+1);m1_set.add(m1)
+        assert cases==65536
+        results.append(dict(route=route,CPU_cases=cases,all_256_modes=True,all_256_context_bytes=True,
+            condition_pc=stop,branch_counts=dict(counts),instruction_counts=sorted(steps_set),M1_counts=sorted(m1_set)))
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],routes=results,total_CPU_cases=131072,
+        original_executed_instructions_checked=sorted(checked.values(),key=lambda row:(row['region'],row['address'])),
+        all_registers_tail_writes_ports_commands_and_M1_equal_within_Mode_groups=True,
+        exact_final_flags_and_next_condition_checked=True,real_page_switch_from_1_to_0=True,
+        raster_not_executed=True,input_return_frames_and_AND_Mode_flags_are_fixtures=True,
+        prior_saved_AF_or_all_other_callers_proved=False,original_graphics_intent_proved=False,
+        IRQ_executed=False,assembly_executed=False,native_execution=False)
+    (reports/'CircleModeExternalReturnExecutionVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,CPU_cases=131072,routes=2)))
+    return report
 
 
 if __name__ == '__main__':

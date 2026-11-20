@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "ae3e8127bc6c91bbfd73cd2a9271a58c33e211883e1e09509af97c6e2550eede",
+  "parent_geometry_report_sha256": "f987acc4761e746c1830ccf2138e76a86d709e0417a77a20a5d063f3d841e54a",
+  "tail_sha256": "4d841eda99631435719dc4f6e0d6af3e719c6f906c0a4d0a97e428cc2df16889",
+  "displayed_width_bytes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "image_path": "Tools/Disasm/Research/Evidence/Bd2TailGeometryCandidates.png",
+  "image_sha256": "879d525f99b58d26218c01c080b1091446ddd9fe630243bff1584fdbf1539d7b",
+  "row_order_displayed": "bottom_up_single_frame_hypothesis",
+  "scale": 2,
+  "transforms_of_6_by_60_hypothesis": [
+    {
+      "horizontal_mirror": false,
+      "vertical_flip": false,
+      "matches": [
+        {
+          "bank": 2,
+          "file_offset": 15528
+        }
+      ]
+    },
+    {
+      "horizontal_mirror": false,
+      "vertical_flip": true,
+      "matches": []
+    },
+    {
+      "horizontal_mirror": true,
+      "vertical_flip": false,
+      "matches": []
+    },
+    {
+      "horizontal_mirror": true,
+      "vertical_flip": true,
+      "matches": []
+    }
+  ],
+  "known_frames_with_same_byte_length": [
+    {
+      "bank": 0,
+      "file_offset": 12154,
+      "width_bytes": 6,
+      "height": 60,
+      "differing_bits": 1069
+    }
+  ],
+  "visual_6_by_60_candidate_is_not_geometry_proof": true,
+  "descriptor_or_consumer_for_tail_proved": false,
+  "original_resources_modified": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,990 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "32b2013f86ba282254bd2820a1f4f3aabef3ad47e9ee7228cbd4f457e73fa727",
+  "parent_geometry_report_sha256": "f987acc4761e746c1830ccf2138e76a86d709e0417a77a20a5d063f3d841e54a",
+  "physical_disk_bytes_searched": 655360,
+  "includes_deleted_free_service_and_sector_tail_bytes": true,
+  "target_address": 64680,
+  "tail_file_offset": 15528,
+  "tail_bytes": 720,
+  "single_frame_descriptor_candidates": [
+    {
+      "width_bytes": 2,
+      "height": 180,
+      "descriptor_hex": "02a8fc02b4",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 3,
+      "height": 120,
+      "descriptor_hex": "02a8fc0378",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 4,
+      "height": 90,
+      "descriptor_hex": "02a8fc045a",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 5,
+      "height": 72,
+      "descriptor_hex": "02a8fc0548",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 6,
+      "height": 60,
+      "descriptor_hex": "02a8fc063c",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 8,
+      "height": 45,
+      "descriptor_hex": "02a8fc082d",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 9,
+      "height": 40,
+      "descriptor_hex": "02a8fc0928",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 10,
+      "height": 36,
+      "descriptor_hex": "02a8fc0a24",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 12,
+      "height": 30,
+      "descriptor_hex": "02a8fc0c1e",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 15,
+      "height": 24,
+      "descriptor_hex": "02a8fc0f18",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 18,
+      "height": 20,
+      "descriptor_hex": "02a8fc1214",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 20,
+      "height": 18,
+      "descriptor_hex": "02a8fc1412",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 24,
+      "height": 15,
+      "descriptor_hex": "02a8fc180f",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 30,
+      "height": 12,
+      "descriptor_hex": "02a8fc1e0c",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 36,
+      "height": 10,
+      "descriptor_hex": "02a8fc240a",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 40,
+      "height": 9,
+      "descriptor_hex": "02a8fc2809",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 45,
+      "height": 8,
+      "descriptor_hex": "02a8fc2d08",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 60,
+      "height": 6,
+      "descriptor_hex": "02a8fc3c06",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 72,
+      "height": 5,
+      "descriptor_hex": "02a8fc4805",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 90,
+      "height": 4,
+      "descriptor_hex": "02a8fc5a04",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 120,
+      "height": 3,
+      "descriptor_hex": "02a8fc7803",
+      "disk_offsets": []
+    },
+    {
+      "width_bytes": 180,
+      "height": 2,
+      "descriptor_hex": "02a8fcb402",
+      "disk_offsets": []
+    }
+  ],
+  "positive_known_frame_controls": [
+    {
+      "bank": 0,
+      "file_offset": 0,
+      "width_bytes": 6,
+      "height": 84,
+      "descriptor_hex": "0000c00654",
+      "disk_offsets": [
+        489045,
+        489449,
+        489931,
+        490117
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 1008,
+      "width_bytes": 6,
+      "height": 85,
+      "descriptor_hex": "00f0c30655",
+      "disk_offsets": [
+        489059,
+        489171
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 2028,
+      "width_bytes": 6,
+      "height": 86,
+      "descriptor_hex": "00ecc70656",
+      "disk_offsets": [
+        489073,
+        489157
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 3060,
+      "width_bytes": 6,
+      "height": 86,
+      "descriptor_hex": "00f4cb0656",
+      "disk_offsets": [
+        489087,
+        489143
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 4092,
+      "width_bytes": 6,
+      "height": 88,
+      "descriptor_hex": "00fccf0658",
+      "disk_offsets": [
+        489101,
+        489129
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 5148,
+      "width_bytes": 6,
+      "height": 88,
+      "descriptor_hex": "001cd40658",
+      "disk_offsets": [
+        489115
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 6204,
+      "width_bytes": 7,
+      "height": 94,
+      "descriptor_hex": "003cd8075e",
+      "disk_offsets": [
+        489463,
+        489477,
+        489645,
+        489659,
+        489763,
+        489949,
+        490869,
+        490883,
+        491441,
+        491455
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 7520,
+      "width_bytes": 8,
+      "height": 65,
+      "descriptor_hex": "0060dd0841",
+      "disk_offsets": [
+        489491,
+        489505,
+        489519,
+        489533,
+        489547,
+        489561,
+        489575,
+        489589,
+        489603,
+        489617,
+        489631
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 8560,
+      "width_bytes": 6,
+      "height": 72,
+      "descriptor_hex": "0070e10648",
+      "disk_offsets": [
+        489673,
+        491079,
+        491251,
+        491423,
+        491651,
+        491823,
+        491995
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 9424,
+      "width_bytes": 6,
+      "height": 93,
+      "descriptor_hex": "00d0e4065d",
+      "disk_offsets": [
+        490135,
+        490167
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 10540,
+      "width_bytes": 5,
+      "height": 93,
+      "descriptor_hex": "002ce9055d",
+      "disk_offsets": [
+        490149
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 11470,
+      "width_bytes": 6,
+      "height": 57,
+      "descriptor_hex": "00ceec0639",
+      "disk_offsets": [
+        489709,
+        490185,
+        490217
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 12154,
+      "width_bytes": 6,
+      "height": 60,
+      "descriptor_hex": "007aef063c",
+      "disk_offsets": [
+        490199
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 12874,
+      "width_bytes": 6,
+      "height": 48,
+      "descriptor_hex": "004af20630",
+      "disk_offsets": [
+        490465,
+        490493,
+        490511,
+        490539
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 13450,
+      "width_bytes": 9,
+      "height": 56,
+      "descriptor_hex": "008af40938",
+      "disk_offsets": [
+        490525
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 14458,
+      "width_bytes": 9,
+      "height": 50,
+      "descriptor_hex": "007af80932",
+      "disk_offsets": [
+        490479
+      ]
+    },
+    {
+      "bank": 0,
+      "file_offset": 15358,
+      "width_bytes": 13,
+      "height": 35,
+      "descriptor_hex": "00fefb0d23",
+      "disk_offsets": [
+        490897,
+        490911,
+        490925,
+        490939,
+        490953,
+        490967,
+        490981,
+        490995,
+        491009,
+        491023,
+        491037,
+        491051,
+        491065,
+        491097,
+        491111,
+        491125,
+        491139,
+        491153,
+        491167,
+        491181,
+        491195,
+        491209,
+        491223,
+        491237,
+        491269,
+        491283,
+        491297,
+        491311,
+        491325,
+        491339,
+        491353,
+        491367,
+        491381,
+        491395,
+        491409
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 0,
+      "width_bytes": 7,
+      "height": 91,
+      "descriptor_hex": "0100c0075b",
+      "disk_offsets": [
+        489189,
+        489431
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 1274,
+      "width_bytes": 7,
+      "height": 90,
+      "descriptor_hex": "01fac4075a",
+      "disk_offsets": [
+        489203,
+        489417
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 2534,
+      "width_bytes": 7,
+      "height": 91,
+      "descriptor_hex": "01e6c9075b",
+      "disk_offsets": [
+        489217,
+        489403
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 3808,
+      "width_bytes": 7,
+      "height": 88,
+      "descriptor_hex": "01e0ce0758",
+      "disk_offsets": [
+        489231,
+        489389
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 5040,
+      "width_bytes": 7,
+      "height": 88,
+      "descriptor_hex": "01b0d30758",
+      "disk_offsets": [
+        489245,
+        489375
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 6272,
+      "width_bytes": 7,
+      "height": 89,
+      "descriptor_hex": "0180d80759",
+      "disk_offsets": [
+        489259,
+        489361
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 7518,
+      "width_bytes": 7,
+      "height": 89,
+      "descriptor_hex": "015edd0759",
+      "disk_offsets": [
+        489273,
+        489347
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 8764,
+      "width_bytes": 7,
+      "height": 88,
+      "descriptor_hex": "013ce20758",
+      "disk_offsets": [
+        489287,
+        489333
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 9996,
+      "width_bytes": 7,
+      "height": 88,
+      "descriptor_hex": "010ce70758",
+      "disk_offsets": [
+        489301,
+        489319
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 11228,
+      "width_bytes": 6,
+      "height": 57,
+      "descriptor_hex": "01dceb0639",
+      "disk_offsets": [
+        489691,
+        489745
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 11912,
+      "width_bytes": 6,
+      "height": 50,
+      "descriptor_hex": "0188ee0632",
+      "disk_offsets": [
+        489727
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 12512,
+      "width_bytes": 5,
+      "height": 42,
+      "descriptor_hex": "01e0f0052a",
+      "disk_offsets": [
+        489777,
+        489791,
+        489889,
+        489903,
+        490047,
+        490061
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 12932,
+      "width_bytes": 6,
+      "height": 33,
+      "descriptor_hex": "0184f20621",
+      "disk_offsets": [
+        489805,
+        489819,
+        489917,
+        490019,
+        490033
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 13328,
+      "width_bytes": 5,
+      "height": 42,
+      "descriptor_hex": "0110f4052a",
+      "disk_offsets": [
+        489833,
+        489847,
+        489991,
+        490005,
+        490103
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 13748,
+      "width_bytes": 6,
+      "height": 32,
+      "descriptor_hex": "01b4f50620",
+      "disk_offsets": [
+        489861,
+        489875,
+        489963,
+        489977,
+        490075,
+        490089
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 14132,
+      "width_bytes": 10,
+      "height": 56,
+      "descriptor_hex": "0134f70a38",
+      "disk_offsets": [
+        491469,
+        491483,
+        491497,
+        491511,
+        491525,
+        491539,
+        491553,
+        491567,
+        491581,
+        491595,
+        491609,
+        491623,
+        491637
+      ]
+    },
+    {
+      "bank": 1,
+      "file_offset": 15252,
+      "width_bytes": 10,
+      "height": 45,
+      "descriptor_hex": "0194fb0a2d",
+      "disk_offsets": [
+        491669,
+        491683,
+        491697,
+        491711,
+        491725,
+        491739,
+        491753,
+        491767,
+        491781,
+        491795,
+        491809,
+        491841,
+        491855,
+        491869,
+        491883,
+        491897,
+        491911,
+        491925,
+        491939,
+        491953,
+        491967,
+        491981
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 0,
+      "width_bytes": 8,
+      "height": 87,
+      "descriptor_hex": "0200c00857",
+      "disk_offsets": [
+        490235,
+        490267,
+        490285
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 1392,
+      "width_bytes": 10,
+      "height": 82,
+      "descriptor_hex": "0270c50a52",
+      "disk_offsets": [
+        490249
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 3032,
+      "width_bytes": 10,
+      "height": 86,
+      "descriptor_hex": "02d8cb0a56",
+      "disk_offsets": [
+        490299
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 4752,
+      "width_bytes": 4,
+      "height": 89,
+      "descriptor_hex": "0290d20459",
+      "disk_offsets": [
+        490317,
+        490373,
+        490391,
+        490447
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 5464,
+      "width_bytes": 9,
+      "height": 80,
+      "descriptor_hex": "0258d50950",
+      "disk_offsets": [
+        490331,
+        490359,
+        490405,
+        490433
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 6904,
+      "width_bytes": 10,
+      "height": 69,
+      "descriptor_hex": "02f8da0a45",
+      "disk_offsets": [
+        490345
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 8284,
+      "width_bytes": 9,
+      "height": 85,
+      "descriptor_hex": "025ce00955",
+      "disk_offsets": [
+        490419
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 9814,
+      "width_bytes": 7,
+      "height": 77,
+      "descriptor_hex": "0256e6074d",
+      "disk_offsets": [
+        490603
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 10892,
+      "width_bytes": 8,
+      "height": 81,
+      "descriptor_hex": "028cea0851",
+      "disk_offsets": [
+        490617
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 12188,
+      "width_bytes": 6,
+      "height": 77,
+      "descriptor_hex": "029cef064d",
+      "disk_offsets": [
+        490631
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 13112,
+      "width_bytes": 8,
+      "height": 85,
+      "descriptor_hex": "0238f30855",
+      "disk_offsets": [
+        490645
+      ]
+    },
+    {
+      "bank": 2,
+      "file_offset": 14472,
+      "width_bytes": 6,
+      "height": 88,
+      "descriptor_hex": "0288f80658",
+      "disk_offsets": [
+        492013,
+        492031
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 0,
+      "width_bytes": 7,
+      "height": 90,
+      "descriptor_hex": "0300c0075a",
+      "disk_offsets": [
+        490557,
+        490585
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 1260,
+      "width_bytes": 6,
+      "height": 105,
+      "descriptor_hex": "03ecc40669",
+      "disk_offsets": [
+        490571
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 2520,
+      "width_bytes": 6,
+      "height": 42,
+      "descriptor_hex": "03d8c9062a",
+      "disk_offsets": [
+        490663
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 3024,
+      "width_bytes": 12,
+      "height": 40,
+      "descriptor_hex": "03d0cb0c28",
+      "disk_offsets": [
+        490677
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 3984,
+      "width_bytes": 7,
+      "height": 54,
+      "descriptor_hex": "0390cf0736",
+      "disk_offsets": [
+        490691
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 4740,
+      "width_bytes": 7,
+      "height": 74,
+      "descriptor_hex": "0384d2074a",
+      "disk_offsets": [
+        490705
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 5776,
+      "width_bytes": 8,
+      "height": 86,
+      "descriptor_hex": "0390d60856",
+      "disk_offsets": [
+        490723,
+        490769,
+        490833,
+        490851
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 7152,
+      "width_bytes": 9,
+      "height": 86,
+      "descriptor_hex": "03f0db0956",
+      "disk_offsets": [
+        490737,
+        490783,
+        490815
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 8700,
+      "width_bytes": 11,
+      "height": 81,
+      "descriptor_hex": "03fce10b51",
+      "disk_offsets": [
+        490751
+      ]
+    },
+    {
+      "bank": 3,
+      "file_offset": 10482,
+      "width_bytes": 9,
+      "height": 87,
+      "descriptor_hex": "03f2e80957",
+      "disk_offsets": [
+        490797
+      ]
+    }
+  ],
+  "raw_little_endian_address_hits": [
+    {
+      "disk_offset": 49940,
+      "surrounding_hex": "ad6545a8fc1b4170a379",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 0,
+          "name": "_XTime15",
+          "deleted": true,
+          "file_offset": 45844,
+          "inside_logical_length": false
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 51186,
+      "surrounding_hex": "52af9aa8fcc100a14f10",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 0,
+          "name": "_XTime15",
+          "deleted": true,
+          "file_offset": 47090,
+          "inside_logical_length": false
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 97680,
+      "surrounding_hex": "54a854a8fc54fca8fc54",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 4,
+          "name": "STATIONF",
+          "deleted": false,
+          "file_offset": 12176,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 97684,
+      "surrounding_hex": "fc54fca8fc54fc303030",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 4,
+          "name": "STATIONF",
+          "deleted": false,
+          "file_offset": 12180,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 184918,
+      "surrounding_hex": "2505a9a8fc4fc7d5f55b",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 9,
+          "name": "stscr",
+          "deleted": false,
+          "file_offset": 20310,
+          "inside_logical_length": false
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 335478,
+      "surrounding_hex": "db03faa8fc4fa0b7fef9",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 26,
+          "name": "PANELF",
+          "deleted": false,
+          "file_offset": 1398,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 424336,
+      "surrounding_hex": "ff9da0a8fc46ff8f8294",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 35,
+          "name": "BANK2",
+          "deleted": false,
+          "file_offset": 912,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 427483,
+      "surrounding_hex": "247b0da8fc44227f5648",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 35,
+          "name": "BANK2",
+          "deleted": false,
+          "file_offset": 4059,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    },
+    {
+      "disk_offset": 428254,
+      "surrounding_hex": "fc110da8fc007c0220b3",
+      "catalogue_allocation_contexts": [
+        {
+          "slot": 35,
+          "name": "BANK2",
+          "deleted": false,
+          "file_offset": 4830,
+          "inside_logical_length": true
+        }
+      ],
+      "pointer_use_proved": false
+    }
+  ],
+  "absence_scope": "exact_uncompressed_five_byte_BAR_descriptor_for_one_complete_720_byte_frame",
+  "other_descriptor_encodings_or_split_records_excluded": false,
+  "generated_or_compressed_descriptors_excluded": false,
+  "tail_geometry_or_consumer_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

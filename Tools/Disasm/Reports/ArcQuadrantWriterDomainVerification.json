@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_suffix_instructions_checked": 11,
+  "high_byte_pairs": 65536,
+  "quadrant_value_counts": [
+    16384,
+    16384,
+    16384,
+    16384
+  ],
+  "all_prior_workspace_byte_values_sampled": true,
+  "start": 49299,
+  "stop": 57283,
+  "upper_bits_always_zero_after_original_writer": true,
+  "actual_CALL_and_return_frame_executed": true,
+  "registered_direct_numeric_dispatcher_targets": [
+    {
+      "region": "Map",
+      "pc": 49313,
+      "operation": "CALL #DFC3"
+    }
+  ],
+  "full_geometry_prefix_not_rerun": true,
+  "dispatcher_not_executed": true,
+  "original_initial_0F_intent_proved": false,
+  "all_indirect_writers_or_entries_excluded": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

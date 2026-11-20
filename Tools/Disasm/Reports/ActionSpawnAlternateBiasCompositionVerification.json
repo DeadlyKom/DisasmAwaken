@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "cases": 2560,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_instruction_sites_checked": 107,
+  "registered_direct_bias_writers": [
+    {
+      "region": "Action",
+      "writer": 31168,
+      "target": 31198,
+      "target_instruction": 31197,
+      "size": 1,
+      "target_operation": "ADD A,#00",
+      "path": "Source/Action/SpawnAlternate.asm",
+      "writer_slot": 17,
+      "writer_offset": 7165,
+      "target_slot": 17,
+      "target_offset": 7195,
+      "target_path": "Source/Action/SpawnAlternate.asm",
+      "target_region": "Action",
+      "writer_bank": 5,
+      "target_bank": 5
+    }
+  ],
+  "entry": 31144,
+  "stop": 31203,
+  "all_256_initial_R_values": true,
+  "counter_samples": [
+    0,
+    127,
+    128,
+    255
+  ],
+  "positive_entry_requires_old_bias_in": [
+    0,
+    32
+  ],
+  "negative_entry_also_overwrites_invalid_old_bias": 165,
+  "CPU_not_reset_between_bias_writer_search_random_and_model_store": true,
+  "real_record_search_and_stream7_executed": true,
+  "stream7_result_compared_with_independent_formula": true,
+  "ModelOffset_values": [
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124
+  ],
+  "value_counts": {
+    "88": 158,
+    "124": 157,
+    "64": 172,
+    "96": 159,
+    "100": 166,
+    "92": 162,
+    "108": 171,
+    "68": 156,
+    "120": 151,
+    "76": 160,
+    "116": 152,
+    "72": 160,
+    "104": 157,
+    "84": 154,
+    "112": 167,
+    "80": 158
+  },
+  "bias_counts": {
+    "0": 1280,
+    "32": 1280
+  },
+  "limitations": [
+    "Свободная запись, состояние Stream7, входной счётчик и R подготовлены",
+    "Не перебраны все состояния генератора и все расположения свободной записи",
+    "Единственный писатель прибавки установлен только для реестра явной самомодификации",
+    "Произвольные косвенные писатели, IRQ и штатная достижимость входа не исключены"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

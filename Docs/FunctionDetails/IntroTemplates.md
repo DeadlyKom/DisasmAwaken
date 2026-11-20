@@ -8,6 +8,8 @@
 
 [IntroTemplates.ScrolledSample](../../Source/IntroTemplates/ScrolledSample.asm)
 
+[Точный договор одной выборки, адресная маска и флаги](../IntroScrolledSampler.md#одна-полная-копия-scrolledsample).
+
 Семибайтовый образец выборки, 64 копии исполняются по адресу #7E00.
 
 Вход `#6722`, запись 3, смещения `#0422..#0428`.
@@ -21,6 +23,8 @@
 ## ColumnSample
 
 [IntroTemplates.ColumnSample](../../Source/IntroTemplates/ColumnSample.asm)
+
+[Точный договор одной копии, флаги и семь записей](../IntroColumnSample.md).
 
 25-байтовый образец выборки и семи вертикальных записей, 64 копии по адресу #D000.
 
@@ -36,6 +40,8 @@
 
 [IntroTemplates.PointerSample](../../Source/IntroTemplates/PointerSample.asm)
 
+[Точный договор одной выборки, флаги и проверка](../IntroPointerSampler.md#одна-полная-копия-pointersample).
+
 Шестибайтовый образец косвенной выборки, 64 копии по адресу #9100.
 
 Вход `#6D78`, запись 3, смещения `#0A78..#0A7D`.
@@ -49,6 +55,8 @@
 ## PhaseSum
 
 [IntroTemplates.PhaseSum](../../Source/IntroTemplates/PhaseSum.asm)
+
+[Точный договор полной копии, флаги и проверка](../IntroPhaseSum.md).
 
 15-байтовый образец суммы четырёх таблиц, 256 копий по адресу #9900.
 

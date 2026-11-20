@@ -26,6 +26,30 @@
   "events_3_and_4_have_no_matching_block": true,
   "real_bank_switching": true,
   "station_display_not_executed": true,
+  "transport_speed_field_observation": {
+    "profiles": 1644,
+    "addresses": [
+      38917,
+      38922,
+      38927,
+      38932,
+      38937,
+      38942,
+      38947,
+      38952,
+      38957,
+      38962,
+      38967
+    ],
+    "CPU_reads": 0,
+    "CPU_writes": 0,
+    "observer_positive_control_reads": 11,
+    "observer_positive_control_same_value_writes": 11,
+    "setup_or_oracle_reads_not_counted": true,
+    "all_original_event_blocks_not_exhausted": true,
+    "display_load_save_flight_and_arbitrary_LANG_expressions_not_executed": true,
+    "globally_unused_proved": false
+  },
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false

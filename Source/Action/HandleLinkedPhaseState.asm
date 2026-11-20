@@ -21,7 +21,7 @@
                 ;   для существующей связи EffectReserve<23 допускает State06 при R>=64 для полных классов, отличных от 8 и 9
                 ;   попытка класса 19 здесь допускается при R>=28, кроме полных классов 2, 3 и запрещённого бита запроса класса 8
                 ;   после попытки класс 8 сохраняет состояние, остальные полные классы получают State0F независимо от выделения
-                ;   недоступный подготовленный контекст очищает связь до FF, неотрицательный DEC MissileRepeatDelay сохраняется, единица вызывает общий класс 17
+                ;   недоступный подготовленный контекст очищает связь до FF, неотрицательный DEC MissileDelay сохраняется, единица вызывает общий класс 17
                 ;   только после подготовки и счётчика вызывается SpawnClass9ForClass8, полный класс 8 затем выполняет State12 до внешнего возврата
                 ;   остальные классы вызывают StepRandomizedThirdPhase, затем текущие кэшированные Components и прежние Input0/1/2 передаются общему CheckMotion по F201
                 ;   обычный путь F0F8 исполняется до внешнего RET при соблюдении условий исходного вычислителя, State12 имеет собственный внешний RET
@@ -165,19 +165,19 @@ SpawnClass19:   CALL @Action.CreateCargoAndUpdateList.Entry
 
                 ; Подготовка указателя цели и кэша Components без загрузки выбранных глобальных векторных слов.
 PrepareLinked:  CALL @Action.PrepareLinkedRecordContext.Entry
-                JR NZ, @Action.HandleLinkedPhaseState.CheckCounter              ; переход, если подготовленный контекст доступен, проверить MissileRepeatDelay
+                JR NZ, @Action.HandleLinkedPhaseState.CheckCounter              ; переход, если подготовленный контекст доступен, проверить MissileDelay
 
                 ; Обновление LinkedIndex до FF при недоступной подготовленной записи.
                 LD (IX + @FActionRecord.LinkedIndex), @ActionLinkedPhaseConst.NoLink
                 JP @Action.PrepareObjectOffsetTransform.Entry
 
-                ; Проверка результата DEC MissileRepeatDelay до записи и возможного общего создания класса 17.
-CheckCounter:   LD A, (IX + @FActionRecord.MissileRepeatDelay)
+                ; Проверка результата DEC MissileDelay до записи и возможного общего создания класса 17.
+CheckCounter:   LD A, (IX + @FActionRecord.MissileDelay)
                 DEC A
-                JP M, @Action.HandleLinkedPhaseState.SpawnClass9                ; переход, если результат DEC отрицателен, сохранить прежний MissileRepeatDelay
+                JP M, @Action.HandleLinkedPhaseState.SpawnClass9                ; переход, если результат DEC отрицателен, сохранить прежний MissileDelay
 
-                ; Обновление MissileRepeatDelay неотрицательным результатом декремента.
-                LD (IX + @FActionRecord.MissileRepeatDelay), A
+                ; Обновление MissileDelay неотрицательным результатом декремента.
+                LD (IX + @FActionRecord.MissileDelay), A
                 JP Z, @Action.CreateMissileAndContinueOffsets.Entry             ; переход, если результат DEC равен нулю, вызвать общий класс 17
 
                 ; Создание класса 9 проверяется только после подготовки связи и допуска счётчика.

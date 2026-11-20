@@ -146,6 +146,66 @@ def check_object_storage(disk, original, action):
                 candidate_codes=[0xA01C, 0xA027], alignment=[0xA027, 0xA100], first_record=0xA100)
 
 
+def inspect_record_initial_reservations():
+    """Исходное объявление 25 записей и маркера, с размером из согласованных адресов LABELS."""
+    path=ROOT/'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
+    digest=sha256(path.read_bytes()).hexdigest()
+    assert digest=='d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
+    with ZipFile(path) as archive:
+        authored_disk=archive.read('awk1.trd')
+        archived_origin,archived_datas,_=read_entry(authored_disk,b'DATAS   C')
+        _,tables,_=read_entry(authored_disk,b'3DTABS  a')
+        _,labels,_=read_entry(authored_disk,b'LABELS  a')
+    lines=tables.split(b'\r');start=lines.index(b'CARSB:')
+    declaration=lines[start+1:start+4]
+    assert declaration==[b'\x06\x8c\x05\x9f 25:\x05h#8000:\x05iOLEN-2:\x05\xa0',
+                         b'\x06\x8c\x05h\x06\x83#8080',b'\x06\x8c\x05i\x06\x83OLEN-2']
+    assert [line for line in lines[start+1:lines.index(b'PLAYER:')] if b'\x05' in line or b'\x06' in line]==declaration
+    addresses={}
+    for name in (b'CARSB',b'PLAYER'):
+        match=re.search(rb'(?:^|\r)'+name+rb'\x06.\x04f([0-9]+)(?:\r|$)',labels)
+        assert match
+        addresses[name.decode('ascii')]=int(match[1])
+    span=addresses['PLAYER']-addresses['CARSB']
+    assert span%26==0
+    size=span//26
+    assert (addresses['CARSB'],addresses['PLAYER'],size)==(0xA200,0xA880,64)
+    expected=(bytes.fromhex('0080')+bytes(size-2))*25+bytes.fromhex('8080')+bytes(size-2)
+    assert len(expected)==1664
+    assert archived_datas[addresses['CARSB']-archived_origin:addresses['PLAYER']-archived_origin]==expected
+    original=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    datas_origin,datas,_=read_entry(original,b'DATAS   C')
+    _,action,_=read_entry(original,b'ACTION  C')
+    current=0xA100
+    assert datas[current-datas_origin:current-datas_origin+len(expected)]==expected
+    assert action[0x4100:0x4100+len(expected)]==expected
+    source_path='Source/Action/Data/ObjectRecords.asm'
+    current_source=(ROOT/source_path).read_bytes()
+    source_lines=[line.partition(';')[0].strip() for line in current_source.decode('utf-8-sig').splitlines()]
+    literals=[int(match[1],16) for line in source_lines if (match:=re.fullmatch(r'#([0-9A-F]{2}),?',line))]
+    assert bytes(literals)==expected
+    assert all(expected[index*size+0x27:(index+1)*size]==bytes(25) for index in range(26))
+    result=dict(passed=True,archive_sha256=digest,original_disk_sha256=sha256(original).hexdigest(),
+        authored_source='awk1.trd:3DTABS.a',first_declaration_line=start+2,
+        declaration_lines_hex=[line.hex() for line in declaration],
+        label_addresses=addresses,record_size_from_LABELS_span=size,ordinary_records=25,marker_records=1,
+        archived_compiled_DATAS_origin=archived_origin,current_DATAS_origin=datas_origin,
+        current_record_start=current,current_PLAYER=0xA780,
+        matched_record_bytes=len(expected),matched_initial_prefix_words=['8000']*25+['8080'],
+        current_source_path=source_path,current_source_sha256=sha256(current_source).hexdigest(),
+        current_literal_byte_list_matches_original=True,assembler_or_include_placement_proved=False,
+        remaining_initial_reservation_bytes_per_record=62,unknown_tail_offset=0x27,
+        unknown_tail_bytes_per_record=25,matched_unknown_tail_bytes=650,
+        archive_to_current_address_delta=-0x100,
+        record_size_not_taken_from_other_version_EQUS=True,
+        no_separate_field_declarations_inside_DS_proved_only_for_this_source=True,
+        runtime_field_usage_or_unusedness_proved=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionRecordInitialReservationInspection.json').write_text(
+        json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    print('CARSB: размер 64 из LABELS, 25 записей и маркер, 1664 байта и 650 хвостовых нулей совпали.')
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)

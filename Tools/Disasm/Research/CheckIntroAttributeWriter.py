@@ -4,6 +4,8 @@ import json
 from CheckIntro import ROOT, original_memory
 from CheckActionParameterActivation import RecordedBanks
 from CheckMusic import Simulator, get_registers, PC, SP
+from skoolkit.simutils import I,R,IFF,IM
+from PackedRefreshTrace import PackedRefreshTrace
 
 
 def main():
@@ -14,6 +16,11 @@ def main():
     base[0]=bytearray(flat[0xC000:])
     memory=RecordedBanks(banks=[bytearray(b) for b in base],out7ffd=16)
     simulator=Simulator(memory)
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'))
+    rows=[row for region in flow if region['name']=='Intro' for row in region['instructions']
+          if 0x692D<=row['address']<0x6983 or 0x69A3<=row['address']<0x69B6]
+    trace=PackedRefreshTrace(rows,0)
+    seeds=set();stacks=set()
     cases=0
     for origin in range(256):
         for step in (0,1,0xFFFF,0x0101,0x8000,0x7FFF):
@@ -26,7 +33,8 @@ def main():
                 'DE':(origin*257+step*11)&65535,'BC':step,'IX':0xAB00+origin,
                 'IY':0xCD73,'^HL':0xFEDC,'^DE':0xBA98,'^BC':0x7654,
                 '^AF':0x3210,'SP':stack,'PC':0x692D},None,False)
-            initial[14],initial[26],initial[27]=origin,origin&1,origin%3
+            initial[I],initial[R],initial[IFF],initial[IM]=origin,origin,origin&1,origin%3
+            seeds.add(initial[R]);stacks.add(stack)
             expected=[bytearray(b) for b in memory.banks]
             writes=[]
 
@@ -65,19 +73,32 @@ def main():
             wanted[8:12]=[0,0,initial[10],source[-1]&15]
             wanted[18:24]=[0,0,(origin+8)&255,(origin+8)&255,0x69,0x29]
             wanted[SP],wanted[PC]=stack+2,0x3FFF
+            wanted[R]=(initial[R]&128)|((initial[R]+2542)&127)
             simulator.registers[:]=initial;memory.writes=[];memory.recording=True
-            simulator.run(start=0x692D,stop=0x3FFF)
+            trace.initial_r=initial[R];trace.m1=trace.steps=0;trace.prefix_counts.clear()
+            for _ in range(2228):
+                if simulator.registers[PC]==0x3FFF:break
+                trace.before(memory,simulator.registers[PC],simulator.registers[R])
+                simulator.run();trace.after(simulator.registers[R])
+            else:raise AssertionError(('нет возврата',origin,step))
+            trace.finish(simulator.registers[R])
+            # Проверка полной композиции, 417 собственных M1, 647 построителя пар и два раза по 739 матриц.
+            assert trace.m1==417+647+2*739==2542 and trace.steps==2227
             memory.recording=False
-            # Проверка всех регистров кроме R, физической RAM и кратности каждой записи.
-            compared=(*range(15),*range(16,25),26,27)
+            # Проверка всех регистров кроме времени T, физической RAM и кратности каждой записи.
+            compared=(*range(25),26,27)
             assert all(wanted[i]==simulator.registers[i] for i in compared),(
                 origin,step,[(i,wanted[i],simulator.registers[i]) for i in compared if wanted[i]!=simulator.registers[i]])
             assert all(a==b for a,b in zip(expected,memory.banks)),(origin,step,'RAM')
             assert Counter(writes)==Counter(memory.writes),(origin,step,'writes')
             cases+=1
+    assert len(seeds)==256 and len(stacks)==3
     report=dict(passed=True,total_cases=cases,all_IXL_values=True,pointer_steps=6,
         cpu_stack_locations=3,generated_bytes=128,paired_pointer_records=38,
-        attribute_matrices=2,attribute_bytes=128,all_registers_except_R=True,
+        attribute_matrices=2,attribute_bytes=128,all_registers_except_T=True,
+        every_instruction_and_R_step_checked=True,all_initial_R_values=True,
+        M1_per_call=2542,stepped_instructions_per_call=2227,
+        cpu_stack_locations_are_alternated=True,all_stack_argument_combinations_exhausted=False,
         all_physical_ram_bytes_proved=True,write_multiplicity_proved=True,
         actual_child_procedures_executed=True,independent_numeric_oracle=True,
         timing_proved=False,irq_executed=False,native_execution=False,assembly_executed=False)

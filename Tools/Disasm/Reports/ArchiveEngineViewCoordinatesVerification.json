@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_disk_offset": 569600,
+  "original_instructions_checked": 1325,
+  "absolute_byte_and_overlapping_word_writers": [
+    [
+      16753,
+      "LD(#4A55),A"
+    ],
+    [
+      16868,
+      "LD(#4A55),A"
+    ],
+    [
+      18673,
+      "LD(#4A57),A"
+    ],
+    [
+      18686,
+      "LD(#4A55),A"
+    ],
+    [
+      18696,
+      "LD(#4A55),A"
+    ],
+    [
+      18706,
+      "LD(#4A57),A"
+    ],
+    [
+      18765,
+      "LD(#4A57),HL"
+    ]
+  ],
+  "original_SourceWidth": 90,
+  "original_MaxHorizontal": 58,
+  "original_MaxVertical": 11,
+  "absolute_writers_to_SourceWidth_MaxHorizontal_MaxVertical": [],
+  "initialized_ViewColumn": 30493,
+  "axis_cases": 1024,
+  "axis_preservation_proved_only_for_initial_values_within_limit": true,
+  "invalid_axis_values_not_generally_repaired": true,
+  "wrapped_extent_pair_cases": 65536,
+  "representative_heights": [
+    37,
+    109
+  ],
+  "old_VerticalOffset_fixture": 165,
+  "lower_CompareFighterPositions_profile": "stationary_same_Y_distance_20",
+  "all_DrawY_FrameHeight_quadruples_exhausted": false,
+  "byte_sum_reduction_checked_in_original_instruction_sequence": true,
+  "vertical_result_min": 0,
+  "vertical_result_max": 11,
+  "SP_returns_checked": true,
+  "neighbour_Unknown0B_and_ViewColumn_high_preserved": true,
+  "indirect_writers_to_scene_excluded_globally": false,
+  "all_lower_comparison_branches_exhausted": false,
+  "full_RAM_all_registers_compared": false,
+  "DOS_executed": false,
+  "IRQ_executed": false,
+  "global_scene_invariants_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

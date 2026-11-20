@@ -1,0 +1,1638 @@
+{
+  "passed": true,
+  "method": "interprocedural_IX_domains_with_typed_call_and_saved_IX_stack",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "dos_bridge_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "original_instruction_count": 1325,
+  "indexed_sites": 127,
+  "profiles": [
+    {
+      "root": 16384,
+      "states": 3684,
+      "exits": [],
+      "external_DOS_call_sites": [
+        18051,
+        18072,
+        18106,
+        18728
+      ],
+      "IRQ_original_IX_restored_on_return": false
+    },
+    {
+      "root": 17983,
+      "states": 320,
+      "exits": [
+        16383,
+        19075
+      ],
+      "external_DOS_call_sites": [],
+      "IRQ_original_IX_restored_on_return": true
+    }
+  ],
+  "accesses": [
+    {
+      "address": 16688,
+      "operation": "LDA,(IX+#5)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 16723,
+      "operation": "LD(IX+#52),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18580,
+        18663
+      ]
+    },
+    {
+      "address": 16729,
+      "operation": "LD(IX+#5),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 16846,
+      "operation": "LDA,(IX+#1C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18526,
+        18609
+      ]
+    },
+    {
+      "address": 16850,
+      "operation": "LDA,(IX+#12)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18516,
+        18599
+      ]
+    },
+    {
+      "address": 16888,
+      "operation": "LDA,(IX+#5)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 16891,
+      "operation": "CP(IX+#6)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18504,
+        18587
+      ]
+    },
+    {
+      "address": 16896,
+      "operation": "LDA,(IX+#10)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18514,
+        18597
+      ]
+    },
+    {
+      "address": 16900,
+      "operation": "LD(IX+#10),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18514,
+        18597
+      ]
+    },
+    {
+      "address": 16906,
+      "operation": "LD(IX+#4D),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18575,
+        18658
+      ]
+    },
+    {
+      "address": 16909,
+      "operation": "LDA,(IX+#F)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 16913,
+      "operation": "LD(IX+#F),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 16916,
+      "operation": "CP(IX+#18)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18522,
+        18605
+      ]
+    },
+    {
+      "address": 16920,
+      "operation": "BIT#6,(IX+#1D)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18527,
+        18610
+      ]
+    },
+    {
+      "address": 16926,
+      "operation": "LDA,(IX+#48)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18570,
+        18653
+      ]
+    },
+    {
+      "address": 16929,
+      "operation": "LD(IX+#F),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 16933,
+      "operation": "LDA,(IX+#4F)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18577,
+        18660
+      ]
+    },
+    {
+      "address": 16936,
+      "operation": "LD(IX+#5),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 16940,
+      "operation": "LD(IX+#F),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 16946,
+      "operation": "LD(IX+#4D),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18575,
+        18658
+      ]
+    },
+    {
+      "address": 16970,
+      "operation": "LDB,(IX+#F)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 16975,
+      "operation": "LDA,(IX+#6)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18504,
+        18587
+      ]
+    },
+    {
+      "address": 16985,
+      "operation": "LDA,(IX+#6)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18504,
+        18587
+      ]
+    },
+    {
+      "address": 16996,
+      "operation": "SUB(IX+#F)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 17009,
+      "operation": "LDA,(IX+#0)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17014,
+      "operation": "LD(IX+#0),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17019,
+      "operation": "LDA,(IX+#5)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 17022,
+      "operation": "CP(IX+#6)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18504,
+        18587
+      ]
+    },
+    {
+      "address": 17074,
+      "operation": "LD(IX+#6),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18504,
+        18587
+      ]
+    },
+    {
+      "address": 17078,
+      "operation": "LDA,(IX+#52)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18580,
+        18663
+      ]
+    },
+    {
+      "address": 17085,
+      "operation": "LD(IX+#52),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18580,
+        18663
+      ]
+    },
+    {
+      "address": 17088,
+      "operation": "LDA,(IX+#0)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17093,
+      "operation": "LD(IX+#0),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17097,
+      "operation": "LDE,(IX+#D)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18511,
+        18594
+      ]
+    },
+    {
+      "address": 17100,
+      "operation": "LDD,(IX+#E)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18512,
+        18595
+      ]
+    },
+    {
+      "address": 17117,
+      "operation": "LD(IX+#18),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18522,
+        18605
+      ]
+    },
+    {
+      "address": 17122,
+      "operation": "LD(IX+#1D),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18527,
+        18610
+      ]
+    },
+    {
+      "address": 17127,
+      "operation": "LD(IX+#48),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18570,
+        18653
+      ]
+    },
+    {
+      "address": 17132,
+      "operation": "LD(IX+#4F),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18577,
+        18660
+      ]
+    },
+    {
+      "address": 17137,
+      "operation": "LD(IX+#19),E",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18523,
+        18606
+      ]
+    },
+    {
+      "address": 17140,
+      "operation": "LD(IX+#1A),D",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18524,
+        18607
+      ]
+    },
+    {
+      "address": 17143,
+      "operation": "LD(IX+#F),B",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 17147,
+      "operation": "LD(IX+#4D),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18575,
+        18658
+      ]
+    },
+    {
+      "address": 17152,
+      "operation": "LDA,(IX+#4D)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18575,
+        18658
+      ]
+    },
+    {
+      "address": 17158,
+      "operation": "LD(IX+#4D),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18575,
+        18658
+      ]
+    },
+    {
+      "address": 17161,
+      "operation": "LDE,(IX+#F)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18513,
+        18596
+      ]
+    },
+    {
+      "address": 17178,
+      "operation": "LDE,(IX+#19)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18523,
+        18606
+      ]
+    },
+    {
+      "address": 17181,
+      "operation": "LDD,(IX+#1A)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18524,
+        18607
+      ]
+    },
+    {
+      "address": 17187,
+      "operation": "LD(IX+#10),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18514,
+        18597
+      ]
+    },
+    {
+      "address": 17195,
+      "operation": "LD(IX+#50),C",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18578,
+        18661
+      ]
+    },
+    {
+      "address": 17198,
+      "operation": "LD(IX+#51),B",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18579,
+        18662
+      ]
+    },
+    {
+      "address": 17201,
+      "operation": "LDA,(IX+#14)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18518,
+        18601
+      ]
+    },
+    {
+      "address": 17226,
+      "operation": "LD(IX+#14),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18518,
+        18601
+      ]
+    },
+    {
+      "address": 17235,
+      "operation": "LDA,(IX+#15)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18519,
+        18602
+      ]
+    },
+    {
+      "address": 17243,
+      "operation": "LD(IX+#15),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18519,
+        18602
+      ]
+    },
+    {
+      "address": 17252,
+      "operation": "LDA,(IX+#14)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18518,
+        18601
+      ]
+    },
+    {
+      "address": 17262,
+      "operation": "LD(IX+#1B),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18525,
+        18608
+      ]
+    },
+    {
+      "address": 17271,
+      "operation": "LDA,(IX+#15)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18519,
+        18602
+      ]
+    },
+    {
+      "address": 17279,
+      "operation": "LD(IX+#1C),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18526,
+        18609
+      ]
+    },
+    {
+      "address": 17285,
+      "operation": "LD(IX+#17),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18521,
+        18604
+      ]
+    },
+    {
+      "address": 17292,
+      "operation": "LD(IX+#1),E",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18499,
+        18582
+      ]
+    },
+    {
+      "address": 17295,
+      "operation": "LD(IX+#2),D",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18500,
+        18583
+      ]
+    },
+    {
+      "address": 17300,
+      "operation": "LD(IX+#11),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 17305,
+      "operation": "LD(IX+#12),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18516,
+        18599
+      ]
+    },
+    {
+      "address": 17308,
+      "operation": "LDA,(IX+#1C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18526,
+        18609
+      ]
+    },
+    {
+      "address": 17322,
+      "operation": "LDE,(IX+#1B)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18525,
+        18608
+      ]
+    },
+    {
+      "address": 17334,
+      "operation": "LD(IX+#3),E",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18501,
+        18584
+      ]
+    },
+    {
+      "address": 17337,
+      "operation": "LD(IX+#4),D",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18502,
+        18585
+      ]
+    },
+    {
+      "address": 17374,
+      "operation": "LD(IX+#14),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18518,
+        18601
+      ]
+    },
+    {
+      "address": 17413,
+      "operation": "LD(IX+#14),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18518,
+        18601
+      ]
+    },
+    {
+      "address": 17419,
+      "operation": "LDA,(IX+#0)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17468,
+      "operation": "LDA,(IX+#0)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 17498,
+      "operation": "OR(IX+#49)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18571,
+        18654
+      ]
+    },
+    {
+      "address": 17501,
+      "operation": "LD(IX+#49),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18571,
+        18654
+      ]
+    },
+    {
+      "address": 17534,
+      "operation": "OR(IX+#4A)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18572,
+        18655
+      ]
+    },
+    {
+      "address": 17537,
+      "operation": "LD(IX+#4A),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18572,
+        18655
+      ]
+    },
+    {
+      "address": 17547,
+      "operation": "LDE,(IX+#4B)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18573,
+        18656
+      ]
+    },
+    {
+      "address": 17550,
+      "operation": "LDD,(IX+#4C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18574,
+        18657
+      ]
+    },
+    {
+      "address": 17553,
+      "operation": "LDC,(IX+#49)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18571,
+        18654
+      ]
+    },
+    {
+      "address": 17556,
+      "operation": "LDB,(IX+#4A)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18572,
+        18655
+      ]
+    },
+    {
+      "address": 17559,
+      "operation": "LDA,(IX+#4E)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18576,
+        18659
+      ]
+    },
+    {
+      "address": 17566,
+      "operation": "LD(IX+#4A),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18572,
+        18655
+      ]
+    },
+    {
+      "address": 17572,
+      "operation": "LD(IX+#4E),B",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18576,
+        18659
+      ]
+    },
+    {
+      "address": 17576,
+      "operation": "LD(IX+#49),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18571,
+        18654
+      ]
+    },
+    {
+      "address": 17579,
+      "operation": "LD(IX+#4A),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18572,
+        18655
+      ]
+    },
+    {
+      "address": 17582,
+      "operation": "LDA,(IX+#5)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 17626,
+      "operation": "LD(IX+#5),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18503,
+        18586
+      ]
+    },
+    {
+      "address": 18163,
+      "operation": "LDE,(IX+#B)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18509,
+        18592
+      ]
+    },
+    {
+      "address": 18166,
+      "operation": "LDD,(IX+#C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18510,
+        18593
+      ]
+    },
+    {
+      "address": 18169,
+      "operation": "LDA,(IX+#13)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18517,
+        18600
+      ]
+    },
+    {
+      "address": 18175,
+      "operation": "LDC,(IX+#7)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18505,
+        18588
+      ]
+    },
+    {
+      "address": 18192,
+      "operation": "LDA,(IX+#16)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18520,
+        18603
+      ]
+    },
+    {
+      "address": 18201,
+      "operation": "LDA,(IX+#9)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18507,
+        18590
+      ]
+    },
+    {
+      "address": 18215,
+      "operation": "LDB,(IX+#7)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18505,
+        18588
+      ]
+    },
+    {
+      "address": 18227,
+      "operation": "SUB(IX+#7)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18505,
+        18588
+      ]
+    },
+    {
+      "address": 18259,
+      "operation": "LDA,(IX+#17)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18521,
+        18604
+      ]
+    },
+    {
+      "address": 18265,
+      "operation": "LDA,(IX+#0)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18498,
+        18581
+      ]
+    },
+    {
+      "address": 18268,
+      "operation": "LD(IX+#13),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18517,
+        18600
+      ]
+    },
+    {
+      "address": 18274,
+      "operation": "LDA,(IX+#1)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18499,
+        18582
+      ]
+    },
+    {
+      "address": 18278,
+      "operation": "LDA,(IX+#2)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18500,
+        18583
+      ]
+    },
+    {
+      "address": 18285,
+      "operation": "LDA,(IX+#3)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18501,
+        18584
+      ]
+    },
+    {
+      "address": 18289,
+      "operation": "LD(IX+#B),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18509,
+        18592
+      ]
+    },
+    {
+      "address": 18292,
+      "operation": "LDA,(IX+#4)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18502,
+        18585
+      ]
+    },
+    {
+      "address": 18296,
+      "operation": "LD(IX+#C),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18510,
+        18593
+      ]
+    },
+    {
+      "address": 18299,
+      "operation": "LDA,(IX+#1C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18526,
+        18609
+      ]
+    },
+    {
+      "address": 18302,
+      "operation": "LD(IX+#16),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18520,
+        18603
+      ]
+    },
+    {
+      "address": 18305,
+      "operation": "LDA,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 18308,
+      "operation": "LD(IX+#7),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18505,
+        18588
+      ]
+    },
+    {
+      "address": 18311,
+      "operation": "LDA,(IX+#12)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18516,
+        18599
+      ]
+    },
+    {
+      "address": 18314,
+      "operation": "LD(IX+#9),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18507,
+        18590
+      ]
+    },
+    {
+      "address": 18318,
+      "operation": "LDB,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 18343,
+      "operation": "LDC,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 18354,
+      "operation": "LDE,(IX+#1)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18499,
+        18582
+      ]
+    },
+    {
+      "address": 18357,
+      "operation": "LDD,(IX+#2)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18500,
+        18583
+      ]
+    },
+    {
+      "address": 18360,
+      "operation": "LDA,(IX+#3)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18501,
+        18584
+      ]
+    },
+    {
+      "address": 18363,
+      "operation": "LD(IX+#B),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18509,
+        18592
+      ]
+    },
+    {
+      "address": 18367,
+      "operation": "LDA,(IX+#4)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18502,
+        18585
+      ]
+    },
+    {
+      "address": 18370,
+      "operation": "LD(IX+#C),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18510,
+        18593
+      ]
+    },
+    {
+      "address": 18375,
+      "operation": "LDA,(IX+#1C)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18526,
+        18609
+      ]
+    },
+    {
+      "address": 18378,
+      "operation": "LD(IX+#16),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18520,
+        18603
+      ]
+    },
+    {
+      "address": 18381,
+      "operation": "LDA,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 18384,
+      "operation": "LD(IX+#7),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18505,
+        18588
+      ]
+    },
+    {
+      "address": 18387,
+      "operation": "LDA,(IX+#12)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18516,
+        18599
+      ]
+    },
+    {
+      "address": 18390,
+      "operation": "LD(IX+#9),A",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18507,
+        18590
+      ]
+    },
+    {
+      "address": 18394,
+      "operation": "LDB,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 18412,
+      "operation": "LDC,(IX+#11)",
+      "bases": [
+        18498,
+        18581
+      ],
+      "data_addresses": [
+        18515,
+        18598
+      ]
+    },
+    {
+      "address": 19159,
+      "operation": "LD(IX+#0),A",
+      "bases": [
+        19560,
+        19561,
+        19562,
+        19563,
+        19564,
+        19565,
+        19566,
+        19567,
+        19568,
+        19569,
+        19570,
+        19571,
+        19572,
+        19573,
+        19574,
+        19575,
+        19576,
+        19577,
+        19578,
+        19579,
+        19580,
+        19581,
+        19582,
+        19583,
+        19584,
+        19585,
+        19586,
+        19587,
+        19588,
+        19589,
+        19590,
+        19591
+      ],
+      "data_addresses": [
+        19560,
+        19561,
+        19562,
+        19563,
+        19564,
+        19565,
+        19566,
+        19567,
+        19568,
+        19569,
+        19570,
+        19571,
+        19572,
+        19573,
+        19574,
+        19575,
+        19576,
+        19577,
+        19578,
+        19579,
+        19580,
+        19581,
+        19582,
+        19583,
+        19584,
+        19585,
+        19586,
+        19587,
+        19588,
+        19589,
+        19590,
+        19591
+      ]
+    }
+  ],
+  "timer_loop_original_instructions": 20,
+  "timer_loop_count": 16,
+  "scene_unknown_addresses": [
+    19025,
+    19026,
+    19030
+  ],
+  "all_indexed_sites_excluded_from_scene_unknowns": true,
+  "external_DOS_IX_conservatively_unknown": true,
+  "external_DOS_balanced_return_required": true,
+  "original_dispatch_and_control_flow_required": true,
+  "asynchronous_IRQ_not_interleaved": true,
+  "IRQ_incoming_IX_restore_checked": true,
+  "nested_IRQ_excluded": true,
+  "arbitrary_direct_function_entries_excluded": true,
+  "ROM_internal_memory_accesses_exhausted": false,
+  "global_scene_unknown_fields_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

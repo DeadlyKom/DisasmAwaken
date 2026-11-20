@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instruction_sites_checked": 679,
+  "rounding_cases": 2330160,
+  "possible_excess_step_profiles": 22714,
+  "packed_carry_cases": 2631640,
+  "unchanged_pixel_cases": 20480,
+  "ordinary_carry_phase": 7,
+  "extra_carry_phase": 6,
+  "extra_carry_requires_uncorrected_X": 256,
+  "extra_carry_requires_corrected_X": 255,
+  "extra_carry_requires_nonnegative_edge_delta": true,
+  "coordinate_limits": {
+    "First": [
+      0,
+      95
+    ],
+    "Second": [
+      0,
+      255
+    ]
+  },
+  "high_byte_bound_cases": 147440,
+  "conservative_pixel_address_range": [
+    32768,
+    38656
+  ],
+  "derived_changed_pixel_address_range": [
+    32768,
+    35840
+  ],
+  "derivation": [
+    "Целый шаг до коррекции равен следующей границе либо следующей границе плюс один",
+    "Лишний Carry возможен только перед фазой 7 при исправленной левой границе 255",
+    "При неубывающих наклонах левой цепочки после этого все её границы остаются 255",
+    "Левая граница 255 при правой 0..255 даёт пропуск либо неизменённую запись",
+    "До первого лишнего Carry старший адрес строки соответствует обычному буферу",
+    "Неизменённые записи после лишнего Carry сохраняют также таблицы и список вершин"
+  ],
+  "original_CPU_witness": {
+    "vertices": [
+      [
+        0,
+        254
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        95,
+        255
+      ]
+    ],
+    "profiles": [
+      {
+        "mode": 0,
+        "maximum_pixel_store_address": 37087,
+        "outside_buffer_unchanged_store_attempts": 23,
+        "CPU_instructions": 4783
+      },
+      {
+        "mode": 1,
+        "maximum_pixel_store_address": 37087,
+        "outside_buffer_unchanged_store_attempts": 23,
+        "CPU_instructions": 4783
+      },
+      {
+        "mode": 2,
+        "maximum_pixel_store_address": 37087,
+        "outside_buffer_unchanged_store_attempts": 23,
+        "CPU_instructions": 4783
+      },
+      {
+        "mode": 3,
+        "maximum_pixel_store_address": 37087,
+        "outside_buffer_unchanged_store_attempts": 23,
+        "CPU_instructions": 4783
+      },
+      {
+        "mode": 4,
+        "maximum_pixel_store_address": 37087,
+        "outside_buffer_unchanged_store_attempts": 23,
+        "CPU_instructions": 4783
+      }
+    ],
+    "interrupts_executed": false
+  },
+  "limitations": [
+    "Неубывающие наклоны левой цепочки являются условием, соответствующим выпуклому контуру",
+    "Не доказывается выпуклость каждого игрового контура и происхождение исходных координат",
+    "Нужны исходные таблицы, допустимая самомодификация, отсутствие внешних писателей и IRQ",
+    "Числовой инвариант дополнен пятью CPU-профилями одного треугольника, все контуры не исполнены",
+    "Диапазоны задаются с исключённой верхней границей, стековые и прямые записи операндов считаются отдельно"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

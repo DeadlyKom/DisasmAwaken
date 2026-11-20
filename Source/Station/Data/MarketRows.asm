@@ -1,5 +1,5 @@
                 module MarketRows
-; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
+                ; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
                 assert $ == #9555
 Row00:          FMarketRow { #00, #00 }                                         ; StockAndSaleBan, Price, исходная пустая строка
 Row01:          FMarketRow { #00, #00 }                                         ; StockAndSaleBan, Price, исходная пустая строка

@@ -6,6 +6,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
+import sys
 
 from CheckRowHighlight import ROOT, Simulator, make_context
 from skoolkit.simutils import get_registers, A, F, B, C, D, E, H, L, SP, PC, R
@@ -131,5 +132,112 @@ def main():
     print(json.dumps(dict(passed=True, counts=dict(counts), instruction_profiles=result['instruction_profiles']), indent=2))
 
 
+def inspect_positive_cursor_orbit():
+    """Полный период локального курсора, общий хвост карты не исполняется.
+
+    Документация: ../../../Docs/ContractMap.md#полный-период-положительного-курсора
+    """
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    _, _, banks = make_context()
+    base = [0]*65536
+    base[0x4000:0x8000], base[0x8000:0xC000], base[0xC000:] = banks[5], banks[2], banks[0]
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    rows = [row for region in flow if region['name'] == 'Station'
+            for row in region['instructions'] if 0x7CC6 <= row['address'] < 0x7CF8]
+    assert len(rows) == 28
+    for row in rows:
+        raw = bytes.fromhex(row['hex'])
+        offset = entries[row['slot']]['offset'] + row['offset']
+        assert raw == disk[offset:offset+len(raw)] == bytes(base[row['address']:row['address']+len(raw)])
+
+    class OrbitMemory(list):
+        recording = False
+        key_recording = False
+
+        def __getitem__(self, key):
+            if self.key_recording:
+                assert isinstance(key, int)
+                self.key_reads.append((key, super().__getitem__(key)))
+            return super().__getitem__(key)
+
+        def __setitem__(self, key, value):
+            if self.recording:
+                assert isinstance(key, int)
+                self.writes.append((key, value))
+            super().__setitem__(key, value)
+
+    # Положительный ROM-пробник является условием модели, ROM Unreal не подменяется на диске.
+    base[1] = 1
+    base[0x7CCC:0x7CCE] = [0xA3, 0x99]
+    m = OrbitMemory(base)
+    cpu = Simulator(m)
+    cpu.registers[:] = get_registers(dict(PC=0x7CC6, SP=0x7FFE, BC=0x36C9,
+        IX=0x2468, IY=0x5C3A), None, False)
+    addresses = Counter()
+    examples = []
+    # Проверка всех 65536 последовательных значений курсора с сохранением RAM между входами.
+    for invocation in range(1, 65537):
+        cursor = (0x99A3 + invocation) & 65535
+        address = (0x98B0 + 4*invocation) & 65535
+        changes = {0x98BF: 1, 0x7CCC: cursor & 255, 0x7CCD: cursor >> 8}
+        expected_reads = [(a, changes.get(a, base[a])) for a in range(address, address+4)]
+        old_r = cpu.registers[R]
+        cpu.registers[PC] = 0x7CC6
+        m.key_reads, m.writes, m.recording = [], [], True
+        for step in range(28):
+            pc = cpu.registers[PC]
+            if pc == 0x7D14:
+                break
+            assert 0x7CC6 <= pc < 0x7CF8
+            opcode = m[pc]
+            # Чтения ключа отделяются от выборки opcode, в том числе при совпадении их адресов.
+            m.key_recording = pc in (0x7CEE, 0x7CF0, 0x7CF2, 0x7CF4)
+            cpu.opcodes[opcode]()
+            m.key_recording = False
+        else:
+            raise AssertionError('Локальный вход не достиг общего хвоста')
+        m.recording = False
+        assert step == 27 and cpu.registers[PC] == 0x7D14
+        assert m.writes == [(0x98BF, 1), (0x7CCC, cursor & 255), (0x7CCD, cursor >> 8)]
+        assert m.key_reads == expected_reads
+        values = [value for _, value in expected_reads]
+        assert cpu.registers[D]*256 + cpu.registers[E] == values[0] + 256*values[1]
+        assert cpu.registers[H]*256 + cpu.registers[L] == values[2] + 256*values[3]
+        assert cpu.registers[SP] == 0x7FFE
+        assert cpu.registers[R] == (old_r & 128) | ((old_r + 28) & 127)
+        addresses[address] += 1
+        if invocation in (1, 2, 3, 4, 16383, 16384, 16385, 65535, 65536):
+            examples.append(dict(invocation=invocation, cursor=cursor, address=address,
+                                 key_hex=bytes(values).hex()))
+    assert len(addresses) == 16384 and set(addresses.values()) == {4}
+    assert set(addresses) == set(range(0, 65536, 4))
+    assert m[0x7CCC:0x7CCE] == [0xA3, 0x99]
+    result = dict(passed=True, method='full_local_positive_cursor_orbit_with_original_instructions',
+        original_disk_sha256=manifest['sha256'], physical_instruction_count=len(rows),
+        local_invocations=65536, cursor_period=65536, selected_address_period=16384,
+        distinct_four_byte_windows=16384, selections_per_window=4,
+        selected_data_bytes=65536, examples=examples, every_local_write_checked=True,
+        all_four_key_reads_and_key_registers_checked=True, exact_local_R_checked=True,
+        persistent_memory_between_local_entries=True, ROM_probe_byte=1,
+        final_cursor_matches_initial=True, original_ROM_selection_proved=False,
+        actual_finite_mission_array_bound_checked=False, local_code_has_no_array_bound=True,
+        shared_map_tail_executed=False, whole_game_cursor_orbit_reachable_proved=False,
+        original_unknown_word_purpose_proved=False, irq_executed=False,
+        assembly_executed=False, native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ContractMapPositiveCursorOrbitVerification.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps({key: result[key] for key in ('passed', 'local_invocations',
+        'cursor_period', 'selected_address_period', 'distinct_four_byte_windows',
+        'shared_map_tail_executed', 'original_unknown_word_purpose_proved')}, indent=2))
+
+
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--positive-cursor-orbit']:
+        inspect_positive_cursor_orbit()
+    elif not sys.argv[1:]:
+        main()
+    else:
+        raise SystemExit('Usage: CheckMissionOfferIndirectKeys.py [--positive-cursor-orbit]')

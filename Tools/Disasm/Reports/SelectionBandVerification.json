@@ -21,5 +21,19 @@
   "physical_bank_switching": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "full_R_formula_checked_all_cases": true,
+  "M1_formula": "131 + 32*width + 4*left_edges + 3*right_edges + 3*(not boundary_carry)",
+  "commands_formula": "M1 - 16",
+  "instruction_trace_cases": 11440,
+  "traced_instruction_R_and_original_bytes_checked": true,
+  "input_width_skip_operand_checked": true,
+  "observed_M1_range": [
+    131,
+    1182
+  ],
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "interrupt_delivery_executed": false
 }

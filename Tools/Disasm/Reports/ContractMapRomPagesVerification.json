@@ -1,0 +1,1715 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_local_instructions_checked": 28,
+  "ROM_path": "Tools/Disasm/Research/Runtime/Unreal/rom/128.rom",
+  "ROM_sha256": "c1ff621d7910105d4ee45c31e9fd8fd0d79a545c78b66c69a562ee1ffbae8d72",
+  "ROM_page_size": 16384,
+  "ROM_probe_offsets": [
+    1,
+    16385
+  ],
+  "profiles": [
+    {
+      "prepared_7ffd": 16,
+      "invocation": 1,
+      "ROM_page": 1,
+      "actual_probe": 175,
+      "saved_cursor": 39331,
+      "key_start": 39088,
+      "key_bytes": "394b0600",
+      "instructions": 28,
+      "exact_ROM_and_key_read_sequence_checked": true,
+      "exact_write_sequence_checked": true,
+      "all_eight_RAM_banks_compared": true,
+      "full_ROM_image_unchanged": true
+    },
+    {
+      "prepared_7ffd": 16,
+      "invocation": 2,
+      "ROM_page": 1,
+      "actual_probe": 175,
+      "saved_cursor": 39331,
+      "key_start": 39088,
+      "key_bytes": "394b0600",
+      "instructions": 28,
+      "exact_ROM_and_key_read_sequence_checked": true,
+      "exact_write_sequence_checked": true,
+      "all_eight_RAM_banks_compared": true,
+      "full_ROM_image_unchanged": true
+    },
+    {
+      "prepared_7ffd": 0,
+      "invocation": 1,
+      "ROM_page": 0,
+      "actual_probe": 1,
+      "saved_cursor": 39332,
+      "key_start": 39092,
+      "key_bytes": "00000000",
+      "instructions": 27,
+      "exact_ROM_and_key_read_sequence_checked": true,
+      "exact_write_sequence_checked": true,
+      "all_eight_RAM_banks_compared": true,
+      "full_ROM_image_unchanged": true
+    },
+    {
+      "prepared_7ffd": 0,
+      "invocation": 2,
+      "ROM_page": 0,
+      "actual_probe": 1,
+      "saved_cursor": 39333,
+      "key_start": 39096,
+      "key_bytes": "00000000",
+      "instructions": 27,
+      "exact_ROM_and_key_read_sequence_checked": true,
+      "exact_write_sequence_checked": true,
+      "all_eight_RAM_banks_compared": true,
+      "full_ROM_image_unchanged": true
+    }
+  ],
+  "full_ROM_pages_used_without_probe_patch": true,
+  "cursor_and_memory_retained_between_two_calls": true,
+  "page_selection_is_prepared_fixture": true,
+  "native_game_page_selection_at_callback_proved": false,
+  "local_ROM_probe_profiles_stop_before_common_centering_tail": 32020,
+  "local_ROM_probe_profiles_full_map_drawing_executed": false,
+  "local_ROM_probe_profiles_IRQ_executed": false,
+  "ROM_instructions_executed": false,
+  "CPU_execution": true,
+  "intended_unknown_word_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "module_port_inventory": {
+    "original_instructions_checked": 50957,
+    "station_constant_selector_calls": [
+      {
+        "pc": 25516,
+        "target": 25503,
+        "value": 19
+      },
+      {
+        "pc": 25534,
+        "target": 25503,
+        "value": 16
+      },
+      {
+        "pc": 26543,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26558,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26656,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26671,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26703,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26714,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26720,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26731,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26780,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26824,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26882,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26892,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26964,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26975,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 26981,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 26992,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 27071,
+        "target": 25494,
+        "value": 23
+      },
+      {
+        "pc": 27079,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 27089,
+        "target": 25494,
+        "value": 23
+      },
+      {
+        "pc": 27097,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 27186,
+        "target": 25494,
+        "value": 23
+      },
+      {
+        "pc": 27195,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 27246,
+        "target": 25494,
+        "value": 23
+      },
+      {
+        "pc": 27254,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 27919,
+        "target": 25503,
+        "value": 17
+      },
+      {
+        "pc": 27939,
+        "target": 25503,
+        "value": 16
+      },
+      {
+        "pc": 28017,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 28061,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 28533,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 28546,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 28637,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 28645,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 28745,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 28753,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 29176,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 29184,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 29631,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 29639,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30409,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30420,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30454,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30469,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30499,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30523,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30572,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30673,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30685,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30700,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30730,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30754,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30827,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30836,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 30896,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 30905,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31029,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 31038,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31104,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 31139,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31182,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 31193,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31218,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 31226,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31271,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 31280,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31335,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 31344,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31592,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 31601,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31687,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 31696,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 31820,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 31828,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 32022,
+        "target": 25503,
+        "value": 17
+      },
+      {
+        "pc": 32030,
+        "target": 25503,
+        "value": 16
+      },
+      {
+        "pc": 32059,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 32068,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 32326,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 32335,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 39537,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 39550,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 39590,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 39603,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 39686,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 39799,
+        "target": 25494,
+        "value": 19
+      },
+      {
+        "pc": 40231,
+        "target": 25494,
+        "value": 19
+      },
+      {
+        "pc": 40336,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 41438,
+        "target": 25503,
+        "value": 23
+      },
+      {
+        "pc": 41454,
+        "target": 25503,
+        "value": 16
+      },
+      {
+        "pc": 41545,
+        "target": 25503,
+        "value": 23
+      },
+      {
+        "pc": 41561,
+        "target": 25503,
+        "value": 24
+      },
+      {
+        "pc": 41733,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 41741,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 42097,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 42107,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 42118,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 42129,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 42139,
+        "target": 25503,
+        "value": 16
+      },
+      {
+        "pc": 42153,
+        "target": 25503,
+        "value": 23
+      },
+      {
+        "pc": 42688,
+        "target": 25503,
+        "value": 24
+      },
+      {
+        "pc": 43118,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 43127,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 43551,
+        "target": 25494,
+        "value": 20
+      },
+      {
+        "pc": 43567,
+        "target": 25494,
+        "value": 22
+      },
+      {
+        "pc": 43716,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 43724,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 43810,
+        "target": 25503,
+        "value": 22
+      },
+      {
+        "pc": 43823,
+        "target": 25494,
+        "value": 16
+      },
+      {
+        "pc": 44094,
+        "target": 25494,
+        "value": 17
+      },
+      {
+        "pc": 44141,
+        "target": 25494,
+        "value": 16
+      }
+    ],
+    "station_restore_saved_AF_call_sites": [
+      39863
+    ],
+    "Station_direct_OUT_ports": [
+      {
+        "pc": 25510,
+        "port": 32765
+      },
+      {
+        "pc": 32361,
+        "port": 32765
+      },
+      {
+        "pc": 39731,
+        "port": 65533
+      },
+      {
+        "pc": 39741,
+        "port": 49149
+      },
+      {
+        "pc": 39746,
+        "port": 65533
+      },
+      {
+        "pc": 39751,
+        "port": 49149
+      },
+      {
+        "pc": 39757,
+        "port": 65533
+      },
+      {
+        "pc": 39762,
+        "port": 49149
+      },
+      {
+        "pc": 39768,
+        "port": 65533
+      },
+      {
+        "pc": 39773,
+        "port": 49149
+      },
+      {
+        "pc": 39789,
+        "port": 65533
+      },
+      {
+        "pc": 39795,
+        "port": 49149
+      }
+    ],
+    "Station_memory_OUT_data_sources": [
+      {
+        "pc": 25510,
+        "source": "A входа SelectMemoryPage"
+      },
+      {
+        "pc": 32361,
+        "constant": 31
+      }
+    ],
+    "all_Station_registered_own_OUT_sites_classified": true,
+    "modules_without_own_OUT": [
+      "Map",
+      "Text",
+      "D3D"
+    ],
+    "Controls_OUT_values_with_bit4": [
+      {
+        "pc": 16400,
+        "value": 31
+      },
+      {
+        "pc": 16404,
+        "value": 24
+      },
+      {
+        "pc": 16901,
+        "value": 24
+      },
+      {
+        "pc": 24119,
+        "value": 17
+      },
+      {
+        "pc": 56041,
+        "value": 22
+      },
+      {
+        "pc": 56058,
+        "value": 17
+      },
+      {
+        "pc": 56111,
+        "value": 22
+      },
+      {
+        "pc": 56128,
+        "value": 16
+      },
+      {
+        "pc": 56137,
+        "value": 17
+      }
+    ],
+    "Controls_AY_OUT_ports": [
+      {
+        "pc": 24129,
+        "port": 65533
+      },
+      {
+        "pc": 24135,
+        "port": 49149
+      }
+    ],
+    "Music_OUT_ports": [
+      {
+        "pc": 56195,
+        "port": 65533
+      },
+      {
+        "pc": 56199,
+        "port": 49149
+      },
+      {
+        "pc": 58137,
+        "port": 65533
+      },
+      {
+        "pc": 58140,
+        "port": 48893
+      },
+      {
+        "pc": 58143,
+        "port": 65533
+      },
+      {
+        "pc": 58146,
+        "port": 48893
+      },
+      {
+        "pc": 58149,
+        "port": 65533
+      },
+      {
+        "pc": 58152,
+        "port": 48893
+      },
+      {
+        "pc": 58155,
+        "port": 65533
+      },
+      {
+        "pc": 58158,
+        "port": 48893
+      },
+      {
+        "pc": 58161,
+        "port": 65533
+      },
+      {
+        "pc": 58164,
+        "port": 48893
+      },
+      {
+        "pc": 58167,
+        "port": 65533
+      },
+      {
+        "pc": 58170,
+        "port": 48893
+      },
+      {
+        "pc": 58173,
+        "port": 65533
+      },
+      {
+        "pc": 58182,
+        "port": 49149
+      },
+      {
+        "pc": 58186,
+        "port": 65533
+      },
+      {
+        "pc": 58191,
+        "port": 49149
+      },
+      {
+        "pc": 58195,
+        "port": 65533
+      },
+      {
+        "pc": 58198,
+        "port": 48893
+      },
+      {
+        "pc": 58201,
+        "port": 65533
+      },
+      {
+        "pc": 58204,
+        "port": 48893
+      },
+      {
+        "pc": 58207,
+        "port": 65533
+      },
+      {
+        "pc": 58210,
+        "port": 48893
+      },
+      {
+        "pc": 58213,
+        "port": 65533
+      },
+      {
+        "pc": 58216,
+        "port": 48893
+      },
+      {
+        "pc": 58219,
+        "port": 65533
+      },
+      {
+        "pc": 58222,
+        "port": 48893
+      },
+      {
+        "pc": 58229,
+        "port": 65533
+      },
+      {
+        "pc": 58232,
+        "port": 49149
+      }
+    ],
+    "port_operand_instructions_assumed_unmodified": true,
+    "entry_through_literal_setup_assumed": true,
+    "arbitrary_mid_sequence_entries_excluded": false,
+    "ROM_internal_OUT_instructions_checked": false,
+    "all_indirect_and_generated_IO_exhausted": false,
+    "full_station_ROM1_invariant_proved": false,
+    "hardware_paging_lock_or_aliasing_modeled": false
+  },
+  "boot_ROM_handoff": {
+    "passed": true,
+    "cases": 512,
+    "original_shadow_in_STATIONF": 1,
+    "entry": 17054,
+    "stop_at_MainLoop": 39513,
+    "initial_hardware_pages": [
+      0,
+      16
+    ],
+    "all_256_prior_shadow_bytes": true,
+    "all_outputs_equal": [
+      [
+        32765,
+        16
+      ]
+    ],
+    "final_hardware_page_and_shadow": 16,
+    "final_ROM_probe": 175,
+    "final_IFF": 1,
+    "final_IM": 2,
+    "external_SP_preserved": true,
+    "low_bootstrap_instructions_copied_from_original_physical_offsets": true,
+    "loader_prefix_and_DOS_calls_executed": false,
+    "IRQ_accepted": false,
+    "subsequent_MainLoop_or_contract_callback_executed": false,
+    "hardware_paging_lock_modeled": false,
+    "unlocked_paging_assumed": true
+  },
+  "contract_install_and_close": {
+    "passed": true,
+    "profiles": [
+      {
+        "initial_page": 0,
+        "final_page": 0,
+        "install_instructions": 226,
+        "close_instructions": 250,
+        "callback_entries": 1,
+        "ROM_probes": [
+          1,
+          1
+        ],
+        "key_read_addresses": [
+          39092,
+          39093,
+          39094,
+          39095
+        ],
+        "OUT_count": 0,
+        "callback_AF_on_entry": 68,
+        "SP_before_common_centering": 32760,
+        "callback_cleanup_after_return_not_yet_executed": true,
+        "first_common_tail_page_selection": {
+          "stop_before_map_call": 32025,
+          "instructions": 8,
+          "outputs": [
+            [
+              32765,
+              17
+            ]
+          ],
+          "final_page": 17,
+          "final_ROM_probe": 175,
+          "callback_stack_preserved": true,
+          "map_call_executed": false
+        }
+      },
+      {
+        "initial_page": 16,
+        "final_page": 16,
+        "install_instructions": 226,
+        "close_instructions": 251,
+        "callback_entries": 1,
+        "ROM_probes": [
+          175,
+          175
+        ],
+        "key_read_addresses": [
+          39088,
+          39089,
+          39090,
+          39091
+        ],
+        "OUT_count": 0,
+        "callback_AF_on_entry": 68,
+        "SP_before_common_centering": 32760,
+        "callback_cleanup_after_return_not_yet_executed": true,
+        "first_common_tail_page_selection": {
+          "stop_before_map_call": 32025,
+          "instructions": 8,
+          "outputs": [
+            [
+              32765,
+              17
+            ]
+          ],
+          "final_page": 17,
+          "final_ROM_probe": 175,
+          "callback_stack_preserved": true,
+          "map_call_executed": false
+        }
+      }
+    ],
+    "source_button_index": 18,
+    "real_installer_entry": 31932,
+    "real_close_entry": 40567,
+    "real_callback": 31942,
+    "stop_before_common_centering": 32020,
+    "renderer_wrapper": 31992,
+    "additional_stop_after_first_common_page_selection": 32025,
+    "draw_list_fixture_address": 57344,
+    "active_index_and_list_prepared": true,
+    "item_flags_fixture": 17,
+    "graphics_suppressed_by_flag_bit4": true,
+    "installer_input_selector": 128,
+    "actual_mouse_or_event_dispatch_executed": false,
+    "full_callback_return_or_cleanup_executed": false,
+    "full_game_frame_executed": false,
+    "input_page_is_prepared": true,
+    "unchanged_nonmutable_instruction_bytes_checked": true,
+    "all_eight_RAM_banks_independently_compared": false,
+    "IRQ_executed": false
+  },
+  "complete_contract_close": {
+    "passed": true,
+    "cases": 16,
+    "profiles": [
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 0,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 0,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 5,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 5,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 0,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 0,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 5,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 5,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 2,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": true,
+        "station_Frame_stack_preserved": false,
+        "release_frame_instructions": null
+      }
+    ],
+    "real_IM2_count": 40,
+    "full_callback_and_close_return_executed": true,
+    "original_map_redraw_executed": true,
+    "independent_center_coordinates": true,
+    "independent_whole_bitmap": false,
+    "prepared_active_item_and_list": true,
+    "mouse_and_event_dispatch_executed": false,
+    "mouse_device_poll_in_ISR_executed": false,
+    "interface_event_dispatch_executed": false,
+    "full_pointer_hit_test_and_press_sequence_executed": false,
+    "station_release_frame_executed": false,
+    "current_input_from_original_pollers_and_merge": false,
+    "prepared_previous_action": null,
+    "prepared_EventEnabled": null,
+    "stop_at_next_Frame": null,
+    "arbitrary_asynchronous_IRQ_timing_modeled": false,
+    "first_alternative_key_is_fixture_in_nonzero_cases": true,
+    "full_unknown_word_writer_graph_proved": false,
+    "input_page_is_fixture": true,
+    "IRQ_only_at_HALT": true,
+    "music_disabled": true,
+    "ROM_instructions_executed": false,
+    "native_execution": false,
+    "assembly_executed": false
+  },
+  "station_release_frame": {
+    "passed": true,
+    "cases": 16,
+    "profiles": [
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 0,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50129
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 0,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50248
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 5,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50121
+      },
+      {
+        "initial_page": 0,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 5,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50360
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 0,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 125859
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 0,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 132062
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "00000000",
+        "Variant": 5,
+        "independent_map_origin": [
+          0,
+          0
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 126011
+      },
+      {
+        "initial_page": 0,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "384bf34a",
+        "Variant": 5,
+        "independent_map_origin": [
+          14539,
+          19238
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 133806
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50465
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50465
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50577
+      },
+      {
+        "initial_page": 16,
+        "information_panel": false,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 3,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 50577
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 132784
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": false,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 0,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 132784
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "00000000",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 135745
+      },
+      {
+        "initial_page": 16,
+        "information_panel": true,
+        "stored_key_match": true,
+        "prepared_alternative_key": "384bf34a",
+        "actual_selected_key": "394b0600",
+        "Variant": 5,
+        "independent_map_origin": [
+          14558,
+          19164
+        ],
+        "actual_IM2_at_HALT": 4,
+        "final_page": 16,
+        "active_cleared": true,
+        "callback_cleared": true,
+        "close_return_and_HL_DE_preserved": true,
+        "external_return_executed": false,
+        "station_Frame_stack_preserved": true,
+        "release_frame_instructions": 135745
+      }
+    ],
+    "real_IM2_count": 56,
+    "full_callback_and_close_return_executed": true,
+    "original_map_redraw_executed": true,
+    "independent_center_coordinates": true,
+    "independent_whole_bitmap": false,
+    "prepared_active_item_and_list": true,
+    "mouse_and_event_dispatch_executed": false,
+    "mouse_device_poll_in_ISR_executed": true,
+    "interface_event_dispatch_executed": false,
+    "full_pointer_hit_test_and_press_sequence_executed": false,
+    "station_release_frame_executed": true,
+    "current_input_from_original_pollers_and_merge": true,
+    "prepared_previous_action": 1,
+    "prepared_EventEnabled": 1,
+    "stop_at_next_Frame": 39553,
+    "arbitrary_asynchronous_IRQ_timing_modeled": false,
+    "first_alternative_key_is_fixture_in_nonzero_cases": true,
+    "full_unknown_word_writer_graph_proved": false,
+    "input_page_is_fixture": true,
+    "IRQ_only_at_HALT": true,
+    "music_disabled": true,
+    "ROM_instructions_executed": false,
+    "native_execution": false,
+    "assembly_executed": false
+  },
+  "full_map_drawing_executed": true,
+  "IRQ_executed": true,
+  "IRQ_scope": "только IM2 в HALT сценариев complete_contract_close и station_release_frame"
+}

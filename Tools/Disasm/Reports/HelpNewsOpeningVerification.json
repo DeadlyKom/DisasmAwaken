@@ -1,5 +1,12 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_help_news": [
+    4,
+    2
+  ],
+  "all_initial_R": true,
+  "whole_helper_R_not_checked": true,
   "cases_by_path": {
     "help_two_panels": 4096,
     "news_one_panel": 4096

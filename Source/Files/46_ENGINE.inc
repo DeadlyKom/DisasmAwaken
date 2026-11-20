@@ -114,11 +114,11 @@
                 ent
                 assert $ == #027B
                 disp #427B
-                include "../ArchiveEngine/ApplyFighterAction.asm"        ; (0) жёсткий порядок, последовательное исполнение
+                include "../ArchiveEngine/ApplyFighterAction.asm"               ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #0309
                 disp #4309
-                include "../ArchiveEngine/ApplyFighterStep.asm"          ; (1) жёсткий порядок, последовательное исполнение
+                include "../ArchiveEngine/ApplyFighterStep.asm"                 ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #03BD
                 disp #43BD

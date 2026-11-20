@@ -2,7 +2,7 @@
 TAG='ActionTractorCollect'
 TITLE='прицельный запрос и сбор захваченного объекта'
 CASES=264679
-FUNCTIONS={0x7317:('RequestAimOrCollectTarget','Запрос прицельных линий либо притягивание и сбор захваченного объекта по режиму силового луча')}
+FUNCTIONS={0x7317:('RequestAimOrCollectTarget','Команда "Лазер", запрос прицельных линий либо притягивание и сбор захваченного объекта по режиму силового луча')}
 ENDS={0x7317:0x741D}
 KEYS={0x7317:0x06}
 LOCAL={0x7334:'DropTarget',0x733A:'PullTarget',0x7355:'CheckFirst',0x735C:'StepFirst',0x7364:'AddFirst',0x7366:'StoreFirst',

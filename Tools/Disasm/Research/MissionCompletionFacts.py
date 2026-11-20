@@ -1,5 +1,5 @@
 """Рисователь 32 и завершение миссии, доказанные условия и последовательность побочных эффектов."""
-FUNCTIONS={0xAA85:('DrawItem32','Вывод условий миссии и однократное завершение с наградой при достижении цели')}
+FUNCTIONS={0xAA85:('DrawMissionConditions','Вывод условий миссии и однократное завершение с наградой при достижении цели')}
 DOCUMENTS={('Station',0xAA85):('MissionCompletion','выдача награды внутри рисователя и ограничение рекурсивной перерисовки')}
 LABELS={('Station',0xAABB):'ActiveMission',('Station',0xAB16):'RemoveLoad',('Station',0xAB57):'RewardOverflow',('Station',0xAB60):'PrintReminder'}
 CONTRACTS={('Station',0xAA85):(
@@ -7,13 +7,13 @@ CONTRACTS={('Station',0xAA85):(
   'действует договор DrawCaptionItem с видимой геометрией, готовыми таблицами и свободной индексной парой',
   'загружены исходные KARTA в банк 1 и LANG в банк 6, станционный код в банке 0',
   'MissionOffer, SignatureInput, MissionState, OwnedCargoRows.Row00 и PlayerSaveHeader.Entry доступны для чтения и записи',
-  'при завершении дополнительно действуют договоры DrawItem00, GenerateMissionOffer, DrawItem31 и ScreenUpdate',
+  'при завершении дополнительно действуют договоры DrawPlayerStatus, GenerateMissionOffer, DrawMissionOfferName и ScreenUpdate',
   'генератор должен достигать ROM-байта с ненулевым тоннажем, пробуждение HALT сохраняет контекст',
   'стек вне экранов и банкового окна, прерывания не нарушают страницу и промежуточное состояние'],
- ['HL, DE, BC и AF при завершении соответствуют последнему DrawItem00, конечный EndScreenUpdate заменяет A на #10 и сохраняет F',
+ ['HL, DE, BC и AF при завершении соответствуют последнему DrawPlayerStatus, конечный EndScreenUpdate заменяет A на #10 и сохраняет F',
   "без активной миссии HL', DE', BC' сохранены, AF' по DrawCaptionItem",
   "активная миссия изменяет HL', DE', BC' через BuildSystemName, при завершении также через LANG и генератор",
-  "окончательные альтернативные пары на завершении задаются вложенным DrawItem31 и AF' последующими рисователями",
+  "окончательные альтернативные пары на завершении задаются вложенным DrawMissionOfferName и AF' последующими рисователями",
   'IX сохраняется без завершения, при завершении содержит позицию после команды FinishScript исходного LANG',
   'IY, I и IFF сохранены при договоре пробуждения, SP обычного возврата равен входному SP+2',
   'при активном коде регистрирует рамку, выводит требование и награду, затем выбирает ветвь по целому ActiveCode',
@@ -28,7 +28,7 @@ CONTRACTS={('Station',0xAA85):(
   'при Opcode32=C9 обычные пары, I, IM, IFF и память сохранены, R получает один M1 с сохранением бита 7, SP после RET входному+2'],
  ["HL, DE, BC, AF, HL', DE', BC', AF', R, IX только при завершении",
   'побочные записи DrawCaptionItem, PrintText и BuildSystemName, включая регистрацию, окно, курсор, bitmap, изменяемые операнды и временный CPU-стек',
-  'при завершении Money, Row00.QuantityAndMark, MissionState.ActiveCode и CompletionCode, UsedTonnage и побочные записи LANG, GenerateMissionOffer, DrawItem00, DrawItem31 и ScreenUpdate'],
+  'при завершении Money, Row00.QuantityAndMark, MissionState.ActiveCode и CompletionCode, UsedTonnage и побочные записи LANG, GenerateMissionOffer, DrawPlayerStatus, DrawMissionOfferName и ScreenUpdate'],
  ['это игровая операция внутри рисователя, повторный вызов может завершать миссию при изменившихся условиях',
   'Carry перед ADC очищен успешным CP количества, перенос от сравнения ключа туда не доходит',
   'FDE8 применяется только при переполнении, суммы FDE9..FFFF без переноса сохраняются',
@@ -63,7 +63,7 @@ COMMENTS={
  0xAB2D:(['возврат станции, обновление статуса и замена предложения настоящим генератором'],None),
  0xAB38:(['вывод исходного сообщения о полученной награде'],None),
  0xAB3E:(['установка защиты завершения и снятие активности перед вложенной перерисовкой'],None),
- 0xAB47:(['обновление цели, условий и статуса под снимком экрана, вложенный DrawItem32 уже видит ActiveCode=0'],None),
+ 0xAB47:(['обновление цели, условий и статуса под снимком экрана, вложенный DrawMissionConditions уже видит ActiveCode=0'],None),
  0xAB57:(['замена только переполнившейся денежной суммы исходным числом 65000'],None),
  0xAB60:(['выбор исходного напоминания при невыполненных условиях завершения'],None)}
 

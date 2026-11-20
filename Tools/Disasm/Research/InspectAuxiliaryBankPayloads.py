@@ -3,6 +3,7 @@ from collections import Counter
 import hashlib,json,math,os,tempfile
 from BankArchiveRouteCopies import TABLES as route_tables, parse as parse_route, validate_sources as validate_routes
 from CheckIntro import ROOT
+from BankUnusedGaps import FORMAT as UNUSED_GAP_FORMAT
 
 
 def main():
@@ -22,7 +23,10 @@ def main():
     if route_bytes:
         validate_routes(payloads)
     graphic_bytes=sum(r['length'] for r in source_map if r['slot'] in range(33,39) and r['kind']=='typed_data')-route_bytes
-    unknown_gap_bytes=98304-graphic_bytes-route_bytes
+    opaque_resource_bytes=sum(r['length'] for r in source_map if r['slot'] in range(33,39) and r['kind']=='binary_resource')
+    unused_gap_bytes=sum(r['length'] for r in source_map if r['slot'] in range(33,39) and r.get('format')==UNUSED_GAP_FORMAT)
+    unknown_gap_bytes=sum(r['length'] for r in source_map if r['slot'] in range(33,39) and r['kind']=='unclassified')
+    assert graphic_bytes+route_bytes+opaque_resource_bytes+unknown_gap_bytes==98304
     if graphic_bytes:
         from BankScreenStrips import verify_published
         verify_published(payloads,source_map)
@@ -53,7 +57,8 @@ def main():
         assert data[:2]!=b'HR'
     result=dict(passed=True,method='original_disk_catalog_payload_and_source_resource_comparison',
         physical_bytes_checked=98304,records=results,graphic_source_bytes_verified=graphic_bytes,
-        route_copy_bytes_verified=route_bytes,unknown_gap_bytes=unknown_gap_bytes,
+        route_copy_bytes_verified=route_bytes,opaque_resource_bytes_verified=opaque_resource_bytes,
+        unused_gap_bytes=unused_gap_bytes,unknown_gap_bytes=unknown_gap_bytes,
         preview_hypotheses=['raw_bit_rows_256x512','first_6912_bytes_as_ULA','raw_gray_bytes_128x128'],
         previews_establish_format=False,compression_excluded=False,unreferenced_status_proved=False,
         runtime_bank_numbers_proved=False,game_loader_proved=False,source_map_changed=False,

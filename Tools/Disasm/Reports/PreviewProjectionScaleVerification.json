@@ -85,5 +85,13 @@
   "perspective_not_executed": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values": true,
+  "every_original_instruction_and_R_step_checked": true,
+  "M1_per_call": 9,
+  "commands_per_call": 8,
+  "all_registers_except_time_checked": true,
+  "full_logical_RAM_compared": true,
+  "CPU_stack_word_unchanged": true,
+  "IRQ_and_NMI_not_executed": true
 }

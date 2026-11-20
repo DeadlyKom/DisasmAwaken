@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "source_script_sha256": "0b6219a87b205abdff26990d15ef2ae88310f5b5132de84855f3187f3f579e1c",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "candidate_sha256": "2bce9b1fc4e0819226d98ac49ef10332a5472275b0f03e3673b50b7f8de6197c",
+  "original_support_instructions_checked": 185,
+  "initial_phase_orbit": [
+    146,
+    73,
+    164,
+    82,
+    41,
+    148,
+    74,
+    37
+  ],
+  "cached_native_transition_cases": 36612,
+  "native_procedure_calls": 79344,
+  "profiles": [
+    {
+      "channel": "Y",
+      "state_counts_after_required_angles": [
+        2936,
+        1784,
+        645,
+        5,
+        5,
+        8,
+        21,
+        8,
+        13,
+        8,
+        11,
+        3,
+        6,
+        7,
+        18,
+        8,
+        11,
+        3,
+        6,
+        8,
+        8,
+        0
+      ],
+      "first_impossible_rotation": 23
+    },
+    {
+      "channel": "X",
+      "state_counts_after_required_angles": [
+        11,
+        24,
+        8,
+        11,
+        3,
+        3,
+        0
+      ],
+      "first_impossible_rotation": 8
+    },
+    {
+      "channel": "Turn",
+      "state_counts_after_required_angles": [
+        752,
+        757,
+        8,
+        11,
+        11,
+        0
+      ],
+      "first_impossible_rotation": 7
+    }
+  ],
+  "starting_control_values_admitted_without_proving_origin": true,
+  "all_initial_counter_pairs_covered_by_overwrite_factorization": true,
+  "choices": [
+    "none",
+    "negative",
+    "positive",
+    "negative_then_positive"
+  ],
+  "Next_request_bytes_zero_and_original_parameters_required": true,
+  "one_control_update_between_successive_required_angles": true,
+  "arbitrary_number_of_updates_between_required_angles_exhausted": false,
+  "input_ports_and_other_handlers_executed": false,
+  "full_game_path_or_global_counter_unreachability_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

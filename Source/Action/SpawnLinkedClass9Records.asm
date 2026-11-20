@@ -110,7 +110,7 @@ StoreModel:     LD (IY + @FActionRecord.ModelOffset), C
                 LD (IY + @FActionRecord.SavedStateCode), @ActionChildSpawnConst.SavedState
                 LD (IY + @FActionRecord.LinkFlags), #00
                 LD (IY + @FActionRecord.ClassCode), @ActionChildSpawnConst.ChildClass
-                LD (IY + @FActionRecord.MissileRepeatDelay), #00
+                LD (IY + @FActionRecord.MissileDelay), #00
                 ; Копирование связи родителя, этот байт отличается от индекса родителя в ProximityIndex.
                 LD A, (IX + @FActionRecord.LinkedIndex)
                 LD (IY + @FActionRecord.LinkedIndex), A

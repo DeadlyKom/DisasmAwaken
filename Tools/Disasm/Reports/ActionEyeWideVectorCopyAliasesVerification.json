@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "actual_LDI_prefix_profiles": 255,
+  "declared_wide_vector_rows": 6,
+  "hypothetical_byte_counter_range": [
+    0,
+    255
+  ],
+  "source_base": 39719,
+  "source_stride": 12,
+  "copied_offsets": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+  ],
+  "prefix_entry": 27647,
+  "stop_before_transform": 27673,
+  "copied_destination_range": [
+    39710,
+    39718
+  ],
+  "conditional_reading_rows": [
+    {
+      "row_index": 9,
+      "source": 39827,
+      "minimum_caller_count": 10,
+      "addresses": [
+        39832,
+        39833,
+        39835,
+        39836,
+        39837
+      ],
+      "access_count": 5
+    },
+    {
+      "row_index": 10,
+      "source": 39839,
+      "minimum_caller_count": 11,
+      "addresses": [
+        39839,
+        39840
+      ],
+      "access_count": 2
+    }
+  ],
+  "EYE_STP_writes_observed": 0,
+  "CPU_execution": true,
+  "caller_loop_executed": false,
+  "counts_10_and_11_game_reachability_proved": false,
+  "field_roles_established": false,
+  "global_unusedness_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

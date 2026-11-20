@@ -1274,6 +1274,165 @@
     "indirect_transfers_and_external_return_consumers_excluded": false,
     "global_Mode_unusedness_proved": false
   },
+  "half_AF_stack_routes": {
+    "passed": true,
+    "range": [
+      54835,
+      55643
+    ],
+    "all_POP_AF_sites": [
+      54857,
+      54965,
+      55058,
+      55124,
+      55232,
+      55306,
+      55372,
+      55472,
+      55548,
+      55609,
+      55614,
+      55636,
+      55641
+    ],
+    "early_SavedAF_exits": [
+      [
+        54857,
+        54858
+      ],
+      [
+        55124,
+        55125
+      ],
+      [
+        55372,
+        55373
+      ]
+    ],
+    "restored_SP_SavedAF_exits": [
+      [
+        54961,
+        54965,
+        54966
+      ],
+      [
+        55228,
+        55232,
+        55233
+      ],
+      [
+        55468,
+        55472,
+        55473
+      ],
+      [
+        55610,
+        55614,
+        55615
+      ],
+      [
+        55637,
+        55641,
+        55642
+      ]
+    ],
+    "SavedSP_writer_sites": [
+      54859,
+      55126,
+      55374
+    ],
+    "continued_SP_restore_routes": [
+      [
+        55079,
+        55082,
+        55083,
+        55087
+      ],
+      [
+        55327,
+        55330,
+        55331,
+        55335
+      ],
+      [
+        55569,
+        55572,
+        55573,
+        55577
+      ]
+    ],
+    "continuation_Z_depends_on_Direction_not_SavedAF": true,
+    "raster_pattern_AF_loads": [
+      [
+        55053,
+        55054,
+        55056,
+        55057,
+        55058,
+        55059,
+        55060
+      ],
+      [
+        55301,
+        55302,
+        55304,
+        55305,
+        55306,
+        55307,
+        55308
+      ],
+      [
+        55543,
+        55544,
+        55546,
+        55547,
+        55548,
+        55549,
+        55550
+      ]
+    ],
+    "pattern_A_and_F_both_equal_IXL": true,
+    "discarded_CALL_return_loads": [
+      [
+        55609,
+        55610,
+        55614,
+        55615
+      ],
+      [
+        55636,
+        55637,
+        55641,
+        55642
+      ]
+    ],
+    "all_eight_SavedAF_exits_immediately_RET": true,
+    "caller_frame_contract_and_nonoverlap_required": true,
+    "frame_fields": [
+      {
+        "name": "Temporary0",
+        "offset": 0,
+        "bytes": 2
+      },
+      {
+        "name": "Temporary1",
+        "offset": 2,
+        "bytes": 2
+      },
+      {
+        "name": "SavedAF",
+        "offset": 4,
+        "bytes": 2
+      },
+      {
+        "name": "CallerReturn",
+        "offset": 6,
+        "bytes": 2
+      }
+    ],
+    "arbitrary_external_flag_consumers_excluded": false,
+    "whole_circle_independence_proved": false
+  },
   "no_conditional_branch_or_memory_write_before_dependency_kill": true,
   "all_prefix_opcodes_checked_against_original": true,
   "independent_other_inputs_required": true,

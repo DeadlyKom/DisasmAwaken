@@ -122,4 +122,272 @@ def main():
  print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
+def check_original_market_scans():
+ """Границы исходных пропусков CR и первой закрывающей скобки.
+
+ Документация: ../../../Docs/ScriptControl.md#пропуски-в-исходном-marketscript
+ """
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
+ entry=next(row for row in manifest['entries'] if row['slot']==5)
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ source=(ROOT/(entry['path']+'.sectors.bin')).read_bytes()
+ assert source==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+ start=0xCA8F
+ terminal=0xC000+source.index(0,0xA8F)
+ assert terminal==0xCF17 and source[terminal-0xC001]==13
+ class ReadMemory(Memory):
+  def __getitem__(self,address):
+   value=super().__getitem__(address)
+   if self.recording and isinstance(address,int) and start<=address<0xD000:
+    self.source_reads.append(address)
+   return value
+ memory=ReadMemory(65536)
+ memory[0xC000:0xC000+len(source)]=source
+ memory.source_reads=[]
+ cpu=Simulator(memory)
+ def prepare(cursor,flag=1):
+  memory.recording=False
+  memory.source_reads=[]
+  memory[0x7FFE:0x8000]=bytes([255,63])
+  memory[0xC01C:0xC01E]=bytes([254,127])
+  memory[0xC028]=flag
+  cpu.registers[:]=get_registers({'SP':0x7FF0,'IX':cursor,'IY':0x5C3A},None,False)
+ def execute(pc):
+  cpu.registers[PC]=pc
+  memory.recording=True
+  for _ in range(10000):
+   if cpu.registers[PC]==0x3FFF:break
+   cpu.run()
+  else:raise AssertionError(('scan_limit',hex(pc),hex(cpu.registers[PC])))
+  memory.recording=False
+  assert cpu.registers[SP]==0x8000
+  assert all(start<=address<=terminal for address in memory.source_reads)
+ line_cases=[]
+ # Проверка пропуска строки с любой позиции неизменённого потока до NUL.
+ for cursor in range(start,terminal):
+  prepare(cursor)
+  execute(0xC01B)
+  expected=0xC000+source.index(13,cursor-0xC000)+1
+  assert cpu.registers[8]*256+cpu.registers[9]==expected<=terminal
+  assert memory.source_reads==list(range(cursor,expected))
+  line_cases.append(dict(cursor=cursor,after_CR=expected,read_bytes=len(memory.source_reads)))
+ condition_cases=[]
+ # Проверка всех исходных двоеточий и обратных условий, включая консервативные внутренние позиции.
+ for offset,byte in enumerate(source[0xA8F:terminal-0xC000]):
+  if byte not in (58,64):continue
+  cursor=start+offset+1
+  if cursor==terminal:continue
+  prepare(cursor)
+  execute(0xC061)
+  pointer=cursor
+  if source[pointer-0xC000]==123 or (source[pointer-0xC000]==13 and source[pointer+1-0xC000]==123):
+   pointer=0xC000+source.index(125,pointer-0xC000+1)
+  expected=0xC000+source.index(13,pointer-0xC000)+1
+  assert cpu.registers[8]*256+cpu.registers[9]==expected<=terminal
+  condition_cases.append(dict(token=chr(byte),cursor=cursor,after_scan=expected,
+                              minimum_read=min(memory.source_reads),maximum_read=max(memory.source_reads)))
+ # Проверка NUL до INC IX и положительный контроль наблюдения чтения секторного хвоста.
+ prepare(terminal,0)
+ execute(0xC00C)
+ assert cpu.registers[8]*256+cpu.registers[9]==terminal and memory.source_reads==[terminal]
+ prepare(terminal+1)
+ cpu.registers[PC]=0xC010
+ memory.recording=True
+ cpu.run()
+ memory.recording=False
+ assert memory.source_reads==[terminal+1]
+ assert bytes(memory[0xCA8F:0xD000])==source[0xA8F:0x1000]
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],source_start=start,
+             original_terminal=terminal,sector_suffix_start=terminal+1,
+             all_nonterminal_cursor_line_cases=len(line_cases),line_cases=line_cases,
+             condition_token_cases=len(condition_cases),condition_cases=condition_cases,
+             terminal_not_consumed=True,suffix_read_positive_control_passed=True,
+             original_script_and_suffix_unchanged=True,
+             scans_with_original_prefix_cursors_read_no_sector_suffix=True,
+             actual_command_boundary_reachability_proven=False,
+             arbitrary_command_handlers_proven=False,global_suffix_unusedness_proven=False,
+             irq_executed=False,native_execution=False,assembly_executed=False)
+ (ROOT/'Tools/Disasm/Reports/OriginalMarketScriptScanBoundsVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(dict(passed=True,line_cases=len(line_cases),condition_cases=len(condition_cases))))
+
+
+def inspect_original_IX_writers():
+ """Все писатели IX в LANG и ограниченный поиск заголовка от конца MarketScript.
+
+ Документация: ../../../Docs/ScriptControl.md#изменения-ix-и-поиск-заголовков-ресурсов
+ """
+ import re
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==5)
+ source=(ROOT/(entry['path']+'.sectors.bin')).read_bytes()
+ assert source==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+ maps=json.loads((ROOT/'Tools/Disasm/Reports/SourceMap.json').read_text('utf-8'))
+ writers=[]
+ for group in json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8')):
+  for row in group['instructions']:
+   if row['slot']!=5:continue
+   raw=bytes.fromhex(row['hex'])
+   assert source[row['offset']:row['offset']+len(raw)]==raw
+   if not re.match(r'(?:LD IX(?:H|L)?,|(?:INC|DEC) IX(?:H|L)?$|POP IX$|ADD IX,|EX \(SP\),IX)',row['operation']):continue
+   pc=row['address']
+   category=('initialize_cursor' if pc==0xC000 else 'header_cursor_load' if pc in (0xC123,0xC139,0xC14F)
+             else 'saved_cursor_restore' if row['operation']=='POP IX'
+             else 'decimal_rewind' if row['operation']=='DEC IX' else 'advance_cursor')
+   paths=[item['path'] for item in maps if item['slot']==5 and item['offset']<=row['offset']<item['offset']+item['length']]
+   assert len(paths)==1
+   writers.append(dict(pc=pc,operation=row['operation'],path=paths[0],category=category))
+ assert len(writers)==27
+ assert sum(row['category']=='header_cursor_load' for row in writers)==3
+ assert sum(row['category']=='saved_cursor_restore' for row in writers)==4
+ body=source[0xA8F:source.index(0,0xA8F)+1]
+ assert b'+t' not in body and b'-t' not in body
+ t_positions=[offset for offset,value in enumerate(body) if value==116]
+ assert len(t_positions)==2 and all(body[p-2:p]==b'K.' for p in t_positions)
+ class ResourceReadMemory(Memory):
+  def __getitem__(self,address):
+   value=super().__getitem__(address)
+   if self.recording and isinstance(address,int) and 0xCF18<=address<0xD000:
+    self.reads.append(dict(pc=self.cpu.registers[PC],address=address,value=value))
+   return value
+ memory=ResourceReadMemory(65536)
+ memory[0xC000:0xD000]=source
+ memory.reads=[]
+ cpu=Simulator(memory)
+ memory.cpu=cpu
+ cursor=0xC000+source.index(b'9',0xA8F)
+ profiles=[]
+ # Проверка нулевого режима и всего префикса исходного CPIR в ненулевом режиме.
+ for mode in (0,1):
+  memory[0x7FFE:0x8000]=bytes([255,63])
+  cpu.registers[:]=get_registers({'SP':0x7FFE,'IX':cursor,'^AF':mode<<8},None,False)
+  cpu.registers[PC]=0xC10E
+  memory.reads=[]
+  memory.recording=True
+  for steps in range(4096):
+   r=cpu.registers
+   if r[PC]==0x3FFF:break
+   if r[PC]==0xC11D and r[H]*256+r[L]==0xD000:break
+   cpu.run()
+  else:raise AssertionError(('resource_prefix_limit',mode,hex(cpu.registers[PC])))
+  memory.recording=False
+  if mode==0:
+   assert not memory.reads and cpu.registers[SP]==0x8000
+   assert cpu.registers[8]*256+cpu.registers[9]==cursor
+  else:
+   assert [row['address'] for row in memory.reads]==list(range(0xCF18,0xD000))
+   assert all(row['pc']==0xC11D and row['value']!=0x5F for row in memory.reads)
+   assert cpu.registers[B]*256+cpu.registers[C]==0xFF18
+   assert cpu.registers[PC]==0xC11D and cpu.registers[SP]==0x7FFC
+   assert cpu.registers[8]*256+cpu.registers[9]==cursor+1
+  profiles.append(dict(mode=mode,source_reads=memory.reads,stop_PC=cpu.registers[PC],steps=steps))
+ assert bytes(memory[0xCA8F:0xD000])==source[0xA8F:0x1000]
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],IX_writers=writers,
+             writer_count=27,resource_prefix_profiles=profiles,resource_search_start=0xCF18,
+             actual_suffix_bytes_compared_by_CPIR=232,resource_header_in_suffix=False,
+             lower_t_property_occurrences=[0xCA8F+p for p in t_positions],
+             original_script_has_unary_plus_t=False,original_script_has_unary_minus_t=False,
+             nonzero_resource_mode_prepared=True,resource_full_return_executed=False,
+             source_text_and_suffix_unchanged=True,all_saved_cursor_call_contracts_proven=False,
+             global_suffix_unusedness_proven=False,irq_executed=False,
+             assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/LangIXWritersAndResourceScanVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(dict(passed=True,IX_writers=27,conditional_suffix_reads=232)))
+
+
+def check_original_decimal_and_brackets():
+ """Числовые суффиксы и скобки фактического MarketScript, без подстановки текста.
+
+ Документация: ../../../Docs/ScriptControl.md#числа-и-скобки-исходного-потока
+ """
+ import re
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==5)
+ source=(ROOT/(entry['path']+'.sectors.bin')).read_bytes()
+ assert source==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+ body=source[0xA8F:source.index(0,0xA8F)]
+ class NumberMemory(Memory):
+  def __getitem__(self,address):
+   value=super().__getitem__(address)
+   if self.recording and isinstance(address,int) and 0xCA8F<=address<0xD000:
+    self.reads.append(address)
+   return value
+ memory=NumberMemory(65536)
+ memory[0xC000:0xD000]=source
+ memory.reads=[]
+ cpu=Simulator(memory)
+ cases=[]
+ runs=list(re.finditer(rb'[0-9]+',body))
+ assert runs and max(len(match[0]) for match in runs)<=5
+ # Проверка всех исходных цифровых позиций, включая консервативные входы внутрь числа.
+ for match in runs:
+  for position in range(match.start(),match.end()):
+   cursor=0xCA8F+position
+   literal=body[position:match.end()]
+   expected=int(literal)
+   assert expected<=65535
+   memory[0x7FFE:0x8000]=bytes([255,63])
+   cpu.registers[:]=get_registers({'SP':0x7FFE,'IX':cursor},None,False)
+   cpu.registers[PC]=0xC6EA
+   memory.reads=[]
+   memory.recording=True
+   for _ in range(1000):
+    if cpu.registers[PC]==0x3FFF:break
+    cpu.run()
+   else:raise AssertionError(('number_limit',hex(cursor)))
+   memory.recording=False
+   after=0xCA8F+match.end()
+   assert cpu.registers[H]*256+cpu.registers[L]==expected
+   assert cpu.registers[8]*256+cpu.registers[9]==after and cpu.registers[SP]==0x8000
+   assert all(cursor<=address<=after for address in memory.reads)
+   assert max(memory.reads)<0xCF18
+   cases.append(dict(cursor=cursor,literal=literal.decode('ascii'),value=expected,
+                     after_number=after,minimum_read=min(memory.reads),maximum_read=max(memory.reads)))
+ # Проверка скобок только в командных строках, строки CP866 с пробелом пропускаются языком.
+ braces=[]
+ brace_pairs=[]
+ round_pairs=[]
+ lower_p=[]
+ offset=0
+ for line in body.split(b'\r'):
+  if line and line[0]!=32:
+   rounds=[]
+   for index,byte in enumerate(line):
+    address=0xCA8F+offset+index
+    if byte==123:
+     assert not braces
+     braces.append(address)
+    elif byte==125:
+     assert braces
+     brace_pairs.append([braces.pop(),address])
+    elif byte==40:rounds.append(address)
+    elif byte==41:
+     assert rounds
+     round_pairs.append([rounds.pop(),address])
+    elif byte==112:lower_p.append(address)
+   assert not rounds
+  offset+=len(line)+1
+ assert not braces
+ assert bytes(memory[0xCA8F:0xD000])==source[0xA8F:0x1000]
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],decimal_runs=len(runs),
+             maximum_decimal_digits=max(len(match[0]) for match in runs),
+             decimal_cursor_cases=len(cases),cases=cases,brace_pairs=brace_pairs,
+             nested_curly_blocks_in_original_commands=False,round_pairs=round_pairs,
+             round_expressions_end_before_CR=True,lower_p_in_command_lines=lower_p,
+             original_text_and_suffix_unchanged=True,decimal_scans_read_no_sector_suffix=True,
+             full_expression_execution_proven=False,all_command_cursors_proven=False,
+             global_suffix_unusedness_proven=False,irq_executed=False,
+             assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/OriginalMarketScriptDecimalBoundsVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(dict(passed=True,decimal_runs=len(runs),decimal_cases=len(cases),
+                      brace_pairs=len(brace_pairs),round_pairs=len(round_pairs),lower_p=len(lower_p))))
+
+
 if __name__=='__main__':main()

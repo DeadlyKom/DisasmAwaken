@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "stage": "published_as_physical_records",
+  "candidate_report": "Tools/Disasm/Research/PreviewContourTypingCandidate/CandidateVerification.json",
+  "source_path": "Source/D3D/Data/PreviewContourPoints.asm",
+  "source_sha256": "0eec54d11afaeb5a3562606238277c225828e737eb2c224ca2db562c7329ff0b",
+  "original_bytes_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+  "slot": 6,
+  "offset": 2048,
+  "length": 256,
+  "origin": 51200,
+  "records": 128,
+  "existing_structure": "FClipOutputPoint",
+  "new_named_addresses": 384,
+  "previous_source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
+  "source_map_sha256": "cb0af48287831ffdd4b2e7b5d0c43633fafc831b7c64c47a4be04d612f2e5fc7",
+  "original_binary_preserved": true,
+  "assembly_executed": false,
+  "static_source_verification_pending": false,
+  "static_source_verification_passed": true,
+  "conformance_findings": 8
+}

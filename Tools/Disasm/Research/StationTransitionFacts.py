@@ -1,6 +1,6 @@
 """Фиксированная подготовка станционного перехода и команда W до перенесённого входа."""
-STATION_FUNCTIONS={0x7E53:('HandleItem08','Активация элемента 8 и подготовка перенесённого перехода из станции')}
-TEXT_FUNCTIONS={0xC103:('Command57','Команда W, установка байта события и вход в станционный переход')}
+STATION_FUNCTIONS={0x7E53:('PrepareFlightTransition','Подготовка перехода со станции к полёту через активацию элемента или прямой вход')}
+TEXT_FUNCTIONS={0xC103:('RequestFlightTransition','Команда W, установка байта события и вход в станционный переход')}
 LABELS={('Station',0x7E56):'Activate',('Station',0x7E5A):'BeginTransition',
  ('Station',0x7E63):'Prepare',('Station',0x7E86):'ClearAttributes'}
 DOCUMENTS={('Station',0x7E53):('StationTransition','проверка выбора, две страницы экрана и копирование перехода'),
@@ -29,16 +29,27 @@ CONTRACTS={('Station',0x7E53):(
   'часть копии 4200..42FF является кодом и именем ACTION, часть содержит последующие исходные байты',
   'модель проверяет BeginTransition и W, вызов активации разобран композиционно по его договору']),
  ('Text',0xC103):(
- ['LANG выбран, выполнены предусловия Station.HandleItem08.BeginTransition',
+ ['LANG выбран, выполнены предусловия Station.PrepareFlightTransition.BeginTransition',
   'при обычном диспетчере SP уже восстановлен в сохранённое состояние сценария'],
- ['байт 9AB7 установлен FF, затем хвостовой вход Station.HandleItem08.BeginTransition с A=FF',
+ ['байт 9AB7 установлен FF, затем хвостовой вход Station.PrepareFlightTransition.BeginTransition с A=FF',
   'до получателя HL, DE, BC, F, альтернативные и индексные регистры сохранены',
   'при 9849=FF немедленный RET по текущему стеку, обычный сценарий завершается без NextCommand',
-  'при 9849 не FF переход в скопированный код 4200 по договору HandleItem08, без возврата в LANG'],
- ['AF и эффекты Station.HandleItem08.BeginTransition'],
+  'при 9849 не FF переход в скопированный код 4200 по договору PrepareFlightTransition, без возврата в LANG'],
+ ['AF и эффекты Station.PrepareFlightTransition.BeginTransition'],
  ['W не вызывает ActivateInterfaceCallback и не создаёт дополнительного адреса возврата',
   'назначение байта 9AB7 среди всех потребителей ещё уточняется, установка FF доказана непосредственно',
   'передача управления 4200 не доказывает загрузку ACTION либо игровой запуск'])}
+CONTRACTS['Station',0x7E53][2][:]=[
+ "HL, DE, BC, AF, L', AF', IX, R по достигнутому пути, альтернативные и IX меняются только через ActivateInterfaceCallback",
+ 'I, IM и IFF на Prepare, аппаратный #7FFD без обновления CurrentPage',
+ 'атрибуты банка 7 и фиксированного экрана, 4000..42FF, StationTimer.Counter.MidLow и Low, условно StationTransitionCounter.Value.Count',
+ 'NextCallback, выбранное состояние интерфейса и временный CPU-стек только на пути ActivateInterfaceCallback']
+CONTRACTS['Station',0x7E53][3].extend([
+ 'от BeginTransition ранний FF даёт 4 M1, путь до 4200 даёт 4642 M1 при коде Item28=FF либо 4645 M1 после прибавления счётчика',
+ 'собственный переход от BeginTransition стек не записывает, ранний RET лишь читает исходный адрес возврата',
+ 'модель сверяет исходные инструкции и каждый шаг R всех LDIR, сравнивает все восемь банков до 4200, без интерфейсной активации и IRQ'])
+CONTRACTS['Text',0xC103][2][:]=['AF, R, MainLoopState.TransitionCode и эффекты Station.PrepareFlightTransition.BeginTransition']
+CONTRACTS['Text',0xC103][3].append('собственные три команды W добавляют 3 M1 до BeginTransition, копируемый загрузчик 4200 этой проверкой не исполняется')
 COMMENTS={
  0x7E56:(['активация элемента по общему договору интерфейса до проверки возможности перехода'],None),
  0x7E59:([], 'выход, если активация вернула Carry, переход из станции не выполняется'),
@@ -63,7 +74,7 @@ TEXT_COMMENTS={a:v for a,v in COMMENTS.items() if a>=0xC000}
 
 
 def name_operands(region,address,operation):
- if region=='Text' and address==0xC103:return operation.replace('JP #7E5A','JP @Station.HandleItem08.BeginTransition')
+ if region=='Text' and address==0xC103:return operation.replace('JP #7E5A','JP @Station.PrepareFlightTransition.BeginTransition')
  if region=='Station' and address==0x7E53:
   return (operation.replace('#983D','@StationTimer.Counter.MidLow').replace('#983E','@StationTimer.Counter.Low')
           .replace('#983B','@StationTimer.Counter').replace('#98AA','@EquipmentQuantityCodes.Item28.Code'))

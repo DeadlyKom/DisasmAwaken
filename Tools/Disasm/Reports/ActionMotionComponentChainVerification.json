@@ -1,0 +1,3161 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "f75f1f03267fea08816dc33cd8ad65bed2f39f4503665d6efb8cb4744ae839c9",
+  "original_Action_instructions_checked": 12040,
+  "CPU_cases": 108,
+  "cases": [
+    {
+      "speed": -255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -253,
+        -127,
+        127
+      ],
+      "effective_active": [
+        -253,
+        -127,
+        127
+      ],
+      "final_components": [
+        4349,
+        8319,
+        -12415
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -253,
+        -127,
+        127
+      ],
+      "effective_active": [
+        -253,
+        -127,
+        127
+      ],
+      "final_components": [
+        4356,
+        8310,
+        -12404
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -253,
+        -127,
+        127
+      ],
+      "effective_active": [
+        -127,
+        -64,
+        63
+      ],
+      "final_components": [
+        4223,
+        8256,
+        -12351
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -253,
+        -127,
+        127
+      ],
+      "effective_active": [
+        -127,
+        -64,
+        63
+      ],
+      "final_components": [
+        4230,
+        8247,
+        -12340
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        1,
+        0
+      ],
+      "final_components": [
+        4097,
+        8191,
+        -12288
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        1,
+        0
+      ],
+      "final_components": [
+        4104,
+        8182,
+        -12277
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        0,
+        0
+      ],
+      "final_components": [
+        4097,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        0,
+        0
+      ],
+      "final_components": [
+        4104,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -253,
+        253
+      ],
+      "effective_active": [
+        0,
+        -253,
+        253
+      ],
+      "final_components": [
+        4096,
+        8445,
+        -12541
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -253,
+        253
+      ],
+      "effective_active": [
+        0,
+        -253,
+        253
+      ],
+      "final_components": [
+        4103,
+        8436,
+        -12530
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -253,
+        253
+      ],
+      "effective_active": [
+        0,
+        -127,
+        126
+      ],
+      "final_components": [
+        4096,
+        8319,
+        -12414
+      ]
+    },
+    {
+      "speed": -255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -253,
+        253
+      ],
+      "effective_active": [
+        0,
+        -127,
+        126
+      ],
+      "final_components": [
+        4103,
+        8310,
+        -12403
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -127,
+        -64,
+        64
+      ],
+      "effective_active": [
+        -127,
+        -64,
+        64
+      ],
+      "final_components": [
+        4223,
+        8256,
+        -12352
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -127,
+        -64,
+        64
+      ],
+      "effective_active": [
+        -127,
+        -64,
+        64
+      ],
+      "final_components": [
+        4230,
+        8247,
+        -12341
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -127,
+        -64,
+        64
+      ],
+      "effective_active": [
+        -64,
+        -32,
+        32
+      ],
+      "final_components": [
+        4160,
+        8224,
+        -12320
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -127,
+        -64,
+        64
+      ],
+      "effective_active": [
+        -64,
+        -32,
+        32
+      ],
+      "final_components": [
+        4167,
+        8215,
+        -12309
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        1,
+        0
+      ],
+      "final_components": [
+        4097,
+        8191,
+        -12288
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        1,
+        0
+      ],
+      "final_components": [
+        4104,
+        8182,
+        -12277
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        0,
+        0
+      ],
+      "final_components": [
+        4097,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -1,
+        1,
+        0
+      ],
+      "effective_active": [
+        -1,
+        0,
+        0
+      ],
+      "final_components": [
+        4104,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -127,
+        127
+      ],
+      "effective_active": [
+        0,
+        -127,
+        127
+      ],
+      "final_components": [
+        4096,
+        8319,
+        -12415
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -127,
+        127
+      ],
+      "effective_active": [
+        0,
+        -127,
+        127
+      ],
+      "final_components": [
+        4103,
+        8310,
+        -12404
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -127,
+        127
+      ],
+      "effective_active": [
+        0,
+        -64,
+        63
+      ],
+      "final_components": [
+        4096,
+        8256,
+        -12351
+      ]
+    },
+    {
+      "speed": -128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -127,
+        127
+      ],
+      "effective_active": [
+        0,
+        -64,
+        63
+      ],
+      "final_components": [
+        4103,
+        8247,
+        -12340
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -19,
+        -10,
+        10
+      ],
+      "effective_active": [
+        -19,
+        -10,
+        10
+      ],
+      "final_components": [
+        4115,
+        8202,
+        -12298
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -19,
+        -10,
+        10
+      ],
+      "effective_active": [
+        -19,
+        -10,
+        10
+      ],
+      "final_components": [
+        4122,
+        8193,
+        -12287
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        -19,
+        -10,
+        10
+      ],
+      "effective_active": [
+        -10,
+        -5,
+        5
+      ],
+      "final_components": [
+        4106,
+        8197,
+        -12293
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        -19,
+        -10,
+        10
+      ],
+      "effective_active": [
+        -10,
+        -5,
+        5
+      ],
+      "final_components": [
+        4113,
+        8188,
+        -12282
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -19,
+        19
+      ],
+      "effective_active": [
+        0,
+        -19,
+        19
+      ],
+      "final_components": [
+        4096,
+        8211,
+        -12307
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -19,
+        19
+      ],
+      "effective_active": [
+        0,
+        -19,
+        19
+      ],
+      "final_components": [
+        4103,
+        8202,
+        -12296
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        -19,
+        19
+      ],
+      "effective_active": [
+        0,
+        -10,
+        9
+      ],
+      "final_components": [
+        4096,
+        8202,
+        -12297
+      ]
+    },
+    {
+      "speed": -20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        -19,
+        19
+      ],
+      "effective_active": [
+        0,
+        -10,
+        9
+      ],
+      "final_components": [
+        4103,
+        8193,
+        -12286
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": -1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 0,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 1,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        19,
+        10,
+        -10
+      ],
+      "effective_active": [
+        19,
+        10,
+        -10
+      ],
+      "final_components": [
+        4077,
+        8182,
+        -12278
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        19,
+        10,
+        -10
+      ],
+      "effective_active": [
+        19,
+        10,
+        -10
+      ],
+      "final_components": [
+        4084,
+        8173,
+        -12267
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        19,
+        10,
+        -10
+      ],
+      "effective_active": [
+        9,
+        5,
+        -5
+      ],
+      "final_components": [
+        4087,
+        8187,
+        -12283
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        19,
+        10,
+        -10
+      ],
+      "effective_active": [
+        9,
+        5,
+        -5
+      ],
+      "final_components": [
+        4094,
+        8178,
+        -12272
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4096,
+        8192,
+        -12288
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        0,
+        0
+      ],
+      "effective_active": [
+        0,
+        0,
+        0
+      ],
+      "final_components": [
+        4103,
+        8183,
+        -12277
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        19,
+        -19
+      ],
+      "effective_active": [
+        0,
+        19,
+        -19
+      ],
+      "final_components": [
+        4096,
+        8173,
+        -12269
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        19,
+        -19
+      ],
+      "effective_active": [
+        0,
+        19,
+        -19
+      ],
+      "final_components": [
+        4103,
+        8164,
+        -12258
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        19,
+        -19
+      ],
+      "effective_active": [
+        0,
+        9,
+        -10
+      ],
+      "final_components": [
+        4096,
+        8183,
+        -12278
+      ]
+    },
+    {
+      "speed": 20,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        19,
+        -19
+      ],
+      "effective_active": [
+        0,
+        9,
+        -10
+      ],
+      "final_components": [
+        4103,
+        8174,
+        -12267
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        127,
+        64,
+        -64
+      ],
+      "effective_active": [
+        127,
+        64,
+        -64
+      ],
+      "final_components": [
+        3969,
+        8128,
+        -12224
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        127,
+        64,
+        -64
+      ],
+      "effective_active": [
+        127,
+        64,
+        -64
+      ],
+      "final_components": [
+        3976,
+        8119,
+        -12213
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        127,
+        64,
+        -64
+      ],
+      "effective_active": [
+        63,
+        32,
+        -32
+      ],
+      "final_components": [
+        4033,
+        8160,
+        -12256
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        127,
+        64,
+        -64
+      ],
+      "effective_active": [
+        63,
+        32,
+        -32
+      ],
+      "final_components": [
+        4040,
+        8151,
+        -12245
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        1,
+        -1,
+        0
+      ],
+      "final_components": [
+        4095,
+        8193,
+        -12288
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        1,
+        -1,
+        0
+      ],
+      "final_components": [
+        4102,
+        8184,
+        -12277
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        0,
+        -1,
+        0
+      ],
+      "final_components": [
+        4096,
+        8193,
+        -12288
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        0,
+        -1,
+        0
+      ],
+      "final_components": [
+        4103,
+        8184,
+        -12277
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        127,
+        -127
+      ],
+      "effective_active": [
+        0,
+        127,
+        -127
+      ],
+      "final_components": [
+        4096,
+        8065,
+        -12161
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        127,
+        -127
+      ],
+      "effective_active": [
+        0,
+        127,
+        -127
+      ],
+      "final_components": [
+        4103,
+        8056,
+        -12150
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        127,
+        -127
+      ],
+      "effective_active": [
+        0,
+        63,
+        -64
+      ],
+      "final_components": [
+        4096,
+        8129,
+        -12224
+      ]
+    },
+    {
+      "speed": 128,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        127,
+        -127
+      ],
+      "effective_active": [
+        0,
+        63,
+        -64
+      ],
+      "final_components": [
+        4103,
+        8120,
+        -12213
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        253,
+        127,
+        -127
+      ],
+      "effective_active": [
+        253,
+        127,
+        -127
+      ],
+      "final_components": [
+        3843,
+        8065,
+        -12161
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        253,
+        127,
+        -127
+      ],
+      "effective_active": [
+        253,
+        127,
+        -127
+      ],
+      "final_components": [
+        3850,
+        8056,
+        -12150
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        253,
+        127,
+        -127
+      ],
+      "effective_active": [
+        126,
+        63,
+        -64
+      ],
+      "final_components": [
+        3970,
+        8129,
+        -12224
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        127,
+        64,
+        192
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        253,
+        127,
+        -127
+      ],
+      "effective_active": [
+        126,
+        63,
+        -64
+      ],
+      "final_components": [
+        3977,
+        8120,
+        -12213
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        1,
+        -1,
+        0
+      ],
+      "final_components": [
+        4095,
+        8193,
+        -12288
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        1,
+        -1,
+        0
+      ],
+      "final_components": [
+        4102,
+        8184,
+        -12277
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        0,
+        -1,
+        0
+      ],
+      "final_components": [
+        4096,
+        8193,
+        -12288
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        1,
+        255,
+        128
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        1,
+        -1,
+        0
+      ],
+      "effective_active": [
+        0,
+        -1,
+        0
+      ],
+      "final_components": [
+        4103,
+        8184,
+        -12277
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        253,
+        -253
+      ],
+      "effective_active": [
+        0,
+        253,
+        -253
+      ],
+      "final_components": [
+        4096,
+        7939,
+        -12035
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 1,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        253,
+        -253
+      ],
+      "effective_active": [
+        0,
+        253,
+        -253
+      ],
+      "final_components": [
+        4103,
+        7930,
+        -12024
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        0,
+        0,
+        0
+      ],
+      "products": [
+        0,
+        253,
+        -253
+      ],
+      "effective_active": [
+        0,
+        126,
+        -127
+      ],
+      "final_components": [
+        4096,
+        8066,
+        -12161
+      ]
+    },
+    {
+      "speed": 255,
+      "coefficients": [
+        0,
+        127,
+        129
+      ],
+      "class_code": 20,
+      "bases": [
+        7,
+        -9,
+        11
+      ],
+      "products": [
+        0,
+        253,
+        -253
+      ],
+      "effective_active": [
+        0,
+        126,
+        -127
+      ],
+      "final_components": [
+        4103,
+        8057,
+        -12150
+      ]
+    }
+  ],
+  "initial_components": [
+    4096,
+    8192,
+    -12288
+  ],
+  "each_of_six_coordinate_bytes_written_once": true,
+  "remaining_record_bytes_unchanged": true,
+  "all_three_Active_words_restored": true,
+  "model_header_selection_executed": false,
+  "assumed_valid_model_scale": 1,
+  "explicit_register_setup_at_fragment_boundaries": true,
+  "ThirdGate_forced_zero": true,
+  "complete_three_component_pass_and_RestoreHalvedOffsets_executed": true,
+  "whole_game_frame_executed": false,
+  "full_register_contract_checked": false,
+  "physical_distance_or_time_units_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

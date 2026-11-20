@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "92acc5989f3ff495024bb66be524f2984871e23bd637285a328307d47b54e83d",
+  "original_Action_instructions_checked": 12040,
+  "CPU_cases": 3072,
+  "writers": [
+    {
+      "start": 25272,
+      "writer": 25275,
+      "end": 25278,
+      "field_offset": 25,
+      "index_register": "IX",
+      "source_role": "copy_StateCode",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 30965,
+      "writer": 31013,
+      "end": 31016,
+      "field_offset": 22,
+      "index_register": "IY",
+      "source_role": "zero",
+      "CPU_cases": 256,
+      "output_domain": [
+        0
+      ],
+      "domain_is_contiguous_interval": false
+    },
+    {
+      "start": 31410,
+      "writer": 31413,
+      "end": 31416,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "copy_StateCode",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 32349,
+      "writer": 32352,
+      "end": 32355,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "copy_StateCode",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 59634,
+      "writer": 59634,
+      "end": 59638,
+      "field_offset": 22,
+      "index_register": "IY",
+      "source_role": "constant_0D",
+      "CPU_cases": 256,
+      "output_domain": [
+        13
+      ],
+      "domain_is_contiguous_interval": false
+    },
+    {
+      "start": 59714,
+      "writer": 59717,
+      "end": 59720,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "copy_StateCode",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 59757,
+      "writer": 59760,
+      "end": 59763,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "copy_StateCode",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 62566,
+      "writer": 62566,
+      "end": 62570,
+      "field_offset": 22,
+      "index_register": "IY",
+      "source_role": "constant_0C",
+      "CPU_cases": 256,
+      "output_domain": [
+        12
+      ],
+      "domain_is_contiguous_interval": false
+    },
+    {
+      "start": 62604,
+      "writer": 62608,
+      "end": 62611,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "decrement_saved_byte",
+      "CPU_cases": 256,
+      "output_domain": [
+        0,
+        255
+      ],
+      "domain_is_contiguous_interval": true
+    },
+    {
+      "start": 62728,
+      "writer": 62734,
+      "end": 62737,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "R_mask_1_plus_2",
+      "CPU_cases": 256,
+      "output_domain": [
+        2,
+        3
+      ],
+      "domain_is_contiguous_interval": false
+    },
+    {
+      "start": 62830,
+      "writer": 62830,
+      "end": 62834,
+      "field_offset": 22,
+      "index_register": "IY",
+      "source_role": "constant_02",
+      "CPU_cases": 256,
+      "output_domain": [
+        2
+      ],
+      "domain_is_contiguous_interval": false
+    },
+    {
+      "start": 63356,
+      "writer": 63362,
+      "end": 63365,
+      "field_offset": 22,
+      "index_register": "IX",
+      "source_role": "R_mask_1_plus_2",
+      "CPU_cases": 256,
+      "output_domain": [
+        2,
+        3
+      ],
+      "domain_is_contiguous_interval": false
+    }
+  ],
+  "IX_IY_valid_record_and_original_code_required": true,
+  "IRQ_executed": false,
+  "no_OUT_and_SP_unchanged": true,
+  "writes_confined_to_prepared_record": true,
+  "counter_decrement_profile_stops_before_conditional_state_change": true,
+  "prior_source_of_copied_StateCode_proved": false,
+  "all_runtime_writes_and_invalid_state_reachability_exhausted": false,
+  "assembly_executed": false,
+  "native_run": false
+}

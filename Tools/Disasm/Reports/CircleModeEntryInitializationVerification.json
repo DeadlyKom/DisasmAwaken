@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_CONTROL0_payload_sha256": "0e9c04176dfd9adfa0e8eb45a4208c25bf37f4e488755d512cb5fe39a79f34f5",
+  "cases": 1024,
+  "baseline_cases": 4,
+  "entries": [
+    53786,
+    53799
+  ],
+  "radii": [
+    8,
+    9
+  ],
+  "old_Mode_values": 256,
+  "fixed_geometry": {
+    "x": 64,
+    "y": 32,
+    "flags": 0,
+    "small_mode": 0,
+    "pattern": 21930
+  },
+  "no_Mode_reads_before_observed_boundaries": true,
+  "main_large_entry_stores": 0,
+  "alternate_large_entry_stores": 1,
+  "small_return_preserves_old_Mode_without_read": true,
+  "full_eight_bank_RAM_compared": true,
+  "complete_CPU_arrays_including_R_and_time_equal": true,
+  "observer_positive_control_passed": true,
+  "large_circle_executed": false,
+  "arbitrary_geometry_products_exhausted": false,
+  "interrupts_executed": false,
+  "alternate_entry_runtime_caller_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

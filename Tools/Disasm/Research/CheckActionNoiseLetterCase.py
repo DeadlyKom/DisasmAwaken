@@ -1,5 +1,6 @@
 """Чтение дополнительного флага клавиатуры ROM при смещённом IY."""
 import json
+from hashlib import sha256
 from pathlib import Path
 
 from CheckActionNoiseExit import (
@@ -7,6 +8,7 @@ from CheckActionNoiseExit import (
     R, Simulator, disk_payload, irq_noise_frame, put, run_to, trace_flight,
 )
 from CheckIntro import ROOT
+from CheckMusic import PC
 
 
 FLAG = 0xFD7C
@@ -54,13 +56,33 @@ def run_seeded_frame(cpu, words, seed, previous_iy, wrap=False, *, observe_irq=N
 
 def check_rom(rom_path):
     rom = Path(rom_path).read_bytes()
-    cpu = boot_noise(rom)
+    words = [int.from_bytes(rom[0x10FE + seed:0x1100 + seed], 'little') for seed in range(256)]
+    entry_flags = sorted({iy + 1 for iy in words if 0xF866 <= iy + 0x30 < 0x10000})
+    assert len(entry_flags) == 14
+
+    class EntryFlagMemory(NoiseIrqMemory):
+        def __init__(self):
+            super().__init__()
+            self.entry_flag_accesses = []
+
+        def observe_tail(self, mode, address, value):
+            super().observe_tail(mode, address, value)
+            # Загрузка RAM до создания CPU не выдаётся за исполнение загрузчика.
+            if (hasattr(self, 'registers') and isinstance(address, int)
+                    and address in entry_flags and self.o7ffd & 7 == 0):
+                self.entry_flag_accesses.append((mode, self.registers[PC], address, value))
+
+    cpu = boot_noise(rom, memory_type=EntryFlagMemory)
     memory, registers = cpu.memory, cpu.registers
     initial = registers.copy()
     banks = [bank.copy() for bank in memory.banks]
+    accesses_before_entry = list(memory.entry_flag_accesses)
+    assert not accesses_before_entry
+    # Прямой снимок физического банка не создаёт модельного чтения CPU.
+    entry_flag_values = [dict(address=address, value=banks[0][address & 0x3FFF]) for address in entry_flags]
+    assert all(row['value'] == 0 for row in entry_flag_values)
 
     assert rom[0x035A:0x035E] == bytes.fromhex('FD CB 30 5E')
-    words = [int.from_bytes(rom[0x10FE + seed:0x1100 + seed], 'little') for seed in range(256)]
     assert (words[0x06], words[0x5A]) == (0xFD3C, 0xFD7B)
     indexed_offsets = (1, 7, 0x30, 0x40)
     addresses = {(iy + offset) & 0xFFFF for iy in (*words, 0x5C3A) for offset in indexed_offsets}
@@ -103,8 +125,24 @@ def check_rom(rom_path):
         profiles.append(dict(rom_frame_increments=flag_writes, test_byte=target_bit,
                              test_accesses=reads, key_value=memory[0x5C08]))
     assert [row['key_value'] for row in profiles] == [0xE6, 0x61, 0x41], profiles
-    return dict(rom=Path(rom_path).name, profiles=profiles, all_256_noise_seeds_enumerated=True,
-                max_effective_indexed_address=max(addresses), effective_offsets=indexed_offsets)
+    # Положительный контроль наблюдателя выполняется после игровых профилей, значения RAM сохраняются.
+    memory.entry_flag_accesses.clear()
+    assert memory.o7ffd & 7 == 0
+    for address in entry_flags:
+        value = memory.banks[0][address & 0x3FFF]
+        memory[address] = value
+        assert memory[address] == value
+    assert [(mode,address) for mode,_,address,_ in memory.entry_flag_accesses] == [
+        (mode,address) for address in entry_flags for mode in ('write','read')]
+    return dict(rom=Path(rom_path).name, rom_sha256=sha256(rom).hexdigest(),
+                profiles=profiles, all_256_noise_seeds_enumerated=True,
+                max_effective_indexed_address=max(addresses), effective_offsets=indexed_offsets,
+                initial_noise_entry_flag_values=entry_flag_values,
+                flag_accesses_in_prepared_flight_before_noise_entry=accesses_before_entry,
+                completed_frame_before_prepared_noise_entry=1,
+                branch_operand_6693_prepared_as_2E=True,
+                entry_flag_observer_positive_control_passed=True,
+                all_game_routes_before_noise_exhausted=False)
 
 
 def main():

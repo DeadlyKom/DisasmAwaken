@@ -9,6 +9,8 @@ from Analyze import payload
 from CheckMusic import Simulator,get_registers,PC,SP
 from CheckActionUnpack import RecordedFlat
 from IntroScreenCodec import Writer,decode,physical
+from PackedRefreshTrace import PackedRefreshTrace
+from skoolkit.simutils import R,T
 
 
 def main():
@@ -18,6 +20,12 @@ def main():
     original=payload(3);code=original[0x2631:0x26CB];assert len(code)==154
     baseline=[0xA5]*65536;baseline[:16384]=rom
     totals=Counter();groups=Counter();seen_flags=set();cases=0;original_hash=None
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'))
+    rows=[row for region in flow if region['name']=='IntroUnpack' for row in region['instructions']
+          if 0x6E31<=row['address']<0x6ECB]
+    rows.extend(dict(address=address,hex=raw) for address,raw in
+                ((0x1FC6,'e1'),(0x1FC7,'c8'),(0x1FC8,'e9')))
+    original_m1=set();costs=Counter();seeds=set()
 
     def check(data,kind):
         nonlocal cases,original_hash
@@ -30,7 +38,8 @@ def main():
         initial=get_registers({'AF':((cases*73)&255)*256+flags,'HL':initial_hl,
             'DE':0x2468,'BC':0x369C,'^HL':0x1234,'^DE':0x5678,'^BC':0x9ABC,
             '^AF':0xDEF0,'IX':0xABCD,'IY':0x5C3A,'SP':stack,'PC':0x6E31},None,False)
-        initial[14],initial[26],initial[27]=flags,cases&1,cases%3
+        initial[14],initial[R],initial[26],initial[27]=flags,flags,cases&1,cases%3
+        seeds.add(initial[R])
         wanted_memory=list(m);writes=[]
 
         def put(address,value):
@@ -73,15 +82,24 @@ def main():
         wanted[9]=255;wanted[16:24]=[map_a,0x50|map_carry,0,0xC0,reservoir,0x8F,0x27,0x58]
         wanted[SP],wanted[PC]=stack+2,0x3FFF
         simulator=Simulator(m);simulator.registers[:]=initial;m.writes=[];m.recording=True
-        simulator.run(start=0x6E31,stop=0x3FFF);m.recording=False
-        # Проверка всех регистров кроме R и всех записей по независимому битовому разбору.
-        compared=(*range(15),*range(16,25),26,27)
+        trace=PackedRefreshTrace(rows,initial[R]);r=simulator.registers
+        for _ in range(2000000):
+            if r[PC]==0x3FFF:break
+            trace.before(m,r[PC],r[R]);simulator.run();trace.after(r[R])
+        else:raise AssertionError(('распаковщик не завершился',kind,cases))
+        m.recording=False;trace.finish(r[R]);costs[trace.m1]+=1
+        wanted[R]=(initial[R]&128)|((initial[R]+trace.m1)&127)
+        # Проверка каждого шага R и полных регистров, кроме времени, с независимым битовым разбором RAM.
+        compared=tuple(i for i in range(len(wanted)) if i!=T)
+        assert all(trace.prefix_counts[raw]==1 for raw in ('e1','c8','e9'))
         assert all(wanted[i]==simulator.registers[i] for i in compared),(kind,cases,
             [(i,wanted[i],simulator.registers[i]) for i in compared if wanted[i]!=simulator.registers[i]])
         assert list(m)==wanted_memory,(kind,cases,'RAM',[(hex(i),a,b) for i,(a,b) in enumerate(zip(m,wanted_memory)) if a!=b][:12])
         assert Counter(writes)==Counter(m.writes),(kind,cases,'writes',
             (Counter(writes)-Counter(m.writes)).most_common(8),(Counter(m.writes)-Counter(writes)).most_common(8))
         if kind=='original':
+            original_m1.add(trace.m1)
+            if cases==0:print('Исходный экран, M1='+str(trace.m1),flush=True)
             digest=hashlib.sha256(bytes(m[0x4000:0x5B00])).hexdigest()
             if original_hash is None:original_hash=digest
             assert digest==original_hash=='3bb10a9f778e0da7f2529d5572ec5c0146f275746a6ac001670eb377ad01d58b'
@@ -111,12 +129,17 @@ def main():
         writer.match(257-extension,-1,extended=True);writer.end()
         check(bytes(writer.data),'extended_lengths')
     assert seen_flags==set(range(256))
+    assert len(original_m1)==1 and len(seeds)==256
     report=dict(passed=True,total_cases=cases,cases_by_kind=dict(totals),group_coverage=dict(groups),
         original_physical_screen_sha256=original_hash,original_screen_bytes=6912,
         original_stream_bytes_consumed=decode(original[0x26CB:])['stream_position'],
         all_23_length_and_offset_groups=True,both_reference_directions=True,
         all_nonzero_extension_values=True,byte_length_wrap_preserved=True,
-        all_initial_flags_values_across_fixtures=True,all_registers_except_R=True,
+        all_initial_flags_values_across_fixtures=True,all_registers_except_time_checked=True,
+        all_initial_R_values_across_fixtures=True,every_original_instruction_and_R_step_checked=True,
+        original_resource_M1=next(iter(original_m1)),M1_min=min(costs),M1_max=max(costs),
+        distinct_M1_costs=len(costs),actual_ROM_GetPC_instructions_checked=True,
+        data_dependent_M1_counted_from_original_opcode_prefixes=True,
         full_logical_RAM_including_stack=True,write_multiplicity_proved=True,
         independent_bitstream_decoder=True,rom_call_stubbed=False,rom_bytes_1FC6='E1C8E9',
         rom_name=args.rom.name,rom_sha256=hashlib.sha256(rom).hexdigest(),

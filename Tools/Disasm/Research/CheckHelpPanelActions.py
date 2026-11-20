@@ -12,6 +12,31 @@ from CheckScreenUpdate import pointer_image
 from skoolkit.simutils import PC,SP
 
 
+def check_hover():
+ from skoolkit.simutils import R,I,IM,IFF
+ station,_,base=make_context();counts=collections.Counter()
+ # Проверка физических байтов обёртки и RET до исполнения обоих входов.
+ assert station[0xC24:0xC27]==bytes.fromhex('C3A769') and station[0xC53]==0xC9
+ for entry,cost,sequence in ((0x6978,2,(0x6978,0x69A7)),(0x69A7,1,(0x69A7,))):
+  f=Fixture(base);m=f.memory;s=f.sim;memory_before=[bytes(b) for b in m.banks];page=m.o7ffd
+  for seed in range(256):
+   s.registers[:]=f.initial;r=s.registers;r[1]=seed;r[R]=seed;r[I]=seed^0xA5;r[IM]=seed%3;r[IFF]=seed&1;r[PC]=entry;before=r.copy()
+   # Проверка точного исходного пути без CALL, записи стека и доставки прерываний.
+   for pc in sequence:
+    assert r[PC]==pc
+    assert bytes(m[pc:pc+(3 if pc==0x6978 else 1)])==(bytes.fromhex('C3A769') if pc==0x6978 else bytes([0xC9]))
+    s.run()
+   wanted=before.copy();wanted[PC]=0x3FFF;wanted[SP]=0x8000;wanted[R]=(seed&128)|((seed+cost)&127)
+   assert all(r[i]==wanted[i] for i in range(len(r)) if i!=25)
+   assert [bytes(b) for b in m.banks]==memory_before and m.o7ffd==page
+   counts['text_hover_noop_returns']+=1
+ report=dict(passed=True,cases=512,all_initial_R_and_F_per_entry=True,all_registers_except_T_checked=True,
+  original_instruction_bytes_checked=True,all_RAM_and_page_preserved=True,M1_by_entry={'6978':2,'69A7':1},
+  R_bit7_and_varied_I_IM_IFF_preserved=True,interrupt_delivery_executed=False,assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/HelpTextHoverVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ return counts
+
+
 def main():
  station,_,base=make_context();raw=payload(8);base[7][0x1B00:0x1B00+len(raw)]=list(raw);counts=collections.Counter();width,height=92,29
  def prepare(kind,selector,page=0x10):
@@ -113,17 +138,14 @@ def main():
    put(m,0xF3DE,draw.to_bytes(2,'little')+other.to_bytes(2,'little')+bytes((0,0x5F,1,1)));old_selector=m.banks[7][0x1B01];f.run(start)
    assert r[0]==selector and r[1]&1 and m.banks[7][0x1B01]==old_selector and f.wakes==1
    assert m[0x699D:0x699F]==[1,0] and m[0x6A15:0x6A17]==[1,0];counts['repaint_then_carry_return']+=1;counts['repaint_im2_wakes']+=f.wakes
- # Проверка пустого обработчика наведения текста и его трёхбайтовой JP-обёртки.
- for entry in (0x6978,0x69A7):
-  f,_,_,_=prepare('body',0);m=f.memory;s=f.sim;before=[bytes(b) for b in m.banks]
-  for flags in range(256):
-   s.registers[:]=f.initial;r=s.registers;r[1]=flags;s.run(start=entry,stop=0x3FFF)
-   assert r[:12]==[f.initial[0],flags,*f.initial[2:12]] and r[16:24]==f.initial[16:24] and r[SP]==0x8000 and [bytes(b) for b in m.banks]==before
-   counts['text_hover_noop_returns']+=1
+ counts.update(check_hover())
  report=dict(passed=True,cases_by_path=dict(counts),all_256_action_selectors_covered=True,exact_pair_removal_and_fixed_tail=True,ff_guard_checks_low_byte_only=True,
   real_two_panel_choice_and_help_calls=True,independent_scroll_index_and_complete_step_bitmap=True,real_caption_and_scroll_im2=True,
   input_mutated_at_poll_boundaries=True,irq_only_at_halts=True,music_disabled=True,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/HelpPanelActionsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import sys
+ if '--hover-only' in sys.argv:print(dict(check_hover()))
+ else:main()

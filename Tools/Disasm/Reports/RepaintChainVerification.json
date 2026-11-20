@@ -1,21 +1,61 @@
 {
+  "own_core_M1": [
+    4,
+    17,
+    18,
+    23,
+    25
+  ],
+  "core_early_AF_and_exit_mode_cases": 65536,
+  "core_early_M1": 4,
+  "core_early_no_RAM_writes": true,
+  "own_track_M1": {
+    "CBE0": [
+      7
+    ],
+    "CBE2": [
+      5
+    ]
+  },
+  "own_flag_M1": [
+    4
+  ],
+  "partial_real_code_M1_range": [
+    4,
+    32
+  ],
+  "initial_R_values": 256,
+  "each_real_instruction_and_R_checked": true,
+  "mutable_exit_opcode_checked_separately": true,
+  "callee_R_excluded": true,
+  "keep_selector_early_AF_cases": 32768,
+  "flag_early_AF_cases": 32768,
+  "flag_early_full_M1": 8,
+  "keep_selector_early_full_M1": 9,
+  "wrapper_early_exact_only_exit_byte_write": true,
+  "early_all_registers_checked": true,
   "method": "original_repaint_chain_with_explicit_callee_contract_stubs",
   "passed": true,
-  "cases": 12288,
+  "cases": 20480,
   "entries_checked": [
     52192,
     52194,
-    52203
+    52203,
+    52210
+  ],
+  "core_exit_modes": [
+    167,
+    55
   ],
   "preserved_selector_AND_entry_checked": true,
   "draw_hl_result_not_restored": true,
   "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
   "counts": {
-    "early": 4096,
-    "last": 4096,
-    "draw": 4096,
-    "tracker": 8128,
-    "committed": 4064
+    "early": 8192,
+    "last": 6144,
+    "draw": 6144,
+    "tracker": 12192,
+    "committed": 6096
   },
   "original_visited": {
     "CBE0": "cbbf",

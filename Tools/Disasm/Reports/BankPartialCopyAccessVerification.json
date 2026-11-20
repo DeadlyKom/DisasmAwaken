@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "3e3576692ccd185fac681c40be0881158568831155a866db19432e8c232601b1",
+  "consumer_script_sha256": "ac8c2ccde53fc3fe0927e039743b8dcaf2eeaa0702b581c79578f81f0e5cc2bf",
+  "bank_layout_helper_sha256": "2284cd8edff83d8598f87b65f362260f4d36285834ca826dd334bdbaaef89eb5",
+  "parent_partial_copy_report_sha256": "2d2b2ce08b32415395e59079d11168d9d2d8d3aefa5a83603fd79c600cb5da5b",
+  "ranges": [
+    {
+      "extended_page": 12,
+      "begin": 58972,
+      "end_exclusive": 59296,
+      "bytes": 324
+    },
+    {
+      "extended_page": 13,
+      "begin": 58972,
+      "end_exclusive": 59056,
+      "bytes": 84
+    }
+  ],
+  "loaded_keys": [
+    "BANK0   C",
+    "BANK1   C",
+    "BANK2   C",
+    "BANK3   C",
+    "BANK4   C",
+    "BANK5   C"
+  ],
+  "sides": [
+    {
+      "right": false,
+      "routes": 12,
+      "frame_pairs": 101,
+      "unique_strips": 166,
+      "raster_bytes_written": 105060,
+      "partial_copy_reads": 0,
+      "partial_copy_writes": 0
+    },
+    {
+      "right": true,
+      "routes": 12,
+      "frame_pairs": 101,
+      "unique_strips": 166,
+      "raster_bytes_written": 105060,
+      "partial_copy_reads": 0,
+      "partial_copy_writes": 0
+    }
+  ],
+  "partial_copy_reads_in_all_routes": 0,
+  "partial_copy_writes_in_all_routes": 0,
+  "positive_control_bytes": 408,
+  "positive_read_events": 408,
+  "positive_write_events": 408,
+  "positive_control_original_LDIR_PC": 24718,
+  "all_route_frame_pairs_each_side": 101,
+  "source_files_unchanged": true,
+  "scope": "all_12_original_BANK_routes_both_renderer_sides_after_load",
+  "global_unusedness_proved": false,
+  "active_game_entry_proved": false,
+  "trdos_substituted": true,
+  "machine_paging_model": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

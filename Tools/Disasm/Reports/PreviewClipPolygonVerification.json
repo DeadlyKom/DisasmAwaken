@@ -23,6 +23,7 @@
   "input_b_zero_means_256": true,
   "all_output_page_and_guard_bytes_checked": true,
   "exact_final_hl_bc_af_sp": true,
+  "seen_and_block_cleared_from_ff": true,
   "real_all_d3d_arithmetic": true,
   "original_input_indices_cross_page_boundary": true,
   "independent_geometry_proof": false,
@@ -31,5 +32,21 @@
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false,
-  "seen_and_block_cleared_from_ff": true
+  "all_initial_R_values": true,
+  "every_instruction_R_checked": true,
+  "immutable_opcode_and_prefix_bytes_checked": true,
+  "mutable_immediate_operands_not_checked_each_step": true,
+  "common_RET_counted_by_outer_CPU_SP": true,
+  "own_M1_normal": "32+45*n",
+  "own_M1_special": "26+45*processed_edges",
+  "own_M1_observed": {
+    "min": 71,
+    "max": 11552
+  },
+  "full_M1_observed": {
+    "min": 78,
+    "max": 15136
+  },
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "independent_full_clipper_M1_oracle": false
 }

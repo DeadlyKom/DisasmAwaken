@@ -1,0 +1,572 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "model_count": 102,
+  "original_ACTION_bytes_and_common_relocation_checked": true,
+  "profiles": 306,
+  "matrices": [
+    [
+      [
+        127,
+        0,
+        0
+      ],
+      [
+        0,
+        127,
+        0
+      ],
+      [
+        0,
+        0,
+        127
+      ]
+    ],
+    [
+      [
+        0,
+        127,
+        0
+      ],
+      [
+        0,
+        0,
+        127
+      ],
+      [
+        127,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        127
+      ],
+      [
+        127,
+        0,
+        0
+      ],
+      [
+        0,
+        127,
+        0
+      ]
+    ]
+  ],
+  "prepared_base": [
+    3000,
+    0,
+    0
+  ],
+  "counts": {
+    "convex_accepted": 1777,
+    "convex_rejected": 1661,
+    "degenerate_rejected": 202,
+    "degenerate_accepted": 66,
+    "nonconvex_rejected": 51,
+    "nonconvex_accepted": 41,
+    "face_outside_window_or_rejected_point": 1314
+  },
+  "accepted_nonconvex_witnesses": [
+    {
+      "model_offset": 320,
+      "model_sources": [
+        "Source/Action/Data/ModelKN04trg1.asm"
+      ],
+      "matrix_index": 2,
+      "face_offset": 340,
+      "header": 52,
+      "indices": [
+        0,
+        10,
+        15,
+        25
+      ],
+      "points": [
+        [
+          42,
+          128
+        ],
+        [
+          53,
+          118
+        ],
+        [
+          53,
+          116
+        ],
+        [
+          43,
+          127
+        ]
+      ],
+      "orientation_AF": 65467,
+      "original_pointer_index": 64,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 6,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 942,
+      "model_sources": [
+        "Source/Action/Data/ModelKN08grz2.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 986,
+      "header": 52,
+      "indices": [
+        0,
+        15,
+        5,
+        10
+      ],
+      "points": [
+        [
+          47,
+          107
+        ],
+        [
+          36,
+          127
+        ],
+        [
+          48,
+          111
+        ],
+        [
+          48,
+          91
+        ]
+      ],
+      "orientation_AF": 65450,
+      "original_pointer_index": 48,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 9,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 1009,
+      "model_sources": [
+        "Source/Action/Data/ModelKd8.asm"
+      ],
+      "matrix_index": 2,
+      "face_offset": 1048,
+      "header": 20,
+      "indices": [
+        45,
+        25,
+        30,
+        50
+      ],
+      "points": [
+        [
+          59,
+          135
+        ],
+        [
+          60,
+          135
+        ],
+        [
+          36,
+          134
+        ],
+        [
+          38,
+          134
+        ]
+      ],
+      "orientation_AF": 65467,
+      "original_pointer_index": 50,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 15,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 1391,
+      "model_sources": [
+        "Source/Action/Data/ModelKd10.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 1442,
+      "header": 20,
+      "indices": [
+        10,
+        75,
+        60,
+        20
+      ],
+      "points": [
+        [
+          47,
+          136
+        ],
+        [
+          48,
+          135
+        ],
+        [
+          47,
+          140
+        ],
+        [
+          47,
+          147
+        ]
+      ],
+      "orientation_AF": 187,
+      "original_pointer_index": 74,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 22,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 1933,
+      "model_sources": [
+        "Source/Action/Data/ModelKN16trg4.asm"
+      ],
+      "matrix_index": 0,
+      "face_offset": 1960,
+      "header": 38,
+      "indices": [
+        45,
+        40,
+        25,
+        35,
+        30,
+        10
+      ],
+      "points": [
+        [
+          31,
+          131
+        ],
+        [
+          31,
+          131
+        ],
+        [
+          57,
+          134
+        ],
+        [
+          65,
+          132
+        ],
+        [
+          64,
+          133
+        ],
+        [
+          56,
+          134
+        ]
+      ],
+      "orientation_AF": 187,
+      "original_pointer_index": 76,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 1933,
+      "model_sources": [
+        "Source/Action/Data/ModelKN16trg4.asm"
+      ],
+      "matrix_index": 0,
+      "face_offset": 1972,
+      "header": 54,
+      "indices": [
+        45,
+        15,
+        0,
+        5,
+        20,
+        40
+      ],
+      "points": [
+        [
+          31,
+          131
+        ],
+        [
+          56,
+          123
+        ],
+        [
+          64,
+          122
+        ],
+        [
+          65,
+          121
+        ],
+        [
+          56,
+          122
+        ],
+        [
+          31,
+          131
+        ]
+      ],
+      "orientation_AF": 65467,
+      "original_pointer_index": 76,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 2357,
+      "model_sources": [
+        "Source/Action/Data/ModelKd19.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 2490,
+      "header": 21,
+      "indices": [
+        110,
+        45,
+        50,
+        55,
+        40
+      ],
+      "points": [
+        [
+          28,
+          167
+        ],
+        [
+          35,
+          128
+        ],
+        [
+          34,
+          112
+        ],
+        [
+          34,
+          111
+        ],
+        [
+          31,
+          126
+        ]
+      ],
+      "orientation_AF": 65467,
+      "original_pointer_index": 128,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 23,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 2798,
+      "model_sources": [
+        "Source/Action/Data/ModelKN25plS4.asm"
+      ],
+      "matrix_index": 0,
+      "face_offset": 2829,
+      "header": 52,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          54,
+          129
+        ],
+        [
+          64,
+          113
+        ],
+        [
+          54,
+          129
+        ],
+        [
+          64,
+          143
+        ]
+      ],
+      "orientation_AF": 187,
+      "original_pointer_index": 20,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 2798,
+      "model_sources": [
+        "Source/Action/Data/ModelKN25plS4.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 2829,
+      "header": 52,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          39,
+          134
+        ],
+        [
+          48,
+          144
+        ],
+        [
+          57,
+          134
+        ],
+        [
+          49,
+          143
+        ]
+      ],
+      "orientation_AF": 187,
+      "original_pointer_index": 20,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 2938,
+      "model_sources": [
+        "Source/Action/Data/ModelKd26.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 3001,
+      "header": 37,
+      "indices": [
+        0,
+        5,
+        15,
+        55,
+        10
+      ],
+      "points": [
+        [
+          47,
+          109
+        ],
+        [
+          47,
+          110
+        ],
+        [
+          51,
+          122
+        ],
+        [
+          56,
+          143
+        ],
+        [
+          51,
+          121
+        ]
+      ],
+      "orientation_AF": 187,
+      "original_pointer_index": 42,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 15,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 3052,
+      "model_sources": [
+        "Source/Action/Data/ModelKN27pol7.asm"
+      ],
+      "matrix_index": 1,
+      "face_offset": 3083,
+      "header": 36,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          48,
+          141
+        ],
+        [
+          57,
+          147
+        ],
+        [
+          49,
+          140
+        ],
+        [
+          39,
+          147
+        ]
+      ],
+      "orientation_AF": 65450,
+      "original_pointer_index": 12,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true
+    },
+    {
+      "model_offset": 3307,
+      "model_sources": [
+        "Source/Action/Data/ModelKN29pol6.asm"
+      ],
+      "matrix_index": 0,
+      "face_offset": 3338,
+      "header": 36,
+      "indices": [
+        25,
+        15,
+        20,
+        10
+      ],
+      "points": [
+        [
+          61,
+          146
+        ],
+        [
+          68,
+          128
+        ],
+        [
+          61,
+          110
+        ],
+        [
+          67,
+          129
+        ]
+      ],
+      "orientation_AF": 65450,
+      "original_pointer_index": 8,
+      "tail_pointer_prepared": false,
+      "generated_vertex_count": 6,
+      "all_generated_points_inside_window": true
+    }
+  ],
+  "limitations": [
+    "Заданы три матрицы коэффициентов и базы, штатные писатели этих состояний не исполняются",
+    "Для семи дополнительных моделей подготовлен указатель по 9E00",
+    "Проверены только грани с уже внутренними экранными точками, отсечение не исполняется",
+    "Квантизация исходного алгоритма сохранена, идеальная непрерывная 3D-геометрия не подставляется",
+    "Критерий convex проверяет полуплоскости рёбер, простота обхода при совпадении точек отдельно не устанавливается",
+    "Рисование грани, все ориентации, IRQ и нативный игровой путь не проверены"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

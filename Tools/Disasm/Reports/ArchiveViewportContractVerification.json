@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profile": {
+    "file_key": "scene1pos",
+    "sector_tail_supplied": false,
+    "loaded_bytes": 18676,
+    "initial_destination": 30464,
+    "width_bytes": 92,
+    "height": 203,
+    "first_page": 13,
+    "first_page_rows": 178,
+    "second_page": 14,
+    "second_page_start": 84,
+    "second_page_rows": 25,
+    "extra_fixed_bytes": 12,
+    "extra_bank_bytes": 80,
+    "window_bytes_compared": 1024,
+    "trdos_substituted": true,
+    "physical_file_reads": null,
+    "full_background": {
+      "profiles": 708,
+      "written_bitmap_bytes_per_profile": 5844,
+      "fixed_source_first": 30464,
+      "fixed_source_last": 49137,
+      "distinct_source_bytes": 18270,
+      "all_reads_in_fixed_ram": true,
+      "source_row_visible_bytes": 90,
+      "source_row_trailing_bytes_not_read": 2,
+      "copied_page_13_or_14_read": false,
+      "intermediate_rows": [
+        15,
+        24
+      ],
+      "intermediate_columns": [
+        15,
+        16
+      ],
+      "untouched_bitmap_and_attributes_compared": true,
+      "contract": {
+        "passed": true,
+        "own_original_bytes_checked": 140,
+        "own_M1": 424,
+        "own_base_T": 3047,
+        "own_PC_multiplicity_checked": true,
+        "exact_registers_AF_AFprime_SP_R_and_base_T_checked": true,
+        "memory_write_count_per_call": 6263,
+        "bitmap_writes": 5844,
+        "stack_writes": 416,
+        "scene_and_page_state_writes": 3,
+        "max_stack_depth": 4,
+        "observed_M1_values": [
+          13457,
+          13458,
+          13459,
+          13460
+        ],
+        "observed_base_T_values": [
+          108181,
+          108187,
+          108193,
+          108199
+        ],
+        "observed_final_F_values": [
+          68,
+          76,
+          100,
+          108
+        ],
+        "selector": "Pentagon",
+        "M1_formula": "13457+popcount(ViewY)",
+        "base_T_formula": "108181+6*popcount(ViewY)"
+      }
+    }
+  },
+  "selector": "Pentagon",
+  "extended_memory_model": true,
+  "original_engine_and_structured_source_compared": true,
+  "scope": "Все 708 штатных положений окна, исходные ShowViewport и помощники. Загрузка scene1po подменена, селектор Pentagon исполняется, экран и CPU-стек подготовлены. Нет IRQ/NMI, аппаратных задержек, полного игрового кадра и входа из активного Awaken.",
+  "assembly_executed": false,
+  "native_execution": false
+}

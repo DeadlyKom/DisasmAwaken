@@ -4,7 +4,8 @@ import collections,json,random,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import get_registers,A,F,H,L,B,C,D,E,SP,PC
+from skoolkit.simutils import get_registers,A,F,H,L,B,C,D,E,SP,PC,R,I,IFF,IM
+from PackedRefreshTrace import PackedRefreshTrace
 from Analyze import payload
 from CheckPreviewCoordinateMultiply import Memory
 from PreviewMatrixComposeOracle import OUTPUT
@@ -19,6 +20,15 @@ def main():
  raw=payload(6);m=Memory([0]*65536);m[0xC000:0xC000+len(raw)]=raw;m[0x7FFE:0x8000]=[255,63];s=Simulator(m)
  initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  cases=vertices=groups=0;entries=collections.Counter();empty_cases=0
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'))
+ # Проверка только неизменяемых опкодов и префиксов, операнды проверяются прежними числовыми оракулами.
+ opcode_rows=[]
+ for region in flow:
+  if region['name']=='D3D':
+   for row in region['instructions']:
+    code=bytes.fromhex(row['hex']);size=2 if code[0] in (0xCB,0xDD,0xED,0xFD) else 1
+    opcode_rows.append(dict(address=row['address'],hex=code[:size].hex()))
+ refresh_costs=collections.defaultdict(collections.Counter);seeds=set()
  def word(pointer,value):m[pointer]=value&255;m[pointer+1]=value>>8
  def check(entry,model_offset,coefficients,base,centres=(0,0),angle=0,reference=0,empty=False):
   nonlocal cases,vertices,groups,empty_cases
@@ -31,13 +41,22 @@ def main():
   for pointer,value in zip((0xDA16,0xDA38,0xDAF6,0xDAE7,0xDBA5),(*base,*centres)):word(pointer,value)
   if empty:m[expected['model']['pointer']+2]=0
   s.registers[:]=initial;r=s.registers;r[PC]=entry;m.recording=True;m.writes=[];visited=[]
+  seed=cases&255;r[R]=seed;seeds.add(seed);trace=PackedRefreshTrace(opcode_rows,seed)
+  own=PackedRefreshTrace([row for row in opcode_rows if entry<=row['address']<(0xD85E if entry==0xD819 else 0xD8BE)],seed)
   for _ in range(100000):
    pc=r[PC]
    if pc==0x3FFF:break
    if pc==(0xD8AA if entry==0xD896 else 0xD84A):visited.append(r[H]*256+r[L])
-   s.run()
+   trace.before(m,pc,r[R])
+   is_own=pc in own.instructions
+   if is_own:own.before(m,pc,r[R])
+   s.run();trace.after(r[R])
+   if is_own:own.after(r[R])
   else:raise AssertionError('Не завершён обход исходной модели')
   assert visited==[address for address,data in expected['groups']]+[expected['hl']-1]
+  trace.finish(r[R]);refresh_costs[format(entry,'04X')][trace.m1]+=1
+  assert all(r[index]==initial[index] for index in (I,IFF,IM))
+  assert own.m1==(31 if entry==0xD819 else 16)+16*len(expected['groups'])
   assert bytes(m[0xC5F0:0xC700])==expected['buffer'],(entry,model_offset,base,expected)
   assert (r[A],r[F],r[H]*256+r[L],r[B]*256+r[C],r[D]*256+r[E],r[8]*256+r[9],r[10]*256+r[11],r[SP])==(0,0x54,expected['hl'],expected['bc'],expected['de'],expected['ix'],expected['iy'],0x8000),(entry,model_offset,base,empty,r[:12],expected)
   af,bc,de,hl=expected['alternates'];assert tuple(r[16:24])==(*af,bc>>8,bc&255,de>>8,de&255,hl>>8,hl&255)
@@ -77,7 +96,12 @@ def main():
  rng=random.Random(0xD896)
  for _ in range(512):check(rng.choice((0xD896,0xD819)),2*rng.randrange(22),tuple(tuple(rng.randrange(256) for j in range(3)) for i in range(3)),tuple(rng.randrange(65536) for i in range(3)),tuple(rng.randrange(65536) for i in range(2)),rng.randrange(256),rng.randrange(256))
  physical={records(raw,offset)['pointer']:records(raw,offset) for offset in range(0,44,2)}
+ assert len(seeds)==256
  report=dict(passed=True,cases=cases,entries=dict(entries),projected_vertices=vertices,processed_groups=groups,synthetic_empty_models=empty_cases,all_22_original_pointer_slots=True,unique_physical_models=len(physical),physical_groups=sum(len(v['groups']) for v in physical.values()),all_relative_planar_angles=True,independent_full_model_walk_and_register_oracle=True,real_products_group_projection_scale_and_cpu_return=True,exact_write_boundaries_checked=True,planar_game_caller_not_established=True,irq_executed=False,native_execution=False,assembly_executed=False,face_pass_not_executed=True)
+ report.update(all_initial_R_values_across_fixtures=True,every_instruction_R_step_checked=True,
+  immutable_opcode_and_prefix_bytes_checked=True,final_mutable_operand_values_checked_by_existing_oracles=True,
+  own_M1_formula_planar='31 + 16 * nonzero_groups',own_M1_formula_general='16 + 16 * nonzero_groups',
+  data_dependent_full_M1_by_entry={entry:dict(min=min(costs),max=max(costs),distinct=len(costs)) for entry,costs in refresh_costs.items()})
  (ROOT/'Tools/Disasm/Reports/PreviewModelWalkVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

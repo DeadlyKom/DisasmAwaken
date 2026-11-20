@@ -10,6 +10,24 @@
   "caption_uses_separate_proved_contract": true,
   "hover_row_count_and_selection_checked": true,
   "disabled_entry_cases": 256,
+  "disabled_entry_m1": 1,
+  "own_M1_cases": {
+    "35": 128,
+    "36": 384,
+    "28": 112,
+    "29": 336
+  },
+  "own_and_bank_selectors_M1_cases": {
+    "87": 128,
+    "88": 384,
+    "54": 112,
+    "55": 336
+  },
+  "every_own_instruction_and_R_step_checked": true,
+  "all_initial_R_values_for_active_and_disabled_entries": true,
+  "I_IM_IFF_preserved": true,
+  "full_callee_M1_proved": false,
+  "caption_HALT_skipped_without_IRQ": true,
   "explicit_halt_wakeups": 960,
   "irq_executed": false,
   "native_execution": false,

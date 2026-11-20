@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "PLAYER_base": 42880,
+  "unknown_physical_addresses": [
+    42893,
+    42894,
+    42897,
+    42899
+  ],
+  "profiles": [
+    {
+      "ROM_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "instructions": 193,
+      "control_states": 194,
+      "neighbor_accesses": [
+        {
+          "address": 42893,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42894,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42897,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42899,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        }
+      ],
+      "fixed_FRAMES_word_positive_control": {
+        "address": 23672,
+        "indexed_pcs": [
+          69
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [
+          58,
+          62
+        ],
+        "stack_access_possible": false,
+        "access_possible": true
+      }
+    },
+    {
+      "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "instructions": 564,
+      "control_states": 975,
+      "neighbor_accesses": [
+        {
+          "address": 42893,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42894,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42897,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42899,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        }
+      ],
+      "fixed_FRAMES_word_positive_control": {
+        "address": 23672,
+        "indexed_pcs": [
+          69
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [
+          58,
+          62,
+          14916
+        ],
+        "stack_access_possible": false,
+        "access_possible": true
+      }
+    }
+  ],
+  "all_registered_noise_IY_candidates_and_conditional_branches_included": true,
+  "verified_noise_HALT_stack_frame_required": true,
+  "absolute_word_second_byte_included": true,
+  "CPU_stack_and_other_indirect_domains_included": true,
+  "arbitrary_stack_or_other_interrupt_handlers_excluded": false,
+  "all_game_accesses_exhausted": false,
+  "unknown_neighbor_roles_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

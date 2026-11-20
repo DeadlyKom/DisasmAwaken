@@ -1,6 +1,134 @@
 {
   "passed": true,
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "cross_bank_indexed_operand_audit": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "instructions_checked": 25702,
+    "regions": {
+      "ActionBoot": 260,
+      "Action": 12040,
+      "ThreeD": 4319,
+      "Voxel": 3451,
+      "Controls": 5632
+    },
+    "indexed_accesses": [
+      {
+        "region": "Action",
+        "pc": 24868,
+        "operation": "LD (IY+#11),A",
+        "path": "Source/Action/CreateLinkedMissileRecord.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 25766,
+        "operation": "LD (IY+#11),A",
+        "path": "Source/Action/CreateCargoAndUpdateList.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 28148,
+        "operation": "LD H,(IX+#11)",
+        "path": "Source/Action/ResumeVisualEffect.asm",
+        "structure": "FVisualEffect"
+      },
+      {
+        "region": "Action",
+        "pc": 30991,
+        "operation": "LD (IY+#11),A",
+        "path": "Source/Action/SpawnAlternate.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 31329,
+        "operation": "LD (IX+#11),A",
+        "path": "Source/Action/SpawnAlternate.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 32229,
+        "operation": "LD (IX+#11),A",
+        "path": "Source/Action/FinishSpawnRecord.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 32341,
+        "operation": "LD (IX+#11),#6E",
+        "path": "Source/Action/FinishSpawnRecord.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 59626,
+        "operation": "LD (IY+#11),#28",
+        "path": "Source/Action/SpawnLinkedClass9Records.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 61970,
+        "operation": "CP (IX+#11)",
+        "path": "Source/Action/HandleLinkedTargetState.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 62436,
+        "operation": "CP (IX+#11)",
+        "path": "Source/Action/StepTimedLinkedOverlay.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 62558,
+        "operation": "LD (IY+#11),#46",
+        "path": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 62879,
+        "operation": "LD A,(IX+#11)",
+        "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 63024,
+        "operation": "LD A,(IX+#11)",
+        "path": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 63082,
+        "operation": "DEC (IX+#11)",
+        "path": "Source/Action/StepTimedRecordDecay.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Action",
+        "pc": 63268,
+        "operation": "LD (IX+#11),#12",
+        "path": "Source/Action/StartSmallRecordEffect.asm",
+        "structure": "FActionRecord"
+      },
+      {
+        "region": "Voxel",
+        "pc": 60538,
+        "operation": "LD (IY+#11),#00",
+        "path": "Source/Voxel/AllocateEffect.asm",
+        "structure": "FVisualEffect"
+      }
+    ],
+    "object_accesses": 14,
+    "distinct_visual_effect_accesses": 2,
+    "unregistered_indirect_accesses_excluded": false
+  },
   "indexed_object_accesses": [
     {
       "pc": 24868,
@@ -90,6 +218,44 @@
   "excluded_visual_effect_access": 28148,
   "indirect_pickup_reader": 29649,
   "indexed_contexts_audited": true,
+  "unused_sequential_class_6_and_7_block": {
+    "profiles": 65536,
+    "first_comparison_exits": 65280,
+    "second_comparison_exits": 256,
+    "start": 32325,
+    "stop": 32349,
+    "unreached_writer_addresses": [
+      32333,
+      32337,
+      32341,
+      32345
+    ],
+    "A_preserved_and_RAM_unchanged": true,
+    "registered_direct_incoming_in_flight_regions": [],
+    "same_numeric_targets_in_other_overlays": [
+      {
+        "region": "Station",
+        "pc": 32339,
+        "operation": "JP #7E56"
+      },
+      {
+        "region": "Station",
+        "pc": 39615,
+        "operation": "JP NZ,#7E5A"
+      },
+      {
+        "region": "Text",
+        "pc": 49416,
+        "operation": "JP #7E5A"
+      }
+    ],
+    "modified_code_registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "registered_modifications": [],
+    "initial_CP_flags_overwrite_verified": true,
+    "original_code_and_no_IRQ_required": true,
+    "computed_entries_returns_and_unregistered_code_writers_not_excluded": true,
+    "globally_unreachable_in_all_contexts_proved": false
+  },
   "archived_lzs_ownership": {
     "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
     "source": "awk1.trd:EQUS.a",

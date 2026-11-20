@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 50957,
+  "absolute_writers": [
+    {
+      "region": "Controls",
+      "pc": 56861,
+      "operation": "LD (#688B),A"
+    }
+  ],
+  "absolute_word_overlap_included": true,
+  "original_operand_value": 0,
+  "CPU_profiles": 2048,
+  "all_eight_folded_seed_values": true,
+  "all_256_control_bytes": true,
+  "actual_seed_classifier_and_word_random_executed": true,
+  "seed_words_fixture": "X=T in 0..7, Y=0",
+  "complete_seed_pair_product_exhausted": false,
+  "expected_index_formula": "max(T-1,0), T=(XH XOR XL XOR YH XOR YL) AND 7",
+  "observed_indices": {
+    "0": 512,
+    "1": 256,
+    "2": 256,
+    "3": 256,
+    "4": 256,
+    "5": 256,
+    "6": 256
+  },
+  "writer_output_interval": [
+    0,
+    6
+  ],
+  "counts_10_and_11_produced_by_this_writer": false,
+  "indirect_block_generated_and_ROM_writers_excluded": false,
+  "full_game_reachability_proved": false,
+  "stop_after_index_store": 56864,
+  "remaining_parameter_table_builder_executed": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

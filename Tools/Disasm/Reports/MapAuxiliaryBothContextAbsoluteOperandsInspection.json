@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "instruction_counts_by_region": {
+    "Basic": 10,
+    "Intro": 1166,
+    "IntroTemplates": 52,
+    "IntroUnpack": 164,
+    "StationBoot": 304,
+    "Station": 11622,
+    "Text": 1325,
+    "Map": 4636,
+    "Help": 65,
+    "Music": 1381,
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632,
+    "Final": 317,
+    "FinalTemplates": 61,
+    "StationExit": 28,
+    "StationFinalExit": 38,
+    "D3D": 4086
+  },
+  "original_instructions_checked": 50957,
+  "watched_addresses": [
+    39333,
+    39334,
+    39335,
+    39336,
+    39337,
+    39338,
+    39339,
+    39340,
+    39341,
+    40231,
+    40232,
+    40233,
+    40234,
+    40235,
+    40236,
+    40237,
+    40238,
+    40239
+  ],
+  "absolute_operand_candidates": [],
+  "word_starting_before_first_field_included": true,
+  "computed_indexed_block_stack_and_ROM_accesses_not_excluded": true,
+  "generated_code_not_scanned": true,
+  "known_map_block_consumer_remains": true,
+  "unknown_field_roles_proved": false,
+  "all_writers_proved": false,
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "station_to_action_field_aliases": [
+    {
+      "field": "Unknown02",
+      "station_address": 39333,
+      "action_address": 40231
+    },
+    {
+      "field": "Unknown03",
+      "station_address": 39334,
+      "action_address": 40232
+    },
+    {
+      "field": "Unknown04",
+      "station_address": 39335,
+      "action_address": 40233
+    },
+    {
+      "field": "Unknown05",
+      "station_address": 39336,
+      "action_address": 40234
+    },
+    {
+      "field": "Unknown06",
+      "station_address": 39337,
+      "action_address": 40235
+    },
+    {
+      "field": "Unknown07",
+      "station_address": 39338,
+      "action_address": 40236
+    },
+    {
+      "field": "Unknown08",
+      "station_address": 39339,
+      "action_address": 40237
+    },
+    {
+      "field": "Unknown09",
+      "station_address": 39340,
+      "action_address": 40238
+    },
+    {
+      "field": "Unknown10",
+      "station_address": 39341,
+      "action_address": 40239
+    }
+  ],
+  "pointer_load_literals_or_full_runtime_accesses_exhausted": false,
+  "source_interval_start": 38971,
+  "destination_interval_start": 39869
+}

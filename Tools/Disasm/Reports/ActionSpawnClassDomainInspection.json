@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "method": "finite_C_domain_with_nondeterministic_flag_branches",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "source_script_sha256": "e92868fbb650d141e491b174b8d939551f6974e006bf4235a82fb3188d09fe5d",
+  "entry": 31630,
+  "class_store": 31707,
+  "original_instruction_positions_checked": 44,
+  "abstract_states": 116,
+  "C_assignments": [
+    {
+      "PC": 31630,
+      "value": 0
+    },
+    {
+      "PC": 31646,
+      "value": 1
+    },
+    {
+      "PC": 31652,
+      "value": 2
+    },
+    {
+      "PC": 31658,
+      "value": 3
+    },
+    {
+      "PC": 31664,
+      "value": 4
+    },
+    {
+      "PC": 31670,
+      "value": 5
+    },
+    {
+      "PC": 31676,
+      "value": 6
+    },
+    {
+      "PC": 31682,
+      "value": 7
+    },
+    {
+      "PC": 31688,
+      "value": 8
+    }
+  ],
+  "class_store_C_overapproximation": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "maximum_class": 8,
+  "return_exit_overapproximation": [
+    {
+      "PC": 31693,
+      "C": 8
+    },
+    {
+      "PC": 31706,
+      "C": 0
+    },
+    {
+      "PC": 31706,
+      "C": 1
+    },
+    {
+      "PC": 31706,
+      "C": 2
+    },
+    {
+      "PC": 31706,
+      "C": 3
+    },
+    {
+      "PC": 31706,
+      "C": 4
+    },
+    {
+      "PC": 31706,
+      "C": 5
+    },
+    {
+      "PC": 31706,
+      "C": 6
+    },
+    {
+      "PC": 31706,
+      "C": 7
+    },
+    {
+      "PC": 31706,
+      "C": 8
+    }
+  ],
+  "branch_flags_independent": true,
+  "flag_feasibility_not_enforced": true,
+  "all_nine_CP_operand_values_permitted": true,
+  "registered_CP_operand_writers": [
+    {
+      "region": "Controls",
+      "PC": 56968,
+      "target": 31639,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31645,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31651,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31657,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31663,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31669,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31675,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31681,
+      "target_bank": 5
+    },
+    {
+      "region": "Controls",
+      "PC": 56979,
+      "target": 31687,
+      "target_bank": 5
+    }
+  ],
+  "direct_external_entries_in_flight_regions": [],
+  "same_numeric_targets_in_other_loaded_contexts": [
+    {
+      "region": "Station",
+      "PC": 31605,
+      "operation": "JP P,#7BAE"
+    },
+    {
+      "region": "Station",
+      "PC": 31668,
+      "operation": "JR #7B9B"
+    },
+    {
+      "region": "Station",
+      "PC": 31670,
+      "operation": "JP #7BB9"
+    },
+    {
+      "region": "Station",
+      "PC": 31831,
+      "operation": "JP #7B9B"
+    },
+    {
+      "region": "Station",
+      "PC": 32033,
+      "operation": "JP #7B9B"
+    },
+    {
+      "region": "Station",
+      "PC": 32080,
+      "operation": "JP #7B9B"
+    }
+  ],
+  "original_external_edge_instruction_positions_checked": 6,
+  "fixed_physical_bank": 5,
+  "requires_entry_through_C_initialization": true,
+  "requires_other_instruction_bytes_intact": true,
+  "unregistered_writes_indirect_entries_and_interrupts_not_excluded": true,
+  "forced_class9_selection_entry_bypasses_this_prefix": true,
+  "native_reachability_of_each_abstract_path_proved": false,
+  "global_ModelOffset_evenness_proved": false,
+  "code_executed": false,
+  "previous_numeric_report_sha256": "f93af2c903e796120f79b38a2fa57676ec70efd782ce7dfe7ded57ae0aa23a58",
+  "previous_numeric_report_preserved": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

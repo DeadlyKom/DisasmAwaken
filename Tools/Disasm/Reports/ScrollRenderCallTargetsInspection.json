@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "checked_station_instructions": 11622,
+  "operand": 41573,
+  "call_instruction": 41572,
+  "registered_direct_writers": [
+    {
+      "writer": 26919,
+      "path": "Source/Station/HandleModelDescriptionClick.asm",
+      "loaded_at": 26916,
+      "target": 26962,
+      "target_name": "Station.PrintModelDescription.Entry",
+      "target_slot": 4,
+      "target_file_offset": 3070
+    },
+    {
+      "writer": 27025,
+      "path": "Source/Station/HandleHelpTextAction.asm",
+      "loaded_at": 27022,
+      "target": 27087,
+      "target_name": "Station.PrintHelpLine.Entry",
+      "target_slot": 4,
+      "target_file_offset": 3195
+    },
+    {
+      "writer": 27145,
+      "path": "Source/Station/HandleHelpContentsAction.asm",
+      "loaded_at": 27142,
+      "target": 27244,
+      "target_name": "Station.DrawHelpContents.RenderTitles",
+      "target_slot": 4,
+      "target_file_offset": 3352
+    },
+    {
+      "writer": 27288,
+      "path": "Source/Station/HandleEquipmentInfoAction.asm",
+      "loaded_at": 27285,
+      "target": 27358,
+      "target_name": "Station.PrintEquipmentInfo.Entry",
+      "target_slot": 4,
+      "target_file_offset": 3466
+    },
+    {
+      "writer": 27415,
+      "path": "Source/Station/HandleEnvironmentAction.asm",
+      "loaded_at": 27412,
+      "target": 27574,
+      "target_name": "Station.DrawEnvironmentPanel.RenderRows",
+      "target_slot": 4,
+      "target_file_offset": 3682
+    },
+    {
+      "writer": 28698,
+      "path": "Source/Station/HandleTradePanelClick.asm",
+      "loaded_at": 28695,
+      "target": 28814,
+      "target_name": "Station.DrawTradePanel.DrawColumns",
+      "target_slot": 4,
+      "target_file_offset": 4922
+    },
+    {
+      "writer": 29101,
+      "path": "Source/Station/HandleEquipmentListAction.asm",
+      "loaded_at": 29098,
+      "target": 29252,
+      "target_name": "Station.DrawEquipmentList.RenderRows",
+      "target_slot": 4,
+      "target_file_offset": 5360
+    },
+    {
+      "writer": 29553,
+      "path": "Source/Station/ScrollSecondaryRows.asm",
+      "loaded_at": 29550,
+      "target": 29691,
+      "target_name": "Station.DrawSecondaryList.RenderRows",
+      "target_slot": 4,
+      "target_file_offset": 5799
+    },
+    {
+      "writer": 30151,
+      "path": "Source/Station/HandleGameSettingsAction.asm",
+      "loaded_at": 30148,
+      "target": 30280,
+      "target_name": "Station.DrawGameSettings.RenderRows",
+      "target_slot": 4,
+      "target_file_offset": 6388
+    }
+  ],
+  "direct_writer_set_matches_registry": true,
+  "sequential_load_store_pairs_required": true,
+  "arbitrary_indirect_block_stack_or_generated_writers_exhausted": false,
+  "callback_execution_or_return_contracts_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

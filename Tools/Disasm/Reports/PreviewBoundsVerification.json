@@ -16,5 +16,62 @@
   "prepared_jr_displacements": "6-exponent for exponent 1..6",
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "both_modified_JR_checked_from_input_exponent": true,
+  "independent_local_M1_formula": true,
+  "local_M1_formulas": {
+    "first_plus": "33+b",
+    "first_minus": "37+b",
+    "second_plus": "76+2*b",
+    "second_minus": "80+2*b",
+    "accepted": "80+2*b"
+  },
+  "local_M1_observed": {
+    "first_minus": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "accepted": [
+      82,
+      84,
+      86,
+      88,
+      90,
+      92
+    ],
+    "second_minus": [
+      82,
+      84,
+      86,
+      88,
+      90,
+      92
+    ],
+    "first_plus": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "second_plus": [
+      78,
+      80,
+      82,
+      84,
+      86,
+      88
+    ]
+  },
+  "R_bit7_and_I_IM_preserved": true,
+  "IFF_stays_disabled": true,
+  "queue_fallthrough_M1_not_included": true
 }

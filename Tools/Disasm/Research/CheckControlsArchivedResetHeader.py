@@ -60,11 +60,82 @@ def check_archived_copy(old_control, origin, authored_size):
                 copy_instructions_in_destination=True)
 
 
+def inspect_version_matches(archive_path):
+    """Точный поиск изменённого заголовка и шаблона во всех байтах известных дисков.
+
+    Документация: ../../../Docs/ControlsTemporaryModule.md#поиск-точной-копии-изменённого-заголовка
+    """
+    archive_path = Path(archive_path)
+    archive_bytes = archive_path.read_bytes()
+    digest = sha256(archive_bytes).hexdigest()
+    assert digest == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert len(disk) == manifest['size'] and sha256(disk).hexdigest() == manifest['sha256']
+    origin, control, _ = read_entry(disk, b'CONTROL C')
+    assert origin == 0xDADE
+    template = control[0x13B:0x1BD]
+    header = control[0x148:0x150]
+    assert len(template) == 130 and header == bytes.fromhex('06 FF 00 00 D0 07 00 32')
+    assert header == (ROOT / RESOURCES[0][2]).read_bytes()
+
+    def occurrences(blob, needle):
+        result = []
+        start = 0
+        while (position := blob.find(needle, start)) >= 0:
+            result.append(position)
+            start = position + 1
+        return result
+
+    # Проверка работы поиска, включая совпадения на соседних позициях.
+    assert occurrences(b'aaaa', b'aa') == [0, 1, 2]
+    assert occurrences(header, header) == occurrences(template, template) == [0]
+    scans = []
+    with ZipFile(archive_path) as archive:
+        members = sorted(name for name in archive.namelist() if name.lower().endswith('.trd'))
+        assert members == ['awk1.trd', 'awk2.trd', 'awk3.trd', 'awk4.trd', 'awk5.trd', 'awk6.trd']
+        for name in members:
+            image = archive.read(name)
+            assert len(image) == 655360
+            scans.append(dict(member=name, bytes=len(image), sha256=sha256(image).hexdigest(),
+                              header_matches=occurrences(image, header),
+                              template_matches=occurrences(image, template)))
+    # Положительный контроль на оригинале, сравниваются также реальные смещения CONTROL.
+    entry = next(row for row in manifest['entries'] if row['slot'] == 23)
+    original_headers = occurrences(disk, header)
+    original_templates = occurrences(disk, template)
+    assert entry['offset'] + 0x148 in original_headers
+    assert entry['offset'] + 0x13B in original_templates
+    return dict(passed=True, method='overlapping_exact_byte_search_in_complete_original_and_six_archived_disks',
+                original_disk_sha256=manifest['sha256'], archive_sha256=digest,
+                header_file_range=[0x148, 0x150], header_hex=header.hex(),
+                template_file_range=[0x13B, 0x1BD], template_sha256=sha256(template).hexdigest(),
+                original_header_disk_offsets=original_headers,
+                original_template_disk_offsets=original_templates, archived_disks=scans,
+                archived_header_matches=sum(len(row['header_matches']) for row in scans),
+                archived_template_matches=sum(len(row['template_matches']) for row in scans),
+                directory_deleted_and_unallocated_bytes_scanned=True,
+                missing_exact_copy_does_not_prove_unused=True,
+                field_semantics_proved=False, compressed_or_generated_copies_excluded=False,
+                runtime_consumers_proved=False, CPU_execution=False,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--inspect-version-matches', action='store_true')
     args = parser.parse_args()
+    if args.inspect_version_matches:
+        if args.publish:
+            parser.error('--inspect-version-matches не публикует ресурсы')
+        report = inspect_version_matches(args.archive)
+        path = ROOT / 'Tools/Disasm/Reports/ControlsResetHeaderVersionMatchesInspection.json'
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(json.dumps({key: report[key] for key in ('passed', 'archived_header_matches',
+            'archived_template_matches', 'field_semantics_proved', 'assembly_executed')}, indent=2))
+        return
     digest = sha256(args.archive.read_bytes()).hexdigest()
     assert digest == 'd3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
     with ZipFile(args.archive) as archive:

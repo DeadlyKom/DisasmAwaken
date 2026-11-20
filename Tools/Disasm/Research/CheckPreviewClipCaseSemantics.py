@@ -9,6 +9,7 @@ from skoolkit.simutils import get_registers
 from CheckClipGeometry import classify
 from PreviewFaceProductOracle import product,signed
 from CheckGlyphRenderer import compare_flags
+from CheckPreviewFrame import FrameRefreshTrace
 
 
 def expected(case,first,second,seen,block,profile):
@@ -50,6 +51,13 @@ def main():
  initial=get_registers({'SP':0x7FF8,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  decisions=json.loads((ROOT/'Tools/Disasm/Reports/PreviewClipDecisionPaths.json').read_text('utf-8'));cases={(c['first'],c['second']):c for c in decisions['cases']}
  profiles=((15,23,16,24),(63,63,64,64),(127,95,128,96),(207,111,208,112),(239,175,240,176),(255,255,256,256))
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes());opcode_rows=[]
+ for region in flow:
+  if region['name']!='D3D':continue
+  for row in region['instructions']:
+   code=bytes.fromhex(row['hex']);size=4 if code[:2] in (b'\xdd\xcb',b'\xfd\xcb') else 2 if code[0] in (0xCB,0xDD,0xED,0xFD) else 1
+   opcode_rows.append(dict(address=row['address'],hex=code[:size].hex()))
+ refresh=FrameRefreshTrace(opcode_rows,0);refresh_seeds=set();handler_costs=[];frame_costs=[];refresh_paths=set()
  rng=random.Random(0xE1EC);coverage=set();counts=collections.Counter();maximum=0
  for number,profile in enumerate(profiles):
   max_col,max_row,_,_=profile;m[0x7FFE:0x8000]=bytes((255,63));s.registers[:]=initial;r=s.registers;r[12]=0x7FFE;r[6]=max_row;r[7]=max_col;r[4]=r[5]=0
@@ -69,8 +77,22 @@ def main():
     wanted,new_seen,exit,index=expected(case,first,second,seen,block,profile)
     m[0xC22C:0xC231]=packed(first,c0);m[0xC23C:0xC241]=packed(second,c1);m[0xC24F]=seen;m[0xC250]=block;m[0xC22B]=0;m[0xC7FF:0xC901]=bytes([0xA7])*258
     m[0x7FF8:0x7FFE]=bytes((8,0xEB))*3;m[0x7FFE:0x8000]=bytes((255,63));s.registers[:]=initial
+    r=s.registers;seed=(counts['block_0']+counts['block_1'])&255;r[15]=seed;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;system=(r[14],r[26],r[27]);refresh_seeds.add(seed)
+    refresh.initial_r=seed;refresh.m1=refresh.steps=0;refresh.prefix_counts.clear();r[24]=case['entry'];handler_m1=None
     # Проверка исходного обработчика со всеми настоящими вложенными вызовами и кадром EAB6.
-    s.run(start=case['entry'],stop=0x3FFF);r=s.registers;size=m[0xC22B];actual=list(zip(m[0xC800:0xC800+size:2],m[0xC801:0xC800+size:2]))
+    for _ in range(4096):
+     pc=r[24]
+     if pc==0x3FFF:break
+     # Обычный эпилог EB08 принадлежит внешнему диспетчеру, его пять M1 считаются отдельно от обработчика.
+     if pc==0xEB08:
+      assert exit=='normal' and handler_m1 is None;handler_m1=refresh.m1
+     refresh.before(m,pc,r[15]);s.run();refresh.after(r[15])
+    else:raise AssertionError(('instruction_limit',number,first,second,seen,block))
+    refresh.finish(r[15]);assert (r[14],r[26],r[27])==system
+    if exit=='normal':assert handler_m1 is not None and refresh.m1==handler_m1+5
+    else:assert handler_m1 is None;handler_m1=refresh.m1
+    handler_costs.append(handler_m1);frame_costs.append(refresh.m1);refresh_paths.add((c0,c1,index,block))
+    size=m[0xC22B];actual=list(zip(m[0xC800:0xC800+size:2],m[0xC801:0xC800+size:2]))
     assert actual==wanted and size==2*len(wanted),(number,first,second,seen,block,actual,wanted)
     assert m[0xC24F]==new_seen and m[0xC250]==block and m[0xC22C:0xC231]==packed(first,c0) and m[0xC23C:0xC241]==packed(second,c1)
     assert m[0xC7FF]==m[0xC900]==0xA7 and m[0xC800+size:0xC900]==bytes([0xA7])*(256-size)
@@ -83,6 +105,12 @@ def main():
   real_e011_and_all_d3d_arithmetic=True,independent_geometry_proof=False,decision_paths_derived_from_original_graph=True,
   all_final_registers_proved=False,exact_normal_and_special_frame_returns=True,irq_executed=False,native_execution=False,assembly_executed=False)
  assert len(coverage)==241
+ assert refresh_seeds==set(range(256)) and len(refresh_paths)==482
+ report.update(all_initial_R_values=True,every_instruction_R_checked=True,immutable_opcode_and_prefix_bytes_checked=True,
+  mutable_immediate_operands_not_checked_each_step=True,all_241_paths_both_block_modes_R_checked=True,
+  handler_M1_observed=dict(min=min(handler_costs),max=max(handler_costs)),full_test_frame_M1_observed=dict(min=min(frame_costs),max=max(frame_costs)),
+  external_normal_epilogue_M1=5,empty_RET_entry_M1=1,R_bit7_and_varied_I_IM_IFF_preserved=True,
+  independent_full_handler_M1_oracle=False)
  (ROOT/'Tools/Disasm/Reports/PreviewClipCaseSemanticsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

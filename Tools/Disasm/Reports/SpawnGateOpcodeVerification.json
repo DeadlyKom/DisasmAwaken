@@ -1,0 +1,5959 @@
+{
+  "passed": true,
+  "source_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 18,
+  "selector_cases": 8,
+  "selectors": [
+    {
+      "prepared_HL": 0,
+      "prepared_DE": 0,
+      "fold": 0,
+      "opcode": 201,
+      "decoded_operation": "RET",
+      "decoded_bytes": "c9"
+    },
+    {
+      "prepared_HL": 1,
+      "prepared_DE": 0,
+      "fold": 1,
+      "opcode": 1,
+      "decoded_operation": "LD BC,#3D00",
+      "decoded_bytes": "01003d"
+    },
+    {
+      "prepared_HL": 2,
+      "prepared_DE": 0,
+      "fold": 2,
+      "opcode": 2,
+      "decoded_operation": "LD (BC),A",
+      "decoded_bytes": "02"
+    },
+    {
+      "prepared_HL": 3,
+      "prepared_DE": 0,
+      "fold": 3,
+      "opcode": 3,
+      "decoded_operation": "INC BC",
+      "decoded_bytes": "03"
+    },
+    {
+      "prepared_HL": 4,
+      "prepared_DE": 0,
+      "fold": 4,
+      "opcode": 4,
+      "decoded_operation": "INC B",
+      "decoded_bytes": "04"
+    },
+    {
+      "prepared_HL": 5,
+      "prepared_DE": 0,
+      "fold": 5,
+      "opcode": 5,
+      "decoded_operation": "DEC B",
+      "decoded_bytes": "05"
+    },
+    {
+      "prepared_HL": 6,
+      "prepared_DE": 0,
+      "fold": 6,
+      "opcode": 6,
+      "decoded_operation": "LD B,#00",
+      "decoded_bytes": "0600"
+    },
+    {
+      "prepared_HL": 7,
+      "prepared_DE": 0,
+      "fold": 7,
+      "opcode": 7,
+      "decoded_operation": "RLCA",
+      "decoded_bytes": "07"
+    }
+  ],
+  "selector_opcode_domain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    201
+  ],
+  "eight_representative_seed_words_not_all_32bit_combinations": true,
+  "opcode_02_from_real_selector": true,
+  "schedule_calls": 8,
+  "phases": [
+    {
+      "call": 1,
+      "old_phase": 128,
+      "new_phase": 64,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 64
+        }
+      ]
+    },
+    {
+      "call": 2,
+      "old_phase": 64,
+      "new_phase": 32,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 32
+        }
+      ]
+    },
+    {
+      "call": 3,
+      "old_phase": 32,
+      "new_phase": 16,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 16
+        }
+      ]
+    },
+    {
+      "call": 4,
+      "old_phase": 16,
+      "new_phase": 8,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 8
+        }
+      ]
+    },
+    {
+      "call": 5,
+      "old_phase": 8,
+      "new_phase": 4,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "call": 6,
+      "old_phase": 4,
+      "new_phase": 2,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "call": 7,
+      "old_phase": 2,
+      "new_phase": 1,
+      "stop_PC": 16383,
+      "wide_count": 0,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "call": 8,
+      "old_phase": 1,
+      "new_phase": 128,
+      "stop_PC": 31144,
+      "wide_count": 128,
+      "writes": [
+        {
+          "PC": 31579,
+          "bank": 5,
+          "address": 31577,
+          "value": 128
+        },
+        {
+          "PC": 31584,
+          "bank": 5,
+          "address": 26763,
+          "value": 128
+        }
+      ]
+    }
+  ],
+  "caller_BC_fixture": 26763,
+  "wide_count_written_value": 128,
+  "write_PC": 31584,
+  "write_physical_bank": 5,
+  "all_eight_RAM_banks_and_write_events_compared": true,
+  "original_phase_and_count_not_reassigned_between_schedule_calls": true,
+  "ResetFlightContext_prefix_only": true,
+  "bank_switch_between_prefixes_prepared": true,
+  "natural_caller_BC_and_full_ResetFlightContext_or_scheduler_body_proved": false,
+  "nonzero_count_operand_other_opcode_execution_and_IRQ_exhausted": false,
+  "radar_handoff_original_instructions_checked": 665,
+  "radar_handoff_profiles": [
+    {
+      "radar_phase": 0,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 1,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 2,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 3,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 4,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 5,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 6,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 7,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 8,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 9,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 10,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 11,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 12,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 13,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 14,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "radar_phase": 15,
+      "calls": [
+        {
+          "call": 1,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 64,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 2,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 32,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 3,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 16,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 4,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 8,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 5,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 4,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 6,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 2,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 7,
+          "stop_PC": 43114,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 0,
+          "spawn_phase": 1,
+          "target_address": 26763,
+          "target_value": 0,
+          "target_writes": []
+        },
+        {
+          "call": 8,
+          "stop_PC": 31144,
+          "BC": 26763,
+          "milestones": [
+            43710,
+            43100,
+            43097,
+            43102,
+            43111,
+            31576
+          ],
+          "wide_count": 128,
+          "spawn_phase": 128,
+          "target_address": 26763,
+          "target_value": 128,
+          "target_writes": [
+            [
+              31584,
+              5,
+              26763,
+              128
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "radar_handoff_profile_count": 16,
+  "radar_handoff_calls": 128,
+  "radar_handoff_BC_derived_from_CPU_produced_object_position": true,
+  "radar_handoff_position_bytes_not_reassigned_after_producer": true,
+  "radar_handoff_CPU_producer_banks_cloned_for_each_radar_phase": true,
+  "radar_handoff_no_register_reassignment_between_radar_and_schedule": true,
+  "radar_handoff_real_paging_tail_MainLoop_and_UpdateFrame_prefix_executed": true,
+  "radar_handoff_object_header_marker_and_stack_prepared": true,
+  "radar_handoff_basis_coefficients_prepared_not_natively_proved": true,
+  "radar_handoff_full_intervening_frames_or_natural_object_creation_proved": false,
+  "transformed_record_producer_witness": {
+    "input_words": [
+      24576,
+      24576,
+      24576
+    ],
+    "prepared_matrix": [
+      [
+        -78,
+        -78,
+        0
+      ],
+      [
+        70,
+        69,
+        0
+      ],
+      [
+        -85,
+        -85,
+        0
+      ]
+    ],
+    "original_instructions_checked": 198,
+    "output_words": [
+      35585,
+      26688,
+      32897
+    ],
+    "record_words": [
+      35585,
+      26688,
+      32897
+    ],
+    "model_record_assignment_order": [
+      [
+        2,
+        41246,
+        129
+      ],
+      [
+        2,
+        41247,
+        128
+      ],
+      [
+        2,
+        41244,
+        64
+      ],
+      [
+        2,
+        41245,
+        104
+      ],
+      [
+        2,
+        41242,
+        1
+      ],
+      [
+        2,
+        41243,
+        139
+      ]
+    ],
+    "record_base_fixture": 41216,
+    "Z80_bus_cycle_write_order_proved": false,
+    "transform_PV_clear": true,
+    "real_RenderSceneFrame_continuation_executed": true,
+    "stored_before_negative_depth_rejection": true,
+    "stopped_before_AdvanceRecord": true,
+    "component_high_magnitude_below_render_limit_0x70": true,
+    "matrix_is_prepared_not_proved_reachable_from_game_basis": true,
+    "full_RenderSceneFrame_initialization_and_game_path_proved": false
+  },
+  "player_panel_Byte0_conditional_writer": {
+    "target_address": 42897,
+    "physical_bank": 2,
+    "radar_phase": 0,
+    "CPU_produced_X_high": 145,
+    "CPU_produced_Y_high": 167,
+    "CPU_produced_Depth_high": 128,
+    "calls": [
+      {
+        "call": 1,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 64,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 2,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 32,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 3,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 16,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 4,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 8,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 5,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 4,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 6,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 2,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 7,
+        "stop_PC": 43114,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 1,
+        "target_address": 42897,
+        "target_value": 0,
+        "target_writes": []
+      },
+      {
+        "call": 8,
+        "stop_PC": 31144,
+        "BC": 42897,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 128,
+        "target_address": 42897,
+        "target_value": 128,
+        "target_writes": [
+          [
+            31584,
+            2,
+            42897,
+            128
+          ]
+        ]
+      }
+    ],
+    "BC_not_prepared_between_radar_and_schedule": true,
+    "real_frame_tail_and_MainLoop_executed": true,
+    "producer": {
+      "initial_basis": [
+        32767,
+        0,
+        0,
+        0,
+        32767,
+        0,
+        0,
+        0,
+        32767
+      ],
+      "prepared_angles": [
+        176,
+        17,
+        151
+      ],
+      "prepared_initial_IY": 0,
+      "rotated_basis": [
+        33791,
+        58818,
+        3497,
+        59836,
+        10415,
+        35178,
+        4773,
+        35274,
+        54142
+      ],
+      "copied_coefficients": [
+        [
+          131,
+          233,
+          18
+        ],
+        [
+          229,
+          40,
+          137
+        ],
+        [
+          13,
+          137,
+          211
+        ]
+      ],
+      "input_words": [
+        27800,
+        27784,
+        27401
+      ],
+      "record_words": [
+        37250,
+        42881,
+        32898
+      ],
+      "rotation_and_copy_original_instructions_checked": 698,
+      "actual_banked_rotation_coefficient_copy_and_record_store_executed": true,
+      "matrix_and_position_not_directly_prepared": true,
+      "angle_seed_vector_joint_game_reachability_and_full_frame_proved": false
+    },
+    "object_coordinates_prepared_not_computed": false,
+    "field_role_and_native_reachability_proved": false
+  },
+  "spawn_template_End05_low_byte_conditional_writer": {
+    "target_address": 30657,
+    "physical_bank": 5,
+    "radar_phase": 0,
+    "field": "SpawnTemplates.End05.Unknown00",
+    "original_value": 255,
+    "after_value": 128,
+    "original_source_slot": 17,
+    "original_file_offset": 6654,
+    "original_disk_offset": 242942,
+    "EndCode_address": 30658,
+    "EndCode_after": 128,
+    "calls": [
+      {
+        "call": 1,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 64,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 2,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 32,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 3,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 16,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 4,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 8,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 5,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 4,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 6,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 2,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 7,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 1,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 8,
+        "stop_PC": 31144,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 128,
+        "target_address": 30657,
+        "target_value": 128,
+        "target_writes": [
+          [
+            31584,
+            5,
+            30657,
+            128
+          ]
+        ]
+      }
+    ],
+    "producer": {
+      "initial_basis": [
+        32767,
+        0,
+        0,
+        0,
+        32767,
+        0,
+        0,
+        0,
+        32767
+      ],
+      "prepared_angles": [
+        254,
+        85,
+        200
+      ],
+      "prepared_initial_IY": 0,
+      "rotated_basis": [
+        61027,
+        32059,
+        4518,
+        15417,
+        6386,
+        37599,
+        37175,
+        64011,
+        49366
+      ],
+      "copied_coefficients": [
+        [
+          238,
+          60,
+          145
+        ],
+        [
+          125,
+          24,
+          250
+        ],
+        [
+          17,
+          146,
+          192
+        ]
+      ],
+      "input_words": [
+        27684,
+        25969,
+        27999
+      ],
+      "record_words": [
+        49536,
+        30593,
+        32898
+      ],
+      "rotation_and_copy_original_instructions_checked": 698,
+      "actual_banked_rotation_coefficient_copy_and_record_store_executed": true,
+      "matrix_and_position_not_directly_prepared": true,
+      "angle_seed_vector_joint_game_reachability_and_full_frame_proved": false
+    },
+    "original_allocation_failure_tail": {
+      "start": 31144,
+      "stop": 43114,
+      "SP": 49150,
+      "visited_original_instructions": [
+        31144,
+        31147,
+        31148,
+        31180,
+        59809,
+        59813,
+        59816,
+        59818,
+        59821,
+        59823,
+        59816,
+        59818,
+        59821,
+        59823,
+        59825,
+        59828,
+        59830,
+        31183
+      ],
+      "non_stack_writes": [
+        [
+          31144,
+          5,
+          31585,
+          127
+        ]
+      ],
+      "final_Count_operand": 127,
+      "no_free_record_marker": 41280,
+      "registers_or_memory_reassigned_after_eighth_handoff": false,
+      "free_record_success_path_executed": false
+    },
+    "BC_not_prepared_between_radar_and_schedule": true,
+    "real_frame_tail_and_MainLoop_executed": true,
+    "field_role_and_joint_native_reachability_proved": false
+  },
+  "spawn_template_End05_writer_success_tail": {
+    "target_address": 30657,
+    "physical_bank": 5,
+    "free_record": 41280,
+    "list_end_marker": 41344,
+    "producer": {
+      "initial_basis": [
+        32767,
+        0,
+        0,
+        0,
+        32767,
+        0,
+        0,
+        0,
+        32767
+      ],
+      "prepared_angles": [
+        254,
+        85,
+        200
+      ],
+      "prepared_initial_IY": 0,
+      "rotated_basis": [
+        61027,
+        32059,
+        4518,
+        15417,
+        6386,
+        37599,
+        37175,
+        64011,
+        49366
+      ],
+      "copied_coefficients": [
+        [
+          238,
+          60,
+          145
+        ],
+        [
+          125,
+          24,
+          250
+        ],
+        [
+          17,
+          146,
+          192
+        ]
+      ],
+      "input_words": [
+        27684,
+        25969,
+        27999
+      ],
+      "record_words": [
+        49536,
+        30593,
+        32898
+      ],
+      "rotation_and_copy_original_instructions_checked": 698,
+      "actual_banked_rotation_coefficient_copy_and_record_store_executed": true,
+      "matrix_and_position_not_directly_prepared": true,
+      "angle_seed_vector_joint_game_reachability_and_full_frame_proved": false
+    },
+    "calls": [
+      {
+        "call": 1,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 64,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 2,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 32,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 3,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 16,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 4,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 8,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 5,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 4,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 6,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 2,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 7,
+        "stop_PC": 43114,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 1,
+        "target_address": 30657,
+        "target_value": 255,
+        "target_writes": []
+      },
+      {
+        "call": 8,
+        "stop_PC": 31144,
+        "BC": 30657,
+        "milestones": [
+          43710,
+          43100,
+          43097,
+          43102,
+          43111,
+          31576
+        ],
+        "wide_count": 0,
+        "spawn_phase": 128,
+        "target_address": 30657,
+        "target_value": 128,
+        "target_writes": [
+          [
+            31584,
+            5,
+            30657,
+            128
+          ]
+        ]
+      }
+    ],
+    "instruction_steps": 910,
+    "visited_instruction_addresses": [
+      {
+        "region": "Action",
+        "address": 25823
+      },
+      {
+        "region": "Action",
+        "address": 25826
+      },
+      {
+        "region": "Action",
+        "address": 25828
+      },
+      {
+        "region": "Action",
+        "address": 25829
+      },
+      {
+        "region": "Action",
+        "address": 25831
+      },
+      {
+        "region": "Action",
+        "address": 25834
+      },
+      {
+        "region": "Action",
+        "address": 25835
+      },
+      {
+        "region": "Action",
+        "address": 25836
+      },
+      {
+        "region": "Action",
+        "address": 25837
+      },
+      {
+        "region": "Action",
+        "address": 25838
+      },
+      {
+        "region": "Action",
+        "address": 25839
+      },
+      {
+        "region": "Action",
+        "address": 26126
+      },
+      {
+        "region": "Action",
+        "address": 26129
+      },
+      {
+        "region": "Action",
+        "address": 26130
+      },
+      {
+        "region": "Action",
+        "address": 26132
+      },
+      {
+        "region": "Action",
+        "address": 26134
+      },
+      {
+        "region": "Action",
+        "address": 26138
+      },
+      {
+        "region": "Action",
+        "address": 26142
+      },
+      {
+        "region": "Action",
+        "address": 26155
+      },
+      {
+        "region": "Action",
+        "address": 26158
+      },
+      {
+        "region": "Action",
+        "address": 26159
+      },
+      {
+        "region": "Action",
+        "address": 27887
+      },
+      {
+        "region": "Action",
+        "address": 27888
+      },
+      {
+        "region": "Action",
+        "address": 27889
+      },
+      {
+        "region": "Action",
+        "address": 27891
+      },
+      {
+        "region": "Action",
+        "address": 27894
+      },
+      {
+        "region": "Action",
+        "address": 27895
+      },
+      {
+        "region": "Action",
+        "address": 27899
+      },
+      {
+        "region": "Action",
+        "address": 27902
+      },
+      {
+        "region": "Action",
+        "address": 27903
+      },
+      {
+        "region": "Action",
+        "address": 27904
+      },
+      {
+        "region": "Action",
+        "address": 27906
+      },
+      {
+        "region": "Action",
+        "address": 27909
+      },
+      {
+        "region": "Action",
+        "address": 31144
+      },
+      {
+        "region": "Action",
+        "address": 31147
+      },
+      {
+        "region": "Action",
+        "address": 31148
+      },
+      {
+        "region": "Action",
+        "address": 31180
+      },
+      {
+        "region": "Action",
+        "address": 31183
+      },
+      {
+        "region": "Action",
+        "address": 31184
+      },
+      {
+        "region": "Action",
+        "address": 31186
+      },
+      {
+        "region": "Action",
+        "address": 31188
+      },
+      {
+        "region": "Action",
+        "address": 31191
+      },
+      {
+        "region": "Action",
+        "address": 31192
+      },
+      {
+        "region": "Action",
+        "address": 31193
+      },
+      {
+        "region": "Action",
+        "address": 31195
+      },
+      {
+        "region": "Action",
+        "address": 31197
+      },
+      {
+        "region": "Action",
+        "address": 31199
+      },
+      {
+        "region": "Action",
+        "address": 31202
+      },
+      {
+        "region": "Action",
+        "address": 31203
+      },
+      {
+        "region": "Action",
+        "address": 31207
+      },
+      {
+        "region": "Action",
+        "address": 31208
+      },
+      {
+        "region": "Action",
+        "address": 31211
+      },
+      {
+        "region": "Action",
+        "address": 31212
+      },
+      {
+        "region": "Action",
+        "address": 31213
+      },
+      {
+        "region": "Action",
+        "address": 31216
+      },
+      {
+        "region": "Action",
+        "address": 31218
+      },
+      {
+        "region": "Action",
+        "address": 31220
+      },
+      {
+        "region": "Action",
+        "address": 31223
+      },
+      {
+        "region": "Action",
+        "address": 31226
+      },
+      {
+        "region": "Action",
+        "address": 31227
+      },
+      {
+        "region": "Action",
+        "address": 31230
+      },
+      {
+        "region": "Action",
+        "address": 31232
+      },
+      {
+        "region": "Action",
+        "address": 31234
+      },
+      {
+        "region": "Action",
+        "address": 31237
+      },
+      {
+        "region": "Action",
+        "address": 31240
+      },
+      {
+        "region": "Action",
+        "address": 31241
+      },
+      {
+        "region": "Action",
+        "address": 31244
+      },
+      {
+        "region": "Action",
+        "address": 31246
+      },
+      {
+        "region": "Action",
+        "address": 31248
+      },
+      {
+        "region": "Action",
+        "address": 31251
+      },
+      {
+        "region": "Action",
+        "address": 31254
+      },
+      {
+        "region": "Action",
+        "address": 31255
+      },
+      {
+        "region": "Action",
+        "address": 31256
+      },
+      {
+        "region": "Action",
+        "address": 31257
+      },
+      {
+        "region": "Action",
+        "address": 31258
+      },
+      {
+        "region": "Action",
+        "address": 31260
+      },
+      {
+        "region": "Action",
+        "address": 31261
+      },
+      {
+        "region": "Action",
+        "address": 31264
+      },
+      {
+        "region": "Action",
+        "address": 31267
+      },
+      {
+        "region": "Action",
+        "address": 31269
+      },
+      {
+        "region": "Action",
+        "address": 31272
+      },
+      {
+        "region": "Action",
+        "address": 31275
+      },
+      {
+        "region": "Action",
+        "address": 31277
+      },
+      {
+        "region": "Action",
+        "address": 31279
+      },
+      {
+        "region": "Action",
+        "address": 31281
+      },
+      {
+        "region": "Action",
+        "address": 31284
+      },
+      {
+        "region": "Action",
+        "address": 31288
+      },
+      {
+        "region": "Action",
+        "address": 31291
+      },
+      {
+        "region": "Action",
+        "address": 31292
+      },
+      {
+        "region": "Action",
+        "address": 31294
+      },
+      {
+        "region": "Action",
+        "address": 31296
+      },
+      {
+        "region": "Action",
+        "address": 31298
+      },
+      {
+        "region": "Action",
+        "address": 31300
+      },
+      {
+        "region": "Action",
+        "address": 31301
+      },
+      {
+        "region": "Action",
+        "address": 31304
+      },
+      {
+        "region": "Action",
+        "address": 31307
+      },
+      {
+        "region": "Action",
+        "address": 31308
+      },
+      {
+        "region": "Action",
+        "address": 31310
+      },
+      {
+        "region": "Action",
+        "address": 31313
+      },
+      {
+        "region": "Action",
+        "address": 31316
+      },
+      {
+        "region": "Action",
+        "address": 31317
+      },
+      {
+        "region": "Action",
+        "address": 31319
+      },
+      {
+        "region": "Action",
+        "address": 31320
+      },
+      {
+        "region": "Action",
+        "address": 31321
+      },
+      {
+        "region": "Action",
+        "address": 31323
+      },
+      {
+        "region": "Action",
+        "address": 31324
+      },
+      {
+        "region": "Action",
+        "address": 31325
+      },
+      {
+        "region": "Action",
+        "address": 31328
+      },
+      {
+        "region": "Action",
+        "address": 31329
+      },
+      {
+        "region": "Action",
+        "address": 31332
+      },
+      {
+        "region": "Action",
+        "address": 31335
+      },
+      {
+        "region": "Action",
+        "address": 31339
+      },
+      {
+        "region": "Action",
+        "address": 31343
+      },
+      {
+        "region": "Action",
+        "address": 31347
+      },
+      {
+        "region": "Action",
+        "address": 31351
+      },
+      {
+        "region": "Action",
+        "address": 31355
+      },
+      {
+        "region": "Action",
+        "address": 31358
+      },
+      {
+        "region": "Action",
+        "address": 31361
+      },
+      {
+        "region": "Action",
+        "address": 31364
+      },
+      {
+        "region": "Action",
+        "address": 31367
+      },
+      {
+        "region": "Action",
+        "address": 31370
+      },
+      {
+        "region": "Action",
+        "address": 31371
+      },
+      {
+        "region": "Action",
+        "address": 31372
+      },
+      {
+        "region": "Action",
+        "address": 31375
+      },
+      {
+        "region": "Action",
+        "address": 31376
+      },
+      {
+        "region": "Action",
+        "address": 31377
+      },
+      {
+        "region": "Action",
+        "address": 31378
+      },
+      {
+        "region": "Action",
+        "address": 31382
+      },
+      {
+        "region": "Action",
+        "address": 31385
+      },
+      {
+        "region": "Action",
+        "address": 31389
+      },
+      {
+        "region": "Action",
+        "address": 31390
+      },
+      {
+        "region": "Action",
+        "address": 31393
+      },
+      {
+        "region": "Action",
+        "address": 31396
+      },
+      {
+        "region": "Action",
+        "address": 31400
+      },
+      {
+        "region": "Action",
+        "address": 31404
+      },
+      {
+        "region": "Action",
+        "address": 31407
+      },
+      {
+        "region": "Action",
+        "address": 31410
+      },
+      {
+        "region": "Action",
+        "address": 31413
+      },
+      {
+        "region": "Action",
+        "address": 31416
+      },
+      {
+        "region": "Action",
+        "address": 31418
+      },
+      {
+        "region": "Action",
+        "address": 31420
+      },
+      {
+        "region": "Action",
+        "address": 31421
+      },
+      {
+        "region": "Action",
+        "address": 31423
+      },
+      {
+        "region": "Action",
+        "address": 31424
+      },
+      {
+        "region": "Action",
+        "address": 31427
+      },
+      {
+        "region": "Action",
+        "address": 32393
+      },
+      {
+        "region": "Action",
+        "address": 32396
+      },
+      {
+        "region": "Action",
+        "address": 32399
+      },
+      {
+        "region": "Action",
+        "address": 32400
+      },
+      {
+        "region": "Action",
+        "address": 32402
+      },
+      {
+        "region": "Action",
+        "address": 32404
+      },
+      {
+        "region": "Action",
+        "address": 32407
+      },
+      {
+        "region": "Action",
+        "address": 32410
+      },
+      {
+        "region": "Action",
+        "address": 43724
+      },
+      {
+        "region": "Action",
+        "address": 43725
+      },
+      {
+        "region": "Action",
+        "address": 43727
+      },
+      {
+        "region": "Action",
+        "address": 43728
+      },
+      {
+        "region": "Action",
+        "address": 43729
+      },
+      {
+        "region": "Action",
+        "address": 43730
+      },
+      {
+        "region": "Action",
+        "address": 43731
+      },
+      {
+        "region": "Action",
+        "address": 43733
+      },
+      {
+        "region": "Action",
+        "address": 43736
+      },
+      {
+        "region": "Action",
+        "address": 43737
+      },
+      {
+        "region": "Action",
+        "address": 43738
+      },
+      {
+        "region": "Action",
+        "address": 43739
+      },
+      {
+        "region": "Action",
+        "address": 43740
+      },
+      {
+        "region": "Action",
+        "address": 43742
+      },
+      {
+        "region": "Action",
+        "address": 43745
+      },
+      {
+        "region": "Action",
+        "address": 43803
+      },
+      {
+        "region": "Action",
+        "address": 43804
+      },
+      {
+        "region": "Action",
+        "address": 43807
+      },
+      {
+        "region": "Action",
+        "address": 43809
+      },
+      {
+        "region": "Action",
+        "address": 43810
+      },
+      {
+        "region": "Action",
+        "address": 59809
+      },
+      {
+        "region": "Action",
+        "address": 59813
+      },
+      {
+        "region": "Action",
+        "address": 59816
+      },
+      {
+        "region": "Action",
+        "address": 59818
+      },
+      {
+        "region": "Action",
+        "address": 59821
+      },
+      {
+        "region": "Action",
+        "address": 59823
+      },
+      {
+        "region": "Action",
+        "address": 59825
+      },
+      {
+        "region": "Action",
+        "address": 59828
+      },
+      {
+        "region": "Action",
+        "address": 59830
+      },
+      {
+        "region": "Action",
+        "address": 59831
+      },
+      {
+        "region": "Action",
+        "address": 59834
+      },
+      {
+        "region": "Action",
+        "address": 59838
+      },
+      {
+        "region": "Action",
+        "address": 59839
+      },
+      {
+        "region": "Action",
+        "address": 59841
+      },
+      {
+        "region": "Action",
+        "address": 60281
+      },
+      {
+        "region": "Action",
+        "address": 60282
+      },
+      {
+        "region": "Action",
+        "address": 60285
+      },
+      {
+        "region": "Action",
+        "address": 60288
+      },
+      {
+        "region": "Action",
+        "address": 60289
+      },
+      {
+        "region": "Action",
+        "address": 60292
+      },
+      {
+        "region": "Action",
+        "address": 60316
+      },
+      {
+        "region": "Action",
+        "address": 60317
+      },
+      {
+        "region": "Action",
+        "address": 60320
+      },
+      {
+        "region": "Action",
+        "address": 60330
+      },
+      {
+        "region": "Action",
+        "address": 60331
+      },
+      {
+        "region": "Action",
+        "address": 60334
+      },
+      {
+        "region": "Action",
+        "address": 60337
+      },
+      {
+        "region": "Action",
+        "address": 60338
+      },
+      {
+        "region": "Action",
+        "address": 60341
+      },
+      {
+        "region": "Action",
+        "address": 60344
+      },
+      {
+        "region": "Action",
+        "address": 60345
+      },
+      {
+        "region": "Action",
+        "address": 60348
+      },
+      {
+        "region": "Action",
+        "address": 60358
+      },
+      {
+        "region": "Action",
+        "address": 60359
+      },
+      {
+        "region": "Action",
+        "address": 60362
+      },
+      {
+        "region": "Action",
+        "address": 60365
+      },
+      {
+        "region": "Action",
+        "address": 60366
+      },
+      {
+        "region": "Action",
+        "address": 60369
+      },
+      {
+        "region": "Action",
+        "address": 60424
+      },
+      {
+        "region": "Action",
+        "address": 60425
+      },
+      {
+        "region": "Action",
+        "address": 60426
+      },
+      {
+        "region": "Action",
+        "address": 60427
+      },
+      {
+        "region": "Action",
+        "address": 60428
+      },
+      {
+        "region": "Action",
+        "address": 60429
+      },
+      {
+        "region": "Action",
+        "address": 60430
+      },
+      {
+        "region": "Action",
+        "address": 60431
+      },
+      {
+        "region": "Action",
+        "address": 60432
+      },
+      {
+        "region": "Action",
+        "address": 60433
+      },
+      {
+        "region": "Action",
+        "address": 60434
+      },
+      {
+        "region": "Action",
+        "address": 60435
+      },
+      {
+        "region": "Action",
+        "address": 60437
+      },
+      {
+        "region": "Action",
+        "address": 60438
+      },
+      {
+        "region": "Action",
+        "address": 60440
+      },
+      {
+        "region": "Action",
+        "address": 60441
+      },
+      {
+        "region": "Action",
+        "address": 60443
+      },
+      {
+        "region": "Action",
+        "address": 60444
+      },
+      {
+        "region": "Action",
+        "address": 60446
+      },
+      {
+        "region": "Action",
+        "address": 60447
+      },
+      {
+        "region": "Action",
+        "address": 60449
+      },
+      {
+        "region": "Action",
+        "address": 60450
+      },
+      {
+        "region": "Action",
+        "address": 60452
+      },
+      {
+        "region": "Action",
+        "address": 60453
+      },
+      {
+        "region": "Action",
+        "address": 60454
+      },
+      {
+        "region": "Action",
+        "address": 60455
+      },
+      {
+        "region": "Action",
+        "address": 60456
+      },
+      {
+        "region": "Action",
+        "address": 60457
+      },
+      {
+        "region": "Action",
+        "address": 60458
+      },
+      {
+        "region": "Action",
+        "address": 60459
+      },
+      {
+        "region": "Action",
+        "address": 60461
+      },
+      {
+        "region": "Action",
+        "address": 60462
+      },
+      {
+        "region": "Action",
+        "address": 60464
+      },
+      {
+        "region": "Action",
+        "address": 60465
+      },
+      {
+        "region": "Action",
+        "address": 60467
+      },
+      {
+        "region": "Action",
+        "address": 60468
+      },
+      {
+        "region": "Action",
+        "address": 60470
+      },
+      {
+        "region": "Action",
+        "address": 60471
+      },
+      {
+        "region": "Action",
+        "address": 60472
+      },
+      {
+        "region": "Action",
+        "address": 60473
+      },
+      {
+        "region": "Action",
+        "address": 60474
+      },
+      {
+        "region": "Action",
+        "address": 60476
+      },
+      {
+        "region": "Action",
+        "address": 60477
+      },
+      {
+        "region": "Action",
+        "address": 60478
+      },
+      {
+        "region": "Action",
+        "address": 60480
+      },
+      {
+        "region": "Action",
+        "address": 60482
+      },
+      {
+        "region": "Action",
+        "address": 60483
+      },
+      {
+        "region": "Action",
+        "address": 60484
+      },
+      {
+        "region": "Action",
+        "address": 60486
+      },
+      {
+        "region": "Action",
+        "address": 60488
+      },
+      {
+        "region": "Action",
+        "address": 60489
+      },
+      {
+        "region": "Action",
+        "address": 60490
+      },
+      {
+        "region": "Action",
+        "address": 60491
+      },
+      {
+        "region": "Action",
+        "address": 60492
+      },
+      {
+        "region": "Action",
+        "address": 60493
+      },
+      {
+        "region": "Action",
+        "address": 60494
+      },
+      {
+        "region": "Action",
+        "address": 60495
+      },
+      {
+        "region": "Action",
+        "address": 60496
+      },
+      {
+        "region": "Action",
+        "address": 60497
+      },
+      {
+        "region": "Action",
+        "address": 60498
+      },
+      {
+        "region": "Action",
+        "address": 60499
+      },
+      {
+        "region": "Voxel",
+        "address": 60416
+      },
+      {
+        "region": "Voxel",
+        "address": 60419
+      },
+      {
+        "region": "Voxel",
+        "address": 60422
+      },
+      {
+        "region": "Voxel",
+        "address": 60425
+      },
+      {
+        "region": "Voxel",
+        "address": 60427
+      },
+      {
+        "region": "Voxel",
+        "address": 60430
+      },
+      {
+        "region": "Voxel",
+        "address": 60432
+      },
+      {
+        "region": "Voxel",
+        "address": 60435
+      },
+      {
+        "region": "Voxel",
+        "address": 60437
+      },
+      {
+        "region": "Voxel",
+        "address": 60440
+      },
+      {
+        "region": "Voxel",
+        "address": 60467
+      },
+      {
+        "region": "Voxel",
+        "address": 60470
+      },
+      {
+        "region": "Voxel",
+        "address": 60472
+      },
+      {
+        "region": "Voxel",
+        "address": 60475
+      },
+      {
+        "region": "Voxel",
+        "address": 60476
+      },
+      {
+        "region": "Voxel",
+        "address": 60477
+      },
+      {
+        "region": "Voxel",
+        "address": 60479
+      },
+      {
+        "region": "Voxel",
+        "address": 60480
+      },
+      {
+        "region": "Voxel",
+        "address": 60483
+      },
+      {
+        "region": "Voxel",
+        "address": 60486
+      },
+      {
+        "region": "Voxel",
+        "address": 60489
+      },
+      {
+        "region": "Voxel",
+        "address": 60492
+      },
+      {
+        "region": "Voxel",
+        "address": 60495
+      },
+      {
+        "region": "Voxel",
+        "address": 60498
+      },
+      {
+        "region": "Voxel",
+        "address": 60499
+      },
+      {
+        "region": "Voxel",
+        "address": 60502
+      },
+      {
+        "region": "Voxel",
+        "address": 60503
+      },
+      {
+        "region": "Voxel",
+        "address": 60507
+      },
+      {
+        "region": "Voxel",
+        "address": 60510
+      },
+      {
+        "region": "Voxel",
+        "address": 60513
+      },
+      {
+        "region": "Voxel",
+        "address": 60516
+      },
+      {
+        "region": "Voxel",
+        "address": 60519
+      },
+      {
+        "region": "Voxel",
+        "address": 60523
+      },
+      {
+        "region": "Voxel",
+        "address": 60525
+      },
+      {
+        "region": "Voxel",
+        "address": 60528
+      },
+      {
+        "region": "Voxel",
+        "address": 60531
+      },
+      {
+        "region": "Voxel",
+        "address": 60534
+      },
+      {
+        "region": "Voxel",
+        "address": 60538
+      },
+      {
+        "region": "Voxel",
+        "address": 60542
+      }
+    ],
+    "writes": [
+      [
+        31144,
+        5,
+        31585,
+        127
+      ],
+      [
+        59809,
+        2,
+        49146,
+        207
+      ],
+      [
+        59809,
+        2,
+        49147,
+        121
+      ],
+      [
+        59834,
+        2,
+        41304,
+        0
+      ],
+      [
+        31184,
+        2,
+        49146,
+        64
+      ],
+      [
+        31184,
+        2,
+        49147,
+        161
+      ],
+      [
+        60316,
+        2,
+        49146,
+        215
+      ],
+      [
+        60316,
+        2,
+        49147,
+        121
+      ],
+      [
+        60429,
+        2,
+        49144,
+        254
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60414,
+        254
+      ],
+      [
+        60493,
+        0,
+        60413,
+        6
+      ],
+      [
+        60495,
+        0,
+        60412,
+        200
+      ],
+      [
+        60496,
+        2,
+        49144,
+        200
+      ],
+      [
+        60496,
+        2,
+        49145,
+        6
+      ],
+      [
+        31199,
+        2,
+        41286,
+        76
+      ],
+      [
+        31203,
+        2,
+        41295,
+        100
+      ],
+      [
+        43724,
+        2,
+        49146,
+        235
+      ],
+      [
+        43724,
+        2,
+        49147,
+        121
+      ],
+      [
+        43803,
+        2,
+        49144,
+        216
+      ],
+      [
+        43803,
+        2,
+        49145,
+        170
+      ],
+      [
+        43803,
+        2,
+        49142,
+        193
+      ],
+      [
+        43803,
+        2,
+        49143,
+        119
+      ],
+      [
+        43803,
+        2,
+        49144,
+        225
+      ],
+      [
+        43803,
+        2,
+        49145,
+        170
+      ],
+      [
+        43803,
+        2,
+        49142,
+        193
+      ],
+      [
+        43803,
+        2,
+        49143,
+        119
+      ],
+      [
+        31212,
+        2,
+        49146,
+        8
+      ],
+      [
+        31212,
+        2,
+        49147,
+        2
+      ],
+      [
+        60288,
+        2,
+        49144,
+        240
+      ],
+      [
+        60288,
+        2,
+        49145,
+        121
+      ],
+      [
+        60429,
+        2,
+        49142,
+        1
+      ],
+      [
+        60429,
+        2,
+        49143,
+        236
+      ],
+      [
+        60491,
+        0,
+        60417,
+        0
+      ],
+      [
+        60493,
+        0,
+        60416,
+        71
+      ],
+      [
+        60495,
+        0,
+        60415,
+        241
+      ],
+      [
+        60496,
+        2,
+        49142,
+        241
+      ],
+      [
+        60496,
+        2,
+        49143,
+        71
+      ],
+      [
+        31220,
+        2,
+        41284,
+        248
+      ],
+      [
+        31223,
+        2,
+        41285,
+        35
+      ],
+      [
+        31226,
+        2,
+        49144,
+        248
+      ],
+      [
+        31226,
+        2,
+        49145,
+        35
+      ],
+      [
+        60288,
+        2,
+        49142,
+        254
+      ],
+      [
+        60288,
+        2,
+        49143,
+        121
+      ],
+      [
+        60429,
+        2,
+        49140,
+        1
+      ],
+      [
+        60429,
+        2,
+        49141,
+        236
+      ],
+      [
+        60491,
+        0,
+        60417,
+        4
+      ],
+      [
+        60493,
+        0,
+        60416,
+        15
+      ],
+      [
+        60495,
+        0,
+        60415,
+        162
+      ],
+      [
+        60496,
+        2,
+        49140,
+        162
+      ],
+      [
+        60496,
+        2,
+        49141,
+        15
+      ],
+      [
+        31234,
+        2,
+        41282,
+        209
+      ],
+      [
+        31237,
+        2,
+        41283,
+        7
+      ],
+      [
+        31240,
+        2,
+        49142,
+        209
+      ],
+      [
+        31240,
+        2,
+        49143,
+        7
+      ],
+      [
+        60288,
+        2,
+        49140,
+        12
+      ],
+      [
+        60288,
+        2,
+        49141,
+        122
+      ],
+      [
+        60429,
+        2,
+        49138,
+        1
+      ],
+      [
+        60429,
+        2,
+        49139,
+        236
+      ],
+      [
+        60491,
+        0,
+        60417,
+        7
+      ],
+      [
+        60493,
+        0,
+        60416,
+        140
+      ],
+      [
+        60495,
+        0,
+        60415,
+        215
+      ],
+      [
+        60496,
+        2,
+        49138,
+        215
+      ],
+      [
+        60496,
+        2,
+        49139,
+        140
+      ],
+      [
+        31248,
+        2,
+        41280,
+        107
+      ],
+      [
+        31251,
+        2,
+        41281,
+        198
+      ],
+      [
+        27887,
+        2,
+        49146,
+        35
+      ],
+      [
+        27887,
+        2,
+        49147,
+        122
+      ],
+      [
+        43803,
+        2,
+        49144,
+        246
+      ],
+      [
+        43803,
+        2,
+        49145,
+        108
+      ],
+      [
+        43803,
+        2,
+        49142,
+        54
+      ],
+      [
+        43803,
+        2,
+        49143,
+        0
+      ],
+      [
+        27902,
+        2,
+        49144,
+        0
+      ],
+      [
+        27902,
+        2,
+        49145,
+        109
+      ],
+      [
+        60422,
+        3,
+        60506,
+        2
+      ],
+      [
+        60427,
+        3,
+        60541,
+        12
+      ],
+      [
+        60432,
+        3,
+        60537,
+        12
+      ],
+      [
+        60437,
+        3,
+        60524,
+        13
+      ],
+      [
+        60480,
+        2,
+        42901,
+        107
+      ],
+      [
+        60483,
+        2,
+        42902,
+        198
+      ],
+      [
+        60486,
+        2,
+        42903,
+        209
+      ],
+      [
+        60489,
+        2,
+        42904,
+        7
+      ],
+      [
+        60492,
+        2,
+        42905,
+        248
+      ],
+      [
+        60495,
+        2,
+        42906,
+        35
+      ],
+      [
+        60499,
+        2,
+        42908,
+        26
+      ],
+      [
+        60503,
+        2,
+        42907,
+        2
+      ],
+      [
+        60507,
+        2,
+        42909,
+        0
+      ],
+      [
+        60510,
+        2,
+        42910,
+        216
+      ],
+      [
+        60513,
+        2,
+        42911,
+        0
+      ],
+      [
+        60516,
+        2,
+        42912,
+        216
+      ],
+      [
+        60519,
+        2,
+        42913,
+        1
+      ],
+      [
+        60525,
+        2,
+        42914,
+        13
+      ],
+      [
+        60528,
+        2,
+        42915,
+        192
+      ],
+      [
+        60531,
+        2,
+        42916,
+        0
+      ],
+      [
+        60534,
+        2,
+        42917,
+        12
+      ],
+      [
+        60538,
+        2,
+        42918,
+        12
+      ],
+      [
+        43803,
+        2,
+        49144,
+        5
+      ],
+      [
+        43803,
+        2,
+        49145,
+        109
+      ],
+      [
+        43803,
+        2,
+        49142,
+        18
+      ],
+      [
+        43803,
+        2,
+        49143,
+        0
+      ],
+      [
+        31269,
+        5,
+        27961,
+        1
+      ],
+      [
+        31281,
+        5,
+        27965,
+        26
+      ],
+      [
+        31284,
+        2,
+        41287,
+        0
+      ],
+      [
+        60330,
+        2,
+        49146,
+        59
+      ],
+      [
+        60330,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        230
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60390,
+        254
+      ],
+      [
+        60493,
+        0,
+        60389,
+        67
+      ],
+      [
+        60495,
+        0,
+        60388,
+        150
+      ],
+      [
+        60496,
+        2,
+        49144,
+        150
+      ],
+      [
+        60496,
+        2,
+        49145,
+        67
+      ],
+      [
+        31301,
+        2,
+        41288,
+        65
+      ],
+      [
+        60337,
+        2,
+        49146,
+        75
+      ],
+      [
+        60337,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        233
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60393,
+        254
+      ],
+      [
+        60493,
+        0,
+        60392,
+        95
+      ],
+      [
+        60495,
+        0,
+        60391,
+        186
+      ],
+      [
+        60496,
+        2,
+        49144,
+        186
+      ],
+      [
+        60496,
+        2,
+        49145,
+        95
+      ],
+      [
+        31310,
+        2,
+        41289,
+        26
+      ],
+      [
+        60358,
+        2,
+        49146,
+        84
+      ],
+      [
+        60358,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        242
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60402,
+        254
+      ],
+      [
+        60493,
+        0,
+        60401,
+        58
+      ],
+      [
+        60495,
+        0,
+        60400,
+        117
+      ],
+      [
+        60496,
+        2,
+        49144,
+        117
+      ],
+      [
+        60496,
+        2,
+        49145,
+        58
+      ],
+      [
+        31329,
+        2,
+        41297,
+        32
+      ],
+      [
+        60344,
+        2,
+        49146,
+        103
+      ],
+      [
+        60344,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        236
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60396,
+        254
+      ],
+      [
+        60493,
+        0,
+        60395,
+        3
+      ],
+      [
+        60495,
+        0,
+        60394,
+        89
+      ],
+      [
+        60496,
+        2,
+        49144,
+        89
+      ],
+      [
+        60496,
+        2,
+        49145,
+        3
+      ],
+      [
+        31335,
+        2,
+        41298,
+        0
+      ],
+      [
+        31339,
+        2,
+        41292,
+        0
+      ],
+      [
+        31343,
+        2,
+        41300,
+        0
+      ],
+      [
+        31347,
+        2,
+        41301,
+        255
+      ],
+      [
+        31351,
+        2,
+        41291,
+        255
+      ],
+      [
+        31358,
+        2,
+        41293,
+        7
+      ],
+      [
+        31361,
+        2,
+        41294,
+        8
+      ],
+      [
+        60365,
+        2,
+        49146,
+        135
+      ],
+      [
+        60365,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        245
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60405,
+        254
+      ],
+      [
+        60493,
+        0,
+        60404,
+        4
+      ],
+      [
+        60495,
+        0,
+        60403,
+        26
+      ],
+      [
+        60496,
+        2,
+        49144,
+        26
+      ],
+      [
+        60496,
+        2,
+        49145,
+        4
+      ],
+      [
+        31382,
+        2,
+        41299,
+        58
+      ],
+      [
+        31385,
+        2,
+        41296,
+        32
+      ],
+      [
+        31390,
+        2,
+        41316,
+        0
+      ],
+      [
+        31393,
+        2,
+        41303,
+        0
+      ],
+      [
+        31396,
+        2,
+        41312,
+        255
+      ],
+      [
+        31400,
+        2,
+        41313,
+        255
+      ],
+      [
+        31404,
+        0,
+        60381,
+        0
+      ],
+      [
+        60281,
+        2,
+        49146,
+        178
+      ],
+      [
+        60281,
+        2,
+        49147,
+        122
+      ],
+      [
+        60429,
+        2,
+        49144,
+        221
+      ],
+      [
+        60429,
+        2,
+        49145,
+        235
+      ],
+      [
+        60491,
+        0,
+        60381,
+        1
+      ],
+      [
+        60493,
+        0,
+        60380,
+        89
+      ],
+      [
+        60495,
+        0,
+        60379,
+        64
+      ],
+      [
+        60496,
+        2,
+        49144,
+        64
+      ],
+      [
+        60496,
+        2,
+        49145,
+        89
+      ],
+      [
+        31413,
+        2,
+        41302,
+        0
+      ],
+      [
+        31424,
+        2,
+        41304,
+        14
+      ],
+      [
+        43724,
+        2,
+        49146,
+        143
+      ],
+      [
+        43724,
+        2,
+        49147,
+        126
+      ],
+      [
+        43803,
+        2,
+        49144,
+        216
+      ],
+      [
+        43803,
+        2,
+        49145,
+        170
+      ],
+      [
+        43803,
+        2,
+        49142,
+        18
+      ],
+      [
+        43803,
+        2,
+        49143,
+        14
+      ],
+      [
+        43803,
+        2,
+        49144,
+        225
+      ],
+      [
+        43803,
+        2,
+        49145,
+        170
+      ],
+      [
+        43803,
+        2,
+        49142,
+        18
+      ],
+      [
+        43803,
+        2,
+        49143,
+        14
+      ],
+      [
+        32407,
+        2,
+        41317,
+        2
+      ],
+      [
+        26155,
+        2,
+        49146,
+        17
+      ],
+      [
+        26155,
+        2,
+        49147,
+        102
+      ],
+      [
+        26134,
+        2,
+        41290,
+        2
+      ],
+      [
+        26138,
+        2,
+        41291,
+        255
+      ]
+    ],
+    "stop_PC": 43114,
+    "final_SP": 49150,
+    "record_after": "6bc6d107f8234c00411a02ff000708642020003a00ff00000e00000000000000ffff000000020000000000000000000000000000000000000000000000000000",
+    "End05_after": "8080",
+    "created_ClassCode": 0,
+    "list_end_marker_after": "8080",
+    "Count_operand_after": 127,
+    "creation_port_writes": [
+      [
+        32765,
+        20
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        19
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        20
+      ],
+      [
+        32765,
+        16
+      ]
+    ],
+    "original_OBJECT3D_sectors_sha256": "b9491868fcb680b6d6733f528bd70564d053697e32ca28b2f2e0c9c28402b827",
+    "original_OBJECT3D_sectors_loaded": true,
+    "registers_or_memory_reassigned_after_eighth_handoff": false,
+    "joint_native_reachability_and_all_creation_paths_proved": false
+  },
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

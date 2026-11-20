@@ -9,6 +9,112 @@ from CheckGlyphRenderer import compare_flags
 from CheckGeometryReturnEntries import Memory
 
 
+def inspect_default_continuations():
+    """Прямые входы LANG и исходный парсер до получателя, без сборки.
+
+    Документация: ../../../Docs/FieldSuffix.md#продолжения-установленных-вызывающих-процедур
+    """
+    import re
+    from SourcePresentation import instructions
+    from skoolkit.simutils import PC
+
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    digest = hashlib.sha256(disk).hexdigest()
+    assert digest == '55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    entries = {row['slot']: row for row in manifest['entries']}
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    code = {row['address']: row for region in json.loads(flow_bytes)
+            if region['name'] == 'Text' for row in region['instructions']}
+    functions = json.loads((reports / 'Functions.json').read_bytes())
+    symbols = json.loads((reports / 'Symbols.json').read_bytes())
+    parser = symbols['Text.ParseFieldSuffix.Entry']
+    dispatch = symbols['Text.DispatchToken.Entry']
+    # Проверка происхождения всех зарегистрированных инструкций LANG.
+    for row in code.values():
+        raw = bytes.fromhex(row['hex'])
+        physical = entries[row['slot']]['offset'] + row['offset']
+        assert disk[physical:physical + len(raw)] == raw
+    calls = [row for row in code.values()
+             if re.fullmatch(r'(?:JP|CALL) #C7EE', row['operation'])]
+    assert parser == 0xC7EE and len(calls) == 14
+    continuations = []
+    cases = []
+    for row in sorted(calls, key=lambda row: row['address']):
+        pc = row['address']
+        assert row['operation'] == 'JP #C7EE'
+        load = code[pc - 3]
+        match = re.fullmatch(r'LD HL,#([0-9A-F]{4})', load['operation'])
+        assert match
+        target = int(match[1], 16)
+        assert target == pc + 3 and target in code
+        owner = next(item for item in functions if item['region'] == 'Text'
+                     and item['slot'] == row['slot']
+                     and item['offset'] <= row['offset'] < item['end_offset'])
+        rows = sorted((item for item in code.values() if item['slot'] == owner['slot']
+                       and owner['offset'] <= item['offset'] < owner['end_offset']),
+                      key=lambda item: item['offset'])
+        source = instructions((ROOT / owner['path']).read_text(encoding='utf-8-sig'))
+        assert len(source) == len(rows)
+        index = next(i for i, item in enumerate(rows) if item['address'] == pc)
+        assert source[index] == 'JP @Text.ParseFieldSuffix.Entry'
+        name = re.fullmatch(r'LD HL,\s*@([A-Za-z0-9_.]+)', source[index - 1])
+        assert name and name[1].startswith('Text.') and symbols[name[1]] == target
+        continuations.append(dict(tail_jump=pc, load_HL=pc - 3, target=target,
+                                  target_name=name[1], path=owner['path']))
+        # Исполнение исходной пары загрузки и JP, затем парсера на подготовленном контексте.
+        for text, has_suffix, expected_index in ((b';', False, 2),
+                                                  (b'2;', False, 1),
+                                                  (b'2.c', True, 1)):
+            memory = Memory(65536)
+            entry = entries[5]
+            memory[0xC000:0xC000 + entry['length']] = disk[entry['offset']:entry['offset'] + entry['length']]
+            memory[0xB000:0xB000 + len(text)] = text
+            memory[0x7FFE:0x8000] = bytes.fromhex('EFBE')
+            cpu = Simulator(memory, {
+                'PC': pc - 3, 'SP': 0x7FFE, 'HL': 0, 'DE': 0xB100,
+                'BC': 0xA702, 'IX': 0xB000, '^BC': 0x03BE})
+            memory.recording = True
+            stop = dispatch if has_suffix else target
+            executed = []
+            for _ in range(200):
+                if cpu.registers[PC] == stop:
+                    break
+                executed.append(cpu.registers[PC])
+                assert cpu.registers[PC] in code
+                cpu.run()
+            else:
+                raise AssertionError(('Не достигнуто продолжение', pc, text))
+            assert executed[:2] == [pc - 3, pc]
+            assert bytes(memory[0xC804:0xC806]) == target.to_bytes(2, 'little')
+            operand_writes = [(address, value) for address, value in memory.writes
+                              if address in (0xC804, 0xC805)]
+            assert sorted(operand_writes) == [(0xC804, target & 255), (0xC805, target >> 8)]
+            assert bytes(memory[0x7FFE:0x8000]) == bytes.fromhex('EFBE')
+            assert cpu.registers[SP] == (0x7FFC if has_suffix else 0x7FFE)
+            if has_suffix:
+                assert bytes(memory[0x7FFC:0x7FFE]) == expected_index.to_bytes(2, 'little')
+            else:
+                assert (cpu.registers[H] << 8) | cpu.registers[L] == expected_index
+            # Проверка областей всех записей до входа получателя, включая временные кадры.
+            assert all(address in (0xC804, 0xC805) or 0x7FF6 <= address < 0x7FFE
+                       for address, value in memory.writes)
+            cases.append(dict(tail_jump=pc, text_hex=text.hex(), suffix=has_suffix,
+                              stopped_before=stop, instructions=len(executed),
+                              original_return_word_preserved=True))
+    assert len({row['target'] for row in continuations}) == 14
+    return dict(passed=True, original_disk_sha256=digest,
+                control_flow_sha256=hashlib.sha256(flow_bytes).hexdigest(),
+                checked_Text_instructions=len(code), continuations=continuations,
+                cases=cases, prepared_cases=42,
+                caller_prefix_before_load_HL_executed=False,
+                dispatch_or_continuation_body_executed=False,
+                indirect_or_generated_callers_exhausted=False,
+                CPU_executed=True, IRQ_executed=False,
+                assembly_executed=False, native_execution=False)
+
+
 def main():
  manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
  entry=next(e for e in manifest['entries'] if e['slot']==5)

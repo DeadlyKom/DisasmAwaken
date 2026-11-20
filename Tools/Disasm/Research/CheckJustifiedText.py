@@ -1,6 +1,9 @@
 """Сравнение исходных проходов выравнивания с выбором слов и расчётом межсловного промежутка."""
 
 from pathlib import Path
+import argparse
+from CheckPreviewFrame import FrameRefreshTrace
+from CheckPreviewCoordinateMultiply import Memory
 import hashlib
 import json
 import random
@@ -89,10 +92,11 @@ def reference(start, text, widths, x, y, width, height, bc=0x36C9, d=0x24, e=0x7
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--skip-only",action="store_true");args=parser.parse_args()
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     entry = next(e for e in manifest["entries"] if e["slot"] == 4)
     source = (ROOT / (entry["path"]+".sectors.bin")).read_bytes()
-    memory = [0]*65536
+    memory = Memory([0]*65536)
     memory[0x6000:] = source
     simulator = Simulator(memory)
     widths = source[0x2900:0x2A00]
@@ -100,9 +104,19 @@ def main():
                              "IX": 0x2468, "IY": 0x5C3A, "^HL": 0x369C,
                              "^DE": 0x47AD, "^BC": 0x58BE, "^AF": 0x69CF}, None, False)
     cases, kinds = 0, {}
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xAD35<=row['address']<0xADA7]
+    for row in rows:
+        raw=bytes.fromhex(row['hex']);assert source[row['offset']:row['offset']+len(raw)]==raw
+    proof=FrameRefreshTrace(rows,0)
+    # Проверка opcode изменяемой LD C,n отдельно от записанной ширины окна.
+    assert proof.instructions[0xAD4D][0]==0x0E
+    proof.instructions[0xAD4D]=proof.instructions[0xAD4D][:1]
+    own_costs=set();full_costs=set();early_cases=0
+
 
     def execute(start, text, x=0, y=0, width=100, height=192, kind="layout"):
-        nonlocal cases
+        nonlocal cases,early_cases
         # Запас читаемых байтов нужен для исходного просмотра вперёд за LF, он не останавливает выбор слов.
         text = list(text)+[10]*1024
         expected = reference(start, text, widths, x, y, width, height)
@@ -117,17 +131,40 @@ def main():
         simulator.registers[:] = initial
         simulator.registers[PC] = start
         calls = []
+        dry=start==0xAD35
+        seed=(cases*73+19)&255;r=simulator.registers;r[15]=seed;r[14]=seed^0x5A;r[26]=seed&1;r[27]=seed%3;before=r.copy()
+        proof.m1=proof.steps=0;proof.prefix_counts.clear();total=0
+        memory.writes=[];memory.recording=dry
         for _ in range(150000):
             if simulator.registers[PC] == 0x3FFF:
                 break
-            if simulator.registers[PC] == 0xAE8D:
-                calls.append(simulator.registers[A])
-                sp = simulator.registers[SP]
-                simulator.run(stop=memory[sp]+256*memory[sp+1])
-            else:
+            pc=r[PC]
+            if pc==0xAE8D:calls.append(r[A])
+            if dry:
+                own=pc in proof.instructions
+                if own:
+                    if pc==0xAD4D:assert memory[0xAD4E]==width
+                    proof.before(memory,pc,r[15])
+                opcode=memory[pc];old=r[15]
+                assert opcode!=0x76 and not (opcode==0xED and memory[pc+1] in (0x4F,0x5F))
                 simulator.run()
+                increment=2 if opcode in (0xCB,0xED,0xDD,0xFD) else 1
+                assert r[15]==((old&128)|((old+increment)&127));total+=increment
+                if own:proof.after(r[15])
+            elif pc==0xAE8D:
+                sp=r[SP];simulator.run(stop=memory[sp]+256*memory[sp+1])
+            else:simulator.run()
         else:
             raise ValueError("Исходный выравниватель не завершился")
+        memory.recording=False
+        if dry:
+            # Проверка всех записей, bitmap, атрибуты и текст не входят в разрешённые области.
+            assert all(address in (0x6320,0x6321,0xAD4E,0xAED5,0xAED6,0xAED7) or 0x7F80<=address<0x7FFE for address,value in memory.writes)
+            assert all(r[i]==before[i] for i in range(len(r)) if i not in (A,F,B,C,D,E,H,L,SP,15,PC,25))
+            own_costs.add(proof.m1);full_costs.add(total)
+            if height<14:
+                assert proof.m1==total==3 and not memory.writes
+                assert all(r[i]==before[i] for i in (B,C,D,E,H,L));early_cases+=1
         actual = (simulator.registers[H]*256+simulator.registers[L]-0x8000,
                   memory[0x6320], memory[0x6321], simulator.registers[A], simulator.registers[F],
                   simulator.registers[B]*256+simulator.registers[C], simulator.registers[D], simulator.registers[E], calls)
@@ -145,7 +182,7 @@ def main():
 
     fixtures = (b"A B C D E\n", b"ONE TWO THREE FOUR FIVE\n", b"A\rB C D\n",
                 b"A  B   C\n", b"\n", b" ", b"A"*60+b" B C\n")
-    for start in (0xAD35, 0xADCD):
+    for start in ((0xAD35,) if args.skip_only else (0xAD35, 0xADCD)):
         for text in fixtures:
             for width in range(256):
                 execute(start, text, width=width, kind="width_and_words")
@@ -158,11 +195,19 @@ def main():
                          for _ in range(generator.randrange(1, 70)))+b"\n"
             execute(start, text, x=generator.randrange(256), y=generator.randrange(256),
                     width=generator.randrange(1, 256), height=generator.randrange(256), kind="mixed_layout")
+    # Проверка немедленного возврата для всех начальных R и различных AF при Height<14.
+    for seed in range(256):
+        initial[A]=seed;initial[F]=seed^0xA5
+        execute(0xAD35,b"A\n",height=seed%14,kind="early_context")
     report = dict(method="original_justification_against_word_selection_and_gap_model", passed=True,
+                  dry_own_M1_range=[min(own_costs),max(own_costs)],dry_own_M1_distinct=len(own_costs),dry_full_M1_range=[min(full_costs),max(full_costs)],
+                  dry_each_step_R_checked_without_IRQ=True,dry_initial_R_values=256,
+                  dry_writes_limited_to_cursor_prefix_width_and_stack=True,dry_all_preserved_registers_checked=True,
+                  dry_early_3_M1_cases=early_cases,mutable_width_operand_checked_separately=True,
                   cases=cases, by_kind=kinds, source_sha256=hashlib.sha256(source).hexdigest(),
                   full_renderer_pixels_disabled_in_fixture=True, dry_pass_restores_glyph_prefix=True,
                   irq_enabled=False, native_execution_verified=False, assembly_executed=False)
-    (ROOT / "Tools/Disasm/Reports/JustifiedTextVerification.json").write_text(
+    (ROOT / ("Tools/Disasm/Reports/SkipJustifyRowVerification.json" if args.skip_only else "Tools/Disasm/Reports/JustifiedTextVerification.json")).write_text(
         json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

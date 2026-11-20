@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "instructions_physically_checked": 25702,
+  "source_script_sha256": "766ef9d126380b52c91e916a28fcd7669893f8130a8d960b94d86774a49ab2f7",
+  "registered_direct_callers": [
+    {
+      "region": "ActionBoot",
+      "pc": 16943
+    },
+    {
+      "region": "Controls",
+      "pc": 56096
+    },
+    {
+      "region": "Controls",
+      "pc": 24110
+    }
+  ],
+  "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+  "decoded_sha256": "baad62078fd18c517dc1b8ccdca49f1fb6cb909b99b9ba44a458b73d328dad54",
+  "unpacked_size": 6912,
+  "packed_size": 1463,
+  "source": 49152,
+  "destination": 49152,
+  "relocated_source": 54601,
+  "output_end_exclusive": 56064,
+  "profiles": [
+    {
+      "upper_bank": 0,
+      "paging": 16,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "0": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 1,
+      "paging": 17,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "1": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 2,
+      "paging": 18,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 9022
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 255,
+      "direction_opcode_writes": [
+        {
+          "PC": 43968,
+          "value": 255,
+          "step": 14266
+        }
+      ],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 3,
+      "paging": 19,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "3": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 4,
+      "paging": 20,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "4": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 5,
+      "paging": 21,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "5": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 6,
+      "paging": 22,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "6": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    },
+    {
+      "upper_bank": 7,
+      "paging": 23,
+      "instructions": 50358,
+      "writes_by_physical_bank": {
+        "2": 648,
+        "7": 8374
+      },
+      "ClassCode_writes": 0,
+      "wide_vector_count_writes": 0,
+      "direction_opcode_before": 0,
+      "direction_opcode_after": 0,
+      "direction_opcode_writes": [],
+      "full_eight_bank_RAM_compared": true
+    }
+  ],
+  "original_PANEL_and_successful_load_assumed": true,
+  "DOS_loader_executed": true,
+  "isolated_eight_mapping_profiles_execute_DOS": false,
+  "all_eight_upper_bank_mappings_checked": true,
+  "IRQ_executed": false,
+  "same_value_ClassCode_write_via_upper_bank2_alias_detected": true,
+  "direction_opcode_fixed_address": 36175,
+  "direction_opcode_upper_alias": 52559,
+  "direction_opcode_physical_bank": 2,
+  "same_value_direction_opcode_write_via_upper_alias_detected": true,
+  "actual_game_upper_bank2_PANEL_load_proved": false,
+  "original_boot_page_selection": {
+    "start": 16908,
+    "stop": 16913,
+    "page": 30,
+    "bank": 6,
+    "selector": 43803,
+    "original_bytes_verified": true,
+    "paging_unlocked_required": true,
+    "source_sequence_static_check": true
+  },
+  "banked_boot_PANEL": {
+    "start": 16908,
+    "stop": 16946,
+    "page_before_unpack": 30,
+    "page_after_unpack": 30,
+    "paging_outs": [
+      [
+        43807,
+        32765,
+        30
+      ]
+    ],
+    "disk_reads": 9,
+    "PANEL_bank6_matches_independent_decoder": true,
+    "direction_opcode_before": 0,
+    "direction_opcode_after": 0,
+    "DOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+    "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "original_DOS_and_unpacker_executed": true,
+    "FDC_modelled": true,
+    "IRQ_delivered": false,
+    "whole_flight_initialization_executed": false,
+    "native_execution": false
+  },
+  "wide_vector_count_fixed_address": 26763,
+  "wide_vector_count_upper_alias": 59531,
+  "wide_vector_count_physical_bank": 5,
+  "wide_vector_count_bank_offset": 10379,
+  "same_value_count_write_via_upper_bank5_alias_detected": true,
+  "CPU_registers_not_independently_compared": true,
+  "write_multiplicity_not_independently_compared": true,
+  "legacy_and_temporary_module_callers_not_covered": true,
+  "global_ClassCode_invariant_proved": false,
+  "global_wide_vector_count_invariant_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

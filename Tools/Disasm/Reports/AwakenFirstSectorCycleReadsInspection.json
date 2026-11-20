@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "reused_scenario": "CheckBootBankFileReads.check_intro_transition(frames=0, mark_context=False)",
+  "reused_report": "Tools/Disasm/Reports/BootBankFileReadsVerification.json",
+  "reused_report_sha256": "d69f3b7671750a5113502fab74251f769fedb53ab502ad460f28dc9863e2277a",
+  "reused_profile_index": 0,
+  "existing_profile_previous_fields_reproduced_exactly": true,
+  "historical_profile_missing_observer_controls": true,
+  "added_observer_controls_verified_against": "Tools/Disasm/Reports/AwakenBasicRunVerification.json",
+  "added_observer_controls_report_sha256": "9bd9279d78f1818cff3dc9aedc203927059e2109cad22b4106fd960b021ee703",
+  "first_BASIC_sector": [
+    18,
+    2
+  ],
+  "sector_coordinates": "track_zero_based_sector_one_based",
+  "total_sector_reads": 1507,
+  "first_BASIC_sector_read_indices": [
+    3
+  ],
+  "first_BASIC_sector_read_after_initial_RUN": false,
+  "final_PC": 39513,
+  "final_SP": 24575,
+  "final_page": 16,
+  "original_model_purchase_and_hyperjump_fixtures_retained": true,
+  "all_game_paths_or_later_sector_reads_excluded": false,
+  "modelled_FDC_and_ROM_paging": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "method": "all_registered_absolute_RAM_LD_operands_with_word_overlap",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "absolute_RAM_LD_instructions": 4315,
+  "target_bank": 1,
+  "target_bytes": 32,
+  "target_addresses": [
+    59023,
+    59024,
+    59025,
+    59026,
+    59029,
+    59030,
+    59031,
+    59032,
+    59035,
+    59036,
+    59037,
+    59038,
+    59041,
+    59042,
+    59043,
+    59044,
+    59047,
+    59048,
+    59049,
+    59050,
+    59053,
+    59054,
+    59055,
+    59056,
+    59059,
+    59060,
+    59061,
+    59062,
+    59065,
+    59066,
+    59067,
+    59068
+  ],
+  "same_address_other_bank_hits": [
+    {
+      "region": "Action",
+      "source_slot": 17,
+      "source_bank": 0,
+      "pc": 58743,
+      "operation": "LD (#E692),HL",
+      "direction": "write",
+      "absolute_base": 59026,
+      "width": 2,
+      "overlap": [
+        59026
+      ],
+      "aliases_controls_bank": false
+    },
+    {
+      "region": "Action",
+      "source_slot": 17,
+      "source_bank": 0,
+      "pc": 58756,
+      "operation": "LD (#E698),HL",
+      "direction": "write",
+      "absolute_base": 59032,
+      "width": 2,
+      "overlap": [
+        59032
+      ],
+      "aliases_controls_bank": false
+    },
+    {
+      "region": "D3D",
+      "source_slot": 6,
+      "source_bank": 4,
+      "pc": 57416,
+      "operation": "LD (#E695),A",
+      "direction": "write",
+      "absolute_base": 59029,
+      "width": 1,
+      "overlap": [
+        59029
+      ],
+      "aliases_controls_bank": false
+    },
+    {
+      "region": "D3D",
+      "source_slot": 6,
+      "source_bank": 4,
+      "pc": 57419,
+      "operation": "LD (#E6A8),A",
+      "direction": "write",
+      "absolute_base": 59048,
+      "width": 1,
+      "overlap": [
+        59048
+      ],
+      "aliases_controls_bank": false
+    },
+    {
+      "region": "D3D",
+      "source_slot": 6,
+      "source_bank": 4,
+      "pc": 57432,
+      "operation": "LD (#E69D),A",
+      "direction": "write",
+      "absolute_base": 59037,
+      "width": 1,
+      "overlap": [
+        59037
+      ],
+      "aliases_controls_bank": false
+    },
+    {
+      "region": "D3D",
+      "source_slot": 6,
+      "source_bank": 4,
+      "pc": 57455,
+      "operation": "LD (#E692),A",
+      "direction": "write",
+      "absolute_base": 59026,
+      "width": 1,
+      "overlap": [
+        59026
+      ],
+      "aliases_controls_bank": false
+    }
+  ],
+  "physical_target_hits": [],
+  "source_bank_for_same_window_instruction_used": true,
+  "decoded_numeric_original_operands_used": true,
+  "word_beginning_before_target_included": true,
+  "indirect_or_block_accesses_excluded": false,
+  "global_unused_status_proven": false,
+  "field_roles_proven": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 17672,
+  "source_script_sha256": "cfae22b476835144ea5554279f82802ec2a4ecbacf2acdb815f56ccae63028fa",
+  "helper_source_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckActionTextQueueCalls.py": "0ec41ed3dd784bb5aa92ae175e19a0b8a88e0e00e9e5b66fbaea33e84a189066",
+    "CheckControlsTextQueue.py": "7b7715fd5ef47d4ee0caa938b904e5ad3f0f28e84d763bfd872f502872584ec3"
+  },
+  "R_probes": [
+    {
+      "initial_R": 0,
+      "read_R": 14,
+      "kind": 14,
+      "amount": 1
+    },
+    {
+      "initial_R": 1,
+      "read_R": 15,
+      "kind": 15,
+      "amount": 1
+    },
+    {
+      "initial_R": 2,
+      "read_R": 16,
+      "kind": 16,
+      "amount": 2
+    },
+    {
+      "initial_R": 3,
+      "read_R": 17,
+      "kind": 17,
+      "amount": 2
+    },
+    {
+      "initial_R": 4,
+      "read_R": 18,
+      "kind": 18,
+      "amount": 2
+    }
+  ],
+  "selected_initial_R": 4,
+  "original_CreateCargoAndUpdateList_executed": true,
+  "original_RequestAimOrCollectTarget_executed": true,
+  "original_tractor_rule": 128,
+  "kind_created": 18,
+  "amount_created": 2,
+  "child_record_not_reassigned_between_spawn_and_pickup": true,
+  "cargo_not_reassigned_between_pairs": true,
+  "capacity": 50,
+  "pair_count": 101,
+  "first_bit7_pair": 64,
+  "milestones": [
+    {
+      "spawn_and_pickup_pairs": 1,
+      "raw_quantity": 2,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "spawn_and_pickup_pairs": 63,
+      "raw_quantity": 126,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "spawn_and_pickup_pairs": 64,
+      "raw_quantity": 128,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "spawn_and_pickup_pairs": 65,
+      "raw_quantity": 130,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "spawn_and_pickup_pairs": 100,
+      "raw_quantity": 200,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "spawn_and_pickup_pairs": 101,
+      "raw_quantity": 200,
+      "amount_created": 2,
+      "used_tonnage": 0,
+      "accepted": false
+    }
+  ],
+  "parent_components_prepared": [
+    -200,
+    -200,
+    -200
+  ],
+  "parent_ReuseByte_reset_to_1_before_each_spawn": true,
+  "initial_R_chosen_per_spawn": true,
+  "initial_object_list_head_FE_prepared": true,
+  "original_parent_handler_or_full_frame_executed": false,
+  "native_occurrence_of_repeated_parent_requests_proved": false,
+  "original_bit7_game_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

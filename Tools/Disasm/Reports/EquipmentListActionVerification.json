@@ -21,5 +21,35 @@
   "irq_only_at_halt": true,
   "music_disabled": true,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_physical_bytes_checked": true,
+  "own_every_opcode_prefix_and_R_increment_checked": true,
+  "own_mutable_immediate_operands_checked_per_instruction": false,
+  "own_M1_by_scenario": {
+    "confirmed_trade": [
+      30,
+      31
+    ],
+    "first_choice": [
+      24
+    ],
+    "no_row": [
+      7
+    ],
+    "close_or_height_reject": [
+      2,
+      16,
+      22
+    ],
+    "scroll": [
+      22
+    ],
+    "mode_before_LANG": [
+      23,
+      24
+    ]
+  },
+  "all_initial_R_across_fixtures": true,
+  "own_traced_fixtures": 973,
+  "whole_LANG_graphics_and_ISR_R_proved": false
 }

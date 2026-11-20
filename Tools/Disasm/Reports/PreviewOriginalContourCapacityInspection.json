@@ -1,0 +1,1417 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_D3D_instructions_checked": 4086,
+  "unique_model_streams": 10,
+  "physical_records": 223,
+  "physical_faces": 219,
+  "physical_polylines": 4,
+  "physical_face_vertex_count_histogram": {
+    "3": 83,
+    "6": 5,
+    "4": 130,
+    "5": 1
+  },
+  "decision_report_sha256": "fbf53e2da92b7a8a3af1567b718d50f16c980bc1646dd279a9e9e0e53683c711",
+  "paths": 241,
+  "per_path_point_count_histogram": {
+    "1": 45,
+    "2": 96,
+    "0": 56,
+    "3": 40,
+    "4": 4
+  },
+  "maximum_appended_points_per_edge": 4,
+  "maximum_original_face_input_vertices": 6,
+  "maximum_original_output_points": 24,
+  "maximum_original_output_bytes": 48,
+  "original_output_write_domain_inclusive": [
+    51200,
+    51247
+  ],
+  "generic_15_vertex_output_bytes_bound": 120,
+  "reset_and_loop_certificate": [
+    {
+      "pc": 57713,
+      "operation": "XOR A"
+    },
+    {
+      "pc": 57717,
+      "operation": "LD (#C22B),A"
+    },
+    {
+      "pc": 57821,
+      "operation": "LD DE,#E1E2"
+    },
+    {
+      "pc": 57824,
+      "operation": "PUSH DE"
+    },
+    {
+      "pc": 57825,
+      "operation": "JP (HL)"
+    },
+    {
+      "pc": 57826,
+      "operation": "POP BC"
+    },
+    {
+      "pc": 57827,
+      "operation": "DJNZ #E19B"
+    }
+  ],
+  "records": [
+    {
+      "address": 61549,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61554,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61559,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61564,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61569,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61573,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61577,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61582,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61587,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61592,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61597,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61601,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61606,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61611,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61616,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61620,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61625,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61630,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61635,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61640,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61645,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61650,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61655,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61660,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61665,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61670,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61675,
+      "header": 68,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61680,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61705,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61709,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61713,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61717,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61721,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61725,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61729,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61734,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61739,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61744,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61749,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61754,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61759,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61764,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61769,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61774,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61779,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61784,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61789,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61842,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61846,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61850,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61854,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61858,
+      "header": 22,
+      "count": 6,
+      "kind": "face"
+    },
+    {
+      "address": 61865,
+      "header": 130,
+      "count": 2,
+      "kind": "polyline"
+    },
+    {
+      "address": 61868,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61873,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61878,
+      "header": 130,
+      "count": 2,
+      "kind": "polyline"
+    },
+    {
+      "address": 61881,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61886,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61890,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61895,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61900,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61905,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61910,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61915,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61919,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61924,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61929,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61934,
+      "header": 22,
+      "count": 6,
+      "kind": "face"
+    },
+    {
+      "address": 61965,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61969,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61973,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61978,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61983,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 61988,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61992,
+      "header": 67,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 61996,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62000,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62005,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62009,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62014,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62018,
+      "header": 67,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62022,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62027,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62032,
+      "header": 22,
+      "count": 6,
+      "kind": "face"
+    },
+    {
+      "address": 62039,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62044,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62049,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62054,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62059,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62092,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62097,
+      "header": 37,
+      "count": 5,
+      "kind": "face"
+    },
+    {
+      "address": 62103,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62108,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62112,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62116,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62121,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62125,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62130,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62135,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62139,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62179,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62184,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62189,
+      "header": 130,
+      "count": 2,
+      "kind": "polyline"
+    },
+    {
+      "address": 62192,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62196,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62200,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62204,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62209,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62213,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62217,
+      "header": 162,
+      "count": 2,
+      "kind": "polyline"
+    },
+    {
+      "address": 62220,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62224,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62229,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62234,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62239,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62244,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62248,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62252,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62257,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62261,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62265,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62294,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62298,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62302,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62306,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62310,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62315,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62320,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62325,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62330,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62334,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62338,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62343,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62348,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62353,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62358,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62363,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62368,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62373,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62410,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62415,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62420,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62425,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62430,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62434,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62438,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62443,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62448,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62453,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62458,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62463,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62468,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62472,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62477,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62482,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62487,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62492,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62497,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62501,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62506,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62511,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62516,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62521,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62526,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62531,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62536,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62541,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62546,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62551,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62556,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62561,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62586,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62590,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62594,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62599,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62604,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62609,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62614,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62619,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62623,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62627,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62632,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62636,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62640,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62645,
+      "header": 52,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62650,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62655,
+      "header": 20,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62660,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62665,
+      "header": 38,
+      "count": 6,
+      "kind": "face"
+    },
+    {
+      "address": 62704,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62708,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62712,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62716,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62720,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62724,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62728,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62732,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62736,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62740,
+      "header": 3,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62744,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62749,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62754,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62758,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62762,
+      "header": 4,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62767,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62771,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62775,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62780,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62784,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62788,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62792,
+      "header": 19,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62796,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62800,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62804,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62808,
+      "header": 36,
+      "count": 4,
+      "kind": "face"
+    },
+    {
+      "address": 62813,
+      "header": 51,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62817,
+      "header": 38,
+      "count": 6,
+      "kind": "face"
+    },
+    {
+      "address": 62824,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62828,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62832,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62836,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62840,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    },
+    {
+      "address": 62844,
+      "header": 35,
+      "count": 3,
+      "kind": "face"
+    }
+  ],
+  "assumptions": [
+    "Исходные заголовки и таблица путей не изменены",
+    "RenderPreviewClippedFaces передаёт B из младшей тетрады заголовка",
+    "ComputePreviewFaceOrientation сохраняет BC, CollectPreviewFaceCodes восстанавливает B по их контрактам",
+    "Каждое действие second, intersection или corner добавляет не больше одной точки",
+    "Обработчики соблюдают обычный либо специальный контракт возврата диспетчера",
+    "Стек, ByteCount и исполняемый код не повреждаются сторонними писателями или IRQ"
+  ],
+  "conclusion": "Для исходных граней каждый префикс вывода занимает не больше 48 байтов, ByteCount не оборачивается",
+  "limitations": [
+    "Статическое композиционное доказательство, новые CPU-прогоны не выполнялись",
+    "Не устанавливаются выпуклость и порядок итогового контура или сохранность стека",
+    "Произвольный B, изменённые ресурсы, все игровые писатели, сборка и нативная игра не охвачены"
+  ]
+}

@@ -1,6 +1,6 @@
                 module PointerSprites
-; Документация [указатель](../../../Docs/Pointer.md)
-; исходные фазы сдвига, MaskLeft, XorLeft, MaskRight, XorRight
+                ; Документация [указатель](../../../Docs/Pointer.md)
+                ; исходные фазы сдвига, MaskLeft, XorLeft, MaskRight, XorRight
                 assert $ == #6000
                 module Normal
 Shift0Row0:     FPointerRasterRow {

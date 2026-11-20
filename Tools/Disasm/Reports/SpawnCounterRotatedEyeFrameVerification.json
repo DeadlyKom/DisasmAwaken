@@ -1,0 +1,2165 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "source_script_sha256": "9807f3a7eb3603ee3e6b6dedd8406fc90cb615d7cc933463610db93c2946b5b9",
+  "parent_script_sha256": "f03c175bc3081285582fbef23d55e714d8dd9a348e5dfffc80af7476c6863126",
+  "parent_report_sha256": "fc8f050c23dc4874c14f394adf4c253b6b70128550114cc203f571f92688c709",
+  "parent_report": "SpawnCounterRotationWitnessVerification.json",
+  "continuation": {
+    "instruction_steps": 594587,
+    "unique_instruction_positions": 4209,
+    "milestones": [
+      {
+        "region": "Action",
+        "pc": 31144
+      },
+      {
+        "region": "Action",
+        "pc": 31183
+      },
+      {
+        "region": "Action",
+        "pc": 43114
+      },
+      {
+        "region": "Action",
+        "pc": 57376
+      },
+      {
+        "region": "Action",
+        "pc": 27414
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 26762
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 26893
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      }
+    ],
+    "first_EYE_reads": [
+      {
+        "pc": 27200,
+        "address": 39834,
+        "value": 0,
+        "bank": 2
+      }
+    ],
+    "EYE_reads": [
+      {
+        "pc": 27200,
+        "address": 39834,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27203,
+        "address": 39833,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27223,
+        "address": 39838,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27226,
+        "address": 39837,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27662,
+        "address": 39832,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27664,
+        "address": 39833,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27667,
+        "address": 39835,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27669,
+        "address": 39836,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27671,
+        "address": 39837,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27653,
+        "address": 39839,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 27655,
+        "address": 39840,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26873,
+        "address": 39832,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26896,
+        "address": 39833,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26899,
+        "address": 39834,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26910,
+        "address": 39835,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26913,
+        "address": 39836,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26936,
+        "address": 39837,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26939,
+        "address": 39838,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26830,
+        "address": 39839,
+        "value": 0,
+        "bank": 2
+      },
+      {
+        "pc": 26833,
+        "address": 39840,
+        "value": 0,
+        "bank": 2
+      }
+    ],
+    "EYE_writes": [
+      {
+        "pc": 26893,
+        "address": 39832,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26904,
+        "address": 39833,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26907,
+        "address": 39834,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26930,
+        "address": 39835,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26933,
+        "address": 39836,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26944,
+        "address": 39837,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26947,
+        "address": 39838,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26850,
+        "address": 39839,
+        "value": 255,
+        "bank": 2
+      },
+      {
+        "pc": 26853,
+        "address": 39840,
+        "value": 255,
+        "bank": 2
+      }
+    ],
+    "final_PC": 43100,
+    "final_SP": 49152,
+    "final_page": 16,
+    "counter_preserved_at_128_at_every_step": true,
+    "EYE_STP_bytes_before": "000000000000000000",
+    "EYE_STP_bytes_after": "ffffffffffffffffff",
+    "EYE_STP_bytes_unchanged": false,
+    "frame_device_model_enabled": true,
+    "port_reads_recorded_by_frame_model": [
+      {
+        "pc": 28468,
+        "port": 64766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65278,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 49150,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 49150,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 32766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 32766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65022,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 32766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 32766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 57342,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 49150,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65278,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 63486,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 63486,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 63486,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 49150,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65022,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65278,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 64510,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 32766,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 64510,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 64510,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 64510,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65022,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65022,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65278,
+        "value": 255
+      },
+      {
+        "pc": 28468,
+        "port": 65022,
+        "value": 255
+      },
+      {
+        "pc": 60773,
+        "port": 65533,
+        "value": 0
+      }
+    ],
+    "port_writes_recorded_by_frame_model": [
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        19
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        20
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        65533,
+        5
+      ],
+      [
+        49149,
+        12
+      ],
+      [
+        65533,
+        7
+      ],
+      [
+        49149,
+        32
+      ],
+      [
+        65533,
+        6
+      ],
+      [
+        49149,
+        5
+      ],
+      [
+        65533,
+        10
+      ],
+      [
+        49149,
+        7
+      ],
+      [
+        32765,
+        20
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ],
+      [
+        32765,
+        17
+      ],
+      [
+        32765,
+        16
+      ]
+    ],
+    "final_AY_registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      5,
+      32,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "write_events": 208406,
+    "write_events_sha256": "81c984f5cb647deedda386584fa689aeb77c7e56424156b1b7ecd5c95d866a98",
+    "executed_modified_byte_positions": [
+      {
+        "region": "Action",
+        "address": 26271
+      },
+      {
+        "region": "Action",
+        "address": 26763
+      },
+      {
+        "region": "Action",
+        "address": 26837
+      },
+      {
+        "region": "Action",
+        "address": 26877
+      },
+      {
+        "region": "Action",
+        "address": 26917
+      },
+      {
+        "region": "Action",
+        "address": 27310
+      },
+      {
+        "region": "Action",
+        "address": 27311
+      },
+      {
+        "region": "Action",
+        "address": 27713
+      },
+      {
+        "region": "Action",
+        "address": 27714
+      },
+      {
+        "region": "Action",
+        "address": 27826
+      },
+      {
+        "region": "Action",
+        "address": 27827
+      },
+      {
+        "region": "Action",
+        "address": 44872
+      },
+      {
+        "region": "Action",
+        "address": 44873
+      },
+      {
+        "region": "Action",
+        "address": 44886
+      },
+      {
+        "region": "Action",
+        "address": 44887
+      },
+      {
+        "region": "Action",
+        "address": 44905
+      },
+      {
+        "region": "Action",
+        "address": 44906
+      },
+      {
+        "region": "Action",
+        "address": 45041
+      },
+      {
+        "region": "Action",
+        "address": 45042
+      },
+      {
+        "region": "Action",
+        "address": 53545
+      },
+      {
+        "region": "Action",
+        "address": 53546
+      },
+      {
+        "region": "Action",
+        "address": 58535
+      },
+      {
+        "region": "Action",
+        "address": 58536
+      },
+      {
+        "region": "Action",
+        "address": 58782
+      },
+      {
+        "region": "Action",
+        "address": 58885
+      },
+      {
+        "region": "Action",
+        "address": 58886
+      },
+      {
+        "region": "Action",
+        "address": 60803
+      },
+      {
+        "region": "Controls",
+        "address": 51844
+      },
+      {
+        "region": "Controls",
+        "address": 51850
+      },
+      {
+        "region": "Controls",
+        "address": 51851
+      },
+      {
+        "region": "Controls",
+        "address": 51855
+      },
+      {
+        "region": "Controls",
+        "address": 51856
+      },
+      {
+        "region": "Controls",
+        "address": 52350
+      },
+      {
+        "region": "Controls",
+        "address": 52434
+      },
+      {
+        "region": "Controls",
+        "address": 52553
+      },
+      {
+        "region": "Controls",
+        "address": 52637
+      },
+      {
+        "region": "Controls",
+        "address": 52747
+      },
+      {
+        "region": "Controls",
+        "address": 52759
+      },
+      {
+        "region": "Controls",
+        "address": 52766
+      },
+      {
+        "region": "Controls",
+        "address": 53824
+      },
+      {
+        "region": "Controls",
+        "address": 53825
+      },
+      {
+        "region": "Controls",
+        "address": 54709
+      },
+      {
+        "region": "Controls",
+        "address": 54710
+      },
+      {
+        "region": "Controls",
+        "address": 54784
+      },
+      {
+        "region": "Controls",
+        "address": 54785
+      },
+      {
+        "region": "Controls",
+        "address": 55939
+      },
+      {
+        "region": "Controls",
+        "address": 57481
+      },
+      {
+        "region": "Controls",
+        "address": 57482
+      },
+      {
+        "region": "Controls",
+        "address": 58511
+      },
+      {
+        "region": "Controls",
+        "address": 58512
+      },
+      {
+        "region": "Controls",
+        "address": 60509
+      },
+      {
+        "region": "Controls",
+        "address": 60579
+      },
+      {
+        "region": "Controls",
+        "address": 60580
+      },
+      {
+        "region": "Controls",
+        "address": 61398
+      }
+    ],
+    "original_instructions_checked_before_execution": true,
+    "modified_byte_differences_require_existing_registration": true,
+    "registers_memory_and_page_not_reassigned_after_counter_write": true
+  },
+  "radar_phase": 0,
+  "prepared_opcode": 2,
+  "prepared_matrix_and_upstream_fixtures_remain_required": false,
+  "basis_obtained_by_original_rotation_sequence": true,
+  "upstream_angles_vector_opcode_and_call_fixtures_remain_required": true,
+  "upstream_joint_native_reachability_proved": false,
+  "full_frame_return_proved": true,
+  "first_EYE_write_proved": true,
+  "all_keys_released_and_joystick_neutral": true,
+  "initial_AY_registers_zero_fixture": true,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_run": false
+}

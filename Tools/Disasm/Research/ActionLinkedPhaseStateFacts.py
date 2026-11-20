@@ -22,7 +22,7 @@ CONTRACTS={('Action',0xf289):(
      'для существующей связи EffectReserve<23 допускает State06 при R>=64 для полных классов, отличных от 8 и 9',
      'попытка класса 19 здесь допускается при R>=28, кроме полных классов 2, 3 и запрещённого бита запроса класса 8',
      'после попытки класс 8 сохраняет состояние, остальные полные классы получают State0F независимо от выделения',
-     'недоступный подготовленный контекст очищает связь до FF, неотрицательный DEC MissileRepeatDelay сохраняется, единица вызывает общий класс 17',
+     'недоступный подготовленный контекст очищает связь до FF, неотрицательный DEC MissileDelay сохраняется, единица вызывает общий класс 17',
      'только после подготовки и счётчика вызывается SpawnClass9ForClass8, полный класс 8 затем выполняет State12 до внешнего возврата',
      'остальные классы вызывают StepRandomizedThirdPhase, затем текущие кэшированные Components и прежние Input0/1/2 передаются общему CheckMotion по F201',
      'обычный путь F0F8 исполняется до внешнего RET при соблюдении условий исходного вычислителя, State12 имеет собственный внешний RET',
@@ -104,11 +104,11 @@ COMMENTS={
     0xF30A:([],'переход, если полный ClassCode равен 8, сохранить состояние после попытки'),
     0xF30D:(['Обновление State0F для остальных полных классов независимо от выделения ребёнка.'],None),
     0xF314:(['Подготовка указателя цели и кэша Components без загрузки выбранных глобальных векторных слов.'],None),
-    0xF317:([],'переход, если подготовленный контекст доступен, проверить MissileRepeatDelay'),
+    0xF317:([],'переход, если подготовленный контекст доступен, проверить MissileDelay'),
     0xF319:(['Обновление LinkedIndex до FF при недоступной подготовленной записи.'],None),
-    0xF320:(['Проверка результата DEC MissileRepeatDelay до записи и возможного общего создания класса 17.'],None),
-    0xF324:([],'переход, если результат DEC отрицателен, сохранить прежний MissileRepeatDelay'),
-    0xF327:(['Обновление MissileRepeatDelay неотрицательным результатом декремента.'],None),
+    0xF320:(['Проверка результата DEC MissileDelay до записи и возможного общего создания класса 17.'],None),
+    0xF324:([],'переход, если результат DEC отрицателен, сохранить прежний MissileDelay'),
+    0xF327:(['Обновление MissileDelay неотрицательным результатом декремента.'],None),
     0xF32A:([],'переход, если результат DEC равен нулю, вызвать общий класс 17'),
     0xF32D:(['Создание класса 9 проверяется только после подготовки связи и допуска счётчика.'],None),
     0xF335:([],'переход, если полный ClassCode равен 8, выполнить State12 и локальный возвратный хвост'),
@@ -138,7 +138,7 @@ NoLink          equ #FF                                                         
 
 def name_operands(region,function_address,operation):
     if (region,function_address)!=('Action',0xF289):return operation
-    for offset,name in ((10,'StateCode'),(11,'LinkedIndex'),(18,'ClassCode'),(19,'EffectReserve'),(20,'MissileRepeatDelay'),(22,'SavedStateCode'),(24,'ReuseByte')):
+    for offset,name in ((10,'StateCode'),(11,'LinkedIndex'),(18,'ClassCode'),(19,'EffectReserve'),(20,'MissileDelay'),(22,'SavedStateCode'),(24,'ReuseByte')):
         operation=operation.replace('(IX+#'+format(offset,'02X')+')','(IX + @FActionRecord.'+name+')')
     for address,name in ((0xEA15,'CheckCandidateListReady'),(0xE9C2,'FindNearestListedRecord'),(0x64DF,'DispatchRecordClass'),
                          (0x6417,'CreateCargoAndUpdateList'),(0xE761,'PrepareLinkedRecordContext'),(0xE863,'SpawnClass9ForClass8'),

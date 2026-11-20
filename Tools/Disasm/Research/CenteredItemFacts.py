@@ -34,11 +34,15 @@ CONTRACTS = {
          "TextWindow и регистрация подготовлены DrawCenteredItem, Style=1 и LineEndCode содержит RET"],
         ["HL, DE и BC восстановлены из полей FCenteredItemFrame при общем выходе",
          "AF - A=#C3, F последнего PrintText либо PrintJustified, LineEndCode восстановлен в JP"],
-        ["HL, DE, BC, AF"],
+        ["HL, DE, BC, AF, R, TextWindow.CursorX, TextWindow.CursorY, bitmap, TextStreamState.LineEndCode",
+         "GlyphState.DispatchTarget, JustifyState.PrintWidth и временные слова CPU-стека по текстовым проходам"],
         ["Entry является продолжением предыдущего файла, обычный CALL без кадра недопустим",
          "FinalWords снимает временное сохранение начала строки, Finish снимает весь FCenteredItemFrame",
-         "альтернативные и индексные регистры, I и IFF внутри этого продолжения сохраняются",
-         "косвенное продолжение NextLine может снова пройти в эту точку, порядок включений обязателен"]),
+         "альтернативные и индексные регистры, I, IM и IFF внутри этого продолжения сохраняются",
+         "косвенное продолжение NextLine может снова пройти в эту точку, порядок включений обязателен",
+         "каждый центрируемый проход даёт 8 M1, ещё одну при строке шире окна и ещё одну при возврате PrintText без Carry",
+         "FinalWords добавляет 4 M1 до Finish, Finish даёт 7 M1, вложенная печать и NextLine учитываются отдельно",
+         "бит 7 R сохраняется, после Entry либо Finish SP увеличен на 10, после FinalWords на 12 из-за дополнительного слова HL"]),
 }
 COMMENTS = {
     0xC2DF: (["создание FCenteredItemFrame.SavedHL из исходного индекса элемента"], None),

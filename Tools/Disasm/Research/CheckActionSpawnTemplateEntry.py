@@ -18,6 +18,21 @@ from CheckActionSpawnTemplateLoop import word
 from skoolkit.simutils import IXh, IXl
 
 
+class TemplateEndMemory(RecordedBanks):
+    """Обращения CPU к ограничителям, отдельно от подготовки и ожидаемых результатов."""
+    watching_ends = False
+
+    def __getitem__(self, address):
+        if self.watching_ends and isinstance(address, int) and address in self.end_addresses:
+            self.end_reads.append(address)
+        return super().__getitem__(address)
+
+    def __setitem__(self, address, value):
+        if self.watching_ends and isinstance(address, int) and address in self.end_addresses:
+            self.end_writes.append((address, value))
+        super().__setitem__(address, value)
+
+
 def finish_template(memory, sim, pointer, coordinates, allocation, counts):
     """Продолжение выбранного оригинального шаблона, независимые ожидаемые поля и пул."""
     pool = bytearray(memory[0xA100:0xA780])
@@ -35,12 +50,14 @@ def finish_template(memory, sim, pointer, coordinates, allocation, counts):
         if allocation == 2:
             pool[24] = 0
     # Исполнение без подстановки состояния CPU между выбором указателя и телом шаблона.
+    memory.watching_ends = True
     for _ in range(1000):
         if sim.registers[PC] == 0x3FFF:
             break
         sim.run()
     else:
         raise AssertionError(('Шаблонный вход не вернулся', allocation))
+    memory.watching_ends = False
     assert sim.registers[SP] == 0xC000
     assert bytes(memory[0xA100:0xA780]) == pool
     assert (memory[0x9B82], memory[0x9B83], memory[0x792E]) == (1, 1, 0 if allocation else 16)
@@ -76,10 +93,14 @@ def main(finish_entry=False):
         expected_control[:len(sources[22])] = sources[22]
         expected_control[0x1ADE:0x1ADE + len(sources[23])] = sources[23]
         assert banks[1] == expected_control
-    memory = RecordedBanks(banks=banks, out7ffd=16)
+    memory = TemplateEndMemory(banks=banks, out7ffd=16)
+    ends = {word(flat, 0x7799 + 2 * index) + 8 for index in range(16)}
+    assert len(ends) == 16 and all(flat[end:end + 2] == [255, 128] for end in ends)
+    memory.end_addresses = ends | {end + 1 for end in ends}
     sim = Simulator(memory)
     indices = set()
     cases = 0
+    observed_end_reads = 0
     outcomes = Counter()
     for first in (0, 0x4A36, 0x4734, 0x4738):
         for control, allocation in product(range(256), (0, 1, 2) if finish_entry else (0,)):
@@ -107,7 +128,12 @@ def main(finish_entry=False):
             sim.registers[:] = get_registers({'PC': 0x7859, 'SP': 0xBFFE}, None, False)
             trace = PortTrace(sim)
             sim.set_tracer(trace)
+            memory.end_reads = []
+            memory.end_writes = []
+            memory.watching_ends = True
             sim.run(0x7859, 0x78A1)
+            memory.watching_ends = False
+            assert not memory.end_reads and not memory.end_writes
             context = (first, second, control, index)
             assert sim.registers[PC] == 0x78A1 and sim.registers[SP] == 0xBFFE, context
             assert sim.registers[IXh] * 256 + sim.registers[IXl] == pointer, context
@@ -119,9 +145,21 @@ def main(finish_entry=False):
                 finish_template(memory, sim, pointer, coordinates, allocation, outcomes)
                 assert (word(memory, 0x9B15), word(memory, 0x9B17)) == (x, y)
                 assert trace.writes == [(0x7FFD, 17), (0x7FFD, 16)] and memory.o7ffd == 16
+                assert memory.end_reads == ([pointer + 9] if allocation else [])
+                assert not memory.end_writes
+                observed_end_reads += len(memory.end_reads)
             indices.add(index)
             cases += 1
     assert indices == set(range(16))
+    # Проверка наблюдателя вне CPU-прогонов, включая запись без изменения значения.
+    probe = min(ends)
+    memory.end_reads = []
+    memory.end_writes = []
+    memory.watching_ends = True
+    value = memory[probe]
+    memory[probe] = value
+    memory.watching_ends = False
+    assert memory.end_reads == [probe] and memory.end_writes == [(probe, value)]
     report = dict(passed=True, total_cases=cases, original_banked_seeded_indices=True,
                   all_original_template_pointers=True, assembly_executed=False)
     target = ROOT / 'Tools/Disasm/Reports/ActionSpawnTemplateEntryVerification.json'
@@ -140,6 +178,12 @@ def main(finish_entry=False):
             all_registers_full_RAM_R_T_and_write_order_not_independently_compared=True,
             saved_word_branch_executed=False, IRQ_executed=False,
             native_game_loop_executed=False, native_execution=False)
+        assert observed_end_reads == 2048
+        report.update(all_16_end_records_observed_only_during_CPU=True,
+            template_selection_prefix_end_reads=0, low_end_byte_reads=0,
+            end_byte_writes=0, selected_high_end_byte_reads=observed_end_reads,
+            end_observer_read_and_same_value_write_positive_control=True,
+            global_low_byte_unusedness_proved=False)
         target = ROOT / 'Tools/Disasm/Reports/ActionSpawnTemplateWholeEntryVerification.json'
     payload = json.dumps(report, indent=2) + '\n'
     target.write_text(payload, encoding='utf-8')

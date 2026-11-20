@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "paired_cases": 512,
+  "executed_calls": 1024,
+  "cases_by_path": {
+    "no_update": 456,
+    "update": 56
+  },
+  "original_JP_bytes_checked": true,
+  "JP_adds_one_M1_and_10_T": true,
+  "JP_has_no_RAM_or_port_writes": true,
+  "all_initial_R_and_F_per_wrapper": true,
+  "all_36_profiles_per_wrapper": true,
+  "full_cartesian_product_of_R_and_profiles_checked": false,
+  "all_final_registers_compared": true,
+  "all_eight_RAM_banks_pages_and_ports_compared": true,
+  "varied_I_IM_IFF_preserved": true,
+  "helper_algorithm_independently_predicted": false,
+  "interrupt_delivery_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

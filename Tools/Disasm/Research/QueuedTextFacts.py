@@ -22,7 +22,7 @@ CONTRACTS={('Station',0xA85F):(
   'выполнен договор QueueTextRow после выбора банка 0, стек вне сменяемого окна',
   'возврат находится в фиксированной памяти либо в банке LANG 6'],
  ['HL, DE и изменения списка/геометрии по QueueTextRow, BC сохранён',
-  'AF - A=(старое CurrentPage AND F8) OR 16, F от последнего OR выбора страницы',
+  'AF - A=(старое CurrentPage AND #F8) OR #16, F от последнего OR выбора страницы',
   'альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2',
   'порт и тень выбирают сначала банк 0 с ROM 1, затем банк 6 с ROM 1, старшие биты сохраняются'],
  ['HL, DE, AF'],
@@ -42,6 +42,33 @@ for address in TEXT_FUNCTIONS:
   ['числовой ноль и числа с нулевым младшим байтом выбирают строку FF, проверки диапазона ресурса нет',
    'M задаёт завершение при следующем CR через StopAtLine, m только сохраняет прежнее значение флага',
    'эта команда подготавливает элемент, само рисование требует дальнейшего прохода интерфейса'])
+# Команда M, собственная подготовка плюс настоящий парсер и банковая очередь.
+command=CONTRACTS['Text',0xC0EC]
+command[1][:]=[line.replace('I и IFF сохранены','I, IM и IFF сохранены') for line in command[1]]
+command[2][:]=['HL, DE, BC, AF, IX, R, ScriptRuntimeState.StopAtLine, TextRowState.Row, EventEnabled',
+ 'первые четыре поля FInterfaceItem, физический список рисования, CurrentPage, порт #7FFD и временные слова CPU-стека']
+command[3].extend(['собственный вклад равен 11 M1, PUSH IX и POP IX учитывают по две M1, парсер и банковая подготовка добавляются отдельно',
+ 'до входа NextCommand R учитывает всю настоящую цепочку без IRQ, бит 7 сохраняется, код NextCommand ещё не исполняется',
+ 'числовой парсер и подготовка используют временный CPU-стек, восстановление SP не очищает записанные байты'])
+# Команда m сохраняет любой исходный байт StopAtLine и входит в общий ReadRow.
+command=CONTRACTS['Text',0xC100]
+command[1][:]=[line.replace('I и IFF сохранены','I, IM и IFF сохранены') for line in command[1]]
+command[2][:]=['HL, DE, BC, AF, IX, R, TextRowState.Row, EventEnabled',
+ 'первые четыре поля FInterfaceItem, физический список рисования, CurrentPage, порт #7FFD и временные слова CPU-стека']
+command[3].extend(['единственный JP даёт 1 M1, общий ReadRow добавляет 9 собственных M1, парсер и банковая подготовка учитываются отдельно',
+ 'до входа NextCommand R учитывает всю настоящую цепочку без IRQ, бит 7 сохраняется, код NextCommand ещё не исполняется',
+ 'StopAtLine сохраняется как полный байт 00..FF, временная память стека не очищается восстановлением SP'])
+for address in (0xA85F,0xA86B):
+ contract=CONTRACTS['Station',address]
+ contract[1][:]=[line.replace('I и IFF сохранены','I, IM и IFF сохранены') for line in contract[1]]
+ contract[2][:]=(['HL, DE, R'] if address==0xA85F else ['HL, DE, AF, R'])+[
+  'TextRowState.Row, EventEnabled, первые четыре поля выбранной FInterfaceItem и список с физическим хвостом',
+  'временные слова AF, FRestoreBoundsFrame, MoveItemToTail и адресов CALL на CPU-стеке']
+CONTRACTS['Station',0xA85F][3].extend(['шесть собственных команд дают 6 M1, сохранение и восстановление AF не восстанавливает R',
+ 'модель сверяет исходные собственные инструкции и каждый шаг R полного вызова без IRQ, полный список и все поля выбранной записи'])
+CONTRACTS['Station',0xA86B][2].append('CurrentPage и порт #7FFD по двум SelectRamBank, прежний банк заменяется банком 6')
+CONTRACTS['Station',0xA86B][3].extend(['восемь собственных команд дают 8 M1, QueueTextRow добавляет свой вклад, два SelectRamBank добавляют по 13 M1',
+ 'полный вклад банкового вызова на 34 M1 больше соответствующего QueueTextRow, состояние LANG и команд M/m имеет отдельные границы проверки'])
 COMMENTS={
  0xA85F:(['сохранение строки и всего F перед изменением списка и геометрии'],None),
  0xA860:(['обновление операнда Row в DrawQueuedMessagePanel без исполнения рисователя'],None),

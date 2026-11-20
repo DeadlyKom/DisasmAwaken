@@ -39,7 +39,7 @@ Entry:          CALL @Station.RepaintAndFlag.Entry
                 CALL @Station.UpdateEquipmentInfo.Entry
                 ; обновление callback прокрутки на печать сохранённого описания
                 LD HL, @Station.PrintEquipmentInfo.Entry
-                LD (#A265), HL
+                LD (@ScrollState.RenderCall), HL
                 ; чтение полного предела строк из операнда LineCount
                 LD HL, #0000
                 LD (#A235), HL

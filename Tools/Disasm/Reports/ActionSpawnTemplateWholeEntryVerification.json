@@ -29,5 +29,12 @@
   "saved_word_branch_executed": false,
   "IRQ_executed": false,
   "native_game_loop_executed": false,
-  "native_execution": false
+  "native_execution": false,
+  "all_16_end_records_observed_only_during_CPU": true,
+  "template_selection_prefix_end_reads": 0,
+  "low_end_byte_reads": 0,
+  "end_byte_writes": 0,
+  "selected_high_end_byte_reads": 2048,
+  "end_observer_read_and_same_value_write_positive_control": true,
+  "global_low_byte_unusedness_proved": false
 }

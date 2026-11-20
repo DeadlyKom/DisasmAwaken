@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "a9505b644de8a090ecbbfe6079961189df2fa5ebfbe22287dc2ea1874ae3276f",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_instructions_checked": 25,
+  "prefix_entry": 31131,
+  "stop_before": 31180,
+  "result": {
+    "visited": [
+      31131,
+      31134,
+      31135,
+      31137,
+      31138,
+      31139,
+      31141,
+      31142,
+      31144,
+      31147,
+      31148,
+      31151,
+      31152,
+      31154,
+      31156,
+      31159,
+      31161,
+      31162,
+      31164,
+      31166,
+      31168,
+      31171,
+      31173,
+      31175,
+      31177
+    ],
+    "exits": [
+      "BuildRandom",
+      "external_RET"
+    ],
+    "direct_data_reads": [],
+    "direct_data_writes": [
+      31198,
+      31338,
+      31585
+    ],
+    "own_stack_writes": [],
+    "stack_reads_only_external_RET": true,
+    "all_nonreturn_transfers_forward": true
+  },
+  "original_template_low_end_addresses": [
+    30657,
+    30667,
+    30677,
+    30687,
+    30697,
+    30707,
+    30717,
+    30727,
+    30737,
+    30747,
+    30757,
+    30767,
+    30777,
+    30787,
+    30797,
+    30807
+  ],
+  "template_low_bytes_not_data_read_or_written_in_this_gate": true,
+  "parent_selector_report_sha256": "e50e50590bb5b50d1ed57138cbceb6c6a3a42f89429f1f74d2591e49c2f3d070",
+  "negative_controls_rejected": 2,
+  "saved_word_and_comparison_immediates_may_be_patched_without_address_changes": true,
+  "assumptions": [
+    "Исходные opcode и ветвления сохранены, допустимы штатные изменения непосредственных слов и пределов",
+    "Адрес внешнего возврата читаем и не перекрывает таблицу, IRQ/NMI и внешние писатели не вмешиваются"
+  ],
+  "BuildRandom_executed": false,
+  "global_low_byte_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

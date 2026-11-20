@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "source_script_sha256": "7a31bdfbf8ddb869d3125fc7291042b571d04c96f91e2ca1b2a799e4d9db7b34",
+  "procedure_instructions_checked": 115,
+  "builder_instructions_checked": 91,
+  "seed_bits": 32,
+  "all_seed_pairs_covered_by_set_derivation": true,
+  "independent_input_byte_values": 256,
+  "folded_values": 256,
+  "returned_A": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "count_operand": 26763,
+  "direct_writer": 56861,
+  "alternate_AF_preserved_between_save_and_restore": true,
+  "child_branches_internal_and_no_nested_calls": true,
+  "negative_controls_rejected": 2,
+  "cpu_execution": false,
+  "assembly_executed": false,
+  "prerequisites": [
+    "Исходные инструкции и адреса вызовов неизменны",
+    "IRQ и повторное вмешательство в AF' исключены",
+    "Стек доступен и не перекрывает код или состояние генератора"
+  ],
+  "scope": "Граница результата BuildSeededIndices и непосредственно следующей записи DE1D",
+  "excluded": [
+    "Другие писатели 688B",
+    "Глобальная неиспользуемость EYE/STP",
+    "Полный игровой граф",
+    "Перебор CPU для всех 2^32 пар зерна"
+  ]
+}

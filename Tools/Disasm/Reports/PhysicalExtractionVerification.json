@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "method": "verify_existing_extraction_without_export",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "manifest_sha256": "63adc21d7d574a0ff53f3c456267145d1eeab134f73fe019a38c791efd7ea725",
+  "catalogue_slots_checked": 128,
+  "nonempty_entries": 44,
+  "active_entries": 41,
+  "deleted_entries": 3,
+  "physical_components": 46,
+  "covered_bytes": 655360,
+  "reconstructed_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "byte_identical": true,
+  "distinct_artifact_paths_checked": 178,
+  "all_record_presentations_checked": true,
+  "original_and_extracted_files_modified": false,
+  "assembly_performed": false,
+  "semantic_completeness_proved": false,
+  "native_execution": false
+}

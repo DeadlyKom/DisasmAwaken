@@ -96,7 +96,7 @@ CreateChild:    LD L, (IX + @FActionRecord.Components.Component0.Low)
                 LD (IY + @FActionRecord.SavedStateCode), @ActionPeriodicClass3Const.SavedState
                 LD (IY + @FActionRecord.LinkFlags), #00
                 LD (IY + @FActionRecord.ClassCode), @ActionPeriodicClass3Const.ChildClass
-                LD (IY + @FActionRecord.MissileRepeatDelay), #00
+                LD (IY + @FActionRecord.MissileDelay), #00
                 ; Копирование индекса связи Phase0OrLink родителя в LinkedIndex ребёнка и завершение его управляющих полей.
                 LD A, (IX + @FActionRecord.Phase0OrLink)
                 LD (IY + @FActionRecord.LinkOverride), #FF

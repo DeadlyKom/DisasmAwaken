@@ -1,0 +1,432 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "9e99b7dc192c3f8bf9b6e3dfe97309ad710cd3870f3fb2c5ec666334c506496c",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_D3D_instructions_checked": 4086,
+  "target_bytes": [
+    52679,
+    52680,
+    52681
+  ],
+  "input_report_sha256": {
+    "PreviewQueueAllChainWriteDomainsInspection.json": "bcafc9163a1ac8006925fd830f7c59e2a9b3fe5470962caee74d644385b7f9db",
+    "PreviewQueueBuildSavedStackDomainsInspection.json": "25c997c5f4cf31e136e78285de0c9c090ea7e01982aba1b5f7bb9bb81fbd26cb",
+    "PreviewPerspectiveWorkStackDomainsInspection.json": "22e2ecab237e0fbb9e6712b389bd6f95e2dab3e6c2b9c8577080f586441af278",
+    "PreviewFillStackDomainInspection.json": "caec3de63aceeefa2023a544745c7e45cb062d906c916b01cdf2afbfb635b3cd",
+    "PreviewFaceStackDomainInspection.json": "96bd63db23a551043b402a122cc773cb2419a202ae3255b0e28c562c39bc803f"
+  },
+  "groups": [
+    {
+      "name": "InsertPreviewQueue",
+      "domain_inclusive": [
+        50931,
+        51198
+      ],
+      "writer_sites": [
+        {
+          "address": 61140,
+          "operation": "PUSH DE",
+          "kind": "stack",
+          "domain_inclusive": [
+            50942,
+            51198
+          ]
+        },
+        {
+          "address": 61141,
+          "operation": "PUSH BC",
+          "kind": "stack",
+          "domain_inclusive": [
+            50940,
+            51196
+          ]
+        },
+        {
+          "address": 61145,
+          "operation": "PUSH HL",
+          "kind": "stack",
+          "domain_inclusive": [
+            50938,
+            51194
+          ]
+        },
+        {
+          "address": 61149,
+          "operation": "PUSH HL",
+          "kind": "stack",
+          "domain_inclusive": [
+            50936,
+            51192
+          ]
+        },
+        {
+          "address": 61153,
+          "operation": "PUSH AF",
+          "kind": "stack",
+          "domain_inclusive": [
+            50934,
+            51190
+          ]
+        },
+        {
+          "address": 61158,
+          "operation": "PUSH HL",
+          "kind": "stack",
+          "domain_inclusive": [
+            50933,
+            51189
+          ]
+        },
+        {
+          "address": 61162,
+          "operation": "PUSH HL",
+          "kind": "stack",
+          "domain_inclusive": [
+            50931,
+            51187
+          ]
+        }
+      ],
+      "assumptions": [
+        "Все локальные пути исходного InsertPreviewQueue от EE24, включая циклические ссылки. Неизменённые инструкции, без IRQ и внешних записей. Продолжения ECAE/EEEE не исполняются. Доказываются только области собственных записей, не правильность очереди."
+      ],
+      "relative_domain": null,
+      "sufficient_entry_SP_interval": null
+    },
+    {
+      "name": "BuildPreviewQueue_own_pushes",
+      "domain_inclusive": [
+        16384,
+        49149
+      ],
+      "writer_sites": [
+        {
+          "address": 60774,
+          "operation": "PUSH BC",
+          "relative_to_entry_SP": [
+            [
+              -2,
+              -1
+            ]
+          ]
+        },
+        {
+          "address": 60775,
+          "operation": "PUSH HL",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        },
+        {
+          "address": 60799,
+          "operation": "PUSH HL",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        },
+        {
+          "address": 60819,
+          "operation": "PUSH HL",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        }
+      ],
+      "assumptions": [
+        "Неизменённые инструкции и сохранённый операнд EEEF..EEF0, IRQ/NMI не вмешиваются.",
+        "Входной CPU-стек допустим, его четыре временных байта не повреждают исполняемый код или данные алгоритма.",
+        "TransformPreviewCoords возвращается по заданному IY согласно своему договору, его SP после возврата неизвестен.",
+        "Показатель b выбранного заголовка в диапазоне 1..6, входы в середину не рассматриваются."
+      ],
+      "relative_domain": [
+        -4,
+        -1
+      ],
+      "sufficient_entry_SP_interval": [
+        16388,
+        49150
+      ]
+    },
+    {
+      "name": "ProjectPreviewVertex",
+      "domain_inclusive": [
+        50682,
+        50942
+      ],
+      "writer_sites": [
+        {
+          "address": 56042,
+          "operation": "PUSH HL",
+          "relative_to_entry_SP": [
+            [
+              -2,
+              -1
+            ]
+          ]
+        },
+        {
+          "address": 56248,
+          "operation": "PUSH HL",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        },
+        {
+          "address": 56254,
+          "operation": "LD (#0000),BC",
+          "relative_to_entry_SP": [
+            [
+              -6,
+              -5
+            ]
+          ]
+        },
+        {
+          "address": 56260,
+          "operation": "PUSH DE",
+          "relative_to_entry_SP": [
+            [
+              -2,
+              -1
+            ]
+          ]
+        },
+        {
+          "address": 56263,
+          "operation": "PUSH DE",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        },
+        {
+          "address": 56273,
+          "operation": "PUSH DE",
+          "relative_to_entry_SP": [
+            [
+              -4,
+              -3
+            ]
+          ]
+        }
+      ],
+      "assumptions": [
+        "Вход с DA14, неизменённые инструкции кроме предусмотренных изменяемых операндов.",
+        "IRQ/NMI не вмешиваются, p-6..p-1 доступны, они не перекрывают исполняемые инструкции.",
+        "Четыре константы FFFD/0009 сохраняются, все другие загружаемые данные HL считаются неизвестными.",
+        "Три JR масштабирования настроены для показателей 1..6, дисковые самопереходы не выдаются за рабочие значения.",
+        "Входной рабочий p находится на странице C6"
+      ],
+      "relative_domain": [
+        -6,
+        -1
+      ],
+      "sufficient_entry_SP_interval": null
+    },
+    {
+      "name": "FillPreviewPolygon_borrowed_SP",
+      "domain_inclusive": [
+        65498,
+        65503
+      ],
+      "writer_sites": [
+        {
+          "pc": 53901,
+          "operation": "PUSH AF",
+          "addresses": [
+            65502,
+            65503
+          ]
+        },
+        {
+          "pc": 53902,
+          "operation": "PUSH HL",
+          "addresses": [
+            65500,
+            65501
+          ]
+        },
+        {
+          "pc": 53948,
+          "operation": "CALL #D4DF",
+          "addresses": [
+            65498,
+            65499
+          ]
+        },
+        {
+          "pc": 54041,
+          "operation": "CALL #D4DF",
+          "addresses": [
+            65498,
+            65499
+          ]
+        },
+        {
+          "pc": 54097,
+          "operation": "PUSH HL",
+          "addresses": [
+            65502,
+            65503
+          ]
+        },
+        {
+          "pc": 54150,
+          "operation": "CALL #D4DF",
+          "addresses": [
+            65500,
+            65501
+          ]
+        },
+        {
+          "pc": 54240,
+          "operation": "CALL #D4DF",
+          "addresses": [
+            65500,
+            65501
+          ]
+        }
+      ],
+      "assumptions": [
+        "Исходные opcode и прямые цели переходов сохранены",
+        "Косвенный переход выбирает один из 32 допустимых входов строки",
+        "IRQ, NMI и повторный вход не вмешиваются в стек",
+        "Прочие записи не повреждают код и сохранённые слова временного стека"
+      ],
+      "relative_domain": null,
+      "sufficient_entry_SP_interval": null
+    },
+    {
+      "name": "ComputePreviewFaceOrientation_with_multiplier",
+      "domain_inclusive": [
+        16384,
+        49149
+      ],
+      "writer_sites": [
+        {
+          "pc": 57254,
+          "operation": "PUSH BC",
+          "offsets": [
+            -2,
+            -1
+          ]
+        },
+        {
+          "pc": 57255,
+          "operation": "PUSH HL",
+          "offsets": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "pc": 57309,
+          "operation": "PUSH DE",
+          "offsets": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "pc": 57331,
+          "operation": "PUSH HL",
+          "offsets": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "pc": 57338,
+          "operation": "EX (SP),HL",
+          "offsets": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "pc": 57341,
+          "operation": "CALL #E869",
+          "offsets": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "pc": 57344,
+          "operation": "PUSH HL",
+          "offsets": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "pc": 57345,
+          "operation": "PUSH DE",
+          "offsets": [
+            -8,
+            -7
+          ]
+        },
+        {
+          "pc": 57347,
+          "operation": "CALL #E869",
+          "offsets": [
+            -10,
+            -9
+          ]
+        },
+        {
+          "pc": 59499,
+          "operation": "PUSH AF",
+          "offsets": [
+            -12,
+            -11,
+            -8,
+            -7
+          ]
+        }
+      ],
+      "assumptions": [
+        "Исходные команды и цели переходов сохранены",
+        "Стек не перекрывает код, заголовок грани и читаемые координаты",
+        "IRQ, NMI и другие писатели не повреждают слова стека"
+      ],
+      "relative_domain": [
+        -12,
+        -1
+      ],
+      "sufficient_entry_SP_interval": [
+        16396,
+        49150
+      ]
+    }
+  ],
+  "groups_checked": 5,
+  "local_writer_records_checked": 34,
+  "no_angle_overlap_under_each_local_contract": true,
+  "perspective_modified_absolute_operand_included": true,
+  "face_EX_SP_HL_included": true,
+  "sufficient_intervals_are_conditions_not_memory_allocations": true,
+  "all_frame_stack_sites_and_S_provenance_closed": false,
+  "external_callees_interrupts_generated_code_or_modified_commands_exhausted": false,
+  "global_angle_preservation_or_full_mixed_frame_reachability_proved": false,
+  "saved_local_proofs_reused_without_CPU_reexecution": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

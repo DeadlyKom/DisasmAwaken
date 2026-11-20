@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_instructions_checked": 192,
+  "draw_entry": 49786,
+  "abstract_branch_paths": 729,
+  "reachable_instruction_count": 135,
+  "memoized_states": 135,
+  "resource_read_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "return_pointer_offset": 13,
+  "phase_offsets": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112
+  ],
+  "phase_selector_byte_inputs_checked": 256,
+  "excluded_slot_offsets": [
+    14,
+    15
+  ],
+  "source_address_arithmetic_modulus": 65536,
+  "arbitrary_screen_branch_outcomes_followed": true,
+  "branch_feasibility_not_required": true,
+  "mutated_increment_rejected": true,
+  "preconditions": [
+    "unchanged code",
+    "IRQ and reentry excluded",
+    "resource disjoint from bitmap code CPU stack address tables and accessed state",
+    "valid function contract"
+  ],
+  "symbolic_scope": "draw suffix from first LD A,(DE) to RET",
+  "other_procedures_and_global_tail_purpose_proved": false,
+  "emulator_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

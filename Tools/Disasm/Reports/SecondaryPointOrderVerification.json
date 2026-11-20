@@ -32,10 +32,30 @@
     ],
     "resulting_cursor": 39229,
     "resulting_layout": 32,
-    "resulting_count": 0
+    "resulting_count": 0,
+    "every_instruction_R_and_original_bytes_checked": true,
+    "all_registers_except_T_checked": true,
+    "all_initial_R_values": true,
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "M1_counter_00_7E": 133,
+    "M1_counter_7F_FE": 154,
+    "M1_counter_FF": 153
   },
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "full_R_formula_checked_all_main_cases": true,
+  "M1_formula": "27+clamp+5*backward_FF+6*backward_negative+5*forward_FF+7*N+(3+4*N if N>0 else 0)",
+  "commands_formula": "M1 - 1",
+  "observed_M1_range": [
+    34,
+    146
+  ],
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "empty_original_route_R_checked": true,
+  "interrupt_delivery_executed": false
 }

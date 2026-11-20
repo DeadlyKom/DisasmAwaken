@@ -63,3 +63,7 @@ def prepare(pending, symbols, root):
     assert text.count(entry) == 1
     pending[include] = text.replace(entry, entry.ljust(80) +
                                     '; (1) жёсткий порядок, последовательное исполнение').encode('utf-8')
+
+
+# Принятый статус не заменяет условный договор и не изменяет исходные инструкции.
+CONTRACTS['IntroUnpack', 0x7494][3].append('неиспользуемый вход отсоединённого хвоста текущей версии, условный контракт и исходные байты сохранены')

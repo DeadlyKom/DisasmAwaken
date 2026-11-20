@@ -1,5 +1,24 @@
 {
   "passed": true,
+  "own_each_original_instruction_and_R_checked": true,
+  "cursor_immediate_opcode_only": true,
+  "initial_R_values": 256,
+  "own_M1_by_path": {
+    "zero_loop_prefix": [
+      323
+    ],
+    "selected": [
+      28,
+      29
+    ],
+    "early": [
+      12,
+      13
+    ]
+  },
+  "early_full_context_except_time_and_memory_checked": true,
+  "zero_loop_prefix_full_context_except_time_and_memory_checked": true,
+  "whole_center_and_redraw_R_not_checked": true,
   "known_semantic_role": true,
   "absolute_rom_reads": [
     "#7CCF -> #0001",

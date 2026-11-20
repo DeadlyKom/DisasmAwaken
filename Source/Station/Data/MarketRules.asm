@@ -1,5 +1,5 @@
                 module MarketRules
-; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
+                ; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
                 assert $ == #9518
 Rule00:         FMarketRule { #13, #01 }                                        ; BasePrice, StockRule
 Rule01:         FMarketRule { #14, #01 }                                        ; BasePrice, StockRule

@@ -5,5 +5,18 @@
   "whole_object_record_compared": true,
   "stops_before_class_dispatch": true,
   "mutable_parameters_profile": "original_defaults_32_64_20",
+  "preserved_context_at_dispatch_checked": true,
+  "preserved_context_registers": [
+    "B",
+    "D",
+    "AF'",
+    "IX",
+    "IY",
+    "I",
+    "IM",
+    "IFF"
+  ],
+  "irq_executed": false,
+  "native_execution": false,
   "assembly_executed": false
 }

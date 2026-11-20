@@ -1,0 +1,1813 @@
+{
+  "passed": true,
+  "cases": 256,
+  "profiles": [
+    {
+      "byte11": 0,
+      "final_byte11": 0,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 1,
+      "final_byte11": 1,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 2,
+      "final_byte11": 2,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 3,
+      "final_byte11": 3,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 4,
+      "final_byte11": 4,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 5,
+      "final_byte11": 5,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 6,
+      "final_byte11": 6,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 7,
+      "final_byte11": 7,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 8,
+      "final_byte11": 8,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 9,
+      "final_byte11": 9,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 10,
+      "final_byte11": 10,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 11,
+      "final_byte11": 11,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 12,
+      "final_byte11": 12,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 13,
+      "final_byte11": 13,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 14,
+      "final_byte11": 14,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 15,
+      "final_byte11": 15,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 16,
+      "final_byte11": 16,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 17,
+      "final_byte11": 17,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 18,
+      "final_byte11": 18,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 19,
+      "final_byte11": 19,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 20,
+      "final_byte11": 20,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 21,
+      "final_byte11": 21,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 22,
+      "final_byte11": 22,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 23,
+      "final_byte11": 23,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 24,
+      "final_byte11": 24,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 25,
+      "final_byte11": 25,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 26,
+      "final_byte11": 26,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 27,
+      "final_byte11": 27,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 28,
+      "final_byte11": 28,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 29,
+      "final_byte11": 29,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 30,
+      "final_byte11": 30,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 31,
+      "final_byte11": 31,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 32,
+      "final_byte11": 32,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 33,
+      "final_byte11": 33,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 34,
+      "final_byte11": 34,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 35,
+      "final_byte11": 35,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 36,
+      "final_byte11": 36,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 37,
+      "final_byte11": 37,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 38,
+      "final_byte11": 38,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 39,
+      "final_byte11": 39,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 40,
+      "final_byte11": 40,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 41,
+      "final_byte11": 41,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 42,
+      "final_byte11": 42,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 43,
+      "final_byte11": 43,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 44,
+      "final_byte11": 44,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 45,
+      "final_byte11": 45,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 46,
+      "final_byte11": 46,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 47,
+      "final_byte11": 47,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 48,
+      "final_byte11": 48,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 49,
+      "final_byte11": 49,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 50,
+      "final_byte11": 50,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 51,
+      "final_byte11": 51,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 52,
+      "final_byte11": 52,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 53,
+      "final_byte11": 53,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 54,
+      "final_byte11": 54,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 55,
+      "final_byte11": 55,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 56,
+      "final_byte11": 56,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 57,
+      "final_byte11": 57,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 58,
+      "final_byte11": 58,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 59,
+      "final_byte11": 59,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 60,
+      "final_byte11": 60,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 61,
+      "final_byte11": 61,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 62,
+      "final_byte11": 62,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 63,
+      "final_byte11": 63,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 64,
+      "final_byte11": 64,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 65,
+      "final_byte11": 65,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 66,
+      "final_byte11": 66,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 67,
+      "final_byte11": 67,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 68,
+      "final_byte11": 68,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 69,
+      "final_byte11": 69,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 70,
+      "final_byte11": 70,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 71,
+      "final_byte11": 71,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 72,
+      "final_byte11": 72,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 73,
+      "final_byte11": 73,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 74,
+      "final_byte11": 74,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 75,
+      "final_byte11": 75,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 76,
+      "final_byte11": 76,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 77,
+      "final_byte11": 77,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 78,
+      "final_byte11": 78,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 79,
+      "final_byte11": 79,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 80,
+      "final_byte11": 80,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 81,
+      "final_byte11": 81,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 82,
+      "final_byte11": 82,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 83,
+      "final_byte11": 83,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 84,
+      "final_byte11": 84,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 85,
+      "final_byte11": 85,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 86,
+      "final_byte11": 86,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 87,
+      "final_byte11": 87,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 88,
+      "final_byte11": 88,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 89,
+      "final_byte11": 89,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 90,
+      "final_byte11": 90,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 91,
+      "final_byte11": 91,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 92,
+      "final_byte11": 92,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 93,
+      "final_byte11": 93,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 94,
+      "final_byte11": 94,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 95,
+      "final_byte11": 95,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 96,
+      "final_byte11": 96,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 97,
+      "final_byte11": 97,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 98,
+      "final_byte11": 98,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 99,
+      "final_byte11": 99,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 100,
+      "final_byte11": 100,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 101,
+      "final_byte11": 101,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 102,
+      "final_byte11": 102,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 103,
+      "final_byte11": 103,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 104,
+      "final_byte11": 104,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 105,
+      "final_byte11": 105,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 106,
+      "final_byte11": 106,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 107,
+      "final_byte11": 107,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 108,
+      "final_byte11": 108,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 109,
+      "final_byte11": 109,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 110,
+      "final_byte11": 110,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 111,
+      "final_byte11": 111,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 112,
+      "final_byte11": 112,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 113,
+      "final_byte11": 113,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 114,
+      "final_byte11": 114,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 115,
+      "final_byte11": 115,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 116,
+      "final_byte11": 116,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 117,
+      "final_byte11": 117,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 118,
+      "final_byte11": 118,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 119,
+      "final_byte11": 119,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 120,
+      "final_byte11": 120,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 121,
+      "final_byte11": 121,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 122,
+      "final_byte11": 122,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 123,
+      "final_byte11": 123,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 124,
+      "final_byte11": 124,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 125,
+      "final_byte11": 125,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 126,
+      "final_byte11": 126,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 127,
+      "final_byte11": 127,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 128,
+      "final_byte11": 128,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 129,
+      "final_byte11": 129,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 130,
+      "final_byte11": 130,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 131,
+      "final_byte11": 131,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 132,
+      "final_byte11": 132,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 133,
+      "final_byte11": 133,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 134,
+      "final_byte11": 134,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 135,
+      "final_byte11": 135,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 136,
+      "final_byte11": 136,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 137,
+      "final_byte11": 137,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 138,
+      "final_byte11": 138,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 139,
+      "final_byte11": 139,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 140,
+      "final_byte11": 140,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 141,
+      "final_byte11": 141,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 142,
+      "final_byte11": 142,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 143,
+      "final_byte11": 143,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 144,
+      "final_byte11": 144,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 145,
+      "final_byte11": 145,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 146,
+      "final_byte11": 146,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 147,
+      "final_byte11": 147,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 148,
+      "final_byte11": 148,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 149,
+      "final_byte11": 149,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 150,
+      "final_byte11": 150,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 151,
+      "final_byte11": 151,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 152,
+      "final_byte11": 152,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 153,
+      "final_byte11": 153,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 154,
+      "final_byte11": 154,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 155,
+      "final_byte11": 155,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 156,
+      "final_byte11": 156,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 157,
+      "final_byte11": 157,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 158,
+      "final_byte11": 158,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 159,
+      "final_byte11": 159,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 160,
+      "final_byte11": 160,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 161,
+      "final_byte11": 161,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 162,
+      "final_byte11": 162,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 163,
+      "final_byte11": 163,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 164,
+      "final_byte11": 164,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 165,
+      "final_byte11": 165,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 166,
+      "final_byte11": 166,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 167,
+      "final_byte11": 167,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 168,
+      "final_byte11": 168,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 169,
+      "final_byte11": 169,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 170,
+      "final_byte11": 170,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 171,
+      "final_byte11": 171,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 172,
+      "final_byte11": 172,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 173,
+      "final_byte11": 173,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 174,
+      "final_byte11": 174,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 175,
+      "final_byte11": 175,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 176,
+      "final_byte11": 176,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 177,
+      "final_byte11": 177,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 178,
+      "final_byte11": 178,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 179,
+      "final_byte11": 179,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 180,
+      "final_byte11": 180,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 181,
+      "final_byte11": 181,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 182,
+      "final_byte11": 182,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 183,
+      "final_byte11": 183,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 184,
+      "final_byte11": 184,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 185,
+      "final_byte11": 185,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 186,
+      "final_byte11": 186,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 187,
+      "final_byte11": 187,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 188,
+      "final_byte11": 188,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 189,
+      "final_byte11": 189,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 190,
+      "final_byte11": 190,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 191,
+      "final_byte11": 191,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 192,
+      "final_byte11": 192,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 193,
+      "final_byte11": 193,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 194,
+      "final_byte11": 194,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 195,
+      "final_byte11": 195,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 196,
+      "final_byte11": 196,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 197,
+      "final_byte11": 197,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 198,
+      "final_byte11": 198,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 199,
+      "final_byte11": 199,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 200,
+      "final_byte11": 200,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 201,
+      "final_byte11": 201,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 202,
+      "final_byte11": 202,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 203,
+      "final_byte11": 203,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 204,
+      "final_byte11": 204,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 205,
+      "final_byte11": 205,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 206,
+      "final_byte11": 206,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 207,
+      "final_byte11": 207,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 208,
+      "final_byte11": 208,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 209,
+      "final_byte11": 209,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 210,
+      "final_byte11": 210,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 211,
+      "final_byte11": 211,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 212,
+      "final_byte11": 212,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 213,
+      "final_byte11": 213,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 214,
+      "final_byte11": 214,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 215,
+      "final_byte11": 215,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 216,
+      "final_byte11": 216,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 217,
+      "final_byte11": 217,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 218,
+      "final_byte11": 218,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 219,
+      "final_byte11": 219,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 220,
+      "final_byte11": 220,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 221,
+      "final_byte11": 221,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 222,
+      "final_byte11": 222,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 223,
+      "final_byte11": 223,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 224,
+      "final_byte11": 224,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 225,
+      "final_byte11": 225,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 226,
+      "final_byte11": 226,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 227,
+      "final_byte11": 227,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 228,
+      "final_byte11": 228,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 229,
+      "final_byte11": 229,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 230,
+      "final_byte11": 230,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 231,
+      "final_byte11": 231,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 232,
+      "final_byte11": 232,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 233,
+      "final_byte11": 233,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 234,
+      "final_byte11": 234,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 235,
+      "final_byte11": 235,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 236,
+      "final_byte11": 236,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 237,
+      "final_byte11": 237,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 238,
+      "final_byte11": 238,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 239,
+      "final_byte11": 239,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 240,
+      "final_byte11": 240,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 241,
+      "final_byte11": 241,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 242,
+      "final_byte11": 242,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 243,
+      "final_byte11": 243,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 244,
+      "final_byte11": 244,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 245,
+      "final_byte11": 245,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 246,
+      "final_byte11": 246,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 247,
+      "final_byte11": 247,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 248,
+      "final_byte11": 248,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 249,
+      "final_byte11": 249,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 250,
+      "final_byte11": 250,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 251,
+      "final_byte11": 251,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 252,
+      "final_byte11": 252,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 253,
+      "final_byte11": 253,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 254,
+      "final_byte11": 254,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    },
+    {
+      "byte11": 255,
+      "final_byte11": 255,
+      "final_state": 1,
+      "final_link": 255,
+      "instructions": 314
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instruction_sites_checked": 264,
+  "original_site_bytes_checked_before_runtime_operand_patches": true,
+  "byte11_CPU_accesses": 0,
+  "observer_read_and_write_controls_passed": true,
+  "complete_handler_class_dispatch_and_transform_tail_executed": true,
+  "prepared_class": 9,
+  "prepared_saved_state": 0,
+  "prepared_linked_header": 32768,
+  "initial_geometry_and_records_prepared": true,
+  "child_creation_executed": false,
+  "other_State0E_paths_exhausted": false,
+  "IRQ_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

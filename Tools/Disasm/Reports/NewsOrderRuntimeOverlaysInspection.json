@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 50957,
+  "target_start": 40001,
+  "target_end_exclusive": 40072,
+  "numeric_references": [
+    {
+      "region": "Station",
+      "pc": 27909,
+      "slot": 4,
+      "offset": 4017,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 39532,
+      "slot": 4,
+      "offset": 14956,
+      "operation": "CALL #9C77",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 39556,
+      "slot": 4,
+      "offset": 14980,
+      "operation": "CALL Z,#9C77",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 39627,
+      "slot": 4,
+      "offset": 15051,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 39663,
+      "slot": 4,
+      "offset": 15087,
+      "operation": "LD SP,#9C43",
+      "role": "station_ISR_stack_top"
+    },
+    {
+      "region": "Station",
+      "pc": 40037,
+      "slot": 4,
+      "offset": 15461,
+      "operation": "JP #9C59",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 40052,
+      "slot": 4,
+      "offset": 15476,
+      "operation": "JP #9C68",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 40098,
+      "slot": 4,
+      "offset": 15522,
+      "operation": "CALL #9C59",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 40108,
+      "slot": 4,
+      "offset": 15532,
+      "operation": "CALL Z,#9C68",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 41482,
+      "slot": 4,
+      "offset": 16906,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 51538,
+      "slot": 4,
+      "offset": 26962,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 51643,
+      "slot": 4,
+      "offset": 27067,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 51777,
+      "slot": 4,
+      "offset": 27201,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    },
+    {
+      "region": "Station",
+      "pc": 51931,
+      "slot": 4,
+      "offset": 27355,
+      "operation": "CALL #9C43",
+      "role": "station_control_transfer"
+    }
+  ],
+  "station_physical_owners": [
+    {
+      "source": "Source/Station/Data/InterruptStack.asm",
+      "origin": 39955,
+      "bytes": 48,
+      "overlapped_start": 40001,
+      "overlapped_end_exclusive": 40003,
+      "overlapped_bytes": 2
+    },
+    {
+      "source": "Source/Station/MergeActionInputs.asm",
+      "origin": 40003,
+      "bytes": 22,
+      "overlapped_start": 40003,
+      "overlapped_end_exclusive": 40025,
+      "overlapped_bytes": 22
+    },
+    {
+      "source": "Source/Station/DisableDrawList.asm",
+      "origin": 40025,
+      "bytes": 15,
+      "overlapped_start": 40025,
+      "overlapped_end_exclusive": 40040,
+      "overlapped_bytes": 15
+    },
+    {
+      "source": "Source/Station/EnableDrawList.asm",
+      "origin": 40040,
+      "bytes": 15,
+      "overlapped_start": 40040,
+      "overlapped_end_exclusive": 40055,
+      "overlapped_bytes": 15
+    },
+    {
+      "source": "Source/Station/RebuildInterface.asm",
+      "origin": 40055,
+      "bytes": 174,
+      "overlapped_start": 40055,
+      "overlapped_end_exclusive": 40072,
+      "overlapped_bytes": 17
+    }
+  ],
+  "station_overlay_bytes": 71,
+  "direct_numeric_reference_in_other_registered_regions_found": false,
+  "station_stack_top": 40003,
+  "station_stack_last_word_at_Action_NEWS_start": true,
+  "CPU_address_does_not_imply_same_loaded_owner": true,
+  "indirect_accesses_block_copies_and_IRQ_routes_exhausted": false,
+  "full_action_NEWS_or_ORDER_usage_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

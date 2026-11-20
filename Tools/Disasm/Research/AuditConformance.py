@@ -10,6 +10,8 @@ import argparse
 import ast
 import json
 import re
+import unicodedata
+from urllib.parse import unquote
 
 from SourcePresentation import BOILERPLATE, continuity, operation
 from MapRuntimeProfiles import GUARDS as MAP_ORIGINAL_PROFILE_GUARDS
@@ -22,6 +24,73 @@ ROOT = Path(__file__).resolve().parents[3]
 def has_code_documentation_link(text):
     """Ссылка из исходника на документ проекта, включая необязательный якорь раздела."""
     return bool(re.search(r"\]\(\.\./\.\./Docs/[^)#]+\.md(?:#[^)]*)?\)", text))
+
+
+def markdown_anchor_ids(text):
+    """Якоря ATX-заголовков проекта, дубликаты и явно заданные HTML id/name, без кода в оградах."""
+    explicit=set();headings=set();fence=None
+    for line in text.splitlines():
+        marker=re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$',line)
+        if fence is not None:
+            if marker and marker[1][0]==fence[0] and len(marker[1])>=fence[1] and not marker[2].strip():
+                fence=None
+            continue
+        if marker:
+            fence=(marker[1][0],len(marker[1]));continue
+        explicit.update(re.findall(r'<[A-Za-z][^>]*?\b(?:id|name)=["\x27]([^"\x27]+)',line))
+        heading=re.match(r'^ {0,3}#{1,6}\s+(.+?)(?:\s+#+\s*)?$',line)
+        if not heading:continue
+        title=re.sub(r'\[([^\]]+)\]\([^)]*\)',r'\1',heading[1])
+        title=re.sub(r'<[^>]+>','',title).replace('`','').lower()
+        slug=''.join(char for char in title if char in '-_ ' or
+                     not unicodedata.category(char).startswith(('P','S','C'))).replace(' ','-')
+        base=slug;duplicate=0
+        while slug in headings:
+            duplicate+=1;slug=base+'-'+str(duplicate)
+        headings.add(slug)
+    return headings|explicit
+
+
+def documentation_link_targets(paths):
+    """Относительные цели простых Markdown-ссылок и якоря ATX/HTML в документах проекта."""
+    selected={path for path in paths if path.suffix.lower() in ('.asm','.inc','.md')}
+    selected.update((ROOT/'Docs').rglob('*.md'))
+    errors=[];local_links=external_links=anchor_links=other_anchors=0;anchors={}
+    for path in sorted(selected):
+        for number,line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(),1):
+            for match in re.finditer(r'\]\(([^)\r\n]+)\)',line):
+                target=match[1].strip().strip('<>')
+                drive_path=bool(re.match(r'^[A-Za-z]:',target))
+                if not drive_path and not target.lower().startswith('file:') and re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:',target):
+                    external_links+=1
+                    continue
+                name,separator,fragment=target.partition('#')
+                target=unquote(name);fragment=unquote(fragment)
+                if not target and not fragment:continue
+                local_links+=1
+                candidate=Path(target)
+                issue=None
+                if target.lower().startswith('file:') or candidate.drive or candidate.root:
+                    issue='non_relative_documentation_link'
+                else:
+                    resolved=(path.parent/candidate).resolve() if target else path.resolve()
+                    if not resolved.is_relative_to(ROOT):issue='documentation_link_outside_project'
+                    elif not resolved.exists():issue='missing_documentation_link_target'
+                    elif separator and fragment:
+                        if resolved.is_file() and resolved.suffix.lower()=='.md':
+                            anchor_links+=1
+                            if resolved not in anchors:
+                                anchors[resolved]=markdown_anchor_ids(resolved.read_text(encoding='utf-8-sig'))
+                            if fragment not in anchors[resolved]:issue='missing_markdown_anchor'
+                        else:other_anchors+=1
+                if issue:
+                    shown=target+('#'+fragment if separator else '')
+                    errors.append(dict(path=path.relative_to(ROOT).as_posix(),line=number,target=shown,issue=issue))
+    return dict(files_checked=len(selected),local_links_checked=local_links,
+                external_links_skipped=external_links,errors=errors,anchors_checked=True,
+                markdown_anchor_links_checked=anchor_links,non_markdown_anchor_links_skipped=other_anchors,
+                anchor_scope='project_ATX_headings_with_duplicate_suffixes_and_explicit_HTML_ids_names',
+                scope='included_asm_inc_and_all_Docs_markdown_simple_inline_links')
 
 
 def numeric_control_contexts(functions, flow, modified, findings):
@@ -82,11 +151,18 @@ def unresolved_structure_annotations(paths):
             reasons = []
             if field[1].lower().startswith('unknown'):
                 reasons.append('unknown_field_name')
-            if re.search(r'\bUnknown\b|неизвест|не\s+доказан|не\s+установлен', comment, re.I):
+            if re.search(r'\bUnknown\b|неизвест|не\s+(?:доказан|установлен|проверен|подтвержд[её]н|определ[её]н)', comment, re.I):
                 reasons.append('unresolved_comment')
             if reasons:
+                # Различаем открытые единицы и остальные аннотации, не снимая ни одного замечания.
+                unit_only = not field[1].lower().startswith('unknown') and (
+                    current == 'FPanelSignedWord' and field[1] == 'Value'
+                    and comment.strip() == 'знаковая скорость движения игрока и источник шестой шкалы, физическая единица неизвестна'
+                    or current == 'FActionComponents' and re.fullmatch(r'Component[0-2]', field[1])
+                    and re.fullmatch(r'в записи смещение [XYZ]W из EQUS, в узле Output[0-2], единицы расстояния не установлены', comment.strip()))
                 rows.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
-                                 structure=current, field=field[1], comment=comment.strip(), reasons=reasons))
+                                 structure=current, field=field[1], comment=comment.strip(), reasons=reasons,
+                                 unresolved_dimension='physical_unit_annotation' if unit_only else 'role_bits_or_usage_annotation'))
     return rows
 
 
@@ -122,6 +198,34 @@ def structure_fields(paths):
     # Создание полных имён вложенных полей независимо от порядка файлов в графе include.
     for name in structures:expand(name)
     return expanded
+
+
+def physical_field_alignment(text):
+    """Позиции директив DB/DW/DS/TEXT и правых комментариев внутри STRUCT."""
+    current = None
+    checked = 0
+    findings = []
+    for number, line in enumerate(text.splitlines(), 1):
+        code = line.split(';', 1)[0].strip()
+        declaration = re.fullmatch(r'struct\s+(\w+)', code, re.I)
+        if declaration:
+            current = declaration[1]
+        elif current and code.lower() == 'ends':
+            current = None
+        elif current:
+            field = re.match(r'^(\w+)\s+(db|dw|ds|text)\b', line, re.I)
+            if not field:
+                continue
+            checked += 1
+            # Проверка позиции директивы после физического имени поля.
+            if field.start(2) != 16:
+                findings.append(dict(line=number, structure=current, field=field[1],
+                    issue='structure_field_directive_column', actual=field.start(2), expected=16))
+            # Проверка линейки правого комментария, если он присутствует.
+            if ';' in line and line.index(';') != 80:
+                findings.append(dict(line=number, structure=current, field=field[1],
+                    issue='structure_field_comment_column', actual=line.index(';'), expected=80))
+    return checked, findings
 
 
 def audit():
@@ -160,13 +264,30 @@ def audit():
     unknown_contracts = []
     refresh_contract_review = []
     usage_classifications = []
-    # Проверка отдельных комментариев во всём подключённом тексте, включая данные и Includes.
+    right_comments_checked = 0
+    # Проверка отдельных и правых комментариев во всём подключённом тексте, включая данные и Includes.
     for path in sorted(files):
         for line_number, line in enumerate(path.read_text('utf-8').splitlines(), 1):
             if line.lstrip().startswith(';') and line.index(';') != 16:
                 totals['standalone_comment_column'] += 1
                 findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
                                      issue='standalone_comment_column'))
+            elif ';' in line and not line.lstrip().startswith(';'):
+                right_comments_checked += 1
+                # Проверка позиции начала правого комментария без изменения исходного текста.
+                if line.index(';') != 80:
+                    totals['right_comment_column'] += 1
+                    findings.append(dict(path=path.relative_to(ROOT).as_posix(), line=line_number,
+                        issue='right_comment_column', actual=line.index(';'), expected=80))
+    conditional_branch_comments_checked = 0
+    physical_fields_checked = 0
+    # Проверка физического оформления полей независимо от смысловой полноты структур.
+    for path in sorted(files):
+        checked, issues = physical_field_alignment(path.read_text('utf-8'))
+        physical_fields_checked += checked
+        for issue in issues:
+            totals[issue['issue']] += 1
+            findings.append(dict(path=path.relative_to(ROOT).as_posix(), **issue))
     for function in functions:
         # Назначенная категория не стирает ограничений контракта и не доказывает недостижимость.
         usage = FUNCTION_USAGE.get((function['region'], function['address']))
@@ -214,6 +335,13 @@ def audit():
             if re.match(r"^(?:JR|JP|CALL) (?:NZ|Z|NC|C|PO|PE|P|M),", op) or re.fullmatch(r"RET (?:NZ|Z|NC|C|PO|PE|P|M)", op):
                 if ";" not in line or not line.split(";",1)[1].strip():
                     issues.append("conditional_without_right_comment")
+            if re.match(r"^(?:JR|JP) (?:NZ|Z|NC|C|PO|PE|P|M),", op) or re.fullmatch(r"RET (?:NZ|Z|NC|C|PO|PE|P|M)", op):
+                conditional_branch_comments_checked += 1
+                # Проверка формы пояснения отдельно от доказательства смысла условия.
+                expected = 'выход, если ' if op.startswith('RET ') else 'переход, если '
+                comment = line.split(';', 1)[1].strip() if ';' in line else ''
+                if comment and not comment.lower().startswith(expected):
+                    issues.append('conditional_comment_prefix')
             if op and ";" in line and line.index(";") != 80:
                 issues.append("right_comment_column")
             if re.match(r"^(?:JP|JR|DJNZ|RET|RETI|RETN)(?:\s|$)", op):
@@ -315,8 +443,12 @@ def audit():
     from CheckActionKeyboardCoverage import audit as audit_action_keyboard_coverage
     keyboard = audit_action_keyboard_coverage()
     unresolved_fields = unresolved_structure_annotations(files)
+    from IndexedCursorContexts import audit as audit_indexed_cursor_contexts
+    indexed_contexts = audit_indexed_cursor_contexts(numeric_indices,functions,flow)
+    documentation_targets = documentation_link_targets(files)
     return {
         "method": "static_source_audit_without_assembly",
+        "documentation_link_targets": documentation_targets,
         "modified_code_path_errors": modified_paths["errors"],
         "modified_code_physical_target_ranges": modified_paths["physical_target_ranges_checked"],
         "unregistered_object_state_callbacks": object_states["unregistered_targets"],
@@ -363,8 +495,14 @@ def audit():
         "totals": dict(totals),
         "numeric_control_contexts": numeric_control_contexts(functions, flow, modified, findings),
         "numeric_index_operands": numeric_indices,
+        "numeric_index_cursor_contexts": indexed_contexts,
+        "conditional_branch_comment_prefixes_checked": conditional_branch_comments_checked,
+        "right_comment_columns_checked": right_comments_checked,
+        "physical_primitive_structure_fields_alignment_checked": physical_fields_checked,
         "structure_fields_with_unresolved_annotations": unresolved_fields,
         "structure_unresolved_annotation_counts": dict(Counter(row['structure'] for row in unresolved_fields)),
+        "structure_unresolved_annotation_dimensions": dict(Counter(row['unresolved_dimension'] for row in unresolved_fields)),
+        "unresolved_dimension_breakdown_does_not_resolve_fields": True,
         "findings": findings, "full_semantic_analysis_complete": False,
         "assembly_executed": False,
     }

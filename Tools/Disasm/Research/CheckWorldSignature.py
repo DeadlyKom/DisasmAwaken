@@ -58,16 +58,31 @@ def signature(first,second,variant):
     major=4 if region==3 else inverted>>6
     size=((inverted>>2)&15)+1;minor=inverted&3
     return dict(result=result,flags=flags,region=region,major=major,size=size,minor=minor,
-                first=first,second=second,alt_af=minor*256+(logical_flags(minor)|0x10))
+                first=first,second=second,alt_af=minor*256+(logical_flags(minor)|0x10),
+                planet_count=result,government=major,level=size,economy=minor,political_region=region)
 
 
 def main():
-    _,_,base=make_context();memory=bytearray(65536)
+    station,_,base=make_context();memory=bytearray(65536)
     for start,page in ((0x4000,5),(0x8000,2),(0xC000,1)):memory[start:start+16384]=bytes(base[page])
     simulator=Simulator(memory)
     initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,
                            'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,
                            '^BC':0x58BE,'^AF':0x69CF},None,False)
+    # Проверка исходных названий и потребителей признаков, код панели и текстовые таблицы имеют разные файловые смещения.
+    government=(ROOT/'Source/Station/Resources/GovernmentLabels.bin').read_bytes()
+    economy=(ROOT/'Source/Station/Resources/EconomyLabels.bin').read_bytes()
+    assert station[0x8B8D:0x8B8D+len(government)]==government and station[0x8BC2:0x8BC2+len(economy)]==economy
+    government_names=government[1:].decode('cp866').split('\n')
+    economy_names=economy[1:-1].decode('cp866').split('\n')
+    assert government_names==['Демократия','Диктатура','Анархия','Необитаемая','Неизвестный']
+    assert economy_names==['агрокультурная','культурная','технологическая','общая']
+    assert not government.endswith(b'\n') and station[0x8BC2]==10
+    assert station[0x8B82:0x8B8D].decode('cp866')=='Планет нет.'
+    for offset,raw in ((0x43A8,'218debcd7aa3'),(0x43D3,'e5218debcd7aa3'),(0x43E5,'7b21c2ebcd7aa3'),
+                       (0x43EC,'c13a2163c608672e22222063'),(0x43F8,'0600afcd01bc'),(0x19F4,'cd6ea4a7200f'),
+                       (0x1A11,'f5cda1a3c13e11')):
+        code=bytes.fromhex(raw);assert bytes(station[offset:offset+len(code)])==code,(hex(offset),raw)
     region_cases=key_cases=signature_cases=banked_cases=0
     def run(entry):
         memory[0x7FFE:0x8000]=bytes([255,63]);simulator.registers[:]=initial
@@ -94,7 +109,7 @@ def main():
     for first,second,variant in product(words,(0,1,0x7FFF,0xFFFF),range(256)):
         r=run(0xC9B9);r[H],r[L]=first>>8,first&255;r[D],r[E]=second>>8,second&255;r[A]=variant
         simulator.run(start=0xC9B9,stop=0x3FFF);expected=signature(first,second,variant)
-        assert (r[H],r[L],r[D],r[E],r[A],r[F])==tuple(expected[k] for k in ('major','size','region','minor','result','flags'))
+        assert (r[H],r[L],r[D],r[E],r[A],r[F])==tuple(expected[k] for k in ('government','level','political_region','economy','planet_count','flags'))
         assert r[B]*256+r[C]==0x36C9 and r[SP]==0x8000
         assert r[16]*256+r[17]==expected['alt_af']
         signature_cases+=1
@@ -104,7 +119,7 @@ def main():
         put(banked,0x983F,list(first.to_bytes(2,'little')+second.to_bytes(2,'little')+bytes([variant])))
         banked[0x6306]=old;put(banked,0x7FFE,[255,63]);sim=Simulator(banked);trace=PortTrace(sim);sim.set_tracer(trace)
         sim.registers[:]=initial;sim.run(start=0xA464,stop=0x3FFF);r=sim.registers;expected=signature(first,second,variant)
-        assert (r[H],r[L],r[D],r[E],r[A],r[F])==tuple(expected[k] for k in ('major','size','region','minor','result','flags'))
+        assert (r[H],r[L],r[D],r[E],r[A],r[F])==tuple(expected[k] for k in ('government','level','political_region','economy','planet_count','flags'))
         final=(old&0xF8)|0x10
         assert trace.writes==[(0x7FFD,(old&0xF8)|0x11),(0x7FFD,final)]
         assert banked[0x6306]==final and banked.o7ffd==final and r[SP]==0x8000
@@ -113,7 +128,10 @@ def main():
     report=dict(passed=True,method='original_region_key_step_and_signature_against_independent_integer_reference',
                 region_cases=region_cases,key_step_cases=key_cases,signature_cases=signature_cases,
                 banked_wrapper_cases=banked_cases,all_variants=True,variant255_means256_steps=True,
-                region_names_or_game_roles_proved=False,random_quality_or_period_proved=False,
+                region_names_or_game_roles_proved=True,government_and_economy_labels_verified=True,
+                names_by_government_code=dict(enumerate(government_names)),names_by_economy_code=dict(enumerate(economy_names)),
+                planet_count_consumer_verified_in_original_bytes=True,numeric_level_units_proved=False,
+                all_gameplay_meanings_proved=False,random_quality_or_period_proved=False,
                 irq_executed=False,native_execution=False,assembly_executed=False)
     (ROOT/'Tools/Disasm/Reports/WorldSignatureVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))

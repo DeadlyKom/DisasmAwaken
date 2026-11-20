@@ -1,0 +1,757 @@
+{
+  "passed": true,
+  "checkpoint_complete_frames": 64,
+  "final_complete_frames": 512,
+  "additional_complete_frames": 448,
+  "continuation_instructions": 12099142,
+  "checkpoint_RAM_sha256": "acfe357f59d2eeea875f6f4ae183a2745f56d5ce0e18ea9fbe072d0a39424ab8",
+  "checkpoint_registers": [
+    16,
+    66,
+    227,
+    255,
+    0,
+    64,
+    231,
+    100,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    123,
+    81,
+    16,
+    237,
+    152,
+    0,
+    6,
+    231,
+    82,
+    43102,
+    87236109,
+    0,
+    1,
+    0,
+    0
+  ],
+  "final_registers": [
+    16,
+    66,
+    31,
+    255,
+    0,
+    64,
+    231,
+    82,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    20,
+    1,
+    16,
+    28,
+    162,
+    0,
+    0,
+    231,
+    82,
+    43102,
+    184209373,
+    0,
+    1,
+    0,
+    0
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1891249c6dd892b57040ef12a3ca5c0fd7744047f300d69d37595dd3b286650c",
+  "checkpoint_model_path": "Tools/Disasm/Research/CheckMinePurchaseFlight.py",
+  "checkpoint_report_path": "Tools/Disasm/Reports/MinePurchaseFlightVerification.json",
+  "checkpoint_model_sha256": "8db78663c158a813b56e78b95103b4e18bd61cd9fe46656bf176067bdbe2ab75",
+  "checkpoint_report_sha256": "1e82e97e76380424ab16103163e66cff86ba19eafba171457d09727aff5b2e4c",
+  "events": [
+    {
+      "kind": "read",
+      "field_offset": 12,
+      "pc": 63321,
+      "code_bank": 0,
+      "count": 1180,
+      "values": {
+        "0": 1180
+      },
+      "records": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 32232,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "0": 2
+      },
+      "records": [
+        2,
+        3
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 63555,
+      "code_bank": 0,
+      "count": 1180,
+      "values": {
+        "0": 1180
+      },
+      "records": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 17,
+      "pc": 32229,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "68": 2
+      },
+      "records": [
+        2,
+        3
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "final_target_bytes_match_initial_and_observed_writes": true,
+  "model_write_values": {
+    "44": 273,
+    "60": 448,
+    "84": 1,
+    "204": 448
+  },
+  "odd_model_writes": 0,
+  "accepted_interrupts": 0,
+  "timed_interrupts_requested": true,
+  "input_profile": "idle",
+  "key_bindings": {
+    "target_request": {
+      "index": 10,
+      "row": 191,
+      "mask": 16,
+      "handler": 29410
+    },
+    "laser": {
+      "index": 6,
+      "row": 253,
+      "mask": 1,
+      "handler": 29463
+    },
+    "eject_mine": {
+      "index": 22,
+      "row": 251,
+      "mask": 4,
+      "handler": 30159
+    }
+  },
+  "input_schedule": [],
+  "watched_entry_visits": {
+    "Action.ToggleTargetRequest.Entry": 0,
+    "Action.RequestAimOrCollectTarget.Entry": 0,
+    "Action.RequestPairedAimLines.Entry": 0,
+    "Action.DrawLinearLine.DrawPacked": 0,
+    "Action.ToggleTargetRequest.ToggleRequest": 0,
+    "Action.RequestPairedAimLines.SetX": 0,
+    "Action.RequestPairedAimLines.SetY": 0,
+    "Action.HandleLinkedTargetState.Entry": 1,
+    "Action.HandleLinkedTargetState.CheckListGate": 1,
+    "Action.HandleLinkedTargetState.CheckLinked": 0,
+    "Action.HandleLinkedTargetState.RefreshClass": 1,
+    "Action.CheckCandidateListReady.Entry": 85,
+    "Action.FindNearestListedRecord.Entry": 0,
+    "Action.EjectMine.Entry": 0,
+    "Action.CreateCargoAndUpdateList.SpawnPrepared": 0
+  },
+  "target_request_values": [
+    {
+      "frame": 64,
+      "value": 0
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 512,
+      "value": 0
+    }
+  ],
+  "mine_stock_values": [
+    {
+      "frame": 64,
+      "value": 1
+    },
+    {
+      "frame": 65,
+      "value": 1
+    },
+    {
+      "frame": 66,
+      "value": 1
+    },
+    {
+      "frame": 96,
+      "value": 1
+    },
+    {
+      "frame": 512,
+      "value": 1
+    }
+  ],
+  "final_records": [
+    {
+      "index": 0,
+      "ClassCode": 18,
+      "StateCode": 9,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 1,
+      "ClassCode": 1,
+      "StateCode": 12,
+      "LinkedIndex": 255,
+      "LinkFlags": 0,
+      "Unknown11": 68
+    },
+    {
+      "index": 2,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "LinkFlags": 0,
+      "Unknown11": 68
+    },
+    {
+      "index": 3,
+      "ClassCode": 1,
+      "StateCode": 19,
+      "LinkedIndex": 255,
+      "LinkFlags": 0,
+      "Unknown11": 68
+    },
+    {
+      "index": 4,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 5,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 6,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 7,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 8,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 9,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 10,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 11,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 12,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 13,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 14,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 15,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 16,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 17,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 18,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 19,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 20,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 21,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 22,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 23,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    },
+    {
+      "index": 24,
+      "ClassCode": 0,
+      "StateCode": 0,
+      "LinkedIndex": 0,
+      "LinkFlags": 0,
+      "Unknown11": 0
+    }
+  ],
+  "keyboard_condition_and_pointer_tables_unchanged": true,
+  "candidate_list": {
+    "initial_hex": "fffffffffffffffffffffe",
+    "final_hex": "fffffffffffffffffffffe",
+    "final_bytes_replayed_from_observed_writes": true,
+    "events": [
+      {
+        "kind": "read",
+        "pc": 59936,
+        "code_bank": 0,
+        "count": 935,
+        "values": {
+          "254": 85,
+          "255": 850
+        },
+        "addresses": {
+          "40988": 85,
+          "40989": 85,
+          "40990": 85,
+          "40991": 85,
+          "40992": 85,
+          "40993": 85,
+          "40994": 85,
+          "40995": 85,
+          "40996": 85,
+          "40997": 85,
+          "40998": 85
+        },
+        "record_contexts": [
+          [
+            41280,
+            1,
+            1,
+            255
+          ],
+          [
+            41408,
+            1,
+            1,
+            255
+          ]
+        ]
+      }
+    ]
+  },
+  "state02_entry_contexts": [
+    {
+      "IX": 41344,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 1
+    }
+  ],
+  "state02_gate_contexts": [
+    {
+      "IX": 41344,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 91,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    }
+  ],
+  "candidate_query_contexts": [
+    {
+      "IX": 41280,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 255,
+      "count": 48
+    },
+    {
+      "IX": 41408,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 255,
+      "count": 37
+    }
+  ],
+  "candidate_indirection": {
+    "enabled": true,
+    "alias_base": 44672,
+    "initial_alias_hex": "cb1d04cb2c2821cb1d04cb2c281acb1d04cb2c2813cb1d04cb2c280ccb1d04cb2c2805cb1d04cb2ccb1d26917e24666f09eb7c1730087d2f6f7c2f6723370801",
+    "final_alias_hex": "cb1d04cb2c2821cb1d04cb2c281acb1d04cb2c2813cb1d04cb2c280ccb1d04cb2c2805cb1d04cb2ccb1d26917e24666f09eb7c1730087d2f6f7c2f6723370801",
+    "conversions": [],
+    "selection_results": [],
+    "alias_reads": [
+      {
+        "pc": 44672,
+        "code_bank": 2,
+        "address": 44673,
+        "value": 29,
+        "count": 824
+      },
+      {
+        "pc": 44675,
+        "code_bank": 2,
+        "address": 44676,
+        "value": 44,
+        "count": 824
+      },
+      {
+        "pc": 44677,
+        "code_bank": 2,
+        "address": 44678,
+        "value": 33,
+        "count": 44
+      },
+      {
+        "pc": 44679,
+        "code_bank": 2,
+        "address": 44680,
+        "value": 29,
+        "count": 780
+      },
+      {
+        "pc": 44682,
+        "code_bank": 2,
+        "address": 44683,
+        "value": 44,
+        "count": 780
+      },
+      {
+        "pc": 44684,
+        "code_bank": 2,
+        "address": 44685,
+        "value": 26,
+        "count": 183
+      },
+      {
+        "pc": 44686,
+        "code_bank": 2,
+        "address": 44687,
+        "value": 29,
+        "count": 597
+      },
+      {
+        "pc": 44689,
+        "code_bank": 2,
+        "address": 44690,
+        "value": 44,
+        "count": 597
+      },
+      {
+        "pc": 44691,
+        "code_bank": 2,
+        "address": 44692,
+        "value": 19,
+        "count": 283
+      },
+      {
+        "pc": 44693,
+        "code_bank": 2,
+        "address": 44694,
+        "value": 29,
+        "count": 314
+      },
+      {
+        "pc": 44696,
+        "code_bank": 2,
+        "address": 44697,
+        "value": 44,
+        "count": 314
+      },
+      {
+        "pc": 44698,
+        "code_bank": 2,
+        "address": 44699,
+        "value": 12,
+        "count": 4
+      },
+      {
+        "pc": 44700,
+        "code_bank": 2,
+        "address": 44701,
+        "value": 29,
+        "count": 310
+      },
+      {
+        "pc": 44703,
+        "code_bank": 2,
+        "address": 44704,
+        "value": 44,
+        "count": 310
+      },
+      {
+        "pc": 44707,
+        "code_bank": 2,
+        "address": 44708,
+        "value": 29,
+        "count": 310
+      },
+      {
+        "pc": 44710,
+        "code_bank": 2,
+        "address": 44711,
+        "value": 44,
+        "count": 310
+      },
+      {
+        "pc": 44712,
+        "code_bank": 2,
+        "address": 44713,
+        "value": 29,
+        "count": 892
+      },
+      {
+        "pc": 44714,
+        "code_bank": 2,
+        "address": 44715,
+        "value": 145,
+        "count": 1256
+      },
+      {
+        "pc": 44724,
+        "code_bank": 2,
+        "address": 44725,
+        "value": 8,
+        "count": 913
+      }
+    ],
+    "linked_index_stores": [
+      {
+        "pc": 26041,
+        "code_bank": 5,
+        "record_index": 2,
+        "value": 255,
+        "count": 2
+      },
+      {
+        "pc": 32244,
+        "code_bank": 5,
+        "record_index": 2,
+        "value": 255,
+        "count": 1
+      },
+      {
+        "pc": 32244,
+        "code_bank": 5,
+        "record_index": 3,
+        "value": 255,
+        "count": 1
+      }
+    ]
+  },
+  "checkpoint_controller_state_restored": true,
+  "same_checkpoint_port_model_and_state_restored": true,
+  "new_disk_reads": 0,
+  "game_fields_prepared_after_checkpoint": false,
+  "observation_scope": "opcode_body_memory_accesses",
+  "hardware_interrupt_entry_writes_not_claimed": true,
+  "all_game_paths_and_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

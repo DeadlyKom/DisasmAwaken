@@ -1,6 +1,6 @@
                 module MapVariantPaths
                 module Radius22
-; Документация [циклические смещения и фазовые ресурсы](../../../Docs/AnimatedVariants.md)
+                ; Документация [циклические смещения и фазовые ресурсы](../../../Docs/AnimatedVariants.md)
                 assert $ == #CC52
                 ; OffsetX и OffsetY задают знаковые байтовые смещения в пикселях относительно общего начала
 Point00:        FMapPathPoint { #16, #00 }

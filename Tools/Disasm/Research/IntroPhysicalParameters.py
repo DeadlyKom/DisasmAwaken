@@ -18,6 +18,7 @@ TYPES = (
     ('FIntroScaleSample', 'Offset', 'добавка 0..15 к базовому индексу строки масштаба 56'),
 )
 REPLACEMENTS = {
+    'InitializeIntro': {'LD HL, #661E': 'LD HL, @Intro.DrawFinalTextureFrame.Entry'},
     'LoadStation': {'LD HL, #6615': 'LD HL, @IntroStationFileKey.Entry'},
     'DrawFinalTextureFrame': {'LD HL, #662C': 'LD HL, @IntroFinalTexturePhases.First',
                              'LD BC, #6632': 'LD BC, @IntroFinalTexturePhases.Second'},
@@ -99,7 +100,7 @@ def parse(block, text):
 def name_operands(region, function_address, operation):
     if region != 'Intro':
         return operation
-    functions = {0x65B7: 'LoadStation', 0x661E: 'DrawFinalTextureFrame', 0x6638: 'BuildAlternatingTexture',
+    functions = {0x6500: 'InitializeIntro', 0x65B7: 'LoadStation', 0x661E: 'DrawFinalTextureFrame', 0x6638: 'BuildAlternatingTexture',
                  0x692D: 'BuildAttributeWriter', 0x6AC1: 'InitializeColumnEffect',
                  0x6C9C: 'InitializeLookupEffect', 0x6C21: 'AdvanceTextureScale'}
     return REPLACEMENTS.get(functions.get(function_address), {}).get(operation, operation)

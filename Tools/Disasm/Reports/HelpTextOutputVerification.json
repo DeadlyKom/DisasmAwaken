@@ -15,5 +15,18 @@
   "cache_not_modified_by_indexed_output": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values": true,
+  "every_instruction_R_checked_for_both_wrappers": true,
+  "immutable_opcodes_and_prefixes_checked": true,
+  "mutable_immediates_not_checked_each_step": true,
+  "indexed_own_M1_null": 12,
+  "indexed_own_M1_nonnull": 13,
+  "indexed_complete_null_register_context_cases": 1024,
+  "indexed_full_M1_observed": {
+    "min": 12,
+    "max": 22692
+  },
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "independent_full_text_M1_oracle": false
 }

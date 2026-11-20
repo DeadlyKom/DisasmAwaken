@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "total_cases": 3,
+  "total_cases": 256,
   "physical_seed_bytes": 256,
   "stored_half_samples": 128,
-  "initially_zero_second_half_preserved": true,
+  "physical_second_half_initially_zero": true,
   "sample_description": "round(127.5*(1+cos(pi*i/128))), i=0..127",
   "author_generation_method_proved": false,
   "actual_mirror_builder_executed": true,
@@ -13,6 +13,13 @@
     129,
     255
   ],
+  "all_initial_A_F_C_and_R_values": true,
+  "joint_register_inputs_exhausted": false,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "M1_per_call": 1402,
+  "exact_writes_per_call": 255,
+  "exact_write_order_checked": true,
   "assembly_executed": false,
   "irq_executed": false,
   "native_execution": false

@@ -1,7 +1,7 @@
-; -----------------------------------------
-; запись 5, LANG.C
-; логическая длина 3864, полный секторный размер 4096
-; -----------------------------------------
+                ; -----------------------------------------
+                ; запись 5, LANG.C
+                ; логическая длина 3864, полный секторный размер 4096
+                ; -----------------------------------------
                 assert $ == #0000
                 disp #C000
                 include "../Text/RunMarketScript.asm"                           ; (0) жёсткий порядок, последовательное исполнение
@@ -28,7 +28,7 @@
                 ent
                 assert $ == #008D
                 disp #C08D
-                include "../Text/Command2C.asm"
+                include "../Text/ContinueAfterComma.asm"
                 ent
                 assert $ == #0090
                 disp #C090
@@ -68,11 +68,11 @@
                 ent
                 assert $ == #0103
                 disp #C103
-                include "../Text/Command57.asm"
+                include "../Text/RequestFlightTransition.asm"
                 ent
                 assert $ == #010B
                 disp #C10B
-                include "../Text/Command23.asm"
+                include "../Text/ContinueAfterHash.asm"
                 ent
                 assert $ == #010E
                 disp #C10E

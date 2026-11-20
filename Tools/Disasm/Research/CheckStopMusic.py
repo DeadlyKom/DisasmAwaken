@@ -66,6 +66,21 @@ def reference_evidence():
                        inside_logical_file=relative+2<=owner['length']))
  assert [(h['slot'],h['file_offset']) for h in literals]==[(0,0x47DE),(0,0x8D48),(9,0x42C),(9,0xB48C)]
  assert [h['slot'] for h in literals if h['inside_logical_file']]==[9]
+ # Проверка относительных входов и последовательного потока именно текущей станции.
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+ station=next(region['instructions'] for region in flow if region['name']=='Station')
+ entries={row['slot']:row for row in manifest['entries']}
+ for row in station:
+  raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+  assert disk[start:start+len(raw)]==raw
+ incoming=[row for row in station if re.fullmatch(
+  r'(?:(?:CALL|JP|JR) (?:(?:NZ|Z|NC|C|PO|PE|P|M),)?|DJNZ )#63AA',row['operation'])]
+ preceding=[row for row in station if row['address']+len(bytes.fromhex(row['hex']))==0x63AA]
+ returns=[row for row in station if row['operation'].startswith(('CALL ','RST '))
+  and (row['address']+len(bytes.fromhex(row['hex'])))&65535==0x63AA]
+ assert not incoming and not returns and len(preceding)==1
+ assert (preceding[0]['address'],preceding[0]['operation'],preceding[0]['hex'])==(0x63A9,'RET','c9')
  return dict(archive_sha256=digest,active_source_entries_checked=checked,
   structured_source_entries_checked=len(structured),structured_records_checked=structured_records,
   total_source_entries_checked=checked+len(structured),structured_exas_occurrences=structured_hits,
@@ -76,6 +91,9 @@ def reference_evidence():
   archived_dispatcher_source_interpretation='with_balanced_child_returns_POP_HL_discards_Fire_return_to_main_loop',
   archived_dispatcher_machine_code_matched=False,archived_whole_exit_path_executed=False,
   literal_63AA_occurrences=literals,encoded_or_computed_targets_excluded=False,
+  current_Station_instructions_checked=len(station),current_Station_incoming_transfers=incoming,
+  current_Station_CALL_or_RST_returns=returns,preceding_current_Station_instruction=preceding[0],
+  preceding_RET_blocks_fallthrough=True,arbitrary_computed_or_stack_entries_excluded=False,
   archived_call_stack_origin_proved=False,current_caller_origin_proved=False)
 
 

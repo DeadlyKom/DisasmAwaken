@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+  "prepared_vertices_row_column": [
+    [
+      0,
+      255
+    ],
+    [
+      191,
+      255
+    ],
+    [
+      191,
+      255
+    ]
+  ],
+  "profiles": [
+    {
+      "mode": 0,
+      "instructions": 12386,
+      "pixel_reads": 191,
+      "actual_RAM_pixel_writes": 111,
+      "bank4_pixel_writes": 88,
+      "mask_aliases": [
+        {
+          "address": 49247,
+          "value": 156
+        },
+        {
+          "address": 49503,
+          "value": 0
+        }
+      ],
+      "bank4_pixel_write_range": [
+        49247,
+        65471
+      ],
+      "all_actual_pixel_writes_preserve_previous_byte": true,
+      "original_mask_pages_preserved": true,
+      "original_code_immutable_bytes_preserved": true,
+      "ordinary_CPU_stack_restored": true
+    },
+    {
+      "mode": 1,
+      "instructions": 12386,
+      "pixel_reads": 191,
+      "actual_RAM_pixel_writes": 111,
+      "bank4_pixel_writes": 88,
+      "mask_aliases": [
+        {
+          "address": 49247,
+          "value": 156
+        },
+        {
+          "address": 49503,
+          "value": 0
+        }
+      ],
+      "bank4_pixel_write_range": [
+        49247,
+        65471
+      ],
+      "all_actual_pixel_writes_preserve_previous_byte": true,
+      "original_mask_pages_preserved": true,
+      "original_code_immutable_bytes_preserved": true,
+      "ordinary_CPU_stack_restored": true
+    },
+    {
+      "mode": 2,
+      "instructions": 12386,
+      "pixel_reads": 191,
+      "actual_RAM_pixel_writes": 111,
+      "bank4_pixel_writes": 88,
+      "mask_aliases": [
+        {
+          "address": 49247,
+          "value": 156
+        },
+        {
+          "address": 49503,
+          "value": 0
+        }
+      ],
+      "bank4_pixel_write_range": [
+        49247,
+        65471
+      ],
+      "all_actual_pixel_writes_preserve_previous_byte": true,
+      "original_mask_pages_preserved": true,
+      "original_code_immutable_bytes_preserved": true,
+      "ordinary_CPU_stack_restored": true
+    },
+    {
+      "mode": 3,
+      "instructions": 12386,
+      "pixel_reads": 191,
+      "actual_RAM_pixel_writes": 111,
+      "bank4_pixel_writes": 88,
+      "mask_aliases": [
+        {
+          "address": 49247,
+          "value": 156
+        },
+        {
+          "address": 49503,
+          "value": 0
+        }
+      ],
+      "bank4_pixel_write_range": [
+        49247,
+        65471
+      ],
+      "all_actual_pixel_writes_preserve_previous_byte": true,
+      "original_mask_pages_preserved": true,
+      "original_code_immutable_bytes_preserved": true,
+      "ordinary_CPU_stack_restored": true
+    },
+    {
+      "mode": 4,
+      "instructions": 12386,
+      "pixel_reads": 191,
+      "actual_RAM_pixel_writes": 111,
+      "bank4_pixel_writes": 88,
+      "mask_aliases": [
+        {
+          "address": 49247,
+          "value": 156
+        },
+        {
+          "address": 49503,
+          "value": 0
+        }
+      ],
+      "bank4_pixel_write_range": [
+        49247,
+        65471
+      ],
+      "all_actual_pixel_writes_preserve_previous_byte": true,
+      "original_mask_pages_preserved": true,
+      "original_code_immutable_bytes_preserved": true,
+      "ordinary_CPU_stack_restored": true
+    }
+  ],
+  "source_of_vertices": "explicit_zero_area_test_contour_not_an_original_model_trace",
+  "table_preparation": "original_BuildSpriteLineTable_with_zero_resulting_origin",
+  "common_edge_read_PC": 53878,
+  "common_edge_store_PC": 53881,
+  "named_mask_source_bytes_matched": 512,
+  "physical_mask_fields": [
+    {
+      "address": 49247,
+      "instance": "Even2",
+      "field": "RightOr7"
+    },
+    {
+      "address": 49503,
+      "instance": "Odd2",
+      "field": "RightOr7"
+    }
+  ],
+  "expected_pointer_sequence_from_independent_screen_rows": true,
+  "primitive_headers_checked": 223,
+  "primitive_header_writes_in_these_profiles": 0,
+  "CPU_uses_flat_bank4_image_without_page_switching": true,
+  "literal_modes_5_to_7_not_executed": true,
+  "natural_game_reachability_or_intended_mask_field_role_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

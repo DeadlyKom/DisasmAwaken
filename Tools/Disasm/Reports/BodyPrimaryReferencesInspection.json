@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "method": "whole_original_TRD_literal_word_and_registered_transfer_search",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "disk_bytes_checked": 655360,
+  "target": 53799,
+  "logical_files_checked": 44,
+  "logical_hits": [
+    {
+      "slot": 6,
+      "file_offset": 4773,
+      "disk_offset": 135333
+    }
+  ],
+  "physical_word_offsets": [
+    26481,
+    135333
+  ],
+  "registered_direct_transfers": [],
+  "registered_controls_instructions_checked": 5632,
+  "registered_controls_indirect_register_jumps": [],
+  "ordinary_incoming_edges": {
+    "previous_instruction": {
+      "address": 53796,
+      "operation": "JP #D232",
+      "hex": "c332d2",
+      "slot": 22,
+      "offset": 4644
+    },
+    "previous_instruction_is_unconditional_jump_away": true,
+    "relative_transfers": [],
+    "CALL_or_RST_return_addresses": [],
+    "registered_as_disassembly_root": true,
+    "root_is_not_proof_of_game_caller": true,
+    "arbitrary_RET_targets_or_interrupt_stack_changes_excluded": false
+  },
+  "radar_RET_table": {
+    "slot": 23,
+    "file_offset": 1939,
+    "targets": [
+      58075,
+      58102,
+      58127,
+      58152,
+      58177,
+      58202,
+      58227,
+      58252,
+      58277,
+      58302,
+      58327,
+      58352,
+      58377,
+      58402,
+      58427,
+      58452
+    ],
+    "target_D227_present": false,
+    "arbitrary_stack_RET_targets_excluded": false
+  },
+  "registered_modified_transfers": {
+    "passed": true,
+    "registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "registered_transfers_checked": 6,
+    "paths": [
+      {
+        "writer": 52335,
+        "instruction": 52528,
+        "operation": "CALL #CE16",
+        "possible_target_domain": {
+          "values": [
+            52758,
+            52829
+          ]
+        },
+        "target_D227_possible": false
+      },
+      {
+        "writer": 52338,
+        "instruction": 52731,
+        "operation": "CALL #CE16",
+        "possible_target_domain": {
+          "values": [
+            52758,
+            52829
+          ]
+        },
+        "target_D227_possible": false
+      },
+      {
+        "writer": 52910,
+        "instruction": 52915,
+        "operation": "JR #CEB3",
+        "possible_target_domain": {
+          "first": 52789,
+          "last": 53044,
+          "count": 256
+        },
+        "target_D227_possible": false
+      },
+      {
+        "writer": 55050,
+        "instruction": 55061,
+        "operation": "JR #D727",
+        "possible_target_domain": {
+          "first": 54935,
+          "last": 55190,
+          "count": 256
+        },
+        "target_D227_possible": false
+      },
+      {
+        "writer": 55298,
+        "instruction": 55309,
+        "operation": "JR #D80D",
+        "possible_target_domain": {
+          "first": 55183,
+          "last": 55438,
+          "count": 256
+        },
+        "target_D227_possible": false
+      },
+      {
+        "writer": 55540,
+        "instruction": 55551,
+        "operation": "JR #D8FF",
+        "possible_target_domain": {
+          "first": 55425,
+          "last": 55680,
+          "count": 256
+        },
+        "target_D227_possible": false
+      }
+    ],
+    "CALL_values_checked_from_contiguous_original_prefix": true,
+    "CALL_original_prefix_entry_required": 52326,
+    "interference_excluded_by_precondition": true,
+    "JR_all_256_displacements_checked": true,
+    "unregistered_writers_excluded": false,
+    "code_generation_exhausted": false
+  },
+  "D3D_match": {
+    "instruction": {
+      "address": 53924,
+      "operation": "LD (#D227),A",
+      "hex": "3227d2",
+      "slot": 6,
+      "offset": 4772
+    },
+    "physical_bank": 4,
+    "purpose": "PreviewPolygonState.LeftHeight",
+    "is_CONTROL0_call": false
+  },
+  "compressed_article_match": {
+    "disk_offset": 26481,
+    "stream_disk_offset": 24320,
+    "packed_bytes": 4231,
+    "decoded_bytes": 6808,
+    "decoded_sha256": "6eaf3bda2f593fd39fd845482124842a429a6d8f22893f0b6a1bec1fcbed332e",
+    "decoded_word_offsets": [],
+    "packed_bytes_not_interpreted_as_CPU_pointer": true
+  },
+  "computed_or_split_byte_targets_excluded": false,
+  "runtime_generated_code_excluded": false,
+  "all_other_packed_resources_exhausted": false,
+  "current_primary_body_caller_proved": false,
+  "global_unreachability_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

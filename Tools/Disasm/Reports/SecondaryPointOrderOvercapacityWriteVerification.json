@@ -1,0 +1,5405 @@
+{
+  "passed": true,
+  "method": "original_secondary_point_order_full_return_on_prepared_overcapacity_lists",
+  "source_script_sha256": "f70409e7621146a6609963ab7448fc2597968566824c32ec123d32be6179ab2b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "layout_origins_report_sha256": "9c789fe272576b9c576a776df07006277db44aa0935a0e182ca865abc8b1e947",
+  "cases": 96,
+  "profiles": [
+    {
+      "prepared_records": 0,
+      "initial_Layout": 0,
+      "byte_count": 0,
+      "final_Layout": 0,
+      "terminator_address": 39229,
+      "final_HL": 39234,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 83,
+      "M1": 84
+    },
+    {
+      "prepared_records": 0,
+      "initial_Layout": 32,
+      "byte_count": 0,
+      "final_Layout": 32,
+      "terminator_address": 39229,
+      "final_HL": 39234,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 83,
+      "M1": 84
+    },
+    {
+      "prepared_records": 0,
+      "initial_Layout": 192,
+      "byte_count": 0,
+      "final_Layout": 192,
+      "terminator_address": 39229,
+      "final_HL": 39234,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 83,
+      "M1": 84
+    },
+    {
+      "prepared_records": 0,
+      "initial_Layout": 255,
+      "byte_count": 0,
+      "final_Layout": 240,
+      "terminator_address": 39229,
+      "final_HL": 39234,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 83,
+      "M1": 84
+    },
+    {
+      "prepared_records": 1,
+      "initial_Layout": 0,
+      "byte_count": 1,
+      "final_Layout": 1,
+      "terminator_address": 39234,
+      "final_HL": 39282,
+      "order_bytes_written": 1,
+      "marker_code_writes": [],
+      "CPU_steps": 40,
+      "M1": 41
+    },
+    {
+      "prepared_records": 1,
+      "initial_Layout": 32,
+      "byte_count": 1,
+      "final_Layout": 33,
+      "terminator_address": 39234,
+      "final_HL": 39282,
+      "order_bytes_written": 1,
+      "marker_code_writes": [],
+      "CPU_steps": 40,
+      "M1": 41
+    },
+    {
+      "prepared_records": 1,
+      "initial_Layout": 192,
+      "byte_count": 1,
+      "final_Layout": 193,
+      "terminator_address": 39234,
+      "final_HL": 39282,
+      "order_bytes_written": 1,
+      "marker_code_writes": [],
+      "CPU_steps": 40,
+      "M1": 41
+    },
+    {
+      "prepared_records": 1,
+      "initial_Layout": 255,
+      "byte_count": 1,
+      "final_Layout": 241,
+      "terminator_address": 39234,
+      "final_HL": 39282,
+      "order_bytes_written": 1,
+      "marker_code_writes": [],
+      "CPU_steps": 40,
+      "M1": 41
+    },
+    {
+      "prepared_records": 10,
+      "initial_Layout": 0,
+      "byte_count": 10,
+      "final_Layout": 10,
+      "terminator_address": 39279,
+      "final_HL": 39291,
+      "order_bytes_written": 10,
+      "marker_code_writes": [],
+      "CPU_steps": 139,
+      "M1": 140
+    },
+    {
+      "prepared_records": 10,
+      "initial_Layout": 32,
+      "byte_count": 10,
+      "final_Layout": 42,
+      "terminator_address": 39279,
+      "final_HL": 39291,
+      "order_bytes_written": 10,
+      "marker_code_writes": [],
+      "CPU_steps": 139,
+      "M1": 140
+    },
+    {
+      "prepared_records": 10,
+      "initial_Layout": 192,
+      "byte_count": 10,
+      "final_Layout": 202,
+      "terminator_address": 39279,
+      "final_HL": 39291,
+      "order_bytes_written": 10,
+      "marker_code_writes": [],
+      "CPU_steps": 139,
+      "M1": 140
+    },
+    {
+      "prepared_records": 10,
+      "initial_Layout": 255,
+      "byte_count": 10,
+      "final_Layout": 250,
+      "terminator_address": 39279,
+      "final_HL": 39291,
+      "order_bytes_written": 10,
+      "marker_code_writes": [],
+      "CPU_steps": 139,
+      "M1": 140
+    },
+    {
+      "prepared_records": 11,
+      "initial_Layout": 0,
+      "byte_count": 11,
+      "final_Layout": 11,
+      "terminator_address": 39284,
+      "final_HL": 39292,
+      "order_bytes_written": 11,
+      "marker_code_writes": [],
+      "CPU_steps": 150,
+      "M1": 151
+    },
+    {
+      "prepared_records": 11,
+      "initial_Layout": 32,
+      "byte_count": 11,
+      "final_Layout": 43,
+      "terminator_address": 39284,
+      "final_HL": 39292,
+      "order_bytes_written": 11,
+      "marker_code_writes": [],
+      "CPU_steps": 150,
+      "M1": 151
+    },
+    {
+      "prepared_records": 11,
+      "initial_Layout": 192,
+      "byte_count": 11,
+      "final_Layout": 203,
+      "terminator_address": 39284,
+      "final_HL": 39292,
+      "order_bytes_written": 11,
+      "marker_code_writes": [],
+      "CPU_steps": 150,
+      "M1": 151
+    },
+    {
+      "prepared_records": 11,
+      "initial_Layout": 255,
+      "byte_count": 11,
+      "final_Layout": 251,
+      "terminator_address": 39284,
+      "final_HL": 39292,
+      "order_bytes_written": 11,
+      "marker_code_writes": [],
+      "CPU_steps": 150,
+      "M1": 151
+    },
+    {
+      "prepared_records": 15,
+      "initial_Layout": 0,
+      "byte_count": 15,
+      "final_Layout": 15,
+      "terminator_address": 39304,
+      "final_HL": 39296,
+      "order_bytes_written": 15,
+      "marker_code_writes": [],
+      "CPU_steps": 194,
+      "M1": 195
+    },
+    {
+      "prepared_records": 15,
+      "initial_Layout": 32,
+      "byte_count": 15,
+      "final_Layout": 47,
+      "terminator_address": 39304,
+      "final_HL": 39296,
+      "order_bytes_written": 15,
+      "marker_code_writes": [],
+      "CPU_steps": 194,
+      "M1": 195
+    },
+    {
+      "prepared_records": 15,
+      "initial_Layout": 192,
+      "byte_count": 15,
+      "final_Layout": 207,
+      "terminator_address": 39304,
+      "final_HL": 39296,
+      "order_bytes_written": 15,
+      "marker_code_writes": [],
+      "CPU_steps": 194,
+      "M1": 195
+    },
+    {
+      "prepared_records": 15,
+      "initial_Layout": 255,
+      "byte_count": 15,
+      "final_Layout": 255,
+      "terminator_address": 39304,
+      "final_HL": 39296,
+      "order_bytes_written": 15,
+      "marker_code_writes": [],
+      "CPU_steps": 194,
+      "M1": 195
+    },
+    {
+      "prepared_records": 16,
+      "initial_Layout": 0,
+      "byte_count": 16,
+      "final_Layout": 16,
+      "terminator_address": 39309,
+      "final_HL": 39297,
+      "order_bytes_written": 16,
+      "marker_code_writes": [],
+      "CPU_steps": 205,
+      "M1": 206
+    },
+    {
+      "prepared_records": 16,
+      "initial_Layout": 32,
+      "byte_count": 16,
+      "final_Layout": 48,
+      "terminator_address": 39309,
+      "final_HL": 39297,
+      "order_bytes_written": 16,
+      "marker_code_writes": [],
+      "CPU_steps": 205,
+      "M1": 206
+    },
+    {
+      "prepared_records": 16,
+      "initial_Layout": 192,
+      "byte_count": 16,
+      "final_Layout": 208,
+      "terminator_address": 39309,
+      "final_HL": 39297,
+      "order_bytes_written": 16,
+      "marker_code_writes": [],
+      "CPU_steps": 205,
+      "M1": 206
+    },
+    {
+      "prepared_records": 16,
+      "initial_Layout": 255,
+      "byte_count": 16,
+      "final_Layout": 240,
+      "terminator_address": 39309,
+      "final_HL": 39297,
+      "order_bytes_written": 16,
+      "marker_code_writes": [],
+      "CPU_steps": 205,
+      "M1": 206
+    },
+    {
+      "prepared_records": 50,
+      "initial_Layout": 0,
+      "byte_count": 50,
+      "final_Layout": 50,
+      "terminator_address": 39479,
+      "final_HL": 39331,
+      "order_bytes_written": 50,
+      "marker_code_writes": [],
+      "CPU_steps": 579,
+      "M1": 580
+    },
+    {
+      "prepared_records": 50,
+      "initial_Layout": 32,
+      "byte_count": 50,
+      "final_Layout": 50,
+      "terminator_address": 39479,
+      "final_HL": 39331,
+      "order_bytes_written": 50,
+      "marker_code_writes": [],
+      "CPU_steps": 579,
+      "M1": 580
+    },
+    {
+      "prepared_records": 50,
+      "initial_Layout": 192,
+      "byte_count": 50,
+      "final_Layout": 242,
+      "terminator_address": 39479,
+      "final_HL": 39331,
+      "order_bytes_written": 50,
+      "marker_code_writes": [],
+      "CPU_steps": 579,
+      "M1": 580
+    },
+    {
+      "prepared_records": 50,
+      "initial_Layout": 255,
+      "byte_count": 50,
+      "final_Layout": 242,
+      "terminator_address": 39479,
+      "final_HL": 39331,
+      "order_bytes_written": 50,
+      "marker_code_writes": [],
+      "CPU_steps": 579,
+      "M1": 580
+    },
+    {
+      "prepared_records": 51,
+      "initial_Layout": 0,
+      "byte_count": 51,
+      "final_Layout": 51,
+      "terminator_address": 39484,
+      "final_HL": 39332,
+      "order_bytes_written": 51,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        }
+      ],
+      "CPU_steps": 590,
+      "M1": 591,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 51,
+      "initial_Layout": 32,
+      "byte_count": 51,
+      "final_Layout": 51,
+      "terminator_address": 39484,
+      "final_HL": 39332,
+      "order_bytes_written": 51,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        }
+      ],
+      "CPU_steps": 590,
+      "M1": 591,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 51,
+      "initial_Layout": 192,
+      "byte_count": 51,
+      "final_Layout": 243,
+      "terminator_address": 39484,
+      "final_HL": 39332,
+      "order_bytes_written": 51,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        }
+      ],
+      "CPU_steps": 590,
+      "M1": 591,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 51,
+      "initial_Layout": 255,
+      "byte_count": 51,
+      "final_Layout": 243,
+      "terminator_address": 39484,
+      "final_HL": 39332,
+      "order_bytes_written": 51,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        }
+      ],
+      "CPU_steps": 590,
+      "M1": 591,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 52,
+      "initial_Layout": 0,
+      "byte_count": 52,
+      "final_Layout": 52,
+      "terminator_address": 39489,
+      "final_HL": 39333,
+      "order_bytes_written": 52,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        }
+      ],
+      "CPU_steps": 601,
+      "M1": 602,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 52,
+      "initial_Layout": 32,
+      "byte_count": 52,
+      "final_Layout": 52,
+      "terminator_address": 39489,
+      "final_HL": 39333,
+      "order_bytes_written": 52,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        }
+      ],
+      "CPU_steps": 601,
+      "M1": 602,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 52,
+      "initial_Layout": 192,
+      "byte_count": 52,
+      "final_Layout": 244,
+      "terminator_address": 39489,
+      "final_HL": 39333,
+      "order_bytes_written": 52,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        }
+      ],
+      "CPU_steps": 601,
+      "M1": 602,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 52,
+      "initial_Layout": 255,
+      "byte_count": 52,
+      "final_Layout": 244,
+      "terminator_address": 39489,
+      "final_HL": 39333,
+      "order_bytes_written": 52,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        }
+      ],
+      "CPU_steps": 601,
+      "M1": 602,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 53,
+      "initial_Layout": 0,
+      "byte_count": 53,
+      "final_Layout": 53,
+      "terminator_address": 39494,
+      "final_HL": 39334,
+      "order_bytes_written": 53,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        }
+      ],
+      "CPU_steps": 612,
+      "M1": 613,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 53,
+      "initial_Layout": 32,
+      "byte_count": 53,
+      "final_Layout": 53,
+      "terminator_address": 39494,
+      "final_HL": 39334,
+      "order_bytes_written": 53,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        }
+      ],
+      "CPU_steps": 612,
+      "M1": 613,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 53,
+      "initial_Layout": 192,
+      "byte_count": 53,
+      "final_Layout": 245,
+      "terminator_address": 39494,
+      "final_HL": 39334,
+      "order_bytes_written": 53,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        }
+      ],
+      "CPU_steps": 612,
+      "M1": 613,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 53,
+      "initial_Layout": 255,
+      "byte_count": 53,
+      "final_Layout": 245,
+      "terminator_address": 39494,
+      "final_HL": 39334,
+      "order_bytes_written": 53,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        }
+      ],
+      "CPU_steps": 612,
+      "M1": 613,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 54,
+      "initial_Layout": 0,
+      "byte_count": 54,
+      "final_Layout": 54,
+      "terminator_address": 39499,
+      "final_HL": 39335,
+      "order_bytes_written": 54,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        }
+      ],
+      "CPU_steps": 623,
+      "M1": 624,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 54,
+      "initial_Layout": 32,
+      "byte_count": 54,
+      "final_Layout": 54,
+      "terminator_address": 39499,
+      "final_HL": 39335,
+      "order_bytes_written": 54,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        }
+      ],
+      "CPU_steps": 623,
+      "M1": 624,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 54,
+      "initial_Layout": 192,
+      "byte_count": 54,
+      "final_Layout": 246,
+      "terminator_address": 39499,
+      "final_HL": 39335,
+      "order_bytes_written": 54,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        }
+      ],
+      "CPU_steps": 623,
+      "M1": 624,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 54,
+      "initial_Layout": 255,
+      "byte_count": 54,
+      "final_Layout": 246,
+      "terminator_address": 39499,
+      "final_HL": 39335,
+      "order_bytes_written": 54,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        }
+      ],
+      "CPU_steps": 623,
+      "M1": 624,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 55,
+      "initial_Layout": 0,
+      "byte_count": 55,
+      "final_Layout": 55,
+      "terminator_address": 39504,
+      "final_HL": 39336,
+      "order_bytes_written": 55,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        }
+      ],
+      "CPU_steps": 634,
+      "M1": 635,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 55,
+      "initial_Layout": 32,
+      "byte_count": 55,
+      "final_Layout": 55,
+      "terminator_address": 39504,
+      "final_HL": 39336,
+      "order_bytes_written": 55,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        }
+      ],
+      "CPU_steps": 634,
+      "M1": 635,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 55,
+      "initial_Layout": 192,
+      "byte_count": 55,
+      "final_Layout": 247,
+      "terminator_address": 39504,
+      "final_HL": 39336,
+      "order_bytes_written": 55,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        }
+      ],
+      "CPU_steps": 634,
+      "M1": 635,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 55,
+      "initial_Layout": 255,
+      "byte_count": 55,
+      "final_Layout": 247,
+      "terminator_address": 39504,
+      "final_HL": 39336,
+      "order_bytes_written": 55,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        }
+      ],
+      "CPU_steps": 634,
+      "M1": 635,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 56,
+      "initial_Layout": 0,
+      "byte_count": 56,
+      "final_Layout": 56,
+      "terminator_address": 39509,
+      "final_HL": 39337,
+      "order_bytes_written": 56,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        }
+      ],
+      "CPU_steps": 645,
+      "M1": 646,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 56,
+      "initial_Layout": 32,
+      "byte_count": 56,
+      "final_Layout": 56,
+      "terminator_address": 39509,
+      "final_HL": 39337,
+      "order_bytes_written": 56,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        }
+      ],
+      "CPU_steps": 645,
+      "M1": 646,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 56,
+      "initial_Layout": 192,
+      "byte_count": 56,
+      "final_Layout": 248,
+      "terminator_address": 39509,
+      "final_HL": 39337,
+      "order_bytes_written": 56,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        }
+      ],
+      "CPU_steps": 645,
+      "M1": 646,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 56,
+      "initial_Layout": 255,
+      "byte_count": 56,
+      "final_Layout": 248,
+      "terminator_address": 39509,
+      "final_HL": 39337,
+      "order_bytes_written": 56,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        }
+      ],
+      "CPU_steps": 645,
+      "M1": 646,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 57,
+      "initial_Layout": 0,
+      "byte_count": 57,
+      "final_Layout": 57,
+      "terminator_address": 39514,
+      "final_HL": 39338,
+      "order_bytes_written": 57,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        }
+      ],
+      "CPU_steps": 656,
+      "M1": 657,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 57,
+      "initial_Layout": 32,
+      "byte_count": 57,
+      "final_Layout": 57,
+      "terminator_address": 39514,
+      "final_HL": 39338,
+      "order_bytes_written": 57,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        }
+      ],
+      "CPU_steps": 656,
+      "M1": 657,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 57,
+      "initial_Layout": 192,
+      "byte_count": 57,
+      "final_Layout": 249,
+      "terminator_address": 39514,
+      "final_HL": 39338,
+      "order_bytes_written": 57,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        }
+      ],
+      "CPU_steps": 656,
+      "M1": 657,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 57,
+      "initial_Layout": 255,
+      "byte_count": 57,
+      "final_Layout": 249,
+      "terminator_address": 39514,
+      "final_HL": 39338,
+      "order_bytes_written": 57,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        }
+      ],
+      "CPU_steps": 656,
+      "M1": 657,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 58,
+      "initial_Layout": 0,
+      "byte_count": 58,
+      "final_Layout": 58,
+      "terminator_address": 39519,
+      "final_HL": 39339,
+      "order_bytes_written": 58,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        }
+      ],
+      "CPU_steps": 667,
+      "M1": 668,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 58,
+      "initial_Layout": 32,
+      "byte_count": 58,
+      "final_Layout": 58,
+      "terminator_address": 39519,
+      "final_HL": 39339,
+      "order_bytes_written": 58,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        }
+      ],
+      "CPU_steps": 667,
+      "M1": 668,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 58,
+      "initial_Layout": 192,
+      "byte_count": 58,
+      "final_Layout": 250,
+      "terminator_address": 39519,
+      "final_HL": 39339,
+      "order_bytes_written": 58,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        }
+      ],
+      "CPU_steps": 667,
+      "M1": 668,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 58,
+      "initial_Layout": 255,
+      "byte_count": 58,
+      "final_Layout": 250,
+      "terminator_address": 39519,
+      "final_HL": 39339,
+      "order_bytes_written": 58,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        }
+      ],
+      "CPU_steps": 667,
+      "M1": 668,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 59,
+      "initial_Layout": 0,
+      "byte_count": 59,
+      "final_Layout": 59,
+      "terminator_address": 39524,
+      "final_HL": 39340,
+      "order_bytes_written": 59,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        }
+      ],
+      "CPU_steps": 678,
+      "M1": 679,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 59,
+      "initial_Layout": 32,
+      "byte_count": 59,
+      "final_Layout": 59,
+      "terminator_address": 39524,
+      "final_HL": 39340,
+      "order_bytes_written": 59,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        }
+      ],
+      "CPU_steps": 678,
+      "M1": 679,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 59,
+      "initial_Layout": 192,
+      "byte_count": 59,
+      "final_Layout": 251,
+      "terminator_address": 39524,
+      "final_HL": 39340,
+      "order_bytes_written": 59,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        }
+      ],
+      "CPU_steps": 678,
+      "M1": 679,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 59,
+      "initial_Layout": 255,
+      "byte_count": 59,
+      "final_Layout": 251,
+      "terminator_address": 39524,
+      "final_HL": 39340,
+      "order_bytes_written": 59,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        }
+      ],
+      "CPU_steps": 678,
+      "M1": 679,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 60,
+      "initial_Layout": 0,
+      "byte_count": 60,
+      "final_Layout": 60,
+      "terminator_address": 39529,
+      "final_HL": 39341,
+      "order_bytes_written": 60,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        }
+      ],
+      "CPU_steps": 689,
+      "M1": 690,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 60,
+      "initial_Layout": 32,
+      "byte_count": 60,
+      "final_Layout": 60,
+      "terminator_address": 39529,
+      "final_HL": 39341,
+      "order_bytes_written": 60,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        }
+      ],
+      "CPU_steps": 689,
+      "M1": 690,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 60,
+      "initial_Layout": 192,
+      "byte_count": 60,
+      "final_Layout": 252,
+      "terminator_address": 39529,
+      "final_HL": 39341,
+      "order_bytes_written": 60,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        }
+      ],
+      "CPU_steps": 689,
+      "M1": 690,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 60,
+      "initial_Layout": 255,
+      "byte_count": 60,
+      "final_Layout": 252,
+      "terminator_address": 39529,
+      "final_HL": 39341,
+      "order_bytes_written": 60,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        }
+      ],
+      "CPU_steps": 689,
+      "M1": 690,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 61,
+      "initial_Layout": 0,
+      "byte_count": 61,
+      "final_Layout": 61,
+      "terminator_address": 39534,
+      "final_HL": 39342,
+      "order_bytes_written": 61,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 700,
+      "M1": 701,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 61,
+      "initial_Layout": 32,
+      "byte_count": 61,
+      "final_Layout": 61,
+      "terminator_address": 39534,
+      "final_HL": 39342,
+      "order_bytes_written": 61,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 700,
+      "M1": 701,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 61,
+      "initial_Layout": 192,
+      "byte_count": 61,
+      "final_Layout": 253,
+      "terminator_address": 39534,
+      "final_HL": 39342,
+      "order_bytes_written": 61,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 700,
+      "M1": 701,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 61,
+      "initial_Layout": 255,
+      "byte_count": 61,
+      "final_Layout": 253,
+      "terminator_address": 39534,
+      "final_HL": 39342,
+      "order_bytes_written": 61,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 700,
+      "M1": 701,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 63,
+      "initial_Layout": 0,
+      "byte_count": 63,
+      "final_Layout": 63,
+      "terminator_address": 39544,
+      "final_HL": 39344,
+      "order_bytes_written": 63,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 722,
+      "M1": 723,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 63,
+      "initial_Layout": 32,
+      "byte_count": 63,
+      "final_Layout": 63,
+      "terminator_address": 39544,
+      "final_HL": 39344,
+      "order_bytes_written": 63,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 722,
+      "M1": 723,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 63,
+      "initial_Layout": 192,
+      "byte_count": 63,
+      "final_Layout": 255,
+      "terminator_address": 39544,
+      "final_HL": 39344,
+      "order_bytes_written": 63,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 722,
+      "M1": 723,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 63,
+      "initial_Layout": 255,
+      "byte_count": 63,
+      "final_Layout": 255,
+      "terminator_address": 39544,
+      "final_HL": 39344,
+      "order_bytes_written": 63,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 722,
+      "M1": 723,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 64,
+      "initial_Layout": 0,
+      "byte_count": 64,
+      "final_Layout": 64,
+      "terminator_address": 39549,
+      "final_HL": 39345,
+      "order_bytes_written": 64,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 733,
+      "M1": 734,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 64,
+      "initial_Layout": 32,
+      "byte_count": 64,
+      "final_Layout": 96,
+      "terminator_address": 39549,
+      "final_HL": 39345,
+      "order_bytes_written": 64,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 733,
+      "M1": 734,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 64,
+      "initial_Layout": 192,
+      "byte_count": 64,
+      "final_Layout": 192,
+      "terminator_address": 39549,
+      "final_HL": 39345,
+      "order_bytes_written": 64,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 733,
+      "M1": 734,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 64,
+      "initial_Layout": 255,
+      "byte_count": 64,
+      "final_Layout": 240,
+      "terminator_address": 39549,
+      "final_HL": 39345,
+      "order_bytes_written": 64,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 733,
+      "M1": 734,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 127,
+      "initial_Layout": 0,
+      "byte_count": 127,
+      "final_Layout": 127,
+      "terminator_address": 39864,
+      "final_HL": 39408,
+      "order_bytes_written": 127,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1426,
+      "M1": 1427,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 127,
+      "initial_Layout": 32,
+      "byte_count": 127,
+      "final_Layout": 127,
+      "terminator_address": 39864,
+      "final_HL": 39408,
+      "order_bytes_written": 127,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1426,
+      "M1": 1427,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 127,
+      "initial_Layout": 192,
+      "byte_count": 127,
+      "final_Layout": 255,
+      "terminator_address": 39864,
+      "final_HL": 39408,
+      "order_bytes_written": 127,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1426,
+      "M1": 1427,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 127,
+      "initial_Layout": 255,
+      "byte_count": 127,
+      "final_Layout": 255,
+      "terminator_address": 39864,
+      "final_HL": 39408,
+      "order_bytes_written": 127,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1426,
+      "M1": 1427,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 128,
+      "initial_Layout": 0,
+      "byte_count": 128,
+      "final_Layout": 128,
+      "terminator_address": 39869,
+      "final_HL": 39409,
+      "order_bytes_written": 128,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1437,
+      "M1": 1438,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 128,
+      "initial_Layout": 32,
+      "byte_count": 128,
+      "final_Layout": 160,
+      "terminator_address": 39869,
+      "final_HL": 39409,
+      "order_bytes_written": 128,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1437,
+      "M1": 1438,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 128,
+      "initial_Layout": 192,
+      "byte_count": 128,
+      "final_Layout": 192,
+      "terminator_address": 39869,
+      "final_HL": 39409,
+      "order_bytes_written": 128,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1437,
+      "M1": 1438,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 128,
+      "initial_Layout": 255,
+      "byte_count": 128,
+      "final_Layout": 240,
+      "terminator_address": 39869,
+      "final_HL": 39409,
+      "order_bytes_written": 128,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 1437,
+      "M1": 1438,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 255,
+      "initial_Layout": 0,
+      "byte_count": 255,
+      "final_Layout": 255,
+      "terminator_address": 40504,
+      "final_HL": 39536,
+      "order_bytes_written": 255,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 2834,
+      "M1": 2835,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 255,
+      "initial_Layout": 32,
+      "byte_count": 255,
+      "final_Layout": 255,
+      "terminator_address": 40504,
+      "final_HL": 39536,
+      "order_bytes_written": 255,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 2834,
+      "M1": 2835,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 255,
+      "initial_Layout": 192,
+      "byte_count": 255,
+      "final_Layout": 255,
+      "terminator_address": 40504,
+      "final_HL": 39536,
+      "order_bytes_written": 255,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 2834,
+      "M1": 2835,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 255,
+      "initial_Layout": 255,
+      "byte_count": 255,
+      "final_Layout": 255,
+      "terminator_address": 40504,
+      "final_HL": 39536,
+      "order_bytes_written": 255,
+      "marker_code_writes": [
+        {
+          "field": "ActiveCode",
+          "address": 39331,
+          "value": 250
+        },
+        {
+          "field": "CompletionCode",
+          "address": 39332,
+          "value": 255
+        },
+        {
+          "field": "Unknown02",
+          "address": 39333,
+          "value": 4
+        },
+        {
+          "field": "Unknown03",
+          "address": 39334,
+          "value": 9
+        },
+        {
+          "field": "Unknown04",
+          "address": 39335,
+          "value": 14
+        },
+        {
+          "field": "Unknown05",
+          "address": 39336,
+          "value": 19
+        },
+        {
+          "field": "Unknown06",
+          "address": 39337,
+          "value": 24
+        },
+        {
+          "field": "Unknown07",
+          "address": 39338,
+          "value": 29
+        },
+        {
+          "field": "Unknown08",
+          "address": 39339,
+          "value": 34
+        },
+        {
+          "field": "Unknown09",
+          "address": 39340,
+          "value": 39
+        },
+        {
+          "field": "Unknown10",
+          "address": 39341,
+          "value": 44
+        }
+      ],
+      "CPU_steps": 2834,
+      "M1": 2835,
+      "auxiliary_handoff": {
+        "prepared_PC": 49401,
+        "stop_PC": 49444,
+        "instruction_positions": [
+          49401,
+          49405,
+          49408,
+          49409,
+          49410,
+          49411,
+          49413
+        ],
+        "M1": 8,
+        "first_code": 250,
+        "key_reads": 0,
+        "marker_resource_reads": 0,
+        "first_code_reads": 1,
+        "RAM_writes": 0,
+        "positive_read_controls": [
+          39291,
+          52931
+        ],
+        "all_RAM_unchanged": true,
+        "caller_control_flow_to_block_not_executed": true
+      }
+    },
+    {
+      "prepared_records": 256,
+      "initial_Layout": 0,
+      "byte_count": 0,
+      "final_Layout": 0,
+      "terminator_address": 40509,
+      "final_HL": 40514,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 1818,
+      "M1": 1819
+    },
+    {
+      "prepared_records": 256,
+      "initial_Layout": 32,
+      "byte_count": 0,
+      "final_Layout": 32,
+      "terminator_address": 40509,
+      "final_HL": 40514,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 1818,
+      "M1": 1819
+    },
+    {
+      "prepared_records": 256,
+      "initial_Layout": 192,
+      "byte_count": 0,
+      "final_Layout": 192,
+      "terminator_address": 40509,
+      "final_HL": 40514,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 1818,
+      "M1": 1819
+    },
+    {
+      "prepared_records": 256,
+      "initial_Layout": 255,
+      "byte_count": 0,
+      "final_Layout": 240,
+      "terminator_address": 40509,
+      "final_HL": 40514,
+      "order_bytes_written": 0,
+      "marker_code_writes": [],
+      "CPU_steps": 1818,
+      "M1": 1819
+    }
+  ],
+  "original_instruction_positions_reached": [
+    51707,
+    51710,
+    51713,
+    51714,
+    51715,
+    51717,
+    51720,
+    51721,
+    51724,
+    51727,
+    51728,
+    51730,
+    51732,
+    51733,
+    51735,
+    51736,
+    51739,
+    51742,
+    51745,
+    51747,
+    51748,
+    51749,
+    51750,
+    51753,
+    51755,
+    51756,
+    51758,
+    51761,
+    51763,
+    51764,
+    51767,
+    51768,
+    51769,
+    51770,
+    51773,
+    51774,
+    51775,
+    51776,
+    51778,
+    51780
+  ],
+  "prepared_counts": [
+    0,
+    1,
+    10,
+    11,
+    15,
+    16,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64,
+    127,
+    128,
+    255,
+    256
+  ],
+  "original_capacity": 10,
+  "stop_PC": 16383,
+  "exact_three_RAM_writes_and_full_64K_compared": false,
+  "exact_RAM_write_sequence_and_full_64K_compared": true,
+  "every_executed_instruction_original_bytes_checked": true,
+  "byte_counter_wrap_at_256_checked": true,
+  "first_byte_fixture_step": 5,
+  "maximum_prepared_terminator_address": 40509,
+  "output_order_array_construction_executed": true,
+  "prepared_overcapacity_inputs_native_origin_proved": false,
+  "global_Layout_high_bit_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "count_prefix_report_sha256": "37e4fb9453deb6e2966b9448a0288ae7a1c236063c3f1900092c4f5ac4987780",
+  "maximum_order_write_address": 39535,
+  "marker_code_field_aliases": [
+    {
+      "field": "ActiveCode",
+      "address": 39331,
+      "minimum_byte_count": 51,
+      "value": 250
+    },
+    {
+      "field": "CompletionCode",
+      "address": 39332,
+      "minimum_byte_count": 52,
+      "value": 255
+    },
+    {
+      "field": "Unknown02",
+      "address": 39333,
+      "minimum_byte_count": 53,
+      "value": 4
+    },
+    {
+      "field": "Unknown03",
+      "address": 39334,
+      "minimum_byte_count": 54,
+      "value": 9
+    },
+    {
+      "field": "Unknown04",
+      "address": 39335,
+      "minimum_byte_count": 55,
+      "value": 14
+    },
+    {
+      "field": "Unknown05",
+      "address": 39336,
+      "minimum_byte_count": 56,
+      "value": 19
+    },
+    {
+      "field": "Unknown06",
+      "address": 39337,
+      "minimum_byte_count": 57,
+      "value": 24
+    },
+    {
+      "field": "Unknown07",
+      "address": 39338,
+      "minimum_byte_count": 58,
+      "value": 29
+    },
+    {
+      "field": "Unknown08",
+      "address": 39339,
+      "minimum_byte_count": 59,
+      "value": 34
+    },
+    {
+      "field": "Unknown09",
+      "address": 39340,
+      "minimum_byte_count": 60,
+      "value": 39
+    },
+    {
+      "field": "Unknown10",
+      "address": 39341,
+      "minimum_byte_count": 61,
+      "value": 44
+    }
+  ],
+  "structure_source_sha256": "1c84462bea4594a1e37f17073b6ec0f938b156a04cc86b5cf0e0043484771d05",
+  "marker_codes_source_path": "Source/Station/Data/MapAuxiliaryCodes.asm",
+  "marker_codes_source_sha256": "eda1d229d190c7f4dd8aae0b97d6294d37c02abd5febcbed3a7f57d554a8c154",
+  "auxiliary_handoff_cases": 64,
+  "post_RET_PC_handoff_prepared": true,
+  "full_DrawMapScene_and_second_list_executed": false
+}

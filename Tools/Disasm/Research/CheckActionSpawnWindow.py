@@ -1,4 +1,4 @@
-"""F222, все пары A/H и все полные классы с байтом MissileRepeatDelay, настоящий создатель."""
+"""F222, все пары A/H и все полные классы с байтом MissileDelay, настоящий создатель."""
 from collections import Counter
 import json
 from CheckIntro import ROOT

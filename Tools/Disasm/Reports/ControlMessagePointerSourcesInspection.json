@@ -1,0 +1,740 @@
+{
+  "passed": true,
+  "source_script_sha256": "17e36d3b7faefb09b166b9f8644882e0051b068964d55563e630c68cbd57c199",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_instructions_checked": 50957,
+  "direct_flight_queue_sources": [
+    {
+      "region": "Action",
+      "call": 24664,
+      "DE_load": 24661,
+      "pointer": 62117,
+      "kind": "CONTROL_message",
+      "name": "ShipDestroyed",
+      "source_slot": 23,
+      "offset": 6087,
+      "length": 32,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 24770,
+      "DE_load": 24767,
+      "pointer": 62024,
+      "kind": "CONTROL_message",
+      "name": "TargetLost",
+      "source_slot": 23,
+      "offset": 5994,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 28831,
+      "DE_load": 28828,
+      "pointer": 62149,
+      "kind": "CONTROL_message",
+      "name": "TargetNotLocked",
+      "source_slot": 23,
+      "offset": 6119,
+      "length": 20,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 28864,
+      "DE_load": 28861,
+      "pointer": 62080,
+      "kind": "CONTROL_message",
+      "name": "NoMissiles",
+      "source_slot": 23,
+      "offset": 6050,
+      "length": 19,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 28882,
+      "DE_load": 28879,
+      "pointer": 62185,
+      "kind": "CONTROL_message",
+      "name": "MissileDeparted",
+      "source_slot": 23,
+      "offset": 6155,
+      "length": 14,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 28890,
+      "DE_load": 28887,
+      "pointer": 62061,
+      "kind": "CONTROL_message",
+      "name": "MissilePrefix",
+      "source_slot": 23,
+      "offset": 6031,
+      "length": 10,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 28904,
+      "DE_load": 28901,
+      "pointer": 62071,
+      "kind": "CONTROL_message",
+      "name": "MissileSuffix",
+      "source_slot": 23,
+      "offset": 6041,
+      "length": 9,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29050,
+      "DE_load": 29047,
+      "pointer": 62335,
+      "kind": "CONTROL_message",
+      "name": "HyperWarmup",
+      "source_slot": 23,
+      "offset": 6305,
+      "length": 58,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29244,
+      "DE_load": 29241,
+      "pointer": 62253,
+      "kind": "CONTROL_message",
+      "name": "AntimissileOn",
+      "source_slot": 23,
+      "offset": 6223,
+      "length": 39,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29405,
+      "DE_load": 29402,
+      "pointer": 62292,
+      "kind": "CONTROL_message",
+      "name": "TargetsForgot",
+      "source_slot": 23,
+      "offset": 6262,
+      "length": 25,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29440,
+      "DE_load": 29437,
+      "pointer": 61936,
+      "kind": "CONTROL_message",
+      "name": "ModeDisabled",
+      "source_slot": 23,
+      "offset": 5906,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29450,
+      "DE_load": 29447,
+      "pointer": 61921,
+      "kind": "CONTROL_message",
+      "name": "ModeEnabled",
+      "source_slot": 23,
+      "offset": 5891,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29458,
+      "DE_load": 29455,
+      "pointer": 61972,
+      "kind": "CONTROL_message",
+      "name": "Targeting",
+      "source_slot": 23,
+      "offset": 5942,
+      "length": 20,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29720,
+      "DE_load": 29717,
+      "pointer": 62317,
+      "kind": "CONTROL_message",
+      "name": "ObjectCollected",
+      "source_slot": 23,
+      "offset": 6287,
+      "length": 18,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29799,
+      "DE_load": 29796,
+      "pointer": 61921,
+      "kind": "CONTROL_message",
+      "name": "ModeEnabled",
+      "source_slot": 23,
+      "offset": 5891,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29809,
+      "DE_load": 29806,
+      "pointer": 61936,
+      "kind": "CONTROL_message",
+      "name": "ModeDisabled",
+      "source_slot": 23,
+      "offset": 5906,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 29817,
+      "DE_load": 29814,
+      "pointer": 62169,
+      "kind": "CONTROL_message",
+      "name": "TractorBeam",
+      "source_slot": 23,
+      "offset": 6139,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30070,
+      "DE_load": 30067,
+      "pointer": 61936,
+      "kind": "CONTROL_message",
+      "name": "ModeDisabled",
+      "source_slot": 23,
+      "offset": 5906,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30082,
+      "DE_load": 30079,
+      "pointer": 61921,
+      "kind": "CONTROL_message",
+      "name": "ModeEnabled",
+      "source_slot": 23,
+      "offset": 5891,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30095,
+      "DE_load": 30092,
+      "pointer": 61952,
+      "kind": "CONTROL_message",
+      "name": "FreeFlight",
+      "source_slot": 23,
+      "offset": 5922,
+      "length": 20,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30132,
+      "DE_load": 30129,
+      "pointer": 62492,
+      "kind": "CONTROL_message",
+      "name": "NoCargo",
+      "source_slot": 23,
+      "offset": 6462,
+      "length": 12,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30154,
+      "DE_load": 30151,
+      "pointer": 62451,
+      "kind": "CONTROL_message",
+      "name": "CargoEjected",
+      "source_slot": 23,
+      "offset": 6421,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30200,
+      "DE_load": 30197,
+      "pointer": 62466,
+      "kind": "CONTROL_message",
+      "name": "MineEjected",
+      "source_slot": 23,
+      "offset": 6436,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30209,
+      "DE_load": 30206,
+      "pointer": 62482,
+      "kind": "CONTROL_message",
+      "name": "NoMines",
+      "source_slot": 23,
+      "offset": 6452,
+      "length": 10,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30294,
+      "DE_load": 30291,
+      "pointer": 61921,
+      "kind": "CONTROL_message",
+      "name": "ModeEnabled",
+      "source_slot": 23,
+      "offset": 5891,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30302,
+      "DE_load": 30299,
+      "pointer": 61992,
+      "kind": "CONTROL_message",
+      "name": "ForwardView",
+      "source_slot": 23,
+      "offset": 5962,
+      "length": 17,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30323,
+      "DE_load": 30320,
+      "pointer": 61921,
+      "kind": "CONTROL_message",
+      "name": "ModeEnabled",
+      "source_slot": 23,
+      "offset": 5891,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 30331,
+      "DE_load": 30328,
+      "pointer": 62009,
+      "kind": "CONTROL_message",
+      "name": "RearView",
+      "source_slot": 23,
+      "offset": 5979,
+      "length": 15,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 43093,
+      "DE_load": 43090,
+      "pointer": 61867,
+      "kind": "CONTROL_message",
+      "name": "SystemsReady",
+      "source_slot": 23,
+      "offset": 5837,
+      "length": 21,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 44207,
+      "DE_load": 44204,
+      "pointer": 44246,
+      "kind": "fixed_RAM_diagnostic",
+      "source_slot": 17,
+      "offset": 19670,
+      "length": 9,
+      "physical_bank": 2
+    },
+    {
+      "region": "Action",
+      "call": 44221,
+      "DE_load": 44218,
+      "pointer": 44255,
+      "kind": "fixed_RAM_diagnostic",
+      "source_slot": 17,
+      "offset": 19679,
+      "length": 9,
+      "physical_bank": 2
+    },
+    {
+      "region": "Action",
+      "call": 44241,
+      "DE_load": 44238,
+      "pointer": 44264,
+      "kind": "fixed_RAM_diagnostic",
+      "source_slot": 17,
+      "offset": 19688,
+      "length": 2,
+      "physical_bank": 2
+    },
+    {
+      "region": "Action",
+      "call": 58356,
+      "DE_load": 58353,
+      "pointer": 62040,
+      "kind": "CONTROL_message",
+      "name": "TargetsLocked",
+      "source_slot": 23,
+      "offset": 6010,
+      "length": 21,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 58962,
+      "DE_load": 58959,
+      "pointer": 62393,
+      "kind": "CONTROL_message",
+      "name": "DockApproach",
+      "source_slot": 23,
+      "offset": 6363,
+      "length": 58,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 62889,
+      "DE_load": 62886,
+      "pointer": 62024,
+      "kind": "CONTROL_message",
+      "name": "TargetLost",
+      "source_slot": 23,
+      "offset": 5994,
+      "length": 16,
+      "physical_bank": 1
+    },
+    {
+      "region": "Action",
+      "call": 63034,
+      "DE_load": 63031,
+      "pointer": 62099,
+      "kind": "CONTROL_message",
+      "name": "TargetDestroyed",
+      "source_slot": 23,
+      "offset": 6069,
+      "length": 18,
+      "physical_bank": 1
+    }
+  ],
+  "numeric_same_address_other_contexts": [],
+  "direct_calls_with_immediate_DE": 36,
+  "CONTROL_message_sources": 33,
+  "fixed_RAM_diagnostic_sources": 3,
+  "adjacent_6040_word_search_files": [
+    {
+      "slot": 17,
+      "allocated_bytes": 40960,
+      "allocated_bytes_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a"
+    },
+    {
+      "slot": 20,
+      "allocated_bytes": 11264,
+      "allocated_bytes_sha256": "17c876d1b34cef75cc60df001765f97780cd23ca3734807f6e3738da5d808693"
+    },
+    {
+      "slot": 21,
+      "allocated_bytes": 3840,
+      "allocated_bytes_sha256": "1503d4502b7706fc94af8614e43b2400d82550eefdc42c905843c4b07cc1c329"
+    },
+    {
+      "slot": 22,
+      "allocated_bytes": 6912,
+      "allocated_bytes_sha256": "46a153ee2a94aeac594e40a0c4019cc4cd9d5e0d15d4f145c690f898981270b9"
+    },
+    {
+      "slot": 23,
+      "allocated_bytes": 6656,
+      "allocated_bytes_sha256": "6df14cf0d00ac3852ecd3aa53bafe37e1ddb818051ae7aaaf1d2608ed9ea84b9"
+    },
+    {
+      "slot": 24,
+      "allocated_bytes": 10752,
+      "allocated_bytes_sha256": "b9491868fcb680b6d6733f528bd70564d053697e32ca28b2f2e0c9c28402b827"
+    }
+  ],
+  "adjacent_6040_word_candidates": [
+    {
+      "slot": 17,
+      "offset": 662,
+      "disk_offset": 236950,
+      "registered_CALL": 24664,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 768,
+      "disk_offset": 237056,
+      "registered_CALL": 24770,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 4829,
+      "disk_offset": 241117,
+      "registered_CALL": 28831,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 4862,
+      "disk_offset": 241150,
+      "registered_CALL": 28864,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 4880,
+      "disk_offset": 241168,
+      "registered_CALL": 28882,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 4888,
+      "disk_offset": 241176,
+      "registered_CALL": 28890,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 4902,
+      "disk_offset": 241190,
+      "registered_CALL": 28904,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5048,
+      "disk_offset": 241336,
+      "registered_CALL": 29050,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5242,
+      "disk_offset": 241530,
+      "registered_CALL": 29244,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5403,
+      "disk_offset": 241691,
+      "registered_CALL": 29405,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5438,
+      "disk_offset": 241726,
+      "registered_CALL": 29440,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5448,
+      "disk_offset": 241736,
+      "registered_CALL": 29450,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5456,
+      "disk_offset": 241744,
+      "registered_CALL": 29458,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5718,
+      "disk_offset": 242006,
+      "registered_CALL": 29720,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5797,
+      "disk_offset": 242085,
+      "registered_CALL": 29799,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5807,
+      "disk_offset": 242095,
+      "registered_CALL": 29809,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 5815,
+      "disk_offset": 242103,
+      "registered_CALL": 29817,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6068,
+      "disk_offset": 242356,
+      "registered_CALL": 30070,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6080,
+      "disk_offset": 242368,
+      "registered_CALL": 30082,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6093,
+      "disk_offset": 242381,
+      "registered_CALL": 30095,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6130,
+      "disk_offset": 242418,
+      "registered_CALL": 30132,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6152,
+      "disk_offset": 242440,
+      "registered_CALL": 30154,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6198,
+      "disk_offset": 242486,
+      "registered_CALL": 30200,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6207,
+      "disk_offset": 242495,
+      "registered_CALL": 30209,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6292,
+      "disk_offset": 242580,
+      "registered_CALL": 30294,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6300,
+      "disk_offset": 242588,
+      "registered_CALL": 30302,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6321,
+      "disk_offset": 242609,
+      "registered_CALL": 30323,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 6329,
+      "disk_offset": 242617,
+      "registered_CALL": 30331,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 18518,
+      "disk_offset": 254806,
+      "registered_CALL": 43093,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 19632,
+      "disk_offset": 255920,
+      "registered_CALL": 44207,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 19646,
+      "disk_offset": 255934,
+      "registered_CALL": 44221,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 19666,
+      "disk_offset": 255954,
+      "registered_CALL": 44241,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 33781,
+      "disk_offset": 270069,
+      "registered_CALL": 58356,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 34387,
+      "disk_offset": 270675,
+      "registered_CALL": 58962,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 38314,
+      "disk_offset": 274602,
+      "registered_CALL": 62889,
+      "word_is_original_CALL_operand": true
+    },
+    {
+      "slot": 17,
+      "offset": 38459,
+      "disk_offset": 274747,
+      "registered_CALL": 63034,
+      "word_is_original_CALL_operand": true
+    }
+  ],
+  "adjacent_words_outside_registered_CALL_operands": 0,
+  "word_search_includes_allocated_sector_tails": true,
+  "flight_non_transfer_immediate_6040_references": [],
+  "non_adjacent_address_tables_and_computed_sources_exhausted": false,
+  "direct_source_points_into_CONTROL_sector_tail": false,
+  "prepared_callers_valid_queue_unlocked_paging_and_original_bank1_required": true,
+  "indirect_entries_queue_writers_and_all_game_phases_exhausted": false,
+  "CONTROL_sector_tail_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

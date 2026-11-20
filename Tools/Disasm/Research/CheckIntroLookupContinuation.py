@@ -9,11 +9,75 @@ from CheckActionParameterActivation import RecordedBanks
 from CheckMusic import Simulator,get_registers,PC,SP
 from CheckIntroWaitInterrupt import Keyboard
 from ReferenceIntroLookup import Lookup
+from PackedRefreshTrace import PackedRefreshTrace
+from skoolkit.simutils import R,T
+
+
+def scale_costs(warm,ramp,index):
+    costs=[]
+    # Расчёт двух путей до изменения второго или третьего счётчика, как в договоре AdvanceTextureScale.
+    for _ in range(2):
+        if warm>2:
+            costs.append(26+int(ramp==63));ramp=min(63,ramp+1)
+        else:
+            costs.append(27+int(warm==1)+int(index==39));index=(index+1)%40
+        warm=max(1,warm-1)
+    return costs
+
+
+class ComposedLookupCPU(Simulator):
+    def arm(self,rows,stack,frame,costs):
+        self.own=PackedRefreshTrace(rows,self.registers[R])
+        self.own.instructions[0x6BBC]=bytes((0x31,stack&255,stack>>8))
+        self.own_path=[];self.halts=0;self.irqs=0;self.overflows=0
+        self.frame,self.costs=frame,costs;self.child_start=None
+        if not hasattr(self,'raw_opcodes'):
+            self.raw_opcodes=list(self.opcodes)
+            # Наблюдение только собственных опкодов и HALT, дочерние цепочки не подменяются.
+            for opcode in (0x31,0xDD,0x21,0x01,0xCD,0xC3,0x76):
+                self.opcodes[opcode]=self.wrap(self.raw_opcodes[opcode])
+
+    def wrap(self,opcode):
+        def checked():
+            r=self.registers;pc=r[PC];own=pc in self.own.instructions
+            if pc==0x6A14:self.halts+=1
+            if own:
+                # Проверка R на возвратах реальных дочерних процедур по независимым договорам.
+                if pc in (0x6BCB,0x6BCE,0x6BD1,0x6BDD,0x6BE0):
+                    expected={0x6BCB:389*13+6,0x6BCE:self.halts+125,
+                              0x6BD1:self.costs[0],0x6BDD:389*25+6,0x6BE0:self.costs[1]}[pc]
+                    assert r[R]==(self.child_start&128)|((self.child_start+expected)&127),(pc,expected)
+                    if pc==0x6BCE:assert self.irqs==1 and self.overflows==1
+                self.own.before(self.memory,pc,r[R]);self.own_path.append(pc)
+            opcode()
+            if own:
+                self.own.after(r[R])
+                if pc in (0x6BC8,0x6BCB,0x6BCE,0x6BDA,0x6BDD):self.child_start=r[R]
+        return checked
+
+    def accept_interrupt(self,registers,memory,prev_pc):
+        before=registers[R];accepted=super().accept_interrupt(registers,memory,prev_pc)
+        # Проверка подтверждения обоих IRQ только в ожиданиях, начальный IFF равен нулю.
+        if accepted:
+            assert prev_pc==0x6A14 and registers[R]==(before&128)|((before+1)&127)
+            self.overflows+=int(((self.frame+self.irqs)&65535)==65535);self.irqs+=1
+        else:assert registers[R]==before
+        return accepted
+
+    def verify_refresh(self,initial_r,phase):
+        assert self.own_path==[0x6BBC,0x6BBF,0x6BC2,0x6BC5,0x6BC8,0x6BCB,0x6BCE,
+                              0x6BD1,0x6BD4,0x6BD7,0x6BDA,0x6BDD,0x6BE0]
+        assert self.own.steps==13 and self.own.m1==15
+        assert self.irqs==2 and self.overflows==1
+        total=22965+2*int(bool(phase))+sum(self.costs)+self.halts+120*self.irqs+2*self.overflows
+        assert self.registers[R]==(initial_r&128)|((initial_r+total)&127)
+        return total
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--rom',type=Path,required=True)
     args=parser.parse_args();rom=args.rom.read_bytes();assert len(rom)==16384
+    assert hashlib.sha256(rom).hexdigest()=='d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42'
     flat=original_memory();generated=original_memory();execute(generated,{'PC':0x6C9C},stop=0x6CF9)
     flat[0x9100:0x9282]=generated[0x9100:0x9282]
     base=[bytearray([0xA0+i]*0x4000) for i in range(8)]
@@ -21,7 +85,10 @@ def main():
     base[5][0x1C00]=base[5][0x1C04]=255
     memory=RecordedBanks(banks=[bytearray(b) for b in base],out7ffd=17)
     memory.roms=(list(rom),list(rom));memory.out7ffd(17)
-    simulator=Simulator(memory);cases=0
+    simulator=ComposedLookupCPU(memory);cases=0
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'))
+    own=[row for region in flow if region['name']=='Intro' for row in region['instructions']
+         if 0x6BBC<=row['address']<0x6BE3]
     for origin in (0x80,0xC0):
         writer=original_memory();execute(writer,{'PC':0x692D,'IX':origin},stop=0x694C)
         chain=writer[0x68A9:0x6929]
@@ -63,7 +130,7 @@ def main():
                             'HL':0x1357,'DE':0x2468,'BC':0x369C,'IX':0xABCD,'IY':0x5C3A,
                             '^HL':0xFEDC,'^DE':0xBA98,'^BC':0x7654,'^AF':0x3210,
                             'SP':0xF660,'PC':0x6BBC},None,False)
-                        initial[14],initial[26],initial[27],initial[25]=flags,0,1,time
+                        initial[14],initial[R],initial[26],initial[27],initial[25]=flags,flags,0,1,time
                         expected=[bytearray(b) for b in memory.banks];writes=[]
 
                         def read(address):
@@ -77,10 +144,14 @@ def main():
 
                         oracle=Lookup(read,put,initial);expected_ports=oracle.present_lookup(phase,origin)
                         simulator.registers[:]=initial;ports=Keyboard();simulator.set_tracer(ports)
+                        costs=scale_costs(warmup,variant,variant%40)
+                        simulator.arm(own,stack,frame,costs)
                         memory.writes=[];memory.recording=True
                         # Проверка всего пути, оба выборщика, масштаб и кадровый вывод исполняются на исходном Z80.
                         simulator.run(start=0x6BBC,stop=0x3FFF,interrupts=True);memory.recording=False
-                        compared=(*range(15),*range(16,25),26,27)
+                        total=simulator.verify_refresh(initial[R],phase)
+                        oracle.r[R]=(initial[R]&128)|((initial[R]+total)&127)
+                        compared=tuple(i for i in range(len(oracle.r)) if i!=T)
                         assert all(oracle.r[i]==simulator.registers[i] for i in compared),(origin,phase,warmup,variant,time,
                             [(i,oracle.r[i],simulator.registers[i]) for i in compared if oracle.r[i]!=simulator.registers[i]])
                         assert ports.reads==expected_ports and not ports.writes
@@ -96,7 +167,12 @@ def main():
         final_BC=0x8000,final_IXL=0,source_destination_alias_profile_included=True,
         cpu_stack_locations=3,maximum_additional_CPU_stack_bytes=16,
         start_tstates=[0,100,69880],frame_period=69888,
-        all_registers_except_R=True,all_physical_ram_bytes_proved=True,write_multiplicity_proved=True,
+        all_registers_except_time_checked=True,all_physical_ram_bytes_proved=True,write_multiplicity_proved=True,
+        all_initial_R_values=True,own_instruction_bytes_and_R_steps_checked=True,
+        own_commands=13,own_M1=15,child_return_R_composition_checked=True,
+        both_IRQ_acknowledge_R_steps_checked=True,
+        total_M1_formula='22965 + 2 * initial_phase_is_80 + scale_1_M1 + scale_2_M1 + HALT_fetches + 120 * accepted_IRQs + 2 * low_word_FRAMES_overflows',
+        every_child_instruction_R_step_checked_in_this_series=False,
         independent_numeric_oracle=True,rom_name=args.rom.name,rom_sha256=hashlib.sha256(rom).hexdigest(),
         arbitrary_keyboard_ROM_times_and_all_input_states_proved=False,
         native_execution=False,assembly_executed=False,timing_proved=False)

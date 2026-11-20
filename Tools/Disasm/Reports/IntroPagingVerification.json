@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "cases": 131584,
+  "cases_by_entry": {
+    "6A0B": 512,
+    "6A0D": 131072
+  },
+  "full_AF_of_general_entry": true,
+  "all_F_of_fixed_entry": true,
+  "paging_lock_profiles": [
+    16,
+    48
+  ],
+  "M1_by_entry": {
+    "6A0B": 5,
+    "6A0D": 4
+  },
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "all_physical_RAM_preserved": true,
+  "exact_port_write_checked": true,
+  "implicit_fallthrough_executed": true,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "forced_ModelOffset": 143,
+  "snapshot_frame_entry": 2,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "copy_source": 25807,
+  "copy_bytes": 652,
+  "copy_end_exclusive": 41384,
+  "source_packet_and_all_copy_bytes_compared": true,
+  "all_eight_banks_outside_copy_and_stack_unchanged": true,
+  "original_pointer_table_unchanged": true,
+  "copy_returned_with_original_bank": true,
+  "snapshot_TargetIdentity": 254,
+  "ClassCode_values_after_copy": [
+    47,
+    153,
+    124,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "object_pass_original_instructions_checked": 280,
+  "pointer_reads": [
+    {
+      "pc": 58886,
+      "record": 41216,
+      "address": 59067,
+      "value": 0
+    },
+    {
+      "pc": 58888,
+      "record": 41216,
+      "address": 59068,
+      "value": 0
+    },
+    {
+      "pc": 58886,
+      "record": 41344,
+      "address": 59221,
+      "value": 112
+    },
+    {
+      "pc": 58888,
+      "record": 41344,
+      "address": 59222,
+      "value": 0
+    }
+  ],
+  "glyph_reads": [
+    {
+      "pc": 58902,
+      "record": 41216,
+      "address": 30,
+      "value": 0
+    },
+    {
+      "pc": 58908,
+      "record": 41216,
+      "address": 31,
+      "value": 208
+    },
+    {
+      "pc": 58932,
+      "record": 41216,
+      "address": 32,
+      "value": 205
+    },
+    {
+      "pc": 58938,
+      "record": 41216,
+      "address": 33,
+      "value": 116
+    },
+    {
+      "pc": 58962,
+      "record": 41216,
+      "address": 34,
+      "value": 0
+    },
+    {
+      "pc": 58968,
+      "record": 41216,
+      "address": 35,
+      "value": 24
+    },
+    {
+      "pc": 58902,
+      "record": 41344,
+      "address": 112,
+      "value": 225
+    },
+    {
+      "pc": 58908,
+      "record": 41344,
+      "address": 113,
+      "value": 241
+    },
+    {
+      "pc": 58932,
+      "record": 41344,
+      "address": 114,
+      "value": 237
+    },
+    {
+      "pc": 58938,
+      "record": 41344,
+      "address": 115,
+      "value": 69
+    },
+    {
+      "pc": 58962,
+      "record": 41344,
+      "address": 116,
+      "value": 42
+    },
+    {
+      "pc": 58968,
+      "record": 41344,
+      "address": 117,
+      "value": 93
+    }
+  ],
+  "final_record": 42816,
+  "object_pass_instructions": 1045,
+  "selected_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "same_eight_bank_memory_used": true,
+  "record_coordinates_or_class_not_replaced_after_copy": true,
+  "object_pass_entry_and_bank_selection_prepared": true,
+  "full_DrawRadar_background_executed": false,
+  "next_game_frame_executed": false,
+  "natural_odd_ModelOffset_proved": false,
+  "TRDOS_substituted": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -7,6 +7,130 @@
   "calls_stubbed": false,
   "operator_frame_checked": true,
   "original_expression_top_restored": true,
+  "source_script_sha256": "28197f93c5ac3de678a690888b849793cbe26526e61c5456979da55a886209af",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "register_indirect_targets": [
+    {
+      "pc": 49358,
+      "targets": [
+        50760,
+        50781,
+        50804,
+        50837,
+        50891
+      ],
+      "executions": 4312
+    },
+    {
+      "pc": 50769,
+      "targets": [
+        50133,
+        50143,
+        50312,
+        50321,
+        50332,
+        50342,
+        50353,
+        50364,
+        50374,
+        50381,
+        50388
+      ],
+      "executions": 616
+    },
+    {
+      "pc": 50792,
+      "targets": [
+        50133,
+        50143,
+        50312,
+        50321,
+        50332,
+        50342,
+        50353,
+        50364,
+        50374,
+        50381,
+        50388
+      ],
+      "executions": 616
+    },
+    {
+      "pc": 50815,
+      "targets": [
+        50133,
+        50143,
+        50312,
+        50321,
+        50332,
+        50342,
+        50353,
+        50364,
+        50374,
+        50381,
+        50388
+      ],
+      "executions": 616
+    },
+    {
+      "pc": 50852,
+      "targets": [
+        50133,
+        50143,
+        50312,
+        50321,
+        50332,
+        50342,
+        50353,
+        50364,
+        50374,
+        50381,
+        50388
+      ],
+      "executions": 1232
+    },
+    {
+      "pc": 50906,
+      "targets": [
+        50133,
+        50143,
+        50312,
+        50321,
+        50332,
+        50342,
+        50353,
+        50364,
+        50374,
+        50381,
+        50388
+      ],
+      "executions": 1232
+    },
+    {
+      "pc": 51170,
+      "targets": [
+        49955,
+        50754,
+        50775,
+        50798,
+        50821,
+        50870,
+        50876,
+        50916
+      ],
+      "executions": 8624
+    },
+    {
+      "pc": 51272,
+      "targets": [],
+      "executions": 0
+    }
+  ],
+  "every_executed_JP_HL_observed": true,
+  "AssignValue_target_equals_selected_Invoke": true,
+  "scalar_and_indexed_Invoke_target_equals_selected_Operator": true,
+  "secondary_list_entered_in_checked_profiles": false,
+  "all_possible_expression_sources_and_stack_aliases_exhausted": false,
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false

@@ -1,0 +1,268 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 50957,
+  "absolute_store_writers": [
+    {
+      "region": "Text",
+      "address": 49585,
+      "operation": "LD (#984A),A",
+      "hex": "324a98",
+      "slot": 5,
+      "offset": 433
+    }
+  ],
+  "original_script_selection": {
+    "start": 51855,
+    "length_including_NUL": 1161,
+    "sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+    "uppercase_R_bytes": 0,
+    "plus_K_occurrences": 2,
+    "minus_K_occurrences": 3,
+    "unary_R_table_entry": {
+      "address": 51812,
+      "symbol": 82,
+      "handler": 49575
+    },
+    "fixed_initial_IX_instruction_physically_checked": true,
+    "modified_runtime_script_or_other_entrypoints_exhausted": false,
+    "entire_handler_range": [
+      49575,
+      49589
+    ],
+    "literal_instruction_references": [
+      {
+        "region": "Text",
+        "address": 49581,
+        "operation": "JR NZ,#C1B1",
+        "hex": "2002",
+        "slot": 5,
+        "offset": 429
+      },
+      {
+        "region": "Action",
+        "address": 49842,
+        "operation": "JP M,#C1AE",
+        "hex": "faaec1",
+        "slot": 17,
+        "offset": 25266
+      },
+      {
+        "region": "ThreeD",
+        "address": 49842,
+        "operation": "JP M,#C1AE",
+        "hex": "faaec1",
+        "slot": 19,
+        "offset": 690
+      }
+    ],
+    "external_direct_LANG_references": 0,
+    "preceding_instruction_RET_physically_checked": true,
+    "LANG_word_occurrences": [
+      {
+        "offset": 2140,
+        "value": 49585,
+        "role": "overlapping_CPIR_POP_BC_opcodes"
+      },
+      {
+        "offset": 2152,
+        "value": 49585,
+        "role": "overlapping_CPIR_POP_BC_opcodes"
+      },
+      {
+        "offset": 2661,
+        "value": 49575,
+        "role": "unary_R_handler"
+      }
+    ],
+    "bank0_action_and_ThreeD_address_overlaps_are_not_LANG_entrypoints": true
+  },
+  "bank4_component_writers": [
+    {
+      "region": "D3D",
+      "writer": 57606,
+      "target": 57672,
+      "size": 1,
+      "writer_slot": 6,
+      "writer_offset": 8454,
+      "target_slot": 6,
+      "target_offset": 8520,
+      "target_instruction": 57671,
+      "target_operation": "ADD A,#00",
+      "path": "Source/D3D/DrawPreviewPrices.asm",
+      "target_path": "Source/D3D/SetupPreviewModel.asm",
+      "target_region": "D3D",
+      "writer_bank": 4,
+      "target_bank": 4
+    },
+    {
+      "region": "D3D",
+      "writer": 57617,
+      "target": 57672,
+      "size": 1,
+      "writer_slot": 6,
+      "writer_offset": 8465,
+      "target_slot": 6,
+      "target_offset": 8520,
+      "target_instruction": 57671,
+      "target_operation": "ADD A,#00",
+      "path": "Source/D3D/DrawPreviewPrices.asm",
+      "target_path": "Source/D3D/SetupPreviewModel.asm",
+      "target_region": "D3D",
+      "writer_bank": 4,
+      "target_bank": 4
+    },
+    {
+      "region": "Station",
+      "writer": 26553,
+      "target": 57670,
+      "target_instruction": 57669,
+      "size": 1,
+      "target_operation": "LD A,#00",
+      "path": "Source/Station/ShipModelChoice.asm",
+      "target_region": "D3D",
+      "target_bank": 4,
+      "target_slot": 6,
+      "writer_bank": 5,
+      "writer_slot": 4,
+      "writer_offset": 2661,
+      "target_offset": 8518,
+      "target_path": "Source/D3D/SetupPreviewModel.asm"
+    },
+    {
+      "region": "Station",
+      "writer": 31188,
+      "target": 57670,
+      "target_instruction": 57669,
+      "size": 1,
+      "target_operation": "LD A,#00",
+      "path": "Source/Station/ConfirmShipModelTrade.asm",
+      "target_region": "D3D",
+      "target_bank": 4,
+      "target_slot": 6,
+      "writer_bank": 5,
+      "writer_slot": 4,
+      "writer_offset": 7296,
+      "target_offset": 8518,
+      "target_path": "Source/D3D/SetupPreviewModel.asm"
+    },
+    {
+      "region": "Station",
+      "writer": 31275,
+      "target": 57670,
+      "target_instruction": 57669,
+      "size": 1,
+      "target_operation": "LD A,#00",
+      "path": "Source/Station/SelectSaleMode.asm",
+      "target_region": "D3D",
+      "target_bank": 4,
+      "target_slot": 6,
+      "writer_bank": 5,
+      "writer_slot": 4,
+      "writer_offset": 7383,
+      "target_offset": 8518,
+      "target_path": "Source/D3D/SetupPreviewModel.asm"
+    },
+    {
+      "region": "Station",
+      "writer": 31339,
+      "target": 57670,
+      "target_instruction": 57669,
+      "size": 1,
+      "target_operation": "LD A,#00",
+      "path": "Source/Station/SelectPurchaseMode.asm",
+      "target_region": "D3D",
+      "target_bank": 4,
+      "target_slot": 6,
+      "writer_bank": 5,
+      "writer_slot": 4,
+      "writer_offset": 7447,
+      "target_offset": 8518,
+      "target_path": "Source/D3D/SetupPreviewModel.asm"
+    }
+  ],
+  "original_market_skimmer_bases": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "stock_geometry_hover": {
+    "saved_height": 10,
+    "pixel_inset": 27,
+    "original_item_flags": 1,
+    "stock_flags_block_resize": false,
+    "resize_gate_CPU_cases": 256,
+    "complete_resize_loop_executed": false,
+    "original_clamp_CPU_cases": 256,
+    "returned_pixel_extents": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "successful_rows_upper_bound": 5,
+    "late_failure_returns_extent": true,
+    "market_index_upper_bound": 51,
+    "speed_alias_codes_excluded": true,
+    "active_geometry_equals_saved_height_required": true,
+    "complete_hover_or_IRQ_timing_executed": false
+  },
+  "initial_values": [
+    {
+      "slot": 4,
+      "file_offset": 14410,
+      "value": 255
+    },
+    {
+      "slot": 11,
+      "file_offset": 15,
+      "value": 255
+    },
+    {
+      "slot": 12,
+      "file_offset": 15,
+      "value": 255
+    },
+    {
+      "slot": 13,
+      "file_offset": 15,
+      "value": 255
+    },
+    {
+      "slot": 14,
+      "file_offset": 15,
+      "value": 255
+    },
+    {
+      "slot": 15,
+      "file_offset": 15,
+      "value": 0
+    },
+    {
+      "slot": 16,
+      "file_offset": 15,
+      "value": 255
+    }
+  ],
+  "word_store_overlaps_checked": true,
+  "computed_indirect_and_block_writers_exhausted": false,
+  "native_origin_of_out_of_range_indices_proved": false,
+  "CPU_executed": true,
+  "assembly_executed": false
+}

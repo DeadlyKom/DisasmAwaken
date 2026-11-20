@@ -1,6 +1,9 @@
-"""Пиксели и физические записи DDF0, режимы AND/OR/XOR, настоящий временный SP=32."""
+"""Пиксели и физические записи DDF0, режимы AND/OR/XOR, настоящий временный SP=32.
+
+Условное наложение очереди: ../../../Docs/ActionRenderQueueInsert.md#условные-пиксельные-обращения-к-пропускаемым-байтам
+"""
 from collections import Counter
-import json,random
+import argparse,json,random
 from ClassifyControlsTextDisplay import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
 from CheckMusic import Simulator,get_registers,PC,SP
@@ -72,6 +75,92 @@ def raster(first,second,opcode,branch,table,memory,packed_entry=False):
     patch=(0xDE72,0xDE7C) if steep and direction<0 else (0xDED6,0xDEE0) if steep else (0xDE3F,0xDE42) if direction<0 else (0xDEA3,0xDEA6)
     return dict(writes=writes,degenerate=False,hl=address,bc=mask,de=major*256+minor,patch=patch,steep=steep,direction=direction,
         af=(accumulator,pixel_flags),alt_af=(error,error_flags),refresh_m1=m1)
+
+
+def check_queue_byte_aliases():
+    """Однопиксельные линии расширенного профиля поверх байтов 01/02 узлов очереди."""
+    from hashlib import sha256
+    flat=flat_action()
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    code=[row for region in flow if region['name']=='Action' for row in region['instructions']
+          if 0xDDF0<=row['address']<0xDEF0]
+    for row in code:
+        raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+        assert disk[offset:offset+len(raw)]==raw==bytes(flat[row['address']:row['address']+len(raw)])
+    banks=[bytearray([0xA0+i]*0x4000) for i in range(8)]
+    banks[5],banks[2],banks[0]=bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
+    targets=[0x8F00+14*node+field for node in range(18) for field in (1,2)]
+    watched=set(targets)
+    class QueueAliasMemory(RecordedBanks):
+        def __getitem__(self,address):
+            if getattr(self,'recording',False) and isinstance(address,int) and address in watched:
+                self.read_events.append((self.instruction_pc,address))
+            return super().__getitem__(address)
+    memory=QueueAliasMemory(banks=[bytearray(bank) for bank in banks],out7ffd=16)
+    cpu=Simulator(memory)
+    counts=Counter();changed=0;witnesses=[];read_sites=set()
+    for target in targets:
+        for phase in range(8):
+            for old in (0,0x55,255):
+                for opcode,branch,table_offset,name in MODES:
+                    memory.recording=False
+                    for page in range(8):memory.banks[page][:]=banks[page]
+                    memory[target]=old
+                    y=(target-0x8000)//32;x=((target-0x8000)%32)*8+phase
+                    assert 120<=y<=127
+                    # На последнем пикселе строки выбирается сосед слева, конечный пиксель исключён.
+                    first=(x,y);second=(x+1 if x<255 else x-1,y)
+                    for address,point in ((0x8D2A,first),(0x8D2C,second)):
+                        memory[address],memory[address+1]=point
+                    memory[0x8D4E],memory[0x8D4F],memory[0xDE0F]=opcode,branch,table_offset
+                    memory[0xBFFE],memory[0xBFFF]=255,63
+                    initial=get_registers({'PC':0xDDF0,'SP':0xBFFE,'AF':0xA55A,
+                        'HL':0x1357,'DE':0x2468,'BC':0x369C,'IX':0xA100,'IY':0xA140,
+                        '^HL':0x1234,'^DE':0x5678,'^BC':0x9ABC,'^AF':0xDEF0},None,False)
+                    initial[15]=counts.total()&255
+                    expected=[bytearray(bank) for bank in memory.banks]
+                    result=raster(first,second,opcode,branch,flat[0xE000+table_offset:0xE008+table_offset],expected[2])
+                    writes=list(result['writes'])
+                    for address,value in ((0xDEED,0xFE),(0xDEEE,0xBF),
+                        (result['patch'][0],opcode),(result['patch'][1],branch)):
+                        expected[0][address-0xC000]=value;writes.append((0,address-0xC000,value))
+                    # Независимый результат ровно одного пикселя по адресу исследуемого поля.
+                    bit=128>>phase
+                    value=old&(~bit&255) if name=='and' else old|bit if name=='or' else old^bit
+                    assert expected[2][target-0x8000]==value
+                    cpu.registers[:]=initial;memory.writes=[];memory.read_events=[];memory.recording=True
+                    for _ in range(512):
+                        if cpu.registers[PC]==0x3FFF:break
+                        memory.instruction_pc=cpu.registers[PC]
+                        cpu.run()
+                    else:raise AssertionError(('Нет возврата',target,phase,name))
+                    memory.recording=False
+                    assert memory.banks==expected and Counter(memory.writes)==Counter(writes)
+                    assert memory[target]==value
+                    assert any(page==2 and offset==target-0x8000 for page,offset,_ in memory.writes)
+                    assert any(address==target for _,address in memory.read_events)
+                    read_sites.update(pc for pc,address in memory.read_events if address==target)
+                    assert cpu.registers[SP]==0xC000 and cpu.registers[8:12]==initial[8:12]
+                    changed+=value!=old;counts[name]+=1
+        witnesses.append(dict(address=target,node=(target-0x8F00)//14,field=(target-0x8F00)%14,
+                              First=y,byte_column=(target-0x8000)%32))
+    report=dict(passed=True,cases=counts.total(),cases_by_mode=dict(counts),changed_target_cases=changed,
+        original_disk_sha256=manifest['sha256'],original_raster_instructions_checked=len(code),
+        target_fields=witnesses,all_36_skipped_node_bytes_written=True,all_eight_pixel_phases=True,
+        all_target_reads_observed_only_during_CPU=True,target_read_instruction_sites=sorted(read_sites),
+        full_eight_bank_RAM_and_write_multiplicity_compared=True,independent_single_pixel_value_checked=True,
+        extended_First_rows=[120,121,122,123,124,125,126,127],
+        normal_0_to_95_profile_claimed=False,full_game_path_to_prepared_endpoints_proved=False,
+        node_header_or_link_preservation_claimed=False,IRQ_executed=False,
+        assembly_executed=False,native_execution=False)
+    (reports/'ActionLineQueueSkippedByteAliasesVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Условные пиксельные писатели 36 байтов очереди:',counts.total(),'профилей, изменено',changed,flush=True)
 
 
 def main():
@@ -157,4 +246,8 @@ def main():
     (ROOT/'Tools/Disasm/Reports/ActionLineRasterVerification.json').write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'));print(json.dumps(report,indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--queue-byte-aliases',action='store_true')
+    args=parser.parse_args()
+    check_queue_byte_aliases() if args.queue_byte_aliases else main()

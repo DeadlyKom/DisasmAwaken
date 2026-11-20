@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "forced_ModelOffset": 143,
+  "snapshot_frame_entry": 2,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "copy_source": 25807,
+  "copy_bytes": 652,
+  "copy_end_exclusive": 41384,
+  "source_packet_and_all_copy_bytes_compared": true,
+  "all_eight_banks_outside_copy_and_stack_unchanged": true,
+  "original_pointer_table_unchanged": true,
+  "copy_returned_with_original_bank": true,
+  "snapshot_TargetIdentity": 254,
+  "ClassCode_values_after_copy": [
+    47,
+    153,
+    124,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "object_pass_original_instructions_checked": 280,
+  "pointer_reads": [
+    {
+      "pc": 58886,
+      "record": 41216,
+      "address": 59067,
+      "value": 0
+    },
+    {
+      "pc": 58888,
+      "record": 41216,
+      "address": 59068,
+      "value": 0
+    },
+    {
+      "pc": 58886,
+      "record": 41344,
+      "address": 59221,
+      "value": 112
+    },
+    {
+      "pc": 58888,
+      "record": 41344,
+      "address": 59222,
+      "value": 0
+    }
+  ],
+  "glyph_reads": [
+    {
+      "pc": 58902,
+      "record": 41216,
+      "address": 30,
+      "value": 0
+    },
+    {
+      "pc": 58908,
+      "record": 41216,
+      "address": 31,
+      "value": 208
+    },
+    {
+      "pc": 58932,
+      "record": 41216,
+      "address": 32,
+      "value": 205
+    },
+    {
+      "pc": 58938,
+      "record": 41216,
+      "address": 33,
+      "value": 116
+    },
+    {
+      "pc": 58962,
+      "record": 41216,
+      "address": 34,
+      "value": 0
+    },
+    {
+      "pc": 58968,
+      "record": 41216,
+      "address": 35,
+      "value": 24
+    },
+    {
+      "pc": 58902,
+      "record": 41344,
+      "address": 112,
+      "value": 225
+    },
+    {
+      "pc": 58908,
+      "record": 41344,
+      "address": 113,
+      "value": 241
+    },
+    {
+      "pc": 58932,
+      "record": 41344,
+      "address": 114,
+      "value": 237
+    },
+    {
+      "pc": 58938,
+      "record": 41344,
+      "address": 115,
+      "value": 69
+    },
+    {
+      "pc": 58962,
+      "record": 41344,
+      "address": 116,
+      "value": 42
+    },
+    {
+      "pc": 58968,
+      "record": 41344,
+      "address": 117,
+      "value": 93
+    }
+  ],
+  "final_record": 42816,
+  "object_pass_instructions": 1045,
+  "selected_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "same_eight_bank_memory_used": true,
+  "record_coordinates_or_class_not_replaced_after_copy": true,
+  "object_pass_entry_and_bank_selection_prepared": true,
+  "full_DrawRadar_background_executed": false,
+  "next_game_frame_executed": false,
+  "natural_odd_ModelOffset_proved": false,
+  "TRDOS_substituted": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "LinkFlags_reader_after_full_copy": {
+    "copy_input_L": 143,
+    "record_ModelOffset_not_patched_to_prepare_call": true,
+    "copy_write": {
+      "pc": 43790,
+      "address": 41228,
+      "value": 40,
+      "source_address": 26303,
+      "page_at_write": 20
+    },
+    "copy_writer_bank": 2,
+    "copy_source_bank": 5,
+    "target_LinkFlags_bank": 2,
+    "reader_entry": 63321,
+    "reader_code_bank": 0,
+    "reader_loaded_LinkFlags": 40,
+    "ClassCode": 47,
+    "executed_PC_path": [
+      63321,
+      63324,
+      63325,
+      63328,
+      63330,
+      63333,
+      63336
+    ],
+    "stop_PC": 63338,
+    "final_AF": 12034,
+    "whole_RAM_unchanged_by_reader_prefix": true,
+    "same_eight_bank_memory_used": true,
+    "record_fields_not_replaced_after_copy": true,
+    "reader_entry_and_IX_prepared": true,
+    "full_UpdateObjects_parent_or_state_handler_executed": false
+  },
+  "model_reader_to_copy": {
+    "preparation": {
+      "variable": 39822,
+      "previous": 0,
+      "prepared": 143,
+      "input_HL": 23063
+    },
+    "caller_path": [
+      54729,
+      54732,
+      54733
+    ],
+    "copier_input": {
+      "L": 143,
+      "H": 90,
+      "SP": 24572,
+      "return_word": 54736
+    },
+    "actual_return_PC": 54736,
+    "actual_return_SP": 24574,
+    "caller_disk_slot": 17,
+    "caller_disk_offset": 30153,
+    "caller_original_hex": "3a8e9b6fcde2aa",
+    "caller_bank_before_and_after": 0,
+    "caller_return_continuation_not_executed": true,
+    "variable_origin_in_native_game_not_proved": true
+  }
+}

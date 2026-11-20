@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "Tools/Disasm/Research/vendor/skoolkit-10.1"))
 from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers, A, F, B, C, H, L, SP
-from skoolkit.simutils import D, E, PC
+from skoolkit.simutils import D, E, PC, I, R, IFF, IM
 from CheckTextStream import reference as stream_reference
 from CheckJustifiedText import reference as justify_reference
+from PackedRefreshTrace import PackedRefreshTrace
 
 
 def main():
@@ -25,6 +26,26 @@ def main():
                              "IX": 0x2468, "IY": 0x5C3A, "^HL": 0x369C,
                              "^DE": 0x47AD, "^BC": 0x58BE, "^AF": 0x69CF}, None, False)
     cases = 0
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text(encoding='utf-8'))
+    rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xA380<=row['address']<0xA3A1]
+    trace=PackedRefreshTrace(rows,0);refresh_seeds={0xA380:set(),0xA390:set()};refresh_cases=total_m1=0
+
+    def run_search(start,index,scanned,flags,low):
+        nonlocal refresh_cases,total_m1
+        r=simulator.registers;r[PC]=start;r[I]=low;r[R]=index^flags^low;r[IFF]=flags&1;r[IM]=index%3
+        system=(r[I],r[IFF],r[IM]);trace.initial_r=r[R];refresh_seeds[start].add(r[R])
+        trace.m1=trace.steps=0;trace.prefix_counts.clear()
+        # Проверка единственного изменяемого операнда, CR записывается исходной обёрткой.
+        trace.instructions[0xA396]=bytes([0x3E,13 if start==0xA380 else 10])
+        delimiters=index+1
+        cost=9+2*delimiters+2*scanned+(8 if start==0xA380 else 0)
+        for _ in range(scanned+2*delimiters+18):
+            if r[PC]==0x3FFF:break
+            trace.before(memory,r[PC],r[R]);simulator.run();trace.after(r[R])
+        else:raise AssertionError(('search_instruction_limit',start,index,scanned))
+        trace.finish(r[R]);assert trace.m1==cost,(start,index,scanned,trace.m1,cost)
+        assert (r[I],r[IFF],r[IM])==system
+        refresh_cases+=1;total_m1+=trace.m1
 
     def execute(start, index, flags, low):
         nonlocal cases
@@ -39,7 +60,7 @@ def main():
         memory[0x7FFE:0x8000] = [0xFF, 0x3F]
         simulator.registers[:] = initial
         simulator.registers[A], simulator.registers[F], simulator.registers[C] = index, flags, low
-        simulator.run(start=start, stop=0x3FFF)
+        run_search(start,index,positions[index]-0x2000,flags,low)
         if (simulator.registers[H]*256+simulator.registers[L], simulator.registers[A],
                 simulator.registers[F], simulator.registers[SP], memory[0xA397]) != (
                 positions[index], 10, 0x42 | (flags & 1), 0x8000, 10):
@@ -66,16 +87,19 @@ def main():
     # Проверка исчерпания CPIR без найденного ограничителя в отдельной памяти.
     exhausted = 0
     for start in (0xA390, 0xA380):
+      for index in (0,1):
         for carry in (0, 1):
             memory[:] = [0]*65536
             memory[0xA380:0xA3A1] = source[0x4380:0x43A1]
             memory[0x7FFE:0x8000] = [0xFF, 0x3F]
             simulator.registers[:] = initial
-            simulator.registers[A], simulator.registers[F], simulator.registers[C] = 0, carry, 0
+            simulator.registers[A], simulator.registers[F], simulator.registers[C] = index, carry, 0
             simulator.registers[H], simulator.registers[L] = 0xA3, 0x98
-            simulator.run(start=start, stop=0x3FFF)
+            # После исчерпанного FF00 второй CPIR начинает с BC=0 и находит байт в прежнем пропуске.
+            scanned=0xFF00+(0 if index==0 else (244 if start==0xA390 else 235))
+            run_search(start,index,scanned,carry,0)
             if (simulator.registers[H]*256+simulator.registers[L], simulator.registers[A], simulator.registers[F]) != (
-                    0xA298, 10, 0x42 | carry):
+                    0xA298 if index==0 else (0xA38C if start==0xA390 else 0xA383), 10, 0x42 | carry):
                 raise ValueError("Не подтверждено исходное отсутствие проверки успеха CPIR")
             exhausted += 1
     # Проверка трёх реальных обёрток выбора записи с последующим текстовым проходом.
@@ -144,13 +168,20 @@ def main():
         assert registers[H]*256+registers[L] == title_starts[index]+(2 if index == 43 else 1)
         assert memory[0x4000:0x5B00] == bitmap
         subscriber_indices.append(index)
+    assert all(len(values)==256 for values in refresh_seeds.values())
     report = dict(method="original_text_separator_search_against_separator_positions", passed=True,
                   cases=cases, exhausted_search_cases=exhausted, source_sha256=hashlib.sha256(source).hexdigest(),
                   index_255_skips_256_separators=True, search_success_flag_not_propagated=True,
+                  search_refresh_cases=refresh_cases,search_full_m1_total=total_m1,
+                  independent_m1_formula='9+2*(index+1)+2*scanned+(8 if CR else 0)',
+                  every_search_instruction_and_R_step_checked=True,all_initial_R_values_per_search_entry=True,
+                  I_IM_IFF_preserved_for_searches=True,exhausted_then_BC_zero_continuation_cases=4,
+                  full_16_bit_scan_domain_exhausted=False,
                   selection_and_print_wrapper_cases=wrappers,
                   prepared_settings_indices_into_subscriber_text=subscriber_indices,
                   subscriber_text_drawn_by_prepared_indices=False,
-                  irq_enabled=False, native_execution_verified=False, assembly_executed=False)
+                  irq_executed=False, searches_use_both_IFF_values=True,
+                  native_execution_verified=False, assembly_executed=False)
     (ROOT / "Tools/Disasm/Reports/TextSelectionVerification.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

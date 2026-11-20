@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "cases": 256,
+  "all_initial_R_values": true,
+  "own_M1": 6,
+  "real_IM2_acknowledgements": 256,
+  "irq_only_at_caption_HALT": true,
+  "music_disabled": true,
+  "every_instruction_opcode_prefix_and_R_checked": true,
+  "mutable_immediate_operands_checked_per_instruction": false,
+  "IRQ_acknowledgement_adds_one_M1": true,
+  "HALT_repeated_fetches_counted": true,
+  "full_M1_range": [
+    32741,
+    59412
+  ],
+  "HALT_fetch_count_range": [
+    15819,
+    15819
+  ],
+  "independent_text_tail_registers_and_bitmap": true,
+  "caption_bitmap_independently_proved": false,
+  "all_final_registers_proved": false,
+  "alternate_AF_not_independently_predicted": true,
+  "alternate_general_and_index_registers_preserved": true,
+  "R_bit7_preserved": true,
+  "arbitrary_interrupt_timing_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

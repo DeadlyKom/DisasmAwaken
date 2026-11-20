@@ -20,9 +20,11 @@ for address,helper in ((0x6AE9,'UpdateEnvironmentHover'),(0x7599,'UpdateGameSett
    'сохранённый номер строки, список рисования, указатель и окно подготовлены'],
   ['выполнен ровно хвостовой JP в '+helper+', самостоятельного кадра CALL нет',
    'HL, DE, BC, AF, альтернативные и индексные регистры, подсветка и указатель соответствуют его договору',
-   'собственный код не меняет I, IFF и IM, SP обычного возврата входному+2'],
-  ['только регистры и память, перечисленные договором '+helper],
-  ['72 профиля прямого помощника и JP-обёртки дали одинаковые регистры, восемь банков памяти и записи портов'])
+   'собственный код не меняет I, IFF и IM, SP обычного возврата входному+2',
+   'собственный JP сохраняет bit7 R и увеличивает младшие 7 бит на один M1 по модулю 128, затем R изменяется по договору помощника'],
+  ['R, остальные регистры и память, перечисленные договором '+helper],
+  ['512 парных сценариев двух обёрток подтвердили одинаковые регистры, кроме R и T, восемь банков RAM, страницы и записи портов',
+   'по сравнению с прямым помощником конечный R отличается на один M1, T на 10 тактов, IRQ и NMI при этой проверке не доставлялись'])
 for address,kind,last,values,records,top,hover,renderer,conditional in (
  (0x6AEC,'среды',12,'SettingsText.Interface','InterfaceChoices.MouseOption','EnvironmentPanelState.TopRow','PanelHoverState.EnvironmentRow','DrawEnvironmentPanel','TryDrawEnvironmentPanel'),
  (0x759C,'игры',26,'SettingsText.Controls','ControlOptions.MouseOption','GameSettingsPanelState.TopRow','PanelHoverState.GameSettingsRow','DrawGameSettings','TryDrawGameSettings')):

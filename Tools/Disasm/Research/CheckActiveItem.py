@@ -4,6 +4,7 @@ from pathlib import Path
 from itertools import product
 import hashlib
 import json
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -199,5 +200,194 @@ def main():
     print(json.dumps({k: v for k, v in report.items() if k != "original_visited"}, ensure_ascii=False, indent=2))
 
 
+def inspect_dispatch_activation_keys(source, flow, disk, entry):
+    """Прямые установщики callback, доступные из исходных входов EventHandler+3."""
+    symbols = json.loads((ROOT/'Tools/Disasm/Reports/Symbols.json').read_bytes())
+    station = next(region['instructions'] for region in flow if region['name'] == 'Station')
+    operations = {row['address']:row for row in station}
+    target = symbols['Station.ActivateInterfaceCallback.Entry']
+    calls = {row['address'] for row in station if row['operation'] == f'CALL #{target:04X}'}
+    assert len(calls) == 23
+    rows = []
+    for key in range(46):
+        offset = 0xF0FD-0x6000+16*key
+        wrapper = int.from_bytes(source[offset+6:offset+8],'little')
+        pc = wrapper+3
+        visited = set()
+        chain = []
+        while pc in operations and pc not in visited:
+            visited.add(pc)
+            row = operations[pc]
+            raw = bytes.fromhex(row['hex'])
+            physical = entry['offset']+row['offset']
+            assert disk[physical:physical+len(raw)] == raw
+            op = row['operation']
+            chain.append(dict(pc=pc,operation=op))
+            if pc in calls:
+                # До общего установщика разрешены только переходы и выбор HL, DE не меняется.
+                assert all(item['operation'].startswith(('JP #','LD HL,#')) for item in chain[:-1])
+                rows.append(dict(key=key,flags=source[offset+4],event_wrapper=wrapper,
+                                 action_entry=wrapper+3,call_site=pc,path=chain))
+                break
+            if op.startswith('JP #'):
+                pc = int(op[4:],16)
+            elif op.startswith(('RET','JR ','JP ')):
+                break
+            else:
+                pc += len(raw)
+    assert {row['call_site'] for row in rows} == calls and len(rows) == 23
+    assert not ({row['key'] for row in rows}&{10,40,43,44})
+    # Поиск всех непосредственных записей, перекрывающих любой байт активного индекса.
+    writers = []
+    for region in flow:
+        for row in region['instructions']:
+            store = re.fullmatch(r'LD \(#([0-9A-F]{4})\),(A|HL|DE|BC|IX|IY|SP)',row['operation'])
+            if not store:
+                continue
+            address = int(store[1],16)
+            size = 1 if store[2] == 'A' else 2
+            if address < 0x9E80 and 0x9E7E < address+size:
+                assert region['name'] == 'Station' and row['slot'] == entry['slot']
+                raw = bytes.fromhex(row['hex'])
+                physical = entry['offset']+row['offset']
+                assert disk[physical:physical+len(raw)] == raw
+                writers.append(dict(region=region['name'],pc=row['address'],operation=row['operation'],
+                                    target=address,size=size,hex=raw.hex()))
+    assert [(row['pc'],row['operation']) for row in writers] == [(0xCC97,'LD (#9E7E),DE')]
+    modified = json.loads((ROOT/'Tools/Disasm/Reports/ModifiedCode.json').read_bytes())
+    indexed = [row for row in modified if row.get('target_region') == 'Station'
+               and row['target'] < 0x9E80 and 0x9E7E < row['target']+row['size']]
+    assert [(row['region'],row['writer'],row['target'],row['size']) for row in indexed] == [
+        ('Station',0xCC97,0x9E7E,2)]
+    return dict(direct_calls=len(calls),dispatcher_routes=rows,DE_preserved_before_each_direct_call=True,
+                popup_group_keys=[10,40,43,44],popup_keys_among_these_routes=False,
+                active_index_direct_writers=writers,registered_regions_checked=len(flow),
+                active_index_modified_code_registry_matches=True,
+                indirect_or_block_writes_checked=False,
+                indirect_entries_or_writers_excluded=False,all_activation_paths_proved=False)
+
+
+def inspect_removed_active():
+    """Удаление активной записи и префикс закрытия, достижимость фикстуры не предполагается."""
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    entry = next(e for e in manifest['entries'] if e['slot'] == 4)
+    source = (ROOT/(entry['path']+'.sectors.bin')).read_bytes()
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert hashlib.sha256(disk).hexdigest() == '55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    assert source == disk[entry['offset']:entry['offset']+len(source)]
+    memory = [0]*65536
+    memory[0x6000:] = source
+    memory[0x6322:0x7F8C] = source[0x5CE:0x2238]
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    activation_routes = inspect_dispatch_activation_keys(source,flow,disk,entry)
+    for region in flow:
+        if region['name'] == 'StationBoot':
+            for row in region['instructions']:
+                if 0x4257 <= row['address'] < 0x4278:
+                    raw = bytes.fromhex(row['hex'])
+                    assert source[row['offset']:row['offset']+len(raw)] == raw
+                    memory[row['address']:row['address']+len(raw)] = raw
+    cpu = Simulator(memory)
+    cpu.run(start=0x4257,stop=0x4278)
+    def word(address):
+        return memory[address]+256*memory[address+1]
+    handlers = [word(0xF109+16*key) for key in range(46)]
+    assert len(set(handlers)) == 46
+    assert all(word(handler+1) == key for key,handler in enumerate(handlers))
+    def invoke(pc, stop, hl, de):
+        memory[0x7FFE:0x8000] = [0xFF,0x3F]
+        cpu.registers[:] = get_registers({'PC':pc,'SP':0x7FFE,'HL':hl,'DE':de,'IY':0x5C3A},None,False)
+        for _ in range(10000):
+            if cpu.registers[PC] == stop:
+                return
+            cpu.run()
+        raise AssertionError(('Нет ожидаемой остановки',pc,stop,cpu.registers[PC]))
+    rows = []
+    for key,handler in enumerate(handlers):
+        candidate_key = (key+1)%46
+        candidate = handlers[candidate_key]
+        memory[0x9CA6:0x9CA8] = [0xDE,0xF3]
+        memory[0xF3DE:0xF46A] = [0]*140
+        memory[0xF3DE:0xF3E2] = [handler&255,handler>>8,1,1]
+        memory[0x9E78] = 0xFF
+        memory[0x9E7E:0x9E80] = [key,0]
+        invoke(0xC873,0x3FFF,candidate,key)
+        assert word(0xF3DE) == 0x0101
+        assert memory[0x9E78] == 0xFF and word(0x9E7E) == key
+        assert cpu.registers[SP] == 0x8000
+        # Остановка до ToggleItemFrame и сброса активности, исполняется настоящий перенос списка.
+        invoke(0x9E77,0x9E83,candidate,0x2468)
+        assert word(0xF3DE) == candidate and word(0xF3E0) == 0x0101
+        assert word(candidate+1) == candidate_key != key
+        assert memory[0x9E78] == 0xFF and word(0x9E7E) == key
+        assert cpu.registers[SP] == 0x7FFA
+        rows.append(dict(active_key=key,removed_handler=handler,appended_candidate=candidate,
+                         appended_candidate_key=candidate_key))
+    # Проверка настоящей цепочки сравнения ввода, фонового события и очистки всплывающей группы.
+    popup_rows = []
+    popup_keys = [key for key in range(46) if memory[0xF101+16*key]&0xE0 == 0x20]
+    assert popup_keys == [10,40,43,44]
+    for key in popup_keys:
+        handler = handlers[key]
+        memory[0xF3DE:0xF46A] = [0]*140
+        memory[0xF3DE:0xF3E2] = [handler&255,handler>>8,1,1]
+        memory[0x9E78] = 0xFF
+        memory[0x9E7E:0x9E80] = [key,0]
+        memory[0x9AD0] = 1
+        memory[0x9A82] = 1
+        memory[0x9CAA] = 0
+        memory[0x6307:0x6309] = [0,0]
+        memory[0x8600] = 0
+        memory[0x7FFE:0x8000] = [0xFF,0x3F]
+        cpu.registers[:] = get_registers({'PC':0x9ACE,'SP':0x7FFE,'AF':0x0200,'IY':0x5C3A},None,False)
+        visited = set()
+        for _ in range(10000):
+            pc = cpu.registers[PC]
+            if pc == 0x9A81:
+                break
+            visited.add(pc)
+            cpu.run()
+        else:
+            raise AssertionError(('Цепочка диспетчера не вернулась в Frame',key,cpu.registers[PC]))
+        assert 0x9DBA in visited and 0xC873 in visited and 0x9E77 not in visited
+        assert word(0xF3DE) == 0x0101 and memory[0x9A82] == 0
+        assert memory[0x9E78] == 0xFF and word(0x9E7E) == key
+        assert cpu.registers[SP] == 0x7FFE and memory[0x9AD0] == 2
+        # Проверка реакции следующего Frame на запрос перестроения при сохранившейся активности.
+        for _ in range(100):
+            pc = cpu.registers[PC]
+            if pc == 0x9A87:
+                break
+            visited.add(pc)
+            cpu.run()
+        else:
+            raise AssertionError(('Не достигнут HALT после отказа перестроения',key,cpu.registers[PC]))
+        assert 0x9C77 in visited and memory[0x9A82] == 0
+        assert word(0xF3DE) == 0x0101 and memory[0x9E78] == 0xFF
+        assert cpu.registers[SP] == 0x7FFE
+        popup_rows.append(dict(active_key=key,initial_flags=memory[0xF101+16*key],
+                               previous_input=1,current_input=2,first_stop=0x9A81,stop_before_HALT=0x9A87,
+                               active_key_removed=True,CloseActiveItem_reached=False,
+                               RebuildInterface_reached_but_blocked_by_active=True))
+    result = dict(passed=True,cases=len(rows),profiles=rows,
+        method='original_DropItemDraw_then_CloseActiveItem_prefix_with_original_initialized_wrappers',
+        source_sha256=hashlib.sha256(source).hexdigest(),original_disk_sha256=hashlib.sha256(disk).hexdigest(),
+        prepared_single_item_list=True,external_call_registers_prepared_separately=True,
+        active_flag_preserved_by_drop=True,active_index_preserved_by_drop=True,
+        absent_active_key_causes_candidate_append=True,close_stop_before_ToggleItemFrame=0x9E83,
+        original_dispatch_cleanup_cases=len(popup_rows),original_dispatch_cleanup_profiles=popup_rows,
+        dispatch_entry_after_MergeActionInputs=0x9ACE,original_dispatch_cleanup_no_PC_redirection=True,
+        direct_dispatch_activation_routes=activation_routes,
+        full_close_executed=False,game_reachability_proved=False,interrupt_handler_executed=False,
+        native_execution_verified=False,assembly_executed=False)
+    (ROOT/'Tools/Disasm/Reports/RemovedActiveItemInspection.json').write_text(
+        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Removed active item profiles:',len(rows))
+    return result
+
+
 if __name__ == "__main__":
-    main()
+    if '--removed-active' in sys.argv:
+        inspect_removed_active()
+    else:
+        main()

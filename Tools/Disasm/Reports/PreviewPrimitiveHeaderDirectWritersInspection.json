@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 50957,
+  "absolute_store_instructions": 2514,
+  "primitive_headers": 223,
+  "candidates": [
+    {
+      "region": "Station",
+      "writer": 25449,
+      "operation": "LD (#F382),A",
+      "hex": "3282f3",
+      "slot": 4,
+      "file_offset": 1557,
+      "target": 62338,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62338
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25452,
+      "operation": "LD (#F434),A",
+      "hex": "3234f4",
+      "slot": 4,
+      "file_offset": 1560,
+      "target": 62516,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62516
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25455,
+      "operation": "LD (#F4C4),A",
+      "hex": "32c4f4",
+      "slot": 4,
+      "file_offset": 1563,
+      "target": 62660,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62660
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25458,
+      "operation": "LD (#F0F0),A",
+      "hex": "32f0f0",
+      "slot": 4,
+      "file_offset": 1566,
+      "target": 61680,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61680
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25461,
+      "operation": "LD (#F144),A",
+      "hex": "3244f1",
+      "slot": 4,
+      "file_offset": 1569,
+      "target": 61764,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61764
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25464,
+      "operation": "LD (#F266),A",
+      "hex": "3266f2",
+      "slot": 4,
+      "file_offset": 1572,
+      "target": 62054,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62054
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25467,
+      "operation": "LD (#F31A),A",
+      "hex": "321af3",
+      "slot": 4,
+      "file_offset": 1575,
+      "target": 62234,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62234
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25475,
+      "operation": "LD (#F544),A",
+      "hex": "3244f5",
+      "slot": 4,
+      "file_offset": 1583,
+      "target": 62788,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62788
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25478,
+      "operation": "LD (#F548),A",
+      "hex": "3248f5",
+      "slot": 4,
+      "file_offset": 1586,
+      "target": 62792,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62792
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25481,
+      "operation": "LD (#F2B7),A",
+      "hex": "32b7f2",
+      "slot": 4,
+      "file_offset": 1589,
+      "target": 62135,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62135
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25484,
+      "operation": "LD (#F2BB),A",
+      "hex": "32bbf2",
+      "slot": 4,
+      "file_offset": 1592,
+      "target": 62139,
+      "size": 1,
+      "overlapping_header_addresses": [
+        62139
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25487,
+      "operation": "LD (#F1BE),A",
+      "hex": "32bef1",
+      "slot": 4,
+      "file_offset": 1595,
+      "target": 61886,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61886
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 25490,
+      "operation": "LD (#F1DB),A",
+      "hex": "32dbf1",
+      "slot": 4,
+      "file_offset": 1598,
+      "target": 61915,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61915
+      ]
+    },
+    {
+      "region": "Action",
+      "writer": 59262,
+      "operation": "LD (#F1ED),HL",
+      "hex": "22edf1",
+      "slot": 17,
+      "file_offset": 34686,
+      "target": 61933,
+      "size": 2,
+      "overlapping_header_addresses": [
+        61934
+      ],
+      "ordinary_writer_bank": 0,
+      "ordinary_target_bank": 0,
+      "source_contract": "Source/Action/PrepareLinkedRecordContext.asm",
+      "ordinary_target_role": "самомодифицируемый операнд ACTION, не заголовок D3D банка 4"
+    },
+    {
+      "region": "Action",
+      "writer": 61587,
+      "operation": "LD (#F09D),A",
+      "hex": "329df0",
+      "slot": 17,
+      "file_offset": 37011,
+      "target": 61597,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61597
+      ],
+      "ordinary_writer_bank": 0,
+      "ordinary_target_bank": 0,
+      "source_contract": "Source/Action/UpdateNearVectorPhase.asm",
+      "ordinary_target_role": "самомодифицируемый операнд ACTION, не заголовок D3D банка 4"
+    }
+  ],
+  "known_bank4_toggle_writers": 13,
+  "other_candidates": [
+    {
+      "region": "Action",
+      "writer": 59262,
+      "operation": "LD (#F1ED),HL",
+      "hex": "22edf1",
+      "slot": 17,
+      "file_offset": 34686,
+      "target": 61933,
+      "size": 2,
+      "overlapping_header_addresses": [
+        61934
+      ],
+      "ordinary_writer_bank": 0,
+      "ordinary_target_bank": 0,
+      "source_contract": "Source/Action/PrepareLinkedRecordContext.asm",
+      "ordinary_target_role": "самомодифицируемый операнд ACTION, не заголовок D3D банка 4"
+    },
+    {
+      "region": "Action",
+      "writer": 61587,
+      "operation": "LD (#F09D),A",
+      "hex": "329df0",
+      "slot": 17,
+      "file_offset": 37011,
+      "target": 61597,
+      "size": 1,
+      "overlapping_header_addresses": [
+        61597
+      ],
+      "ordinary_writer_bank": 0,
+      "ordinary_target_bank": 0,
+      "source_contract": "Source/Action/UpdateNearVectorPhase.asm",
+      "ordinary_target_role": "самомодифицируемый операнд ACTION, не заголовок D3D банка 4"
+    }
+  ],
+  "scope": "LD (nn),A/HL/BC/DE/SP/IX/IY в зарегистрированных исходных инструкциях. Совпадение виртуального адреса само по себе не доказывает банк 4.",
+  "indirect_block_stack_generated_or_modified_operand_writes_exhausted": false,
+  "modes_5_to_7_globally_unreachable_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

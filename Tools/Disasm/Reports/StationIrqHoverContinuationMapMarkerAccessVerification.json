@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 36,
+  "original_CPU_steps": 36468,
+  "physical_banks": true,
+  "original_KARTA_loaded_in_bank1": true,
+  "positive_tail_CPU_read_probes": 96,
+  "positive_tail_CPU_write_probes": 96,
+  "marker_resource_reads": 0,
+  "marker_resource_writes": 0,
+  "all_768_resource_bytes_preserved": true,
+  "original_pages": [
+    16
+  ],
+  "music_modes": [
+    0,
+    7,
+    255
+  ],
+  "blocked_values": [
+    0
+  ],
+  "pointer_owner_fixture": 1,
+  "music_81_branch_executed": false,
+  "hardware_PUSH_PC_supplied_explicitly": true,
+  "IM2_vector_or_IRQ_timing_executed": false,
+  "whole_game_or_all_resource_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "owner_item_indices": [
+    11,
+    25
+  ],
+  "original_saved_geometry_activated_in_fixture": true,
+  "input_bits": [
+    1,
+    2
+  ],
+  "pointer_placements": [
+    "top",
+    "body",
+    "bottom"
+  ],
+  "pointer_shapes": {
+    "24832": 12,
+    "24576": 12,
+    "25088": 12
+  },
+  "original_hover_item_and_callback_checked": true,
+  "ordinary_top_and_bottom_shapes_executed": true,
+  "all_owner_items_exhausted": false,
+  "IRQ_return_PC": 39560,
+  "foreground_hover_stop_PC": 39576,
+  "original_hover_callback_entries": 36,
+  "bank1_selection_band_calls": 6,
+  "original_hover_CPU_steps": 7548,
+  "CPU_PC_not_reassigned_after_IRQ_return": true,
+  "hover_callback_bodies_replaced": false,
+  "callback_reset_to_EmptyCallback_checked": true,
+  "further_IRQ_during_hover_executed": false,
+  "whole_MainLoop_executed": false
+}

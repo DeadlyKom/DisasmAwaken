@@ -8,30 +8,35 @@
     {
       "index": 11,
       "hover_entry": 27658,
+      "action_entry": 27661,
       "noop_entry": 27971,
       "caption": "Карта галактики"
     },
     {
       "index": 19,
       "hover_entry": 30326,
+      "action_entry": 30329,
       "noop_entry": 30343,
       "caption": "Инфо о системе"
     },
     {
       "index": 20,
       "hover_entry": 30776,
+      "action_entry": 30779,
       "noop_entry": 30852,
       "caption": "Карта системы"
     },
     {
       "index": 32,
       "hover_entry": 43605,
+      "action_entry": 43608,
       "noop_entry": 43652,
       "caption": "Контракт"
     },
     {
       "index": 45,
       "hover_entry": 31048,
+      "action_entry": 31051,
       "noop_entry": 31060,
       "caption": "Добро пожаловать!"
     }

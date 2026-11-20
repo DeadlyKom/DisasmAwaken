@@ -29,5 +29,99 @@
   ],
   "game_callers_proved": false,
   "assembly_executed": false,
-  "native_execution": false
+  "native_execution": false,
+  "group_reference_evidence": {
+    "passed": true,
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "regions_checked": [
+      "Basic",
+      "Intro",
+      "IntroUnpack"
+    ],
+    "instructions_checked": 1340,
+    "relocated_range": [
+      29844,
+      29952
+    ],
+    "original_source_range": [
+      36756,
+      36864
+    ],
+    "original_group_bytes": 108,
+    "original_group_sha256": "b6db58a47987dccd91bbd6fca9635490281cdc4056b9f47dbfa0a878b57e68ae",
+    "function_entries": [
+      {
+        "address": 29844,
+        "path": "Source/IntroUnpack/SetAttributeScanDest.asm"
+      },
+      {
+        "address": 29847,
+        "path": "Source/IntroUnpack/ScanAttributeCountTail.asm"
+      },
+      {
+        "address": 29901,
+        "path": "Source/IntroUnpack/WaitNonzeroKeyByte.asm"
+      },
+      {
+        "address": 29912,
+        "path": "Source/IntroUnpack/CopyScreenToBankWindow.asm"
+      },
+      {
+        "address": 29924,
+        "path": "Source/IntroUnpack/CopyScreenFromBankWindow.asm"
+      },
+      {
+        "address": 29932,
+        "path": "Source/IntroUnpack/UnpackTailGate.asm"
+      }
+    ],
+    "external_direct_transfers": [],
+    "external_CALL_or_RST_return_addresses": [],
+    "internal_direct_transfers": [
+      {
+        "region": "IntroUnpack",
+        "address": 29877,
+        "operation": "DJNZ #74A8",
+        "hex": "10f1",
+        "slot": 3,
+        "offset": 11445
+      },
+      {
+        "region": "IntroUnpack",
+        "address": 29885,
+        "operation": "JR NC,#74C1",
+        "hex": "3002",
+        "slot": 3,
+        "offset": 11453
+      },
+      {
+        "region": "IntroUnpack",
+        "address": 29890,
+        "operation": "DJNZ #74BB",
+        "hex": "10f7",
+        "slot": 3,
+        "offset": 11458
+      },
+      {
+        "region": "IntroUnpack",
+        "address": 29909,
+        "operation": "JR Z,#74D1",
+        "hex": "28fa",
+        "slot": 3,
+        "offset": 11477
+      },
+      {
+        "region": "IntroUnpack",
+        "address": 29930,
+        "operation": "JR #74DE",
+        "hex": "18f2",
+        "slot": 3,
+        "offset": 11498
+      }
+    ],
+    "indirect_entries_excluded": false,
+    "preceding_unclassified_bytes_semantically_classified": false,
+    "current_native_use_proved": false,
+    "global_unreachability_proved": false
+  }
 }

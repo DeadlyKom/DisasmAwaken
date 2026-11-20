@@ -9,10 +9,13 @@ LABELS={('Station',0x698E):'ScrollRows',('Station',0x69A6):'NoSelection',('Stati
 LABEL_RENAMES={'HandleHelpTextAction.Point698E':'HandleHelpTextAction.ScrollRows','HandleHelpTextAction.Point69A6':'HandleHelpTextAction.NoSelection',
  'HandleHelpContentsAction.Point69F4':'HandleHelpContentsAction.ScrollTitles','HandleHelpContentsAction.Point6A1E':'HandleHelpContentsAction.SelectSection'}
 DOCUMENTS={('Station',a):('HelpPanelActions','полный селектор, закрытие двух ключей, прокрутка и отсутствие проверки FF подсветки') for a in FUNCTIONS}
-NOOP=(['нет параметров, обычный адрес возврата доступен в CPU-стеке'],
+def hover_contract(cost):
+ return (['нет параметров, обычный адрес возврата доступен в CPU-стеке, IRQ и NMI не принимаются'],
  ["HL, DE, BC, AF, HL', DE', BC', AF', IX, IY, I, IFF и IM сохранены, SP после RET равен входному+2",'память, список рисования, курсор и страницы не меняются'],
- ['нет, кроме обычного потребления CPU-возврата'],['HandleHelpTextHover выполняет JP к IgnoreHelpTextHover, отдельного кадра CALL не создаёт'])
-CONTRACTS={('Station',0x6978):NOOP,('Station',0x69A7):NOOP,
+ [f'R, младшие 7 бит увеличены на {cost} по модулю 128, bit7 сохранён'],
+ ['HandleHelpTextHover выполняет JP к IgnoreHelpTextHover, отдельного кадра CALL не создаёт',
+  'прямой IgnoreHelpTextHover выполняет один M1, обёртка вместе с RET выполняет два M1'])
+CONTRACTS={('Station',0x6978):hover_contract(2),('Station',0x69A7):hover_contract(1),
  ('Station',0x697B):(
  ['HL запасной рисователь текущего элемента, DE его ключ, BC и AF контекст RepaintAndFlag',
   'IX, указатель и геометрия выполняют договор перерисовки, действует договор CloseMenuOnRow и DropItemDraw',

@@ -5,6 +5,26 @@
   "wrapped_accepted_cases": 2412,
   "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
   "full_af_and_partial_outputs_checked": true,
+  "each_original_instruction_and_full_R_checked": true,
+  "initial_R_values": 256,
+  "own_M1": [
+    7,
+    12,
+    20,
+    24,
+    28,
+    32
+  ],
+  "full_M1": [
+    22,
+    27,
+    35,
+    39,
+    43,
+    47
+  ],
+  "exact_four_stack_writes_and_no_other_RAM_writes": true,
+  "all_preserved_registers_checked": true,
   "irq_enabled": false,
   "native_execution_verified": false,
   "assembly_executed": false

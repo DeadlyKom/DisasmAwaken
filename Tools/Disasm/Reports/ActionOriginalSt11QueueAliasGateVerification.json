@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "cases": 768,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_OBJECT3D_sectors_sha256": "b9491868fcb680b6d6733f528bd70564d053697e32ca28b2f2e0c9c28402b827",
+  "model": "St11",
+  "model_offset": 8530,
+  "model_source_path": "Source/Action/Data/ModelSt11.asm",
+  "original_primitive_offset": 8565,
+  "original_primitive": [
+    163,
+    10,
+    80,
+    60
+  ],
+  "edge_vertex_indices": [
+    16,
+    12
+  ],
+  "derived_edge_vertices": [
+    [
+      254,
+      148,
+      27
+    ],
+    [
+      255,
+      178,
+      178
+    ]
+  ],
+  "prepared_coefficients": [
+    [
+      90,
+      166,
+      0
+    ],
+    [
+      90,
+      90,
+      0
+    ],
+    [
+      0,
+      0,
+      127
+    ]
+  ],
+  "prepared_projection_base": [
+    38,
+    1248,
+    232
+  ],
+  "source_scale_exponent": 5,
+  "projected_point_count": 18,
+  "all_numeric_projected_words_compared": true,
+  "first_rejected_point": 7,
+  "first_rejected_reason": "negative_depth",
+  "first_rejected_local_vertex": [
+    227,
+    25,
+    232
+  ],
+  "entry": 58593,
+  "stop": 58621,
+  "original_copy_groups_projection_classifier_and_skip_executed": true,
+  "renderer_entered": false,
+  "all_36_skipped_bytes_untouched": true,
+  "all_initial_R_values": true,
+  "queue_observer_CPU_positive_control_accesses": 72,
+  "full_R_or_T_or_general_register_contract_proved": false,
+  "all_RAM_write_multiplicity_proved": false,
+  "full_callers_and_natural_prepared_base_reachability_proved": false,
+  "assembly_executed": false,
+  "irq_executed": false,
+  "native_execution": false
+}

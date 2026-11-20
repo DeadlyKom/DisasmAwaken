@@ -140,6 +140,7 @@ def main():
   explicit_halt_wakeup_cases=cases,whole_item_wrapper_cases=wrapper_cases,item_wrapper_geometry_rejections=wrapper_rejections,item_wrapper_halt_wakeups=wrapper_wakeups,
   item_wrapper_bitmap_check="real_caption_callee_then_independent_sector_overlay",clear_then_draw_cases=clear_cases,shadow_refresh_cases=refresh_cases,refresh_halt_wakeups=refresh_wakeups,
   refresh_bitmap_oracle="independent_body_fill_sector_recurrence_visible_pixels_pointer_and_shadow_snapshot",irq_executed=False,native_execution=False,assembly_executed=False,full_game_loop_proved=False)
+ report.update(HALT_is_skipped_in_model=True,full_M1_R_proved=False,actual_IRQ_and_wait_time_proved=False)
  (ROOT/'Tools/Disasm/Reports/MapPanelVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

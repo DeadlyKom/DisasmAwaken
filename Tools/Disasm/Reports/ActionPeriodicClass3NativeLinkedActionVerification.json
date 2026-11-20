@@ -1,0 +1,3976 @@
+{
+  "passed": true,
+  "method": "bounded_flight_frames_until_native_linked_action_or_earlier_terminal_observation",
+  "total_cases": 1,
+  "profiles": [
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 0,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 2,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0,
+      "first_State02_final_StateCode": 17,
+      "flight_resume": {
+        "complete_frames": 126,
+        "CPU_steps": 3467140,
+        "frame_entry_SP": 49148,
+        "frame_return_SP": 49150,
+        "restored_stack_bytes": 4,
+        "full_frame_call_sequences_checked": 126,
+        "expected_calls_per_frame": 32,
+        "initial_PhaseMoveTimer": 16,
+        "dispatches": [
+          {
+            "frame": 1,
+            "StateCode": 17,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 2,
+            "StateCode": 17,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 3,
+            "StateCode": 17,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 4,
+            "StateCode": 17,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 5,
+            "StateCode": 17,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 6,
+            "StateCode": 17,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 7,
+            "StateCode": 17,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 8,
+            "StateCode": 17,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 9,
+            "StateCode": 17,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 10,
+            "StateCode": 17,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 11,
+            "StateCode": 17,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 12,
+            "StateCode": 17,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 13,
+            "StateCode": 17,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 14,
+            "StateCode": 17,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 15,
+            "StateCode": 17,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 16,
+            "StateCode": 17,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 17,
+            "StateCode": 16,
+            "PhaseMoveTimer": 70
+          },
+          {
+            "frame": 18,
+            "StateCode": 16,
+            "PhaseMoveTimer": 69
+          },
+          {
+            "frame": 19,
+            "StateCode": 16,
+            "PhaseMoveTimer": 68
+          },
+          {
+            "frame": 20,
+            "StateCode": 16,
+            "PhaseMoveTimer": 67
+          },
+          {
+            "frame": 21,
+            "StateCode": 16,
+            "PhaseMoveTimer": 66
+          },
+          {
+            "frame": 22,
+            "StateCode": 16,
+            "PhaseMoveTimer": 65
+          },
+          {
+            "frame": 23,
+            "StateCode": 16,
+            "PhaseMoveTimer": 64
+          },
+          {
+            "frame": 24,
+            "StateCode": 16,
+            "PhaseMoveTimer": 63
+          },
+          {
+            "frame": 25,
+            "StateCode": 16,
+            "PhaseMoveTimer": 62
+          },
+          {
+            "frame": 26,
+            "StateCode": 16,
+            "PhaseMoveTimer": 61
+          },
+          {
+            "frame": 27,
+            "StateCode": 16,
+            "PhaseMoveTimer": 60
+          },
+          {
+            "frame": 28,
+            "StateCode": 16,
+            "PhaseMoveTimer": 59
+          },
+          {
+            "frame": 29,
+            "StateCode": 16,
+            "PhaseMoveTimer": 58
+          },
+          {
+            "frame": 30,
+            "StateCode": 16,
+            "PhaseMoveTimer": 57
+          },
+          {
+            "frame": 31,
+            "StateCode": 16,
+            "PhaseMoveTimer": 56
+          },
+          {
+            "frame": 32,
+            "StateCode": 16,
+            "PhaseMoveTimer": 55
+          },
+          {
+            "frame": 33,
+            "StateCode": 16,
+            "PhaseMoveTimer": 54
+          },
+          {
+            "frame": 34,
+            "StateCode": 16,
+            "PhaseMoveTimer": 53
+          },
+          {
+            "frame": 35,
+            "StateCode": 16,
+            "PhaseMoveTimer": 52
+          },
+          {
+            "frame": 36,
+            "StateCode": 16,
+            "PhaseMoveTimer": 51
+          },
+          {
+            "frame": 37,
+            "StateCode": 16,
+            "PhaseMoveTimer": 50
+          },
+          {
+            "frame": 38,
+            "StateCode": 16,
+            "PhaseMoveTimer": 49
+          },
+          {
+            "frame": 39,
+            "StateCode": 16,
+            "PhaseMoveTimer": 48
+          },
+          {
+            "frame": 40,
+            "StateCode": 16,
+            "PhaseMoveTimer": 47
+          },
+          {
+            "frame": 41,
+            "StateCode": 16,
+            "PhaseMoveTimer": 46
+          },
+          {
+            "frame": 42,
+            "StateCode": 16,
+            "PhaseMoveTimer": 45
+          },
+          {
+            "frame": 43,
+            "StateCode": 16,
+            "PhaseMoveTimer": 44
+          },
+          {
+            "frame": 44,
+            "StateCode": 16,
+            "PhaseMoveTimer": 43
+          },
+          {
+            "frame": 45,
+            "StateCode": 16,
+            "PhaseMoveTimer": 42
+          },
+          {
+            "frame": 46,
+            "StateCode": 16,
+            "PhaseMoveTimer": 41
+          },
+          {
+            "frame": 47,
+            "StateCode": 16,
+            "PhaseMoveTimer": 40
+          },
+          {
+            "frame": 48,
+            "StateCode": 16,
+            "PhaseMoveTimer": 39
+          },
+          {
+            "frame": 49,
+            "StateCode": 16,
+            "PhaseMoveTimer": 38
+          },
+          {
+            "frame": 50,
+            "StateCode": 16,
+            "PhaseMoveTimer": 37
+          },
+          {
+            "frame": 51,
+            "StateCode": 16,
+            "PhaseMoveTimer": 36
+          },
+          {
+            "frame": 52,
+            "StateCode": 16,
+            "PhaseMoveTimer": 35
+          },
+          {
+            "frame": 53,
+            "StateCode": 16,
+            "PhaseMoveTimer": 34
+          },
+          {
+            "frame": 54,
+            "StateCode": 16,
+            "PhaseMoveTimer": 33
+          },
+          {
+            "frame": 55,
+            "StateCode": 16,
+            "PhaseMoveTimer": 32
+          },
+          {
+            "frame": 56,
+            "StateCode": 16,
+            "PhaseMoveTimer": 31
+          },
+          {
+            "frame": 57,
+            "StateCode": 16,
+            "PhaseMoveTimer": 30
+          },
+          {
+            "frame": 58,
+            "StateCode": 16,
+            "PhaseMoveTimer": 29
+          },
+          {
+            "frame": 59,
+            "StateCode": 16,
+            "PhaseMoveTimer": 28
+          },
+          {
+            "frame": 60,
+            "StateCode": 16,
+            "PhaseMoveTimer": 27
+          },
+          {
+            "frame": 61,
+            "StateCode": 16,
+            "PhaseMoveTimer": 26
+          },
+          {
+            "frame": 62,
+            "StateCode": 16,
+            "PhaseMoveTimer": 25
+          },
+          {
+            "frame": 63,
+            "StateCode": 16,
+            "PhaseMoveTimer": 24
+          },
+          {
+            "frame": 64,
+            "StateCode": 16,
+            "PhaseMoveTimer": 23
+          },
+          {
+            "frame": 65,
+            "StateCode": 16,
+            "PhaseMoveTimer": 22
+          },
+          {
+            "frame": 66,
+            "StateCode": 16,
+            "PhaseMoveTimer": 21
+          },
+          {
+            "frame": 67,
+            "StateCode": 16,
+            "PhaseMoveTimer": 20
+          },
+          {
+            "frame": 68,
+            "StateCode": 16,
+            "PhaseMoveTimer": 19
+          },
+          {
+            "frame": 69,
+            "StateCode": 16,
+            "PhaseMoveTimer": 18
+          },
+          {
+            "frame": 70,
+            "StateCode": 16,
+            "PhaseMoveTimer": 17
+          },
+          {
+            "frame": 71,
+            "StateCode": 16,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 72,
+            "StateCode": 16,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 73,
+            "StateCode": 16,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 74,
+            "StateCode": 16,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 75,
+            "StateCode": 16,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 76,
+            "StateCode": 16,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 77,
+            "StateCode": 16,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 78,
+            "StateCode": 16,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 79,
+            "StateCode": 16,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 80,
+            "StateCode": 16,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 81,
+            "StateCode": 16,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 82,
+            "StateCode": 16,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 83,
+            "StateCode": 16,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 84,
+            "StateCode": 16,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 85,
+            "StateCode": 16,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 86,
+            "StateCode": 16,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 87,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 88,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 89,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 90,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 91,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 92,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 93,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 94,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 95,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 96,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 97,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 98,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 99,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 100,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 101,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 102,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 103,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 104,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 105,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 106,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 107,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 108,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 109,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 110,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 111,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 112,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 113,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 114,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 115,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 116,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 117,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 118,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 119,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 120,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 121,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 122,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 123,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 124,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 125,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 126,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          }
+        ],
+        "frame_states": [
+          {
+            "frame": 1,
+            "StateCode": 17,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 2,
+            "StateCode": 17,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 3,
+            "StateCode": 17,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 4,
+            "StateCode": 17,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 5,
+            "StateCode": 17,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 6,
+            "StateCode": 17,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 7,
+            "StateCode": 17,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 8,
+            "StateCode": 17,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 9,
+            "StateCode": 17,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 10,
+            "StateCode": 17,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 11,
+            "StateCode": 17,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 12,
+            "StateCode": 17,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 13,
+            "StateCode": 17,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 14,
+            "StateCode": 17,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 15,
+            "StateCode": 17,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 16,
+            "StateCode": 16,
+            "PhaseMoveTimer": 70
+          },
+          {
+            "frame": 17,
+            "StateCode": 16,
+            "PhaseMoveTimer": 69
+          },
+          {
+            "frame": 18,
+            "StateCode": 16,
+            "PhaseMoveTimer": 68
+          },
+          {
+            "frame": 19,
+            "StateCode": 16,
+            "PhaseMoveTimer": 67
+          },
+          {
+            "frame": 20,
+            "StateCode": 16,
+            "PhaseMoveTimer": 66
+          },
+          {
+            "frame": 21,
+            "StateCode": 16,
+            "PhaseMoveTimer": 65
+          },
+          {
+            "frame": 22,
+            "StateCode": 16,
+            "PhaseMoveTimer": 64
+          },
+          {
+            "frame": 23,
+            "StateCode": 16,
+            "PhaseMoveTimer": 63
+          },
+          {
+            "frame": 24,
+            "StateCode": 16,
+            "PhaseMoveTimer": 62
+          },
+          {
+            "frame": 25,
+            "StateCode": 16,
+            "PhaseMoveTimer": 61
+          },
+          {
+            "frame": 26,
+            "StateCode": 16,
+            "PhaseMoveTimer": 60
+          },
+          {
+            "frame": 27,
+            "StateCode": 16,
+            "PhaseMoveTimer": 59
+          },
+          {
+            "frame": 28,
+            "StateCode": 16,
+            "PhaseMoveTimer": 58
+          },
+          {
+            "frame": 29,
+            "StateCode": 16,
+            "PhaseMoveTimer": 57
+          },
+          {
+            "frame": 30,
+            "StateCode": 16,
+            "PhaseMoveTimer": 56
+          },
+          {
+            "frame": 31,
+            "StateCode": 16,
+            "PhaseMoveTimer": 55
+          },
+          {
+            "frame": 32,
+            "StateCode": 16,
+            "PhaseMoveTimer": 54
+          },
+          {
+            "frame": 33,
+            "StateCode": 16,
+            "PhaseMoveTimer": 53
+          },
+          {
+            "frame": 34,
+            "StateCode": 16,
+            "PhaseMoveTimer": 52
+          },
+          {
+            "frame": 35,
+            "StateCode": 16,
+            "PhaseMoveTimer": 51
+          },
+          {
+            "frame": 36,
+            "StateCode": 16,
+            "PhaseMoveTimer": 50
+          },
+          {
+            "frame": 37,
+            "StateCode": 16,
+            "PhaseMoveTimer": 49
+          },
+          {
+            "frame": 38,
+            "StateCode": 16,
+            "PhaseMoveTimer": 48
+          },
+          {
+            "frame": 39,
+            "StateCode": 16,
+            "PhaseMoveTimer": 47
+          },
+          {
+            "frame": 40,
+            "StateCode": 16,
+            "PhaseMoveTimer": 46
+          },
+          {
+            "frame": 41,
+            "StateCode": 16,
+            "PhaseMoveTimer": 45
+          },
+          {
+            "frame": 42,
+            "StateCode": 16,
+            "PhaseMoveTimer": 44
+          },
+          {
+            "frame": 43,
+            "StateCode": 16,
+            "PhaseMoveTimer": 43
+          },
+          {
+            "frame": 44,
+            "StateCode": 16,
+            "PhaseMoveTimer": 42
+          },
+          {
+            "frame": 45,
+            "StateCode": 16,
+            "PhaseMoveTimer": 41
+          },
+          {
+            "frame": 46,
+            "StateCode": 16,
+            "PhaseMoveTimer": 40
+          },
+          {
+            "frame": 47,
+            "StateCode": 16,
+            "PhaseMoveTimer": 39
+          },
+          {
+            "frame": 48,
+            "StateCode": 16,
+            "PhaseMoveTimer": 38
+          },
+          {
+            "frame": 49,
+            "StateCode": 16,
+            "PhaseMoveTimer": 37
+          },
+          {
+            "frame": 50,
+            "StateCode": 16,
+            "PhaseMoveTimer": 36
+          },
+          {
+            "frame": 51,
+            "StateCode": 16,
+            "PhaseMoveTimer": 35
+          },
+          {
+            "frame": 52,
+            "StateCode": 16,
+            "PhaseMoveTimer": 34
+          },
+          {
+            "frame": 53,
+            "StateCode": 16,
+            "PhaseMoveTimer": 33
+          },
+          {
+            "frame": 54,
+            "StateCode": 16,
+            "PhaseMoveTimer": 32
+          },
+          {
+            "frame": 55,
+            "StateCode": 16,
+            "PhaseMoveTimer": 31
+          },
+          {
+            "frame": 56,
+            "StateCode": 16,
+            "PhaseMoveTimer": 30
+          },
+          {
+            "frame": 57,
+            "StateCode": 16,
+            "PhaseMoveTimer": 29
+          },
+          {
+            "frame": 58,
+            "StateCode": 16,
+            "PhaseMoveTimer": 28
+          },
+          {
+            "frame": 59,
+            "StateCode": 16,
+            "PhaseMoveTimer": 27
+          },
+          {
+            "frame": 60,
+            "StateCode": 16,
+            "PhaseMoveTimer": 26
+          },
+          {
+            "frame": 61,
+            "StateCode": 16,
+            "PhaseMoveTimer": 25
+          },
+          {
+            "frame": 62,
+            "StateCode": 16,
+            "PhaseMoveTimer": 24
+          },
+          {
+            "frame": 63,
+            "StateCode": 16,
+            "PhaseMoveTimer": 23
+          },
+          {
+            "frame": 64,
+            "StateCode": 16,
+            "PhaseMoveTimer": 22
+          },
+          {
+            "frame": 65,
+            "StateCode": 16,
+            "PhaseMoveTimer": 21
+          },
+          {
+            "frame": 66,
+            "StateCode": 16,
+            "PhaseMoveTimer": 20
+          },
+          {
+            "frame": 67,
+            "StateCode": 16,
+            "PhaseMoveTimer": 19
+          },
+          {
+            "frame": 68,
+            "StateCode": 16,
+            "PhaseMoveTimer": 18
+          },
+          {
+            "frame": 69,
+            "StateCode": 16,
+            "PhaseMoveTimer": 17
+          },
+          {
+            "frame": 70,
+            "StateCode": 16,
+            "PhaseMoveTimer": 16
+          },
+          {
+            "frame": 71,
+            "StateCode": 16,
+            "PhaseMoveTimer": 15
+          },
+          {
+            "frame": 72,
+            "StateCode": 16,
+            "PhaseMoveTimer": 14
+          },
+          {
+            "frame": 73,
+            "StateCode": 16,
+            "PhaseMoveTimer": 13
+          },
+          {
+            "frame": 74,
+            "StateCode": 16,
+            "PhaseMoveTimer": 12
+          },
+          {
+            "frame": 75,
+            "StateCode": 16,
+            "PhaseMoveTimer": 11
+          },
+          {
+            "frame": 76,
+            "StateCode": 16,
+            "PhaseMoveTimer": 10
+          },
+          {
+            "frame": 77,
+            "StateCode": 16,
+            "PhaseMoveTimer": 9
+          },
+          {
+            "frame": 78,
+            "StateCode": 16,
+            "PhaseMoveTimer": 8
+          },
+          {
+            "frame": 79,
+            "StateCode": 16,
+            "PhaseMoveTimer": 7
+          },
+          {
+            "frame": 80,
+            "StateCode": 16,
+            "PhaseMoveTimer": 6
+          },
+          {
+            "frame": 81,
+            "StateCode": 16,
+            "PhaseMoveTimer": 5
+          },
+          {
+            "frame": 82,
+            "StateCode": 16,
+            "PhaseMoveTimer": 4
+          },
+          {
+            "frame": 83,
+            "StateCode": 16,
+            "PhaseMoveTimer": 3
+          },
+          {
+            "frame": 84,
+            "StateCode": 16,
+            "PhaseMoveTimer": 2
+          },
+          {
+            "frame": 85,
+            "StateCode": 16,
+            "PhaseMoveTimer": 1
+          },
+          {
+            "frame": 86,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 87,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 88,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 89,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 90,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 91,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 92,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 93,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 94,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 95,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 96,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 97,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 98,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 99,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 100,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 101,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 102,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 103,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 104,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 105,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 106,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 107,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 108,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 109,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 110,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 111,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 112,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 113,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 114,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 115,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 116,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 117,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 118,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 119,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 120,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 121,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 122,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 123,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 124,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 125,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          },
+          {
+            "frame": 126,
+            "StateCode": 2,
+            "PhaseMoveTimer": 0
+          }
+        ],
+        "final_StateCode": 2,
+        "final_TimedResumeCode": 2,
+        "restoration_frame": 86,
+        "restored_State02_event": {
+          "frame": 87,
+          "entry_PC": 61752,
+          "entry_StateCode": 2,
+          "entry_record_prefix_hex": "42efd0031ce110404020021a00000096754603bb00ff0c00000264efc8035be100000000000200",
+          "visited_PC": [
+            25163,
+            25164,
+            25165,
+            25166,
+            25169,
+            25172,
+            25175,
+            25177,
+            25179,
+            25182,
+            25184,
+            25186,
+            25187,
+            25188,
+            25189,
+            25192,
+            25195,
+            25196,
+            25197,
+            25198,
+            25201,
+            25203,
+            25204,
+            25206,
+            25208,
+            25211,
+            25212,
+            25220,
+            25222,
+            25226,
+            25227,
+            25230,
+            25233,
+            25234,
+            25235,
+            25236,
+            25241,
+            25242,
+            25245,
+            25246,
+            25249,
+            25250,
+            25252,
+            25258,
+            25260,
+            25262,
+            25264,
+            25265,
+            25268,
+            27910,
+            27912,
+            27913,
+            27916,
+            27917,
+            27919,
+            27920,
+            27924,
+            27927,
+            27928,
+            27931,
+            27933,
+            27934,
+            27938,
+            27941,
+            27942,
+            27945,
+            27947,
+            27951,
+            27954,
+            27957,
+            27959,
+            43803,
+            43804,
+            43807,
+            43809,
+            43810,
+            44360,
+            44361,
+            44363,
+            44375,
+            44376,
+            44377,
+            44378,
+            44380,
+            44382,
+            44384,
+            44386,
+            44388,
+            44389,
+            44391,
+            44392,
+            44393,
+            44394,
+            44395,
+            44398,
+            44399,
+            44400,
+            44401,
+            44402,
+            44403,
+            44404,
+            44406,
+            44408,
+            44410,
+            44412,
+            44413,
+            44415,
+            44416,
+            44417,
+            44418,
+            44419,
+            44422,
+            44423,
+            44424,
+            44425,
+            44428,
+            44429,
+            44431,
+            44432,
+            44433,
+            44434,
+            44436,
+            44438,
+            44440,
+            44442,
+            44443,
+            44445,
+            44446,
+            44447,
+            44448,
+            44449,
+            44452,
+            44453,
+            44458,
+            44459,
+            44460,
+            44462,
+            44463,
+            44466,
+            44467,
+            44468,
+            44470,
+            44580,
+            44581,
+            44582,
+            44583,
+            44584,
+            44586,
+            44595,
+            44598,
+            44599,
+            44601,
+            44603,
+            44605,
+            44606,
+            44607,
+            44608,
+            44609,
+            44610,
+            44611,
+            44612,
+            44613,
+            44615,
+            44616,
+            44618,
+            44619,
+            44621,
+            44622,
+            44624,
+            44625,
+            44626,
+            44627,
+            44628,
+            44631,
+            44632,
+            44634,
+            44635,
+            44638,
+            44640,
+            44642,
+            44643,
+            44645,
+            44646,
+            44648,
+            44659,
+            44662,
+            44663,
+            44664,
+            44665,
+            44667,
+            44668,
+            44670,
+            44672,
+            44674,
+            44675,
+            44677,
+            44679,
+            44681,
+            44682,
+            44684,
+            44686,
+            44688,
+            44689,
+            44691,
+            44712,
+            44714,
+            44716,
+            44717,
+            44718,
+            44719,
+            44720,
+            44721,
+            44722,
+            44723,
+            44724,
+            44726,
+            44727,
+            44728,
+            44729,
+            44730,
+            44731,
+            44732,
+            44733,
+            44734,
+            44735,
+            44738,
+            44739,
+            44740,
+            44742,
+            44743,
+            44745,
+            44747,
+            44749,
+            44750,
+            44752,
+            44754,
+            44756,
+            44757,
+            44759,
+            44761,
+            44763,
+            44764,
+            44766,
+            44787,
+            44789,
+            44791,
+            44792,
+            44793,
+            44794,
+            44795,
+            44796,
+            44797,
+            44799,
+            44802,
+            44803,
+            44804,
+            44806,
+            44807,
+            44809,
+            44811,
+            44813,
+            44815,
+            44816,
+            44819,
+            44821,
+            44822,
+            44823,
+            44824,
+            44825,
+            44826,
+            44827,
+            44828,
+            44829,
+            44831,
+            44855,
+            44856,
+            44858,
+            44859,
+            44860,
+            44861,
+            44862,
+            44863,
+            44864,
+            44865,
+            44866,
+            45124,
+            45126,
+            45128,
+            45129,
+            45130,
+            45132,
+            45133,
+            45134,
+            45136,
+            45137,
+            45138,
+            45140,
+            45141,
+            45143,
+            45144,
+            45145,
+            45147,
+            45149,
+            45150,
+            45151,
+            45152,
+            45153,
+            45155,
+            45156,
+            45157,
+            45159,
+            45161,
+            45163,
+            45164,
+            45166,
+            45167,
+            45168,
+            45169,
+            45170,
+            45171,
+            45172,
+            45173,
+            45176,
+            45178,
+            45180,
+            45181,
+            45183,
+            45184,
+            45185,
+            45186,
+            45187,
+            45188,
+            45189,
+            45190,
+            45192,
+            45194,
+            45196,
+            45197,
+            45199,
+            45200,
+            45201,
+            45202,
+            45203,
+            45204,
+            45205,
+            45206,
+            45208,
+            45209,
+            45211,
+            45212,
+            45213,
+            45214,
+            45215,
+            45216,
+            45217,
+            45218,
+            45220,
+            45229,
+            45232,
+            45234,
+            45236,
+            45237,
+            45239,
+            45240,
+            45241,
+            45242,
+            45243,
+            45244,
+            45245,
+            45246,
+            45248,
+            45250,
+            45252,
+            45253,
+            45255,
+            45256,
+            45257,
+            45258,
+            45259,
+            45260,
+            45261,
+            45262,
+            45264,
+            45265,
+            45267,
+            45268,
+            45269,
+            45270,
+            45271,
+            45272,
+            45273,
+            45274,
+            45276,
+            45285,
+            45288,
+            50932,
+            50933,
+            50934,
+            50935,
+            50937,
+            50939,
+            50940,
+            50941,
+            50942,
+            50943,
+            50944,
+            50945,
+            50946,
+            50948,
+            50950,
+            50951,
+            50952,
+            50953,
+            50954,
+            50955,
+            50956,
+            50957,
+            50958,
+            50959,
+            50960,
+            50963,
+            50964,
+            50965,
+            50968,
+            50971,
+            50975,
+            50976,
+            50977,
+            50980,
+            50981,
+            50984,
+            50985,
+            50988,
+            50989,
+            50992,
+            50993,
+            50996,
+            50997,
+            51000,
+            51001,
+            51034,
+            51036,
+            51038,
+            51040,
+            51042,
+            51048,
+            51050,
+            51052,
+            51058,
+            51060,
+            51062,
+            51064,
+            51066,
+            51068,
+            51070,
+            51072,
+            51074,
+            51076,
+            51078,
+            51080,
+            51082,
+            51084,
+            51086,
+            51088,
+            51090,
+            51092,
+            51094,
+            51096,
+            51098,
+            51100,
+            51102,
+            51104,
+            51106,
+            51108,
+            51110,
+            51112,
+            51114,
+            51116,
+            51118,
+            51120,
+            51122,
+            51124,
+            51126,
+            51128,
+            51130,
+            51132,
+            51134,
+            51136,
+            51138,
+            51140,
+            51142,
+            51144,
+            51146,
+            51148,
+            51150,
+            51152,
+            51153,
+            53548,
+            53549,
+            53550,
+            53551,
+            53553,
+            53562,
+            53563,
+            53564,
+            53567,
+            53569,
+            53571,
+            53572,
+            53573,
+            53574,
+            53575,
+            53577,
+            53578,
+            53580,
+            53581,
+            53583,
+            53584,
+            53586,
+            53587,
+            53598,
+            53599,
+            53600,
+            53601,
+            53602,
+            53606,
+            53607,
+            53608,
+            53610,
+            53611,
+            53612,
+            53613,
+            53614,
+            53616,
+            53617,
+            53618,
+            53619,
+            53620,
+            53622,
+            53623,
+            53624,
+            53625,
+            53626,
+            53628,
+            53629,
+            53630,
+            53631,
+            53632,
+            53634,
+            53635,
+            53636,
+            53637,
+            53638,
+            53639,
+            53640,
+            53641,
+            53644,
+            53645,
+            53648,
+            53650,
+            59038,
+            59039,
+            59042,
+            59043,
+            59045,
+            59046,
+            59047,
+            59049,
+            59051,
+            59053,
+            59055,
+            59057,
+            59059,
+            59060,
+            59233,
+            59236,
+            59237,
+            59244,
+            59245,
+            59248,
+            59251,
+            59252,
+            59253,
+            59255,
+            59256,
+            59259,
+            59262,
+            59265,
+            59268,
+            59271,
+            59274,
+            59277,
+            59280,
+            59283,
+            59284,
+            59288,
+            59291,
+            59293,
+            59295,
+            59298,
+            59302,
+            59306,
+            59310,
+            59314,
+            59317,
+            59320,
+            59323,
+            59327,
+            59331,
+            59332,
+            59491,
+            59494,
+            59496,
+            60137,
+            60140,
+            60143,
+            60146,
+            60149,
+            60150,
+            60152,
+            60162,
+            60163,
+            60166,
+            60169,
+            60172,
+            60175,
+            60176,
+            60178,
+            60181,
+            60182,
+            60183,
+            60184,
+            60185,
+            60186,
+            60187,
+            60188,
+            60189,
+            60192,
+            60195,
+            60198,
+            60201,
+            60202,
+            60204,
+            60214,
+            60215,
+            60216,
+            60217,
+            60220,
+            60221,
+            60222,
+            61688,
+            61691,
+            61693,
+            61694,
+            61697,
+            61700,
+            61703,
+            61705,
+            61708,
+            61711,
+            61714,
+            61717,
+            61718,
+            61719,
+            61722,
+            61725,
+            61728,
+            61731,
+            61733,
+            61735,
+            61738,
+            61740,
+            61742,
+            61746,
+            61749,
+            61752,
+            61755,
+            61756,
+            61814,
+            61817,
+            61820,
+            61822,
+            61825,
+            61828,
+            61830,
+            61901,
+            61904,
+            61913,
+            61916,
+            61919,
+            61922,
+            61923,
+            61932,
+            61935,
+            61938,
+            61941,
+            61942,
+            61945,
+            61949,
+            61952,
+            61953,
+            61956,
+            61957,
+            61958,
+            61961,
+            61963,
+            63582
+          ],
+          "visited_PC_collected_with_page0_selected": true,
+          "threshold_observation": null,
+          "motion_gate": {
+            "H": 91,
+            "L": 76,
+            "maximum": 91,
+            "comparison_Carry": 0
+          },
+          "child_record_accesses": [
+            {
+              "operation": "read",
+              "PC": 25166,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25192,
+              "offset": 8,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25208,
+              "offset": 37,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25230,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25242,
+              "offset": 37,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25246,
+              "offset": 37,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59233,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59256,
+              "offset": 0,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59259,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59265,
+              "offset": 2,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59268,
+              "offset": 3,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59274,
+              "offset": 4,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59277,
+              "offset": 5,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59288,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59491,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60137,
+              "offset": 0,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60140,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60163,
+              "offset": 2,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60166,
+              "offset": 3,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60189,
+              "offset": 4,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60192,
+              "offset": 5,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61688,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61694,
+              "offset": 7,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61700,
+              "offset": 8,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61708,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61714,
+              "offset": 16,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61719,
+              "offset": 15,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61728,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61735,
+              "offset": 10,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61746,
+              "offset": 36,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61752,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61817,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61825,
+              "offset": 19,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61919,
+              "offset": 20,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 25227,
+              "offset": 8,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 25265,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 61725,
+              "offset": 16,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 61742,
+              "offset": 36,
+              "count": 1
+            }
+          ],
+          "exit_PC": 63582,
+          "exit_StateCode": 2
+        },
+        "native_threshold_stop_reason": "native_linked_action",
+        "restored_State02_summaries": [
+          {
+            "frame": 87,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 91,
+              "L": 76,
+              "maximum": 91,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 88,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 89,
+              "L": 74,
+              "maximum": 89,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 89,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 87,
+              "L": 72,
+              "maximum": 87,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 90,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 85,
+              "L": 71,
+              "maximum": 85,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 91,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 83,
+              "L": 68,
+              "maximum": 83,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 92,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 81,
+              "L": 66,
+              "maximum": 81,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 93,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 80,
+              "L": 64,
+              "maximum": 80,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 94,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 78,
+              "L": 62,
+              "maximum": 78,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 95,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 76,
+              "L": 60,
+              "maximum": 76,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 96,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 74,
+              "L": 59,
+              "maximum": 74,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 97,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 73,
+              "L": 57,
+              "maximum": 73,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 98,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 71,
+              "L": 55,
+              "maximum": 71,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 99,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 69,
+              "L": 53,
+              "maximum": 69,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 100,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 67,
+              "L": 51,
+              "maximum": 67,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 101,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 65,
+              "L": 50,
+              "maximum": 65,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 102,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 65,
+              "L": 48,
+              "maximum": 65,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 103,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 63,
+              "L": 46,
+              "maximum": 63,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 104,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 61,
+              "L": 44,
+              "maximum": 61,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 105,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 5,
+              "L": 42,
+              "maximum": 42,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 106,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 3,
+              "L": 40,
+              "maximum": 40,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 107,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 39,
+              "maximum": 39,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 108,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 37,
+              "maximum": 37,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 109,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 3,
+              "L": 35,
+              "maximum": 35,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 110,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 33,
+              "maximum": 33,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 111,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 30,
+              "maximum": 30,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 112,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 2,
+              "L": 28,
+              "maximum": 28,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 113,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 0,
+              "L": 26,
+              "maximum": 26,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 114,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 0,
+              "L": 24,
+              "maximum": 24,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 115,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 23,
+              "maximum": 23,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 116,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 21,
+              "maximum": 21,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 117,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 19,
+              "maximum": 19,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 118,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 3,
+              "L": 17,
+              "maximum": 17,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 119,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 15,
+              "maximum": 15,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 120,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 13,
+              "maximum": 13,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 121,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 2,
+              "L": 11,
+              "maximum": 11,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 122,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 0,
+              "L": 9,
+              "maximum": 9,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 123,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 7,
+              "maximum": 7,
+              "comparison_Carry": 0
+            },
+            "threshold_observation": null,
+            "linked_action": null
+          },
+          {
+            "frame": 124,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 5,
+              "maximum": 5,
+              "comparison_Carry": 1
+            },
+            "threshold_observation": {
+              "stream_word": 46745,
+              "threshold": 70,
+              "selected_branch": 61986,
+              "comparison_Carry": 0
+            },
+            "linked_action": null
+          },
+          {
+            "frame": 125,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 1,
+              "L": 3,
+              "maximum": 3,
+              "comparison_Carry": 1
+            },
+            "threshold_observation": {
+              "stream_word": 54439,
+              "threshold": 70,
+              "selected_branch": 61986,
+              "comparison_Carry": 0
+            },
+            "linked_action": null
+          },
+          {
+            "frame": 126,
+            "entry_StateCode": 2,
+            "exit_StateCode": 2,
+            "motion_gate": {
+              "H": 2,
+              "L": 1,
+              "maximum": 2,
+              "comparison_Carry": 1
+            },
+            "threshold_observation": {
+              "stream_word": 40205,
+              "threshold": 70,
+              "selected_branch": 61975,
+              "comparison_Carry": 1
+            },
+            "linked_action": {
+              "entry_PC": 59396,
+              "ViewPosition_X_High": 231,
+              "LinkedIndex": 26,
+              "R_gate": {
+                "value": 3,
+                "limit": 75,
+                "comparison_Carry": 1
+              },
+              "depth_gate": {
+                "first_high": 255,
+                "second_high": 220
+              },
+              "return_Carry": 0,
+              "return_PC": 61978,
+              "ToggleTargetOverlay_reached": false
+            }
+          }
+        ],
+        "last_restored_State02_event": {
+          "frame": 126,
+          "entry_PC": 61752,
+          "entry_StateCode": 2,
+          "entry_record_prefix_hex": "04e7bcf4eddb10408e08021a00000096954603e200ff0c00000236e7d4f437dc00000000000200",
+          "visited_PC": [
+            25163,
+            25164,
+            25165,
+            25166,
+            25169,
+            25172,
+            25175,
+            25177,
+            25179,
+            25182,
+            25184,
+            25186,
+            25187,
+            25188,
+            25189,
+            25192,
+            25195,
+            25196,
+            25197,
+            25198,
+            25201,
+            25203,
+            25204,
+            25206,
+            25230,
+            25233,
+            25234,
+            25235,
+            25236,
+            25239,
+            25241,
+            25242,
+            25245,
+            25246,
+            25249,
+            25250,
+            25258,
+            25260,
+            25264,
+            25265,
+            25268,
+            27910,
+            27912,
+            27913,
+            27916,
+            27917,
+            27919,
+            27920,
+            27924,
+            27927,
+            27928,
+            27931,
+            27933,
+            27934,
+            27938,
+            27941,
+            27942,
+            27945,
+            27947,
+            27951,
+            27954,
+            27957,
+            27959,
+            43803,
+            43804,
+            43807,
+            43809,
+            43810,
+            44360,
+            44361,
+            44363,
+            44375,
+            44376,
+            44377,
+            44378,
+            44380,
+            44382,
+            44384,
+            44386,
+            44388,
+            44389,
+            44391,
+            44392,
+            44393,
+            44394,
+            44395,
+            44398,
+            44399,
+            44400,
+            44401,
+            44402,
+            44403,
+            44404,
+            44406,
+            44408,
+            44410,
+            44412,
+            44413,
+            44415,
+            44416,
+            44417,
+            44418,
+            44419,
+            44422,
+            44423,
+            44424,
+            44425,
+            44428,
+            44429,
+            44431,
+            44432,
+            44433,
+            44434,
+            44436,
+            44438,
+            44440,
+            44442,
+            44443,
+            44445,
+            44446,
+            44447,
+            44448,
+            44449,
+            44452,
+            44453,
+            44458,
+            44459,
+            44460,
+            44462,
+            44463,
+            44466,
+            44467,
+            44468,
+            44470,
+            44580,
+            44581,
+            44582,
+            44583,
+            44584,
+            44586,
+            44595,
+            44598,
+            44599,
+            44601,
+            44603,
+            44612,
+            44613,
+            44615,
+            44616,
+            44618,
+            44619,
+            44621,
+            44622,
+            44624,
+            44625,
+            44626,
+            44627,
+            44628,
+            44631,
+            44632,
+            44634,
+            44635,
+            44646,
+            44648,
+            44659,
+            44662,
+            44663,
+            44664,
+            44665,
+            44667,
+            44668,
+            44670,
+            44672,
+            44674,
+            44675,
+            44677,
+            44679,
+            44681,
+            44682,
+            44684,
+            44686,
+            44688,
+            44689,
+            44691,
+            44693,
+            44695,
+            44696,
+            44698,
+            44712,
+            44714,
+            44716,
+            44717,
+            44718,
+            44719,
+            44720,
+            44721,
+            44722,
+            44723,
+            44724,
+            44734,
+            44735,
+            44738,
+            44739,
+            44740,
+            44742,
+            44743,
+            44745,
+            44747,
+            44749,
+            44750,
+            44752,
+            44754,
+            44756,
+            44757,
+            44759,
+            44761,
+            44763,
+            44764,
+            44766,
+            44787,
+            44789,
+            44791,
+            44792,
+            44793,
+            44794,
+            44795,
+            44796,
+            44797,
+            44799,
+            44802,
+            44803,
+            44804,
+            44806,
+            44807,
+            44809,
+            44811,
+            44813,
+            44815,
+            44816,
+            44819,
+            44821,
+            44822,
+            44823,
+            44824,
+            44825,
+            44826,
+            44827,
+            44828,
+            44829,
+            44831,
+            44855,
+            44856,
+            44865,
+            44866,
+            45124,
+            45126,
+            45128,
+            45129,
+            45130,
+            45132,
+            45133,
+            45134,
+            45136,
+            45137,
+            45138,
+            45140,
+            45141,
+            45143,
+            45144,
+            45145,
+            45147,
+            45149,
+            45150,
+            45151,
+            45152,
+            45153,
+            45155,
+            45156,
+            45157,
+            45159,
+            45161,
+            45163,
+            45164,
+            45166,
+            45167,
+            45168,
+            45169,
+            45170,
+            45171,
+            45172,
+            45173,
+            45176,
+            45178,
+            45180,
+            45181,
+            45183,
+            45184,
+            45185,
+            45186,
+            45187,
+            45188,
+            45189,
+            45190,
+            45192,
+            45194,
+            45196,
+            45197,
+            45199,
+            45200,
+            45201,
+            45202,
+            45203,
+            45204,
+            45205,
+            45206,
+            45208,
+            45209,
+            45211,
+            45212,
+            45213,
+            45214,
+            45215,
+            45216,
+            45217,
+            45218,
+            45220,
+            45229,
+            45232,
+            45234,
+            45236,
+            45237,
+            45239,
+            45240,
+            45241,
+            45242,
+            45243,
+            45244,
+            45245,
+            45246,
+            45248,
+            45250,
+            45252,
+            45253,
+            45255,
+            45256,
+            45257,
+            45258,
+            45259,
+            45260,
+            45261,
+            45262,
+            45264,
+            45265,
+            45267,
+            45268,
+            45269,
+            45270,
+            45271,
+            45272,
+            45273,
+            45274,
+            45276,
+            45285,
+            45288,
+            50932,
+            50933,
+            50934,
+            50935,
+            50937,
+            50946,
+            50948,
+            50957,
+            50958,
+            50959,
+            50960,
+            50963,
+            50964,
+            50965,
+            50968,
+            50971,
+            50975,
+            50976,
+            50977,
+            50980,
+            50981,
+            50984,
+            50985,
+            50988,
+            50989,
+            50992,
+            50993,
+            51034,
+            51036,
+            51038,
+            51040,
+            51042,
+            51044,
+            51046,
+            51048,
+            51050,
+            51052,
+            51058,
+            51060,
+            51062,
+            51064,
+            51066,
+            51068,
+            51070,
+            51072,
+            51074,
+            51076,
+            51078,
+            51080,
+            51082,
+            51084,
+            51086,
+            51088,
+            51090,
+            51092,
+            51094,
+            51096,
+            51098,
+            51100,
+            51102,
+            51104,
+            51106,
+            51108,
+            51110,
+            51112,
+            51114,
+            51116,
+            51118,
+            51120,
+            51122,
+            51124,
+            51126,
+            51128,
+            51130,
+            51132,
+            51134,
+            51136,
+            51138,
+            51140,
+            51142,
+            51148,
+            51150,
+            51152,
+            51153,
+            53548,
+            53549,
+            53550,
+            53551,
+            53553,
+            53562,
+            53563,
+            53564,
+            53567,
+            53569,
+            53571,
+            53572,
+            53573,
+            53574,
+            53575,
+            53577,
+            53578,
+            53580,
+            53581,
+            53583,
+            53584,
+            53598,
+            53599,
+            53600,
+            53601,
+            53602,
+            53604,
+            53605,
+            53606,
+            53607,
+            53608,
+            53610,
+            53611,
+            53612,
+            53613,
+            53614,
+            53616,
+            53617,
+            53618,
+            53619,
+            53620,
+            53624,
+            53625,
+            53626,
+            53628,
+            53629,
+            53630,
+            53631,
+            53632,
+            53636,
+            53637,
+            53638,
+            53639,
+            53640,
+            53641,
+            53644,
+            53645,
+            53648,
+            53650,
+            59038,
+            59039,
+            59042,
+            59043,
+            59045,
+            59046,
+            59047,
+            59049,
+            59051,
+            59053,
+            59055,
+            59057,
+            59059,
+            59060,
+            59233,
+            59236,
+            59237,
+            59244,
+            59245,
+            59248,
+            59251,
+            59252,
+            59253,
+            59255,
+            59256,
+            59259,
+            59262,
+            59265,
+            59268,
+            59271,
+            59274,
+            59277,
+            59280,
+            59283,
+            59284,
+            59288,
+            59291,
+            59293,
+            59295,
+            59298,
+            59302,
+            59306,
+            59310,
+            59314,
+            59317,
+            59320,
+            59323,
+            59327,
+            59331,
+            59332,
+            59396,
+            59399,
+            59401,
+            59402,
+            59403,
+            59404,
+            59407,
+            59410,
+            59413,
+            59416,
+            59419,
+            59420,
+            59423,
+            59424,
+            59426,
+            59428,
+            59445,
+            59446,
+            59447,
+            59448,
+            59491,
+            59494,
+            59496,
+            60137,
+            60140,
+            60143,
+            60146,
+            60149,
+            60150,
+            60152,
+            60162,
+            60163,
+            60166,
+            60169,
+            60172,
+            60175,
+            60176,
+            60178,
+            60188,
+            60189,
+            60192,
+            60195,
+            60198,
+            60201,
+            60202,
+            60204,
+            60214,
+            60215,
+            60216,
+            60217,
+            60220,
+            60221,
+            60222,
+            60274,
+            60275,
+            60278,
+            60424,
+            60425,
+            60426,
+            60427,
+            60428,
+            60429,
+            60430,
+            60431,
+            60432,
+            60433,
+            60434,
+            60435,
+            60437,
+            60438,
+            60440,
+            60441,
+            60443,
+            60444,
+            60446,
+            60447,
+            60449,
+            60450,
+            60452,
+            60453,
+            60454,
+            60455,
+            60456,
+            60457,
+            60458,
+            60459,
+            60461,
+            60462,
+            60464,
+            60465,
+            60467,
+            60468,
+            60470,
+            60471,
+            60472,
+            60473,
+            60474,
+            60476,
+            60477,
+            60478,
+            60480,
+            60482,
+            60483,
+            60484,
+            60486,
+            60488,
+            60489,
+            60490,
+            60491,
+            60492,
+            60493,
+            60494,
+            60495,
+            60496,
+            60497,
+            60498,
+            60499,
+            61688,
+            61691,
+            61693,
+            61694,
+            61697,
+            61700,
+            61703,
+            61705,
+            61708,
+            61711,
+            61714,
+            61717,
+            61718,
+            61719,
+            61722,
+            61724,
+            61725,
+            61728,
+            61731,
+            61733,
+            61735,
+            61738,
+            61740,
+            61742,
+            61746,
+            61749,
+            61752,
+            61755,
+            61756,
+            61814,
+            61817,
+            61820,
+            61822,
+            61825,
+            61828,
+            61830,
+            61901,
+            61904,
+            61913,
+            61916,
+            61919,
+            61922,
+            61923,
+            61932,
+            61935,
+            61938,
+            61941,
+            61942,
+            61945,
+            61949,
+            61952,
+            61953,
+            61956,
+            61957,
+            61958,
+            61961,
+            61963,
+            61966,
+            61969,
+            61970,
+            61973,
+            61975,
+            61978,
+            61983,
+            63582
+          ],
+          "visited_PC_collected_with_page0_selected": true,
+          "threshold_observation": {
+            "stream_word": 40205,
+            "threshold": 70,
+            "selected_branch": 61975,
+            "comparison_Carry": 1
+          },
+          "motion_gate": {
+            "H": 2,
+            "L": 1,
+            "maximum": 2,
+            "comparison_Carry": 1
+          },
+          "linked_action": {
+            "entry_PC": 59396,
+            "ViewPosition_X_High": 231,
+            "LinkedIndex": 26,
+            "R_gate": {
+              "value": 3,
+              "limit": 75,
+              "comparison_Carry": 1
+            },
+            "depth_gate": {
+              "first_high": 255,
+              "second_high": 220
+            },
+            "return_Carry": 0,
+            "return_PC": 61978,
+            "ToggleTargetOverlay_reached": false
+          },
+          "child_record_accesses": [
+            {
+              "operation": "read",
+              "PC": 25166,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25192,
+              "offset": 8,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25230,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25242,
+              "offset": 37,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 25246,
+              "offset": 37,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59233,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59256,
+              "offset": 0,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59259,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59265,
+              "offset": 2,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59268,
+              "offset": 3,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59274,
+              "offset": 4,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59277,
+              "offset": 5,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59288,
+              "offset": 11,
+              "count": 2
+            },
+            {
+              "operation": "read",
+              "PC": 59396,
+              "offset": 27,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59404,
+              "offset": 26,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59407,
+              "offset": 28,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59410,
+              "offset": 29,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59413,
+              "offset": 30,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59416,
+              "offset": 31,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 59491,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60137,
+              "offset": 0,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60140,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60163,
+              "offset": 2,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60166,
+              "offset": 3,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60189,
+              "offset": 4,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 60192,
+              "offset": 5,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61688,
+              "offset": 1,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61694,
+              "offset": 7,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61700,
+              "offset": 8,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61708,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61714,
+              "offset": 16,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61719,
+              "offset": 15,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61728,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61735,
+              "offset": 10,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61746,
+              "offset": 36,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61752,
+              "offset": 11,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61817,
+              "offset": 18,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61825,
+              "offset": 19,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61919,
+              "offset": 20,
+              "count": 1
+            },
+            {
+              "operation": "read",
+              "PC": 61970,
+              "offset": 17,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 25265,
+              "offset": 9,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 61725,
+              "offset": 16,
+              "count": 1
+            },
+            {
+              "operation": "write",
+              "PC": 61742,
+              "offset": 36,
+              "count": 1
+            }
+          ],
+          "exit_PC": 63582,
+          "exit_StateCode": 2
+        },
+        "paging_event_count": 2674,
+        "paging_by_PC_and_value": [
+          {
+            "PC": 43807,
+            "value": 16,
+            "count": 1337
+          },
+          {
+            "PC": 43807,
+            "value": 17,
+            "count": 823
+          },
+          {
+            "PC": 43807,
+            "value": 19,
+            "count": 126
+          },
+          {
+            "PC": 43807,
+            "value": 20,
+            "count": 388
+          }
+        ],
+        "all_object_dispatch_counts": [
+          {
+            "StateCode": 2,
+            "ClassCode": 2,
+            "count": 7
+          },
+          {
+            "StateCode": 2,
+            "ClassCode": 3,
+            "count": 42
+          },
+          {
+            "StateCode": 9,
+            "ClassCode": 18,
+            "count": 110
+          },
+          {
+            "StateCode": 11,
+            "ClassCode": 18,
+            "count": 16
+          },
+          {
+            "StateCode": 16,
+            "ClassCode": 3,
+            "count": 70
+          },
+          {
+            "StateCode": 17,
+            "ClassCode": 3,
+            "count": 16
+          }
+        ],
+        "CPU_tail_reads": 0,
+        "CPU_tail_writes": 0,
+        "tail_events": [],
+        "tail_bytes_preserved": true,
+        "restored_frame_registers_and_return_word": true,
+        "objects_not_restored_to_boot_snapshot": true,
+        "IRQ_executed": false,
+        "trdos_calls_during_frames": 0
+      }
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "source_script_sha256": "813ff341133e053f54cc68d5876b5b0fe394758fa619e1d9d34294d3d7f40499",
+  "original_instruction_positions_checked": 525,
+  "boot_complete_frames": 8,
+  "parent": 41216,
+  "child": 41280,
+  "parent_StateCode_prepared": 11,
+  "link_prepared": 26,
+  "parent_counter_prepared": 2,
+  "SpawnPhase_prepared": 15,
+  "observer_controls": {
+    "original_instruction_controls": [
+      {
+        "operation": "read",
+        "PC": 25204,
+        "slot": 17,
+        "file_offset": 628,
+        "opcode": 126,
+        "addresses_checked": 650
+      },
+      {
+        "operation": "write",
+        "PC": 25048,
+        "slot": 17,
+        "file_offset": 472,
+        "opcode": 119,
+        "addresses_checked": 650
+      }
+    ],
+    "same_value_write_control": true,
+    "slice_read_all_pool_bytes": 1664,
+    "slice_read_tail_bytes": 650,
+    "outside_pool_slice_endpoints_excluded": true,
+    "registers_restored_and_controls_cleared": true
+  },
+  "watched_bytes": 650,
+  "State02_reached_EnterTimedPhaseFromMotion": true,
+  "State02_reached_common_F0F8": true,
+  "State02_reached_threshold_F211": true,
+  "inherited_OffsetScaleHigh_read_then_cleared": true,
+  "all_650_tail_bytes_preserved": true,
+  "geometry_not_replaced_between_two_handler_calls": true,
+  "child_first_state_invoked_directly": true,
+  "full_next_flight_frame_executed": true,
+  "restored_State02_invoked_by_frame_dispatcher": true,
+  "trdos_substituted_during_boot": true,
+  "hardware_boot_verified": false,
+  "IRQ_during_two_handler_calls": false,
+  "native_reachability_proved": false,
+  "all_State02_paths_exhausted": false,
+  "global_tail_unused_proved": false,
+  "assembly_executed": false
+}

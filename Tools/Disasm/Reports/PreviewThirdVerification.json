@@ -9,5 +9,14 @@
   "full_flags_checked": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "full_RAM_compared": true,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "R_bit7_and_I_IM_IFF_preserved": true,
+  "M1_lower_rejection": 6,
+  "M1_upper_rejection": 8,
+  "M1_accepted": 10,
+  "command_count_is_M1_minus_one": true
 }

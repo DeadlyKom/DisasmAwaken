@@ -34,9 +34,9 @@ Entry:          LD A, B
                 RET Z                                                           ; выход, если ширина спрайта равна нулю
 
                 XOR A
-                LD (#ED7E), A
-                LD (#EC9D), HL
-                LD (#ECD2), DE
+                LD (@VoxelSpriteState.LeftTrim), A
+                LD (@VoxelSpriteState.InputX), HL
+                LD (@VoxelSpriteState.InputY), DE
                 LD IYL, C
                 LD IYH, B
                 LD E, B
@@ -64,7 +64,7 @@ Entry:          LD A, B
                 LD B, L
                 NEG
                 EXX
-                LD (#ED7E), A
+                LD (@VoxelSpriteState.LeftTrim), A
                 SET 0, C
                 EXX
                 JP @Voxel.ClipSprite.CheckRight
@@ -141,7 +141,7 @@ TrimBottom:     SUB #18
                 LD E, A
                 ; Начало подготовки шагов ресурса по отсечённым размерам.
 BeginSteps:     EXX
-                LD A, (#EC9D)
+                LD A, (@VoxelSpriteState.InputX)
                 BIT 0, C
                 JR Z, @Voxel.ClipSprite.CheckTopTrim                            ; переход, если слева не было отсечения, оставить исходный X
 
@@ -150,7 +150,7 @@ BeginSteps:     EXX
 CheckTopTrim:   BIT 1, C
                 EXX
                 LD B, A
-                LD A, (#ECD2)
+                LD A, (@VoxelSpriteState.InputY)
                 JR Z, @Voxel.ClipSprite.BufferAddress                           ; переход, если сверху не было отсечения, оставить исходный Y
 
 
@@ -162,7 +162,7 @@ BufferAddress:  SRL A
                 LD IXH, E
                 LD E, B
                 LD A, E
-                LD (#EE17), A
+                LD (@VoxelSpriteState.VisibleLeft), A
                 SRL E
                 LD A, #30
                 JR NC, @Voxel.ClipSprite.StoreParityOp                          ; переход, если видимый левый край чётный
@@ -171,7 +171,7 @@ BufferAddress:  SRL A
                 INC C
                 INC C
                 LD A, #38
-StoreParityOp:  LD (#EE4A), A
+StoreParityOp:  LD (@VoxelSpriteState.FirstPairBranch), A
                 ADD HL, DE
                 SET 7, H
                 EX DE, HL
@@ -381,7 +381,7 @@ StoreRowStep:   LD (@VoxelSpriteState.RowStepHigh), A
                 JR NC, @Voxel.ClipSprite.StoreRightMask                         ; переход, если исключённый правый край чётный, сохранить полную маску #0F
 
 
-                LD A, (#EE4A)
+                LD A, (@VoxelSpriteState.FirstPairBranch)
                 CP #38
                 JR Z, @Voxel.ClipSprite.PartialMask                             ; переход, если левый край нечётный, ширину второй раз не округлять
 
@@ -413,7 +413,7 @@ PairEntryIndex: LD L, A
                 LD BC, @Voxel.RasterizeSprite.Entry
                 ADD HL, BC
                 LD (@VoxelSpriteState.FirstPair), HL
-                JR NC, @Voxel.ClipSprite.SaveMaskPatch                          ; переход без замены маски при чётном X и отсутствии переноса, при нечётном X опкод меняется на JR C
+                JR NC, @Voxel.ClipSprite.SaveMaskPatch                          ; переход, если при чётном левом X перенос ADD HL, BC снят либо при нечётном X установлен, пропустить обнуление маски
 
 
                 INC HL
@@ -445,7 +445,7 @@ StoreHalfOp:    LD (@VoxelSpriteState.RowHalfOp), A
 NextRow:        EX AF, AF'
                 LD H, B
                 LD L, #00
-                JP #0000
+                JP @ModifiedCodeTemplateConst.ZeroTarget
 
 
                 endmodule

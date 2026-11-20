@@ -49,7 +49,7 @@ Index08:        FKeyHandlerPointer {
                 ; -----------------------------------------
                 ; исходная физическая запись Index09
 Index09:        FKeyHandlerPointer {
-                    @Action.QueueDiagnosticCounters.Entry                        ; Target, бортовой компьютер из списка настроек, ставит счётчики в очередь
+                    @Action.QueueDiagnosticCounters.Entry                       ; Target, бортовой компьютер из списка настроек, ставит счётчики в очередь
                 }
                 ; -----------------------------------------
                 ; исходная физическая запись Index0A

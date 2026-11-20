@@ -1,0 +1,361 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "4db9c4658c9d713733ae1658bd1201eb7d118edc644d9f362338a08194f3f944",
+  "helper_source_sha256": {
+    "CheckOwnedCargoHighBitComposition.py": "9ff401bb796ab3732192b48b9b26ca4049aa3af371b48fd7720e81fd5b3e0097",
+    "CheckStationFlightCycle.py": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b",
+    "CheckActionTextQueueCalls.py": "0ec41ed3dd784bb5aa92ae175e19a0b8a88e0e00e9e5b66fbaea33e84a189066",
+    "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "TraceFlight.py": "c22c9af6bd6d8113d9ac470e06904760d6c93e389d4268771525fcb60d00d3d0",
+    "CheckFlightKeyPaths.py": "ab32ef96f14754666b42af3d40aa55aba9b28d05e7979552f39acdee6f90fc18"
+  },
+  "profiles": [
+    {
+      "pickup": {
+        "old": 0,
+        "amount": 1,
+        "result": 1,
+        "current": 1,
+        "limit": 200,
+        "kind": 0,
+        "original_rule_byte": 0
+      },
+      "flight_cargo_hex": "010002000300040005000100010001000100010001000100010001000100000000000000000000000000000000000000000000000000000000000000",
+      "station_cargo_hex": "010002000300040005000100010001000100010001000100010001000100000000000000000000000000000000000000000000000000000000000000",
+      "file_load": {
+        "slot": 4,
+        "name": "STATIONFC",
+        "destination": 24576,
+        "size": 40960,
+        "return_address": 16927
+      },
+      "sales": [
+        {
+          "cargo": 0,
+          "stock": 11,
+          "credits": 5
+        },
+        {
+          "cargo": 0,
+          "stock": 11,
+          "credits": 5
+        }
+      ],
+      "keyboard_reads": [
+        [
+          65022,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          65022,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          57342,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          65022,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          64510,
+          247
+        ]
+      ],
+      "keyboard_handlers": [
+        [
+          18,
+          0,
+          30214
+        ]
+      ],
+      "return_equipment_before": 254,
+      "return_equipment_after": 255,
+      "station_frame_entries": 2,
+      "station_start_loads": [
+        {
+          "slot": 7,
+          "address": 49152,
+          "length": 11776,
+          "bank": 1
+        },
+        {
+          "slot": 10,
+          "address": 56064,
+          "length": 7424,
+          "bank": 3
+        },
+        {
+          "slot": 8,
+          "address": 56064,
+          "length": 6144,
+          "bank": 7
+        },
+        {
+          "slot": 6,
+          "address": 49152,
+          "length": 16128,
+          "bank": 4
+        },
+        {
+          "slot": 5,
+          "address": 49152,
+          "length": 4096,
+          "bank": 6
+        },
+        {
+          "offset": 203008,
+          "address": 49152,
+          "length": 3072,
+          "bank": 3
+        }
+      ],
+      "station_model_interrupts": {
+        "attempts": 18,
+        "accepted": 18
+      },
+      "all_60_cargo_bytes_transferred_unchanged": true,
+      "sale_preserves_other_59_cargo_bytes": true,
+      "same_memory_object_used": true
+    },
+    {
+      "pickup": {
+        "old": 127,
+        "amount": 1,
+        "result": 128,
+        "current": 128,
+        "limit": 200,
+        "kind": 0,
+        "original_rule_byte": 0
+      },
+      "flight_cargo_hex": "800002000300040005000100010001000100010001000100010001000100000000000000000000000000000000000000000000000000000000000000",
+      "station_cargo_hex": "800002000300040005000100010001000100010001000100010001000100000000000000000000000000000000000000000000000000000000000000",
+      "file_load": {
+        "slot": 4,
+        "name": "STATIONFC",
+        "destination": 24576,
+        "size": 40960,
+        "return_address": 16927
+      },
+      "sales": [
+        {
+          "cargo": 128,
+          "stock": 10,
+          "credits": 640
+        },
+        {
+          "cargo": 128,
+          "stock": 10,
+          "credits": 1280
+        }
+      ],
+      "keyboard_reads": [
+        [
+          65022,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          65022,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          32766,
+          255
+        ],
+        [
+          57342,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          63486,
+          255
+        ],
+        [
+          49150,
+          255
+        ],
+        [
+          65022,
+          255
+        ],
+        [
+          65278,
+          255
+        ],
+        [
+          64510,
+          247
+        ]
+      ],
+      "keyboard_handlers": [
+        [
+          18,
+          0,
+          30214
+        ]
+      ],
+      "return_equipment_before": 254,
+      "return_equipment_after": 255,
+      "station_frame_entries": 2,
+      "station_start_loads": [
+        {
+          "slot": 7,
+          "address": 49152,
+          "length": 11776,
+          "bank": 1
+        },
+        {
+          "slot": 10,
+          "address": 56064,
+          "length": 7424,
+          "bank": 3
+        },
+        {
+          "slot": 8,
+          "address": 56064,
+          "length": 6144,
+          "bank": 7
+        },
+        {
+          "slot": 6,
+          "address": 49152,
+          "length": 16128,
+          "bank": 4
+        },
+        {
+          "slot": 5,
+          "address": 49152,
+          "length": 4096,
+          "bank": 6
+        },
+        {
+          "offset": 203008,
+          "address": 49152,
+          "length": 3072,
+          "bank": 3
+        }
+      ],
+      "station_model_interrupts": {
+        "attempts": 18,
+        "accepted": 18
+      },
+      "all_60_cargo_bytes_transferred_unchanged": true,
+      "sale_preserves_other_59_cargo_bytes": true,
+      "same_memory_object_used": true
+    }
+  ],
+  "keyboard_scan_entry_forced_after_collection": true,
+  "keyboard_return_command_and_original_dispatch_executed": true,
+  "return_equipment_FE_and_zero_command_delay_prepared": true,
+  "full_flight_frame_between_collection_and_return_executed": false,
+  "original_transfer_preparation_relay_and_restore_executed": true,
+  "DOS_file_service_substituted": true,
+  "station_main_loop_entries": 2,
+  "LANG_sectors_loaded_as_fixture": true,
+  "sale_event_market_price_and_credits_prepared": true,
+  "cargo_bytes_not_reassigned_between_collection_transfer_and_sale": true,
+  "all_registers_or_RAM_except_expected_changes_compared": false,
+  "original_bit7_game_purpose_proved": false,
+  "station_uses_TraceFlight_model_interrupt_schedule": true,
+  "native_IRQ_timing_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

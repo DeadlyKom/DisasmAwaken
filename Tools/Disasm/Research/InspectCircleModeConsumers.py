@@ -2,9 +2,79 @@
 from hashlib import sha256
 import json
 from zipfile import ZipFile
+import ast
+import re
 
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckStationFlightCycle import ROOT, payload
+
+
+def absolute_and_logical_domain(flow, original):
+    """Все абсолютные обращения и точный F пары LD A,(Mode)/AND A.
+
+    Документация: ../../../Docs/ControlsCircleWork.md#полный-байт-mode-и-абсолютные-обращения
+    """
+    from CheckMusic import Simulator, get_registers, PC
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    loads, stores = [], []
+    checked = 0
+    for region in flow:
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset + len(raw)] == raw
+            checked += 1
+            operation = row['operation']
+            load = re.fullmatch(r'LD (A|HL|DE|BC|SP|IX|IY),\(#([0-9A-F]{4})\)', operation)
+            store = re.fullmatch(r'LD \(#([0-9A-F]{4})\),(A|HL|DE|BC|SP|IX|IY)', operation)
+            if not (load or store):
+                continue
+            address = int(load[2] if load else store[1], 16)
+            register = load[1] if load else store[2]
+            width = 1 if register == 'A' else 2
+            if any((address + i) & 65535 == 0xD18C for i in range(width)):
+                (loads if load else stores).append(dict(region=region['name'], pc=row['address'],
+                    slot=row['slot'], operation=operation, width=width))
+    assert len(loads) == 15 and len(stores) == 2
+    assert all(row['region'] == 'Controls' and row['slot'] == 22 and row['width'] == 1
+               for row in loads + stores)
+    code = {row['address']: row for region in flow if region['name'] == 'Controls'
+            for row in region['instructions']}
+    for row in loads:
+        assert code[row['pc'] + 3]['operation'] == 'AND A'
+
+    # Исполнение двух настоящих инструкций для полного произведения Mode и прежнего F.
+    memory = [0] * 65536
+    memory[0xC000:0xC000 + len(original)] = original
+    cpu = Simulator(memory)
+    initial = get_registers({'AF': 0xA5FF, 'PC': 0xD19B, 'SP': 0xBFFE}, None, False)
+    classes = {}
+    for mode in range(256):
+        parity = int(mode.bit_count() % 2 == 0)
+        expected = (mode & 0xA8) | (0x40 if mode == 0 else 0) | 0x10 | (parity << 2)
+        classes.setdefault(expected, []).append(mode)
+        memory[0xD18C] = mode
+        for old_flags in range(256):
+            cpu.registers[:] = initial
+            cpu.registers[1] = old_flags
+            cpu.run()
+            cpu.run()
+            assert cpu.registers[PC] == 0xD19F
+            assert cpu.registers[0] == mode and cpu.registers[1] == expected
+    assert len(classes) == 17
+    return dict(original_instructions_checked=checked,
+        absolute_loads_in_all_registered_regions=loads, absolute_stores_in_all_registered_regions=stores,
+        overlapping_word_accesses_found=False, address_wrap_included=True,
+        every_direct_byte_load_immediately_followed_by_AND_A=True,
+        actual_two_instruction_CPU_cases=65536, input_Mode_and_old_F_full_product=True,
+        logical_F_classes=[dict(flags=flags, mode_count=len(values), representative=values[0])
+                           for flags, values in sorted(classes.items())],
+        final_F_independent_of_old_F=True, indirect_block_stack_and_generated_accesses_excluded=False,
+        independent_circle_control_bits_assigned=False, intended_graphical_mode_purpose_proved=False,
+        IRQ_executed=False, assembly_executed=False, native_execution=False)
 
 
 def returned_flag_paths(code, original):
@@ -133,6 +203,44 @@ def known_action_return_paths(flow):
         primary_mask_real_caller_proved=False)
 
 
+def writer_entry_contexts(code, original):
+    """Связь двух писателей с их входами и принятой классификацией, без запуска Knowledge."""
+    for entry, operations in (
+        (0xD21A, ['CALL #D9DE', 'CP #09', 'RET C', 'XOR A', 'LD (#D18C),A', 'JP #D232']),
+        (0xD227, ['CALL #D9DF', 'CP #09', 'RET C', 'LD A,#01', 'LD (#D18C),A'])):
+        address = entry
+        for operation in operations:
+            row = code[address]
+            assert row['slot'] == 22 and row['operation'] == operation
+            raw = bytes.fromhex(row['hex'])
+            assert original[row['offset']:row['offset'] + len(raw)] == raw
+            address += len(raw)
+        assert address == (0xD227 if entry == 0xD21A else 0xD232)
+    # Чтение только литеральной классификации, исследовательские импорты не исполняются.
+    knowledge_path = ROOT / 'Tools/Disasm/Research/Knowledge.py'
+    tree = ast.parse(knowledge_path.read_text(encoding='utf-8-sig'))
+    assignment, = [node for node in tree.body if isinstance(node, ast.Assign)
+                   and any(isinstance(target, ast.Name) and target.id == 'FUNCTION_USAGE'
+                           for target in node.targets)]
+    usage = ast.literal_eval(assignment.value)[('Controls', 0xD227)]
+    assert usage['status'] == 'unused_in_current_version' and not usage['global_unreachability_proved']
+    reference_path = ROOT / usage['reference_report']
+    reference = json.loads(reference_path.read_bytes())
+    assert reference['passed'] and reference['target'] == 0xD227
+    assert not reference['registered_direct_transfers'] and not reference['global_unreachability_proved']
+    registry_path = ROOT / 'Tools/Disasm/Reports/ModifiedCode.json'
+    assert reference['registered_modified_transfers']['registry_sha256'] == sha256(registry_path.read_bytes()).hexdigest()
+    return dict(main_entry=0xD21A, main_writer=0xD221, main_value=0,
+                alternate_entry=0xD227, alternate_writer=0xD22F, alternate_value=1,
+                alternate_entry_usage=usage, reference_report=usage['reference_report'],
+                reference_report_sha256=sha256(reference_path.read_bytes()).hexdigest(),
+                current_modified_code_registry_checked=True,
+                both_writes_require_large_radius_return=True,
+                main_JP_skips_alternate_entry=True, alternate_fallthrough_to_common_tail=0xD232,
+                current_Mode_constant_in_all_game_states_proved=False,
+                all_indirect_writers_exhausted=False)
+
+
 def main():
     flow = json.loads((ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
     instructions = next(region['instructions'] for region in flow if region['name'] == 'Controls')
@@ -188,9 +296,11 @@ def main():
         source_control0_sha256=sha256(original).hexdigest(), mode_address=0xD18C,
         separate_direction_address=0xD18B, direct_reads=sorted(rows, key=lambda row: row['read']),
         direct_writers=[dict(address=0xD221, value=0), dict(address=0xD22F, value=1)],
+        writer_entry_contexts=writer_entry_contexts(code, original),
         archived_provenance=archived_provenance(instructions, original),
         returned_flag_paths=returned_flag_paths(code, original),
         known_action_return_paths=known_action_return_paths(flow),
+        absolute_and_logical_domain=absolute_and_logical_domain(flow, original),
         full_interprocedural_dataflow_proved=False, indirect_accesses_excluded=False,
         unusedness_proved=False, original_graphics_intent_proved=False,
         assembly_executed=False, native_execution=False)

@@ -1,5 +1,29 @@
 {
   "passed": true,
+  "post_prefix_carry_all_AF_full_context_except_time_and_RAM_cases": 32768,
+  "action_own_original_full_bytes_each_R_checked": true,
+  "action_own_M1_by_path": {
+    "different_row": [
+      7
+    ],
+    "close": [
+      17
+    ],
+    "selector_one": [
+      5
+    ],
+    "carry": [
+      2
+    ]
+  },
+  "action_whole_execution_each_R_checked_without_IRQ": true,
+  "action_full_M1_min": 11,
+  "action_full_M1_max": 1424,
+  "action_initial_R_values": 256,
+  "refresh_own_original_full_bytes_each_R_checked": true,
+  "refresh_own_M1": 6,
+  "refresh_initial_R_values": 128,
+  "whole_generator_draw_and_ISR_R_not_checked": true,
   "cases_by_path": {
     "complete_offer_and_panels": 128,
     "real_caption_im2": 256,

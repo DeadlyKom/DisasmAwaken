@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "checked_transition_instructions": 33,
+  "body_instructions": 67,
+  "guarded_store_sites": [
+    58458,
+    58460,
+    58473,
+    58479,
+    58497,
+    58500,
+    58504,
+    58509,
+    58513,
+    58517,
+    58521,
+    58526,
+    58530
+  ],
+  "absolute_state_writers": [
+    {
+      "region": "Action",
+      "pc": 57550,
+      "operation": "LD (#9BA1),HL"
+    },
+    {
+      "region": "Action",
+      "pc": 58460,
+      "operation": "LD (#9BA1),A"
+    },
+    {
+      "region": "Action",
+      "pc": 58504,
+      "operation": "LD (#9BA2),A"
+    }
+  ],
+  "main_registered_instructions_physically_checked": 50957,
+  "main_absolute_memory_operands_checked": 4315,
+  "direct_skipped_byte_accesses": [],
+  "direct_overlap_control_cases": 6,
+  "direct_search_excludes_ports_and_includes_overlapping_words": true,
+  "direct_search_exhausts_ROM_archives_generated_or_mutated_operands": false,
+  "flight_instructions_checked_for_explicit_page_pointers": 25702,
+  "explicit_page_pointer_candidates": [
+    {
+      "region": "Action",
+      "pc": 58398,
+      "operation": "LD IXH,#8F",
+      "slot": 17,
+      "offset": 33822
+    },
+    {
+      "region": "Action",
+      "pc": 58414,
+      "operation": "LD IYH,#8F",
+      "slot": 17,
+      "offset": 33838
+    },
+    {
+      "region": "Action",
+      "pc": 58453,
+      "operation": "LD H,#8F",
+      "slot": 17,
+      "offset": 33877
+    },
+    {
+      "region": "Action",
+      "pc": 58477,
+      "operation": "LD H,#8F",
+      "slot": 17,
+      "offset": 33901
+    },
+    {
+      "region": "Action",
+      "pc": 58492,
+      "operation": "LD H,#8F",
+      "slot": 17,
+      "offset": 33916
+    },
+    {
+      "region": "Action",
+      "pc": 58540,
+      "operation": "LD H,#8F",
+      "slot": 17,
+      "offset": 33964
+    }
+  ],
+  "pointer_scan_scope": "16_bit_8Fxx_literals_and_LD_H_D_B_IXH_IYH_8F_in_registered_flight_regions",
+  "arithmetic_memory_table_or_other_register_page_construction_exhausted": false,
+  "reachable_FreeOffset_states": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    98,
+    112,
+    126,
+    140,
+    154,
+    168,
+    182,
+    196,
+    210,
+    224,
+    238,
+    252
+  ],
+  "node_offsets": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    98,
+    112,
+    126,
+    140,
+    154,
+    168,
+    182,
+    196,
+    210,
+    224,
+    238
+  ],
+  "node_address_min": 36608,
+  "node_address_max": 36859,
+  "induction_position_cases": 171,
+  "all_old_list_permutations_enumerated": false,
+  "own_payload_written_offsets": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "own_loader_read_offsets": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "own_payload_byte_write_count": 12,
+  "own_loader_byte_read_count": 12,
+  "overwritten_and_reread_offset_06": true,
+  "node_link_offset": 0,
+  "depth_comparison_offsets": [
+    12,
+    13
+  ],
+  "skipped_offsets_under_queue_contract": [
+    1,
+    2
+  ],
+  "requires_original_node_pointer_and_CPU_stack_outside_pool": true,
+  "called_renderers_and_AY_memory_domains_exhausted": false,
+  "arbitrary_old_order_requires_same_fresh_node_insertion_argument": true,
+  "original_selector_checks_only_end_link_01": true,
+  "requires_original_reset_before_queue_construction": true,
+  "requires_only_registered_state_updates_and_valid_initial_chain": true,
+  "external_indirect_stack_IRQ_and_generated_writers_exhausted": false,
+  "skipped_node_bytes_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

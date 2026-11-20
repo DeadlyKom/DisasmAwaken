@@ -119,6 +119,78 @@
   "evaluation_left_to_right": true,
   "explicit_nested_parentheses": true,
   "calls_stubbed": false,
+  "source_script_sha256": "b105eab977df898e68f3238f3e620b37241bd29c03bc54e30e7a209c1cb0d25e",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "operator_table": [
+    {
+      "symbol": 61,
+      "target": 50133
+    },
+    {
+      "symbol": 42,
+      "target": 50143
+    },
+    {
+      "symbol": 43,
+      "target": 50312
+    },
+    {
+      "symbol": 45,
+      "target": 50321
+    },
+    {
+      "symbol": 60,
+      "target": 50332
+    },
+    {
+      "symbol": 62,
+      "target": 50342
+    },
+    {
+      "symbol": 91,
+      "target": 50353
+    },
+    {
+      "symbol": 93,
+      "target": 50364
+    },
+    {
+      "symbol": 38,
+      "target": 50374
+    },
+    {
+      "symbol": 33,
+      "target": 50381
+    },
+    {
+      "symbol": 58,
+      "target": 50388
+    }
+  ],
+  "observed_EmitOperator_returns": 1670,
+  "observed_CallExpression_JP_count": 1670,
+  "observed_CallExpression_targets": [
+    50133,
+    50143,
+    50312,
+    50321,
+    50332,
+    50342,
+    50353,
+    50364,
+    50374,
+    50381,
+    50388
+  ],
+  "every_observed_Handler_traced_to_EmitOperator_table_selection": true,
+  "Left_Right_and_PushExpressionWord_return_checked_at_every_observed_JP": true,
+  "observed_jump_scope": {
+    "operator_cases": 1617,
+    "nested_and_chain_cases": 25,
+    "nested_storage_profiles_included": false
+  },
+  "secondary_list_entered_in_observed_profiles": false,
+  "all_possible_expression_sources_and_stack_aliases_exhausted": false,
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false

@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "basic_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "source_script_sha256": "04e9b1c7df9687beff68bb6f31c1f46ca9a4024cdc30cba805c839228792d1b5",
+  "loader_model_sha256": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
+  "field_addresses": [
+    18506,
+    18508,
+    18589,
+    18591
+  ],
+  "loads": [
+    {
+      "slot": 40,
+      "key": "BD0     C",
+      "address": 49152,
+      "port_value": 88,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          124,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 41,
+      "key": "BD1     C",
+      "address": 49152,
+      "port_value": 89,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          128,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 42,
+      "key": "BD2     C",
+      "address": 49152,
+      "port_value": 90,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          132,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 43,
+      "key": "BD3     C",
+      "address": 49152,
+      "port_value": 91,
+      "physical_sectors": 48,
+      "final_sector_read": [
+        [
+          135,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 30,
+      "key": "scene1pos",
+      "address": 30464,
+      "port_value": 91,
+      "physical_sectors": 73,
+      "final_sector_read": [
+        [
+          91,
+          16
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 49152,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 53248,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    }
+  ],
+  "observed_ROM_steps": 2616535,
+  "field_accesses": [],
+  "physical_alias_accesses": [],
+  "fields_preserved": true,
+  "original_instruction_controls": 16,
+  "controls_include_physical_page5_alias": true,
+  "ROM_TRDOS_executed": true,
+  "disk_controller_responses_modelled": true,
+  "MemoryMode": 0,
+  "selector_operand_written_by_original_startup": true,
+  "IY_at_engine_entry": 23610,
+  "DOS_profile_byte_5D06": 9,
+  "engine_entry_execution_prepared_directly": true,
+  "full_engine_startup_executed": true,
+  "stopped_before_first_frame": true,
+  "other_machine_modes_or_global_unusedness_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

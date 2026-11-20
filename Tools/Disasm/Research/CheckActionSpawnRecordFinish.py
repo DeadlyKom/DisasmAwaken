@@ -8,6 +8,7 @@ from CheckMusic import PC, SP, Simulator, get_registers
 from CheckScreenUpdate import PortTrace
 from ReferenceActionFoldedRandom import step
 from ReferenceControlsPointRespawn import refresh
+from skoolkit.simutils import B,D,I,R,IFF,IM,IXh,IXl,IYh,IYl
 
 
 def main():
@@ -48,8 +49,13 @@ def main():
             expected[13:16] = expected[7:10]
         model = flat[0x9E00 + index] | flat[0x9E01 + index] << 8
         expected[37] = 1 if objects[model - 0xC000 + 1] == 4 else 2
-        sim.registers[:] = get_registers({'PC': 0x7DD4, 'SP': 0xBFFE, 'IX': address}, None, False)
-        sim.registers[15] = (cls + index) & 255
+        # Подготовка ненулевого сохраняемого контекста, проверка не ограничивается регистрами с исходными нулями.
+        initial_registers = get_registers({'PC':0x7DD4,'SP':0xBFFE,'IX':address,
+            'IY':0x2468,'BC':((cls+index)&255)*256+0x9C,
+            'DE':((cls*73+index)&255)*256+0xAD,'^AF':0x69CF},None,False)
+        initial_registers[I],initial_registers[R] = (cls*37+index)&255,(cls+index)&255
+        initial_registers[IFF],initial_registers[IM] = cls&1,cls%3
+        sim.registers[:] = initial_registers
         trace = PortTrace(sim)
         sim.set_tracer(trace)
         for _ in range(280):
@@ -64,6 +70,8 @@ def main():
             sim.run()
         context = (cls, index)
         assert sim.registers[PC] == 0x64DF and sim.registers[SP] == 0xBFFE, context
+        assert all(sim.registers[n]==initial_registers[n]
+                   for n in (B,D,16,17,IXh,IXl,IYh,IYl,I,IFF,IM)),context
         assert bytes(memory[address:address + 64]) == expected, context
         for pointer, seed, fold in inputs:
             result = step(seed, fold)
@@ -72,7 +80,10 @@ def main():
         cases += 1
     report = dict(passed=True, total_cases=cases, all_classes_and_even_model_indices=True,
                   whole_object_record_compared=True, stops_before_class_dispatch=True,
-                  mutable_parameters_profile='original_defaults_32_64_20',assembly_executed=False)
+                  mutable_parameters_profile='original_defaults_32_64_20',
+                  preserved_context_at_dispatch_checked=True,
+                  preserved_context_registers=['B','D',"AF'",'IX','IY','I','IM','IFF'],
+                  irq_executed=False,native_execution=False,assembly_executed=False)
     payload = json.dumps(report, indent=2) + '\n'
     (ROOT / 'Tools/Disasm/Reports/ActionSpawnRecordFinishVerification.json').write_text(payload, encoding='utf-8')
     print(payload)

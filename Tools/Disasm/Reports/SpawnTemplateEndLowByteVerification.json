@@ -1,0 +1,525 @@
+{
+  "passed": true,
+  "method": "original_NextTemplate_with_all_end_low_byte_values",
+  "total_cases": 8192,
+  "profiles": [
+    {
+      "seed": 0,
+      "row": 30729,
+      "end_low": 30737,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30729,
+        30730,
+        30731,
+        30732,
+        30733,
+        30734,
+        30735,
+        30736,
+        30738
+      ]
+    },
+    {
+      "seed": 0,
+      "row": 30729,
+      "end_low": 30737,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 1,
+      "row": 30779,
+      "end_low": 30787,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30779,
+        30780,
+        30781,
+        30782,
+        30783,
+        30784,
+        30785,
+        30786,
+        30788
+      ]
+    },
+    {
+      "seed": 1,
+      "row": 30779,
+      "end_low": 30787,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 2,
+      "row": 30769,
+      "end_low": 30777,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30769,
+        30770,
+        30771,
+        30772,
+        30773,
+        30774,
+        30775,
+        30776,
+        30778
+      ]
+    },
+    {
+      "seed": 2,
+      "row": 30769,
+      "end_low": 30777,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 3,
+      "row": 30679,
+      "end_low": 30687,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30679,
+        30680,
+        30681,
+        30682,
+        30683,
+        30684,
+        30685,
+        30686,
+        30688
+      ]
+    },
+    {
+      "seed": 3,
+      "row": 30679,
+      "end_low": 30687,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 4,
+      "row": 30659,
+      "end_low": 30667,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30659,
+        30660,
+        30661,
+        30662,
+        30663,
+        30664,
+        30665,
+        30666,
+        30668
+      ]
+    },
+    {
+      "seed": 4,
+      "row": 30659,
+      "end_low": 30667,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 5,
+      "row": 30649,
+      "end_low": 30657,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30649,
+        30650,
+        30651,
+        30652,
+        30653,
+        30654,
+        30655,
+        30656,
+        30658
+      ]
+    },
+    {
+      "seed": 5,
+      "row": 30649,
+      "end_low": 30657,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 6,
+      "row": 30699,
+      "end_low": 30707,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30699,
+        30700,
+        30701,
+        30702,
+        30703,
+        30704,
+        30705,
+        30706,
+        30708
+      ]
+    },
+    {
+      "seed": 6,
+      "row": 30699,
+      "end_low": 30707,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 7,
+      "row": 30689,
+      "end_low": 30697,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30689,
+        30690,
+        30691,
+        30692,
+        30693,
+        30694,
+        30695,
+        30696,
+        30698
+      ]
+    },
+    {
+      "seed": 7,
+      "row": 30689,
+      "end_low": 30697,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 8,
+      "row": 30749,
+      "end_low": 30757,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30749,
+        30750,
+        30751,
+        30752,
+        30753,
+        30754,
+        30755,
+        30756,
+        30758
+      ]
+    },
+    {
+      "seed": 8,
+      "row": 30749,
+      "end_low": 30757,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 9,
+      "row": 30709,
+      "end_low": 30717,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30709,
+        30710,
+        30711,
+        30712,
+        30713,
+        30714,
+        30715,
+        30716,
+        30718
+      ]
+    },
+    {
+      "seed": 9,
+      "row": 30709,
+      "end_low": 30717,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 10,
+      "row": 30719,
+      "end_low": 30727,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30719,
+        30720,
+        30721,
+        30722,
+        30723,
+        30724,
+        30725,
+        30726,
+        30728
+      ]
+    },
+    {
+      "seed": 10,
+      "row": 30719,
+      "end_low": 30727,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 11,
+      "row": 30799,
+      "end_low": 30807,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30799,
+        30800,
+        30801,
+        30802,
+        30803,
+        30804,
+        30805,
+        30806,
+        30808
+      ]
+    },
+    {
+      "seed": 11,
+      "row": 30799,
+      "end_low": 30807,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 12,
+      "row": 30759,
+      "end_low": 30767,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30759,
+        30760,
+        30761,
+        30762,
+        30763,
+        30764,
+        30765,
+        30766,
+        30768
+      ]
+    },
+    {
+      "seed": 12,
+      "row": 30759,
+      "end_low": 30767,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 13,
+      "row": 30669,
+      "end_low": 30677,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30669,
+        30670,
+        30671,
+        30672,
+        30673,
+        30674,
+        30675,
+        30676,
+        30678
+      ]
+    },
+    {
+      "seed": 13,
+      "row": 30669,
+      "end_low": 30677,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 14,
+      "row": 30789,
+      "end_low": 30797,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30789,
+        30790,
+        30791,
+        30792,
+        30793,
+        30794,
+        30795,
+        30796,
+        30798
+      ]
+    },
+    {
+      "seed": 14,
+      "row": 30789,
+      "end_low": 30797,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    },
+    {
+      "seed": 15,
+      "row": 30739,
+      "end_low": 30747,
+      "pool": "free_first",
+      "CPU_steps": 79,
+      "template_read_addresses": [
+        30739,
+        30740,
+        30741,
+        30742,
+        30743,
+        30744,
+        30745,
+        30746,
+        30748
+      ]
+    },
+    {
+      "seed": 15,
+      "row": 30739,
+      "end_low": 30747,
+      "pool": "no_slot",
+      "CPU_steps": 111,
+      "template_read_addresses": []
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "original_instruction_positions_checked": 79,
+  "source_script_sha256": "16e82445214a56e3113444320e781d08da3529a6b8317e6e11a4cbbdf36c9482",
+  "original_marker_low_bytes": [
+    {
+      "address": 30657,
+      "value": 255
+    },
+    {
+      "address": 30667,
+      "value": 255
+    },
+    {
+      "address": 30677,
+      "value": 255
+    },
+    {
+      "address": 30687,
+      "value": 255
+    },
+    {
+      "address": 30697,
+      "value": 255
+    },
+    {
+      "address": 30707,
+      "value": 255
+    },
+    {
+      "address": 30717,
+      "value": 255
+    },
+    {
+      "address": 30727,
+      "value": 255
+    },
+    {
+      "address": 30737,
+      "value": 255
+    },
+    {
+      "address": 30747,
+      "value": 255
+    },
+    {
+      "address": 30757,
+      "value": 255
+    },
+    {
+      "address": 30767,
+      "value": 255
+    },
+    {
+      "address": 30777,
+      "value": 255
+    },
+    {
+      "address": 30787,
+      "value": 255
+    },
+    {
+      "address": 30797,
+      "value": 255
+    },
+    {
+      "address": 30807,
+      "value": 255
+    }
+  ],
+  "observer_controls": [
+    {
+      "operation": "read",
+      "PC": 24631,
+      "addresses": 16
+    },
+    {
+      "operation": "write",
+      "PC": 24633,
+      "addresses": 16
+    }
+  ],
+  "same_value_write_control": true,
+  "all_16_original_template_pointers": true,
+  "all_256_low_values": true,
+  "CPU_low_byte_reads": 0,
+  "low_byte_preserved": true,
+  "full_registers_including_R_T_compared": true,
+  "exact_memory_write_sequence_independent_of_low_byte": true,
+  "free_path_reads_eight_row_bytes_then_only_end_high": true,
+  "no_slot_path_reads_no_template_bytes": true,
+  "full_external_returns": true,
+  "input_IX_selected_directly": true,
+  "seed_builder_executed": false,
+  "one_alternative_coordinate_profile": true,
+  "all_template_call_inputs_exhausted": false,
+  "all_other_readers_excluded": false,
+  "global_low_byte_unused_proved": false,
+  "game_source_modified": false,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

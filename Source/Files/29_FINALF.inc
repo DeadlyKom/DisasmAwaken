@@ -1,7 +1,7 @@
-; -----------------------------------------
-; запись 29, FINALF.C
-; логическая длина 19114, полный секторный размер 19200
-; -----------------------------------------
+                ; -----------------------------------------
+                ; запись 29, FINALF.C
+                ; логическая длина 19114, полный секторный размер 19200
+                ; -----------------------------------------
                 assert $ == #0000
                 disp #6000
                 include "../Final/InitializeFinal.asm"
@@ -19,9 +19,9 @@
                 include "../Final/Interrupt.asm"                                ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #017A
-                ; Unknown, 24 исходных байта перед временным стеком, в проверенных фазах не затрагиваются
+                ; Неиспользуемые 24 байта перед рамкой IRQ в проверенных сценариях финала
                 ; Документация [временный стек прерывания](../../Docs/FinalCycle.md)
-                incbin "../Resources/29_FINALF/Unclassified017A_0192.bin"
+                incbin "../Final/Data/UnusedBeforeIrqFrame.bin"
                 assert $ == #0192
                 disp #6192
                 include "../Final/Data/IrqFrame.asm"
@@ -47,15 +47,15 @@
                 include "../FinalTemplates/BitmapLine.asm"
                 ent
                 assert $ == #027B
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                incbin "../Resources/29_FINALF/Unclassified001.bin"
+                ; Неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
+                incbin "../Final/Data/UnusedBitmapTemplateGap.bin"
                 assert $ == #027D
                 disp #627D
                 include "../FinalTemplates/AttributeRow.asm"
                 ent
                 assert $ == #0294
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                incbin "../Resources/29_FINALF/Unclassified002.bin"
+                ; Неиспользуемый промежуток в проверенных сценариях финала, исходные байты сохранены
+                incbin "../Final/Data/UnusedAttributeTemplateGap.bin"
                 assert $ == #0296
                 disp #6296
                 include "../Final/NextBitmapLine.asm"
@@ -77,8 +77,10 @@
                 ; исходный ресурс ZX_BITMAP
                 incbin "../Final/Resources/Frame2.bitmap"
                 assert $ == #4AA9
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
-                incbin "../Resources/29_FINALF/Unclassified004.bin"
+                ; Исходный байт #A3 по #AAA9, последний байт логической длины FINALF, загружается TR-DOS
+                ; Три bitmap заканчиваются на #AAA8, следующий байт не используется в проверенных сценариях финала
+                ; Документация [загрузка байта и границы проверенных обращений](../../Docs/FinalCycle.md)
+                incbin "../Final/Data/UnusedBitmapTail.bin"
                 assert $ == #4AAA
                 ; Физический суффикс выделенных секторов, неиспользуемость не установлена
                 ; Документация [границы и сохранение суффиксов](../../Docs/AllocatedSectorSuffixes.md)

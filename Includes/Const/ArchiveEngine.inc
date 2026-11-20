@@ -38,12 +38,15 @@ MeterWidth      equ #0F                                                         
 MeterTail       equ #0E                                                         ; ширина без первого атрибута
 MeterRows       equ #0A                                                         ; верхняя рамка, восемь строк и нижняя рамка
 MeterHeight     equ #08                                                         ; число вертикальных пикселей столбца
+MultiplyBits    equ #08                                                         ; число разрядов байтового множителя в MultiplyByteWord
 MeterAttribute  equ #14                                                         ; исходный атрибут полосы
 MeterAttrLeft   equ #D840                                                       ; первый атрибут левой полосы
 MeterAttrRight  equ #D851                                                       ; первый атрибут правой полосы
 MeterLeftTop    equ #C720                                                       ; верхняя строка левой полосы
 MeterRightTop   equ #C731                                                       ; верхняя строка правой полосы
 CharRowBytes    equ #20                                                         ; шаг знакоместного ряда экрана
+CharHeight      equ #08                                                         ; число растровых строк в одном знакоместном ряду
+CharLineMask    equ #07                                                         ; номер растровой строки внутри знакоместного ряда
 SceneHeadPage   equ #0D                                                         ; первая страница резервной копии фона
 SceneTailPage   equ #0E                                                         ; вторая страница резервной копии фона
 SceneSplitRow   equ #B2                                                         ; первая строка второй страницы

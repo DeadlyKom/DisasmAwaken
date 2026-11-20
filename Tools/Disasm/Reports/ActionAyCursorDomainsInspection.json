@@ -1,0 +1,391 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "direct_registered_writers": 27,
+  "external_writers": [
+    {
+      "pc": 24671,
+      "target": 60662,
+      "value": 61005,
+      "source_pc": 24668
+    },
+    {
+      "pc": 24763,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 24760
+    },
+    {
+      "pc": 25465,
+      "target": 60585,
+      "value": 61243,
+      "source_pc": 25462
+    },
+    {
+      "pc": 25557,
+      "target": 60585,
+      "value": 60980,
+      "source_pc": 25554
+    },
+    {
+      "pc": 28768,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 28765
+    },
+    {
+      "pc": 29251,
+      "target": 60585,
+      "value": 60865,
+      "source_pc": 29248
+    },
+    {
+      "pc": 29387,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 29384
+    },
+    {
+      "pc": 29418,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 29415
+    },
+    {
+      "pc": 29713,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 29710
+    },
+    {
+      "pc": 29771,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 29768
+    },
+    {
+      "pc": 29855,
+      "target": 60585,
+      "value": 60930,
+      "source_pc": 29852
+    },
+    {
+      "pc": 30056,
+      "target": 60585,
+      "value": 60840,
+      "source_pc": 30053
+    },
+    {
+      "pc": 30108,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 30105
+    },
+    {
+      "pc": 30167,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 30164
+    },
+    {
+      "pc": 30222,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 30219
+    },
+    {
+      "pc": 30258,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 30255
+    },
+    {
+      "pc": 43258,
+      "target": 60585,
+      "value": 61218,
+      "source_pc": 43255
+    },
+    {
+      "pc": 43321,
+      "target": 60662,
+      "value": 60815,
+      "source_pc": 43318
+    },
+    {
+      "pc": 44111,
+      "target": 60585,
+      "value": 0,
+      "source_pc": 44108
+    },
+    {
+      "pc": 44114,
+      "target": 60662,
+      "value": 0,
+      "source_pc": 44108
+    },
+    {
+      "pc": 58322,
+      "target": 60585,
+      "value": 60930,
+      "source_pc": 58319
+    },
+    {
+      "pc": 58349,
+      "target": 60585,
+      "value": 60955,
+      "source_pc": 58346
+    },
+    {
+      "pc": 60131,
+      "target": 60662,
+      "value": 61005,
+      "source_pc": 60128
+    }
+  ],
+  "internal_writer_sites": [
+    60637,
+    60644,
+    60718,
+    60725
+  ],
+  "streams": [
+    {
+      "start": 60815,
+      "active_rows": 6,
+      "terminator": 60839,
+      "active_cursors": [
+        60815,
+        60819,
+        60823,
+        60827,
+        60831,
+        60835
+      ],
+      "disabled_cursor_low_byte": 167
+    },
+    {
+      "start": 60840,
+      "active_rows": 6,
+      "terminator": 60864,
+      "active_cursors": [
+        60840,
+        60844,
+        60848,
+        60852,
+        60856,
+        60860
+      ],
+      "disabled_cursor_low_byte": 192
+    },
+    {
+      "start": 60865,
+      "active_rows": 16,
+      "terminator": 60929,
+      "active_cursors": [
+        60865,
+        60869,
+        60873,
+        60877,
+        60881,
+        60885,
+        60889,
+        60893,
+        60897,
+        60901,
+        60905,
+        60909,
+        60913,
+        60917,
+        60921,
+        60925
+      ],
+      "disabled_cursor_low_byte": 1
+    },
+    {
+      "start": 60930,
+      "active_rows": 6,
+      "terminator": 60954,
+      "active_cursors": [
+        60930,
+        60934,
+        60938,
+        60942,
+        60946,
+        60950
+      ],
+      "disabled_cursor_low_byte": 26
+    },
+    {
+      "start": 60955,
+      "active_rows": 6,
+      "terminator": 60979,
+      "active_cursors": [
+        60955,
+        60959,
+        60963,
+        60967,
+        60971,
+        60975
+      ],
+      "disabled_cursor_low_byte": 51
+    },
+    {
+      "start": 60980,
+      "active_rows": 6,
+      "terminator": 61004,
+      "active_cursors": [
+        60980,
+        60984,
+        60988,
+        60992,
+        60996,
+        61000
+      ],
+      "disabled_cursor_low_byte": 76
+    },
+    {
+      "start": 61005,
+      "active_rows": 53,
+      "terminator": 61217,
+      "active_cursors": [
+        61005,
+        61009,
+        61013,
+        61017,
+        61021,
+        61025,
+        61029,
+        61033,
+        61037,
+        61041,
+        61045,
+        61049,
+        61053,
+        61057,
+        61061,
+        61065,
+        61069,
+        61073,
+        61077,
+        61081,
+        61085,
+        61089,
+        61093,
+        61097,
+        61101,
+        61105,
+        61109,
+        61113,
+        61117,
+        61121,
+        61125,
+        61129,
+        61133,
+        61137,
+        61141,
+        61145,
+        61149,
+        61153,
+        61157,
+        61161,
+        61165,
+        61169,
+        61173,
+        61177,
+        61181,
+        61185,
+        61189,
+        61193,
+        61197,
+        61201,
+        61205,
+        61209,
+        61213
+      ],
+      "disabled_cursor_low_byte": 33
+    },
+    {
+      "start": 61218,
+      "active_rows": 6,
+      "terminator": 61242,
+      "active_cursors": [
+        61218,
+        61222,
+        61226,
+        61230,
+        61234,
+        61238
+      ],
+      "disabled_cursor_low_byte": 58
+    },
+    {
+      "start": 61243,
+      "active_rows": 5,
+      "terminator": 61263,
+      "active_cursors": [
+        61243,
+        61247,
+        61251,
+        61255,
+        61259
+      ],
+      "disabled_cursor_low_byte": 79
+    }
+  ],
+  "active_rows": 110,
+  "stream_read_min": 60815,
+  "stream_read_max": 61263,
+  "skipped_queue_addresses": [
+    36609,
+    36610,
+    36623,
+    36624,
+    36637,
+    36638,
+    36651,
+    36652,
+    36665,
+    36666,
+    36679,
+    36680,
+    36693,
+    36694,
+    36707,
+    36708,
+    36721,
+    36722,
+    36735,
+    36736,
+    36749,
+    36750,
+    36763,
+    36764,
+    36777,
+    36778,
+    36791,
+    36792,
+    36805,
+    36806,
+    36819,
+    36820,
+    36833,
+    36834,
+    36847,
+    36848
+  ],
+  "stream_read_queue_intersections": [],
+  "cursor_RAM_write_addresses": [
+    60585,
+    60586,
+    60662,
+    60663
+  ],
+  "requires_only_registered_cursor_updates_and_original_stream_bytes": true,
+  "requires_original_UpdateAyEffects_and_bank_0": true,
+  "requires_CPU_return_stack_outside_queue": true,
+  "indirect_ROM_stack_and_external_cursor_writers_exhausted": false,
+  "malformed_cursor_can_read_queue_bytes": true,
+  "global_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

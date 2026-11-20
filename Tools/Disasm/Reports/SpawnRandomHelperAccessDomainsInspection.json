@@ -1,0 +1,414 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "6fb57250d3256972b2558d594d85b0e018d5ee9e5f53b5035088e940113a3e30",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_instructions_checked": 119,
+  "helper_names": [
+    "FindReusableRecord",
+    "NextRandomWord10",
+    "NextRandomWord12",
+    "NextRandomWord13",
+    "NextRandomWord2",
+    "NextRandomWord3",
+    "NextRandomWord4",
+    "NextRandomWord7",
+    "NextRandomWord9",
+    "ReadObjectHeaderWord",
+    "SelectMemoryPage",
+    "StepFoldedRandom"
+  ],
+  "IX_preserved_by_all_own_and_transitive_helper_commands": true,
+  "random_state_domains": [
+    {
+      "stream": 2,
+      "entry": 60344,
+      "state_addresses": [
+        60394,
+        60395,
+        60396
+      ]
+    },
+    {
+      "stream": 3,
+      "entry": 60281,
+      "state_addresses": [
+        60379,
+        60380,
+        60381
+      ]
+    },
+    {
+      "stream": 4,
+      "entry": 60288,
+      "state_addresses": [
+        60415,
+        60416,
+        60417
+      ]
+    },
+    {
+      "stream": 7,
+      "entry": 60316,
+      "state_addresses": [
+        60412,
+        60413,
+        60414
+      ]
+    },
+    {
+      "stream": 9,
+      "entry": 60330,
+      "state_addresses": [
+        60388,
+        60389,
+        60390
+      ]
+    },
+    {
+      "stream": 10,
+      "entry": 60337,
+      "state_addresses": [
+        60391,
+        60392,
+        60393
+      ]
+    },
+    {
+      "stream": 12,
+      "entry": 60358,
+      "state_addresses": [
+        60400,
+        60401,
+        60402
+      ]
+    },
+    {
+      "stream": 13,
+      "entry": 60365,
+      "state_addresses": [
+        60403,
+        60404,
+        60405
+      ]
+    }
+  ],
+  "pool_read_addresses": [
+    41216,
+    41217,
+    41240,
+    41280,
+    41281,
+    41304,
+    41344,
+    41345,
+    41368,
+    41408,
+    41409,
+    41432,
+    41472,
+    41473,
+    41496,
+    41536,
+    41537,
+    41560,
+    41600,
+    41601,
+    41624,
+    41664,
+    41665,
+    41688,
+    41728,
+    41729,
+    41752,
+    41792,
+    41793,
+    41816,
+    41856,
+    41857,
+    41880,
+    41920,
+    41921,
+    41944,
+    41984,
+    41985,
+    42008,
+    42048,
+    42049,
+    42072,
+    42112,
+    42113,
+    42136,
+    42176,
+    42177,
+    42200,
+    42240,
+    42241,
+    42264,
+    42304,
+    42305,
+    42328,
+    42368,
+    42369,
+    42392,
+    42432,
+    42433,
+    42456,
+    42496,
+    42497,
+    42520,
+    42560,
+    42561,
+    42584,
+    42624,
+    42625,
+    42648,
+    42688,
+    42689,
+    42712,
+    42752,
+    42753,
+    42776,
+    42816,
+    42817
+  ],
+  "pool_write_addresses": [
+    41240,
+    41304,
+    41368,
+    41432,
+    41496,
+    41560,
+    41624,
+    41688,
+    41752,
+    41816,
+    41880,
+    41944,
+    42008,
+    42072,
+    42136,
+    42200,
+    42264,
+    42328,
+    42392,
+    42456,
+    42520,
+    42584,
+    42648,
+    42712,
+    42776
+  ],
+  "model_header_reads": [
+    {
+      "model_offset": 64,
+      "fixed_pointer_bytes": [
+        40512,
+        40513
+      ],
+      "bank": 4,
+      "header_bytes": [
+        49472,
+        49473
+      ]
+    },
+    {
+      "model_offset": 68,
+      "fixed_pointer_bytes": [
+        40516,
+        40517
+      ],
+      "bank": 4,
+      "header_bytes": [
+        49634,
+        49635
+      ]
+    },
+    {
+      "model_offset": 72,
+      "fixed_pointer_bytes": [
+        40520,
+        40521
+      ],
+      "bank": 4,
+      "header_bytes": [
+        50511,
+        50512
+      ]
+    },
+    {
+      "model_offset": 76,
+      "fixed_pointer_bytes": [
+        40524,
+        40525
+      ],
+      "bank": 4,
+      "header_bytes": [
+        51085,
+        51086
+      ]
+    },
+    {
+      "model_offset": 80,
+      "fixed_pointer_bytes": [
+        40528,
+        40529
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54915,
+        54916
+      ]
+    },
+    {
+      "model_offset": 84,
+      "fixed_pointer_bytes": [
+        40532,
+        40533
+      ],
+      "bank": 4,
+      "header_bytes": [
+        55168,
+        55169
+      ]
+    },
+    {
+      "model_offset": 88,
+      "fixed_pointer_bytes": [
+        40536,
+        40537
+      ],
+      "bank": 4,
+      "header_bytes": [
+        53696,
+        53697
+      ]
+    },
+    {
+      "model_offset": 92,
+      "fixed_pointer_bytes": [
+        40540,
+        40541
+      ],
+      "bank": 4,
+      "header_bytes": [
+        53844,
+        53845
+      ]
+    },
+    {
+      "model_offset": 96,
+      "fixed_pointer_bytes": [
+        40544,
+        40545
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54168,
+        54169
+      ]
+    },
+    {
+      "model_offset": 100,
+      "fixed_pointer_bytes": [
+        40548,
+        40549
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54393,
+        54394
+      ]
+    },
+    {
+      "model_offset": 104,
+      "fixed_pointer_bytes": [
+        40552,
+        40553
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54754,
+        54755
+      ]
+    },
+    {
+      "model_offset": 108,
+      "fixed_pointer_bytes": [
+        40556,
+        40557
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54602,
+        54603
+      ]
+    },
+    {
+      "model_offset": 112,
+      "fixed_pointer_bytes": [
+        40560,
+        40561
+      ],
+      "bank": 4,
+      "header_bytes": [
+        55838,
+        55839
+      ]
+    },
+    {
+      "model_offset": 116,
+      "fixed_pointer_bytes": [
+        40564,
+        40565
+      ],
+      "bank": 4,
+      "header_bytes": [
+        54024,
+        54025
+      ]
+    },
+    {
+      "model_offset": 120,
+      "fixed_pointer_bytes": [
+        40568,
+        40569
+      ],
+      "bank": 4,
+      "header_bytes": [
+        49854,
+        49855
+      ]
+    },
+    {
+      "model_offset": 124,
+      "fixed_pointer_bytes": [
+        40572,
+        40573
+      ],
+      "bank": 4,
+      "header_bytes": [
+        50922,
+        50923
+      ]
+    }
+  ],
+  "pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+  "parity_report_sha256": "ec37c47bdd22f9736ae790693d117e8449245cf7b3ad9c60b2e80e3fcc81cf65",
+  "parent_own_report_sha256": "d6d3f19b8a75b0bd1e07580711b744ccdd5f6d0817d4c505e3f3eda8a4f17bba",
+  "template_low_bytes_excluded_from_helper_nonstack_data_accesses": true,
+  "assumptions": [
+    "Исходные команды и таблица указателей сохранны, ModelBias равен 00 либо 20",
+    "Маркер пула A740 содержит 8080 и не повреждается, записи имеют шаг 64",
+    "Стековые слова не перекрывают таблицу и активные данные, IRQ/NMI и внешние писатели не вмешиваются",
+    "Порт 7FFD не заблокирован, банк 4 содержит исходный OBJECT3D"
+  ],
+  "bank3_effect_included": false,
+  "finish_spawn_tail_included": false,
+  "global_low_byte_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

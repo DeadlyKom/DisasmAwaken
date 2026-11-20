@@ -412,6 +412,44 @@
     "CA12": "c1",
     "CA13": "18ef"
   },
+  "source_script_sha256": "af4be02deb00472b68f58b03ec91d244cef0f82bb3b3fbe7ec92339349011fea",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "selected_record_every_intermediate_store_checked": true,
+  "selected_record_store_offsets_by_action": {
+    "move": [
+      0,
+      1
+    ],
+    "resize": [
+      2,
+      3
+    ],
+    "none": []
+  },
+  "selected_record_writer_cases": [
+    {
+      "pc": 51655,
+      "offset": 0,
+      "cases": 5888
+    },
+    {
+      "pc": 51657,
+      "offset": 1,
+      "cases": 5888
+    },
+    {
+      "pc": 51946,
+      "offset": 2,
+      "cases": 1792
+    },
+    {
+      "pc": 51948,
+      "offset": 3,
+      "cases": 1792
+    }
+  ],
+  "selected_record_EventHandler_never_written_in_checked_profiles": true,
+  "all_possible_native_inputs_and_aliases_exhausted": false,
   "interrupt_handler_executed": false,
   "input_hardware_executed": false,
   "native_execution_verified": false,

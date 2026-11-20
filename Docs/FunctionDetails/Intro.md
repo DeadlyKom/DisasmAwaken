@@ -230,6 +230,8 @@
 
 [Intro.CombineAttributeNibbles](../../Source/Intro/CombineAttributeNibbles.asm)
 
+[Точный контракт, матрица и стек](../IntroAttributeNibbles.md).
+
 Объединение восьми младших полубайтов HL с восемью старшими полубайтами BC в 64 атрибута DE.
 
 Вход `#6964`, запись 3, смещения `#0664..#0682`.
@@ -288,7 +290,9 @@
 
 [Intro.WriteJump](../../Source/Intro/WriteJump.asm)
 
-Создание инструкции JP DE по адресу HL, HL увеличивается на три.
+[Точный выходной указатель и проверка](../IntroJumpWriters.md).
+
+Создание JP nn с адресом из DE, HL указывает старший байт операнда.
 
 Вход `#69FE`, запись 3, смещения `#06FE..#0704`.
 
@@ -301,6 +305,8 @@
 ## WriteIndexJump
 
 [Intro.WriteIndexJump](../../Source/Intro/WriteIndexJump.asm)
+
+[Точный выходной указатель и проверка](../IntroJumpWriters.md).
 
 Создание инструкции JP (IX) в генерируемом коде.
 
@@ -552,6 +558,8 @@
 
 [Intro.SelectTexturePointerRow](../../Source/Intro/SelectTexturePointerRow.asm)
 
+[Точный контракт, флаги и проверка](../IntroPointerRow.md).
+
 Выбор строки #F000 + 16*A для генерируемого переноса #A800.
 
 Вход `#6C53`, запись 3, смещения `#0953..#0961`.
@@ -580,7 +588,9 @@
 
 [Intro.BuildPhaseTable](../../Source/Intro/BuildPhaseTable.asm)
 
-Запись 256 выборок исходной таблицы со сдвигом вправо на два бита и шагом C по индексу.
+[Точный контракт, размеры и проверка](../IntroPhaseTable.md).
+
+Выборки исходной страницы с шагом C и делением на четыре до конца страницы приёмника.
 
 Вход `#6D6A`, запись 3, смещения `#0A6A..#0A77`.
 

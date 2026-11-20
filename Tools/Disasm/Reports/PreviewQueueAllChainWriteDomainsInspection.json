@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 86,
+  "all_local_instructions_reached": true,
+  "conditional_branches_both_followed": true,
+  "abstract_states": 114,
+  "stores": [
+    {
+      "address": 61089,
+      "operation": "LD (HL),A",
+      "kind": "HL",
+      "domain_inclusive": [
+        50944,
+        51199
+      ]
+    },
+    {
+      "address": 61091,
+      "operation": "LD (#CF02),A",
+      "kind": "absolute",
+      "domain_inclusive": [
+        52994,
+        52994
+      ]
+    },
+    {
+      "address": 61104,
+      "operation": "LD (IX+#00),A",
+      "kind": "IX",
+      "domain_inclusive": [
+        50944,
+        51199
+      ]
+    },
+    {
+      "address": 61110,
+      "operation": "LD (HL),#01",
+      "kind": "HL",
+      "domain_inclusive": [
+        50944,
+        51199
+      ]
+    },
+    {
+      "address": 61128,
+      "operation": "LD (IX+#00),L",
+      "kind": "IX",
+      "domain_inclusive": [
+        50944,
+        51199
+      ]
+    },
+    {
+      "address": 61131,
+      "operation": "LD (HL),A",
+      "kind": "HL",
+      "domain_inclusive": [
+        50944,
+        51199
+      ]
+    },
+    {
+      "address": 61135,
+      "operation": "LD (#CF03),A",
+      "kind": "absolute",
+      "domain_inclusive": [
+        52995,
+        52995
+      ]
+    },
+    {
+      "address": 61140,
+      "operation": "PUSH DE",
+      "kind": "stack",
+      "domain_inclusive": [
+        50942,
+        51198
+      ]
+    },
+    {
+      "address": 61141,
+      "operation": "PUSH BC",
+      "kind": "stack",
+      "domain_inclusive": [
+        50940,
+        51196
+      ]
+    },
+    {
+      "address": 61145,
+      "operation": "PUSH HL",
+      "kind": "stack",
+      "domain_inclusive": [
+        50938,
+        51194
+      ]
+    },
+    {
+      "address": 61149,
+      "operation": "PUSH HL",
+      "kind": "stack",
+      "domain_inclusive": [
+        50936,
+        51192
+      ]
+    },
+    {
+      "address": 61153,
+      "operation": "PUSH AF",
+      "kind": "stack",
+      "domain_inclusive": [
+        50934,
+        51190
+      ]
+    },
+    {
+      "address": 61158,
+      "operation": "PUSH HL",
+      "kind": "stack",
+      "domain_inclusive": [
+        50933,
+        51189
+      ]
+    },
+    {
+      "address": 61162,
+      "operation": "PUSH HL",
+      "kind": "stack",
+      "domain_inclusive": [
+        50931,
+        51187
+      ]
+    }
+  ],
+  "indirect_pointer_store_domain_inclusive": [
+    50944,
+    51199
+  ],
+  "stack_store_domain_inclusive": [
+    50931,
+    51198
+  ],
+  "absolute_store_addresses": [
+    52994,
+    52995
+  ],
+  "external_continuations": [
+    60590,
+    61166
+  ],
+  "initial_pointer_highs_and_SP_unknown": true,
+  "queue_contents_keys_flags_and_index_unrestricted": true,
+  "termination_or_sorted_queue_proved": false,
+  "arbitrary_mid_function_entry_proved": false,
+  "scope": "Все локальные пути исходного InsertPreviewQueue от EE24, включая циклические ссылки. Неизменённые инструкции, без IRQ и внешних записей. Продолжения ECAE/EEEE не исполняются. Доказываются только области собственных записей, не правильность очереди.",
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

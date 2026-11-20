@@ -1,0 +1,891 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "source_script_sha256": "331f14e79c1643752e792b3ef8a062b4e9cb36c8bdefddc424777ee30fe74a95",
+  "instructions_verified": 25702,
+  "completed": [
+    {
+      "region": "Action",
+      "PC": 44819,
+      "operation": "JR NZ,#AF13",
+      "target_slot": 17,
+      "target_offset": 20243,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 44816,
+          "target": 44820,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 44693,
+      "target_max": 44948,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 44846,
+      "operation": "JR NZ,#AF2E",
+      "target_slot": 17,
+      "target_offset": 20270,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 44843,
+          "target": 44847,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 44720,
+      "target_max": 44975,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 53803,
+      "operation": "JR NC,#D263",
+      "target_slot": 17,
+      "target_offset": 29227,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 54162,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "Action",
+          "PC": 54485,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "Action",
+          "PC": 54500,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "Action",
+          "PC": 54511,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "Action",
+          "PC": 54719,
+          "target": 53804,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 53677,
+      "target_max": 53932,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 53827,
+      "operation": "JP #D100",
+      "target_slot": 17,
+      "target_offset": 29251,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 53817,
+          "target": 53828,
+          "size": 1
+        }
+      ],
+      "method": "all_256_low_operand_bytes_fixed_high_byte",
+      "target_count": 256,
+      "target_min": 53504,
+      "target_max": 53759,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 55211,
+      "operation": "JR #D7AB",
+      "target_slot": 17,
+      "target_offset": 30635,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 54747,
+          "target": 55212,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55085,
+      "target_max": 55340,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 55238,
+      "operation": "JR #D7C6",
+      "target_slot": 17,
+      "target_offset": 30662,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 54750,
+          "target": 55239,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55112,
+      "target_max": 55367,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 55736,
+      "operation": "JR #D9B8",
+      "target_slot": 17,
+      "target_offset": 31160,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 54753,
+          "target": 55737,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55610,
+      "target_max": 55865,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 57799,
+      "operation": "JR #E1C7",
+      "target_slot": 17,
+      "target_offset": 33223,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 57788,
+          "target": 57800,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 57673,
+      "target_max": 57928,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 57905,
+      "operation": "JR #E231",
+      "target_slot": 17,
+      "target_offset": 33329,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 57791,
+          "target": 57906,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 57779,
+      "target_max": 58034,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 57962,
+      "operation": "JR #E26A",
+      "target_slot": 17,
+      "target_offset": 33386,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 57794,
+          "target": 57963,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 57836,
+      "target_max": 58091,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Action",
+      "PC": 58781,
+      "operation": "JR #E59D",
+      "target_slot": 17,
+      "target_offset": 34205,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 58778,
+          "target": 58782,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 58655,
+      "target_max": 58910,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Controls",
+      "PC": 52528,
+      "operation": "CALL #CE16",
+      "target_slot": 22,
+      "target_offset": 3376,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 52335,
+          "target": 52529,
+          "size": 2
+        }
+      ],
+      "method": "original_writer_prefix_CPU_model",
+      "target_count": 2,
+      "target_min": 52758,
+      "target_max": 52829,
+      "UnpackResource_intersection": [],
+      "writer_proof": {
+        "targets": [
+          52758,
+          52829
+        ],
+        "CPU_cases": 256,
+        "source_prefix": [
+          52326,
+          52341
+        ],
+        "source_prefix_must_execute": true
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 52731,
+      "operation": "CALL #CE16",
+      "target_slot": 22,
+      "target_offset": 3579,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 52338,
+          "target": 52732,
+          "size": 2
+        }
+      ],
+      "method": "original_writer_prefix_CPU_model",
+      "target_count": 2,
+      "target_min": 52758,
+      "target_max": 52829,
+      "UnpackResource_intersection": [],
+      "writer_proof": {
+        "targets": [
+          52758,
+          52829
+        ],
+        "CPU_cases": 256,
+        "source_prefix": [
+          52326,
+          52341
+        ],
+        "source_prefix_must_execute": true
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 52915,
+      "operation": "JR #CEB3",
+      "target_slot": 22,
+      "target_offset": 3763,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 52910,
+          "target": 52916,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 52789,
+      "target_max": 53044,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Controls",
+      "PC": 55061,
+      "operation": "JR #D727",
+      "target_slot": 22,
+      "target_offset": 5909,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 55050,
+          "target": 55062,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 54935,
+      "target_max": 55190,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Controls",
+      "PC": 55309,
+      "operation": "JR #D80D",
+      "target_slot": 22,
+      "target_offset": 6157,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 55298,
+          "target": 55310,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55183,
+      "target_max": 55438,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Controls",
+      "PC": 55551,
+      "operation": "JR #D8FF",
+      "target_slot": 22,
+      "target_offset": 6399,
+      "writers": [
+        {
+          "region": "Controls",
+          "PC": 55540,
+          "target": 55552,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55425,
+      "target_max": 55680,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "ThreeD",
+      "PC": 53803,
+      "operation": "JR NC,#D263",
+      "target_slot": 19,
+      "target_offset": 4651,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 54162,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "ThreeD",
+          "PC": 54485,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "ThreeD",
+          "PC": 54500,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "ThreeD",
+          "PC": 54511,
+          "target": 53804,
+          "size": 1
+        },
+        {
+          "region": "ThreeD",
+          "PC": 54719,
+          "target": 53804,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 53677,
+      "target_max": 53932,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "ThreeD",
+      "PC": 53827,
+      "operation": "JP #D100",
+      "target_slot": 19,
+      "target_offset": 4675,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 53817,
+          "target": 53828,
+          "size": 1
+        }
+      ],
+      "method": "all_256_low_operand_bytes_fixed_high_byte",
+      "target_count": 256,
+      "target_min": 53504,
+      "target_max": 53759,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55211,
+      "operation": "JR #D7AB",
+      "target_slot": 19,
+      "target_offset": 6059,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 54747,
+          "target": 55212,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55085,
+      "target_max": 55340,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55238,
+      "operation": "JR #D7C6",
+      "target_slot": 19,
+      "target_offset": 6086,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 54750,
+          "target": 55239,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55112,
+      "target_max": 55367,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55736,
+      "operation": "JR #D9B8",
+      "target_slot": 19,
+      "target_offset": 6584,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 54753,
+          "target": 55737,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 55610,
+      "target_max": 55865,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Voxel",
+      "PC": 61002,
+      "operation": "JR NC,#EE53",
+      "target_slot": 21,
+      "target_offset": 586,
+      "writers": [
+        {
+          "region": "Voxel",
+          "PC": 60720,
+          "target": 61002,
+          "size": 1
+        }
+      ],
+      "method": "JR_C_or_NC_from_original_ED26_ED30_prefix",
+      "target_count": 2,
+      "target_min": 61004,
+      "target_max": 61011,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Voxel",
+      "PC": 61047,
+      "operation": "JP #0000",
+      "target_slot": 21,
+      "target_offset": 631,
+      "writers": [
+        {
+          "region": "Voxel",
+          "PC": 61011,
+          "target": 61048,
+          "size": 2
+        }
+      ],
+      "method": "original_writer_prefix_CPU_model",
+      "target_count": 66,
+      "target_min": 61050,
+      "target_max": 63741,
+      "UnpackResource_intersection": [],
+      "writer_proof": {
+        "targets": [
+          61050,
+          61053,
+          61134,
+          61137,
+          61218,
+          61221,
+          61302,
+          61305,
+          61386,
+          61389,
+          61470,
+          61473,
+          61554,
+          61557,
+          61638,
+          61641,
+          61722,
+          61725,
+          61806,
+          61809,
+          61890,
+          61893,
+          61974,
+          61977,
+          62058,
+          62061,
+          62142,
+          62145,
+          62226,
+          62229,
+          62310,
+          62313,
+          62394,
+          62397,
+          62478,
+          62481,
+          62562,
+          62565,
+          62646,
+          62649,
+          62730,
+          62733,
+          62814,
+          62817,
+          62898,
+          62901,
+          62982,
+          62985,
+          63066,
+          63069,
+          63150,
+          63153,
+          63234,
+          63237,
+          63318,
+          63321,
+          63402,
+          63405,
+          63486,
+          63489,
+          63570,
+          63573,
+          63654,
+          63657,
+          63738,
+          63741
+        ],
+        "CPU_cases": 512,
+        "source_prefix": [
+          60973,
+          61014
+        ],
+        "source_prefix_must_execute": true,
+        "opcode_writer_prefix": [
+          60710,
+          60723
+        ],
+        "allowed_JR_opcodes": [
+          48,
+          56
+        ]
+      }
+    },
+    {
+      "region": "Voxel",
+      "PC": 63993,
+      "operation": "JR #F9F9",
+      "target_slot": 21,
+      "target_offset": 3577,
+      "writers": [
+        {
+          "region": "Voxel",
+          "PC": 64062,
+          "target": 63994,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 63867,
+      "target_max": 64122,
+      "UnpackResource_intersection": []
+    },
+    {
+      "region": "Voxel",
+      "PC": 64028,
+      "operation": "JR #FA1C",
+      "target_slot": 21,
+      "target_offset": 3612,
+      "writers": [
+        {
+          "region": "Voxel",
+          "PC": 64065,
+          "target": 64029,
+          "size": 1
+        }
+      ],
+      "method": "all_256_relative_displacements",
+      "target_count": 256,
+      "target_min": 63902,
+      "target_max": 64157,
+      "UnpackResource_intersection": []
+    }
+  ],
+  "pending": [
+    {
+      "region": "Action",
+      "PC": 56898,
+      "operation": "JR C,#DE4F",
+      "target_slot": 17,
+      "target_offset": 32322,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 56891,
+          "target": 56898,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "Action",
+      "PC": 56956,
+      "operation": "JR C,#DE84",
+      "target_slot": 17,
+      "target_offset": 32380,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 56942,
+          "target": 56956,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "Action",
+      "PC": 56998,
+      "operation": "JR C,#DEB3",
+      "target_slot": 17,
+      "target_offset": 32422,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 56991,
+          "target": 56998,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "Action",
+      "PC": 57056,
+      "operation": "JR C,#DEE8",
+      "target_slot": 17,
+      "target_offset": 32480,
+      "writers": [
+        {
+          "region": "Action",
+          "PC": 57042,
+          "target": 57056,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56898,
+      "operation": "JR C,#DE4F",
+      "target_slot": 19,
+      "target_offset": 7746,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 56891,
+          "target": 56898,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56956,
+      "operation": "JR C,#DE84",
+      "target_slot": 19,
+      "target_offset": 7804,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 56942,
+          "target": 56956,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56998,
+      "operation": "JR C,#DEB3",
+      "target_slot": 19,
+      "target_offset": 7846,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 56991,
+          "target": 56998,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    },
+    {
+      "region": "ThreeD",
+      "PC": 57056,
+      "operation": "JR C,#DEE8",
+      "target_slot": 19,
+      "target_offset": 7904,
+      "writers": [
+        {
+          "region": "ThreeD",
+          "PC": 57042,
+          "target": 57056,
+          "size": 1
+        }
+      ],
+      "reason": "opcode_loaded_from_8D4F_value_domain_not_closed_here"
+    }
+  ],
+  "methods": {
+    "all_256_relative_displacements": 20,
+    "all_256_low_operand_bytes_fixed_high_byte": 2,
+    "original_writer_prefix_CPU_model": 3,
+    "JR_C_or_NC_from_original_ED26_ED30_prefix": 1
+  },
+  "direction_word_direct_writers": {
+    "direct_writers": [
+      {
+        "region": "Action",
+        "PC": 25565,
+        "operation": "LD (#8D4E),HL"
+      },
+      {
+        "region": "Action",
+        "PC": 56398,
+        "operation": "LD (#8D4E),DE"
+      },
+      {
+        "region": "Action",
+        "PC": 56732,
+        "operation": "LD (#8D4E),DE"
+      },
+      {
+        "region": "ThreeD",
+        "PC": 56398,
+        "operation": "LD (#8D4E),DE"
+      },
+      {
+        "region": "ThreeD",
+        "PC": 56732,
+        "operation": "LD (#8D4E),DE"
+      }
+    ],
+    "profiles": [
+      {
+        "start": 56367,
+        "stop": 56402,
+        "CPU_cases": 256,
+        "words": [
+          12449,
+          14505,
+          14513
+        ],
+        "Action_ThreeD_prefix_bytes_identical": true
+      },
+      {
+        "start": 56701,
+        "stop": 56736,
+        "CPU_cases": 256,
+        "words": [
+          12449,
+          14505,
+          14513
+        ],
+        "Action_ThreeD_prefix_bytes_identical": true
+      }
+    ],
+    "initialization_word": 14505,
+    "opcode_values": [
+      48,
+      56
+    ],
+    "input_byte_CPU_cases": 512,
+    "initializer_CPU_cases": 1,
+    "source_prefixes_must_execute": true,
+    "indirect_or_block_writers_exhausted": false,
+    "global_8D4F_invariant_proved": false
+  },
+  "original_instruction_families_and_registered_writers_required": true,
+  "full_word_writer_prefixes_must_execute": true,
+  "unregistered_writers_or_corruption_excluded": true,
+  "all_runtime_entries_into_unpacker_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

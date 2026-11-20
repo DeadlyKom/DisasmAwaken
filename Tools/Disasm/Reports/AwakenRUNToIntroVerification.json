@@ -1,0 +1,579 @@
+{
+  "passed": true,
+  "logical_basic_bytes": 119,
+  "copied_bytes_before_buffer_release": 124,
+  "copied_byte_after_autostart": 117,
+  "detached_line_suffix": {
+    "token": 202,
+    "token_text": "LINE",
+    "decimal_digits": "20",
+    "original_command_established": false
+  },
+  "first_sector_tail": {
+    "file_offsets": [
+      124,
+      256
+    ],
+    "observer_controls": {
+      "isolated_CPU_read_controls": 132,
+      "same_value_CPU_write_controls": 132,
+      "slice_read_controls": 132,
+      "slice_outside_endpoints_excluded": true,
+      "controls": [
+        {
+          "operation": "read",
+          "isolated_opcode": 126,
+          "ROM_byte_offset": 27,
+          "watched_addresses": 132
+        },
+        {
+          "operation": "write",
+          "isolated_opcode": 119,
+          "ROM_byte_offset": 754,
+          "watched_addresses": 132
+        }
+      ],
+      "separate_memory_from_boot_profile": true
+    },
+    "buffer_addresses": [
+      23969,
+      24101
+    ],
+    "reads_before_autostart": 0,
+    "writes_before_autostart": 132,
+    "original_reads_until_usr": 0,
+    "overwritten_before_usr": 132
+  },
+  "directory_and_service_reads": [
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "first_sector": [
+    18,
+    2
+  ],
+  "sector_read_destination": 23845,
+  "autostart_line": 20,
+  "actual_basic_usr_entry": 23873,
+  "next_intro_sector_word": 4610,
+  "catalogue_header_supplied": false,
+  "editor_command_parsing_executed": true,
+  "input_line_supplied_as_basic_tokens": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "continued_after_actual_BASIC_USR_without_CPU_or_FDC_reset": true,
+  "intro_read": {
+    "sectors": [
+      [
+        18,
+        3
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        18,
+        7
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        18,
+        12
+      ],
+      [
+        18,
+        13
+      ],
+      [
+        18,
+        14
+      ],
+      [
+        18,
+        15
+      ],
+      [
+        18,
+        16
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        19,
+        7
+      ],
+      [
+        19,
+        8
+      ],
+      [
+        19,
+        9
+      ],
+      [
+        19,
+        10
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        19,
+        12
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        19,
+        14
+      ],
+      [
+        19,
+        15
+      ],
+      [
+        19,
+        16
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        3
+      ],
+      [
+        20,
+        4
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        20,
+        8
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        20,
+        14
+      ]
+    ],
+    "destinations": [
+      [
+        [
+          18,
+          3
+        ],
+        25600
+      ],
+      [
+        [
+          18,
+          4
+        ],
+        25856
+      ],
+      [
+        [
+          18,
+          5
+        ],
+        26112
+      ],
+      [
+        [
+          18,
+          6
+        ],
+        26368
+      ],
+      [
+        [
+          18,
+          7
+        ],
+        26624
+      ],
+      [
+        [
+          18,
+          8
+        ],
+        26880
+      ],
+      [
+        [
+          18,
+          9
+        ],
+        27136
+      ],
+      [
+        [
+          18,
+          10
+        ],
+        27392
+      ],
+      [
+        [
+          18,
+          11
+        ],
+        27648
+      ],
+      [
+        [
+          18,
+          12
+        ],
+        27904
+      ],
+      [
+        [
+          18,
+          13
+        ],
+        28160
+      ],
+      [
+        [
+          18,
+          14
+        ],
+        28416
+      ],
+      [
+        [
+          18,
+          15
+        ],
+        28672
+      ],
+      [
+        [
+          18,
+          16
+        ],
+        28928
+      ],
+      [
+        [
+          19,
+          1
+        ],
+        29184
+      ],
+      [
+        [
+          19,
+          2
+        ],
+        29440
+      ],
+      [
+        [
+          19,
+          3
+        ],
+        29696
+      ],
+      [
+        [
+          19,
+          4
+        ],
+        29952
+      ],
+      [
+        [
+          19,
+          5
+        ],
+        30208
+      ],
+      [
+        [
+          19,
+          6
+        ],
+        30464
+      ],
+      [
+        [
+          19,
+          7
+        ],
+        30720
+      ],
+      [
+        [
+          19,
+          8
+        ],
+        30976
+      ],
+      [
+        [
+          19,
+          9
+        ],
+        31232
+      ],
+      [
+        [
+          19,
+          10
+        ],
+        31488
+      ],
+      [
+        [
+          19,
+          11
+        ],
+        31744
+      ],
+      [
+        [
+          19,
+          12
+        ],
+        32000
+      ],
+      [
+        [
+          19,
+          13
+        ],
+        32256
+      ],
+      [
+        [
+          19,
+          14
+        ],
+        32512
+      ],
+      [
+        [
+          19,
+          15
+        ],
+        32768
+      ],
+      [
+        [
+          19,
+          16
+        ],
+        33024
+      ],
+      [
+        [
+          20,
+          1
+        ],
+        33280
+      ],
+      [
+        [
+          20,
+          2
+        ],
+        33536
+      ],
+      [
+        [
+          20,
+          3
+        ],
+        33792
+      ],
+      [
+        [
+          20,
+          4
+        ],
+        34048
+      ],
+      [
+        [
+          20,
+          5
+        ],
+        34304
+      ],
+      [
+        [
+          20,
+          6
+        ],
+        34560
+      ],
+      [
+        [
+          20,
+          7
+        ],
+        34816
+      ],
+      [
+        [
+          20,
+          8
+        ],
+        35072
+      ],
+      [
+        [
+          20,
+          9
+        ],
+        35328
+      ],
+      [
+        [
+          20,
+          10
+        ],
+        35584
+      ],
+      [
+        [
+          20,
+          11
+        ],
+        35840
+      ],
+      [
+        [
+          20,
+          12
+        ],
+        36096
+      ],
+      [
+        [
+          20,
+          13
+        ],
+        36352
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        36608
+      ]
+    ],
+    "sector_coordinates": "track_zero_based_sector_one_based",
+    "count": 44,
+    "first_file_offset": 256,
+    "compared_bytes": 11264,
+    "first_BASIC_sector_reread": false,
+    "stop_PC": 25856,
+    "final_SP": 24575,
+    "following_sector_word": 5134
+  },
+  "later_reads_after_6500_excluded": false,
+  "modelled_FDC_and_ROM_paging": true,
+  "asynchronous_IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

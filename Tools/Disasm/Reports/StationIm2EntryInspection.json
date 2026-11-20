@@ -1,0 +1,368 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "timing_report_sha256": "8de6e7220128327cac80ae3ccc6ee96994e30a4b3bfb95a252298db0fd85fb17",
+  "source_script_sha256": "9a71473ced23b1c50c988f52e09ea8434070bb093c183939d62dfe392ca53c59",
+  "original_initialization_bytes": 28,
+  "vector_bus_values": 256,
+  "vector_target": 33153,
+  "ISR_entry": 39658,
+  "cases": [
+    {
+      "SP": 32766,
+      "PC": 57471,
+      "hardware_PC_addresses": [
+        32764,
+        32765
+      ],
+      "written_bytes": [
+        127,
+        224
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50747,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50745,
+        50746
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50782,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50780,
+        50781
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50792,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50790,
+        50791
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50802,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50800,
+        50801
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50822,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50820,
+        50821
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50832,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50830,
+        50831
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 50852,
+      "PC": 55824,
+      "hardware_PC_addresses": [
+        50850,
+        50851
+      ],
+      "written_bytes": [
+        16,
+        218
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 52672,
+      "PC": 60593,
+      "hardware_PC_addresses": [
+        52670,
+        52671
+      ],
+      "written_bytes": [
+        177,
+        236
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 61526,
+      "PC": 60737,
+      "hardware_PC_addresses": [
+        61524,
+        61525
+      ],
+      "written_bytes": [
+        65,
+        237
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 65498,
+      "PC": 59497,
+      "hardware_PC_addresses": [
+        65496,
+        65497
+      ],
+      "written_bytes": [
+        105,
+        232
+      ],
+      "ISR_entry": 39658
+    },
+    {
+      "SP": 65504,
+      "PC": 54492,
+      "hardware_PC_addresses": [
+        65502,
+        65503
+      ],
+      "written_bytes": [
+        220,
+        212
+      ],
+      "ISR_entry": 39658
+    }
+  ],
+  "forced_IRQ_acceptance": true,
+  "IRQ_phase_modeled": false,
+  "EI_delay_excluded": true,
+  "flat_entry_ISR_body_executed": false,
+  "banked_returns": {
+    "cases": [
+      {
+        "SP": 32766,
+        "PC": 57471,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 0,
+        "ISR_bank4_reads": 0,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50747,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50745,
+          50746
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50782,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50780,
+          50781
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50792,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50790,
+          50791
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50802,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50800,
+          50801
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50822,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50820,
+          50821
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50832,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50830,
+          50831
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 50852,
+        "PC": 55824,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          50850,
+          50851
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 52672,
+        "PC": 60593,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          52670,
+          52671
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 61526,
+        "PC": 60737,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          61524,
+          61525
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 65498,
+        "PC": 59497,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          65496,
+          65497
+        ],
+        "registers_and_SP_restored": true
+      },
+      {
+        "SP": 65504,
+        "PC": 54492,
+        "ISR_steps": 381,
+        "hardware_vector_and_ISR_base_T": 3405,
+        "hardware_bank4_writes": 2,
+        "ISR_bank4_reads": 2,
+        "ISR_bank4_writes": 0,
+        "final_bank4_changed_addresses": [
+          65502,
+          65503
+        ],
+        "registers_and_SP_restored": true
+      }
+    ],
+    "mode": 0,
+    "supplied_input_bits": 0,
+    "pointer_owner": 0,
+    "pointer_update_blocked": false,
+    "interrupted_frame_state_recreated": false,
+    "original_D3D_allocated_bytes": 16128,
+    "hardware_PC_word_preserved": true,
+    "D3D_continuation_executed": false
+  },
+  "callback_prefixes": [
+    {
+      "start": 26816,
+      "D3D_entry": 57471,
+      "base_T": 30,
+      "instructions": 2,
+      "IRQ_delivered": false
+    },
+    {
+      "start": 26880,
+      "D3D_entry": 57471,
+      "base_T": 163,
+      "instructions": 16,
+      "IRQ_delivered": false
+    }
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

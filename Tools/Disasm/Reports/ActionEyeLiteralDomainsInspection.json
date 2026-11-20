@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "watched_start": 39832,
+  "watched_end_exclusive": 39841,
+  "absolute_LD_overlap_candidates": [],
+  "neighboring_byte_accesses": [
+    {
+      "region": "Action",
+      "pc": 28668,
+      "slot": 17,
+      "offset": 4665,
+      "operation": "LD A,(#9B97)",
+      "direction": "read",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 28691,
+      "slot": 17,
+      "offset": 4688,
+      "operation": "LD (#9B97),A",
+      "direction": "write",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 30425,
+      "slot": 17,
+      "offset": 6422,
+      "operation": "LD A,(#9B97)",
+      "direction": "read",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 30438,
+      "slot": 17,
+      "offset": 6435,
+      "operation": "LD (#9B97),A",
+      "direction": "write",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 30460,
+      "slot": 17,
+      "offset": 6457,
+      "operation": "LD A,(#9B97)",
+      "direction": "read",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 30473,
+      "slot": 17,
+      "offset": 6470,
+      "operation": "LD (#9B97),A",
+      "direction": "write",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Action",
+      "pc": 57428,
+      "slot": 17,
+      "offset": 32852,
+      "operation": "LD A,(#9B97)",
+      "direction": "read",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    },
+    {
+      "region": "Controls",
+      "pc": 52280,
+      "slot": 22,
+      "offset": 3128,
+      "operation": "LD A,(#9B97)",
+      "direction": "read",
+      "width": 1,
+      "addresses": [
+        39831
+      ]
+    }
+  ],
+  "numeric_references_inside_range": [
+    {
+      "region": "Station",
+      "pc": 39829,
+      "slot": 4,
+      "offset": 15253,
+      "operation": "JR C,#9B98"
+    }
+  ],
+  "station_branch_target_instruction": {
+    "address": 39832,
+    "operation": "LD (#9A99),A",
+    "hex": "32999a",
+    "slot": 4,
+    "offset": 15256
+  },
+  "preceding_word_access_would_be_included": true,
+  "wrapped_second_byte_considered": true,
+  "same_CPU_address_does_not_imply_same_loaded_owner": true,
+  "computed_addresses_block_copies_and_stack_accesses_exhausted": false,
+  "all_undecoded_or_generated_code_exhausted": false,
+  "STP_field_purposes_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

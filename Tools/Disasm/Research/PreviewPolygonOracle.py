@@ -36,10 +36,10 @@ def edge_mask(masks, parity, column, mode, right):
  return masks[offset:offset + 2]
 
 
-def screen_rows(vertices, mode):
+def screen_rows(vertices, mode, origin=(0,0)):
  low = min(y for y, x in vertices)
  high = max(y for y, x in vertices)
- b, c = divmod(address(low, 0), 256)
+ b, c = divmod(address(low+origin[0], 0), 256)
  for row in range(low, high):
   left = boundary(vertices, row, -1)
   right = boundary(vertices, row, 1)
@@ -49,7 +49,7 @@ def screen_rows(vertices, mode):
   step = -((-delta) // height) if delta else 1
   # Carry определяется целым шагом до поправки дробной ошибки.
   packed = ((row & 7) * 8192 + left * 32 + mode * 2) & 65535
-  c = (c & 0xE0) | (right // 8)
+  c = (((c & 0xE0) | (right // 8)) + origin[1]//8) & 255
   b = (b + 1) & 255
   if packed + ((0x2000 + 32 * step) & 65535) > 65535:
    c += 32
@@ -57,6 +57,23 @@ def screen_rows(vertices, mode):
     b = (b - 8) & 255
    c &= 255
   yield row - low, left, right, base, b * 256 + c
+
+
+def raster_at_origin(source, vertices, mode, origin):
+ """Адресный проход исходной заливки, локальная фаза Y сохраняется при смещённой таблице."""
+ result=bytearray(source);first,delta=PATTERNS[mode]
+ for row,left,right,base,_ in screen_rows(vertices,mode,origin):
+  pattern=first^(delta if row&1 else 0)
+  for column in range(left,right):
+   pointer=base+origin[1]//8+column//8-0x4000
+   if pointer<0:
+    # Записи в ROM подавляются моделью памяти исходного CPU и не меняют bitmap.
+    assert pointer>=-0x4000,('Переполнение экранного адреса',origin,pointer)
+    continue
+   assert pointer<len(result),('Запись RAM за проверенным экранным буфером',origin,pointer)
+   mask=128>>(column&7)
+   result[pointer]=(result[pointer]&~mask)|(pattern&mask)
+ return bytes(result)
 
 
 def literal_mask_writes(source, vertices, mode, masks):

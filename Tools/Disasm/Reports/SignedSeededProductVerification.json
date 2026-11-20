@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": 131558,
+  "boundary_cases": 486,
+  "paired_sweeps": 2,
+  "every_word_value_per_coordinate_in_each_sweep": true,
+  "full_48_bit_Cartesian_input_exhausted": false,
+  "every_original_instruction_and_each_R_checked": true,
+  "mutable_operand_checked_separately": true,
+  "initial_R_values": 256,
+  "input_alternate_Carry_values": 2,
+  "full_register_context_checked": true,
+  "exact_only_E913_byte_written": true,
+  "no_stack_writes": true,
+  "external_return_preserved": true,
+  "M1_formula": "115+7*negative_HL+7*negative_BC+8*negative_result+2*popcount((abs_BC>>6)&255)+4*popcount(abs_BC&63)",
+  "M1_range": [
+    115,
+    170
+  ],
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

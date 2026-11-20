@@ -1,0 +1,919 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": [
+    {
+      "selector": 0,
+      "model": 0,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 25727,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "4e887672e73cee5f1edcefcd1babaa7afb5439c1160dc8fd17457e1bc178de81",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 26228,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "1d5f6e400d8733172e7081b293eb61042c4477be258b509a3385a1b822e5f810",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 26290,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "3ae39ff9a78036916ac93ed0b70282405bd32f43596a9715098faa7135ef834e",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 26864,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "3243048fcc49d2b30756230328861a95b3e7da4b2c02c54458f69bab36cafc01",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 29414,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "1caac4687101ce226b00ef02c0be6bd0ff5022695f496337ac305716f23f08e4",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 29361,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 11,
+      "bitmap_sha256": "058156f19f7920181f7808356d4706b7242ed81449f9fd70770784a460f71a5a",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 27458,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "21c8235803011fb56a19aeca3104ab9b08b3dc7e20b97c5d219cb83f36527868",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 28112,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "8cf300fb6e0be27f1e5c789ada043e67e9bd072ce301c8a1b143fd9ee30272c4",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 17580,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "9ebeb0d2cc7fe0157b9aa48e949c634dacc3bd8e495878efe35fbffb23f4128a",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 18204,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "1bc389b8d4c550635c4b8bebbe7121ecc27788fbd205b131a77c2b725036223d",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 18865,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "9f67bea8ab2baa84e33e6be37446e2db0de4c3584611c58ac4d0269ccde9a111",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 19283,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "5d6314224943a625ee50c9f1a4a94d98b21d34a0adfd77cffe7dff17c7072e5a",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 17131,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "994e2fe0114c595a8668e3d3baf2d474ab530ff5230edd16d38e5b192925f14b",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 19294,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "ae3e0c3665acaeacc0703a6159aea0012b186dbf5ecf95a8f1306d73b412f985",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 20241,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "ed09d62f9183483fd870cfac5ce6db2a5c669c49cb4085c553913655b150cf4c",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 21089,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 7,
+      "bitmap_sha256": "880aef16a2161b1c4f87215e102a89b2d52d1bfa6da9d49e99cb2d28f03fe144",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 29014,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 11,
+      "bitmap_sha256": "49b3c02695471d32bc2ac92515372892dc5e8fa4e8bd0feedf85dff66ee5cc01",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 31258,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "a661efa0d135e63c16ebcad9e49409bdc1b45c1df9fb3ca613a69c9621001074",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 31653,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "d1b5411a177c3d70aef8ec994923bcfa8e29c6c38f0995c8999a5f5e36215b4e",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 32662,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "8f545a843d7ea46cb75036d976b9633730cfabf29a93b3b673f549e74d29326c",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 30016,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "d7f9c2d3cbffa21145b3815a67b07a4f99e56ca40524d413bfcaf545f1befe7a",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 30428,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "a30f70cf86751da06ad74c1d3524ac1cd107013d37dc9a6f132a8dc78876e564",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 30552,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "1117ccf85ddb24e16361d56bc75e34e1f9f04463a11011b770fed9d8c40d2099",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 30515,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "9809f9921d56ede0fdbecf4a4ea833f48673458e6c4dbd094a37238d258cfe76",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 25727,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "4e887672e73cee5f1edcefcd1babaa7afb5439c1160dc8fd17457e1bc178de81",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 26228,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "1d5f6e400d8733172e7081b293eb61042c4477be258b509a3385a1b822e5f810",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 26290,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "3ae39ff9a78036916ac93ed0b70282405bd32f43596a9715098faa7135ef834e",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 26864,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "3243048fcc49d2b30756230328861a95b3e7da4b2c02c54458f69bab36cafc01",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 36007,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 20,
+      "bitmap_sha256": "f3b76fcb1df5562d22163de54b2c918f6887910690d1792c23dbf4f6e102d159",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 37627,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 18,
+      "bitmap_sha256": "9c07beaf880d6eef055885619a8b4b08dbbce5e7b3ef6cd082d7e2bc651413a0",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 39184,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 19,
+      "bitmap_sha256": "80ff417439dd445c1440f7dc52adcf05164d430f400f50088f08a89872c37cb2",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 38440,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 17,
+      "bitmap_sha256": "cb7870560e7fe5cafd4925eb815030d17a33af73740e5f79d7bfe4dea644f953",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 20171,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 6,
+      "bitmap_sha256": "d43f0f953ab1bfadb2a23a21d604ed36fba1c814afe43174f092e802030d2801",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 23328,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "2910a29c8e5d7a09276c3cbc5c53ef64092a2ec62d8e7806bd0c1a920ba56dda",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 24306,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "83fa5964304b4c2a3b960e3a7464d3d79e8134baef7f0c249b061275f76da659",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 25116,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "09b19b2cfc3fbe0008e8ffde499785552b52ec69f5540ecd7997737620bdf0a1",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 20475,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "edbaebdc841d42cfd145f8e551a41d053ebcebe37f8bcfb0b73eadb68254020d",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 24464,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 10,
+      "bitmap_sha256": "dd749684863bef3a37a249d683cb002aca0cc9088f6d731326ae957b93146094",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 24461,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 9,
+      "bitmap_sha256": "cc111246a43ea5b994ed3cea1bef949eeac6689275eb40f028b73e6f730ea356",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 24453,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 8,
+      "bitmap_sha256": "fed9f90eb90e05142d1989f9591b06c1b523d389273bebc25dbaf5a14cd01ead",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "frame": 1,
+      "accumulator": 0,
+      "steps": 38230,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 12,
+      "bitmap_sha256": "2d9564b9d4f9862e001777a3a5375b280fe4d28cf5853c1d9dd5f4c4b24d29c2",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "frame": 2,
+      "accumulator": 1,
+      "steps": 42625,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 14,
+      "bitmap_sha256": "e9d0bd616a2f80ab194c393ffe8cb4f54cb0d9dadd554f80b241ef8d07ac3e81",
+      "RAM_writes_between_5800_and_5FFF": 0,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "frame": 3,
+      "accumulator": 2,
+      "steps": 42125,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 13,
+      "bitmap_sha256": "ce5262f4d611d7aadfad0818f2aa2766730e01e25beb82ced27dea8941a8fcd2",
+      "RAM_writes_between_5800_and_5FFF": 6,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "frame": 4,
+      "accumulator": 255,
+      "steps": 47044,
+      "original_object_records": 1,
+      "accepted_objects": 1,
+      "queue_reasons": [
+        "accepted"
+      ],
+      "numeric_renderers": [
+        "inside"
+      ],
+      "pixel_events": 14,
+      "bitmap_sha256": "33027cb8d276db13ea2a4f7de8a1f3fe70e1dfefb429e4d360c6e27e12f197be",
+      "RAM_writes_between_5800_and_5FFF": 12,
+      "ROM_store_attempts": 0,
+      "ROM_store_examples": []
+    }
+  ],
+  "total_cases": 44,
+  "nodes": 44,
+  "pixel_events": 484,
+  "renderer_counts": {
+    "inside": 44
+  },
+  "all_11_original_models": true,
+  "four_sequential_frames_per_model": true,
+  "four_initial_bitmaps": true,
+  "original_object_coordinates_preserved": true,
+  "entire_6144_byte_bitmap_compared": true,
+  "entire_4000_5FFF_graphics_memory_compared": true,
+  "numeric_queue_build_before_CPU_execution": true,
+  "queue_pool_head_free_projection_face_flag_and_13_final_headers_compared": true,
+  "no_observed_helper_outputs_or_classifier_results_used": true,
+  "real_SetupPreviewModel_executed": true,
+  "original_StartStation_matrix_initialization_executed": true,
+  "matrix_initialization_instructions": 15,
+  "fixture_clip_profile": [
+    127,
+    95,
+    128,
+    96
+  ],
+  "fixture_screen_origin": [
+    57,
+    40
+  ],
+  "all_game_scenes_or_all_window_origins_proved": false,
+  "all_final_registers_proved": false,
+  "EI_executed_without_IRQ_delivery": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

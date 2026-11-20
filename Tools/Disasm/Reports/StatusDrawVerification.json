@@ -1,5 +1,17 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1": [
+    38,
+    39
+  ],
+  "whole_M1_min": 17265,
+  "whole_M1_max": 19509,
+  "whole_M1_distinct": 146,
+  "whole_execution_each_R_checked_without_IRQ": true,
+  "initial_R_values": 256,
+  "disabled_RET_M1": 1,
+  "disabled_all_R_full_context_except_time_and_RAM": true,
   "cases": 256,
   "disabled_cases": 256,
   "method": "complete_original_status_draw_registration_fill_strings_numbers_and_player_rank",

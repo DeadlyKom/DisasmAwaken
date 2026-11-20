@@ -2,6 +2,7 @@
                 module DrawMapScene
                 ; Документация [Map](../../Docs/FunctionDetails/Map.md)
                 ; Подробный разбор [порядок слоёв, ограничители списков, HALT, SP и выходные регистры](../../Docs/MapScene.md)
+                ; Возврат дуги [замена AF перед маркерами](../../Docs/ArcWorkspace.md#прямое-продолжение-после-диспетчера)
                 ; -----------------------------------------
                 ; XOR-композиция дуги, шести видов маркеров, цепочки и видимых секторных точек карты
                 ; исходная запись 7, файловые смещения #0000..#0230
@@ -11,6 +12,7 @@
                 ;   основной пятибайтовый ключ, MapSelection, SecondaryPointState.Cursor и оба сохранённых списка доступны
                 ;   действуют контракты DrawClippedMapArc, XorMapPointMarker и DrawMapPointChain, отрицательные ограничители достижимы
                 ;   четыре MapSectorTables содержат по 128 слов, bitmap и обычный стек доступны
+                ;   под входным SP доступны 24 байта, кадры, RasterStack и операнд восстановления C22E не повреждаются внешними записями
                 ;   источник пробуждения HALT и сохранение состояния обработчиком обеспечиваются окружением, во время стекового чтения требуется допустимый режим IRQ
                 ; Out:
                 ;   bitmap получает последовательную XOR-композицию дуги, маркеров, необязательной цепочки и всех принятых секторных точек
@@ -21,8 +23,10 @@
                 ;   IX сохраняет результат предшествующих обходов и DrawMapPointChain, IY и I инструкции процедуры и вызываемых помощников сохраняют
                 ;   SP восстановлен из операнда C22E, после обычного RET равен входному SP+2
                 ; Corrupt:
-                ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, bitmap, состояние дуги и изменяемые операнды сканера, R и временные слова CPU-стека вызываемых процедур
+                ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, bitmap, состояние дуги и изменяемые операнды сканера, R и 24 байта под входным SP
                 ; Note:
+                ;   при входном SP=S обычные стековые записи ограничены S-24..S-1, C14C сохраняет S, C22D восстанавливает его перед RET
+                ;   секторные POP используют отдельный SP от F1FE до F600, [доказательство полного возврата](../../Docs/ArcWorkspace.md#полный-возврат-drawmapscene) не доказывает безопасность IRQ и растровых адресов
                 ;   SystemInfoState.RangeSource объединяет сырые коды двух видов топлива, Radius равен утроенной показываемой дальности по модулю 256, инверсное декодирование количества здесь не выполняется
                 ;   первый список пропускает FF и заканчивается на 80..FE, второй заканчивается на любом 80..FF, курсор пропускается только при FF
                 ;   дополнительные коды 0 пропускают запись, 1..127 рисуют, 80..FF завершают, отдельной проверки количества нет
@@ -49,8 +53,8 @@ ScaleRadius:    LD L, A
                 ADD A, L
                 LD (@MapArcState.Radius), A
                 ; чтение раздельных младших и старших пар полных мировых координат
-                LD DE, (#9841)
-                LD BC, (#983F)
+                LD DE, (@SignatureInput.Entry.SecondWord)
+                LD BC, (@SignatureInput.Entry.FirstWord)
                 ; перепаковка WorldX в DE и WorldY в BC без арифметического изменения координат
                 LD A, D
                 LD D, C
@@ -65,7 +69,7 @@ ScaleRadius:    LD L, A
                 EX DE, HL
                 SBC HL, DE
                 ; чтение только младшего HalfX из изменяемого операнда перед вычитанием центра окна
-                LD DE, (#E109)
+                LD DE, (@MapArcPatch.HalfXEdgeBias)
                 LD D, #00
                 ; расчёт полного знакового смещения WorldX-OriginX-HalfX
                 OR A
@@ -98,22 +102,22 @@ AbsXReady:      LD A, L
                 JR C, @Map.DrawMapScene.PrepareY                                ; переход, если absX меньше Radius, горизонтальная грубая проверка пройдена
 
                 ; расчёт остатка absX-Radius-HalfX для проверки видимого горизонтального охвата
-                LD DE, (#E109)
+                LD DE, (@MapArcPatch.HalfXEdgeBias)
                 LD D, #00
                 OR A
                 SBC HL, DE
                 JR NC, @Map.DrawMapScene.DrawMarkers                            ; переход, если absX не меньше Radius+HalfX, пропустить дугу и продолжить маркеры
 
                 ; сборка полного OriginY перед вычитанием WorldY
-PrepareY:       LD A, (#6301)
+PrepareY:       LD A, (@MapViewState.OriginLow + 1)
                 LD L, A
-                LD A, (#6303)
+                LD A, (@MapViewState.OriginHigh + 1)
                 LD H, A
                 ; расчёт оборачиваемого OriginY-WorldY с очищенным Carry
                 OR A
                 SBC HL, BC
                 ; расчёт OriginY-WorldY+HalfY, направление этой разности противоположно разности X
-                LD DE, (#E006)
+                LD DE, (@MapArcPatch.HalfYCompare)
                 LD D, #00
                 ADD HL, DE
                 ; сохранение старшего байта знаковой разности Y в E перед вычислением модуля
@@ -142,7 +146,7 @@ AbsYReady:      LD A, L
                 JR C, @Map.DrawMapScene.BuildQuadrant                           ; переход, если absY меньше Radius, подготовить два признака квадранта
 
                 ; расчёт остатка absY-Radius-HalfY перед отказом от дуги
-                LD BC, (#E006)
+                LD BC, (@MapArcPatch.HalfYCompare)
                 LD B, #00
                 OR A
                 SBC HL, BC
@@ -165,9 +169,11 @@ BuildQuadrant:  EX AF, AF'
                 LD (@MapArcState.QuadrantCode), A
                 ; передача усечённых AbsX/AbsY, Radius и QuadrantCode диспетчеру отсечения дуги
                 CALL @Map.DrawClippedMapArc.Entry
+                ; первый маркер заменяет A по C231 и F по C243 до условного перехода
+                ; CALL и PUSH его рамки перезаписывают наблюдавшиеся остаточные слоты AF дуги до первого POP
                 ; чтение основного ключа для первого, основного маркера после дуги
-DrawMarkers:    LD DE, (#983F)
-                LD BC, (#9841)
+DrawMarkers:    LD DE, (@SignatureInput.Entry.FirstWord)
+                LD BC, (@SignatureInput.Entry.SecondWord)
                 LD HL, @MapMarkerSprites.Primary.Phase0
                 CALL @Map.XorMapPointMarker.Entry
                 ; чтение MapSelection для второго, выбранного маркера
@@ -192,7 +198,7 @@ DrawMarkers:    LD DE, (#983F)
                 LD HL, @MapMarkerSprites.Cursor.Phase0
                 CALL @Map.XorMapPointMarker.Entry
                 ; обход отмеченных звёзд, записи имеют пять байтов
-BeginStored:    LD HL, #990A
+BeginStored:    LD HL, @StoredMapPointsA.Point00
 ReadStored:     LD E, (HL)
                 ; проверка пустой записи FF перед проверкой отрицательного ограничителя
                 INC E
@@ -217,7 +223,7 @@ ReadStored:     LD E, (HL)
                 JP @Map.DrawMapScene.ReadStored
 
                 ; расчёт адреса следующей записи после пустого пятибайтового элемента
-SkipStored:     LD BC, #0005
+SkipStored:     LD BC, @FStoredMapPoint
                 ADD HL, BC
                 JP @Map.DrawMapScene.ReadStored
 
@@ -242,12 +248,12 @@ ReadAuxCode:    LD A, (HL)
                 CALL @Map.XorMapPointMarker.Entry
                 POP HL
                 ; расчёт следующего ключа с шагом четыре без проверки ёмкости таблицы
-NextAuxiliary:  LD BC, #0004
+NextAuxiliary:  LD BC, @FMapCoordinateKey
                 ADD IX, BC
                 JP @Map.DrawMapScene.ReadAuxCode
 
                 ; обход звёзд маршрута, здесь FF также завершает обход
-BeginSecondary: LD HL, #993D
+BeginSecondary: LD HL, @StoredMapPointsB.Point00
 ReadSecondary:  LD A, (HL)
                 ; проверка старшего бита первого байта очередного ключа
                 OR A
@@ -269,8 +275,8 @@ ReadSecondary:  LD A, (HL)
                 JP @Map.DrawMapScene.ReadSecondary
 
                 ; подготовка списка и порядка для построения линии маршрута
-DrawChain:      LD HL, #993D
-                LD DE, #9970
+DrawChain:      LD HL, @StoredMapPointsB.Point00
+                LD DE, @StoredMapOrder.Entry
                 ; проверка наличия хотя бы первой записи второго списка
                 BIT 7, (HL)
                 CALL Z, @Map.DrawMapPointChain.Entry                            ; вызов, если первый байт второго списка меньше 80, построить цепочку

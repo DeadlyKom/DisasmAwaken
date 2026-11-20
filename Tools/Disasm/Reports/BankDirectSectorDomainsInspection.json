@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "a54e1cb4c6df22a49d0745976c00cfa066505ac73e88c0d9650fcab553232c59",
+  "sector_domain_helper_sha256": "ab64bdf0d18971762db752743a392f515d357a033bb634c4c3ef9334eb58596a",
+  "previous_catalogue_report_sha256": "ae288c42952e6be7b51622da71e83ee006fdca29ac48e24e8f6c554f8de81bd5",
+  "original_catalogue_and_preparatory_sequences_rechecked": true,
+  "prepared_basic_system_word": 4610,
+  "ROM_context_reexecuted": false,
+  "banks": [
+    {
+      "slot": 33,
+      "name": "BANK0",
+      "start": 390656,
+      "end_exclusive": 407040,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    },
+    {
+      "slot": 34,
+      "name": "BANK1",
+      "start": 407040,
+      "end_exclusive": 423424,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    },
+    {
+      "slot": 35,
+      "name": "BANK2",
+      "start": 423424,
+      "end_exclusive": 439808,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    },
+    {
+      "slot": 36,
+      "name": "BANK3",
+      "start": 439808,
+      "end_exclusive": 456192,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    },
+    {
+      "slot": 37,
+      "name": "BANK4",
+      "start": 456192,
+      "end_exclusive": 472576,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    },
+    {
+      "slot": 38,
+      "name": "BANK5",
+      "start": 472576,
+      "end_exclusive": 488960,
+      "allocated_bytes": 16384,
+      "intersections": [],
+      "range_comparisons": 25
+    }
+  ],
+  "bank_count": 6,
+  "allocated_bytes": 98304,
+  "known_sector_ranges": [
+    {
+      "kind": "Basic_5D56",
+      "start": 74240,
+      "end_exclusive": 85504,
+      "sectors": 44
+    },
+    {
+      "kind": "Intro_6612",
+      "start": 85504,
+      "end_exclusive": 134656,
+      "sectors": 192
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 164608,
+      "end_exclusive": 167936,
+      "sectors": 13,
+      "backdrop_index": 0
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 167936,
+      "end_exclusive": 170752,
+      "sectors": 11,
+      "backdrop_index": 1
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 170752,
+      "end_exclusive": 173568,
+      "sectors": 11,
+      "backdrop_index": 2
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 173568,
+      "end_exclusive": 176640,
+      "sectors": 12,
+      "backdrop_index": 3
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 176640,
+      "end_exclusive": 178688,
+      "sectors": 8,
+      "backdrop_index": 4
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 178688,
+      "end_exclusive": 182272,
+      "sectors": 14,
+      "backdrop_index": 5
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 182272,
+      "end_exclusive": 187136,
+      "sectors": 19,
+      "backdrop_index": 6
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 187136,
+      "end_exclusive": 190976,
+      "sectors": 15,
+      "backdrop_index": 7
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 190976,
+      "end_exclusive": 194816,
+      "sectors": 15,
+      "backdrop_index": 8
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 194816,
+      "end_exclusive": 198144,
+      "sectors": 13,
+      "backdrop_index": 9
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 198144,
+      "end_exclusive": 203008,
+      "sectors": 19,
+      "backdrop_index": 10
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 203008,
+      "end_exclusive": 206080,
+      "sectors": 12,
+      "backdrop_index": 11
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 206080,
+      "end_exclusive": 210176,
+      "sectors": 16,
+      "backdrop_index": 12
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 210176,
+      "end_exclusive": 215296,
+      "sectors": 20,
+      "backdrop_index": 13
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 215296,
+      "end_exclusive": 220672,
+      "sectors": 21,
+      "backdrop_index": 14
+    },
+    {
+      "kind": "StationBoot_4178",
+      "start": 220672,
+      "end_exclusive": 225792,
+      "sectors": 20,
+      "backdrop_index": 15
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 233216,
+      "end_exclusive": 233728,
+      "sectors": 2,
+      "catalogue_slot": 11
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 233728,
+      "end_exclusive": 234240,
+      "sectors": 2,
+      "catalogue_slot": 12
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 234240,
+      "end_exclusive": 234752,
+      "sectors": 2,
+      "catalogue_slot": 13
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 234752,
+      "end_exclusive": 235264,
+      "sectors": 2,
+      "catalogue_slot": 14
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 235264,
+      "end_exclusive": 235776,
+      "sectors": 2,
+      "catalogue_slot": 15
+    },
+    {
+      "kind": "SAVE_74F6_or_746D",
+      "start": 235776,
+      "end_exclusive": 236288,
+      "sectors": 2,
+      "catalogue_slot": 16
+    },
+    {
+      "kind": "missing_SAVE_descriptor_FF",
+      "start": 0,
+      "end_exclusive": 512,
+      "sectors": 2
+    }
+  ],
+  "range_count": 25,
+  "pairwise_comparisons": 150,
+  "all_listed_ranges_disjoint": true,
+  "named_loads_legacy_FDC_changed_catalogue_and_indirect_entries_exhausted": false,
+  "banks_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

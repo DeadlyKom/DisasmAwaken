@@ -11,5 +11,44 @@
   "wrapped_sum_and_range_checked": true,
   "native_execution": false,
   "irq_executed": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "refresh": {
+    "cases": 3584,
+    "all_initial_R_values": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "own_M1_close": 9,
+    "own_M1_decrease": 11,
+    "own_M1_increase": 13,
+    "geometry_carry_early_return_tested": false,
+    "own_M1_geometry_carry_from_source": 2,
+    "observed_full_M1_range": [
+      413,
+      755
+    ],
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "real_bank_switches_choose_opcode_context": true,
+    "synthetic_callback_calls": 0,
+    "synthetic_callback_code": "LD HL,003F / RET",
+    "synthetic_callback_own_M1": 2,
+    "independent_whole_chain_M1_formula": false,
+    "all_final_registers_proved": false,
+    "interrupt_delivery_executed": false
+  },
+  "scratch_code_isolation": {
+    "instances": 3584,
+    "guarded_opcode_dispatches": 1399982,
+    "nearby_instructions_decoded": 0,
+    "instruction_byte_overlaps": 0,
+    "protected_ranges": [
+      {
+        "start": "B400",
+        "end_exclusive": "B486"
+      }
+    ],
+    "irq_supported": false,
+    "native_execution": false,
+    "isolated_scenario_only": true,
+    "full_game_proved": false
+  }
 }

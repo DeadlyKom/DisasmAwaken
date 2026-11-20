@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "method": "original_cpu_with_tail_access_observer_and_existing_numeric_model",
+  "total_cases": 1074,
+  "profiles": {
+    "free": 1065,
+    "no_slot": 3,
+    "linked_unavailable": 3,
+    "skip_once": 3
+  },
+  "paths": {
+    "phase_skip": 720,
+    "free_record": 351,
+    "class3_child_written": 348,
+    "parent_state_09": 75,
+    "no_free_record": 3,
+    "no_child_slot": 3,
+    "linked_unavailable": 3,
+    "skip_once": 3
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "original_executed_instruction_positions_checked": 98,
+  "source_script_sha256": "813ff341133e053f54cc68d5876b5b0fe394758fa619e1d9d34294d3d7f40499",
+  "physical_records": 26,
+  "tail_offsets": [
+    39,
+    63
+  ],
+  "watched_bytes": 650,
+  "observer_controls": [
+    {
+      "operation": "read",
+      "PC": 24631,
+      "addresses": 650
+    },
+    {
+      "operation": "write",
+      "PC": 24633,
+      "addresses": 650
+    }
+  ],
+  "neighbouring_addresses_excluded": [
+    41254,
+    42880
+  ],
+  "same_value_write_control": true,
+  "CPU_tail_reads": 0,
+  "CPU_tail_writes": 0,
+  "all_25_child_slots": true,
+  "all_256_initial_phase_bytes": true,
+  "parent_counter_values": [
+    0,
+    1,
+    2,
+    255
+  ],
+  "tail_patterns": [
+    "zero",
+    "FF",
+    "address_pattern"
+  ],
+  "exact_registers_flags_r_and_eight_banks": true,
+  "write_multiplicity_compared": true,
+  "all_external_returns_SP_0xC000": true,
+  "legacy_report_preserved": true,
+  "original_legacy_report_sha256": "730324a03ac3e2c7aa196fafb8ccc9410dcf4b0c4b47bfa16d4db3c1728b05c9",
+  "profile_inputs_prepared": true,
+  "interrupts_executed": false,
+  "native_reachability_proved": false,
+  "all_State0B_inputs_exhausted": false,
+  "global_tail_unused_proved": false,
+  "assembly_executed": false
+}

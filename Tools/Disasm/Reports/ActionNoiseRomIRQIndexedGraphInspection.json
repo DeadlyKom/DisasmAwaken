@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "entry": 56,
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "fixed_image_graph_instructions": 193,
+      "indexed_sites": [
+        {
+          "address": 69,
+          "operation": "INC (IY+#40)",
+          "hex": "fd3440",
+          "displacement": 64
+        },
+        {
+          "address": 764,
+          "operation": "LD C,(IY+#07)",
+          "hex": "fd4e07",
+          "displacement": 7
+        },
+        {
+          "address": 767,
+          "operation": "LD D,(IY+#01)",
+          "hex": "fd5601",
+          "displacement": 1
+        },
+        {
+          "address": 779,
+          "operation": "SET 5,(IY+#01)",
+          "hex": "fdcb01ee",
+          "displacement": 1
+        },
+        {
+          "address": 858,
+          "operation": "BIT 3,(IY+#30)",
+          "hex": "fdcb305e",
+          "displacement": 48
+        }
+      ],
+      "IY_changing_instructions": [],
+      "open_direct_control_edges": [],
+      "output_instructions": [],
+      "ROM_selection_effects_of_outputs_not_resolved": false,
+      "output_port_qualification_report": null,
+      "tail_alias_candidates": [
+        {
+          "seed": 149,
+          "IY": 42795,
+          "access_candidates": [
+            {
+              "instruction": 69,
+              "operation": "INC (IY+#40)",
+              "address": 42859
+            },
+            {
+              "instruction": 764,
+              "operation": "LD C,(IY+#07)",
+              "address": 42802
+            },
+            {
+              "instruction": 767,
+              "operation": "LD D,(IY+#01)",
+              "address": 42796
+            },
+            {
+              "instruction": 779,
+              "operation": "SET 5,(IY+#01)",
+              "address": 42796
+            }
+          ]
+        }
+      ],
+      "seed_E3_has_no_indexed_tail_alias": true
+    },
+    {
+      "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "fixed_image_graph_instructions": 564,
+      "indexed_sites": [
+        {
+          "address": 69,
+          "operation": "INC (IY+#40)",
+          "hex": "fd3440",
+          "displacement": 64
+        },
+        {
+          "address": 764,
+          "operation": "LD C,(IY+#07)",
+          "hex": "fd4e07",
+          "displacement": 7
+        },
+        {
+          "address": 767,
+          "operation": "LD D,(IY+#01)",
+          "hex": "fd5601",
+          "displacement": 1
+        },
+        {
+          "address": 779,
+          "operation": "SET 5,(IY+#01)",
+          "hex": "fdcb01ee",
+          "displacement": 1
+        },
+        {
+          "address": 858,
+          "operation": "BIT 3,(IY+#30)",
+          "hex": "fdcb305e",
+          "displacement": 48
+        },
+        {
+          "address": 14448,
+          "operation": "BIT 4,(IY+#01)",
+          "hex": "fdcb0166",
+          "displacement": 1
+        }
+      ],
+      "IY_changing_instructions": [],
+      "open_direct_control_edges": [],
+      "output_instructions": [
+        {
+          "address": 14489,
+          "operation": "OUT (C),A",
+          "hex": "ed79"
+        },
+        {
+          "address": 14492,
+          "operation": "OUT (C),L",
+          "hex": "ed69"
+        },
+        {
+          "address": 14498,
+          "operation": "OUT (C),A",
+          "hex": "ed79"
+        },
+        {
+          "address": 14472,
+          "operation": "OUT (C),A",
+          "hex": "ed79"
+        },
+        {
+          "address": 14478,
+          "operation": "OUT (C),A",
+          "hex": "ed79"
+        }
+      ],
+      "ROM_selection_effects_of_outputs_not_resolved": false,
+      "output_port_qualification_report": "Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json",
+      "tail_alias_candidates": [
+        {
+          "seed": 149,
+          "IY": 42795,
+          "access_candidates": [
+            {
+              "instruction": 69,
+              "operation": "INC (IY+#40)",
+              "address": 42859
+            },
+            {
+              "instruction": 14448,
+              "operation": "BIT 4,(IY+#01)",
+              "address": 42796
+            },
+            {
+              "instruction": 764,
+              "operation": "LD C,(IY+#07)",
+              "address": 42802
+            },
+            {
+              "instruction": 767,
+              "operation": "LD D,(IY+#01)",
+              "address": 42796
+            },
+            {
+              "instruction": 779,
+              "operation": "SET 5,(IY+#01)",
+              "address": 42796
+            }
+          ]
+        }
+      ],
+      "seed_E3_has_no_indexed_tail_alias": true
+    }
+  ],
+  "scope": "Синтаксический граф прямых целей в неизменной ROM. Условия не вычисляются, CALL включает цель и продолжение, RET заканчивает локальный путь. Стековые цели RET и банковые эффекты OUT не доказываются. Арифметические совпадения не объявляются исполненными обращениями.",
+  "CPU_executed": false,
+  "IRQ_executed": false,
+  "all_native_IRQ_paths_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -13,5 +13,24 @@
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false,
-  "full_face_pass_not_executed": true
+  "full_face_pass_not_executed": true,
+  "all_initial_R_values_across_fixtures": true,
+  "every_original_instruction_and_R_step_checked": true,
+  "all_registers_except_time_checked": true,
+  "full_logical_RAM_compared": true,
+  "M1_if_completed": "11 + 10 * visited_indices",
+  "M1_if_zero_code": "9 + 10 * visited_indices",
+  "commands_per_call": "M1 - 2",
+  "M1_by_outcome": {
+    "zero_code": {
+      "min": 19,
+      "max": 2569,
+      "distinct": 256
+    },
+    "completed": {
+      "min": 21,
+      "max": 2571,
+      "distinct": 256
+    }
+  }
 }

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "cases": 352,
+  "profiles_by_physical_bank": {
+    "0": 16,
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "6": 256,
+    "7": 16
+  },
+  "all_initial_A_F_and_R_values_in_bank6": true,
+  "joint_AF_and_last_byte_exhausted": false,
+  "physical_bank2_alias_checked": true,
+  "bank5_excluded_by_contract": true,
+  "M1_per_call": 32772,
+  "stepped_instructions_per_call": 16388,
+  "every_instruction_and_R_step_checked": true,
+  "all_registers_except_time_checked": true,
+  "all_physical_banks_compared": true,
+  "every_write_address_value_and_order_checked": true,
+  "CPU_stack_writes": 0,
+  "port_writes": 0,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

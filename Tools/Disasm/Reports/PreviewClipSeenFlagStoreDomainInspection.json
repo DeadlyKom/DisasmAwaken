@@ -1,0 +1,674 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "original_instructions_checked": 4086,
+  "explicit_indirect_or_block_write_inventory": {
+    "WritePreviewPolygonSpan": [
+      {
+        "pc": 53696,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53698,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53700,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53702,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53704,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53706,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53708,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53710,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53712,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53714,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53716,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53718,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53720,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53722,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53724,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53726,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53728,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53730,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53732,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53734,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53736,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53738,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53740,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53742,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53744,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53746,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53748,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53750,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53752,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53754,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53756,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53766,
+        "operation": "LD (BC),A"
+      }
+    ],
+    "StepPreviewPolygonRow": [
+      {
+        "pc": 53861,
+        "operation": "LD (BC),A"
+      },
+      {
+        "pc": 53881,
+        "operation": "LD (BC),A"
+      }
+    ],
+    "RenderPreviewClippedFaces": [
+      {
+        "pc": 56357,
+        "operation": "LD (DE),A"
+      },
+      {
+        "pc": 56362,
+        "operation": "LD (DE),A"
+      }
+    ],
+    "RenderPreviewInsideFaces": [
+      {
+        "pc": 56700,
+        "operation": "LD (DE),A"
+      },
+      {
+        "pc": 56705,
+        "operation": "LD (DE),A"
+      }
+    ],
+    "RasterizePreviewEdge": [
+      {
+        "pc": 56946,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 56948,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 56956,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 56998,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 57070,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 57072,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 57080,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 57122,
+        "operation": "LD (HL),A"
+      }
+    ],
+    "ClassifyPreviewVertices": [
+      {
+        "pc": 57237,
+        "operation": "LD (HL),A"
+      }
+    ],
+    "DrawPreviewPrices": [
+      {
+        "pc": 57601,
+        "operation": "LD (HL),#0A"
+      },
+      {
+        "pc": 57613,
+        "operation": "LD (DE),A"
+      }
+    ],
+    "PreviewClipCases": [
+      {
+        "pc": 57859,
+        "operation": "SET 0,(HL)"
+      },
+      {
+        "pc": 57885,
+        "operation": "SET 1,(HL)"
+      },
+      {
+        "pc": 57911,
+        "operation": "SET 2,(HL)"
+      },
+      {
+        "pc": 57937,
+        "operation": "SET 3,(HL)"
+      },
+      {
+        "pc": 58254,
+        "operation": "SET 0,(HL)"
+      },
+      {
+        "pc": 58289,
+        "operation": "SET 0,(HL)"
+      },
+      {
+        "pc": 58311,
+        "operation": "SET 0,(HL)"
+      },
+      {
+        "pc": 58358,
+        "operation": "SET 0,(HL)"
+      },
+      {
+        "pc": 58383,
+        "operation": "SET 1,(HL)"
+      },
+      {
+        "pc": 58423,
+        "operation": "SET 1,(HL)"
+      },
+      {
+        "pc": 58450,
+        "operation": "SET 1,(HL)"
+      },
+      {
+        "pc": 58481,
+        "operation": "SET 1,(HL)"
+      },
+      {
+        "pc": 58615,
+        "operation": "SET 2,(HL)"
+      },
+      {
+        "pc": 58634,
+        "operation": "SET 2,(HL)"
+      },
+      {
+        "pc": 58675,
+        "operation": "SET 2,(HL)"
+      },
+      {
+        "pc": 58712,
+        "operation": "SET 2,(HL)"
+      },
+      {
+        "pc": 58744,
+        "operation": "SET 3,(HL)"
+      },
+      {
+        "pc": 58772,
+        "operation": "SET 3,(HL)"
+      },
+      {
+        "pc": 58831,
+        "operation": "SET 3,(HL)"
+      },
+      {
+        "pc": 58847,
+        "operation": "SET 3,(HL)"
+      }
+    ],
+    "AppendPreviewClipTopIntersection": [
+      {
+        "pc": 59025,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59028,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59045,
+        "operation": "LD (HL),E"
+      },
+      {
+        "pc": 59047,
+        "operation": "LD (HL),#00"
+      }
+    ],
+    "AppendPreviewClipBottomIntersection": [
+      {
+        "pc": 59100,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59103,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59120,
+        "operation": "LD (HL),E"
+      },
+      {
+        "pc": 59122,
+        "operation": "LD (HL),#00"
+      }
+    ],
+    "AppendPreviewClipLeftIntersection": [
+      {
+        "pc": 59178,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59181,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59195,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59198,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59213,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59216,
+        "operation": "LD (HL),D"
+      }
+    ],
+    "AppendPreviewClipRightIntersection": [
+      {
+        "pc": 59271,
+        "operation": "LD (HL),#FF"
+      },
+      {
+        "pc": 59274,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59288,
+        "operation": "LD (HL),#FF"
+      },
+      {
+        "pc": 59291,
+        "operation": "LD (HL),#00"
+      },
+      {
+        "pc": 59306,
+        "operation": "LD (HL),#FF"
+      },
+      {
+        "pc": 59309,
+        "operation": "LD (HL),D"
+      }
+    ],
+    "AppendPreviewClipPoint": [
+      {
+        "pc": 59476,
+        "operation": "LD (HL),E"
+      },
+      {
+        "pc": 59478,
+        "operation": "LD (HL),D"
+      }
+    ],
+    "BuildPreviewQueue": [
+      {
+        "pc": 60745,
+        "operation": "LD (HL),A"
+      }
+    ],
+    "InsertPreviewQueue": [
+      {
+        "pc": 61089,
+        "operation": "LD (HL),A"
+      },
+      {
+        "pc": 61104,
+        "operation": "LD (IX+#00),A"
+      },
+      {
+        "pc": 61110,
+        "operation": "LD (HL),#01"
+      },
+      {
+        "pc": 61128,
+        "operation": "LD (IX+#00),L"
+      },
+      {
+        "pc": 61131,
+        "operation": "LD (HL),A"
+      }
+    ]
+  },
+  "inventory_sites": 97,
+  "inventory_functions": 15,
+  "seen_flag_stores": [
+    {
+      "pc": 57859,
+      "bit": 0,
+      "target": 49743,
+      "pointer_load": 57851,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 0,(HL)",
+        "JP NZ,#E7D5",
+        "SET 0,(HL)"
+      ]
+    },
+    {
+      "pc": 57885,
+      "bit": 1,
+      "target": 49743,
+      "pointer_load": 57877,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 1,(HL)",
+        "JP NZ,#E7CA",
+        "SET 1,(HL)"
+      ]
+    },
+    {
+      "pc": 57911,
+      "bit": 2,
+      "target": 49743,
+      "pointer_load": 57903,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 2,(HL)",
+        "JP NZ,#E7BF",
+        "SET 2,(HL)"
+      ]
+    },
+    {
+      "pc": 57937,
+      "bit": 3,
+      "target": 49743,
+      "pointer_load": 57929,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 3,(HL)",
+        "JP NZ,#E7B4",
+        "SET 3,(HL)"
+      ]
+    },
+    {
+      "pc": 58254,
+      "bit": 0,
+      "target": 49743,
+      "pointer_load": 58249,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 0,(HL)",
+        "SET 0,(HL)"
+      ]
+    },
+    {
+      "pc": 58289,
+      "bit": 0,
+      "target": 49743,
+      "pointer_load": 58284,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 0,(HL)",
+        "SET 0,(HL)"
+      ]
+    },
+    {
+      "pc": 58311,
+      "bit": 0,
+      "target": 49743,
+      "pointer_load": 58303,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 0,(HL)",
+        "JP NZ,#E7D5",
+        "SET 0,(HL)"
+      ]
+    },
+    {
+      "pc": 58358,
+      "bit": 0,
+      "target": 49743,
+      "pointer_load": 58353,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 0,(HL)",
+        "SET 0,(HL)"
+      ]
+    },
+    {
+      "pc": 58383,
+      "bit": 1,
+      "target": 49743,
+      "pointer_load": 58378,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 1,(HL)",
+        "SET 1,(HL)"
+      ]
+    },
+    {
+      "pc": 58423,
+      "bit": 1,
+      "target": 49743,
+      "pointer_load": 58415,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 1,(HL)",
+        "JP NZ,#E7CA",
+        "SET 1,(HL)"
+      ]
+    },
+    {
+      "pc": 58450,
+      "bit": 1,
+      "target": 49743,
+      "pointer_load": 58445,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 1,(HL)",
+        "SET 1,(HL)"
+      ]
+    },
+    {
+      "pc": 58481,
+      "bit": 1,
+      "target": 49743,
+      "pointer_load": 58476,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 1,(HL)",
+        "SET 1,(HL)"
+      ]
+    },
+    {
+      "pc": 58615,
+      "bit": 2,
+      "target": 49743,
+      "pointer_load": 58610,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 2,(HL)",
+        "SET 2,(HL)"
+      ]
+    },
+    {
+      "pc": 58634,
+      "bit": 2,
+      "target": 49743,
+      "pointer_load": 58626,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 2,(HL)",
+        "JP NZ,#E7BF",
+        "SET 2,(HL)"
+      ]
+    },
+    {
+      "pc": 58675,
+      "bit": 2,
+      "target": 49743,
+      "pointer_load": 58670,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 2,(HL)",
+        "SET 2,(HL)"
+      ]
+    },
+    {
+      "pc": 58712,
+      "bit": 2,
+      "target": 49743,
+      "pointer_load": 58707,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 2,(HL)",
+        "SET 2,(HL)"
+      ]
+    },
+    {
+      "pc": 58744,
+      "bit": 3,
+      "target": 49743,
+      "pointer_load": 58739,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 3,(HL)",
+        "SET 3,(HL)"
+      ]
+    },
+    {
+      "pc": 58772,
+      "bit": 3,
+      "target": 49743,
+      "pointer_load": 58767,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 3,(HL)",
+        "SET 3,(HL)"
+      ]
+    },
+    {
+      "pc": 58831,
+      "bit": 3,
+      "target": 49743,
+      "pointer_load": 58826,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 3,(HL)",
+        "SET 3,(HL)"
+      ]
+    },
+    {
+      "pc": 58847,
+      "bit": 3,
+      "target": 49743,
+      "pointer_load": 58839,
+      "local_operations": [
+        "LD HL,#C24F",
+        "BIT 3,(HL)",
+        "JP NZ,#E7B4",
+        "SET 3,(HL)"
+      ]
+    }
+  ],
+  "seen_flag_target": 49743,
+  "primitive_headers_checked": 223,
+  "target_is_not_primitive_header": true,
+  "target_is_not_mask_page": true,
+  "normal_dispatch_targets_checked": 71,
+  "direct_D3D_control_targets_and_original_normal_dispatch_do_not_bypass_pointer_load": true,
+  "instruction_operand_entries_included_in_bypass_check": true,
+  "inventory_excludes_absolute_stores_implicit_stack_and_generated_or_modified_code": true,
+  "arbitrary_external_or_nonstandard_table_entries_not_proved": true,
+  "other_77_indirect_sites_not_proved_by_this_SeenFlags_check": true,
+  "global_modes_5_to_7_unreachability_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

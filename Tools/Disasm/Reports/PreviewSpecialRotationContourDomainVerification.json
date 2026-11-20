@@ -1,0 +1,475 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "b01a17dfc9f6ad01a2ca0338925b1499e4503c2c9eaec93af89549344919a6ad",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "allocation_sha256": {
+    "4": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+    "6": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+    "7": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0"
+  },
+  "helper_source_sha256": {
+    "ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f"
+  },
+  "original_D3D_instructions_checked": 4086,
+  "profiles": [
+    {
+      "selector": 0,
+      "model": 0,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1347,
+      "coordinate_envelope": [
+        15,
+        98,
+        24,
+        52
+      ],
+      "modes": {
+        "1": 437,
+        "2": 438,
+        "3": 417,
+        "4": 55
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1095,
+      "coordinate_envelope": [
+        23,
+        89,
+        8,
+        68
+      ],
+      "modes": {
+        "1": 243,
+        "2": 387,
+        "3": 438,
+        "4": 27
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1054,
+      "coordinate_envelope": [
+        22,
+        89,
+        31,
+        45
+      ],
+      "modes": {
+        "0": 123,
+        "1": 250,
+        "2": 528,
+        "3": 125,
+        "4": 28
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 703,
+      "coordinate_envelope": [
+        16,
+        98,
+        17,
+        48
+      ],
+      "modes": {
+        "1": 140,
+        "2": 297,
+        "3": 204,
+        "4": 62
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1608,
+      "coordinate_envelope": [
+        14,
+        98,
+        25,
+        49
+      ],
+      "modes": {
+        "0": 119,
+        "1": 324,
+        "2": 566,
+        "3": 515,
+        "4": 84
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1222,
+      "coordinate_envelope": [
+        17,
+        93,
+        12,
+        64
+      ],
+      "modes": {
+        "1": 476,
+        "2": 313,
+        "3": 299,
+        "4": 134
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1347,
+      "coordinate_envelope": [
+        15,
+        98,
+        24,
+        52
+      ],
+      "modes": {
+        "1": 437,
+        "2": 438,
+        "3": 417,
+        "4": 55
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 2015,
+      "coordinate_envelope": [
+        13,
+        97,
+        21,
+        54
+      ],
+      "modes": {
+        "0": 190,
+        "1": 568,
+        "2": 677,
+        "3": 521,
+        "4": 59
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1100,
+      "coordinate_envelope": [
+        19,
+        94,
+        27,
+        52
+      ],
+      "modes": {
+        "0": 183,
+        "1": 309,
+        "2": 345,
+        "3": 237,
+        "4": 26
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1176,
+      "coordinate_envelope": [
+        17,
+        94,
+        21,
+        54
+      ],
+      "modes": {
+        "0": 108,
+        "1": 462,
+        "2": 300,
+        "3": 279,
+        "4": 27
+      },
+      "all_512_mask_bytes_preserved": true
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "frames": 128,
+      "angle_states": 128,
+      "initial_angles": [
+        0,
+        0,
+        0
+      ],
+      "orbit_base": [
+        8,
+        0,
+        0
+      ],
+      "final_angles": [
+        8,
+        0,
+        0
+      ],
+      "angles_returned_to_initial": false,
+      "angles_returned_to_orbit_base": true,
+      "contours": 1630,
+      "coordinate_envelope": [
+        0,
+        111,
+        14,
+        69
+      ],
+      "modes": {
+        "0": 349,
+        "1": 529,
+        "2": 362,
+        "3": 372,
+        "4": 18
+      },
+      "all_512_mask_bytes_preserved": true
+    }
+  ],
+  "CPU_frames": 1408,
+  "CPU_steps": 38803032,
+  "observed_contours": 14297,
+  "fill_mode_counts": {
+    "0": 1072,
+    "1": 4175,
+    "2": 4651,
+    "3": 3824,
+    "4": 575
+  },
+  "contour_byte_counts": {
+    "6": 5481,
+    "8": 8130,
+    "10": 307,
+    "12": 379
+  },
+  "observed_sufficient_coordinate_and_mode_condition_violations": [],
+  "violations_stored_at_most": 32,
+  "all_observed_coordinate_mode_and_size_conditions_met": true,
+  "initial_clip_bounds": {
+    "min_x": 0,
+    "max_x": 111,
+    "min_y": 0,
+    "max_y": 71
+  },
+  "initial_screen_origin": {
+    "x": 88,
+    "y": 80
+  },
+  "initial_scene_matrix_from_original_boot": true,
+  "input_A": 1,
+  "frames_per_model": 128,
+  "general_orientation_step_period_256_checked": false,
+  "special_A_1_same_initial_second_parity_orbit_checked": true,
+  "special_A_1_branch_exhausted": false,
+  "all_512_mask_bytes_preserved": true,
+  "fill_and_clipping_not_stubbed": true,
+  "flat_bank4_fixture": true,
+  "physical_paging_executed": false,
+  "EI_executed_but_interrupt_delivery_disabled": true,
+  "convexity_and_chain_contracts_independently_proved": false,
+  "arbitrary_windows_matrices_frames_or_global_extra_mask_nonuse_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

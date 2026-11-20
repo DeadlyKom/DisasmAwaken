@@ -1,0 +1,453 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "original_irq_graph_instructions": 193,
+      "stack_bottom": 49130,
+      "stack_top_exclusive": 49146,
+      "model_offset_accesses": [
+        {
+          "address": 41222,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41286,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41350,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41414,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41478,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41542,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41606,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41670,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41734,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41798,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41862,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41926,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41990,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42054,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42118,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42182,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42246,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42310,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42374,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42438,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42502,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42566,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42630,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42694,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42758,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42822,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        }
+      ],
+      "all_256_noise_IY_values_and_initial_system_IY": true,
+      "indexed_and_stack_positive_controls_passed": true
+    },
+    {
+      "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "original_irq_graph_instructions": 564,
+      "stack_bottom": 49114,
+      "stack_top_exclusive": 49146,
+      "model_offset_accesses": [
+        {
+          "address": 41222,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41286,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41350,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41414,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41478,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41542,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41606,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41670,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41734,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41798,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41862,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41926,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 41990,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42054,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42118,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42182,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42246,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42310,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42374,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42438,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42502,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42566,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42630,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42694,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42758,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        },
+        {
+          "address": 42822,
+          "indexed_pcs": [],
+          "other_indirect_pcs": [],
+          "absolute_pcs": [],
+          "stack_access_possible": false,
+          "access_possible": false
+        }
+      ],
+      "all_256_noise_IY_values_and_initial_system_IY": true,
+      "indexed_and_stack_positive_controls_passed": true
+    }
+  ],
+  "physical_record_count": 26,
+  "field_offset": 6,
+  "same_field_in_EndMarker_included": true,
+  "ROM128_output_ports_qualified": true,
+  "output_port_report": "Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json",
+  "scope": "Исходные ROM 48K/128-1, графы и адресные границы CheckActionNoiseIrqAddressDomain, штатная рамка шумового HALT. Исключены обращения к ModelOffset из этих обработчиков, не другие игровые писатели, иные рамки, изменённые ROM или код игры.",
+  "natural_odd_ModelOffset_globally_excluded": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

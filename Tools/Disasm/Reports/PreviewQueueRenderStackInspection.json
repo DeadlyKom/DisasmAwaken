@@ -1,0 +1,297 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "a6c9a594b9fce79a50174c93548ae462e8158c54bea032c805410eb0a9130ee8",
+  "composition_helper_sha256": "83adaf69a79a4c40909b12dc4f5d51a53d00b4d2f1f9d27ae48d017cb5917e2c",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "original_local_instructions_checked": 60,
+  "result": {
+    "abstract_states": 60,
+    "visited": [
+      61169,
+      61172,
+      61174,
+      61177,
+      61178,
+      61179,
+      61180,
+      61181,
+      61182,
+      61183,
+      61187,
+      61188,
+      61189,
+      61190,
+      61191,
+      61195,
+      61196,
+      61197,
+      61200,
+      61201,
+      61202,
+      61203,
+      61204,
+      61208,
+      61209,
+      61210,
+      61211,
+      61212,
+      61216,
+      61217,
+      61218,
+      61219,
+      61220,
+      61224,
+      61225,
+      61226,
+      61227,
+      61228,
+      61232,
+      61235,
+      61238,
+      61241,
+      61244,
+      61247,
+      61249,
+      61250,
+      61251,
+      61253,
+      61255,
+      61256,
+      61258,
+      61260,
+      61263,
+      61266,
+      61269,
+      61270,
+      61271,
+      61273,
+      61274,
+      61275
+    ],
+    "own_stack_sites": [
+      61177,
+      61235,
+      61238,
+      61241,
+      61244,
+      61260,
+      61266
+    ],
+    "normal_write_offsets": [
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "full_exit_SP_delta": 2,
+    "callee_contract_applications": [
+      {
+        "PC": 61235,
+        "target": 61278,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 61238,
+        "target": 54604,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 61241,
+        "target": 55446,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 61244,
+        "target": 57158,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 61260,
+        "target": 56655,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 61266,
+        "target": 56297,
+        "callee_entry_SP_offset": -4,
+        "callee_relative_writes": [
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1
+        ]
+      }
+    ]
+  },
+  "reused_report_sha256": {
+    "PreviewMatrixStackDomainsInspection.json": "141a8dd895c9c53f097c369b4b401c5e845750fec6249f33514ad9e767e47539",
+    "PreviewModelGroupStackInspection.json": "49224829333a0d0877b456624cfd0985f1bb83b2bb9d8b2c26beb62314a16fa1",
+    "PreviewClassifierStackDomainsInspection.json": "c8c31d0a31741128e8e7df04995a094f1fe8a2df9661028c6b2c3cb424c98d4d",
+    "PreviewFaceTraversalStackInspection.json": "64a6e1dba05b9857c80fd9237ad7bee5a93297e09e78f85aca9e42f3d86eff20"
+  },
+  "all_local_instructions_reached": true,
+  "per_node_stack_shape_fixed": true,
+  "sufficient_fixed_RAM_entry_SP_interval": [
+    16410,
+    49150
+  ],
+  "child_sufficient_intervals": {
+    "54604": [
+      16386,
+      49150
+    ],
+    "61278": [
+      16386,
+      49150
+    ],
+    "55446": [
+      16390,
+      49150
+    ],
+    "57158": [
+      16386,
+      49150
+    ],
+    "56655": [
+      16398,
+      49150
+    ],
+    "56297": [
+      16406,
+      49150
+    ]
+  },
+  "working_projection_stack_domain": [
+    50682,
+    50942
+  ],
+  "borrowed_fill_stack_addresses": [
+    65498,
+    65499,
+    65500,
+    65501,
+    65502,
+    65503
+  ],
+  "negative_controls_rejected": 2,
+  "parent_coverage_report_sha256": "49224829333a0d0877b456624cfd0985f1bb83b2bb9d8b2c26beb62314a16fa1",
+  "newly_covered_stack_sites": [
+    61177,
+    61235,
+    61238,
+    61241,
+    61244,
+    61260,
+    61266
+  ],
+  "newly_covered_stack_site_count": 7,
+  "covered_conditionally_in_combined_registry": 326,
+  "pending_stack_sites": [
+    57517,
+    57521,
+    57541,
+    57542,
+    57557,
+    57580,
+    57596,
+    57609,
+    57620,
+    57653,
+    57656,
+    57684,
+    57702,
+    57709
+  ],
+  "pending_local_domains": 14,
+  "mode": "static_call_contract_composition_not_CPU_stub_execution",
+  "assumptions": [
+    "Все локальные договоры шести помощников соблюдены, допустимые модели и рабочие курсоры подготовлены",
+    "Исходные команды, таблицы, узлы Next и слова стека сохраняются",
+    "Пиксельные и прочие записи не повреждают стек, сохранённые SP и рабочие данные",
+    "Входной S в достаточном интервале, IRQ/NMI и внешние писатели не вмешиваются"
+  ],
+  "cyclic_queue_termination_proved": false,
+  "callee_preconditions_proved_by_caller": false,
+  "actual_S_from_frame_and_global_stack_safety_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

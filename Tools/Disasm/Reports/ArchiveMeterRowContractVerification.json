@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cases": 65536,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_engine_matches_disk": true,
+  "own_original_instruction_bytes_checked": 15,
+  "outcomes": {
+    "same_character_row": 57344,
+    "next_character_row": 7168,
+    "next_screen_third": 1024
+  },
+  "exact_DE_AF_SP_R_and_base_T_checked": true,
+  "preserved_registers_checked": true,
+  "unchanged_memory_checked": true,
+  "column_low_five_bits_preserved": true,
+  "IFF0_and_IFF1_without_interrupt_requests_checked": true,
+  "scope": "Все 65536 входных DE, исходные 501E..502C, подготовленный возврат 3FFF и стек 7F40. Входные A/F варьируются, их полный совместный домен не перебирается. Без IRQ/NMI, аппаратных задержек памяти и полного вывода индикаторов.",
+  "assembly_executed": false,
+  "native_execution": false
+}

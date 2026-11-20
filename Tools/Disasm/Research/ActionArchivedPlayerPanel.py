@@ -9,7 +9,7 @@ DOCUMENT = 'ActionPanelPhysicalData'
 TAG = 'ActionArchivedPlayerPanel'
 REQUIRED_REPORTS = ('ActionArchivedPlayerPanelVerification', 'ActionPlayerEffectFieldsVerification')
 BINDINGS = ()
-WORD_FIELDS = (('Value', 2, 'исходное слово после ACTION, текущий потребитель неизвестен'),)
+WORD_FIELDS = (('Value', 2, 'слово PLAYER по A78D после ActionPanelEvents.Value.Flags, текущий потребитель неизвестен'),)
 SUFFIX_FIELDS = (
     ('Byte0', 1, 'исходный ноль после скорости, назначение неизвестно'),
     ('TypeCode', 1, 'полный класс игрока, большой эффект выбирает маску и допуск дочерних записей'),

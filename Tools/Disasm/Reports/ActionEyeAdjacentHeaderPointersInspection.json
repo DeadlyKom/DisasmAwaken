@@ -1,0 +1,544 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "profiles": [
+    {
+      "region": "Action",
+      "function": "BuildRenderCoefficients",
+      "path": "Source/Action/BuildRenderCoefficients.asm",
+      "tracked_register": "H",
+      "instructions_checked": 258,
+      "control_states_checked": 258,
+      "indirect_reads": [
+        {
+          "pc": 51614,
+          "operation": "BIT 0,(HL)",
+          "page": 155
+        },
+        {
+          "pc": 51627,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51635,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51669,
+          "operation": "LD B,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51673,
+          "operation": "LD C,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51678,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51685,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51692,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51703,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51718,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51720,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51737,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51739,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51754,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51756,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51770,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51772,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51782,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51784,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51810,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51812,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51827,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51829,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51843,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51845,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51855,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51857,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51883,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51885,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51899,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51901,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51911,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51913,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51939,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51941,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51956,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51958,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51972,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51974,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51984,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51986,
+          "operation": "LD A,(HL)",
+          "page": 152
+        }
+      ]
+    },
+    {
+      "region": "Action",
+      "function": "ComposeRenderMatrix",
+      "path": "Source/Action/ComposeRenderMatrix.asm",
+      "tracked_register": "IY",
+      "instructions_checked": 527,
+      "control_states_checked": 527,
+      "indirect_reads": [
+        {
+          "pc": 52009,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52045,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52122,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52199,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52283,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52363,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52443,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52506,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        }
+      ]
+    },
+    {
+      "region": "ThreeD",
+      "function": "BuildRenderCoefficients",
+      "path": "Source/ThreeD/BuildRenderCoefficients.asm",
+      "tracked_register": "H",
+      "instructions_checked": 258,
+      "control_states_checked": 258,
+      "indirect_reads": [
+        {
+          "pc": 51614,
+          "operation": "BIT 0,(HL)",
+          "page": 155
+        },
+        {
+          "pc": 51627,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51635,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51669,
+          "operation": "LD B,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51673,
+          "operation": "LD C,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51678,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51685,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51692,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51703,
+          "operation": "LD A,(HL)",
+          "page": 153
+        },
+        {
+          "pc": 51718,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51720,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51737,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51739,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51754,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51756,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51770,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51772,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51782,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51784,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51810,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51812,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51827,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51829,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51843,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51845,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51855,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51857,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51883,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51885,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51899,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51901,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51911,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51913,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51939,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51941,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51956,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51958,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51972,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51974,
+          "operation": "LD A,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51984,
+          "operation": "LD E,(HL)",
+          "page": 152
+        },
+        {
+          "pc": 51986,
+          "operation": "LD A,(HL)",
+          "page": 152
+        }
+      ]
+    },
+    {
+      "region": "ThreeD",
+      "function": "ComposeRenderMatrix",
+      "path": "Source/ThreeD/ComposeRenderMatrix.asm",
+      "tracked_register": "IY",
+      "instructions_checked": 527,
+      "control_states_checked": 527,
+      "indirect_reads": [
+        {
+          "pc": 52009,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52045,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52122,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52199,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52283,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52363,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52443,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        },
+        {
+          "pc": 52506,
+          "operation": "BIT 0,(IY+#00)",
+          "address": 39821
+        }
+      ]
+    }
+  ],
+  "all_conditional_paths_in_selected_procedures_checked": true,
+  "selected_9B8D_pointer_reads_overlap_EYE_STP": false,
+  "other_computed_pointers_and_block_copies_exhausted": false,
+  "STP_field_purposes_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

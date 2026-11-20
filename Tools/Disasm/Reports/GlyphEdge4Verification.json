@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "sequential_ReturnGlyph": false,
+  "input_Carry_values": 2,
+  "cases": 16384,
+  "initial_R_values": 256,
+  "rows_entries": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "own_M1_formula": "10*N",
+  "full_M1_formula": "10*N+13",
+  "shift": 4,
+  "edge": true,
+  "split_prefix": false,
+  "own_M1": null,
+  "full_M1": {
+    "1": [
+      23
+    ],
+    "2": [
+      33
+    ],
+    "3": [
+      43
+    ],
+    "4": [
+      53
+    ],
+    "5": [
+      63
+    ],
+    "6": [
+      73
+    ],
+    "7": [
+      83
+    ],
+    "8": [
+      93
+    ]
+  },
+  "every_original_instruction_and_R_checked": true,
+  "exact_XOR_write_sequence": true,
+  "full_restored_context_checked": true,
+  "no_stack_writes": true,
+  "frame_bytes": 16,
+  "synthetic_row_patterns": true,
+  "arbitrary_frame_overlap_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,5 +1,5 @@
                 module ControlOptions
-; Документация [настройки](../../../Docs/SettingsLabels.md)
+                ; Документация [настройки](../../../Docs/SettingsLabels.md)
                 assert $ == #99C8
 MouseOption:    FSettingWord { #81, #00 }                                       ; ValueOrRow, KeyMask, порядок исходного массива
 PitchUp:        FSettingWord { #FD, #02 }                                       ; ValueOrRow, KeyMask, порядок исходного массива

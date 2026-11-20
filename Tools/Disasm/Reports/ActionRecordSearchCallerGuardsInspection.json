@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "direct_callers": [
+    {
+      "call": 24812,
+      "path": "Source/Action/CreateLinkedMissileRecord.asm",
+      "sequence": [
+        {
+          "pc": 24812,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 24815,
+          "operation": "POP BC"
+        },
+        {
+          "pc": 24816,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": [
+        "POP BC"
+      ]
+    },
+    {
+      "call": 24957,
+      "path": "Source/Action/CreateBoostDebrisRecord.asm",
+      "sequence": [
+        {
+          "pc": 24957,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 24960,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 25667,
+      "path": "Source/Action/CreateCargoAndUpdateList.asm",
+      "sequence": [
+        {
+          "pc": 25667,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 25670,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 30881,
+      "path": "Source/Action/SpawnAlternate.asm",
+      "sequence": [
+        {
+          "pc": 30881,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 30884,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 31180,
+      "path": "Source/Action/SpawnAlternate.asm",
+      "sequence": [
+        {
+          "pc": 31180,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 31183,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 31599,
+      "path": "Source/Action/ScheduleSpawn.asm",
+      "sequence": [
+        {
+          "pc": 31599,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 31602,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 59525,
+      "path": "Source/Action/SpawnLinkedClass9Records.asm",
+      "sequence": [
+        {
+          "pc": 59525,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 59528,
+          "operation": "RET Z"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    },
+    {
+      "call": 62459,
+      "path": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "sequence": [
+        {
+          "pc": 62459,
+          "operation": "CALL #E9A1"
+        },
+        {
+          "pc": 62462,
+          "operation": "JP Z,#F572"
+        }
+      ],
+      "flags_preserving_intermediate_operations": []
+    }
+  ],
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "registered_mutations_touching_calls_or_guards": [],
+  "all_registered_direct_callers_guard_Z": true,
+  "POP_BC_preserves_returned_flags": true,
+  "pre_search_side_effects_or_cleared_ReuseByte_not_excluded": true,
+  "indirect_callers_or_unregistered_code_mutations_exhausted": false,
+  "intact_canonical_end_marker_required_for_PLAYER_exclusion": true,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

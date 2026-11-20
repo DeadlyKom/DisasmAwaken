@@ -1,6 +1,6 @@
                 module MapMarkerSprites
                 module Stored
-; Документация [источники и фазы маркеров](../../../Docs/MapMarkerSprites.md)
+                ; Документация [источники и фазы маркеров](../../../Docs/MapMarkerSprites.md)
                 assert $ == #D043
                 ; фаза X AND 7 = 0, семь пар строк и два сохранённых конечных байта
 Phase0:         FMapMarkerPhase { #C6, #00, #82, #00, #00, #00, #00, #00, #00, #00, #82, #00, #C6, #00, #00, #00 }

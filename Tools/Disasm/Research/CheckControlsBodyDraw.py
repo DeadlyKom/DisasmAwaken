@@ -1,5 +1,6 @@
 """D21A/D232, реальный выбор малого или большого рисователя после CP 09."""
 from collections import Counter
+import argparse
 import json
 import random
 
@@ -107,6 +108,9 @@ def profiles():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--primary-refresh-only', action='store_true')
+    args = parser.parse_args()
     flat = base_memory()
     banks = [bytearray([0xA0 + index] * 0x4000) for index in range(8)]
     banks[5], banks[2], banks[1] = bytearray(flat[0x4000:0x8000]), bytearray(flat[0x8000:0xC000]), bytearray(flat[0xC000:])
@@ -117,7 +121,16 @@ def main():
     touched = set()
     standard = list(profiles())
     primary_profiles = [(0xD227, *case[1:]) for case in standard if case[0] == 0xD21A]
-    for entry, x, y, radius, flags, mode in standard + primary_profiles:
+    cases = standard + primary_profiles
+    refresh_seeds, refresh_costs, own_costs = set(), [], Counter()
+    if args.primary_refresh_only:
+        # Проверка всех начальных R на малом пути и ещё одной серии на большом пути.
+        generator = random.Random(0xD227)
+        cases = [(0xD227, generator.randrange(256), generator.randrange(256),
+                  serial % 9 if serial < 256 else 9 + (serial - 256) % 247,
+                  generator.randrange(16), (0, 1, 2, 3, 4, 255)[serial % 6])
+                 for serial in range(512)]
+    for entry, x, y, radius, flags, mode in cases:
         serial = counts.total()
         stack = (0x9008, 0xBFFE)[serial & 1]
         pattern, background = (serial * 307) & 65535, (serial * 73) & 255
@@ -149,9 +162,35 @@ def main():
         simulator.set_tracer(trace)
         memory.writes = []
         memory.recording = True
-        simulator.run(start=entry, stop=0x3FFF)
+        if args.primary_refresh_only:
+            # Подсчёт выборок по реально исполняемым opcode, LD R/A,R и HALT требуют отдельного анализа.
+            simulator.registers[24] = entry
+            total_m1 = own_m1 = 0
+            refresh_seeds.add(initial[15])
+            while simulator.registers[24] != 0x3FFF:
+                pc = simulator.registers[24]
+                opcode = memory[pc]
+                assert opcode != 0x76, hex(pc)
+                if opcode == 0xED:
+                    assert memory[pc + 1] not in (0x4F, 0x5F), hex(pc)
+                if opcode in (0xDD, 0xFD):
+                    assert memory[pc + 1] not in (0xDD, 0xFD, 0xED), hex(pc)
+                increment = 2 if opcode in (0xCB, 0xDD, 0xED, 0xFD) else 1
+                old_r = simulator.registers[15]
+                simulator.run()
+                assert simulator.registers[15] == (old_r & 128) | ((old_r + increment) & 127), (hex(pc), old_r)
+                total_m1 += increment
+                if pc in (0xD227, 0xD22A, 0xD22C, 0xD22D, 0xD22F, 0xD232, 0xD235):
+                    own_m1 += increment
+                assert total_m1 < 1000000, 'Неожиданный цикл'
+            assert own_m1 == (7 if path.startswith('large_') else 3), (path, own_m1)
+            wanted[15] = (initial[15] & 128) | ((initial[15] + total_m1) & 127)
+            refresh_costs.append(total_m1)
+            own_costs[own_m1] += 1
+        else:
+            simulator.run(start=entry, stop=0x3FFF)
         memory.recording = False
-        compared = (*range(15), *range(16, 25), 26, 27)
+        compared = (*range(25), 26, 27) if args.primary_refresh_only else (*range(15), *range(16, 25), 26, 27)
         assert all(wanted[reg] == simulator.registers[reg] for reg in compared), (serial, hex(entry), radius, x, y, flags, mode, path,
             [(reg, wanted[reg], simulator.registers[reg]) for reg in compared if wanted[reg] != simulator.registers[reg]])
         observed = [item for item in memory.writes if item[0] != 2 or item[1] >= 3072]
@@ -172,7 +211,17 @@ def main():
         wrapper_calls=simulator.wrapper_calls,wrapper_returns=simulator.wrapper_returns,
         wrapper_initial_R_values=sorted(simulator.wrapper_initial_R),full_child_R_cost_proved=False,
         assembly_executed=False, irq_executed=False, native_execution=False)
-    (ROOT / 'Tools/Disasm/Reports/ControlsBodyDrawVerification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    report_path = ROOT / 'Tools/Disasm/Reports/ControlsBodyDrawVerification.json'
+    if args.primary_refresh_only:
+        assert refresh_seeds == set(range(256))
+        report.update(exact_registers_except_R=False, exact_registers_including_R=True,
+            every_executed_opcode_R_step_checked=True, initial_R_values=256,
+            full_child_R_cost_proved=True, full_M1_range=[min(refresh_costs), max(refresh_costs)],
+            own_M1_counts=dict(own_costs), primary_own_small_M1=3,
+            primary_own_large_M1=5, common_tail_own_M1=2,
+            full_input_product_exhausted=False, refresh_opcode_stream_is_not_independent_algorithm_oracle=True)
+        report_path = ROOT / 'Tools/Disasm/Reports/ControlsBodyPrimaryRefreshVerification.json'
+    report_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 
 

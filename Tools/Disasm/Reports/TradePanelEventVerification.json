@@ -19,5 +19,44 @@
   "script_body_not_executed": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "column_gate_all_registers_except_T_checked": true,
+  "column_gate_original_full_instruction_bytes_and_R_checked": true,
+  "column_gate_M1": {
+    "no_row": 3,
+    "sell": 11,
+    "buy": 12
+  },
+  "all_initial_R_in_gate_and_dispatch": true,
+  "partial_dispatch_every_opcode_prefix_bank_and_R_checked": true,
+  "partial_dispatch_mutable_immediate_operands_checked": false,
+  "partial_dispatch_M1_range": [
+    10,
+    1850
+  ],
+  "partial_own_M1": [
+    2,
+    7,
+    9,
+    15,
+    20
+  ],
+  "varied_I_IM_IFF_preserved": true,
+  "full_script_scroll_and_repaint_R_proved": false,
+  "scratch_code_isolation": {
+    "instances": 1024,
+    "guarded_opcode_dispatches": 425551,
+    "nearby_instructions_decoded": 0,
+    "instruction_byte_overlaps": 0,
+    "protected_ranges": [
+      {
+        "start": "B400",
+        "end_exclusive": "B488"
+      }
+    ],
+    "irq_supported": false,
+    "native_execution": false,
+    "isolated_scenario_only": true,
+    "full_game_proved": false
+  }
 }

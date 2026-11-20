@@ -8,6 +8,20 @@
   "row_count_operand_written_only_by_counter": true,
   "final_af_is_page_selection": true,
   "full_bitmap_attributes_and_d3d_bank_compared": true,
+  "wrapper_and_two_bank_selectors_m1": {
+    "6952": 33,
+    "6963": 35
+  },
+  "before_child_m1": 17,
+  "after_child_m1": {
+    "6952": 16,
+    "6963": 18
+  },
+  "every_wrapper_instruction_and_R_step_checked": true,
+  "child_R_modulo_contribution_observed": true,
+  "full_child_m1_count_proved": false,
+  "all_initial_R_values": true,
+  "I_IM_IFF_preserved": true,
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false

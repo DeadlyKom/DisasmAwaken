@@ -1,5 +1,19 @@
 {
   "passed": true,
+  "own_pre_DOS_M1": [
+    40
+  ],
+  "full_pre_DOS_M1": [
+    661
+  ],
+  "post_DOS_M1": [
+    1030
+  ],
+  "pre_and_post_initial_R_values": 256,
+  "each_original_own_instruction_checked": true,
+  "each_step_R_checked_outside_DOS": true,
+  "post_DOS_full_flags_and_preserved_context_checked": true,
+  "DOS_R_excluded": true,
   "cases": 256,
   "method": "original_relocated_station_exit_real_music_and_explicit_disk_postcondition",
   "real_music_initializer_executed": true,

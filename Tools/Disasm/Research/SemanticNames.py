@@ -98,9 +98,11 @@ VISUAL_EFFECT_FIELDS = {
 
 
 from ActionPanelPhysicalData import name_operands as action_panel_physical_name_operands
+from VoxelSpriteClipFacts import name_operands as voxel_sprite_clip_name_operands
 
 
 def name_operands(region, function_address, operation):
+    operation = voxel_sprite_clip_name_operands(region, function_address, operation)
     operation = action_panel_physical_name_operands(region, function_address, operation)
     if (region, function_address) == ("Action", 0xE020):
         operation = operation.replace('LD HL, #001B', 'LD HL, @FActionRecord.ViewPosition.X.High')
@@ -1798,6 +1800,7 @@ DOCUMENTS.update({("Controls", a): ("ControlsPointRespawn", "алгоритм и
 
 ACTION_FIXED_OPERANDS = {
     0xF760: ('BIT 1,', 'BIT @ActionArrivalConst.RocketAttackBit,'),
+    0xF788: ('CP #1A', 'CP @ActionRecordIndexConst.PlayerIndex'),
     0x6B0D: ('#CEFA', '@Controls.ProjectAndDrawBody.Entry'),
     0x6C86: ('#CEFA', '@Controls.ProjectAndDrawBody.Entry'),
     0x6E1E: ('#FA3A', '@Voxel.DrawProjectedEffect.Entry'),

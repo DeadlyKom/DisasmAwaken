@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "literal_dispatcher_mentions": [
+    [
+      "Map",
+      49313,
+      "CALL #DFC3"
+    ]
+  ],
+  "checked_sequences": {
+    "49313": [
+      "CALL #DFC3",
+      "LD DE,(#983F)",
+      "LD BC,(#9841)",
+      "LD HL,#CFC3",
+      "CALL #C231"
+    ],
+    "49713": [
+      "LD A,B",
+      "LD B,E",
+      "LD E,A",
+      "PUSH HL",
+      "PUSH DE",
+      "LD HL,(#6302)",
+      "LD DE,(#6300)",
+      "LD A,D",
+      "LD D,L",
+      "LD L,A",
+      "PUSH HL",
+      "LD H,B",
+      "LD L,C",
+      "OR A"
+    ]
+  },
+  "incoming_A_replaced_at": 49713,
+  "incoming_F_replaced_at": 49731,
+  "no_old_A_or_F_consumption_before_replacement": true,
+  "old_observed_AF_stack_slots_relative_to_post_return_SP": [
+    -6,
+    -5
+  ],
+  "stack_writes_before_first_POP_or_conditional": [
+    {
+      "instruction": 49327,
+      "offsets": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "instruction": 49716,
+      "offsets": [
+        -4,
+        -3
+      ]
+    },
+    {
+      "instruction": 49717,
+      "offsets": [
+        -6,
+        -5
+      ]
+    },
+    {
+      "instruction": 49728,
+      "offsets": [
+        -8,
+        -7
+      ]
+    }
+  ],
+  "previous_bit_report_sha256": "1830a0cc94f43360047ebd22e5c58fac73fbaccd97dd86ae11aac80319db02ee",
+  "historical_geometry_cases": 6144,
+  "historical_bit_model_rerun": false,
+  "requires_valid_nonoverlapping_stack_inputs_and_no_IRQ": true,
+  "all_geometries_or_indirect_entries_exhausted": false,
+  "original_0F_initializer_purpose_proved": false,
+  "global_high_bit_unusedness_proved": false,
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

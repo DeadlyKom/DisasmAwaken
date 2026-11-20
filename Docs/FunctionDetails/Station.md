@@ -64,6 +64,10 @@
 
 [Station.StopMusic](../../Source/Station/StopMusic.asm)
 
+Неиспользуемый вход текущей версии, классификация принята после поиска
+вызывающих путей. Двухсловный входной кадр и алгоритм сохранены,
+архивный EXAS не считается доказанным текущим вызывающим кодом.
+
 Глушение AY в банке музыки, установка IM 1 и выход через двухсловную CPU-рамку. [Алгоритм и проверка](../StopMusic.md).
 
 Вход `#63AA`, запись 4, смещения `#0656..#066E`.
@@ -998,11 +1002,11 @@ CR-подписи установок среды и общий цикл теку�
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## HandleItem31
+## HandleMissionHover
 
-[Station.HandleItem31](../../Source/Station/HandleItem31.asm)
+[Station.HandleMissionHover](../../Source/Station/HandleMissionHover.asm)
 
-Вход наведения элемента 31, хвостовое обновление подсветки миссии.
+Вход наведения области миссии, хвостовое обновление подсветки двух строк.
 
 Вход `#6E99`, запись 4, смещения `#1145..#1147`.
 
@@ -1026,9 +1030,9 @@ CR-подписи установок среды и общий цикл теку�
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem31
+## DrawMissionOfferName
 
-[Station.DrawItem31](../../Source/Station/DrawItem31.asm)
+[Station.DrawMissionOfferName](../../Source/Station/DrawMissionOfferName.asm)
 
 Рамка элемента цели миссии, сброс строки наведения и печать сформированного имени.
 
@@ -1304,9 +1308,9 @@ JP-обёртка наведения оснащения с текущим счё
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## HandleItem40
+## HandleContextMenuHover
 
-[Station.HandleItem40](../../Source/Station/HandleItem40.asm)
+[Station.HandleContextMenuHover](../../Source/Station/HandleContextMenuHover.asm)
 
 Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu.
 
@@ -1347,9 +1351,9 @@ JP-обёртка наведения оснащения с текущим счё
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem40
+## DrawContextMenu
 
-[Station.DrawItem40](../../Source/Station/DrawItem40.asm)
+[Station.DrawContextMenu](../../Source/Station/DrawContextMenu.asm)
 
 Регистрация и рамка контекстного меню, сброс выделения и печать восьми команд.
 
@@ -1599,11 +1603,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem30
+## DrawShipTradeConfirmButton
 
-[Station.DrawItem30](../../Source/Station/DrawItem30.asm)
+[Station.DrawShipTradeConfirmButton](../../Source/Station/DrawShipTradeConfirmButton.asm)
 
-Обёртка рисования элемента 30 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки подтверждения сделки с моделью через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7A15`, запись 4, смещения `#1CC1..#1CC6`.
 
@@ -1725,11 +1729,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem09
+## DrawHelpButton
 
-[Station.DrawItem09](../../Source/Station/DrawItem09.asm)
+[Station.DrawHelpButton](../../Source/Station/DrawHelpButton.asm)
 
-Обёртка рисования элемента 9 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки интерактивной помощи через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7A9E`, запись 4, смещения `#1D4A..#1D4F`.
 
@@ -1767,11 +1771,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem02
+## DrawGalaxyNewsButton
 
-[Station.DrawItem02](../../Source/Station/DrawItem02.asm)
+[Station.DrawGalaxyNewsButton](../../Source/Station/DrawGalaxyNewsButton.asm)
 
-Обёртка рисования элемента 2 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки галактических новостей через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7AB4`, запись 4, смещения `#1D60..#1D65`.
 
@@ -1809,11 +1813,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem03
+## DrawGalaxyMapButton
 
-[Station.DrawItem03](../../Source/Station/DrawItem03.asm)
+[Station.DrawGalaxyMapButton](../../Source/Station/DrawGalaxyMapButton.asm)
 
-Обёртка рисования элемента 3 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки галактической карты через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7B0B`, запись 4, смещения `#1DB7..#1DBC`.
 
@@ -2061,11 +2065,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem14
+## DrawClearRouteButton
 
-[Station.DrawItem14](../../Source/Station/DrawItem14.asm)
+[Station.DrawClearRouteButton](../../Source/Station/DrawClearRouteButton.asm)
 
-Обёртка рисования элемента 14 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки стирания маршрута через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7C7E`, запись 4, смещения `#1F2A..#1F2F`.
 
@@ -2103,11 +2107,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem15
+## DrawStoredPointCycleButton
 
-[Station.DrawItem15](../../Source/Station/DrawItem15.asm)
+[Station.DrawStoredPointCycleButton](../../Source/Station/DrawStoredPointCycleButton.asm)
 
-Обёртка рисования элемента 15 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки перебора звёзд памяти через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7CB6`, запись 4, смещения `#1F62..#1F67`.
 
@@ -2187,11 +2191,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem17
+## DrawCurrentMapCenterButton
 
-[Station.DrawItem17](../../Source/Station/DrawItem17.asm)
+[Station.DrawCurrentMapCenterButton](../../Source/Station/DrawCurrentMapCenterButton.asm)
 
-Обёртка рисования элемента 17 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки центрирования карты по текущей звезде через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7D24`, запись 4, смещения `#1FD0..#1FD5`.
 
@@ -2229,11 +2233,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem16
+## DrawRoutePositionButton
 
-[Station.DrawItem16](../../Source/Station/DrawItem16.asm)
+[Station.DrawRoutePositionButton](../../Source/Station/DrawRoutePositionButton.asm)
 
-Обёртка рисования элемента 16 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки позиции маршрута через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7D53`, запись 4, смещения `#1FFF..#2004`.
 
@@ -2313,11 +2317,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem04
+## DrawContractPanelsButton
 
-[Station.DrawItem04](../../Source/Station/DrawItem04.asm)
+[Station.DrawContractPanelsButton](../../Source/Station/DrawContractPanelsButton.asm)
 
-Обёртка рисования элемента 4 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки открытия панелей контракта через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7D99`, запись 4, смещения `#2045..#204A`.
 
@@ -2355,11 +2359,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem05
+## DrawTradePanelsButton
 
-[Station.DrawItem05](../../Source/Station/DrawItem05.asm)
+[Station.DrawTradePanelsButton](../../Source/Station/DrawTradePanelsButton.asm)
 
-Обёртка рисования элемента 5 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки открытия товарных панелей через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7DB5`, запись 4, смещения `#2061..#2066`.
 
@@ -2397,11 +2401,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem06
+## DrawEquipmentPanelsButton
 
-[Station.DrawItem06](../../Source/Station/DrawItem06.asm)
+[Station.DrawEquipmentPanelsButton](../../Source/Station/DrawEquipmentPanelsButton.asm)
 
-Обёртка рисования элемента 6 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки оснащения корабля через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7DE1`, запись 4, смещения `#208D..#2092`.
 
@@ -2467,11 +2471,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## HandleItem08
+## PrepareFlightTransition
 
-[Station.HandleItem08](../../Source/Station/HandleItem08.asm)
+[Station.PrepareFlightTransition](../../Source/Station/PrepareFlightTransition.asm)
 
-Активация элемента 8 и подготовка перенесённого перехода из станции.
+Подготовка перехода со станции к полёту через активацию элемента или прямой вход.
 
 Вход `#7E53`, запись 4, смещения `#20FF..#216B`.
 
@@ -2481,11 +2485,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: `OUT (C),A`.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem08
+## DrawLaunchButton
 
-[Station.DrawItem08](../../Source/Station/DrawItem08.asm)
+[Station.DrawLaunchButton](../../Source/Station/DrawLaunchButton.asm)
 
-Обёртка рисования элемента 8 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки вылета через изменяемый индекс и DrawCenteredItem.
 
 Вход `#7F11`, запись 4, смещения `#21BD..#21C2`.
 
@@ -2523,9 +2527,9 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem00
+## DrawPlayerStatus
 
-[Station.DrawItem00](../../Source/Station/DrawItem00.asm)
+[Station.DrawPlayerStatus](../../Source/Station/DrawPlayerStatus.asm)
 
 Заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга.
 
@@ -3223,11 +3227,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem01
+## DrawStationCounter
 
-[Station.DrawItem01](../../Source/Station/DrawItem01.asm)
+[Station.DrawStationCounter](../../Source/Station/DrawStationCounter.asm)
 
-Заполнение элемента 1 и вывод восьми разрядов станционного BCD-счётчика.
+Заполнение окна и вывод восьми разрядов станционного BCD-счётчика.
 
 Вход `#A6EE`, запись 4, смещения `#46EE..#476F`.
 
@@ -3586,11 +3590,11 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem33
+## DrawNewMissionOfferButton
 
-[Station.DrawItem33](../../Source/Station/DrawItem33.asm)
+[Station.DrawNewMissionOfferButton](../../Source/Station/DrawNewMissionOfferButton.asm)
 
-Обёртка рисования элемента 33 через изменяемый индекс и DrawCenteredItem.
+Рисование кнопки нового предложения миссии через изменяемый индекс и DrawCenteredItem.
 
 Вход `#AA4F`, запись 4, смещения `#4A4F..#4A54`.
 
@@ -3628,9 +3632,9 @@ CR-подписи игровых клавиш и передача значени
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## DrawItem32
+## DrawMissionConditions
 
-[Station.DrawItem32](../../Source/Station/DrawItem32.asm)
+[Station.DrawMissionConditions](../../Source/Station/DrawMissionConditions.asm)
 
 Вывод условий миссии и однократное завершение с наградой при достижении цели.
 
@@ -5263,7 +5267,11 @@ XOR префикса глифа до следующего знакоместа, 
 
 ## HandleMapPanelEvent
 
-[Station.HandleMapPanelEvent](../../Source/Station/HandleMapPanelEvent.asm) — Unknown, новый достижимый участок из действия интерфейса, отдельный алгоритм и контракт ещё разбираются.
+[Station.HandleMapPanelEvent](../../Source/Station/HandleMapPanelEvent.asm) — обработка события панели карты с выбором точки, прокруткой либо закрытием карты и десяти связанных элементов.
+
+Сначала RepaintAndTrack.KeepSelector может выполнить перенос, рисунок или интерактивную геометрию. Возвращённый Carry завершает событие. При Carry=0 селектор 1 передаёт управление SelectMapPointAndRefresh до проверки EventCode. Для остальных селекторов отрицательный EventCode либо несовпадение символьной строки ведут в PanMapView. Совпавшая строка закрывает набор панелей и заменяет PeriodicCall на EmptyCallback. X указателя и старший байт начала окна в сравнении строки не участвуют.
+
+[Подробный разбор](../MapPanelEvent.md) описывает контракт и собственные M1 каждой ветви. [Отчёт диспетчерной модели](../../Tools/Disasm/Reports/MapPanelEventVerification.json) содержит 35968 сценариев с настоящим переносом списка и удалениями. Эта модель останавливается перед телами выбора и прокрутки, их интеграции описаны в [MapSelectionPanel](../MapSelectionPanel.md) и [MapPan](../MapPan.md). Произвольные callback, полный рисунок RepaintAndTrack и аппаратные IRQ этим отчётом не подтверждены, нативный игровой процесс не исполнялся.
 
 ## RefreshMapPanel
 
@@ -5351,7 +5359,11 @@ XOR префикса глифа до следующего знакоместа, 
 
 ## SwitchItemContour
 
-[Station.SwitchItemContour](../../Source/Station/SwitchItemContour.asm) — независимый соседний вход, договор ещё разбирается.
+[Station.SwitchItemContour](../../Source/Station/SwitchItemContour.asm) — последовательное переключение формы рамок старого и нового элементов с двумя полными перерисовками.
+
+HL задаёт старый индекс FInterfaceItem, DE новый. Сначала сбрасывается только бит 0 Flags старой записи и выполняется DrawCenteredItem, затем устанавливается этот бит новой записи и рисуется новая рамка. Каждую перерисовку окружает собственная пара SuspendPointer/ResumePointer. При одинаковых индексах сохраняются оба рисунка, конечный бит 0 установлен, остальные разряды не меняются. На обычном выходе HL и DE равны новому индексу, BC сохранён, UpdateBlocked=0.
+
+[Подробный разбор и кадр FItemContourFrame](../ItemContourSwitch.md) описывают регистры, изменяемые данные и R. [Отчёт интеграционной модели](../../Tools/Disasm/Reports/ItemContourSwitchVerification.json) содержит 1280 сценариев, все 256 исходных Flags и 256 совпадающих пар индексов. Вызовы рисователя и защиты указателя настоящие. Независимый эталон всего составного bitmap в этой модели не заявлен, указатель подготовлен восстановленным вне рамок. Аппаратные IRQ, произвольные callback указателя и нативный игровой запуск не проверены.
 
 ## RefreshVariantPanel
 

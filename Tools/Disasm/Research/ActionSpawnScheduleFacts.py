@@ -116,7 +116,7 @@ RIGHT = {
     0x79CF: 'выход, если поиск свободной записи дошёл до маркера конца',
     0x7A2D: 'переход, если остаток кадров обхода не меньше 26',
     0x7A40: 'переход, если бит 7 младшего байта потока 9 сброшен, смещение не отрицать',
-    0x7A92: 'переход, если кандидат для поля #13 меньше верхнего предела',
+    0x7A92: 'переход, если кандидат EffectReserve меньше SpawnValueCap',
     0x7B5E: 'выход, если прежний младший бит фазы равен нулю',
     0x7B63: 'переход, если уменьшенный счётчик неотрицателен',
     0x7B6C: 'переход, если младший байт потока 0 ниже порога',
@@ -176,6 +176,7 @@ def name_operands(region, address, operation):
         operation = operation.replace('(#792E)', '(@Action.SpawnAlternate.InitialReuse + 3)')
         operation = operation.replace('(#799C)', '(@Action.SpawnAlternate.CheckSavedWord + 1)')
     else:
+        operation = operation.replace('(#688B)', '(@ControlsParameterTablesState.SeedIndex)')
         operation = operation.replace('LD HL, #7AC6', 'LD HL, @ActionSpawnModels.Class00')
         for target,name in (('7DE4','SpawnField11'),('7E07','SpawnValueMask'),('7E09','SpawnValueCap')):
             operation=operation.replace('(#'+target+')','(@ActionApplyParametersState.'+name+')')

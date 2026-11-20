@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1595742d3cd654328fae7fc610414e167f37f601597a2969eb2f7019f30bf880",
+  "collection_helper_sha256": "9ff401bb796ab3732192b48b9b26ca4049aa3af371b48fd7720e81fd5b3e0097",
+  "pickup_kind": 18,
+  "original_rule_byte": 128,
+  "flight_target": 39910,
+  "corresponding_station_row": 9,
+  "station_quantity_address": 39012,
+  "station_original_weight_scale": 0,
+  "original_ship_6_capacity": 50,
+  "initial_cargo_all_60_bytes_zero": true,
+  "initial_used_tonnage": 0,
+  "real_collection_executions": 201,
+  "milestones": [
+    {
+      "pickups": 1,
+      "raw_quantity": 1,
+      "used_tonnage": 0
+    },
+    {
+      "pickups": 127,
+      "raw_quantity": 127,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "pickups": 128,
+      "raw_quantity": 128,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "pickups": 129,
+      "raw_quantity": 129,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "pickups": 200,
+      "raw_quantity": 200,
+      "used_tonnage": 0,
+      "accepted": true
+    },
+    {
+      "pickups": 201,
+      "raw_quantity": 200,
+      "used_tonnage": 0,
+      "accepted": false
+    }
+  ],
+  "first_bit7_after_pickup": 128,
+  "maximum_accepted_raw_quantity": 200,
+  "pickup_201_rejected_without_quantity_change": true,
+  "other_59_cargo_bytes_remain_zero": true,
+  "cargo_not_reassigned_between_pickups": true,
+  "each_near_class13_container_and_target_prepared": true,
+  "original_container_spawn_or_natural_kind18_source_executed": false,
+  "original_tractor_rule_unmodified": true,
+  "global_native_high_bit_reachability_or_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "functions": [
+    {
+      "path": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+      "entry": 58980,
+      "original_instructions": 39,
+      "stores": [
+        {
+          "address": 59025,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59028,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59045,
+          "operation": "LD (HL),E",
+          "high_byte": 200
+        },
+        {
+          "address": 59047,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        }
+      ],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+      "entry": 59055,
+      "original_instructions": 39,
+      "stores": [
+        {
+          "address": 59100,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59103,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59120,
+          "operation": "LD (HL),E",
+          "high_byte": 200
+        },
+        {
+          "address": 59122,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        }
+      ],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+      "entry": 59130,
+      "original_instructions": 50,
+      "stores": [
+        {
+          "address": 59178,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59181,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59213,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59216,
+          "operation": "LD (HL),D",
+          "high_byte": 200
+        },
+        {
+          "address": 59195,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59198,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        }
+      ],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/AppendPreviewClipRightIntersection.asm",
+      "entry": 59223,
+      "original_instructions": 50,
+      "stores": [
+        {
+          "address": 59271,
+          "operation": "LD (HL),#FF",
+          "high_byte": 200
+        },
+        {
+          "address": 59274,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        },
+        {
+          "address": 59306,
+          "operation": "LD (HL),#FF",
+          "high_byte": 200
+        },
+        {
+          "address": 59309,
+          "operation": "LD (HL),D",
+          "high_byte": 200
+        },
+        {
+          "address": 59288,
+          "operation": "LD (HL),#FF",
+          "high_byte": 200
+        },
+        {
+          "address": 59291,
+          "operation": "LD (HL),#00",
+          "high_byte": 200
+        }
+      ],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/AppendPreviewClipPoint.asm",
+      "entry": 59470,
+      "original_instructions": 10,
+      "stores": [
+        {
+          "address": 59476,
+          "operation": "LD (HL),E",
+          "high_byte": 200
+        },
+        {
+          "address": 59478,
+          "operation": "LD (HL),D",
+          "high_byte": 200
+        }
+      ],
+      "all_local_instructions_reached": true
+    }
+  ],
+  "original_instructions_physically_checked": 188,
+  "indirect_store_sites": 22,
+  "own_indirect_store_domain_inclusive": [
+    51200,
+    51455
+  ],
+  "high_unknown_at_entry_and_after_calls": true,
+  "conditional_branches_both_followed": true,
+  "arbitrary_low_byte_and_wrap_preserve_page": true,
+  "scope": "Собственные LD (HL),r/n пяти процедур при входе с начала и обычном возврате CALL. Побочные записи помощников, CPU-стека, IRQ, изменённые инструкции и входы в середину не включены.",
+  "all_D3D_indirect_writes_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

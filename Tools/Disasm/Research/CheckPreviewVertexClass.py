@@ -61,4 +61,56 @@ def main():
  (ROOT/'Tools/Disasm/Reports/PreviewVertexClassVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
+def inspect_write_page():
+ """Статическое сохранение H, ../../../Docs/PreviewVertexClass.md#область-косвенной-записи."""
+ import re
+ from hashlib import sha256
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ flow=json.loads((reports/'ControlFlow.json').read_bytes())
+ code={row['address']:row for region in flow if region['name']=='D3D'
+       for row in region['instructions'] if 0xDF46<=row['address']<0xDFA6}
+ # Сверка физических инструкций до анализа передачи старшего байта адреса.
+ for row in code.values():
+  start=entries[row['slot']]['offset']+row['offset'];raw=bytes.fromhex(row['hex'])
+  assert disk[start:start+len(raw)]==raw
+ unchanged={'PUSH HL','XOR A',"EX AF,AF'",'LD A,(#D90D)','SUB #04','LD B,A',
+  'LD C,#00','LD A,(HL)','CP #80','AND A','DEC L','INC L','CP #FF',
+  'LD A,C','RLCA','XOR #F0','OR C','LD (HL),A','OR (HL)','LD A,L','CP B','RET',
+  'SET 0,C','SET 1,C','SET 2,C','SET 3,C'}
+ pending=[(0xDF46,None)];visited=set();writes=set()
+ # Обход обеих ветвей без предположений о флагах, координатах и счётчике.
+ while pending:
+  pc,high=pending.pop()
+  if (pc,high) in visited:continue
+  visited.add((pc,high));assert pc in code
+  row=code[pc];op=row['operation']
+  branch=re.fullmatch(r'(JR|JP) (?:(NZ|Z|NC|C|PO|PE|P|M),)?#([0-9A-F]{4})',op)
+  if op=='LD HL,#C601':high=0xC6
+  elif op=='POP HL':high=None
+  else:assert branch or op in unchanged,('Неучтённая передача H',pc,op)
+  if op=='LD (HL),A':
+   assert high==0xC6;writes.add(pc)
+  if op=='RET':continue
+  if branch:
+   pending.append((int(branch[3],16),high))
+   if branch[2] is None:continue
+  pending.append((pc+len(bytes.fromhex(row['hex'])),high))
+ assert {pc for pc,_ in visited}==set(code)
+ assert writes=={0xDF95}
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+  original_instructions_physically_checked=len(code),all_local_instructions_reached=True,
+  conditional_branches_both_followed=True,initial_H_unknown=True,
+  own_indirect_write_sites=sorted(writes),own_indirect_write_domain_inclusive=[0xC600,0xC6FF],
+  arbitrary_flags_coordinates_and_counter=True,termination_or_semantic_result_proved=False,
+  scope='Только исходный DF46..DFA5 при входе DF46, без изменения инструкций и вмешательства IRQ/NMI. PUSH HL пишет в CPU-стек, его область здесь не ограничивается.',
+  CPU_executed=False,assembly_executed=False,native_execution=False)
+ (reports/'PreviewVertexClassWritePageInspection.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(report,ensure_ascii=False,indent=2));return report
+
+
 if __name__=='__main__':main()

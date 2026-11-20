@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "script_sha256": "8353f4074fff11fee5a79f763642e4016407c75f81895a6a2c411444050aebd9",
+  "continuation_script_sha256": "1891249c6dd892b57040ef12a3ca5c0fd7744047f300d69d37595dd3b286650c",
+  "purchase_report_sha256": "1e82e97e76380424ab16103163e66cff86ba19eafba171457d09727aff5b2e4c",
+  "idle_report_sha256": "70c3e82499026091af51eb0311fc185670fa7d8c218166bb90bfb40c3f958bd7",
+  "eject_report_sha256": "aa3e93dde8c1c6da9735ad078cc3a16c7986fdae29ee1fca5bfec904eb38b1c6",
+  "checkpoint_RAM_sha256": "acfe357f59d2eeea875f6f4ae183a2745f56d5ce0e18ea9fbe072d0a39424ab8",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "keyboard_binding": {
+    "index": 22,
+    "row": 251,
+    "mask": 4,
+    "handler": 30159
+  },
+  "field11_reads": {
+    "idle": 0,
+    "eject_mine": 118
+  },
+  "mine_record_at_frame_512": {
+    "index": 2,
+    "ClassCode": 19,
+    "StateCode": 4,
+    "LinkedIndex": 255,
+    "LinkFlags": 0,
+    "Unknown11": 1
+  },
+  "candidate_code": 54,
+  "candidate_address": 44672,
+  "mine_address": 41344,
+  "availability_reads": [
+    {
+      "pc": 59866,
+      "code_bank": 0,
+      "address": 44673,
+      "value": 29,
+      "count": 50
+    }
+  ],
+  "candidate_link_stores": [
+    {
+      "pc": 59696,
+      "code_bank": 0,
+      "record_index": 1,
+      "value": 54,
+      "count": 50
+    }
+  ],
+  "candidate_alias_matches_original_code_at_start_and_end": true,
+  "same_checkpoint_and_controller": true,
+  "only_keyboard_input_changed": true,
+  "game_fields_assigned_after_checkpoint": false,
+  "all_game_paths_or_unknown_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

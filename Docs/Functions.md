@@ -54,7 +54,7 @@
 | #6983 | [Intro.PresentAttributes](../Source/Intro/PresentAttributes.asm) | Ожидание кадра, выбор таблицы #60C0 либо #61C0 и вызов генерируемого писателя |
 | #69A3 | [Intro.BuildPairedPointers](../Source/Intro/BuildPairedPointers.asm) | Запись A пар одинаковых указателей в соседние страницы с шагом BC по значению |
 | #69B6 | [Intro.BuildScreenTables](../Source/Intro/BuildScreenTables.asm) | Построение таблиц адресов экранных строк и зеркальной половины таблицы |
-| #69FE | [Intro.WriteJump](../Source/Intro/WriteJump.asm) | Создание инструкции JP DE по адресу HL, HL увеличивается на три |
+| #69FE | [Intro.WriteJump](../Source/Intro/WriteJump.asm) | Создание JP nn с адресом из DE, HL указывает старший байт операнда |
 | #6A05 | [Intro.WriteIndexJump](../Source/Intro/WriteIndexJump.asm) | Создание инструкции JP (IX) в генерируемом коде |
 | #6A0B | [Intro.SelectIntroPage](../Source/Intro/SelectIntroPage.asm) | Выбор страницы 1 с записью #11 в порт #7FFD |
 | #6A0D | [Intro.SelectMemoryPage](../Source/Intro/SelectMemoryPage.asm) | Запись A в порт #7FFD, BC получает номер порта |
@@ -74,7 +74,7 @@
 | #6C21 | [Intro.AdvanceTextureScale](../Source/Intro/AdvanceTextureScale.asm) | Начальное нарастание масштаба и последующий циклический выбор из таблицы #6C62 |
 | #6C53 | [Intro.SelectTexturePointerRow](../Source/Intro/SelectTexturePointerRow.asm) | Выбор строки #F000 + 16*A для генерируемого переноса #A800 |
 | #6C9C | [Intro.InitializeLookupEffect](../Source/Intro/InitializeLookupEffect.asm) | Создание трёх развёрнутых обработчиков, фазовых таблиц и строк значений выборки |
-| #6D6A | [Intro.BuildPhaseTable](../Source/Intro/BuildPhaseTable.asm) | Запись 256 выборок исходной таблицы со сдвигом вправо на два бита и шагом C по индексу |
+| #6D6A | [Intro.BuildPhaseTable](../Source/Intro/BuildPhaseTable.asm) | Выборки исходной страницы с шагом C и делением на четыре до конца страницы приёмника |
 | #6D8D | [Intro.BuildIntroTexture](../Source/Intro/BuildIntroTexture.asm) | Преобразование текстуры и копирование #1300 байт в страницу 4 |
 | #6DB6 | [Intro.BuildMirroredTexture](../Source/Intro/BuildMirroredTexture.asm) | Построение отражённой текстуры и перенос результата в страницу 4 |
 | #6722 | [IntroTemplates.ScrolledSample](../Source/IntroTemplates/ScrolledSample.asm) | Семибайтовый образец выборки, 64 копии исполняются по адресу #7E00 |
@@ -162,9 +162,9 @@
 | #6E7F | [Station.HandleQueuedMessageHover](../Source/Station/HandleQueuedMessageHover.asm) | Передача события наведения пустому обработчику уведомления |
 | #6E89 | [Station.ReturnQueuedMessageHover](../Source/Station/ReturnQueuedMessageHover.asm) | Пустой возврат события наведения уведомления |
 | #6E8A | [Station.DrawQueuedMessagePanel](../Source/Station/DrawQueuedMessagePanel.asm) | Рамка уведомления и вывод выбранной изменяемым операндом строки с выравниванием |
-| #6E99 | [Station.HandleItem31](../Source/Station/HandleItem31.asm) | Вход наведения элемента 31, хвостовое обновление подсветки миссии |
+| #6E99 | [Station.HandleMissionHover](../Source/Station/HandleMissionHover.asm) | Вход наведения области миссии, хвостовое обновление подсветки двух строк |
 | #6F4D | [Station.UpdateMissionRowHover](../Source/Station/UpdateMissionRowHover.asm) | Обновление подсветки двух строк элемента миссии с хранением номера в операнде |
-| #6FC5 | [Station.DrawItem31](../Source/Station/DrawItem31.asm) | Рамка элемента цели миссии, сброс строки наведения и печать сформированного имени |
+| #6FC5 | [Station.DrawMissionOfferName](../Source/Station/DrawMissionOfferName.asm) | Рамка элемента цели миссии, сброс строки наведения и печать сформированного имени |
 | #6FEE | [Station.HandleTradePanelHover](../Source/Station/HandleTradePanelHover.asm) | Хвостовой вход обновления торговой строки наведения |
 | #7044 | [Station.RunTradeEventAndRedraw](../Source/Station/RunTradeEventAndRedraw.asm) | Запись торгового кода события, запуск LANG и обновление статуса и торговой панели |
 | #7071 | [Station.DrawTradePanel](../Source/Station/DrawTradePanel.asm) | Рамка и торговые колонки с сохранением числа начатых строк в операнде подсветки |
@@ -186,10 +186,10 @@
 | #74A7 | [Station.HandleLoadSlotHover](../Source/Station/HandleLoadSlotHover.asm) | Хвостовая передача наведения позиций чтения состояния в UpdateFromPositionHover |
 | #750B | [Station.UpdateFromPositionHover](../Source/Station/UpdateFromPositionHover.asm) | Обновление XOR-полосы списка С позиции 1..5 с сохранением номера только по Z=0 |
 | #751B | [Station.DrawLoadSlotPanel](../Source/Station/DrawLoadSlotPanel.asm) | Рамка и пять строк выбора позиции чтения, без выполнения дискового протокола |
-| #7539 | [Station.HandleItem40](../Source/Station/HandleItem40.asm) | Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu |
+| #7539 | [Station.HandleContextMenuHover](../Source/Station/HandleContextMenuHover.asm) | Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu |
 | #753C | [Station.ActivateContextMenu](../Source/Station/ActivateContextMenu.asm) | Развилка действия меню после перерисовки и выполнение команды выбранной строки |
 | #7573 | [Station.HoverContextMenu](../Source/Station/HoverContextMenu.asm) | Обновление выбранной строки контекстного меню и сохранение результата в операнде |
-| #7583 | [Station.DrawItem40](../Source/Station/DrawItem40.asm) | Регистрация и рамка контекстного меню, сброс выделения и печать восьми команд |
+| #7583 | [Station.DrawContextMenu](../Source/Station/DrawContextMenu.asm) | Регистрация и рамка контекстного меню, сброс выделения и печать восьми команд |
 | #7599 | [Station.HandleGameSettingsHover](../Source/Station/HandleGameSettingsHover.asm) | Передача наведения игры в обработчик её динамического числа строк |
 | #7620 | [Station.UpdateGameSettingsHover](../Source/Station/UpdateGameSettingsHover.asm) | Обновление XOR-полосы установок игры с сохранением номера только по Z=0 |
 | #7637 | [Station.DrawGameSettings](../Source/Station/DrawGameSettings.asm) | Рамка установок игры, сброс подсветки и сохранение числа обработанных значений |
@@ -207,7 +207,7 @@
 | #7955 | [Station.DrawWelcomePanel](../Source/Station/DrawWelcomePanel.asm) | Вывод приветствия станции, её модели, имени системы и почасовой ставки 5×L |
 | #79BD | [Station.InstallShipTradeCallback](../Source/Station/InstallShipTradeCallback.asm) | Установка отложенной цели ConfirmShipModelTrade через общий обработчик активации элемента |
 | #79C7 | [Station.ConfirmShipModelTrade](../Source/Station/ConfirmShipModelTrade.asm) | Передача выбранной модели событию LANG и закрытие списка с пятью связанными панелями |
-| #7A15 | [Station.DrawItem30](../Source/Station/DrawItem30.asm) | Обёртка рисования элемента 30 через изменяемый индекс и DrawCenteredItem |
+| #7A15 | [Station.DrawShipTradeConfirmButton](../Source/Station/DrawShipTradeConfirmButton.asm) | Рисование кнопки подтверждения сделки с моделью через изменяемый индекс и DrawCenteredItem |
 | #7A1B | [Station.HandleShipSaleButton](../Source/Station/HandleShipSaleButton.asm) | Установка callback и последовательный вход в SelectSaleMode после общего действия кнопки |
 | #7A24 | [Station.SelectSaleMode](../Source/Station/SelectSaleMode.asm) | Выбор продажи собственного корабля либо скимера с возвратом к покупке при типе FF |
 | #7A55 | [Station.DrawSaleModeButton](../Source/Station/DrawSaleModeButton.asm) | Центрируемая кнопка продажи с изменяемым индексом FInterfaceItem 28 |
@@ -216,13 +216,13 @@
 | #7A82 | [Station.DrawPurchaseModeButton](../Source/Station/DrawPurchaseModeButton.asm) | Центрируемая кнопка покупки с изменяемым индексом FInterfaceItem 29 |
 | #7A88 | [Station.InstallHelpPanelsCallback](../Source/Station/InstallHelpPanelsCallback.asm) | Установка отложенной цели OpenHelpPanels через общий обработчик активации элемента |
 | #7A92 | [Station.OpenHelpPanels](../Source/Station/OpenHelpPanels.asm) | Перенос текстовой панели и списка справки в конец рисования с восстановлением их сохранённой геометрии |
-| #7A9E | [Station.DrawItem09](../Source/Station/DrawItem09.asm) | Обёртка рисования элемента 9 через изменяемый индекс и DrawCenteredItem |
+| #7A9E | [Station.DrawHelpButton](../Source/Station/DrawHelpButton.asm) | Рисование кнопки интерактивной помощи через изменяемый индекс и DrawCenteredItem |
 | #7AA4 | [Station.InstallGalaxyNewsCallback](../Source/Station/InstallGalaxyNewsCallback.asm) | Установка отложенного открытия через OpenGalaxyNewsPanel |
 | #7AAE | [Station.OpenGalaxyNewsPanel](../Source/Station/OpenGalaxyNewsPanel.asm) | Перенос панели галактических новостей в конец рисования и восстановление сохранённой геометрии |
-| #7AB4 | [Station.DrawItem02](../Source/Station/DrawItem02.asm) | Обёртка рисования элемента 2 через изменяемый индекс и DrawCenteredItem |
+| #7AB4 | [Station.DrawGalaxyNewsButton](../Source/Station/DrawGalaxyNewsButton.asm) | Рисование кнопки галактических новостей через изменяемый индекс и DrawCenteredItem |
 | #7ABA | [Station.InstallMapPanelsCallback](../Source/Station/InstallMapPanelsCallback.asm) | Установка отложенного открытия через OpenMapPanelGroup |
 | #7AC4 | [Station.OpenMapPanelGroup](../Source/Station/OpenMapPanelGroup.asm) | Подготовка группы из одиннадцати панелей карты с восстановлением геометрии и запросом обновления |
-| #7B0B | [Station.DrawItem03](../Source/Station/DrawItem03.asm) | Обёртка рисования элемента 3 через изменяемый индекс и DrawCenteredItem |
+| #7B0B | [Station.DrawGalaxyMapButton](../Source/Station/DrawGalaxyMapButton.asm) | Рисование кнопки галактической карты через изменяемый индекс и DrawCenteredItem |
 | #7B11 | [Station.HandleEquipmentPurchaseButton](../Source/Station/HandleEquipmentPurchaseButton.asm) | Установка callback и последовательный вход в SelectEquipmentPurchase после общего действия кнопки |
 | #7B1A | [Station.SelectEquipmentPurchase](../Source/Station/SelectEquipmentPurchase.asm) | Выбор покупки оборудования и переключение контура с продажи на покупку |
 | #7B25 | [Station.DrawEquipmentPurchase](../Source/Station/DrawEquipmentPurchase.asm) | Центрируемая кнопка покупки оборудования с изменяемым индексом 37 |
@@ -240,40 +240,40 @@
 | #7C1E | [Station.DrawSecondaryPointToggle](../Source/Station/DrawSecondaryPointToggle.asm) | Рисование элемента переключения второго списка через общий центрированный рисователь |
 | #7C5A | [Station.HandleSecondaryClear](../Source/Station/HandleSecondaryClear.asm) | Подготовка callback очистки B через общий выбор геометрии либо активации |
 | #7C64 | [Station.ClearSecondaryMapPoints](../Source/Station/ClearSecondaryMapPoints.asm) | Очистка первых байтов второго списка до точного маркера 80 и обновление панелей |
-| #7C7E | [Station.DrawItem14](../Source/Station/DrawItem14.asm) | Обёртка рисования элемента 14 через изменяемый индекс и DrawCenteredItem |
+| #7C7E | [Station.DrawClearRouteButton](../Source/Station/DrawClearRouteButton.asm) | Рисование кнопки стирания маршрута через изменяемый индекс и DrawCenteredItem |
 | #7C84 | [Station.HandleStoredPointCycle](../Source/Station/HandleStoredPointCycle.asm) | Подготовка callback циклического выбора A через геометрию либо активацию |
 | #7C8E | [Station.CycleStoredMapPoint](../Source/Station/CycleStoredMapPoint.asm) | Циклический переход по первому списку с пропуском FF и центрированием выбранного ключа |
-| #7CB6 | [Station.DrawItem15](../Source/Station/DrawItem15.asm) | Обёртка рисования элемента 15 через изменяемый индекс и DrawCenteredItem |
+| #7CB6 | [Station.DrawStoredPointCycleButton](../Source/Station/DrawStoredPointCycleButton.asm) | Рисование кнопки перебора звёзд памяти через изменяемый индекс и DrawCenteredItem |
 | #7CBC | [Station.InstallContractMapCallback](../Source/Station/InstallContractMapCallback.asm) | Установка отложенного центрирования карты кнопкой Контракт |
 | #7CC6 | [Station.CenterContractMap](../Source/Station/CenterContractMap.asm) | Выбор четырёхбайтового ключа и центрирование карты контракта с исходными абсолютными чтениями ROM |
 | #7CF8 | [Station.DrawContractButton](../Source/Station/DrawContractButton.asm) | Центрируемая кнопка Контракт с исходным текстовым индексом 20 и изменяемым индексом элемента 18 |
 | #7CFE | [Station.HandleCurrentMapCenter](../Source/Station/HandleCurrentMapCenter.asm) | Подготовка callback центрирования текущего ключа через геометрию либо активацию |
 | #7D08 | [Station.CenterCurrentMapPoint](../Source/Station/CenterCurrentMapPoint.asm) | Чтение двух слов текущего ключа перед общим выбором и центрированием карты |
-| #7D24 | [Station.DrawItem17](../Source/Station/DrawItem17.asm) | Обёртка рисования элемента 17 через изменяемый индекс и DrawCenteredItem |
+| #7D24 | [Station.DrawCurrentMapCenterButton](../Source/Station/DrawCurrentMapCenterButton.asm) | Рисование кнопки центрирования карты по текущей звезде через изменяемый индекс и DrawCenteredItem |
 | #7D2A | [Station.HandleSecondaryCursor](../Source/Station/HandleSecondaryCursor.asm) | Подготовка callback установки курсора B через геометрию либо активацию |
 | #7D34 | [Station.SelectSecondaryListCursor](../Source/Station/SelectSecondaryListCursor.asm) | Установка курсора второго списка на первую совпавшую с выбранным ключом запись |
-| #7D53 | [Station.DrawItem16](../Source/Station/DrawItem16.asm) | Обёртка рисования элемента 16 через изменяемый индекс и DrawCenteredItem |
+| #7D53 | [Station.DrawRoutePositionButton](../Source/Station/DrawRoutePositionButton.asm) | Рисование кнопки позиции маршрута через изменяемый индекс и DrawCenteredItem |
 | #7D59 | [Station.HandleSellControl](../Source/Station/HandleSellControl.asm) | Подготовка отложенного callback продажи текущей строки |
 | #7D63 | [Station.SellCurrentCargo](../Source/Station/SellCurrentCargo.asm) | Продажа текущей строки груза событием 11 с принудительным выбором строки 0 после перерисовки |
 | #7D77 | [Station.DrawSellControl](../Source/Station/DrawSellControl.asm) | Рисование управляющего элемента продажи через изменяемый индекс 35 |
 | #7D7D | [Station.HandleContractsControl](../Source/Station/HandleContractsControl.asm) | Подготовка отложенного callback открытия панелей контракта |
 | #7D87 | [Station.OpenContractPanels](../Source/Station/OpenContractPanels.asm) | Восстановление границ и порядка панелей контракта 31, 33, 32 |
-| #7D99 | [Station.DrawItem04](../Source/Station/DrawItem04.asm) | Обёртка рисования элемента 4 через изменяемый индекс и DrawCenteredItem |
+| #7D99 | [Station.DrawContractPanelsButton](../Source/Station/DrawContractPanelsButton.asm) | Рисование кнопки открытия панелей контракта через изменяемый индекс и DrawCenteredItem |
 | #7D9F | [Station.HandleTradeControl](../Source/Station/HandleTradeControl.asm) | Подготовка отложенного callback открытия товарных панелей |
 | #7DA9 | [Station.OpenTradePanels](../Source/Station/OpenTradePanels.asm) | Восстановление границ управляющего элемента продажи и товарной панели |
-| #7DB5 | [Station.DrawItem05](../Source/Station/DrawItem05.asm) | Обёртка рисования элемента 5 через изменяемый индекс и DrawCenteredItem |
+| #7DB5 | [Station.DrawTradePanelsButton](../Source/Station/DrawTradePanelsButton.asm) | Рисование кнопки открытия товарных панелей через изменяемый индекс и DrawCenteredItem |
 | #7DBB | [Station.HandleEquipmentControl](../Source/Station/HandleEquipmentControl.asm) | Подготовка отложенного callback открытия панелей оснащения |
 | #7DC5 | [Station.OpenEquipmentPanels](../Source/Station/OpenEquipmentPanels.asm) | Сброс индекса текста оснащения и восстановление панелей 39, 36, 37, 38 |
-| #7DE1 | [Station.DrawItem06](../Source/Station/DrawItem06.asm) | Обёртка рисования элемента 6 через изменяемый индекс и DrawCenteredItem |
+| #7DE1 | [Station.DrawEquipmentPanelsButton](../Source/Station/DrawEquipmentPanelsButton.asm) | Рисование кнопки оснащения корабля через изменяемый индекс и DrawCenteredItem |
 | #7DE7 | [Station.HandleShipControl](../Source/Station/HandleShipControl.asm) | Подготовка отложенного callback открытия корабельных панелей |
 | #7DF1 | [Station.OpenShipPanels](../Source/Station/OpenShipPanels.asm) | Сброс выбора и восстановление шести корабельных панелей в исходном порядке |
 | #7E19 | [Station.DrawShipControl](../Source/Station/DrawShipControl.asm) | Рисование управляющего элемента корабля через изменяемый индекс 7 |
 | #7E1F | [Station.ResetShipPanelSelection](../Source/Station/ResetShipPanelSelection.asm) | Сброс режима списка, рамок выбора и первого компонента индекса банка 4 |
-| #7E53 | [Station.HandleItem08](../Source/Station/HandleItem08.asm) | Активация элемента 8 и подготовка перенесённого перехода из станции |
-| #7F11 | [Station.DrawItem08](../Source/Station/DrawItem08.asm) | Обёртка рисования элемента 8 через изменяемый индекс и DrawCenteredItem |
+| #7E53 | [Station.PrepareFlightTransition](../Source/Station/PrepareFlightTransition.asm) | Подготовка перехода со станции к полёту через активацию элемента или прямой вход |
+| #7F11 | [Station.DrawLaunchButton](../Source/Station/DrawLaunchButton.asm) | Рисование кнопки вылета через изменяемый индекс и DrawCenteredItem |
 | #7F17 | [Station.HandleStatusPanelAction](../Source/Station/HandleStatusPanelAction.asm) | Геометрия по входному Z, перенос статусного элемента и условный рисунок с восстановлением AF |
 | #7F33 | [Station.RestoreActionAF](../Source/Station/RestoreActionAF.asm) | Снятие сохранённого AF из динамического кадра и возврат внешнему обработчику |
-| #7F35 | [Station.DrawItem00](../Source/Station/DrawItem00.asm) | Заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга |
+| #7F35 | [Station.DrawPlayerStatus](../Source/Station/DrawPlayerStatus.asm) | Заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга |
 | #9A58 | [Station.EmptyCallback](../Source/Station/EmptyCallback.asm) | Исходный RET для временно отключённых обратных вызовов |
 | #9A59 | [Station.MainLoop](../Source/Station/MainLoop.asm) | Цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий |
 | #9AEA | [Station.Interrupt](../Source/Station/Interrupt.asm) | Обслуживание ввода, указателя, музыки и BCD-счётчика с восстановлением CPU-контекста и стека рисователя |
@@ -325,7 +325,7 @@
 | #A49F | [Station.BeginScreenUpdate](../Source/Station/BeginScreenUpdate.asm) | Копирование старого экрана в банк 7 перед восстановлением фона указателя и скрытым обновлением |
 | #A6C4 | [Station.CheckItemRect](../Source/Station/CheckItemRect.asm) | Проверка неотрицательного начала, экранных границ и минимального размера элемента |
 | #A6EA | [Station.IgnoreCounterEvent](../Source/Station/IgnoreCounterEvent.asm) | Пустой обработчик события счётчика, исходный JP во внутренний RET без изменения данных |
-| #A6EE | [Station.DrawItem01](../Source/Station/DrawItem01.asm) | Заполнение элемента 1 и вывод восьми разрядов станционного BCD-счётчика |
+| #A6EE | [Station.DrawStationCounter](../Source/Station/DrawStationCounter.asm) | Заполнение окна и вывод восьми разрядов станционного BCD-счётчика |
 | #A770 | [Station.HideAllItems](../Source/Station/HideAllItems.asm) | Отключение периодического callback и установка состояния скрытого интерфейса |
 | #A781 | [Station.CloseAllItems](../Source/Station/CloseAllItems.asm) | Удаление разрешённых флагами элементов из текущего списка рисования |
 | #A7B7 | [Station.RememberItemBounds](../Source/Station/RememberItemBounds.asm) | Копирование текущей геометрии всех записей в SavedX..SavedHeight |
@@ -352,10 +352,10 @@
 | #AA1D | [Station.SumBank4Index](../Source/Station/SumBank4Index.asm) | Индекс модели из строки и базы списка D3D с возвратом LANG |
 | #AA33 | [Station.InstallMissionOfferCallback](../Source/Station/InstallMissionOfferCallback.asm) | Установка отложенной цели RefreshMissionOfferPanels через общий обработчик активации элемента |
 | #AA3D | [Station.RefreshMissionOfferPanels](../Source/Station/RefreshMissionOfferPanels.asm) | Генерация нового предложения и последовательное обновление цели, условий миссии и статуса |
-| #AA4F | [Station.DrawItem33](../Source/Station/DrawItem33.asm) | Обёртка рисования элемента 33 через изменяемый индекс и DrawCenteredItem |
+| #AA4F | [Station.DrawNewMissionOfferButton](../Source/Station/DrawNewMissionOfferButton.asm) | Рисование кнопки нового предложения миссии через изменяемый индекс и DrawCenteredItem |
 | #AA55 | [Station.HandleContractHover](../Source/Station/HandleContractHover.asm) | Пустая JP-обёртка наведения панели контракта |
 | #AA84 | [Station.IgnoreContractHover](../Source/Station/IgnoreContractHover.asm) | Игнорирование наведения панели контракта с полным сохранением контекста |
-| #AA85 | [Station.DrawItem32](../Source/Station/DrawItem32.asm) | Вывод условий миссии и однократное завершение с наградой при достижении цели |
+| #AA85 | [Station.DrawMissionConditions](../Source/Station/DrawMissionConditions.asm) | Вывод условий миссии и однократное завершение с наградой при достижении цели |
 | #AC14 | [Station.GenerateMissionOffer](../Source/Station/GenerateMissionOffer.asm) | Генерация координат предложения, требуемого тоннажа и награды по расстоянию |
 | #AD35 | [Station.SkipJustifyRow](../Source/Station/SkipJustifyRow.asm) | Пропуск одной выровненной строки через продвижение глифа без пикселей |
 | #ADA7 | [Station.PrintTextWord](../Source/Station/PrintTextWord.asm) | Печать до пробела, CR, LF либо отказа с остановкой после переноса по ширине |
@@ -474,7 +474,7 @@
 | #C039 | [Text.TestExpression](../Source/Text/TestExpression.asm) | Вычисление условия слева направо до непотреблённого разделителя ветви |
 | #C057 | [Text.ApplyCondition](../Source/Text/ApplyCondition.asm) | Продолжение при ненулевом выражении либо пропуск строки или блока |
 | #C080 | [Text.ApplyInverseCondition](../Source/Text/ApplyInverseCondition.asm) | Продолжение при нулевом выражении либо общий пропуск ветви |
-| #C08D | [Text.Command2C](../Source/Text/Command2C.asm) | Разделитель команд, хвостовое продолжение интерпретатора |
+| #C08D | [Text.ContinueAfterComma](../Source/Text/ContinueAfterComma.asm) | Разделитель команд, хвостовое продолжение интерпретатора |
 | #C090 | [Text.ApplyAddFieldOperation](../Source/Text/ApplyAddFieldOperation.asm) | Установка режима 1 и вызов унарного поля перед NextCommand |
 | #C09C | [Text.ApplyRemoveFieldOperation](../Source/Text/ApplyRemoveFieldOperation.asm) | Установка режима 0 и вызов унарного поля перед NextCommand |
 | #C09F | [Text.AssignValue](../Source/Text/AssignValue.asm) | Присваивание через физическую запись Writer, Operator, Right и возврат к NextCommand |
@@ -484,8 +484,8 @@
 | #C0E7 | [Text.FinishScript](../Source/Text/FinishScript.asm) | Возврат вызывающему сценарию через первоначально сохранённый SP |
 | #C0EC | [Text.QueueTextAndStopAtLine](../Source/Text/QueueTextAndStopAtLine.asm) | Подготовка строки текста с завершением сценария на следующем CR |
 | #C100 | [Text.QueueTextCommand](../Source/Text/QueueTextCommand.asm) | Подготовка строки текста без изменения признака завершения строки |
-| #C103 | [Text.Command57](../Source/Text/Command57.asm) | Команда W, установка байта события и вход в станционный переход |
-| #C10B | [Text.Command23](../Source/Text/Command23.asm) | Команда решётки, хвостовое продолжение интерпретатора |
+| #C103 | [Text.RequestFlightTransition](../Source/Text/RequestFlightTransition.asm) | Команда W, установка байта события и вход в станционный переход |
+| #C10B | [Text.ContinueAfterHash](../Source/Text/ContinueAfterHash.asm) | Команда решётки, хвостовое продолжение интерпретатора |
 | #C10E | [Text.ActivateResourceRecord](../Source/Text/ActivateResourceRecord.asm) | Поиск совпавшего заголовка и запись 1 в ресурс при ненулевом режиме |
 | #C177 | [Text.WriteIndexedPMode](../Source/Text/WriteIndexedPMode.asm) | Запись байтового режима по базе #9A1D и десятичному смещению |
 | #C181 | [Text.WriteIndexedVMode](../Source/Text/WriteIndexedVMode.asm) | Запись байтового режима по базе #9A1E и десятичному смещению |
@@ -694,7 +694,7 @@
 | #6311 | [Action.ApproachWordAndAccumulate](../Source/Action/ApproachWordAndAccumulate.asm) | Приближение HL к BC по обёрнутой разности с накоплением старшего байта остатка в C' |
 | #635B | [Action.ApplyPendingRecordLink](../Source/Action/ApplyPendingRecordLink.asm) | Установка бита 0 LinkFlags, замена LinkedIndex на 1A и условная поправка по ClassCode записи |
 | #6380 | [Action.ApplyIndexedDelta](../Source/Action/ApplyIndexedDelta.asm) | Применение знаковой табличной поправки к байту 9BCD с ограничением и установкой бита 5 по прежнему значению |
-| #63B6 | [Action.RequestPairedAimLines](../Source/Action/RequestPairedAimLines.asm) | Фазовый допуск двух XOR-линий к прицелу с расходом третьей шкалы и включением захвата цели |
+| #63B6 | [Action.RequestPairedAimLines](../Source/Action/RequestPairedAimLines.asm) | Фазовый допуск команды "Лазер", две XOR-линии к прицелу, расход третьей шкалы и разрешение захвата цели |
 | #6417 | [Action.CreateCargoAndUpdateList](../Source/Action/CreateCargoAndUpdateList.asm) | Создание груза по двухбитовому счётчику и обновление списка кодом из сохранённого HL |
 | #64DF | [Action.DispatchRecordClass](../Source/Action/DispatchRecordClass.asm) | Косвенный переход по оборачиваемому байтовому индексу класса записи |
 | #6524 | [Action.ReturnIgnoredRecordClass](../Source/Action/ReturnIgnoredRecordClass.asm) | Немедленный общий возврат исходных классов 10..25 без изменения записи |
@@ -759,7 +759,7 @@
 | #722E | [Action.ActivateAntimissileSystem](../Source/Action/ActivateAntimissileSystem.asm) | Поиск первой ракеты класса 11 с целью 1A, установка признаков противоракетной обработки и вывод сегмента |
 | #72BE | [Action.ClearMissileTargets](../Source/Action/ClearMissileTargets.asm) | Снятие трёх захватов ракет с задержкой повторной команды и сообщением |
 | #72E2 | [Action.ToggleTargetRequest](../Source/Action/ToggleTargetRequest.asm) | Переключение младшего бита запроса наведения с двумя сообщениями |
-| #7317 | [Action.RequestAimOrCollectTarget](../Source/Action/RequestAimOrCollectTarget.asm) | Запрос прицельных линий либо притягивание и сбор захваченного объекта по режиму силового луча |
+| #7317 | [Action.RequestAimOrCollectTarget](../Source/Action/RequestAimOrCollectTarget.asm) | Команда "Лазер", запрос прицельных линий либо притягивание и сбор захваченного объекта по режиму силового луча |
 | #7439 | [Action.ToggleTractorMode](../Source/Action/ToggleTractorMode.asm) | Переключение режима силового луча и запроса наведения со снятием захватов |
 | #7480 | [Action.CycleTargetOverlayMode](../Source/Action/CycleTargetOverlayMode.asm) | Смена режима отображения целей при наличии системы наведения |
 | #74A3 | [Action.RequestBoost](../Source/Action/RequestBoost.asm) | Запрос ускорения с проверкой классов и квантованных старших байтов координат |

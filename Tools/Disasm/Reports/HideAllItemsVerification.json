@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "hide_cases": 256,
+  "own_original_nonHALT_each_R_checked": true,
+  "executed_nonHALT_M1": 5,
+  "all_initial_F_and_R": true,
+  "full_context_except_time_checked": true,
+  "all_eight_banks_compared": true,
+  "only_declared_three_bytes_written": true,
+  "no_stack_writes": true,
+  "halt_opcode_wait_and_IRQ_excluded": true,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

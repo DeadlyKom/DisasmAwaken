@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "method": "original_instruction_backed_conditional_interval_analysis",
+  "source_script_sha256": "c233004b3ca7f64bd7e1e1a49e30b333742abc90b1b04245b564cbf4b05deb4c",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_report_sha256": {
+    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "StationBootBoundItemIndicesVerification.json": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+    "WindowIconBoundIndicesVerification.json": "bfeeeb45e3ce9efd1227b35f4e8cf9ee071a283d4d099a005bf566c57d9c0263",
+    "StationCombinedDrawTailVerification.json": "a557a9c0dfe7021f33614c45e25946d92bc6e97de0de38483bb75ee6dcab4697"
+  },
+  "checked_source_path": "Source/Station/RebuildInterface.asm",
+  "checked_source_sha256": "aea15f062adaf41307039f1172882218034cf2929d8d552bf605c26c4b4bea05",
+  "original_instructions_checked": 101,
+  "newly_covered_block_sites": [
+    40175,
+    40194
+  ],
+  "required_head_operand": 62430,
+  "count_domain": [
+    0,
+    63
+  ],
+  "LDIR_geometries": 1953,
+  "LDDR_destination": [
+    62432,
+    62559
+  ],
+  "LDIR_maximum_source": 62683,
+  "LDIR_maximum_destination": 62681,
+  "physical_upper_pages_checked": 8,
+  "physical_alias_profiles": [
+    {
+      "upper_bank": 0,
+      "hits": []
+    },
+    {
+      "upper_bank": 1,
+      "hits": []
+    },
+    {
+      "upper_bank": 2,
+      "hits": []
+    },
+    {
+      "upper_bank": 3,
+      "hits": []
+    },
+    {
+      "upper_bank": 4,
+      "hits": []
+    },
+    {
+      "upper_bank": 5,
+      "hits": [
+        {
+          "destination": 62611,
+          "bank": 5,
+          "fixed_address": 29843
+        },
+        {
+          "destination": 62612,
+          "bank": 5,
+          "fixed_address": 29844
+        }
+      ]
+    },
+    {
+      "upper_bank": 6,
+      "hits": []
+    },
+    {
+      "upper_bank": 7,
+      "hits": []
+    }
+  ],
+  "required_upper_bank": 0,
+  "arbitrary_upper_bank_disjointness": false,
+  "bound_index_bytes": 92,
+  "no_physical_index_overlap_under_preconditions": true,
+  "preconditions": [
+    "upper window keeps station bank 0 throughout both block transfers",
+    "HeadOperand stays F3DE",
+    "list has at most 63 pointers and an accessible high-byte-1 terminator",
+    "IX advances through the aligned entries and no external writer changes the list during grouping"
+  ],
+  "all_head_operand_writers_or_global_list_invariant_proved": false,
+  "stack_and_callees_and_wrapper_opcode_writes_excluded": false,
+  "all_group_orders_symbolically_executed": false,
+  "new_CPU_execution": false,
+  "existing_CPU_limit_report_used_only_for_boundary_agreement": true,
+  "covered_block_sites_under_stated_conditions": 291,
+  "remaining_block_sites": [
+    {
+      "region": "Station",
+      "PC": 40728,
+      "operation": "LDDR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40860,
+      "operation": "LDIR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40885,
+      "operation": "LDI",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 48734,
+      "operation": "LDIR",
+      "function": "MoveItemToTail"
+    },
+    {
+      "region": "Station",
+      "PC": 52040,
+      "operation": "LDIR",
+      "function": "RemoveItemDraw"
+    }
+  ],
+  "whole_station_list_invariant_or_tail_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

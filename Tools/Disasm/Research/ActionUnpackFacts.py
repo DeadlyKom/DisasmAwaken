@@ -29,7 +29,7 @@ CONTRACTS['Action',0xAB23][3].extend([
 COMMENTS={address+DELTA:([translate(text) for text in before],None if right is None else translate(right))
     for address,(before,right) in primary.COMMENTS.items()}
 TARGETS={**{a:'Action.UnpackResource.'+n for a,n in LOCAL.items()},
-    0xAC38:'Action.ReadWordFromIX.Entry',0x2758:'PackedResourceConst.ResultWord'}
+    0xAC38:'Action.ReadWordFromIX.Entry',0x2758:'PackedResourceConst.BasicEndCalc'}
 
 
 def name_operands(region,address,operation):

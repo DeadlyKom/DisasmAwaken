@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "cases": 69376,
+  "all_words_on_first_physical_end": true,
+  "low_byte_values_on_all_16_physical_ends": true,
+  "return_cases": 4096,
+  "continuation_boundary_cases": 65280,
+  "M1_cases": {
+    "8": 65280,
+    "7": 4096
+  },
+  "low_byte_not_read_by_this_tail": true,
+  "high_byte_read_once": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "writes_absent": true,
+  "stack_reads_checked": true,
+  "tail_entry": 31034,
+  "original_end_bytes_restored": true,
+  "whole_spawn_executed": false,
+  "global_low_byte_unused_proved": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

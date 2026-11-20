@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "iterations": [
+    {
+      "iteration": 1,
+      "regeneration_phase": 20,
+      "request_phase": 50,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 2,
+      "regeneration_phase": 40,
+      "request_phase": 100,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 3,
+      "regeneration_phase": 60,
+      "request_phase": 150,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 4,
+      "regeneration_phase": 80,
+      "request_phase": 200,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 5,
+      "regeneration_phase": 100,
+      "request_phase": 250,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 6,
+      "regeneration_phase": 120,
+      "request_phase": 44,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 7,
+      "regeneration_phase": 140,
+      "request_phase": 94,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 8,
+      "regeneration_phase": 160,
+      "request_phase": 144,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 9,
+      "regeneration_phase": 180,
+      "request_phase": 194,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 10,
+      "regeneration_phase": 200,
+      "request_phase": 244,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 11,
+      "regeneration_phase": 220,
+      "request_phase": 38,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 12,
+      "regeneration_phase": 240,
+      "request_phase": 88,
+      "ThirdValue_before_request": 0,
+      "ThirdValue_after_request": 0,
+      "Gate": 1
+    },
+    {
+      "iteration": 13,
+      "regeneration_phase": 4,
+      "request_phase": 138,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 14,
+      "regeneration_phase": 24,
+      "request_phase": 188,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 15,
+      "regeneration_phase": 44,
+      "request_phase": 238,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 16,
+      "regeneration_phase": 64,
+      "request_phase": 32,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 17,
+      "regeneration_phase": 84,
+      "request_phase": 82,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 18,
+      "regeneration_phase": 104,
+      "request_phase": 132,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 19,
+      "regeneration_phase": 124,
+      "request_phase": 182,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 20,
+      "regeneration_phase": 144,
+      "request_phase": 232,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 21,
+      "regeneration_phase": 164,
+      "request_phase": 26,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 22,
+      "regeneration_phase": 184,
+      "request_phase": 76,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 23,
+      "regeneration_phase": 204,
+      "request_phase": 126,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 24,
+      "regeneration_phase": 224,
+      "request_phase": 176,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 25,
+      "regeneration_phase": 244,
+      "request_phase": 226,
+      "ThirdValue_before_request": 1,
+      "ThirdValue_after_request": 1,
+      "Gate": 1
+    },
+    {
+      "iteration": 26,
+      "regeneration_phase": 8,
+      "request_phase": 20,
+      "ThirdValue_before_request": 2,
+      "ThirdValue_after_request": 0,
+      "Gate": 0
+    }
+  ],
+  "initial_ThirdValue": 0,
+  "initial_Phase": 0,
+  "initial_regeneration_phase": 0,
+  "original_request_step": 50,
+  "original_regeneration_step": 20,
+  "ThirdValue_directly_assigned_by_fixture": false,
+  "Gate_directly_assigned_by_fixture": false,
+  "first_enable_iteration": 26,
+  "real_UpdateFrame_thresholds_and_regeneration_executed": true,
+  "real_keyboard_dispatcher_handler_and_child_executed": true,
+  "segmented_execution": true,
+  "segments": [
+    [
+      43139,
+      43208
+    ],
+    [
+      28445,
+      28456,
+      25554
+    ]
+  ],
+  "omitted_UpdateObjects_motion_and_remaining_frame": true,
+  "parameter_activation_and_step_changes_exhausted": false,
+  "full_game_reachability_proved": false,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

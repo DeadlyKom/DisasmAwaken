@@ -21,10 +21,10 @@
                 ; восстановление B из сохранённого C перед чтением следующего двухбайтового элемента
 Entry:          LD B, C
                 ; чтение младшего байта и продвижение к старшему в текущем отображении памяти
-                LD L, (IX+#00)
+                LD L, (IX + @PackedResourceConst.CursorByte)
                 INC IX
                 ; чтение старшего байта и продвижение IX за прочитанное слово
-                LD H, (IX+#00)
+                LD H, (IX + @PackedResourceConst.CursorByte)
                 INC IX
                 RET
 

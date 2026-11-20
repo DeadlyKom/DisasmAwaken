@@ -3,6 +3,7 @@
   "profiles": [
     {
       "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
       "profiles": [
         {
           "rom_frame_increments": [
@@ -70,10 +71,74 @@
         7,
         48,
         64
-      ]
+      ],
+      "initial_noise_entry_flag_values": [
+        {
+          "address": 64033,
+          "value": 0
+        },
+        {
+          "address": 64769,
+          "value": 0
+        },
+        {
+          "address": 64772,
+          "value": 0
+        },
+        {
+          "address": 64782,
+          "value": 0
+        },
+        {
+          "address": 64829,
+          "value": 0
+        },
+        {
+          "address": 64861,
+          "value": 0
+        },
+        {
+          "address": 64892,
+          "value": 0
+        },
+        {
+          "address": 64927,
+          "value": 0
+        },
+        {
+          "address": 65060,
+          "value": 0
+        },
+        {
+          "address": 65119,
+          "value": 0
+        },
+        {
+          "address": 65151,
+          "value": 0
+        },
+        {
+          "address": 65236,
+          "value": 0
+        },
+        {
+          "address": 65281,
+          "value": 0
+        },
+        {
+          "address": 65343,
+          "value": 0
+        }
+      ],
+      "flag_accesses_in_prepared_flight_before_noise_entry": [],
+      "completed_frame_before_prepared_noise_entry": 1,
+      "branch_operand_6693_prepared_as_2E": true,
+      "entry_flag_observer_positive_control_passed": true,
+      "all_game_routes_before_noise_exhausted": false
     },
     {
       "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
       "profiles": [
         {
           "rom_frame_increments": [
@@ -141,7 +206,70 @@
         7,
         48,
         64
-      ]
+      ],
+      "initial_noise_entry_flag_values": [
+        {
+          "address": 64033,
+          "value": 0
+        },
+        {
+          "address": 64769,
+          "value": 0
+        },
+        {
+          "address": 64772,
+          "value": 0
+        },
+        {
+          "address": 64782,
+          "value": 0
+        },
+        {
+          "address": 64829,
+          "value": 0
+        },
+        {
+          "address": 64861,
+          "value": 0
+        },
+        {
+          "address": 64892,
+          "value": 0
+        },
+        {
+          "address": 64927,
+          "value": 0
+        },
+        {
+          "address": 65060,
+          "value": 0
+        },
+        {
+          "address": 65119,
+          "value": 0
+        },
+        {
+          "address": 65151,
+          "value": 0
+        },
+        {
+          "address": 65236,
+          "value": 0
+        },
+        {
+          "address": 65281,
+          "value": 0
+        },
+        {
+          "address": 65343,
+          "value": 0
+        }
+      ],
+      "flag_accesses_in_prepared_flight_before_noise_entry": [],
+      "completed_frame_before_prepared_noise_entry": 1,
+      "branch_operand_6693_prepared_as_2E": true,
+      "entry_flag_observer_positive_control_passed": true,
+      "all_game_routes_before_noise_exhausted": false
     }
   ],
   "target": 64939,

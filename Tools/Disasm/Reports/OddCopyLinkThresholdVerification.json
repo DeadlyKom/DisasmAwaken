@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "35b427cdfd4d2f8f9c9ca56391f4da148538819f1e2dabd8e91fca3e0fdbdf04",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "forced_copy_L": 143,
+  "copy_source": 25807,
+  "copy_bytes": 652,
+  "all_copy_bytes_compared": true,
+  "copy_return_SP": 24576,
+  "copy_write": {
+    "pc": 43790,
+    "address": 41228,
+    "value": 40,
+    "source_address": 26303,
+    "page_at_write": 20
+  },
+  "copied_record_fields": {
+    "LinkFlags": 40,
+    "LinkedIndex": 167,
+    "ClassCode": 47,
+    "EffectReserve": 56,
+    "StateCode": 29
+  },
+  "reader_entry": 63321,
+  "executed_PC_path": [
+    63321,
+    63324,
+    63325,
+    63328,
+    63330,
+    63333,
+    63336,
+    63338,
+    63378,
+    63381,
+    63383,
+    63385,
+    63413,
+    63416,
+    63417
+  ],
+  "threshold": 22,
+  "threshold_initialization_writes": [
+    {
+      "pc": 44129,
+      "address": 63388,
+      "value": 20
+    },
+    {
+      "pc": 44136,
+      "address": 63384,
+      "value": 22
+    }
+  ],
+  "executed_modified_operand_bytes": [
+    {
+      "address": 63384,
+      "disk": 10,
+      "runtime": 22
+    }
+  ],
+  "subtraction_result": 34,
+  "final_F": 34,
+  "stop_PC": 63462,
+  "reader_SP": 24574,
+  "reader_bank": 0,
+  "whole_RAM_unchanged_by_reader": true,
+  "unchanged_RAM_scope": "F759_to_threshold_branch_before_dispatch",
+  "same_RAM_after_original_copy": true,
+  "reader_entry_IX_and_SP_prepared": true,
+  "copied_fields_replaced": false,
+  "selected_continuation_executed": false,
+  "natural_odd_index_proved": false,
+  "TRDOS_substituted": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

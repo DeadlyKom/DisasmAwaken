@@ -1,6 +1,6 @@
                 module MapVariantSprites
                 module Stored
-; Документация [трёхстрочные фазы варианта](../../../Docs/AnimatedVariants.md)
+                ; Документация [трёхстрочные фазы варианта](../../../Docs/AnimatedVariants.md)
                 assert $ == #CD63
                 ; Row0..Row2 содержат по два смежных экранных байта, сдвиг фазы соответствует младшим трём битам X
 Phase0:         FMapVariantPhase { #E0, #00, #A0, #00, #E0, #00 }

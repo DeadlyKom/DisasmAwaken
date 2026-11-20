@@ -1,0 +1,368 @@
+{
+  "passed": true,
+  "method": "static_memory_operand_domains_and_selector_index_range",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "regions": [
+    {
+      "region": "Action",
+      "start": 30809,
+      "end": 30881,
+      "instructions": 32
+    },
+    {
+      "region": "Action",
+      "start": 43803,
+      "end": 43811,
+      "instructions": 5
+    },
+    {
+      "region": "Action",
+      "start": 28203,
+      "end": 28268,
+      "instructions": 40
+    },
+    {
+      "region": "Controls",
+      "start": 56986,
+      "end": 57052,
+      "instructions": 45
+    },
+    {
+      "region": "Controls",
+      "start": 56669,
+      "end": 56711,
+      "instructions": 30
+    }
+  ],
+  "original_instructions_checked": 152,
+  "original_table_bytes_checked": 192,
+  "memory_operations": [
+    {
+      "address": 30809,
+      "operation": "LD A,(#9B83)",
+      "domain": [
+        39811,
+        39812
+      ]
+    },
+    {
+      "address": 30816,
+      "operation": "LD BC,(#9B7E)",
+      "domain": [
+        39806,
+        39808
+      ]
+    },
+    {
+      "address": 30820,
+      "operation": "LD DE,(#9B7B)",
+      "domain": [
+        39803,
+        39805
+      ]
+    },
+    {
+      "address": 30824,
+      "operation": "LD HL,(#9B78)",
+      "domain": [
+        39800,
+        39802
+      ]
+    },
+    {
+      "address": 30829,
+      "operation": "LD (#9B83),A",
+      "domain": [
+        39811,
+        39812
+      ]
+    },
+    {
+      "address": 30832,
+      "operation": "LD (#9B82),A",
+      "domain": [
+        39810,
+        39811
+      ]
+    },
+    {
+      "address": 30838,
+      "operation": "LD (#792E),A",
+      "domain": [
+        31022,
+        31023
+      ]
+    },
+    {
+      "address": 30841,
+      "operation": "LD HL,(#9BC1)",
+      "domain": [
+        39873,
+        39875
+      ]
+    },
+    {
+      "address": 30844,
+      "operation": "LD DE,(#9BC3)",
+      "domain": [
+        39875,
+        39877
+      ]
+    },
+    {
+      "address": 30848,
+      "operation": "LD A,(#9BC5)",
+      "domain": [
+        39877,
+        39878
+      ]
+    },
+    {
+      "address": 30874,
+      "operation": "LD A,(HL)",
+      "domain": "template_pointer_words"
+    },
+    {
+      "address": 30878,
+      "operation": "LD A,(HL)",
+      "domain": "template_pointer_words"
+    },
+    {
+      "address": 56670,
+      "operation": "LD HL,(#9B15)",
+      "domain": [
+        39701,
+        39703
+      ]
+    },
+    {
+      "address": 56673,
+      "operation": "LD DE,(#9B17)",
+      "domain": [
+        39703,
+        39705
+      ]
+    },
+    {
+      "address": 56698,
+      "operation": "LD (#9B15),HL",
+      "domain": [
+        39701,
+        39703
+      ]
+    },
+    {
+      "address": 56701,
+      "operation": "LD (#9B17),DE",
+      "domain": [
+        39703,
+        39705
+      ]
+    },
+    {
+      "address": 57000,
+      "operation": "LD (#9B15),HL",
+      "domain": [
+        39701,
+        39703
+      ]
+    },
+    {
+      "address": 57003,
+      "operation": "LD (#9B17),DE",
+      "domain": [
+        39703,
+        39705
+      ]
+    }
+  ],
+  "data_read_domain": [
+    30617,
+    30618,
+    30619,
+    30620,
+    30621,
+    30622,
+    30623,
+    30624,
+    30625,
+    30626,
+    30627,
+    30628,
+    30629,
+    30630,
+    30631,
+    30632,
+    30633,
+    30634,
+    30635,
+    30636,
+    30637,
+    30638,
+    30639,
+    30640,
+    30641,
+    30642,
+    30643,
+    30644,
+    30645,
+    30646,
+    30647,
+    30648,
+    39701,
+    39702,
+    39703,
+    39704,
+    39800,
+    39801,
+    39803,
+    39804,
+    39806,
+    39807,
+    39811,
+    39873,
+    39874,
+    39875,
+    39876,
+    39877
+  ],
+  "data_write_domain": [
+    31022,
+    39701,
+    39702,
+    39703,
+    39704,
+    39810,
+    39811
+  ],
+  "call_sites": [
+    {
+      "address": 30854,
+      "target": 43803
+    },
+    {
+      "address": 30858,
+      "target": 56986
+    },
+    {
+      "address": 30863,
+      "target": 43803
+    },
+    {
+      "address": 57009,
+      "target": 28203
+    },
+    {
+      "address": 57021,
+      "target": 56669
+    }
+  ],
+  "stack_instruction_sites": [
+    28221,
+    28240,
+    28246,
+    28252,
+    28258,
+    28264,
+    28267,
+    30854,
+    30858,
+    30863,
+    43803,
+    43809,
+    43810,
+    56669,
+    56709,
+    56710,
+    56986,
+    57009,
+    57021,
+    57050,
+    57051
+  ],
+  "index_domain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "pointer_words_file_addresses": [
+    30617,
+    30649
+  ],
+  "original_template_pointers": [
+    30729,
+    30779,
+    30769,
+    30679,
+    30659,
+    30649,
+    30699,
+    30689,
+    30749,
+    30709,
+    30719,
+    30799,
+    30759,
+    30669,
+    30789,
+    30739
+  ],
+  "end_bytes": [
+    30657,
+    30658,
+    30667,
+    30668,
+    30677,
+    30678,
+    30687,
+    30688,
+    30697,
+    30698,
+    30707,
+    30708,
+    30717,
+    30718,
+    30727,
+    30728,
+    30737,
+    30738,
+    30747,
+    30748,
+    30757,
+    30758,
+    30767,
+    30768,
+    30777,
+    30778,
+    30787,
+    30788,
+    30797,
+    30798,
+    30807,
+    30808
+  ],
+  "end_low_and_high_bytes_excluded_from_prefix_data_accesses": true,
+  "scope": "TemplateMode=0, selector prefix and its four transitive helpers",
+  "stack_nonalias_required": true,
+  "instruction_fetches_not_data_reads": true,
+  "original_code_and_pointer_table_required": true,
+  "interrupts_excluded": true,
+  "other_TemplateMode_branch_executed": false,
+  "CPU_execution": false,
+  "global_low_byte_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

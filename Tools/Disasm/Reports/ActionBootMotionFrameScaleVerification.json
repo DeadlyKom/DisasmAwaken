@@ -1,0 +1,582 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "completed_frames": 8,
+  "original_loader_executed": true,
+  "frames": [
+    {
+      "frame": 1,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 2,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 3,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 4,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 5,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 6,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 7,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 8,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            19
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 19
+        }
+      ],
+      "speed": 20,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "expected_active": [
+        0,
+        0,
+        19
+      ],
+      "after_motion": [
+        0,
+        0,
+        19
+      ]
+    },
+    {
+      "frame": 9,
+      "events": [],
+      "products": []
+    }
+  ],
+  "full_motion_products_checked": 24,
+  "old_vector_consumed_before_new_control_vector": true,
+  "no_scene_or_speed_fixture_writes": true,
+  "TRDOS_interface_stubbed": true,
+  "physical_SI_units_proved": false,
+  "real_time_step_proved": false,
+  "arbitrary_keys_or_full_game_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -11,10 +11,18 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers,A,F,D,E,H,L,PC,SP
 from CheckRowHighlight import make_context
 from CheckScreenUpdate import put
+from CheckPreviewFrame import FrameRefreshTrace
 
 
 def main():
-    _,_,base=make_context()
+    station,_,base=make_context()
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    station_rows=[row for region in flow if region['name']=='Station' for row in region['instructions']]
+    own_rows=[row for row in station_rows if 0x753C<=row['address']<0x7573]
+    for row in own_rows:
+        data=bytes.fromhex(row['hex']);assert station[row['offset']:row['offset']+len(data)]==data
+    prefixes=[dict(address=row['address'],hex=bytes.fromhex(row['hex'])[:2 if bytes.fromhex(row['hex'])[0] in (0xCB,0xDD,0xED,0xFD) else 1].hex()) for row in station_rows]
+    own_costs=set();partial_costs=set();input_R=set()
     initial=get_registers({'SP':0x7FFE,'HL':0x7583,'DE':40,'BC':0x36C9,
                            'IX':0xF37D,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,
                            '^BC':0x58BE,'^AF':0x69CF},None,False)
@@ -32,15 +40,28 @@ def main():
     for selector,carry,previous in inputs:
         memory,simulator,r=fixture();memory[0x757A]=previous;memory[0x6308]=11;memory[0xAEC7]=3
         r[PC]=0x753C;visited_repaint=0
+        seed=(cases*73+19)&255;r[15]=seed;input_R.add(seed)
+        partial=FrameRefreshTrace(prefixes,seed);own=FrameRefreshTrace(own_rows,seed)
         for _ in range(2000):
             if r[PC]==0x3FFF or r[PC] in targets:break
             if r[PC]==0xCBEB:
                 # Подмена только договора перерисовки, байты исходной развилки и удаления не меняются.
                 r[A],r[F]=selector,carry
                 sp=r[SP];r[PC]=memory[sp]+256*memory[sp+1];r[SP]+=2;visited_repaint+=1
-            else:simulator.run()
+            else:
+                # Проверка отсутствия исполнения двух исходных фикстур, их адреса не переносились.
+                pc=r[PC];assert not (0xE000<=pc<0xE104 or 0x7000<=pc<0x7003)
+                partial.before(memory,pc,r[15])
+                is_own=0x753C<=pc<0x7573
+                if is_own:own.before(memory,pc,r[15])
+                simulator.run()
+                partial.after(r[15])
+                if is_own:own.after(r[15])
         else:raise AssertionError('Развилка меню не завершилась')
         assert visited_repaint==1
+        expected_own=2 if carry else 7 if selector!=1 else 8 if previous==255 else 10+2*previous if previous<7 else 24
+        assert own.steps==own.m1==expected_own
+        own_costs.add(own.m1);partial_costs.add(partial.m1);partial.finish(r[15])
         if carry:
             assert r[PC]==0x3FFF and memory[0xE000:0xE004]==[0,0x70,1,1]
             assert (r[A],r[F])==(selector,carry);early+=1
@@ -71,6 +92,10 @@ def main():
                 dispatch_cases=cases,command_transfers=dispatched,empty_selection_returns=empty,
                 repaint_carry_returns=early,row_comparison_cases=row_checks,
                 selected_targets=rows,repaint_is_explicit_stub=True,command_bodies_executed=False,
+                own_original_full_bytes_and_each_R_checked=True,own_M1=sorted(own_costs),
+                partial_real_instruction_R_verified=True,partial_M1_range=[min(partial_costs),max(partial_costs)],
+                initial_R_values=len(input_R),repaint_R_excluded=True,command_body_R_excluded=True,
+                original_fixture_addresses_guarded=True,
                 irq_executed=False,native_execution=False,assembly_executed=False)
     (ROOT/'Tools/Disasm/Reports/MenuDispatchVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='selected_targets'},ensure_ascii=False,indent=2))

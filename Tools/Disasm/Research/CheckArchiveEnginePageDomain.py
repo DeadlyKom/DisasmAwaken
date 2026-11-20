@@ -1,5 +1,7 @@
 """Домен страниц ENGINE и промежуточные окна при переключении в трёх режимах."""
+# Документация [алиас страницы 5](../../../Docs/ArchiveEnginePaging.md#алиас-страницы-5-при-переключении)
 import json
+from collections import Counter
 
 from CheckArchiveEngineStartup import ENGINE, RETURN, STACK, enter_call, init_prefix
 from CheckArchiveMenuHandoff import HandoffMemory, HandoffPorts
@@ -9,7 +11,7 @@ from CheckControlsLegacySectorRead import run_with_rom
 from CheckStationFlightCycle import ROOT, payload, put
 from FighterAssetData import decode, original
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import A, PC, SP
+from skoolkit.simutils import A, H, L, PC, SP
 
 
 FIXED_CALLS = {
@@ -69,13 +71,47 @@ class PageTrace(HandoffPorts):
         self.window_pages.append(selected_page(self.memory))
 
 
+class AliasWatchMemory(HandoffMemory):
+    """Наблюдение верхнего окна только внутри исполнения инструкции CPU."""
+    watching_CPU = False
+
+    def __init__(self, mode):
+        super().__init__(mode)
+        self.upper_accesses = []
+        self.page_5_instruction_reads = Counter()
+
+    def __getitem__(self, address):
+        value = super().__getitem__(address)
+        if self.watching_CPU and isinstance(address, int):
+            page = selected_page(self)
+            if page == 5:
+                self.page_5_instruction_reads[self.cpu.registers[PC]] += 1
+            if address >= 0xC000:
+                self.upper_accesses.append(('read', page, self.cpu.registers[PC], address))
+        return value
+
+    def __setitem__(self, address, value):
+        super().__setitem__(address, value)
+        if self.watching_CPU and isinstance(address, int) and address >= 0xC000:
+            self.upper_accesses.append(('write', selected_page(self), self.cpu.registers[PC], address))
+
+
+class AliasWatchSimulator(Simulator):
+    def run(self, *args, **kwargs):
+        self.memory.watching_CPU = True
+        try:
+            return super().run(*args, **kwargs)
+        finally:
+            self.memory.watching_CPU = False
+
+
 def check_mode(mode, codes, basic, dos):
     prefix = init_prefix(mode)
-    memory = HandoffMemory(mode)
+    memory = AliasWatchMemory(mode)
     put(memory, 0x4000, bytes(prefix.memory[0x4000:0x505B]))
     bank4 = payload(37)
     memory.banks[12][:] = bank4
-    cpu = Simulator(memory)
+    cpu = AliasWatchSimulator(memory)
     memory.cpu = cpu
     ports = PageTrace(memory)
     cpu.set_tracer(ports)
@@ -107,8 +143,38 @@ def check_mode(mode, codes, basic, dos):
             windows.update(select(target))
     assert all(page & 7 != 4 for page in windows)
     assert bytes(memory.banks[12]) == bank4 and not memory.unclassified_reads
+    # Проверка отсутствия обращений к верхнему окну во всех вызовах селектора, включая промежуточную страницу 5.
+    assert not memory.upper_accesses
+    observed_page_5_reads = sum(memory.page_5_instruction_reads.values())
+    observed_page_5_pcs = sorted(memory.page_5_instruction_reads)
+    assert observed_page_5_reads > 0
+    # Положительный контроль модели алиаса страницы 5 и наблюдателя исходными LD A,(HL) и LD (HL),A.
+    memory.extended_page_bit = 0
+    memory.atm_window_pages[1] = 0
+    memory.out7ffd(0x1D)
+    assert selected_page(memory) == 5
+    previous = memory[0x484A]
+    cpu.registers[H], cpu.registers[L] = 0xC8, 0x4A
+    cpu.registers[PC] = 0x4791
+    cpu.run()
+    assert cpu.registers[A] == previous
+    cpu.registers[A] = previous ^ 0xA5
+    cpu.registers[PC] = 0x479E
+    cpu.run()
+    assert memory[0x484A] == previous ^ 0xA5
+    assert memory.upper_accesses == [('read', 5, 0x4791, 0xC84A), ('write', 5, 0x479E, 0xC84A)]
+    memory[0x484A] = previous
     return dict(mode=mode, first_screen_inputs=16, selector_transitions=len(codes) ** 2,
-                first_screen_windows=sorted(startup_windows), all_windows=sorted(windows))
+                first_screen_windows=sorted(startup_windows), all_windows=sorted(windows),
+                total_selector_calls_including_setup=2 * (16 + len(codes) ** 2),
+                selector_CPU_upper_window_accesses=0,
+                selector_CPU_memory_reads_while_page_5=observed_page_5_reads,
+                selector_CPU_PCs_observed_while_page_5=observed_page_5_pcs,
+                physical_alias_positive_control_fixed=0x484A, physical_alias_positive_control_window=0xC84A,
+                alias_read_and_write_positive_control_passed=True,
+                observer_enabled_only_within_Simulator_run=True,
+                interrupts_between_OUTs_injected=False,
+                Scorpion_ATM_physical_hardware_mapping_proved=False)
 
 
 def main():

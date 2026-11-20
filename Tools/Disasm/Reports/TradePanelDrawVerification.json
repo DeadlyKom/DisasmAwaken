@@ -12,5 +12,27 @@
   "explicit_halt_wakeups": 48,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_original_and_prepared_Index34_bytes_checked": true,
+  "own_instruction_R_checked": true,
+  "own_active_M1": [
+    14,
+    16
+  ],
+  "tail_every_instruction_opcode_prefix_and_R_checked": true,
+  "tail_mutable_immediate_operands_checked_per_instruction": false,
+  "tail_full_M1_range": [
+    6821,
+    112867
+  ],
+  "whole_frame_R_proved": false,
+  "disabled_RET_all_R_and_context_except_T_checked": true,
+  "disabled_RET_M1": 1,
+  "finish_counts_all_65536_alternate_AF_checked": true,
+  "finish_counts_all_registers_except_T_checked": true,
+  "finish_counts_exact_single_write_checked": true,
+  "finish_counts_M1": 3,
+  "finish_counts_AF_pairs_not_full_cartesian": true,
+  "HALT_is_skipped_in_model": true,
+  "all_active_final_registers_proved": false
 }

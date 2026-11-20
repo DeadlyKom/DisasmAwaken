@@ -1,0 +1,723 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
+  "ranges": [
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+      "offset": 39014,
+      "length": 443,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+      "offset": 39458,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+      "offset": 39464,
+      "length": 56,
+      "conservative_candidates": [
+        {
+          "address": 64080,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64033
+        },
+        {
+          "address": 64080,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64033
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+      "offset": 39521,
+      "length": 672,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+      "offset": 40194,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+      "offset": 40197,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+      "offset": 40200,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+      "offset": 40203,
+      "length": 3,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+      "offset": 40207,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+      "offset": 40213,
+      "length": 40,
+      "conservative_candidates": [
+        {
+          "address": 64816,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64769
+        },
+        {
+          "address": 64816,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64769
+        },
+        {
+          "address": 64819,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64772
+        },
+        {
+          "address": 64819,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64772
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+      "offset": 40254,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+      "offset": 40257,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+      "offset": 40260,
+      "length": 9,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+      "offset": 40270,
+      "length": 15,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+      "offset": 40286,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+      "offset": 40292,
+      "length": 24,
+      "conservative_candidates": [
+        {
+          "address": 64876,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64829
+        },
+        {
+          "address": 64876,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64829
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+      "offset": 40317,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+      "offset": 40323,
+      "length": 25,
+      "conservative_candidates": [
+        {
+          "address": 64908,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64861
+        },
+        {
+          "address": 64908,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64861
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+      "offset": 40349,
+      "length": 2,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+      "offset": 40352,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+      "offset": 40358,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+      "offset": 40364,
+      "length": 15,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+      "offset": 40380,
+      "length": 34,
+      "conservative_candidates": [
+        {
+          "address": 64974,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 64927
+        },
+        {
+          "address": 64974,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 64927
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+      "offset": 40415,
+      "length": 69,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+      "offset": 40485,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+      "offset": 40491,
+      "length": 52,
+      "conservative_candidates": [
+        {
+          "address": 65107,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65060
+        },
+        {
+          "address": 65107,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65060
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+      "offset": 40544,
+      "length": 3,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+      "offset": 40548,
+      "length": 1,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+      "offset": 40550,
+      "length": 25,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+      "offset": 40576,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+      "offset": 40582,
+      "length": 24,
+      "conservative_candidates": [
+        {
+          "address": 65166,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65119
+        },
+        {
+          "address": 65166,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65119
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+      "offset": 40607,
+      "length": 31,
+      "conservative_candidates": [
+        {
+          "address": 65198,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65151
+        },
+        {
+          "address": 65198,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65151
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+      "offset": 40639,
+      "length": 21,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+      "offset": 40661,
+      "length": 5,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+      "offset": 40667,
+      "length": 38,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+      "offset": 40706,
+      "length": 5,
+      "conservative_candidates": [
+        {
+          "address": 65283,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65236
+        },
+        {
+          "address": 65283,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65236
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+      "offset": 40712,
+      "length": 11,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+      "offset": 40724,
+      "length": 43,
+      "conservative_candidates": [
+        {
+          "address": 65328,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65281
+        },
+        {
+          "address": 65328,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65281
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+      "offset": 40769,
+      "length": 4,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+      "offset": 40774,
+      "length": 56,
+      "conservative_candidates": [
+        {
+          "address": 65390,
+          "ROM": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+          "read_pc": 858,
+          "zero_flag_address": 65343
+        },
+        {
+          "address": 65390,
+          "ROM": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+          "read_pc": 858,
+          "zero_flag_address": 65343
+        }
+      ],
+      "accesses_under_verified_flag_invariant": 0
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+      "offset": 40831,
+      "length": 95,
+      "conservative_candidates": [],
+      "accesses_under_verified_flag_invariant": 0
+    }
+  ],
+  "range_count": 41,
+  "bytes_checked": 1871,
+  "conservative_distinct_candidate_addresses": [
+    64080,
+    64816,
+    64819,
+    64876,
+    64908,
+    64974,
+    65107,
+    65166,
+    65198,
+    65283,
+    65328,
+    65390
+  ],
+  "ROM_invariants": [
+    {
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "flags": [
+        {
+          "flag_address": 64033,
+          "target_address": 64080,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64769,
+          "target_address": 64816,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64772,
+          "target_address": 64819,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64782,
+          "target_address": 64829,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64829,
+          "target_address": 64876,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64861,
+          "target_address": 64908,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64892,
+          "target_address": 64939,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": true,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": false
+        },
+        {
+          "flag_address": 64927,
+          "target_address": 64974,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65060,
+          "target_address": 65107,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65119,
+          "target_address": 65166,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65151,
+          "target_address": 65198,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65236,
+          "target_address": 65283,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65281,
+          "target_address": 65328,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65343,
+          "target_address": 65390,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        }
+      ],
+      "only_exception_flag": 64892,
+      "only_exception_target": 64939,
+      "verified_noise_IRQ_frame_required": true,
+      "no_external_flag_writes_required": true,
+      "prefix_LDIR_destination": [
+        32768,
+        35840
+      ]
+    },
+    {
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "flags": [
+        {
+          "flag_address": 64033,
+          "target_address": 64080,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64769,
+          "target_address": 64816,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64772,
+          "target_address": 64819,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64782,
+          "target_address": 64829,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64829,
+          "target_address": 64876,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64861,
+          "target_address": 64908,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 64892,
+          "target_address": 64939,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": true,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": false
+        },
+        {
+          "flag_address": 64927,
+          "target_address": 64974,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65060,
+          "target_address": 65107,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65119,
+          "target_address": 65166,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65151,
+          "target_address": 65198,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65236,
+          "target_address": 65283,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65281,
+          "target_address": 65328,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        },
+        {
+          "flag_address": 65343,
+          "target_address": 65390,
+          "initial_flag": 0,
+          "bit3_can_be_set_by_ROM_increment": false,
+          "SET5_preserves_bit3": true,
+          "target_read_excluded_from_zero_flag": true
+        }
+      ],
+      "only_exception_flag": 64892,
+      "only_exception_target": 64939,
+      "verified_noise_IRQ_frame_required": true,
+      "no_external_flag_writes_required": true,
+      "prefix_LDIR_destination": [
+        32768,
+        35840
+      ]
+    }
+  ],
+  "game_writers_before_noise_exhausted": false,
+  "arbitrary_initial_flag_states_proved": false,
+  "whole_game_unusedness_proved": false,
+  "source_map_changed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,9 +1,9 @@
                 ifndef _AWAKEN_VARIABLES_
                 define _AWAKEN_VARIABLES_
 
-; -----------------------------------------
-; исходные адреса из машинного кода станции, новые области памяти не выделяются
-; -----------------------------------------
+                ; -----------------------------------------
+                ; исходные адреса из машинного кода станции, новые области памяти не выделяются
+                ; -----------------------------------------
                 module StationState
 CurrentPage     equ #6306                                                       ; теневая копия полного байта #7FFD
 PointerXY       equ #6307                                                       ; байты пиксельных координат указателя, сначала X, затем Y
@@ -15,9 +15,9 @@ DrawList        equ #F3DE                                                       
 CellSpanSkip    equ #BF08                                                       ; смещение JR развёрнутой записи прямоугольника владельца
                 endmodule
 
-; -----------------------------------------
-; изменяемые операнды проигрывателя в его исходном банке, память не выделяется
-; -----------------------------------------
+                ; -----------------------------------------
+                ; изменяемые операнды проигрывателя в его исходном банке, память не выделяется
+                ; -----------------------------------------
                 module MusicState
 SlideCounterC   equ #E29D                                                       ; число тиков до добавления шага к тону C
 SlideReloadC    equ #E2CC                                                       ; перезагрузка счётчика после добавления шага
@@ -136,50 +136,50 @@ Opcode31        equ #6FC5                                                       
 Index31         equ #6FC6                                                       ; изменяемый индекс элемента цели миссии
 Opcode01        equ #A6EE                                                       ; первый байт рисователя счётчика, LD HL либо временный RET
 Index01         equ #A6EF                                                       ; изменяемый индекс записи счётчика, исходный загрузчик записывает 1
-Opcode30        equ #7A15                                                       ; первый байт DrawItem30, LD HL либо временный RET
+Opcode30        equ #7A15                                                       ; первый байт DrawShipTradeConfirmButton, LD HL либо временный RET
 Opcode28        equ #7A55                                                       ; первый байт DrawItem28, LD HL либо временный RET
 Opcode29        equ #7A82                                                       ; первый байт DrawItem29, LD HL либо временный RET
-Opcode09        equ #7A9E                                                       ; первый байт DrawItem09, LD HL либо временный RET
-Opcode02        equ #7AB4                                                       ; первый байт DrawItem02, LD HL либо временный RET
-Opcode03        equ #7B0B                                                       ; первый байт DrawItem03, LD HL либо временный RET
+Opcode09        equ #7A9E                                                       ; первый байт DrawHelpButton, LD HL либо временный RET
+Opcode02        equ #7AB4                                                       ; первый байт DrawGalaxyNewsButton, LD HL либо временный RET
+Opcode03        equ #7B0B                                                       ; первый байт DrawGalaxyMapButton, LD HL либо временный RET
 Opcode37        equ #7B25                                                       ; первый байт DrawItem37, LD HL либо временный RET
 Opcode36        equ #7B40                                                       ; первый байт DrawItem36, LD HL либо временный RET
 Opcode21        equ #7B51                                                       ; первый байт DrawItem21, LD HL либо временный RET
-Opcode14        equ #7C7E                                                       ; первый байт DrawItem14, LD HL либо временный RET
-Opcode15        equ #7CB6                                                       ; первый байт DrawItem15, LD HL либо временный RET
+Opcode14        equ #7C7E                                                       ; первый байт DrawClearRouteButton, LD HL либо временный RET
+Opcode15        equ #7CB6                                                       ; первый байт DrawStoredPointCycleButton, LD HL либо временный RET
 Opcode18        equ #7CF8                                                       ; первый байт DrawItem18, LD HL либо временный RET
-Opcode17        equ #7D24                                                       ; первый байт DrawItem17, LD HL либо временный RET
-Opcode16        equ #7D53                                                       ; первый байт DrawItem16, LD HL либо временный RET
+Opcode17        equ #7D24                                                       ; первый байт DrawCurrentMapCenterButton, LD HL либо временный RET
+Opcode16        equ #7D53                                                       ; первый байт DrawRoutePositionButton, LD HL либо временный RET
 Opcode35        equ #7D77                                                       ; первый байт DrawItem35, LD HL либо временный RET
-Opcode04        equ #7D99                                                       ; первый байт DrawItem04, LD HL либо временный RET
-Opcode05        equ #7DB5                                                       ; первый байт DrawItem05, LD HL либо временный RET
-Opcode06        equ #7DE1                                                       ; первый байт DrawItem06, LD HL либо временный RET
+Opcode04        equ #7D99                                                       ; первый байт DrawContractPanelsButton, LD HL либо временный RET
+Opcode05        equ #7DB5                                                       ; первый байт DrawTradePanelsButton, LD HL либо временный RET
+Opcode06        equ #7DE1                                                       ; первый байт DrawEquipmentPanelsButton, LD HL либо временный RET
 Opcode07        equ #7E19                                                       ; первый байт DrawItem07, LD HL либо временный RET
-Opcode08        equ #7F11                                                       ; первый байт DrawItem08, LD HL либо временный RET
-Opcode33        equ #AA4F                                                       ; первый байт DrawItem33, LD HL либо временный RET
-Index30         equ #7A16                                                       ; изменяемое слово индекса обёртки DrawItem30
+Opcode08        equ #7F11                                                       ; первый байт DrawLaunchButton, LD HL либо временный RET
+Opcode33        equ #AA4F                                                       ; первый байт DrawNewMissionOfferButton, LD HL либо временный RET
+Index30         equ #7A16                                                       ; изменяемое слово индекса обёртки DrawShipTradeConfirmButton
 Index28         equ #7A56                                                       ; изменяемое слово индекса DrawSaleModeButton
 Index29         equ #7A83                                                       ; изменяемое слово индекса DrawPurchaseModeButton
-Index09         equ #7A9F                                                       ; изменяемое слово индекса обёртки DrawItem09
-Index02         equ #7AB5                                                       ; изменяемое слово индекса обёртки DrawItem02
-Index03         equ #7B0C                                                       ; изменяемое слово индекса обёртки DrawItem03
+Index09         equ #7A9F                                                       ; изменяемое слово индекса обёртки DrawHelpButton
+Index02         equ #7AB5                                                       ; изменяемое слово индекса обёртки DrawGalaxyNewsButton
+Index03         equ #7B0C                                                       ; изменяемое слово индекса обёртки DrawGalaxyMapButton
 Index37         equ #7B26                                                       ; изменяемое слово индекса DrawEquipmentPurchase
 Index36         equ #7B41                                                       ; изменяемое слово индекса DrawEquipmentSale
 Index21         equ #7B52                                                       ; изменяемое слово индекса обёртки DrawItem21
 Index12         equ #7BA9                                                       ; изменяемое слово индекса обёртки DrawItem12
 Index13         equ #7C1F                                                       ; изменяемое слово индекса обёртки DrawItem13
-Index14         equ #7C7F                                                       ; изменяемое слово индекса обёртки DrawItem14
-Index15         equ #7CB7                                                       ; изменяемое слово индекса обёртки DrawItem15
+Index14         equ #7C7F                                                       ; изменяемое слово индекса обёртки DrawClearRouteButton
+Index15         equ #7CB7                                                       ; изменяемое слово индекса обёртки DrawStoredPointCycleButton
 Index18         equ #7CF9                                                       ; изменяемое слово индекса обёртки DrawItem18
-Index17         equ #7D25                                                       ; изменяемое слово индекса обёртки DrawItem17
-Index16         equ #7D54                                                       ; изменяемое слово индекса обёртки DrawItem16
+Index17         equ #7D25                                                       ; изменяемое слово индекса обёртки DrawCurrentMapCenterButton
+Index16         equ #7D54                                                       ; изменяемое слово индекса обёртки DrawRoutePositionButton
 Index35         equ #7D78                                                       ; изменяемое слово индекса обёртки DrawItem35
-Index04         equ #7D9A                                                       ; изменяемое слово индекса обёртки DrawItem04
-Index05         equ #7DB6                                                       ; изменяемое слово индекса обёртки DrawItem05
-Index06         equ #7DE2                                                       ; изменяемое слово индекса обёртки DrawItem06
+Index04         equ #7D9A                                                       ; изменяемое слово индекса обёртки DrawContractPanelsButton
+Index05         equ #7DB6                                                       ; изменяемое слово индекса обёртки DrawTradePanelsButton
+Index06         equ #7DE2                                                       ; изменяемое слово индекса обёртки DrawEquipmentPanelsButton
 Index07         equ #7E1A                                                       ; изменяемое слово индекса обёртки DrawItem07
-Index08         equ #7F12                                                       ; изменяемое слово индекса обёртки DrawItem08
-Index33         equ #AA50                                                       ; изменяемое слово индекса обёртки DrawItem33
+Index08         equ #7F12                                                       ; изменяемое слово индекса обёртки DrawLaunchButton
+Index33         equ #AA50                                                       ; изменяемое слово индекса обёртки DrawNewMissionOfferButton
                 endmodule
 
                 module DrawListState
@@ -262,7 +262,7 @@ SavedSP         equ #A0C1                                                       
                 module PopupState
 PreviousRow     equ #757A                                                       ; операнд HoverContextMenu, #FF нет выделения, иначе возвращённый номер
 SkippedIndex    equ #9E31                                                       ; операнд LD HL исключения, Dispatcher пишет выбранный индекс
-MenuDrawIndex   equ #7584                                                       ; операнд DrawItem40, загрузчик задаёт индекс 40
+MenuDrawIndex   equ #7584                                                       ; операнд DrawContextMenu, загрузчик задаёт индекс 40
                 endmodule
 
                 module MapHighlightState
@@ -485,6 +485,8 @@ HeightNegative  equ #C579                                                       
 
                 module MapArcPatch
 ModeControl     equ #DFC4                                                       ; параметр первого LD A, бит 0 выбирает JR C либо JR NC хвостов
+HalfYCompare    equ #E006                                                       ; операнд CP n сравнения AbsY с HalfY, соседний байт является опкодом EX AF
+HalfXEdgeBias   equ #E109                                                       ; операнд ADD A,n правого края, HalfX, соседний байт является опкодом SUB B
 LowTailJump     equ #E426                                                       ; код условия поиска младшего бита одиночного хвоста
 HighTailJump    equ #E438                                                       ; код условия поиска старшего бита одиночного хвоста
 RightLowJump    equ #E44F                                                       ; код условия младшего хвоста правого адреса
@@ -1368,7 +1370,7 @@ SeedSecond      equ #9BC3                                                       
                 assert SeedSecond == @ActionParameterSeeds.Value.SeedSecond
 StepControl     equ #9BC5                                                       ; управляющий байт числа шагов генератора
                 assert StepControl == @ActionParameterSeeds.Value.StepControl
-SeedIndex       equ #688B                                                       ; изменяемый операнд LD A, n по 688A общего ядра ACTION
+SeedIndex       equ #688B                                                       ; число широких векторов, BuildParameterTables задаёт свёртку 0..6, операнд LD A по 688A
 Parameters      equ #9BA4                                                       ; пятнадцать последовательных вычисляемых байтов
                 assert Parameters == @ActionParameterSet.Value.Link1ABaseLimit
 ClassLimits     equ #7B97                                                       ; первый из девяти операндов CP выбора класса ScheduleSpawn, шаг шесть
@@ -1582,7 +1584,7 @@ Head            equ #9BA1                                                       
                 assert Head == @ActionRenderQueueCursor.Value.Head
 FreeOffset      equ #9BA2                                                       ; свободное смещение с шагом 14, FC буфер исчерпан
                 assert FreeOffset == @ActionRenderQueueCursor.Value.FreeOffset
-HeaderWord0     equ #9B8D                                                       ; первое исходное слово снимка, полный игровой смысл неизвестен
+HeaderWord0     equ #9B8D                                                       ; снимок ModeBits в low и ModelByteOffset в high, переносится через HeaderWord0 узла очереди
                 assert HeaderWord0 == @ActionRenderHeader.Value.ModeBits
 PhasePair       equ #9B12                                                       ; слово Phase0/Phase1, low и high физической FRenderPhases
 Phase2          equ #9B14                                                       ; третий байт физической FRenderPhases
@@ -1798,6 +1800,10 @@ SavedSP         equ #6BF3                                                       
                 ; Существующий операнд восстановления CPU SP
                 module IntroScrolledState
 SavedSP         equ #66F8                                                       ; операнд LD SP,nn продолжения NextSampledRow
+PointerLow      equ #66D4                                                       ; младший байт операнда LD HL,nn курсора указателей
+PointerHigh     equ #66D5                                                       ; старший байт того же операнда, задаётся второй фазой
+SourceLow       equ #66EC                                                       ; младший байт операнда LD BC,nn смещения источника, независимая маска 3F
+SourceHigh      equ #66ED                                                       ; старший байт того же операнда, независимая маска 3F и установленный бит 7
                 endmodule
 
 
@@ -2023,6 +2029,11 @@ SavedSP         equ #6DD2                                                       
 
                 ; Изменяемые операнды кода банка 3, память не выделяется
                 module VoxelSpriteState
+InputX          equ #EC9D                                                       ; слово исходного X в операнде LD HL, повторно читается перед подготовкой шагов
+InputY          equ #ECD2                                                       ; слово исходного Y в операнде LD HL, повторно читается перед подготовкой шагов
+LeftTrim        equ #ED7E                                                       ; байт отсечения слева в операнде LD A, ноль при отсутствии отсечения
+VisibleLeft     equ #EE17                                                       ; видимая левая координата в операнде LD A для расчёта чётности правого края
+FirstPairBranch equ #EE4A                                                       ; opcode #30 либо #38, выбор первого входа P либо P+3 по чётности левого края
 RowEntry        equ #EE78                                                       ; операнд JP начала каждой строки, первый блок либо его вход с нечётным X
 RightMaskFull   equ #F8B5                                                       ; маска правого кода после ненулевой левой половины
 RightMaskOnly   equ #F8DB                                                       ; маска правого кода при прозрачной левой половине

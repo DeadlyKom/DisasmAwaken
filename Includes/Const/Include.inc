@@ -70,6 +70,9 @@ IntroSectors    equ #2C                                                         
 
                 module IntroConst
 PhaseSignBit    equ #07                                                         ; бит знака старшего байта фазы, выбирающий направление изменения шага
+TextureCoord    equ #00                                                         ; байт координаты в текущей позиции IX при построении текстурной таблицы
+ColumnByte      equ #00                                                         ; текущий выходной байт колонки эффекта по IX
+AttrCountByte   equ #00                                                         ; первый счётчик атрибутов по базе IX, PAPER не меняет этот адрес
                 endmodule
 
                 module ScreenConst
@@ -748,9 +751,9 @@ FirstExpanded   equ #1E                                                         
                 endmodule
 
                 module SettingsRowConst
-EnvLabels       equ #DECB                                                      ; банк станции 0, CR-подписи установок среды
+EnvLabels       equ #DECB                                                       ; банк станции 0, CR-подписи установок среды
 GameLabels      equ #DF3C                                                       ; банк станции 0, CR-подписи игровых клавиш
-EnvColumn       equ #0042                                                      ; пиксельная X значений среды относительно окна
+EnvColumn       equ #0042                                                       ; пиксельная X значений среды относительно окна
 GameColumn      equ #006E                                                       ; пиксельная X игровых значений относительно окна
                 endmodule
 
@@ -791,6 +794,7 @@ RomProbe        equ #0001                                                       
 
 
                 module PackedResourceConst
+CursorByte      equ #00                                                         ; текущий байт общего курсора IX, для слов битов, литералов, длин и смещений
 PrefixBytes     equ #0C                                                         ; шесть байтов заголовка и шесть сохранённых финальных байтов
 TailWords       equ #03                                                         ; число сохранённых слов конца результата
 BitsPerWord     equ #10                                                         ; число битов little-endian слова резервуара
@@ -808,7 +812,7 @@ TripleBias      equ #10                                                         
 LongLengthSeed  equ #FC                                                         ; маркер семибитового поля длины либо терминатора
 EndCode         equ #0F                                                         ; семибитовый терминатор восстановления шести финальных байтов
 LiteralBias     equ #EA                                                         ; поправка перед удвоением длины пачки литералов
-ResultWord      equ #2758                                                       ; фиксированное выходное слово HL альтернативного набора, применение вызывающими не установлено
+BasicEndCalc    equ #2758                                                       ; адрес end-calc ROM 48K, совместимое с возвратом в BASIC значение HL'
                 endmodule
 
 
@@ -897,8 +901,15 @@ PixelsMask      equ #F8                                                         
                 endmodule
 
 
+                ; Текущий байт результата генератора экспоненциальной таблицы
+                module ExponentialConst
+ValueByte       equ #00                                                         ; текущий байт результата экспоненциальной таблицы по IX
+                endmodule
+
+
                 ; Исходные пределы и фазы малого рисователя
                 module SmallBodyConst
+MaskByte        equ #00                                                         ; текущий байт симметричного профиля, читаемый по IX
 LargeModePri    equ #01                                                         ; большой растр после малого профиля с основной затравкой
 PrimaryEntry    equ #D9DF                                                       ; вход на AF, выполняется XOR A и выбирается основная затравка
                 assert PrimaryEntry == @Controls.DrawSmallBody.Entry + 1
@@ -948,6 +959,7 @@ OutsideHigh     equ #04                                                         
 
                 ; Исходные таблицы и размеры набора параметров
                 module ControlsParameterTablesConst
+OutputByte      equ #00                                                         ; текущий байт выходного набора параметров по IX
 ValueTemplates  equ #DF25                                                       ; начало шаблонов параметров, группа 4 перекрывает коэффициенты
 RowTemplates    equ #DEDC                                                       ; начало девятибайтовых строковых шаблонов с шагом группы 16
 RowStride       equ #0006                                                       ; физический шаг выходных строк
@@ -1042,9 +1054,10 @@ MissilesText    equ #F277                                                       
                 endmodule
 
 
-                ; Старший байт исходной базы записей A100, память не выделяется
+                ; Преобразование индексов записей и индекс PLAYER, память не выделяется
                 module ActionRecordIndexConst
 BaseHigh        equ #A1                                                         ; база преобразований с шагом 64 байта
+PlayerIndex     equ #1A                                                         ; индекс PLAYER, #A100+#40*#1A=#A780
                 endmodule
 
 
@@ -1056,7 +1069,8 @@ InitialComp2    equ #0190                                                       
 FallbackParam   equ #000A                                                       ; EffectReserve при поле Fallback
 PreferredParam  equ #0032                                                       ; EffectReserve при поле Preferred
 MissileClass    equ #0011                                                       ; ClassCode создаваемой записи
-PlayerIndex     equ #001A                                                       ; индекс стрелявшего игрока, A100+64*1A=A780, авторский PLAYER
+PlayerIndex     equ #001A                                                       ; совместимое имя индекса стрелявшего PLAYER
+                assert PlayerIndex == @ActionRecordIndexConst.PlayerIndex
                 endmodule
 
 
@@ -1686,7 +1700,8 @@ SpecialRecord   equ #A780                                                       
 
                 ; Фиксированный контекст особой связи 1A
                 module ActionLinkedVectorsConst
-SpecialLink     equ #1A                                                         ; числовой код особой связи, подготовленный адрес игнорируется
+SpecialLink     equ #1A                                                         ; совместимый индекс PLAYER для фиксированных векторов
+                assert SpecialLink == @ActionRecordIndexConst.PlayerIndex
 FixedMiddle     equ #FFB0                                                       ; исходное второе выходное слово особого контекста
 FixedLast       equ #FFFF                                                       ; исходное третье выходное слово особого контекста
                 endmodule
@@ -1756,7 +1771,8 @@ CandidateClass  equ #11                                                         
 TargetClass     equ #12                                                         ; полный класс связанной цели, 18 десятично
 SpawnState      equ #0B                                                         ; состояние периодического создания класса 3
 SpawnBaseCount  equ #02                                                         ; младший бит R прибавляется к этому исходному числу созданий
-SpecialLink     equ #1A                                                         ; связь, допускающая непосредственную поправку C
+SpecialLink     equ #1A                                                         ; совместимый индекс PLAYER, допускающий прямую поправку C
+                assert SpecialLink == @ActionRecordIndexConst.PlayerIndex
 DirectDelta     equ #20                                                         ; положительная исходная поправка, 32, при режиме увеличивается на 10
                 endmodule
 
@@ -1814,7 +1830,7 @@ NoLink          equ #FF                                                         
 
                 ; Общие индексы подтверждённых признаков LinkFlags
                 module ActionLinkFlagsConst
-BackLinkBit     equ #00                                                         ; бит 0, запрос обратной связи и обработки LinkedIndex
+BackLinkBit     equ #00                                                         ; бит 0, запрос обработки атаки, имя сохранено по писателю обратной связи
 AntimissileBit  equ #03                                                         ; бит 3, выбор порога с учётом противоракетных систем
                 endmodule
 
@@ -1973,6 +1989,11 @@ Pixels          equ #C600                                                       
 PrevMaskBack    equ #01                                                         ; расстояние от начала следующей пары до InputMask предыдущей
                 endmodule
 
+                ; Документация [условный временный модуль](../../Docs/ControlsTemporaryModule.md)
+                module ControlsTemporaryModuleConst
+Entry           equ #6500                                                       ; исходная цель вызова распакованного потока, содержимое определяется загружаемыми байтами
+                endmodule
+
                 module ControlsResetFlightConst
 NoDiabloWord    equ #0200                                                       ; старшее слово третьей компоненты при коде оборудования FF
 DiabloHigh      equ #0011                                                       ; старший байт третьей компоненты при остальных кодах оборудования
@@ -2004,6 +2025,12 @@ CosineLowPage   equ #EA                                                         
 QuarterTurn     equ #40                                                         ; сдвиг индекса от косинуса к синусу
                 assert CosineLowPage == HIGH(@VoxelCosineLow.Angle00.Value)
                 assert CosineLowPage + 1 == HIGH(@VoxelCosineHigh.Angle00.Value)
+                endmodule
+
+                ; Исходные значения операндов изменяемых команд, память не выделяется
+                module ModifiedCodeTemplateConst
+ZeroTarget      equ #0000                                                       ; исходное слово адреса до подготовки изменяемого продолжения
+TimedCallTarget equ #CDCD                                                       ; исходный адрес CALL вступления, Entry заменяет его до исполнения
                 endmodule
 
                 endif

@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "0e01481d4c5c0c70f1da0a0d357f5a68eb63860a09db094de8f26f93d9952d1d",
+  "literal_inspection_helper_sha256": "73bbe923186b7e7ef51910470aa366343a264d2c9e8afb26573b63fa2a719a6a",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "slot": 4,
+  "disk_offset": 85504,
+  "physical_bytes_scanned": 40960,
+  "source_allocation_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "searched_addresses": [
+    38917,
+    38922,
+    38927,
+    38932,
+    38937,
+    38942,
+    38947,
+    38952,
+    38957,
+    38962,
+    38967
+  ],
+  "positive_control_pairs": 11,
+  "final_pair_at_end_checked": true,
+  "raw_word_matches": [
+    {
+      "file_offset": 6872,
+      "numeric_value": 38937,
+      "instruction_PC": 30763,
+      "instruction": "LD HL,#9819",
+      "following_PC": 30766,
+      "following_operation": "LD (#6320),HL",
+      "role": "packed_text_cursor_X_25_Y_152",
+      "actual_pointer_to_speed_field": false
+    }
+  ],
+  "matches_outside_registered_instructions": 0,
+  "complete_LE_word_speed_pointers_found": false,
+  "registered_literal_inventory": {
+    "original_instructions_checked": 50957,
+    "literal_references": [
+      {
+        "region": "Station",
+        "pc": 30763,
+        "slot": 4,
+        "offset": 6871,
+        "operation": "LD HL,#9819",
+        "role": "packed_text_cursor"
+      },
+      {
+        "region": "Text",
+        "pc": 50665,
+        "slot": 5,
+        "offset": 1513,
+        "operation": "LD DE,#9803",
+        "role": "ship_price_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50681,
+        "slot": 5,
+        "offset": 1529,
+        "operation": "LD DE,#9802",
+        "role": "ship_capacity_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50697,
+        "slot": 5,
+        "offset": 1545,
+        "operation": "LD DE,#9806",
+        "role": "ship_sale_field_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50703,
+        "slot": 5,
+        "offset": 1551,
+        "operation": "LD DE,#9826",
+        "role": "skimmer_price_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50709,
+        "slot": 5,
+        "offset": 1557,
+        "operation": "LD DE,#9829",
+        "role": "skimmer_load_base"
+      },
+      {
+        "region": "Text",
+        "pc": 51449,
+        "slot": 5,
+        "offset": 2297,
+        "operation": "LD HL,#9829",
+        "role": "weighted_load_skimmer_base"
+      }
+    ],
+    "packed_cursor_not_pointer": {
+      "pc": 30763,
+      "value": 38937,
+      "x": 25,
+      "y": 152,
+      "destination": 25376,
+      "original_sequence": [
+        {
+          "address": 30763,
+          "operation": "LD HL,#9819",
+          "hex": "211998",
+          "slot": 4,
+          "offset": 6871
+        },
+        {
+          "address": 30766,
+          "operation": "LD (#6320),HL",
+          "hex": "222063",
+          "slot": 4,
+          "offset": 6874
+        },
+        {
+          "address": 30769,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 4,
+          "offset": 6877
+        }
+      ]
+    },
+    "address_bases_found": 6,
+    "other_direct_transport_literals_found": false,
+    "split_byte_or_computed_addresses_exhausted": false,
+    "table_pointer_data_exhausted": false,
+    "all_runtime_memory_accesses_exhausted": false
+  },
+  "split_byte_computed_compressed_or_other_image_pointers_exhausted": false,
+  "other_consumers_global_nonuse_or_speed_units_proved": false,
+  "field_names_or_original_bytes_changed": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

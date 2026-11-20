@@ -1,0 +1,429 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "KARTA_disk_offset": 146688,
+  "KARTA_logical_length": 11776,
+  "KARTA_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "Map_instructions_checked": 4636,
+  "current_structure_sha256": "eae683f2261a0cba8942440c8608a1cbda57b53fbf16cd6cf314a38b729bbaad",
+  "current_physical_phase_bytes_checked": 768,
+  "resources": [
+    {
+      "name": "Selected",
+      "base": 52675,
+      "source": "Source/Map/Resources/MarkerSelected.asm",
+      "source_sha256": "64c9c1066cf68ea6aa554f6092700b3b5f015dd77a67fad88005a418e98e2bf5",
+      "original_sha256": "55fa62133ed580071e8929c1c831c467b6c468b30f506d3a36cf91cd5be7c622"
+    },
+    {
+      "name": "Secondary",
+      "base": 52803,
+      "source": "Source/Map/Resources/MarkerSecondary.asm",
+      "source_sha256": "fa99c4cc0a47c799b48ec9f6d42c7bfe10d031d56a7b151f7ab6c0e0c94cc181",
+      "original_sha256": "0a24cfaf1d40ac2766954ef59c6dde6f79d3f2506c29c5e044dad52e28e1ad7f"
+    },
+    {
+      "name": "ActiveAux",
+      "base": 52931,
+      "source": "Source/Map/Resources/MarkerActiveAux.asm",
+      "source_sha256": "53a593a4014ac7d1c48bec7e7e1cbcee7d5c1e67b84f76ca21dc1e9cbf494125",
+      "original_sha256": "afc8506a0f6e18caf518aed466b69742425b87a201702b851d504bd070231dec"
+    },
+    {
+      "name": "Cursor",
+      "base": 53059,
+      "source": "Source/Map/Resources/MarkerCursor.asm",
+      "source_sha256": "9821a79cddb50b7a6f8a178af3ad532ae13052b329df931dbc9cbc22bbc9926f",
+      "original_sha256": "d536144759d96db42c40a4aba9a7328ad9b8cf06b9eed57461bb68782b8bd2a8"
+    },
+    {
+      "name": "Primary",
+      "base": 53187,
+      "source": "Source/Map/Resources/MarkerPrimary.asm",
+      "source_sha256": "3ee91848b948974e19bb84a4f551dc6dd061451adb5a761ae73b21548c53d8c3",
+      "original_sha256": "77ae473d172ccb28de2408a96b8cb4405f18ca0239386787da870e08bba11b57"
+    },
+    {
+      "name": "Stored",
+      "base": 53315,
+      "source": "Source/Map/Resources/MarkerStored.asm",
+      "source_sha256": "bb120d19bfc9e88ad557fe8d63bc67059ed4a14e2924f2c85bc8b6a9f7628ba2",
+      "original_sha256": "1b4433f31ec31b24bb9353f2fbb6057dcb5fa065851f7acff62a5b78f52d74ac"
+    }
+  ],
+  "literal_resource_references": [
+    [
+      49324,
+      53187
+    ],
+    [
+      49338,
+      52675
+    ],
+    [
+      49358,
+      53059
+    ],
+    [
+      49384,
+      53315
+    ],
+    [
+      49429,
+      52931
+    ],
+    [
+      49462,
+      52803
+    ]
+  ],
+  "direct_marker_calls": [
+    49327,
+    49341,
+    49361,
+    49387,
+    49432,
+    49465
+  ],
+  "raw_word_matches": [
+    {
+      "address": 49325,
+      "word": 53187,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49324,
+          "operation": "LD HL,#CFC3",
+          "hex": "21c3cf"
+        }
+      ]
+    },
+    {
+      "address": 49339,
+      "word": 52675,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49338,
+          "operation": "LD HL,#CDC3",
+          "hex": "21c3cd"
+        }
+      ]
+    },
+    {
+      "address": 49359,
+      "word": 53059,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49358,
+          "operation": "LD HL,#CF43",
+          "hex": "2143cf"
+        }
+      ]
+    },
+    {
+      "address": 49385,
+      "word": 53315,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49384,
+          "operation": "LD HL,#D043",
+          "hex": "2143d0"
+        }
+      ]
+    },
+    {
+      "address": 49430,
+      "word": 52931,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49429,
+          "operation": "LD HL,#CEC3",
+          "hex": "21c3ce"
+        }
+      ]
+    },
+    {
+      "address": 49463,
+      "word": 52803,
+      "is_literal_marker_base": true,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 49462,
+          "operation": "LD HL,#CE43",
+          "hex": "2143ce"
+        }
+      ]
+    },
+    {
+      "address": 49580,
+      "word": 52946,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 49580,
+          "operation": "JP NC,#C1CE",
+          "hex": "d2cec1"
+        }
+      ]
+    },
+    {
+      "address": 50064,
+      "word": 53282,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 50064,
+          "operation": "LD (#C3D0),HL",
+          "hex": "22d0c3"
+        }
+      ]
+    },
+    {
+      "address": 50066,
+      "word": 52675,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": false,
+      "instruction_fragments": [
+        {
+          "pc": 50064,
+          "operation": "LD (#C3D0),HL",
+          "hex": "22d0c3"
+        },
+        {
+          "pc": 50067,
+          "operation": "CALL #C4E5",
+          "hex": "cde5c4"
+        }
+      ]
+    },
+    {
+      "address": 50136,
+      "word": 53282,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 50136,
+          "operation": "LD (#C3D0),HL",
+          "hex": "22d0c3"
+        }
+      ]
+    },
+    {
+      "address": 50260,
+      "word": 52722,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 50258,
+          "operation": "LD HL,#F200",
+          "hex": "2100f2"
+        },
+        {
+          "pc": 50261,
+          "operation": "CALL #C474",
+          "hex": "cd74c4"
+        }
+      ]
+    },
+    {
+      "address": 50897,
+      "word": 53025,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 50897,
+          "operation": "LD HL,#CACF",
+          "hex": "21cfca"
+        }
+      ]
+    },
+    {
+      "address": 57408,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57406,
+          "operation": "CALL #E299",
+          "hex": "cd99e2"
+        },
+        {
+          "pc": 57409,
+          "operation": "CALL #E5D8",
+          "hex": "cdd8e5"
+        }
+      ]
+    },
+    {
+      "address": 57435,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57433,
+          "operation": "CALL #E299",
+          "hex": "cd99e2"
+        },
+        {
+          "pc": 57436,
+          "operation": "CALL #E5D8",
+          "hex": "cdd8e5"
+        }
+      ]
+    },
+    {
+      "address": 57744,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57742,
+          "operation": "CALL #E299",
+          "hex": "cd99e2"
+        },
+        {
+          "pc": 57745,
+          "operation": "CALL #E5D8",
+          "hex": "cdd8e5"
+        }
+      ]
+    },
+    {
+      "address": 57768,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57766,
+          "operation": "CALL #E299",
+          "hex": "cd99e2"
+        },
+        {
+          "pc": 57769,
+          "operation": "CALL #E5D8",
+          "hex": "cdd8e5"
+        }
+      ]
+    },
+    {
+      "address": 57851,
+      "word": 52705,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57849,
+          "operation": "JP #E175",
+          "hex": "c375e1"
+        },
+        {
+          "pc": 57852,
+          "operation": "CALL #E208",
+          "hex": "cd08e2"
+        }
+      ]
+    },
+    {
+      "address": 57854,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57852,
+          "operation": "CALL #E208",
+          "hex": "cd08e2"
+        },
+        {
+          "pc": 57855,
+          "operation": "CALL #E6A4",
+          "hex": "cda4e6"
+        }
+      ]
+    },
+    {
+      "address": 57906,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57904,
+          "operation": "CALL #E248",
+          "hex": "cd48e2"
+        },
+        {
+          "pc": 57907,
+          "operation": "CALL #E681",
+          "hex": "cd81e6"
+        }
+      ]
+    },
+    {
+      "address": 57918,
+      "word": 52706,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 57916,
+          "operation": "CALL #E260",
+          "hex": "cd60e2"
+        },
+        {
+          "pc": 57919,
+          "operation": "CALL #E68F",
+          "hex": "cd8fe6"
+        }
+      ]
+    },
+    {
+      "address": 58718,
+      "word": 52721,
+      "is_literal_marker_base": false,
+      "coincides_with_tail_address": true,
+      "instruction_fragments": [
+        {
+          "pc": 58718,
+          "operation": "POP AF",
+          "hex": "f1"
+        },
+        {
+          "pc": 58719,
+          "operation": "CALL #E65D",
+          "hex": "cd5de6"
+        }
+      ]
+    }
+  ],
+  "raw_base_pointer_matches": 7,
+  "raw_tail_word_matches": 14,
+  "nonpointer_instruction_fragments": 15,
+  "tail_bytes_preserved": 96,
+  "split_byte_computed_or_generated_pointers_exhausted": false,
+  "other_bank_images_or_external_resource_copies_exhausted": false,
+  "global_tail_purpose_proved": false,
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

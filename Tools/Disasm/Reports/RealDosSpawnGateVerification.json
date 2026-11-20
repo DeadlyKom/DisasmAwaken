@@ -1,0 +1,2092 @@
+{
+  "passed": true,
+  "source_script_sha256": "97cef9736406c3a30828db902426276087335b43a973a6cba71fdcc6dce81990",
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "trdos_rom": "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom",
+  "trdos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "source_harness_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+  "underlying_result_sha256": "89305a9bbc46e66641e252df57ea1bb0c7b76834be0236e69cad6f4573716366",
+  "checkpoints": [
+    {
+      "pc": 43053,
+      "opcode": 62,
+      "count": 0,
+      "page": 25,
+      "SP": 49150,
+      "IFF": 1
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43053,
+      "opcode": 62,
+      "count": 0,
+      "page": 25,
+      "SP": 49150,
+      "IFF": 1
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    },
+    {
+      "pc": 43102,
+      "opcode": 62,
+      "count": 1,
+      "page": 16,
+      "SP": 49148,
+      "IFF": 0
+    }
+  ],
+  "frame_entry_checkpoints": 68,
+  "flight_initializations": 2,
+  "physical_writes": [
+    {
+      "pc": 16906,
+      "address": 26763,
+      "before": 58,
+      "value": 0,
+      "page": 24,
+      "kind": "common_relocation",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 16906,
+      "address": 31584,
+      "before": 21,
+      "value": 62,
+      "page": 24,
+      "kind": "common_relocation",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 56861,
+      "address": 26763,
+      "before": 0,
+      "value": 1,
+      "page": 17,
+      "kind": "parameter_builder",
+      "filename_buffer": "4f424a454354334443"
+    },
+    {
+      "pc": 16364,
+      "address": 26763,
+      "before": 1,
+      "value": 58,
+      "page": 24,
+      "kind": "ROM_data_transfer",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 16364,
+      "address": 31584,
+      "before": 62,
+      "value": 21,
+      "page": 24,
+      "kind": "ROM_data_transfer",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 16906,
+      "address": 26763,
+      "before": 58,
+      "value": 0,
+      "page": 24,
+      "kind": "common_relocation",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 16906,
+      "address": 31584,
+      "before": 21,
+      "value": 62,
+      "page": 24,
+      "kind": "common_relocation",
+      "filename_buffer": "414354494f4e202043"
+    },
+    {
+      "pc": 56861,
+      "address": 26763,
+      "before": 0,
+      "value": 1,
+      "page": 17,
+      "kind": "parameter_builder",
+      "filename_buffer": "4f424a454354334443"
+    },
+    {
+      "pc": 16364,
+      "address": 26763,
+      "before": 1,
+      "value": 1,
+      "page": 24,
+      "kind": "ROM_data_transfer",
+      "filename_buffer": "53544154494f4e4643"
+    },
+    {
+      "pc": 16364,
+      "address": 31584,
+      "before": 62,
+      "value": 205,
+      "page": 24,
+      "kind": "ROM_data_transfer",
+      "filename_buffer": "53544154494f4e4643"
+    }
+  ],
+  "ROM_file_writes_not_classified_as_opcode_patches": true,
+  "startup_station_frames": 7,
+  "flight_frames_before_hyper": 64,
+  "hyperjump": {
+    "key": [
+      253,
+      16
+    ],
+    "handler": 28918,
+    "preferred_spent": 14,
+    "context_bytes_restored": 481,
+    "flight_frames_after_reload": 2,
+    "fuel_additive_code": 255,
+    "fuel_additive_bought": false,
+    "warmup_outer_iterations": 128,
+    "gate_fixture_applied_at_handler": true,
+    "data_sectors": 321,
+    "initial_tail": {
+      "slot": 17,
+      "start": 63590,
+      "end_exclusive": 65536,
+      "bytes_overwritten": 1946
+    }
+  },
+  "legacy_stack_returns": {
+    "taken_returns": 53714,
+    "counts": [
+      {
+        "phase": "flight_transition",
+        "opcode": 192,
+        "count": 2350
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 200,
+        "count": 4214
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 201,
+        "count": 28706
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 208,
+        "count": 6817
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 216,
+        "count": 468
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 240,
+        "count": 156
+      },
+      {
+        "phase": "flight_transition",
+        "opcode": 248,
+        "count": 1179
+      },
+      {
+        "phase": "intro",
+        "opcode": 192,
+        "count": 12
+      },
+      {
+        "phase": "intro",
+        "opcode": 200,
+        "count": 750
+      },
+      {
+        "phase": "intro",
+        "opcode": 201,
+        "count": 2691
+      },
+      {
+        "phase": "intro",
+        "opcode": 208,
+        "count": 214
+      },
+      {
+        "phase": "intro",
+        "opcode": 216,
+        "count": 246
+      },
+      {
+        "phase": "intro",
+        "opcode": 248,
+        "count": 242
+      },
+      {
+        "phase": "station_frames",
+        "opcode": 192,
+        "count": 23
+      },
+      {
+        "phase": "station_frames",
+        "opcode": 200,
+        "count": 90
+      },
+      {
+        "phase": "station_frames",
+        "opcode": 201,
+        "count": 1214
+      },
+      {
+        "phase": "station_frames",
+        "opcode": 216,
+        "count": 13
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 192,
+        "count": 61
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 200,
+        "count": 606
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 201,
+        "count": 3095
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 208,
+        "count": 104
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 216,
+        "count": 241
+      },
+      {
+        "phase": "station_startup",
+        "opcode": 248,
+        "count": 222
+      }
+    ],
+    "matching_numeric_targets": [],
+    "returns_with_control_prefix": 0,
+    "starts_after_basic": true,
+    "all_possible_paths_proved": false
+  },
+  "BASIC_interpreter_and_ROM_TRDOS_executed": true,
+  "modelled_FDC_and_ROM_switching": true,
+  "TRDOS_calls_substituted": false,
+  "existing_station_purchase_and_hyperjump_preparations_used": true,
+  "intro_and_station_interrupt_execution_requested": true,
+  "first_station_to_ACTION_transition": {
+    "points": [
+      {
+        "point": "before_station_IM1",
+        "pc": 32403,
+        "IM": 2,
+        "I": 128,
+        "IFF": 0
+      },
+      {
+        "point": "AfterLoad_before_DI",
+        "pc": 16950,
+        "IM": 1,
+        "I": 63,
+        "IFF": 1,
+        "target_addresses": [
+          39822,
+          41222,
+          41286,
+          41350,
+          41414,
+          41478,
+          41542,
+          41606,
+          41670,
+          41734,
+          41798,
+          41862,
+          41926,
+          41990,
+          42054,
+          42118,
+          42182,
+          42246,
+          42310,
+          42374,
+          42438,
+          42502,
+          42566,
+          42630,
+          42694,
+          42758,
+          42822,
+          42886
+        ],
+        "target_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all_28_target_bytes_equal_original_ACTION": true
+      },
+      {
+        "point": "before_StartFlight_DI",
+        "pc": 43053,
+        "IM": 1,
+        "I": 63,
+        "IFF": 1
+      }
+    ],
+    "instruction_states": [
+      {
+        "IM": 1,
+        "I": 63,
+        "IFF": 0,
+        "instructions": 568219
+      },
+      {
+        "IM": 1,
+        "I": 63,
+        "IFF": 1,
+        "instructions": 2227762
+      },
+      {
+        "IM": 1,
+        "I": 128,
+        "IFF": 0,
+        "instructions": 2
+      }
+    ],
+    "instructions_observed": 2795983,
+    "IM1_preserved_until_StartFlight": true,
+    "old_station_store_PC_visits": [],
+    "all_possible_loads_and_interrupt_schedules_proved": false
+  },
+  "model_indices_first_64_complete_frames": {
+    "target_addresses": [
+      39822,
+      41222,
+      41286,
+      41350,
+      41414,
+      41478,
+      41542,
+      41606,
+      41670,
+      41734,
+      41798,
+      41862,
+      41926,
+      41990,
+      42054,
+      42118,
+      42182,
+      42246,
+      42310,
+      42374,
+      42438,
+      42502,
+      42566,
+      42630,
+      42694,
+      42758,
+      42822,
+      42886
+    ],
+    "points": [
+      {
+        "point": "first_frame_entry",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "point": "after_64_complete_frames",
+        "values": [
+          40,
+          32,
+          204,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "instructions": 1633453,
+    "complete_frames": 64,
+    "physical_bank_2_writes": [
+      {
+        "frame": 8,
+        "pc": 31734,
+        "address": 41222,
+        "canonical_address": 41222,
+        "before": 0,
+        "value": 32,
+        "page": 16
+      },
+      {
+        "frame": 16,
+        "pc": 30956,
+        "address": 41286,
+        "canonical_address": 41286,
+        "before": 0,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 16,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 0,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 17,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 18,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 19,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 20,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 21,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 22,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 23,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 24,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 25,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 26,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 27,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 28,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 29,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 30,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 31,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 32,
+        "pc": 31734,
+        "address": 41350,
+        "canonical_address": 41350,
+        "before": 0,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 32,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 32,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 33,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 33,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 34,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 34,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 35,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 35,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 36,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 36,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 37,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 37,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 38,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 38,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 39,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 39,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 40,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 40,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 41,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 41,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 42,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 42,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 43,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 43,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 44,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 44,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 45,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 45,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 46,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 46,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 47,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 47,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 48,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 48,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 49,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 49,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 50,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 50,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 51,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 51,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 52,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 52,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 53,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 53,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 54,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 54,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 55,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 55,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 56,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 56,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 57,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 57,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 58,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 58,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 59,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 59,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 60,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 60,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 61,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 61,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 62,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 62,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 63,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 63,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      },
+      {
+        "frame": 64,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 40,
+        "value": 204,
+        "page": 16
+      },
+      {
+        "frame": 64,
+        "pc": 57642,
+        "address": 39822,
+        "canonical_address": 39822,
+        "before": 204,
+        "value": 40,
+        "page": 16
+      }
+    ],
+    "write_PC_counts": [
+      {
+        "pc": 30956,
+        "count": 1
+      },
+      {
+        "pc": 31734,
+        "count": 2
+      },
+      {
+        "pc": 57642,
+        "count": 82
+      }
+    ],
+    "same_value_write_count": 16,
+    "odd_write_count": 0,
+    "CPU_instruction_writes_only": true,
+    "upper_bank_2_aliases_included": true,
+    "hardware_interrupt_entry_writes_not_claimed": true,
+    "disk_loading_and_python_preparation_writes_excluded": true,
+    "global_parity_invariant_proved": false
+  },
+  "unresolved_record_fields_first_64_frames": {
+    "record_count": 25,
+    "offsets": [
+      12,
+      17,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "target_bytes": 675,
+    "complete_frames": 64,
+    "initial_bytes_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "final_bytes_hex": "004400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "final_values_replayed_from_initial_and_observed_writes": true,
+    "events": [
+      {
+        "kind": "read",
+        "field_offset": 12,
+        "pc": 63321,
+        "code_bank": 0,
+        "count": 98,
+        "values": {
+          "0": 98
+        },
+        "records": [
+          0,
+          1,
+          2
+        ],
+        "class_and_state_contexts": [
+          [
+            2,
+            2
+          ],
+          [
+            18,
+            9
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "field_offset": 12,
+        "pc": 30979,
+        "code_bank": 5,
+        "count": 1,
+        "values": {
+          "0": 1
+        },
+        "records": [
+          1
+        ],
+        "class_and_state_contexts": [
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "field_offset": 12,
+        "pc": 32232,
+        "code_bank": 5,
+        "count": 2,
+        "values": {
+          "0": 2
+        },
+        "records": [
+          0,
+          2
+        ],
+        "class_and_state_contexts": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "field_offset": 12,
+        "pc": 63555,
+        "code_bank": 0,
+        "count": 98,
+        "values": {
+          "0": 98
+        },
+        "records": [
+          0,
+          1,
+          2
+        ],
+        "class_and_state_contexts": [
+          [
+            2,
+            2
+          ],
+          [
+            18,
+            9
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "field_offset": 17,
+        "pc": 30991,
+        "code_bank": 5,
+        "count": 1,
+        "values": {
+          "0": 1
+        },
+        "records": [
+          1
+        ],
+        "class_and_state_contexts": [
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "field_offset": 17,
+        "pc": 32229,
+        "code_bank": 5,
+        "count": 2,
+        "values": {
+          "68": 2
+        },
+        "records": [
+          0,
+          2
+        ],
+        "class_and_state_contexts": [
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "scope": "memory_accesses_inside_opcode_bodies_only",
+    "marker_and_PLAYER_excluded": true,
+    "hardware_interrupt_entry_writes_not_claimed": true,
+    "all_field_roles_or_global_unused_status_proved": false
+  },
+  "SpawnField11_origin": {
+    "parameter_operand_address": 32228,
+    "observed_CPU_stores_at_operand_address": [
+      {
+        "pc": 16364,
+        "address": 32228,
+        "value": 38,
+        "page": 24,
+        "kind": "ROM_transfer"
+      },
+      {
+        "pc": 16906,
+        "address": 32228,
+        "value": 32,
+        "page": 24,
+        "kind": "bootstrap_relocation"
+      },
+      {
+        "pc": 44199,
+        "address": 32228,
+        "value": 68,
+        "page": 16,
+        "kind": "ApplyParameterSet"
+      },
+      {
+        "pc": 16364,
+        "address": 32228,
+        "value": 38,
+        "page": 24,
+        "kind": "ROM_transfer"
+      },
+      {
+        "pc": 16906,
+        "address": 32228,
+        "value": 32,
+        "page": 24,
+        "kind": "bootstrap_relocation"
+      },
+      {
+        "pc": 44199,
+        "address": 32228,
+        "value": 62,
+        "page": 16,
+        "kind": "ApplyParameterSet"
+      },
+      {
+        "pc": 16364,
+        "address": 32228,
+        "value": 236,
+        "page": 24,
+        "kind": "ROM_transfer"
+      },
+      {
+        "pc": 16393,
+        "address": 32228,
+        "value": 195,
+        "page": 24,
+        "kind": "other_RAM_write"
+      }
+    ],
+    "ROM_or_other_loading_stores_not_classified_as_parameter_updates": true,
+    "registered_writer_path": "Source/Action/ApplyParameterSet.asm",
+    "registered_writer_original_hex": "32e47d",
+    "first_64_frame_OR_executions": [
+      {
+        "frame": 8,
+        "record_address": 41216,
+        "A_before_OR": 0,
+        "operand": 68,
+        "latest_parameter_write": {
+          "pc": 44199,
+          "address": 32228,
+          "value": 68,
+          "page": 16,
+          "kind": "ApplyParameterSet"
+        },
+        "A_after_OR": 68
+      },
+      {
+        "frame": 32,
+        "record_address": 41344,
+        "A_before_OR": 0,
+        "operand": 68,
+        "latest_parameter_write": {
+          "pc": 44199,
+          "address": 32228,
+          "value": 68,
+          "page": 16,
+          "kind": "ApplyParameterSet"
+        },
+        "A_after_OR": 68
+      }
+    ],
+    "disjoint_masks_checked_against_runtime_bytes": true,
+    "random_result_zero_before_OR": true,
+    "RNG_stream_advancement_not_removed": true,
+    "all_parameter_sets_or_field_roles_proved": false
+  },
+  "all_game_paths_or_opcode_02_unreachability_proved": false,
+  "assembly_executed": false,
+  "native_emulator_run": false
+}

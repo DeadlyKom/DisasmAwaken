@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "method": "finite_boolean_input_E_dependency_fixed_point",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 34,
+  "abstract_states": 50,
+  "both_branch_outcomes_checked": [
+    58739,
+    58744
+  ],
+  "all_input_E_bits_tracked": true,
+  "final_dependent_registers": [
+    "E"
+  ],
+  "dependent_temporary_stack_byte_offsets": [
+    -4
+  ],
+  "root_result_depends_on_input_E": false,
+  "branch_conditions_depend_on_input_E": false,
+  "table_addresses_depend_on_input_E": false,
+  "SqrtTarget_depends_on_input_E": false,
+  "assumptions": [
+    "IRQ не вмешиваются",
+    "исходные инструкции и таблица квадратов неизменны",
+    "CPU-стек не перекрывает инструкции, таблицу квадратов и SqrtTarget",
+    "SqrtTarget не перекрывает инструкции и таблицу квадратов",
+    "остальные входные регистры и память независимы от выбранного входного E"
+  ],
+  "arithmetic_values_proved_here": false,
+  "full_caller_dependency_graph_complete": false,
+  "global_quadrant_high_bit_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

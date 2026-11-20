@@ -29,5 +29,24 @@
   "all_final_registers_proved": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "every_instruction_R_checked": true,
+  "immutable_opcodes_and_prefixes_checked": true,
+  "indexed_CB_four_bytes_checked": true,
+  "mutable_raster_pairs_checked_from_captured_inputs": true,
+  "other_mutable_immediates_not_checked_each_step": true,
+  "empty_queue_M1": 5,
+  "empty_queue_all_registers_except_T_and_no_writes_cases": 24,
+  "initial_R_values_tested": 144,
+  "own_M1_formula": "5+53*zero+57*common+62*inside+61*clipped",
+  "own_M1_observed": {
+    "min": 5,
+    "max": 1121
+  },
+  "full_M1_observed": {
+    "min": 5,
+    "max": 311765
+  },
+  "I_IM_IFF_preserved_in_all_cases": true,
+  "independent_full_queue_M1_oracle": false
 }

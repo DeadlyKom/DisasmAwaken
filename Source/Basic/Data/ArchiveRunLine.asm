@@ -15,8 +15,8 @@ UsrNumber:      FBasicSmallInteger {
                     #00                                                         ; Unused
                 }
 
-DosCommand:     db #3A, #EA, #3A, #F7                                          ; : REM : RUN, команда после вызова TR-DOS
-RunName:        db #22, "RUN", #22                                             ; имя файла в кавычках, без расширения
+DosCommand:     db #3A, #EA, #3A, #F7                                           ; : REM : RUN, команда после вызова TR-DOS
+RunName:        db #22, "RUN", #22                                              ; имя файла в кавычках, без расширения
 CodeType:       db #AF                                                          ; CODE, поиск записи RUN.C
 EndLine:        db #0D                                                          ; завершение строки и программы
                 endmodule

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "safe_profiles": 261,
+  "all_A_F_R_values_separately": true,
+  "joint_register_inputs_exhausted": false,
+  "all_memory_and_write_order_checked": true,
+  "all_registers_except_time_checked": true,
+  "every_safe_instruction_and_R_step_checked": true,
+  "M1_formula": "2*n+5",
+  "safe_length_definition": "n=BC, 1<=n, start+n<=FFFF, no code/stack overlap",
+  "zero_counter_transfers_before_current_opcode_change": 59931,
+  "zero_counter_stopped_before_modified_opcode_execution": true,
+  "zero_counter_completed": false,
+  "zero_counter_ROM_fixture": "zeros, no native ROM execution",
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

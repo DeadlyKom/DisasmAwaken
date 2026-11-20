@@ -1,0 +1,3306 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "ce183f13d563419d11a7ff10152022f11611c439e1e97b384b35227c2f22ef44",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "local_angle_stack_report_sha256": "fef5b39c9efcdd00f6364cd6e67944db4fde201206e4e0242848fde73f8553b5",
+  "original_D3D_instructions_checked": 4086,
+  "potential_stack_write_sites": 340,
+  "kinds": {
+    "PUSH": 49,
+    "CALL": 290,
+    "EX_SP": 1
+  },
+  "functions_with_stack_writes": 35,
+  "covered_conditionally": 33,
+  "pending_local_domains": 307,
+  "additional_stack_derived_absolute_stores": [
+    {
+      "PC": 56254,
+      "operation": "LD (#0000),BC",
+      "local_proof_group": "ProjectPreviewVertex"
+    }
+  ],
+  "function_summary": [
+    {
+      "source": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipRightIntersection.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipBottomProduct.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipLeftProduct.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipRightProduct.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipTopProduct.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "stack_sites": 16,
+      "covered_conditionally": 0,
+      "pending": 16
+    },
+    {
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "stack_sites": 4,
+      "covered_conditionally": 4,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/ClassifyPreviewVertices.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "stack_sites": 4,
+      "covered_conditionally": 0,
+      "pending": 4
+    },
+    {
+      "source": "Source/D3D/CollectPreviewFaceCodes.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "stack_sites": 27,
+      "covered_conditionally": 0,
+      "pending": 27
+    },
+    {
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "stack_sites": 9,
+      "covered_conditionally": 9,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/CountPreviewTextRows.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/DispatchPreviewClipSegment.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 0,
+      "pending": 3
+    },
+    {
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "stack_sites": 7,
+      "covered_conditionally": 0,
+      "pending": 7
+    },
+    {
+      "source": "Source/D3D/FillPreviewPolygon.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 0,
+      "pending": 1
+    },
+    {
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "stack_sites": 7,
+      "covered_conditionally": 7,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/MultiplyPreviewSignedWords.asm",
+      "stack_sites": 1,
+      "covered_conditionally": 1,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "stack_sites": 9,
+      "covered_conditionally": 0,
+      "pending": 9
+    },
+    {
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "stack_sites": 184,
+      "covered_conditionally": 0,
+      "pending": 184
+    },
+    {
+      "source": "Source/D3D/PrintPreviewTextRows.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 0,
+      "pending": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPlanarModelGroups.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 0,
+      "pending": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "stack_sites": 4,
+      "covered_conditionally": 0,
+      "pending": 4
+    },
+    {
+      "source": "Source/D3D/ProjectPreviewModelGroups.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 0,
+      "pending": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "stack_sites": 5,
+      "covered_conditionally": 5,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "stack_sites": 10,
+      "covered_conditionally": 0,
+      "pending": 10
+    },
+    {
+      "source": "Source/D3D/RenderPreviewFrame.asm",
+      "stack_sites": 2,
+      "covered_conditionally": 0,
+      "pending": 2
+    },
+    {
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "stack_sites": 5,
+      "covered_conditionally": 0,
+      "pending": 5
+    },
+    {
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "stack_sites": 7,
+      "covered_conditionally": 0,
+      "pending": 7
+    },
+    {
+      "source": "Source/D3D/SetupPreviewModel.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 0,
+      "pending": 3
+    },
+    {
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "stack_sites": 4,
+      "covered_conditionally": 4,
+      "pending": 0
+    },
+    {
+      "source": "Source/D3D/UpdatePreviewRightEdge.asm",
+      "stack_sites": 3,
+      "covered_conditionally": 3,
+      "pending": 0
+    }
+  ],
+  "sites": [
+    {
+      "PC": 53901,
+      "operation": "PUSH AF",
+      "kind": "PUSH",
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "file_offset": 4749,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 53902,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "file_offset": 4750,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 53948,
+      "operation": "CALL #D4DF",
+      "kind": "CALL",
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "file_offset": 4796,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 54041,
+      "operation": "CALL #D4DF",
+      "kind": "CALL",
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "file_offset": 4889,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 54097,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/UpdatePreviewRightEdge.asm",
+      "file_offset": 4945,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 54150,
+      "operation": "CALL #D4DF",
+      "kind": "CALL",
+      "source": "Source/D3D/UpdatePreviewRightEdge.asm",
+      "file_offset": 4998,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 54240,
+      "operation": "CALL #D4DF",
+      "kind": "CALL",
+      "source": "Source/D3D/UpdatePreviewRightEdge.asm",
+      "file_offset": 5088,
+      "conditional_local_proof_group": "FillPreviewPolygon_borrowed_SP",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 54299,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/FillPreviewPolygon.asm",
+      "file_offset": 5147,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54632,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5480,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54645,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5493,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54663,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5511,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54682,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5530,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54695,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5543,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54713,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5561,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54732,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5580,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54745,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5593,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54763,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5611,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54789,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5637,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54803,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5651,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54822,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5670,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54842,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5690,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54856,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5704,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54875,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5723,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54895,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5743,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54909,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5757,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54928,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5776,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54961,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5809,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54969,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5817,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 54988,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5836,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55008,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5856,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55016,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5864,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55035,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5883,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55055,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5903,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55063,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5911,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55082,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "file_offset": 5930,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55366,
+      "operation": "CALL #DBD9",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarModelGroups.asm",
+      "file_offset": 6214,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55382,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPlanarModelGroups.asm",
+      "file_offset": 6230,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55383,
+      "operation": "CALL #D85E",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarModelGroups.asm",
+      "file_offset": 6231,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55394,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "file_offset": 6242,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55402,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "file_offset": 6250,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55412,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "file_offset": 6260,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55420,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "file_offset": 6268,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55462,
+      "operation": "CALL #DBD9",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPreviewModelGroups.asm",
+      "file_offset": 6310,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55478,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewModelGroups.asm",
+      "file_offset": 6326,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55479,
+      "operation": "CALL #D8BE",
+      "kind": "CALL",
+      "source": "Source/D3D/ProjectPreviewModelGroups.asm",
+      "file_offset": 6327,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55490,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6338,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55498,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6346,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55506,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6354,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55514,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6362,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55522,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6370,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55530,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6378,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55538,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6386,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55546,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6394,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 55554,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "file_offset": 6402,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56042,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "file_offset": 6890,
+      "conditional_local_proof_group": "ProjectPreviewVertex",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 56248,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "file_offset": 7096,
+      "conditional_local_proof_group": "ProjectPreviewVertex",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 56260,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "file_offset": 7108,
+      "conditional_local_proof_group": "ProjectPreviewVertex",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 56263,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "file_offset": 7111,
+      "conditional_local_proof_group": "ProjectPreviewVertex",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 56273,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "file_offset": 7121,
+      "conditional_local_proof_group": "ProjectPreviewVertex",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 56306,
+      "operation": "CALL #DFA6",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7154,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56316,
+      "operation": "CALL #DDFD",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7164,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56369,
+      "operation": "CALL #D41B",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7217,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56375,
+      "operation": "CALL #E171",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7223,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56378,
+      "operation": "CALL NC,#D41B",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7226,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56486,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7334,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56487,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7335,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56575,
+      "operation": "CALL #DE1C",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7423,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56621,
+      "operation": "PUSH IX",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7469,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56623,
+      "operation": "CALL #EAB6",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "file_offset": 7471,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56664,
+      "operation": "CALL #DFA6",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "file_offset": 7512,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56712,
+      "operation": "CALL #D41B",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "file_offset": 7560,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56801,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "file_offset": 7649,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56802,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "file_offset": 7650,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56819,
+      "operation": "CALL #DE1C",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "file_offset": 7667,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 56831,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/CollectPreviewFaceCodes.asm",
+      "file_offset": 7679,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57158,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ClassifyPreviewVertices.asm",
+      "file_offset": 8006,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57254,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8102,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57255,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8103,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57309,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8157,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57331,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8179,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57338,
+      "operation": "EX (SP),HL",
+      "kind": "EX_SP",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8186,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57341,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8189,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57344,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8192,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57345,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8193,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57347,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "file_offset": 8195,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 57517,
+      "operation": "CALL #EC28",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewFrame.asm",
+      "file_offset": 8365,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57521,
+      "operation": "CALL #6364",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewFrame.asm",
+      "file_offset": 8369,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57541,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8389,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57542,
+      "operation": "PUSH AF",
+      "kind": "PUSH",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8390,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57557,
+      "operation": "CALL #BD08",
+      "kind": "CALL",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8405,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57580,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8428,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57596,
+      "operation": "CALL #A380",
+      "kind": "CALL",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8444,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57609,
+      "operation": "CALL #A36E",
+      "kind": "CALL",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8457,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57620,
+      "operation": "CALL #A36E",
+      "kind": "CALL",
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "file_offset": 8468,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57653,
+      "operation": "CALL #A390",
+      "kind": "CALL",
+      "source": "Source/D3D/CountPreviewTextRows.asm",
+      "file_offset": 8501,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57656,
+      "operation": "CALL #A82D",
+      "kind": "CALL",
+      "source": "Source/D3D/CountPreviewTextRows.asm",
+      "file_offset": 8504,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57660,
+      "operation": "PUSH AF",
+      "kind": "PUSH",
+      "source": "Source/D3D/SetupPreviewModel.asm",
+      "file_offset": 8508,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57661,
+      "operation": "CALL #E011",
+      "kind": "CALL",
+      "source": "Source/D3D/SetupPreviewModel.asm",
+      "file_offset": 8509,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57665,
+      "operation": "CALL #6322",
+      "kind": "CALL",
+      "source": "Source/D3D/SetupPreviewModel.asm",
+      "file_offset": 8513,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57684,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/PrintPreviewTextRows.asm",
+      "file_offset": 8532,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57702,
+      "operation": "CALL #A390",
+      "kind": "CALL",
+      "source": "Source/D3D/PrintPreviewTextRows.asm",
+      "file_offset": 8550,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57709,
+      "operation": "CALL #A843",
+      "kind": "CALL",
+      "source": "Source/D3D/PrintPreviewTextRows.asm",
+      "file_offset": 8557,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57723,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "file_offset": 8571,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57776,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "file_offset": 8624,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57777,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "file_offset": 8625,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57824,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "file_offset": 8672,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57836,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8684,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57839,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8687,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57842,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8690,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57848,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8696,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57862,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8710,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57865,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8713,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57868,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8716,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57874,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8722,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57888,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8736,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57891,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8739,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57894,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8742,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57900,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8748,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57914,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8762,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57917,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8765,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57920,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8768,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57926,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8774,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57940,
+      "operation": "CALL #E757",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8788,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57946,
+      "operation": "CALL #E757",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8794,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57952,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8800,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57955,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8803,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57958,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8806,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57964,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8812,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57970,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8818,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57973,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8821,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57976,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8824,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57982,
+      "operation": "CALL #E7D5",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8830,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57988,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8836,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57994,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8842,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 57997,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8845,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58000,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8848,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58006,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8854,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58012,
+      "operation": "CALL #E830",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8860,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58019,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8867,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58022,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8870,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58025,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8873,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58031,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8879,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58037,
+      "operation": "CALL #E6FA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8885,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58043,
+      "operation": "CALL #E6FA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8891,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58049,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8897,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58052,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8900,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58055,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8903,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58061,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8909,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58067,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8915,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58070,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8918,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58073,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8921,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58079,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8927,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58085,
+      "operation": "CALL #E830",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8933,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58092,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8940,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58095,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8943,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58098,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8946,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58104,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8952,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58110,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8958,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58113,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8961,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58116,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8964,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58122,
+      "operation": "CALL #E7B4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8970,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58128,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8976,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58134,
+      "operation": "CALL #E6AF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8982,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58140,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8988,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58143,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8991,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58146,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 8994,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58152,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9000,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58158,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9006,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58161,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9009,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58164,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9012,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58170,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9018,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58176,
+      "operation": "CALL #E83B",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9024,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58183,
+      "operation": "CALL #E6AF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9031,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58189,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9037,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58192,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9040,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58195,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9043,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58201,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9049,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58204,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9052,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58210,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9058,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58213,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9061,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58216,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9064,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58222,
+      "operation": "CALL #E7CA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9070,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58228,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9076,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58231,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9079,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58237,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9085,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58240,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9088,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58243,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9091,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58256,
+      "operation": "CALL NZ,#E7D5",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9104,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58259,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9107,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58265,
+      "operation": "CALL #E830",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9113,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58272,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9120,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58275,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9123,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58278,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9126,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58291,
+      "operation": "CALL NZ,#E7D5",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9139,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58297,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9145,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58314,
+      "operation": "CALL #E3BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9162,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58320,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9168,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58323,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9171,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58326,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9174,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58332,
+      "operation": "CALL #E3BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9180,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58335,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9183,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58341,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9189,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58344,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9192,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58347,
+      "operation": "CALL #E81C",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9195,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58360,
+      "operation": "CALL NZ,#E7D5",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9208,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58366,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9214,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58369,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9217,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58372,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9220,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58385,
+      "operation": "CALL NZ,#E7CA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9233,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58388,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9236,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58394,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9242,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58397,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9245,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58400,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9248,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58406,
+      "operation": "CALL #E42F",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9254,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58409,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9257,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58426,
+      "operation": "CALL #E83B",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9274,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58433,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9281,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58436,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9284,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58439,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9287,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58452,
+      "operation": "CALL NZ,#E7CA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9300,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58458,
+      "operation": "CALL #E6B2",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9306,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58464,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9312,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58467,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9315,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58470,
+      "operation": "CALL #E808",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9318,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58483,
+      "operation": "CALL NZ,#E7CA",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9331,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58489,
+      "operation": "CALL #E42F",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9337,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58495,
+      "operation": "CALL #E664",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9343,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58501,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9349,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58504,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9352,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58507,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9355,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58513,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9361,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58519,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9367,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58522,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9370,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58525,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9373,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58531,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9379,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58537,
+      "operation": "CALL #E664",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9385,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58543,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9391,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58546,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9394,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58549,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9397,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58555,
+      "operation": "CALL #E7BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9403,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58561,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9409,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58564,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9412,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58570,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9418,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58573,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9421,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58576,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9424,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58582,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9430,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58585,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9433,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58591,
+      "operation": "CALL #E83B",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9439,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58598,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9446,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58601,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9449,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58604,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9452,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58617,
+      "operation": "CALL NZ,#E7BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9465,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58620,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9468,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58637,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9485,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58640,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9488,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58643,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9491,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58649,
+      "operation": "CALL #E502",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9497,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58652,
+      "operation": "CALL #E75A",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9500,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58658,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9506,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58661,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9509,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58664,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9512,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58677,
+      "operation": "CALL NZ,#E7BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9525,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58683,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9531,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58689,
+      "operation": "CALL #E502",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9537,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58695,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9543,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58698,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9546,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58701,
+      "operation": "CALL #E7F4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9549,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58714,
+      "operation": "CALL NZ,#E7BF",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9562,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58720,
+      "operation": "CALL #E83B",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9568,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58727,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9575,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58730,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9578,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58733,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9581,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58746,
+      "operation": "CALL NZ,#E7B4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9594,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58749,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9597,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58755,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9603,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58758,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9606,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58761,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9609,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58774,
+      "operation": "CALL NZ,#E7B4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9622,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58780,
+      "operation": "CALL #E6FD",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9628,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58786,
+      "operation": "CALL #E830",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9634,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58793,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9641,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58796,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9644,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58799,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9647,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58805,
+      "operation": "CALL #E5D7",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9653,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58808,
+      "operation": "CALL #E667",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9656,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58814,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9662,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58817,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9665,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58820,
+      "operation": "CALL #E7E0",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9668,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58833,
+      "operation": "CALL NZ,#E7B4",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9681,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58850,
+      "operation": "CALL #E5D7",
+      "kind": "CALL",
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "file_offset": 9698,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58876,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewClipTopProduct.asm",
+      "file_offset": 9724,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58907,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewClipBottomProduct.asm",
+      "file_offset": 9755,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58938,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewClipLeftProduct.asm",
+      "file_offset": 9786,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58969,
+      "operation": "CALL #E869",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewClipRightProduct.asm",
+      "file_offset": 9817,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 58980,
+      "operation": "CALL #E5E8",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+      "file_offset": 9828,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59004,
+      "operation": "CALL #EA01",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+      "file_offset": 9852,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59055,
+      "operation": "CALL #E607",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+      "file_offset": 9903,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59079,
+      "operation": "CALL #EA01",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+      "file_offset": 9927,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59130,
+      "operation": "CALL #E626",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+      "file_offset": 9978,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59154,
+      "operation": "CALL #EA01",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+      "file_offset": 10002,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59223,
+      "operation": "CALL #E645",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipRightIntersection.asm",
+      "file_offset": 10071,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59247,
+      "operation": "CALL #EA01",
+      "kind": "CALL",
+      "source": "Source/D3D/AppendPreviewClipRightIntersection.asm",
+      "file_offset": 10095,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 59499,
+      "operation": "PUSH AF",
+      "kind": "PUSH",
+      "source": "Source/D3D/MultiplyPreviewSignedWords.asm",
+      "file_offset": 10347,
+      "conditional_local_proof_group": "ComputePreviewFaceOrientation_with_multiplier",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 60164,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/DispatchPreviewClipSegment.asm",
+      "file_offset": 11012,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 60165,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/DispatchPreviewClipSegment.asm",
+      "file_offset": 11013,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 60166,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/DispatchPreviewClipSegment.asm",
+      "file_offset": 11014,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 60774,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "file_offset": 11622,
+      "conditional_local_proof_group": "BuildPreviewQueue_own_pushes",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 60775,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "file_offset": 11623,
+      "conditional_local_proof_group": "BuildPreviewQueue_own_pushes",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 60799,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "file_offset": 11647,
+      "conditional_local_proof_group": "BuildPreviewQueue_own_pushes",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 60819,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "file_offset": 11667,
+      "conditional_local_proof_group": "BuildPreviewQueue_own_pushes",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61140,
+      "operation": "PUSH DE",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 11988,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61141,
+      "operation": "PUSH BC",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 11989,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61145,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 11993,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61149,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 11997,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61153,
+      "operation": "PUSH AF",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 12001,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61158,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 12006,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61162,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "file_offset": 12010,
+      "conditional_local_proof_group": "InsertPreviewQueue",
+      "pending_local_stack_domain": false
+    },
+    {
+      "PC": 61177,
+      "operation": "PUSH HL",
+      "kind": "PUSH",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12025,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61235,
+      "operation": "CALL #EF5E",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12083,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61238,
+      "operation": "CALL #D54C",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12086,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61241,
+      "operation": "CALL #D896",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12089,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61244,
+      "operation": "CALL #DF46",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12092,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61260,
+      "operation": "CALL #DD4F",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12108,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61266,
+      "operation": "CALL #DBE9",
+      "kind": "CALL",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "file_offset": 12114,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61377,
+      "operation": "CALL #D518",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12225,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61387,
+      "operation": "CALL #D518",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12235,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61395,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12243,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61402,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12250,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61405,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12253,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61424,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12272,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61432,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12280,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61439,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12287,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61442,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12290,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61461,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12309,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61468,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12316,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61471,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12319,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61490,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12338,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61498,
+      "operation": "CALL #D532",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12346,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61505,
+      "operation": "CALL #D525",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12353,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    },
+    {
+      "PC": 61508,
+      "operation": "CALL #D53F",
+      "kind": "CALL",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "file_offset": 12356,
+      "conditional_local_proof_group": null,
+      "pending_local_stack_domain": true
+    }
+  ],
+  "conditional_CALL_counted_even_if_not_taken": true,
+  "indirect_JP_or_RET_not_stack_writers": true,
+  "no_global_stack_safety_or_angle_preservation_claim": true,
+  "external_functions_IRQ_generated_code_or_operand_mutations_exhausted": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,294 @@
+{
+  "passed": true,
+  "method": "original_ACTION_loader_then_eight_frames_with_keyboard_input",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+  "start": 24576,
+  "stop_at_ninth_frame_entry": 43102,
+  "frames": [
+    {
+      "frame": 1,
+      "Phase": 0,
+      "PhaseStep": 70,
+      "ThirdValue": 46,
+      "regeneration_phase": 0,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 2,
+      "Phase": 70,
+      "PhaseStep": 70,
+      "ThirdValue": 46,
+      "regeneration_phase": 60,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 3,
+      "Phase": 140,
+      "PhaseStep": 70,
+      "ThirdValue": 46,
+      "regeneration_phase": 120,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 4,
+      "Phase": 210,
+      "PhaseStep": 70,
+      "ThirdValue": 46,
+      "regeneration_phase": 180,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 5,
+      "Phase": 24,
+      "PhaseStep": 70,
+      "ThirdValue": 44,
+      "regeneration_phase": 240,
+      "regeneration_step": 60,
+      "Gate": 0
+    },
+    {
+      "frame": 6,
+      "Phase": 24,
+      "PhaseStep": 70,
+      "ThirdValue": 45,
+      "regeneration_phase": 44,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 7,
+      "Phase": 24,
+      "PhaseStep": 70,
+      "ThirdValue": 45,
+      "regeneration_phase": 104,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 8,
+      "Phase": 24,
+      "PhaseStep": 70,
+      "ThirdValue": 45,
+      "regeneration_phase": 164,
+      "regeneration_step": 60,
+      "Gate": 1
+    },
+    {
+      "frame": 9,
+      "Phase": 24,
+      "PhaseStep": 70,
+      "ThirdValue": 45,
+      "regeneration_phase": 224,
+      "regeneration_step": 60,
+      "Gate": 1
+    }
+  ],
+  "parameter_applications": [
+    {
+      "frame": 0,
+      "parameter_bytes": [
+        20,
+        2,
+        22,
+        78,
+        70,
+        60,
+        227,
+        74,
+        225,
+        75,
+        253,
+        229,
+        62,
+        162,
+        57
+      ]
+    }
+  ],
+  "handlers": [
+    {
+      "frame": 1,
+      "Phase_before": 0,
+      "ThirdValue_before": 46
+    },
+    {
+      "frame": 2,
+      "Phase_before": 70,
+      "ThirdValue_before": 46
+    },
+    {
+      "frame": 3,
+      "Phase_before": 140,
+      "ThirdValue_before": 46
+    },
+    {
+      "frame": 4,
+      "Phase_before": 210,
+      "ThirdValue_before": 46
+    }
+  ],
+  "enable_events": [
+    {
+      "frame": 4,
+      "Phase_after": 24,
+      "ThirdValue_after": 44
+    }
+  ],
+  "capture_events": [],
+  "consumer_entries": [
+    {
+      "frame": 1,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 2,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 3,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 4,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 5,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 6,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 7,
+      "PendingRecord": 0
+    },
+    {
+      "frame": 8,
+      "PendingRecord": 0
+    }
+  ],
+  "render_record_prefixes": [
+    {
+      "frame": 1,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 2,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 3,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 4,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 5,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 6,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 7,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00800080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    },
+    {
+      "frame": 8,
+      "first_address": 41216,
+      "stride": 64,
+      "first_words_hex": "00000080008000800080008000800080008000800080008000800080008000800080008000800080008000800080008000808080"
+    }
+  ],
+  "inactive_record_prefixes_verified": 199,
+  "active_record_prefixes_verified": 1,
+  "end_markers_verified": 8,
+  "depth_rejections": [
+    {
+      "frame": 8,
+      "record": 41216,
+      "depth_high": 247,
+      "branch": 57762,
+      "target": 57570
+    }
+  ],
+  "capture_coordinate_entry_count": 0,
+  "no_capture_cause": "inactive_slots_then_frame_8_spawned_object_rejected_by_negative_depth",
+  "keyboard_port": 65022,
+  "keyboard_value": 254,
+  "keyboard_released_at_enable": true,
+  "memory_and_registers_not_modified_by_observer": true,
+  "scene_budget_and_phases_not_supplied_by_fixture": true,
+  "actual_parameter_application_executed": true,
+  "TRDOS_stub": true,
+  "original_TRDOS_ROM_executed": false,
+  "IRQ_acceptance_enabled_by_TraceFlight": true,
+  "external_ports_follow_TraceFlight_defaults": true,
+  "capture_success_proved": false,
+  "full_game_reachability_proved": false,
+  "CPU_steps": 424924,
+  "disk_loads": [
+    {
+      "slot": 25,
+      "address": 49152,
+      "length": 1536,
+      "bank": 6
+    },
+    {
+      "slot": 20,
+      "address": 49152,
+      "length": 11264,
+      "bank": 3
+    },
+    {
+      "slot": 21,
+      "address": 60416,
+      "length": 3840,
+      "bank": 3
+    },
+    {
+      "slot": 22,
+      "address": 49152,
+      "length": 6912,
+      "bank": 1
+    },
+    {
+      "slot": 23,
+      "address": 56030,
+      "length": 6656,
+      "bank": 1
+    },
+    {
+      "slot": 24,
+      "address": 49152,
+      "length": 10752,
+      "bank": 4
+    }
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

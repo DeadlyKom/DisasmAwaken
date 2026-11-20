@@ -1,5 +1,15 @@
 {
   "passed": true,
+  "selector_own_original_full_bytes_each_R_checked": true,
+  "selector_own_M1": 5,
+  "carry_guard_RET_M1": 1,
+  "carry_guard_all_R_full_context_except_time": true,
+  "whole_contour_R_not_checked_here": true,
+  "partial_new_index_R_not_checked": true,
+  "button_wrapper_relative_R_M1": 2,
+  "disabled_button_RET_M1": 1,
+  "disabled_button_all_R_and_context_except_time": true,
+  "button_full_context_except_R_and_time_equivalence": true,
   "cases_by_path": {
     "carry_guard_af": 65536,
     "new_index_words_before_contour": 131072,

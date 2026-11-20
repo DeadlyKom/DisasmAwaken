@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cases": 68341,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_engine_matches_disk": true,
+  "own_original_instruction_bytes_checked": 17,
+  "distinct_input_DE_words": 65536,
+  "distinct_input_A_values": 256,
+  "full_A_DE_cartesian_product_exhausted": false,
+  "all_A_on_eleven_edge_words": true,
+  "result_and_exact_final_flags_checked": true,
+  "unchanged_memory_checked": true,
+  "main_and_preserved_registers_SP_R_and_base_T_checked": true,
+  "IFF0_and_IFF1_without_interrupt_requests_checked": true,
+  "M1_formula": "67+popcount(A0)",
+  "base_T_formula": "414+6*popcount(A0)",
+  "scope": "Исходный 502D..503D, подготовленный стек 7F40 с возвратом 3FFF. Без IRQ/NMI и аппаратных задержек. Все A и все DE представлены по отдельности, полный совместный домен не исчерпан. Вызывающие расчёты сцены и полный кадр не исполнялись.",
+  "assembly_executed": false,
+  "native_execution": false
+}

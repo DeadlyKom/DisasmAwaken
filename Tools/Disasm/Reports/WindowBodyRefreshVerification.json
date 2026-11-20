@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "body_cases": 2820,
+  "injected_isr_calls": 216,
+  "original_body_each_R_checked": true,
+  "mutable_fill_and_saved_SP_opcode_only": true,
+  "independent_M1_formula_checked": true,
+  "own_root_M1_min": 69,
+  "own_root_M1_max": 584,
+  "total_body_M1_min": 85,
+  "total_body_M1_max": 11000,
+  "initial_R_values": 256,
+  "exact_bitmap_oracle": true,
+  "no_IRQ_whole_64K_RAM_compared": 2604,
+  "manual_IRQ_ack_M1_not_modelled": true,
+  "full_ISR_R_not_checked": true,
+  "hardware_irq_timing": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

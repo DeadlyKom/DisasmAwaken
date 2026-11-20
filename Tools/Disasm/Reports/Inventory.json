@@ -4,19 +4,19 @@
   "unknown": 0,
   "instructions": 50957,
   "physical_bytes_by_kind": {
-    "typed_data": 149821,
+    "typed_data": 150329,
     "code": 89432,
-    "binary_resource": 156272,
+    "binary_resource": 161464,
     "resource": 73728,
-    "unclassified": 10449,
+    "unclassified": 4749,
     "typed": 42
   },
   "ranges_by_kind": {
-    "typed_data": 722,
+    "typed_data": 724,
     "code": 1440,
-    "binary_resource": 247,
+    "binary_resource": 257,
     "resource": 6,
-    "unclassified": 75,
+    "unclassified": 63,
     "typed": 6
   },
   "full_semantic_analysis_complete": false

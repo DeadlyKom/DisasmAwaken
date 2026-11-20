@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "source_script_sha256": "38e405514f54a246827be718000f0d28d33d67aee16794fa5f809b847a0827d5",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "direct_iterator_call_sites": [
+    58996,
+    59124,
+    59156,
+    59184,
+    59212,
+    59796
+  ],
+  "iterator_self_loop": 59102,
+  "profiles": [
+    {
+      "root": 58989,
+      "call_site": 58996,
+      "abstract_states": 9,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": 59117,
+      "call_site": 59124,
+      "abstract_states": 13,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": 59149,
+      "call_site": 59156,
+      "abstract_states": 11,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": 59177,
+      "call_site": 59184,
+      "abstract_states": 11,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": 59205,
+      "call_site": 59212,
+      "abstract_states": 11,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": 59789,
+      "call_site": 59796,
+      "abstract_states": 9,
+      "BC_at_every_iterator_call": 64,
+      "IY_modulo_64_at_call": 0,
+      "iterator_read_offsets_modulo_64": [
+        0,
+        1
+      ]
+    }
+  ],
+  "all_conditional_outcomes_followed": true,
+  "wrong_stride_negative_control_rejected": true,
+  "tail_offsets_excluded_for_these_initialized_direct_call_paths": true,
+  "ordinary_helper_returns_and_preserved_control_flow_required": true,
+  "external_middle_entries_indirect_calls_mutations_and_IRQ_excluded": false,
+  "whole_object_tail_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

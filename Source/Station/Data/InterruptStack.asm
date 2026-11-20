@@ -1,5 +1,5 @@
                 module StationIrqData
-; Документация [StationInterrupt](../../../Docs/StationInterrupt.md)
+                ; Документация [StationInterrupt](../../../Docs/StationInterrupt.md)
                 assert $ == #9C13
 Storage:        FStationIrqStorage {
                     #0000,                                                      ; FStationIrqStorage.Scratch00

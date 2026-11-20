@@ -26,5 +26,32 @@
   "irq_only_at_redraw_caption_halts": true,
   "music_disabled": true,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "drop_group_full_m1_total": 173503,
+  "drop_group_own_m1": 17,
+  "drop_group_independent_m1_formula": true,
+  "drop_group_every_instruction_and_R_step_checked": true,
+  "drop_group_initial_R_values": 37,
+  "drop_group_I_IM_IFF_preserved": true,
+  "drop_group_IRQ_executed": false,
+  "choice_own_and_two_selectors_M1_cases": {
+    "41": 510,
+    "40": 2,
+    "1": 256
+  },
+  "choice_empty_entry_M1": 1,
+  "choice_every_own_instruction_and_R_step_checked": true,
+  "choice_full_screen_callee_M1_proved": false,
+  "choice_all_initial_R_values_per_entry": true,
+  "choice_I_IM_IFF_preserved": true,
+  "choice_IRQ_executed": false,
+  "action_own_M1_cases": {
+    "6": 508,
+    "4": 4,
+    "2": 516
+  },
+  "action_every_own_instruction_and_R_step_checked": true,
+  "action_branch_decision_uses_actual_repaint_return": true,
+  "action_all_initial_R_values": true,
+  "action_full_callee_and_IRQ_M1_proved": false
 }

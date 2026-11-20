@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "total_cases": 66048,
+  "all_65536_input_pointer_words": true,
+  "destination_C_and_initial_carry_pairs": 512,
+  "all_initial_F_and_R_values": true,
+  "all_registers_except_time_checked": true,
+  "every_original_instruction_and_R_step_checked": true,
+  "M1_per_copy": 6,
+  "commands_per_copy": 6,
+  "all_physical_RAM_compared": true,
+  "exact_single_write_checked": true,
+  "source_stack_word_unchanged": true,
+  "source_stack_crosses_fixed_selected_bank": true,
+  "source_SP_wrap_to_zero_checked": true,
+  "stopped_before_PhaseSum": true,
+  "patched_last_generated_copy_executed": false,
+  "all_table_and_pixel_combinations_exhausted": false,
+  "arbitrary_aliases_proved": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

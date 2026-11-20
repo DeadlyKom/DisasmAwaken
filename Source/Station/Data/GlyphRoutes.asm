@@ -1,6 +1,6 @@
                 module GlyphRoutes
-; Документация [рисование глифа](../../../Docs/GlyphRendering.md)
-; порядок записи, сдвиг X, признак крайней колонки, младшие три бита Y
+                ; Документация [рисование глифа](../../../Docs/GlyphRendering.md)
+                ; порядок записи, сдвиг X, признак крайней колонки, младшие три бита Y
                 assert $ == #9200
 Shift0Y0:       FGlyphRoute {
                     @Station.DrawGlyphShift0.Entry,                             ; FGlyphRoute.First, участок до границы знакоместа

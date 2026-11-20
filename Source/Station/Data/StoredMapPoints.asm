@@ -1,4 +1,4 @@
-; Документация [списки ключей карты](../../../Docs/StoredMapPoints.md)
+                ; Документация [списки ключей карты](../../../Docs/StoredMapPoints.md)
                 module StoredMapPointsA
                 assert $ == #990A
                 ; исходная пустая запись, FirstWord, SecondWord и Variant сохранены без нормализации

@@ -265,6 +265,29 @@
   },
   "repaint_is_explicit_stub": true,
   "command_bodies_executed": false,
+  "own_original_full_bytes_and_each_R_checked": true,
+  "own_M1": [
+    2,
+    7,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "partial_real_instruction_R_verified": true,
+  "partial_M1_range": [
+    2,
+    329
+  ],
+  "initial_R_values": 256,
+  "repaint_R_excluded": true,
+  "command_body_R_excluded": true,
+  "original_fixture_addresses_guarded": true,
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false

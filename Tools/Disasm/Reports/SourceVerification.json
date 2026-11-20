@@ -1,6 +1,14 @@
 {
   "method": "text_and_resource_comparison_without_assembly",
   "passed": true,
+  "original_allocation_provenance": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "original_disk_bytes": 655360,
+    "extracted_allocations_checked": 44,
+    "extracted_allocation_bytes_checked": 549632,
+    "allocation_offsets_derived_from_original_catalogue": true,
+    "deleted_allocations_and_sector_tails_included": true
+  },
   "instruction_count": 50957,
   "active_allocations": 41,
   "covered_bytes": 479744,
@@ -93,6 +101,7 @@
     "PreviewContourSize": 1,
     "PreviewFillMode": 1,
     "PreviewFillPatterns": 8,
+    "PreviewContourPoints": 128,
     "PreviewFaceGateState": 1,
     "PreviewClipFirst": 1,
     "PreviewClipSecond": 1,

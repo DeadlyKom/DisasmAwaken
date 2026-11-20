@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "36770dcd4bb7e18683a637b026124767d58c30beb55d49316209d865e696ea0f",
+  "boot_binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+  "screen_copy_report_sha256": "b68e0fd46ee2c90af911037909379313aacdcf2c18440dedee44c52cd85ca3b8",
+  "coordinate_cases": 49152,
+  "original_pointer_calls": 98304,
+  "save_LDI_sites": [
+    25822,
+    25824
+  ],
+  "restore_LDI_sites": [
+    25947,
+    25949
+  ],
+  "saved_byte_writes": 772096,
+  "restored_byte_writes": 772096,
+  "saved_destination_range": [
+    25973,
+    25988
+  ],
+  "restore_destination_range": [
+    16384,
+    22528
+  ],
+  "right_bottom_profiles": [
+    {
+      "x": 255,
+      "y": 0,
+      "rows": 8,
+      "restored_addresses": [
+        16415,
+        16416,
+        16671,
+        16672,
+        16927,
+        16928,
+        17183,
+        17184,
+        17439,
+        17440,
+        17695,
+        17696,
+        17951,
+        17952,
+        18207,
+        18208
+      ]
+    },
+    {
+      "x": 255,
+      "y": 184,
+      "rows": 8,
+      "restored_addresses": [
+        20735,
+        20736,
+        20991,
+        20992,
+        21247,
+        21248,
+        21503,
+        21504,
+        21759,
+        21760,
+        22015,
+        22016,
+        22271,
+        22272,
+        22527,
+        22528
+      ]
+    },
+    {
+      "x": 255,
+      "y": 185,
+      "rows": 7,
+      "restored_addresses": [
+        20991,
+        20992,
+        21247,
+        21248,
+        21503,
+        21504,
+        21759,
+        21760,
+        22015,
+        22016,
+        22271,
+        22272,
+        22527,
+        22528
+      ]
+    },
+    {
+      "x": 255,
+      "y": 191,
+      "rows": 1,
+      "restored_addresses": [
+        22527,
+        22528
+      ]
+    }
+  ],
+  "original_binding_and_lookup_tables_used": true,
+  "clear_workspace_explicit_call_frame": true,
+  "clear_workspace_steps": 778,
+  "all_bound_indices_preserved": true,
+  "all_8192_screen_bytes_restored": true,
+  "normal_shape_and_zero_owner_fixture": true,
+  "valid_X_0_255_Y_0_191_and_saved_state_required": true,
+  "other_owner_shape_or_arbitrary_saved_state_CPU_profiles_exhausted": false,
+  "other_stack_positions_or_interrupts_exhausted": false,
+  "remaining_block_sites": [
+    {
+      "region": "Station",
+      "PC": 31744,
+      "operation": "LDDR",
+      "function": "ToggleSecondaryMapPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 31810,
+      "operation": "LDIR",
+      "function": "RemoveFoundSecondaryPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 40175,
+      "operation": "LDDR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40194,
+      "operation": "LDIR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40728,
+      "operation": "LDDR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40860,
+      "operation": "LDIR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40885,
+      "operation": "LDI",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 41019,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41021,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41023,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41025,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 48734,
+      "operation": "LDIR",
+      "function": "MoveItemToTail"
+    },
+    {
+      "region": "Station",
+      "PC": 52040,
+      "operation": "LDIR",
+      "function": "RemoveItemDraw"
+    }
+  ],
+  "covered_block_sites_under_stated_conditions": 283,
+  "whole_station_list_invariant_or_tail_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

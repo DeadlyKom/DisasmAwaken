@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cpu_profiles": 512,
+  "original_instruction_sites_checked": 7,
+  "fold_domain": {
+    "minimum": 0,
+    "maximum": 255,
+    "count": 256
+  },
+  "bias_values": [
+    0,
+    32
+  ],
+  "ModelOffset_values": [
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124
+  ],
+  "each_value_profile_count": 32,
+  "full_HL_word_domain_reduced_by_byte_XOR": true,
+  "all_65536_HL_values_CPU_executed": false,
+  "random_generator_or_bias_producer_executed": false,
+  "index_3D_produced": false,
+  "writes_outside_ModelOffset": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

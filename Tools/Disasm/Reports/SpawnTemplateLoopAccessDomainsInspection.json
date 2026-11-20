@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 89,
+  "abstract_states": 101,
+  "template_count": 16,
+  "template_read_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+  ],
+  "object_write_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    36
+  ],
+  "exit_sites": [
+    30884,
+    31042
+  ],
+  "low_terminator_read_or_write": false,
+  "all_overflow_branches_included": true,
+  "coordinate_values_not_restricted": true,
+  "pool_end_marker_preserved_required": true,
+  "stack_and_code_nonalias_required": true,
+  "interrupts_excluded": true,
+  "helper_bodies_checked": true,
+  "global_unusedness_proved": false,
+  "literal_scan_instructions_checked": 50957,
+  "direct_numeric_candidates": [
+    {
+      "region": "Station",
+      "pc": 30554,
+      "operation": "JP #77D4",
+      "slot": 4,
+      "offset": 6662,
+      "path": "Source/Station/DrawSystemInfoPanel.asm",
+      "numeric_target": 30676,
+      "overlapping_low_bytes": [
+        30677
+      ],
+      "target_path": "Source/Station/DrawSystemInfoPanel.asm",
+      "target_slot": 4,
+      "target_offset": 6784,
+      "context": "station_code_overlay_not_ACTION_template_data",
+      "data_read": false
+    }
+  ],
+  "literal_scan_scope": "exact_16_bit_immediates_and_one_byte_predecessor_for_word_access",
+  "indirect_or_computed_addresses_excluded_from_literal_scan": true,
+  "new_CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

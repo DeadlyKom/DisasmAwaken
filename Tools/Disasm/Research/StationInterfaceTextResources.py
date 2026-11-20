@@ -2,8 +2,8 @@
 RESOURCES=(
     (0x839A,0x84AA,'CaptionLabels','DrawCaptionItem',21,0),
     (0x84AA,0x8A3B,'CenteredItemTexts','DrawCenteredItem',43,30),
-    (0x8A3B,0x8A89,'LegalStatusLabels','DrawItem00',5,0),
-    (0x8A89,0x8A9B,'StatusFieldLabels','DrawItem00',4,0),
+    (0x8A3B,0x8A89,'LegalStatusLabels','DrawPlayerStatus',5,0),
+    (0x8A89,0x8A9B,'StatusFieldLabels','DrawPlayerStatus',4,0),
     (0x8A9B,0x8B82,'SystemInfoTemplate','DrawSystemInfoPanel',1,20),
     (0x8B82,0x8B8D,'NoPlanetsText','DrawSystemInfoPanel',0,0),
     (0x8B8D,0x8BC2,'GovernmentLabels','PrintSystemTraits',5,0),

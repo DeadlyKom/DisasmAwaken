@@ -248,6 +248,327 @@ def catalogue_fixture():
     return bytes(disk), entries
 
 
+def inspect_registered_catalogue_indices():
+    """Источники C прямых #3D13, индексы #08 и файловые ключи #0E.
+
+    Документация: ../../../Docs/ArchiveMenuHandoff.md
+    """
+    import re
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    functions=json.loads((reports/'Functions.json').read_bytes())
+    sites=[];catalogue=[];checked=0
+    for region in flow:
+        instructions=region['instructions']
+        for index,row in enumerate(instructions):
+            # Проверка полного зарегистрированного потока по физическим байтам TRD.
+            raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+            assert DISK[start:start+len(raw)]==raw;checked+=1
+            if row['operation'] not in ('CALL #3D13','JP #3D13'):continue
+            prefix=instructions[max(0,index-3):index]
+            constants=[(i,item) for i,item in enumerate(prefix)
+                       if re.fullmatch(r'LD C,#[0-9A-F]{2}',item['operation'])]
+            assert len(constants)==1
+            position,command_row=constants[0]
+            # Между установкой C и передачей нет инструкции, меняющей C.
+            assert all(item['operation'] in ('LD A,#03','LD DE,#6000','PUSH DE')
+                       for item in prefix[position+1:])
+            command=int(command_row['operation'][-2:],16)
+            owner=[item for item in functions if item['region']==region['name'] and
+                   item['slot']==row['slot'] and item['offset']<=row['offset']<item['end_offset']]
+            assert len(owner)==1
+            item=dict(region=region['name'],pc=row['address'],slot=row['slot'],offset=row['offset'],
+                path=owner[0]['path'],command=command,command_load_pc=command_row['address'])
+            sites.append(item)
+            if command==8:
+                sequence=instructions[index-4:index+1]
+                assert [entry['operation'] for entry in sequence]==[
+                    'LD C,#0A','CALL #3D13','LD A,C','LD C,#08','CALL #3D13']
+                catalogue.append(dict(**item,index_source='C returned by immediately preceding command 0A',
+                    search_call_pc=sequence[1]['address'],copy_index_pc=sequence[2]['address'],
+                    missing_file_FF_not_checked_before_command08=True))
+    assert checked==50957 and len(sites)==28
+    assert {(row['region'],row['pc']) for row in catalogue}=={
+        ('Intro',0x6600),('StationBoot',0x4139),('Station',0x745F),
+        ('Station',0x74E8),('ActionBoot',0x42BB)}
+    layout=json.loads((reports/'SourceMap.json').read_bytes())
+    by_region={region['name']:region['instructions'] for region in flow}
+    def physical_key(region,slot,address):
+        candidates=[row for row in layout if row['slot']==slot and row['kind']=='typed_data'
+                    and row['path'].startswith(f'Source/{region}/')
+                    and isinstance(row.get('origin'),int)
+                    and row['origin']<=address and address+9<=row['origin']+row['length']]
+        assert len(candidates)==1
+        row=candidates[0];offset=row['offset']+address-row['origin']
+        raw=DISK[entries[slot]['offset']+offset:entries[slot]['offset']+offset+9]
+        matches=[index for index in range(44) if DISK[16*index:16*index+9]==raw]
+        assert len(raw)==9 and len(matches)==1 and raw[0]>1
+        return dict(key=raw.decode('ascii'),key_path=row['path'],key_file_slot=slot,
+                    key_file_offset=offset,key_runtime_address=address,catalogue_slot=matches[0])
+    def key_producers(code,first_offset,stop_index,include_lookup=False):
+        producers=[]
+        for pos in range(3,stop_index):
+            group=code[pos-3:pos+1]
+            if group[0]['offset']<first_offset:continue
+            if re.fullmatch(r'LD HL,#[0-9A-F]{4}',group[0]['operation']) and [row['operation'] for row in group[1:]]==[
+                    'LD DE,#5CDD','LD BC,#0009','LDIR']:
+                producers.append(dict(pc=group[0]['address'],address=int(group[0]['operation'][-4:],16),
+                                      kind='nine_byte_key_copy'))
+            if include_lookup and code[pos]['operation']=='CALL #42AB' and re.fullmatch(
+                    r'LD HL,#[0-9A-F]{4}',code[pos-1]['operation']):
+                producers.append(dict(pc=code[pos-1]['address'],address=int(code[pos-1]['operation'][-4:],16),
+                                      kind='GetFileLocation_result_descriptor'))
+        return sorted(producers,key=lambda row:row['pc'])
+    fixed_loads=[];shared_loads=[]
+    for site in sites:
+        if site['command']!=0x0E:continue
+        if site['path']=='Source/ActionBoot/LoadFileAtAddress.asm':continue
+        code=by_region[site['region']]
+        stop=next(index for index,row in enumerate(code) if row['address']==site['pc'])
+        owner=next(row for row in functions if row['region']==site['region'] and row['path']==site['path'])
+        producers=key_producers(code,owner['offset'],stop)
+        assert producers
+        producer=producers[-1]
+        fixed_loads.append(dict(**site,**physical_key(site['region'],site['slot'],producer['address']),
+                                key_copy_pc=producer['pc']))
+    # Общий вход получает ключ от вызывающего, адрес HL здесь является местом загрузки.
+    code=by_region['ActionBoot']
+    owner=next(row for row in functions if row['path']=='Source/ActionBoot/InitializeFlight.asm')
+    for index,row in enumerate(code):
+        if row['operation'] not in ('CALL #42C6','CALL #42C9'):continue
+        producers=key_producers(code,owner['offset'],index,include_lookup=True)
+        assert producers
+        producer=producers[-1]
+        shared_loads.append(dict(caller_pc=row['address'],caller_path=owner['path'],
+            descriptor_source=producer['kind'],descriptor_source_pc=producer['pc'],
+            **physical_key('ActionBoot',row['slot'],producer['address'])))
+    assert len(fixed_loads)==12 and len(shared_loads)==4
+    assert [row['key'] for row in shared_loads]==['VOXAL0  C','CONTROL0C','CONTROL C','OBJECT3DC']
+    assert {(region['name'],row['address']) for region in flow for row in region['instructions']
+            if row['operation'].startswith(('CALL','JP','JR')) and
+            row['operation'].endswith(('#42C6','#42C9'))}=={
+                ('ActionBoot',0x4242),('ActionBoot',0x426D),('ActionBoot',0x4279),('ActionBoot',0x428C)}
+    assert [row['operation'] for row in code if 0x42C6<=row['address']<0x42D0]==[
+        'LD HL,#C000','LD A,#03','LD C,#0E','JP #3D13']
+    return dict(original_instruction_sites_checked=checked,direct_dispatch_sites=sites,
+        command_counts=dict(Counter(row['command'] for row in sites)),catalogue_index_sources=catalogue,
+        direct_file_load_key_sources=fixed_loads,shared_file_load_caller_key_sources=shared_loads,
+        shared_load_entry=0x42C9,shared_bank_load_fallthrough_entry=0x42C6,
+        original_keys_match_active_catalogue_entries_below_44=True,
+        file_load_key_inventory_is_static_not_runtime_descriptor_observation=True,
+        descriptor_preservation_and_successful_GetFileLocation_assumed_between_preparation_and_load=True,
+        assumes_execution_through_unmodified_preparatory_sequence=True,
+        indirect_entries_ROM_internal_calls_and_runtime_generated_code_exhausted=False,
+        archive_ENGINE_global_unreachability_proved=False)
+
+
+def inspect_original_sector_domains(sysvars):
+    """Диапазоны прямых #05/#06 при исходном каталоге и подготовленных штатных аргументах."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    layout=json.loads((reports/'SourceMap.json').read_bytes())
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    # Проверка B и C непосредственно перед всеми пятью прямыми секторными запросами.
+    for region,pc,encoded in (
+        ('Basic',0x5D56,'062c0e05c3133d'),('Intro',0x6612,'06c00e05c3133d'),
+        ('Station',0x74F6,'06020e05cd133d'),('Station',0x746D,'06020e06cd133d'),
+        ('StationBoot',0x4178,'462100c00e05cd133d')):
+        row=next(row for part in flow if part['name']==region for row in part['instructions'] if row['address']==pc)
+        raw=bytes.fromhex(encoded);start=entries[row['slot']]['offset']+row['offset']-(len(raw)-3)
+        assert DISK[start:start+len(raw)]==raw
+    row=next(row for row in layout if row['path']=='Source/StationBoot/Data/BackdropSizes.asm')
+    sizes=DISK[entries[row['slot']]['offset']+row['offset']:
+               entries[row['slot']]['offset']+row['offset']+row['length']]
+    assert len(sizes)==16 and sum(sizes)==239 and sha256(sizes).hexdigest()==row['sha256']
+    def header(slot):return DISK[16*slot:16*slot+16]
+    def start(slot):
+        raw=header(slot)
+        assert (raw[15]*16+raw[14])*256==entries[slot]['offset']
+        return entries[slot]['offset']
+    def span(kind,offset,count,**extra):
+        assert count>0 and offset%256==0
+        return dict(kind=kind,start=offset,end_exclusive=offset+256*count,sectors=count,**extra)
+    # Слово начальной позиции получено после настоящего RUN исходного BASIC в прежнем контексте ROM.
+    assert bytes(sysvars[0xF4:0xF6])==bytes.fromhex('0212')
+    ranges=[span('Basic_5D56',((sysvars[0xF5]*16)+sysvars[0xF4])*256,44),
+            span('Intro_6612',start(4),192)]
+    backdrop_report=json.loads((reports/'StationBackdropSelectionVerification.json').read_bytes())
+    assert backdrop_report['passed'] and backdrop_report['total_cases']==256
+    offset=start(9)
+    for index,count in enumerate(sizes):
+        location=backdrop_report['screen_locations'][str(index)]
+        assert (location['start_track']*16+location['start_sector'])*256==offset
+        assert location['sectors']==count
+        ranges.append(span('StationBoot_4178',offset,count,backdrop_index=index))
+        offset+=256*count
+    assert offset==start(10)
+    # Меняется только пятый символ SAVE, в исходном каталоге этому префиксу и типу s соответствуют шесть слотов.
+    save_slots=[slot for slot in range(44) if header(slot)[:4]==b'SAVE' and header(slot)[5:9]==b'   s']
+    assert save_slots==list(range(11,17))
+    for slot in save_slots:
+        assert header(slot)[13]==2
+        ranges.append(span('SAVE_74F6_or_746D',start(slot),2,catalogue_slot=slot))
+    # Путь FF поиска использует нулевую запись 255 исходного каталога, не запись 44.
+    assert header(255)==bytes(16)
+    ranges.append(span('missing_SAVE_descriptor_FF',0,2))
+    archive_headers=(16*44,16*48)
+    archive_data=(ARCHIVE_ROWS[0][4],max(offset+header(slot)[13]*256 for slot,_,_,_,offset in ARCHIVE_ROWS))
+    assert archive_data[1]==0x94300 and archive_data[1]>=ROUTE_END
+    def intersects(left,right):return left[0]<right[1] and right[0]<left[1]
+    assert all(not intersects((row['start'],row['end_exclusive']),archive_data) for row in ranges)
+    writes=[row for row in ranges if row['kind'] in ('SAVE_74F6_or_746D','missing_SAVE_descriptor_FF')]
+    assert all(not intersects((row['start'],row['end_exclusive']),archive_headers) for row in writes)
+    return dict(ranges=ranges,archive_header_span=list(archive_headers),archive_data_span=list(archive_data),
+        original_SAVE_prefix_and_extension_slots=save_slots,
+        ENGINE_start=ENGINE_OFFSET,all_listed_reads_disjoint_from_archive_data=True,
+        all_listed_SAVE_writes_disjoint_from_archive_headers=True,
+        backdrop_addresses_match_existing_256_profile_instruction_model=True,
+        new_sector_read_CPU_execution=False,range_arithmetic_from_original_descriptor_bytes=True,
+        assumes_original_catalogue_key_length_and_preparatory_inputs=True,
+        changed_catalogue_or_legacy_direct_FDC_paths_exhausted=False)
+
+
+def inspect_legacy_FDC_source_domain():
+    """Зарегистрированные входы старого FDC-читателя и координаты CONTROL0.
+
+    Документация: ../../../Docs/ArchiveMenuHandoff.md#остаточный-читатель-fdc
+    """
+    reports=ROOT/'Tools/Disasm/Reports'
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    entries={row['slot']:row for row in json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())['entries']}
+    code={row['address']:row for region in flow if region['name']=='Controls' for row in region['instructions']}
+    expected={0x5E4D:{0x5E28},0x5ED2:{0x5E52,0x5E71,0x5E79,0x5E7F,0x5E88,0x5EC2},
+              0x5ED6:{0x5E59,0x5E91,0x5EA3,0x5EC9},0x3D2F:{0x5ED8}}
+    callers={}
+    for target,pcs in expected.items():
+        actual=[dict(region=region['name'],pc=row['address'],operation=row['operation'])
+                for region in flow for row in region['instructions']
+                if row['operation'].startswith(('CALL','JP','JR')) and row['operation'].endswith(f'#{target:04X}')]
+        assert {(row['region'],row['pc']) for row in actual}=={('Controls',pc) for pc in pcs}
+        callers[f'{target:04X}']=actual
+    indirect_targets={pc:int(row['operation'][-4:],16) for pc,row in code.items()
+                      if 0x5E4D<=pc<0x5EDB and row['operation'].startswith('LD IX,#')}
+    assert indirect_targets=={0x5E55:0x2F55,0x5E8D:0x3FE5,0x5E9F:0x2740,0x5EC5:0x2F59,0x5ED2:0x2A53}
+    # Проверка собственных команд чтения и шага головки, передаваемых порту 1F.
+    for first,operations in ((0x5E84,['LD A,#80','LD C,#1F','CALL #5ED2']),
+                             (0x5EBE,['LD A,#58','LD C,#1F','CALL #5ED2'])):
+        selected=[row for pc,row in sorted(code.items()) if first<=pc<first+7]
+        assert [row['operation'] for row in selected]==operations
+        for row in selected:
+            raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+            assert DISK[start:start+len(raw)]==raw
+    original=DISK[entries[23]['offset']+0x7F:entries[23]['offset']+0x84]
+    assert original==bytes.fromhex('1100000600')
+    modified=json.loads((reports/'ModifiedCode.json').read_bytes())
+    writers=[row for row in modified if row['target'] in (0x5E20,0x5E23)]
+    assert {(row['region'],row['writer'],row['target'],row['size']) for row in writers}=={
+        ('ActionBoot',0x4267,0x5E20,2),('ActionBoot',0x426A,0x5E23,1)}
+    header=DISK[22*16:22*16+16]
+    sector,track,count=header[14]+1,header[15],header[13]
+    start=(track*16+sector-1)*256;end=start+256*count
+    assert (track,sector,count)==(75,5,27) and start==entries[22]['offset'] and end<=ARCHIVE_ROWS[0][4]
+    observed=json.loads((reports/'ActionLegacyBootOperandsVerification.json').read_bytes())
+    assert observed['passed'] and len(observed['profiles'])==2
+    for profile in observed['profiles']:
+        location=profile['file_location']
+        assert (location['track'],location['sector'],location['sector_count'])==(track,sector,count)
+        assert location['old_opcode']!=0x11 and location['old_count_opcode']!=0x06
+    return dict(registered_callers=callers,ROM_target_loads=indirect_targets,
+        own_command_port_values=[0x80,0x58],original_first_five_loader_bytes=original.hex(),
+        registered_coordinate_writers=writers,CONTROL0_track=track,CONTROL0_physical_sector=sector,
+        CONTROL0_sector_count=count,conditional_CONTROL0_span=[start,end],
+        span_disjoint_from_archive_data=True,old_opcode_presence_not_proved_by_operand_writes=True,
+        initial_sector_zero_is_not_a_valid_physical_sector=True,
+        arbitrary_DE_B_ROM_targets_and_indirect_entries_exhausted=False,
+        native_legacy_entry_proved=False,new_legacy_reader_CPU_execution=False)
+
+
+def check_original_catalogue_lookup():
+    """Поиск архивных имён до восстановления каталога и при раздельных исправлениях в RAM.
+
+    Документация: ../../../Docs/ArchiveMenuHandoff.md
+    """
+    from CheckSaveSlotDosRom import SaveSlotPorts
+    from CheckActionParameterActivation import RecordedBanks
+    from skoolkit.simutils import A, C, F
+    reports=ROOT/'Tools/Disasm/Reports'
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(DISK).hexdigest()==manifest['sha256']
+    rom_path=ROOT/'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom'
+    basic,dos,sysvars=model_rom_context(rom_path)
+    restored,_=catalogue_fixture()
+    rows=[]
+    for restore_names,restore_count in ((False,False),(True,False),(False,True),(True,True)):
+        disk=bytearray(DISK)
+        if restore_names:
+            for slot,_,_,_,_ in ARCHIVE_ROWS:disk[16*slot]=restored[16*slot]
+        if restore_count:disk[0x8E4]=48
+        before=bytes(disk)
+        keys=[(slot,key,False) for slot,key,_,_,_ in ARCHIVE_ROWS]
+        keys.append((17,DISK[17*16:17*16+9],True))
+        for expected_slot,key,active_control in keys:
+            memory=RecordedBanks(out7ffd=0x10)
+            put(memory,0x5C00,sysvars);put(memory,0x5CDD,key)
+            memory[0x5D06]=9
+            put(memory,0xBFFE,(0xFF,0x3F))
+            cpu=Simulator(memory,{'PC':0x3D13,'SP':0xBFFE,'HL':0x5CDD,
+                                  'BC':0x000A,'IY':0x5C3A},state={'im':1})
+            ports=SaveSlotPorts(memory,disk);cpu.set_tracer(ports)
+            def set_rom(image):memory.memory[0]=image
+            set_rom(basic)
+            run_with_rom(cpu,basic,dos,set_rom,0x3FFF,step_limit=250000)
+            result=cpu.registers[C]
+            assert cpu.registers[SP]==0xC000 and not ports.written_sectors and bytes(disk)==before
+            if active_control or restore_names:assert result==expected_slot
+            if not restore_names and not active_control:assert result==0xFF
+            rows.append(dict(names_restored=restore_names,count_restored=restore_count,
+                key=key.decode('ascii'),expected_catalogue_slot=expected_slot,active_control=active_control,
+                returned_C=result,returned_A=cpu.registers[A],returned_F=cpu.registers[F],
+                sectors_read=[list(item) for item in ports.attempts]))
+    descriptor_reads=[]
+    for slot,key,parameter,length,offset in ARCHIVE_ROWS:
+        disk=bytearray(DISK)
+        memory=RecordedBanks(out7ffd=0x10)
+        put(memory,0x5C00,sysvars);put(memory,0x5CDD,bytes((0xA5,))*16)
+        put(memory,0xBFFE,(0xFF,0x3F))
+        cpu=Simulator(memory,{'PC':0x3D13,'SP':0xBFFE,'AF':slot<<8,
+                              'BC':0x0008,'IY':0x5C3A},state={'im':1})
+        ports=SaveSlotPorts(memory,disk);cpu.set_tracer(ports)
+        def set_rom(image):memory.memory[0]=image
+        set_rom(basic)
+        run_with_rom(cpu,basic,dos,set_rom,0x3FFF,step_limit=250000)
+        header=bytes(memory[0x5CDD:0x5CED])
+        assert header==DISK[16*slot:16*slot+16] and header[0]==0
+        assert cpu.registers[SP]==0xC000 and bytes(disk)==DISK and not ports.written_sectors
+        assert int.from_bytes(header[9:11],'little')==parameter
+        assert int.from_bytes(header[11:13],'little')==length
+        assert (header[15]*16+header[14])*256==offset
+        descriptor_reads.append(dict(slot=slot,archived_key=key.decode('ascii'),header_hex=header.hex(),
+            catalogue_parameter=parameter,logical_length=length,sector_count=header[13],
+            disk_offset=offset,sectors_read=[list(item) for item in ports.attempts]))
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],cases=rows,
+        registered_dispatch_inventory=inspect_registered_catalogue_indices(),
+        original_direct_sector_domains=inspect_original_sector_domains(sysvars),
+        legacy_FDC_source_domain=inspect_legacy_FDC_source_domain(),
+        original_catalogue_descriptor_reads=descriptor_reads,
+        basic_rom_sha256=sha256(basic).hexdigest(),dos_rom_sha256=sha256(dos).hexdigest(),
+        original_catalogue_ARCHIVE_first_bytes=[DISK[16*slot] for slot,_,_,_,_ in ARCHIVE_ROWS],
+        original_file_count=DISK[0x8E4],TRDOS_command=0x0A,descriptor_read_command=0x08,
+        real_ROM_and_controller_model=True,
+        all_disk_bytes_unchanged_during_each_lookup=True,disk_files_modified=False,
+        catalogue_lookup_results_equal_for_file_counts_44_and_48=True,
+        direct_sector_reads_or_non_catalogue_execution_excluded=False,
+        IRQ_executed=False,native_execution=False,assembly_executed=False)
+    (reports/'ArchiveOriginalCatalogueLookupVerification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print('20 поисков имён и 4 чтения исходных архивных дескрипторов, все байты диска сохранены.')
+    return report
+
+
 def extract_archive_rows(entries):
     for row in entries:
         slot, offset, length = row['slot'], row['original_disk_offset'], row['logical_length']

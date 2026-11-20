@@ -49,7 +49,7 @@ def check_popup_sequence(memory, invoke, symbols, handlers):
         return visited
 
     raw = bytes(memory[DRAW_LIST:END])
-    counter = step('DrawItem01', initial)
+    counter = step('DrawStationCounter', initial)
     assert symbols['Station.DrawGlyph.Entry'] in counter
     assert bytes(memory[DRAW_LIST:END]) == raw
     step('OpenGalaxyNewsPanel', initial + [24])

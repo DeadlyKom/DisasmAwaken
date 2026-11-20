@@ -9,6 +9,133 @@ from CheckMusic import PC, SP, Simulator, get_registers
 from ReferenceControlsPointRespawn import refresh
 
 
+def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
+    """Оригинальный загрузчик и кадры, числовой масштаб и задержка вектора.
+
+    Документация: ../../../Docs/ActionMotionVectorTail.md
+    """
+    from hashlib import sha256
+    from TraceFlight import main as trace_flight, Ports
+    assert not hold_until_limit or held_increase
+    completed_count=16 if hold_until_limit else 8
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entry=next(row for row in manifest['entries'] if row['slot']==17)
+    action=(ROOT/(entry['path']+'.bin')).read_bytes()
+    assert action==disk[entry['offset']:entry['offset']+entry['length']]
+    functions={row['name']:row for row in json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes())
+               if row['region']=='Action'}
+    flow=next(region['instructions'] for region in json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+              if region['name']=='Action')
+    frame=functions['UpdateFrame']
+    rows=[row for row in flow if row['slot']==frame['slot'] and frame['offset']<=row['offset']<frame['end_offset']]
+    names=('UpdateObjects','SubtractScaledWorkVector','UpdateMotionFromControls')
+    calls={next(row['address'] for row in rows if row['operation']==f"CALL #{functions[name]['address']:04X}"):name
+           for name in names}
+    motion_return=next(pc for pc,name in calls.items() if name=='UpdateMotionFromControls')+3
+    motion=functions['UpdateMotionFromControls']
+    stores={row['address']:index for index,address in enumerate((0xE5B3,0xE5D2,0xE5ED))
+            for row in flow if row['slot']==motion['slot'] and motion['offset']<=row['offset']<motion['end_offset']
+            and row['operation']==f'LD (#{address:04X}),HL'}
+    assert len(calls)==3 and len(stores)==3
+    frames=[];input_events=[];increase_entries=[];limit_checks=[];speed_stores=[]
+    class IncreaseKey(Ports):
+        def read_port(self,registers,port):
+            if held_increase and registers[PC]==0x6F34 and port==0x7FFE:
+                input_events.append(dict(frame=len(frames),port=port,value=0xFE))
+                return 0xFE
+            return super().read_port(registers,port)
+    def signed(value):return value-65536 if value&32768 else value
+    def active(memory):
+        bank=memory.banks[0]
+        return [bank[a-0xC000]+256*bank[a-0xC000+1] for a in (0xE5B3,0xE5D2,0xE5ED)]
+    def observe(frame_number,memory,r):
+        pc=r[PC]
+        if pc==0xA85E:frames.append(dict(frame=len(frames)+1,events=[],products=[]))
+        if not frames:return
+        current=frames[-1]
+        if held_increase and pc==functions['IncreaseGaugeWord']['address']:
+            increase_entries.append(dict(frame=len(frames),speed_before=signed(memory[0xA78F]+256*memory[0xA790])))
+        if hold_until_limit and pc==0x7699:
+            # Проверка настоящего RET P после восстановления кандидата, Sign взят исходным SBC.
+            assert memory[pc]==0xF0
+            limit_checks.append(dict(frame=len(frames),candidate=r[6]*256+r[7],
+                limit=memory[0x7693]+256*memory[0x7694],rejected=not bool(r[1]&128)))
+        if hold_until_limit and pc==0x769A:
+            # Наблюдение исходной записи слова скорости после принятого кандидата.
+            assert memory[pc]==0x22 and memory[pc+1]==0x8F and memory[pc+2]==0xA7
+            speed_stores.append(dict(frame=len(frames),value=r[6]*256+r[7]))
+        if pc in calls:
+            assert memory.o7ffd&7==0
+            current['events'].append(dict(name=calls[pc],pc=pc,active=active(memory)))
+        if pc==0x6E72:
+            # Расчёт ожидаемых трёх компонент по уже обработанным управлению и знаковой скорости.
+            assert memory.o7ffd&7==0 and memory[pc]==0x3A
+            word=memory[0xA78F]+256*memory[0xA790]
+            coefficients=[memory[address] for address in (0xCBD8,0xCBEE,0xCC09)]
+            pairs=[bytes(memory[address+i] for i in range(2)).hex() for address in (0x6E75,0x6E88,0x6E9B)]
+            assert pairs==['0000']*3
+            current.update(speed=signed(word),coefficients=coefficients,polarity_pairs=pairs)
+            expected=[]
+            for coefficient in coefficients:
+                a=coefficient-256 if coefficient&128 else coefficient
+                product=0 if coefficient==128 else signed(word)*a
+                value=(abs(product)//128)*(-1 if product<0 else 1)
+                expected.append(value&65535)
+            current['expected_active']=expected
+        if pc in stores:
+            value=r[6]*256+r[7];index=stores[pc]
+            assert value==current['expected_active'][index]
+            current['products'].append(dict(component=index,pc=pc,value=value))
+        if pc==motion_return:
+            current['after_motion']=active(memory)
+            assert current['after_motion']==current['expected_active']
+    trace=trace_flight(['--frames',str(completed_count+1)],instruction_observer=observe,save_reports=False,
+                       ports_factory=IncreaseKey if held_increase else Ports)
+    assert trace['reason']=='requested_frame_entries' and len(frames)==completed_count+1
+    completed=frames[:completed_count]
+    for index,row in enumerate(completed):
+        assert [event['name'] for event in row['events']]==list(names)
+        assert len(row['products'])==3
+        assert row['events'][0]['active']==row['events'][1]['active']==row['events'][2]['active']
+        if index:assert row['events'][0]['active']==completed[index-1]['after_motion']
+    assert completed[0]['events'][0]['active']==[0,0,0]
+    assert all(row['coefficients']==[0,0,127] for row in completed)
+    if held_increase:
+        # Расчёт принятой скорости с исходной строгой границей candidate<136.
+        expected_speeds=[min(20+8*(index+1),132) for index in range(completed_count)]
+        assert [row['speed'] for row in completed]==expected_speeds
+        assert [row['after_motion'] for row in completed]==[[0,0,speed*127//128] for speed in expected_speeds]
+        assert len(increase_entries)==completed_count
+        assert [row['speed_before'] for row in increase_entries]==[20]+expected_speeds[:-1]
+        assert input_events
+    else:assert all(row['speed']==20 and row['after_motion']==[0,0,19] for row in completed)
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],completed_frames=completed_count,
+        original_loader_executed=True,frames=frames,full_motion_products_checked=3*completed_count,
+        old_vector_consumed_before_new_control_vector=True,no_scene_or_speed_fixture_writes=True,
+        TRDOS_interface_stubbed=True,physical_SI_units_proved=False,real_time_step_proved=False,
+        arbitrary_keys_or_full_game_exhausted=False,assembly_executed=False,native_execution=False)
+    name='ActionBootMotionFrameScaleVerification'
+    if held_increase:
+        name='ActionBootSpeedIncreaseMotionFrameVerification'
+        report.update(input_events=input_events,increase_handler_entries=increase_entries,
+            key_input_only_at_dispatcher_IN=True,SpeedWord_written_by_original_handler=True,
+            observed_speed_values=[row['speed'] for row in completed])
+    if hold_until_limit:
+        assert len(limit_checks)==16 and all(row['limit']==136 for row in limit_checks)
+        assert [row['frame'] for row in limit_checks if row['rejected']]==[15,16]
+        assert [row['candidate'] for row in limit_checks[-2:]]==[140,140]
+        assert [row['frame'] for row in speed_stores]==list(range(1,15))
+        assert [row['value'] for row in speed_stores]==expected_speeds[:14]
+        name='ActionBootSpeedLimitMotionFrameVerification'
+        report.update(first_limit_rejection_frame=15,repeated_rejection_frames=[15,16],
+            original_limit_checks=limit_checks,original_speed_stores=speed_stores)
+    (ROOT/('Tools/Disasm/Reports/'+name+'.json')).write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,completed_frames=completed_count,products=3*completed_count)))
+
+
 def record_scale_examples():
     """Три исходных фрагмента, без выбора модели и без полного игрового кадра."""
     symbols = json.loads((ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes())

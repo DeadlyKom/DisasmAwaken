@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_allocated_bytes": 16128,
+  "D3D_allocated_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+  "observer_positive_read_controls": 16384,
+  "observer_positive_same_value_write_controls": 16384,
+  "probe_instructions": [
+    {
+      "pc": 25390,
+      "operation": "LD A,(HL)"
+    },
+    {
+      "pc": 25434,
+      "operation": "LD (HL),A"
+    }
+  ],
+  "bank4_bytes_preserved_per_profile": 16384,
+  "profiles": [
+    {
+      "mode": 0,
+      "steps": 380,
+      "music_calls": 0,
+      "initialization_steps": 0,
+      "bank4_reads": 0,
+      "bank4_writes": 0,
+      "paging_outs": [
+        16,
+        20
+      ]
+    },
+    {
+      "mode": 129,
+      "steps": 650,
+      "music_calls": 1,
+      "initialization_steps": 566,
+      "bank4_reads": 0,
+      "bank4_writes": 0,
+      "paging_outs": [
+        16,
+        19,
+        20
+      ]
+    }
+  ],
+  "original_page": 20,
+  "hardware_return_PC": 20480,
+  "hardware_stack_word_at": 32766,
+  "supplied_input_bits": 0,
+  "pointer_owner": 0,
+  "pointer_update_blocked": false,
+  "hardware_PUSH_PC_supplied": true,
+  "hardware_IM2_entry_or_IRQ_timing_executed": false,
+  "later_music_ticks_checked": false,
+  "music_sequence": null,
+  "arbitrary_owner_callbacks_or_all_input_states_checked": false,
+  "whole_D3D_frame_executed": false,
+  "global_resource_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

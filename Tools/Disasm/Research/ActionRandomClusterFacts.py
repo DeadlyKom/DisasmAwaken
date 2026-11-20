@@ -12,8 +12,31 @@ for index,entry,pointer in STREAMS:
     if index<3:continue
     CONTRACTS['Action',entry]=tuple([text.replace('Stream0','Stream'+str(index)).replace('потока 0','потока '+str(index))
         for text in section] for section in CONTRACTS['Action',0xEB72])
+# Периоды относятся к дисковым начальным состояниям, не ко всему 24-битному пространству.
+ORIGINAL_SEED_ORBITS={
+    0:(15089,1752),
+    1:(16944,6433),
+    2:(59824,6433),
+    3:(20052,6433),
+    4:(9057,6433),
+    5:(7422,6433),
+    6:(26340,1752),
+    7:(48162,6433),
+    8:(50739,6433),
+    9:(66332,6433),
+    10:(13091,1752),
+    11:(48630,6433),
+    12:(12223,1752),
+    13:(71272,6433),
+    14:(32700,1752),
+}
 for index,entry,_ in STREAMS:
-    CONTRACTS['Action',entry][3][-1]=DIRECT_USE_NOTES[index]+', полный граф, распределение и период результата не доказаны'
+    CONTRACTS['Action',entry][3][-1]=DIRECT_USE_NOTES[index]+', полный граф игровых выборок не доказан'
+    transient,period=ORIGINAL_SEED_ORBITS[index]
+    CONTRACTS['Action',entry][3].append('исходное состояние Stream'+str(index)+' даёт '+str(transient)+' шагов до цикла длиной '+str(period)+', младшие байты цикла неравномерны, все 24-битные состояния не исполнялись Z80')
+# Граф относится к числовой рекурсии, цикл дополнительно проверен реальными командами.
+CONTRACTS['Action',0xEC08][3][-1]='все 24-битные состояния не исполнялись Z80, полный граф игровых применений, точные T, IRQ и нативное использование не доказаны'
+CONTRACTS['Action',0xEC08][3].append('числовой граф всех 16777216 состояний имеет 12 циклов, все 26928 переходов этих циклов сверены исходным Z80-ядром')
 COMMENTS={}
 for index,entry,pointer in STREAMS:
     if index<3:continue

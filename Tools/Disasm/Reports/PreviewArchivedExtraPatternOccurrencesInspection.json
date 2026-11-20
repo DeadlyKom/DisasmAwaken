@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "current_mask_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+  "patterns": [
+    {
+      "offset": 10,
+      "hex": "90730040a850"
+    },
+    {
+      "offset": 26,
+      "hex": "14770040b064"
+    },
+    {
+      "offset": 42,
+      "hex": "987a0040b464"
+    },
+    {
+      "offset": 58,
+      "hex": "ea7300c0a89c"
+    },
+    {
+      "offset": 74,
+      "hex": "ac7500c0ac9c"
+    },
+    {
+      "offset": 90,
+      "hex": "6e7700c0b49c"
+    },
+    {
+      "offset": 106,
+      "hex": "d67800c0a89c"
+    },
+    {
+      "offset": 122,
+      "hex": "e47900c0ac9c"
+    },
+    {
+      "offset": 138,
+      "hex": "a67b00c0b49c"
+    },
+    {
+      "offset": 154,
+      "hex": "237a0040bcc4"
+    },
+    {
+      "offset": 170,
+      "hex": "8b720040b83c"
+    },
+    {
+      "offset": 186,
+      "hex": "187f0040bcc4"
+    },
+    {
+      "offset": 202,
+      "hex": "117a0040b8c4"
+    }
+  ],
+  "raw_TRD_scans": [
+    {
+      "member": "awk1.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 26,
+      "whole_mask_copies": 2
+    },
+    {
+      "member": "awk2.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 0,
+      "whole_mask_copies": 0
+    },
+    {
+      "member": "awk3.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 0,
+      "whole_mask_copies": 0
+    },
+    {
+      "member": "awk4.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 0,
+      "whole_mask_copies": 0
+    },
+    {
+      "member": "awk5.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 13,
+      "whole_mask_copies": 1
+    },
+    {
+      "member": "awk6.trd",
+      "bytes_scanned": 655360,
+      "pattern_hits": 26,
+      "whole_mask_copies": 2
+    }
+  ],
+  "whole_mask_copies": [
+    {
+      "member": "awk1.trd",
+      "disk_offset": 74752,
+      "owners": [
+        {
+          "slot": 9,
+          "name": "D9000   ",
+          "type": "d",
+          "deleted": false,
+          "file_offset": 0
+        }
+      ]
+    },
+    {
+      "member": "awk1.trd",
+      "disk_offset": 518400,
+      "owners": [
+        {
+          "slot": 56,
+          "name": "DATAS   ",
+          "type": "C",
+          "deleted": false,
+          "file_offset": 0
+        }
+      ]
+    },
+    {
+      "member": "awk5.trd",
+      "disk_offset": 503296,
+      "owners": [
+        {
+          "slot": 68,
+          "name": "SP      ",
+          "type": "C",
+          "deleted": false,
+          "file_offset": 11264
+        }
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "disk_offset": 89856,
+      "owners": [
+        {
+          "slot": 20,
+          "name": "D9000   ",
+          "type": "d",
+          "deleted": false,
+          "file_offset": 0
+        }
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "disk_offset": 502272,
+      "owners": [
+        {
+          "slot": 61,
+          "name": "D3D     ",
+          "type": "C",
+          "deleted": false,
+          "file_offset": 0
+        }
+      ]
+    }
+  ],
+  "matches_outside_whole_mask_copies": [],
+  "deleted_catalogue_owners_included": true,
+  "all_192_extra_bytes_searched_as_patterns": false,
+  "six_byte_words_interpreted_as_addresses": false,
+  "extra_byte_original_purpose_proved": false,
+  "current_game_consumer_graph_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

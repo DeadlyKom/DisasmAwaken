@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "method": "full_local_positive_cursor_orbit_with_original_instructions",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_instruction_count": 28,
+  "local_invocations": 65536,
+  "cursor_period": 65536,
+  "selected_address_period": 16384,
+  "distinct_four_byte_windows": 16384,
+  "selections_per_window": 4,
+  "selected_data_bytes": 65536,
+  "examples": [
+    {
+      "invocation": 1,
+      "cursor": 39332,
+      "address": 39092,
+      "key_hex": "00000000"
+    },
+    {
+      "invocation": 2,
+      "cursor": 39333,
+      "address": 39096,
+      "key_hex": "00000000"
+    },
+    {
+      "invocation": 3,
+      "cursor": 39334,
+      "address": 39100,
+      "key_hex": "e8030f01"
+    },
+    {
+      "invocation": 4,
+      "cursor": 39335,
+      "address": 39104,
+      "key_hex": "00000000"
+    },
+    {
+      "invocation": 16383,
+      "cursor": 55714,
+      "address": 39084,
+      "key_hex": "ff00ff80"
+    },
+    {
+      "invocation": 16384,
+      "cursor": 55715,
+      "address": 39088,
+      "key_hex": "394b0600"
+    },
+    {
+      "invocation": 16385,
+      "cursor": 55716,
+      "address": 39092,
+      "key_hex": "00000000"
+    },
+    {
+      "invocation": 65535,
+      "cursor": 39330,
+      "address": 39084,
+      "key_hex": "ff00ff80"
+    },
+    {
+      "invocation": 65536,
+      "cursor": 39331,
+      "address": 39088,
+      "key_hex": "394b0600"
+    }
+  ],
+  "every_local_write_checked": true,
+  "all_four_key_reads_and_key_registers_checked": true,
+  "exact_local_R_checked": true,
+  "persistent_memory_between_local_entries": true,
+  "ROM_probe_byte": 1,
+  "final_cursor_matches_initial": true,
+  "original_ROM_selection_proved": false,
+  "actual_finite_mission_array_bound_checked": false,
+  "local_code_has_no_array_bound": true,
+  "shared_map_tail_executed": false,
+  "whole_game_cursor_orbit_reachable_proved": false,
+  "original_unknown_word_purpose_proved": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,3908 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "0289be54275e1dbd79a2dc530f947b7ba991f32d9c04fb9e45590311d96433a3",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "unresolved_ranges_sha256": "9a9a7498187dc811bb14242bcd2c4ddc5e2aea5a55868cd7517a06be5a1e81e2",
+  "cases": [
+    {
+      "StateCode": 30,
+      "target": 63682,
+      "NOP_steps": 1854,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63682,
+          "length": 351
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 49,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 59,
+      "target": 65060,
+      "NOP_steps": 476,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 80,
+      "target": 65145,
+      "NOP_steps": 391,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65145,
+          "length": 6
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "StateCode": 88,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 91,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 96,
+      "target": 65150,
+      "NOP_steps": 386,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65150,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "StateCode": 105,
+      "target": 64997,
+      "NOP_steps": 539,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64997,
+          "length": 63
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 110,
+      "target": 65011,
+      "NOP_steps": 525,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 65011,
+          "length": 49
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 117,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 118,
+      "target": 65008,
+      "NOP_steps": 528,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 65008,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 120,
+      "target": 64896,
+      "NOP_steps": 640,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64896,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 122,
+      "target": 64768,
+      "NOP_steps": 768,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64768,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 158,
+      "target": 63682,
+      "NOP_steps": 1854,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63682,
+          "length": 351
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 177,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 187,
+      "target": 65060,
+      "NOP_steps": 476,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 208,
+      "target": 65145,
+      "NOP_steps": 391,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65145,
+          "length": 6
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "StateCode": 216,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 219,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 224,
+      "target": 65150,
+      "NOP_steps": 386,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65150,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "StateCode": 233,
+      "target": 64997,
+      "NOP_steps": 539,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64997,
+          "length": 63
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 238,
+      "target": 65011,
+      "NOP_steps": 525,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 65011,
+          "length": 49
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 245,
+      "target": 63683,
+      "NOP_steps": 1853,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+          "first_pc": 64040,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64097,
+          "length": 672
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+          "first_pc": 63683,
+          "length": 350
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+          "first_pc": 64034,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 246,
+      "target": 65008,
+      "NOP_steps": 528,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 65008,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 248,
+      "target": 64896,
+      "NOP_steps": 640,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64896,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "StateCode": 250,
+      "target": 64768,
+      "NOP_steps": 768,
+      "final_PC": 0,
+      "final_SP": 49146,
+      "unresolved_ranges_executed": [
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+          "first_pc": 65407,
+          "length": 95
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+          "first_pc": 65243,
+          "length": 38
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+          "first_pc": 64768,
+          "length": 1
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+          "first_pc": 64991,
+          "length": 69
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+          "first_pc": 65350,
+          "length": 56
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+          "first_pc": 65067,
+          "length": 52
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+          "first_pc": 65300,
+          "length": 43
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+          "first_pc": 64789,
+          "length": 40
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+          "first_pc": 64956,
+          "length": 34
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+          "first_pc": 65183,
+          "length": 31
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+          "first_pc": 64899,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+          "first_pc": 65126,
+          "length": 25
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+          "first_pc": 64868,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+          "first_pc": 65158,
+          "length": 24
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+          "first_pc": 65215,
+          "length": 21
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+          "first_pc": 64846,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+          "first_pc": 64940,
+          "length": 15
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+          "first_pc": 65288,
+          "length": 11
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+          "first_pc": 64836,
+          "length": 9
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+          "first_pc": 64783,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+          "first_pc": 64862,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+          "first_pc": 64893,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+          "first_pc": 64928,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+          "first_pc": 64934,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+          "first_pc": 65061,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+          "first_pc": 65152,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+          "first_pc": 65237,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+          "first_pc": 65282,
+          "length": 5
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+          "first_pc": 65345,
+          "length": 4
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+          "first_pc": 64779,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+          "first_pc": 65120,
+          "length": 3
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+          "first_pc": 64770,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+          "first_pc": 64773,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+          "first_pc": 64776,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+          "first_pc": 64830,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+          "first_pc": 64833,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+          "first_pc": 64925,
+          "length": 2
+        },
+        {
+          "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+          "first_pc": 65124,
+          "length": 1
+        }
+      ]
+    }
+  ],
+  "CPU_cases": 26,
+  "NOP_steps": 27038,
+  "distinct_wrapped_indices": 13,
+  "distinct_target_addresses": 10,
+  "distinct_unresolved_bytes_executed": 1779,
+  "exact_all_banks_and_registers_except_PC_R_T_preserved": true,
+  "memory_writes_and_OUT_absent": true,
+  "R_increment_and_four_T_per_NOP_checked": true,
+  "final_PC_zero_not_executed": true,
+  "StateCode_prepared": true,
+  "IRQ_executed": false,
+  "native_run": false,
+  "assembly_executed": false,
+  "normal_game_origin_of_invalid_states_proved": false,
+  "intended_tail_purpose_or_global_unused_status_proved": false
+}

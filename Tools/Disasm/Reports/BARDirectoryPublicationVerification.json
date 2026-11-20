@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "method": "static_directory_struct_serialization_without_assembly",
+  "slot": 39,
+  "file_range": [
+    3076,
+    3328
+  ],
+  "bytes": 252,
+  "physical_instances": 16,
+  "new_symbols": 128,
+  "all_prior_symbols_preserved": true,
+  "all_physical_source_map_records_preserved": true,
+  "source_map_before_sha256": "cb0af48287831ffdd4b2e7b5d0c43633fafc831b7c64c47a4be04d612f2e5fc7",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "source_sha256": "97116331dae36d14b860247abe9bc4c1bd65c0b3d30d2a2fa7b6783b3d92ea65",
+  "original_suffix_sha256": "7cb03d7318dc2d73f4b0a266714a4dc881e69a8a3473b61854909acca33e8d6a",
+  "control_binary_preserved": true,
+  "source_path": "Source/Resources/39_BAR/CatalogueTail.asm",
+  "control_binary_path": "Source/Resources/39_BAR/SectorTail.bin",
+  "assembly_executed": false,
+  "assembled_image_compared": false,
+  "native_execution": false,
+  "static_source_verification_passed": true,
+  "static_instruction_count": 50957,
+  "static_covered_bytes": 479744,
+  "resource_semantic_limits_rechecked": true,
+  "unclassified_range_references_rechecked": true,
+  "documentation_links_checked": 20784,
+  "documentation_link_errors": 0,
+  "exporter_syntax_checked_without_execution": true
+}

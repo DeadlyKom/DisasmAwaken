@@ -1,5 +1,20 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_by_address": {
+    "0x7b9b": [
+      5
+    ],
+    "0x7c4a": [
+      0,
+      6
+    ]
+  },
+  "initial_R_values": 88,
+  "original_B400_code_preserved": true,
+  "stock_F3DE_list_used": true,
+  "halt_opcode_wait_and_IRQ_excluded": true,
+  "whole_helper_R_not_checked": true,
   "cases": 88,
   "secondary_counts": [
     0,

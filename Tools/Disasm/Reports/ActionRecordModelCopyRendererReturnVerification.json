@@ -1,0 +1,1145 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profiles": [
+    {
+      "record": 41216,
+      "prepared_model": 22,
+      "prepared_first_ten_bytes": "00000000002016000000",
+      "prepared_coordinates": [
+        0,
+        0,
+        8192
+      ],
+      "initial_global_ModelByteOffset": 0,
+      "global_index_and_queue_not_patched": true,
+      "model_index_stores": [
+        {
+          "pc": 57642,
+          "value": 22,
+          "HL": 22,
+          "SP": 41224,
+          "page": 16
+        },
+        {
+          "pc": 58555,
+          "value": 22,
+          "HL": 5633,
+          "SP": 36613,
+          "page": 16
+        }
+      ],
+      "header": {
+        "index": 22,
+        "HL": 619
+      },
+      "stage_events": [
+        {
+          "pc": 57376,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 57785,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 58383,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 58534,
+          "SP": 42818,
+          "page": 16
+        },
+        {
+          "pc": 54729,
+          "SP": 24570,
+          "page": 16
+        },
+        {
+          "pc": 43746,
+          "SP": 24568,
+          "page": 16
+        },
+        {
+          "pc": 54736,
+          "SP": 24570,
+          "page": 16
+        }
+      ],
+      "CPU_instructions": 15190,
+      "copy_source": 51987,
+      "copy_bytes": 63,
+      "copy_end_exclusive": 40795,
+      "copy_input": {
+        "L": 22,
+        "SP": 24568,
+        "return_word": 54736
+      },
+      "actual_return_PC": 54736,
+      "actual_return_SP": 24570,
+      "copy_store_sequence_compared": true,
+      "all_banks_outside_copy_and_temporary_stack_unchanged": true,
+      "writes_from_candidate_list_start": [],
+      "changed_bytes_from_candidate_list_start": [],
+      "restored_HeaderWord0": 5633,
+      "continuation_D5D0_not_executed": false,
+      "renderer_continuation": {
+        "entry": 54736,
+        "stage_hits": [
+          {
+            "pc": 57075,
+            "name": "ClassifyProjectedVertices",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56611,
+            "name": "RenderInsideRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 58623,
+            "name": "SelectRenderQueueNode",
+            "SP": 24574
+          }
+        ],
+        "instructions": 8522,
+        "stop_reason": "renderer_return",
+        "stop_PC": 16383,
+        "stop_SP": 24576,
+        "stop_HL": 36608,
+        "page": 16,
+        "queue_before": "010000011600000000000000c01f",
+        "queue_after": "010000011600000000000000c01f",
+        "first_queue_writes": [],
+        "queue_selection": null,
+        "no_additional_input_preparation": true,
+        "first_ten_record_bytes_preserved": true,
+        "candidate_list_before": "fffffffffffffffffffffe",
+        "candidate_list_after": "fffffffffffffffffffffe",
+        "next_game_frame_not_executed": true
+      }
+    },
+    {
+      "record": 41216,
+      "prepared_model": 23,
+      "prepared_first_ten_bytes": "00000000002017000000",
+      "prepared_coordinates": [
+        0,
+        0,
+        8192
+      ],
+      "initial_global_ModelByteOffset": 0,
+      "global_index_and_queue_not_patched": true,
+      "model_index_stores": [
+        {
+          "pc": 57642,
+          "value": 23,
+          "HL": 23,
+          "SP": 41224,
+          "page": 16
+        },
+        {
+          "pc": 58555,
+          "value": 23,
+          "HL": 5889,
+          "SP": 36613,
+          "page": 16
+        }
+      ],
+      "header": {
+        "index": 23,
+        "HL": 1095
+      },
+      "stage_events": [
+        {
+          "pc": 57376,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 57785,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 58383,
+          "SP": 24574,
+          "page": 16
+        },
+        {
+          "pc": 58534,
+          "SP": 42818,
+          "page": 16
+        },
+        {
+          "pc": 54729,
+          "SP": 24570,
+          "page": 16
+        },
+        {
+          "pc": 43746,
+          "SP": 24568,
+          "page": 16
+        },
+        {
+          "pc": 54736,
+          "SP": 24570,
+          "page": 16
+        }
+      ],
+      "CPU_instructions": 15657,
+      "copy_source": 32203,
+      "copy_bytes": 325,
+      "copy_end_exclusive": 41057,
+      "copy_input": {
+        "L": 23,
+        "SP": 24568,
+        "return_word": 54736
+      },
+      "actual_return_PC": 54736,
+      "actual_return_SP": 24570,
+      "copy_store_sequence_compared": true,
+      "all_banks_outside_copy_and_temporary_stack_unchanged": true,
+      "writes_from_candidate_list_start": [
+        {
+          "address": 40988,
+          "value": 110
+        },
+        {
+          "address": 40989,
+          "value": 4
+        },
+        {
+          "address": 40990,
+          "value": 253
+        },
+        {
+          "address": 40991,
+          "value": 102
+        },
+        {
+          "address": 40992,
+          "value": 5
+        },
+        {
+          "address": 40993,
+          "value": 253
+        },
+        {
+          "address": 40994,
+          "value": 94
+        },
+        {
+          "address": 40995,
+          "value": 6
+        },
+        {
+          "address": 40996,
+          "value": 253
+        },
+        {
+          "address": 40997,
+          "value": 86
+        },
+        {
+          "address": 40998,
+          "value": 7
+        },
+        {
+          "address": 40999,
+          "value": 237
+        },
+        {
+          "address": 41000,
+          "value": 83
+        },
+        {
+          "address": 41001,
+          "value": 35
+        },
+        {
+          "address": 41002,
+          "value": 127
+        },
+        {
+          "address": 41003,
+          "value": 34
+        },
+        {
+          "address": 41004,
+          "value": 38
+        },
+        {
+          "address": 41005,
+          "value": 127
+        },
+        {
+          "address": 41006,
+          "value": 253
+        },
+        {
+          "address": 41007,
+          "value": 110
+        },
+        {
+          "address": 41008,
+          "value": 8
+        },
+        {
+          "address": 41009,
+          "value": 253
+        },
+        {
+          "address": 41010,
+          "value": 102
+        },
+        {
+          "address": 41011,
+          "value": 9
+        },
+        {
+          "address": 41012,
+          "value": 253
+        },
+        {
+          "address": 41013,
+          "value": 94
+        },
+        {
+          "address": 41014,
+          "value": 10
+        },
+        {
+          "address": 41015,
+          "value": 253
+        },
+        {
+          "address": 41016,
+          "value": 86
+        },
+        {
+          "address": 41017,
+          "value": 11
+        },
+        {
+          "address": 41018,
+          "value": 237
+        },
+        {
+          "address": 41019,
+          "value": 83
+        },
+        {
+          "address": 41020,
+          "value": 55
+        },
+        {
+          "address": 41021,
+          "value": 127
+        },
+        {
+          "address": 41022,
+          "value": 34
+        },
+        {
+          "address": 41023,
+          "value": 58
+        },
+        {
+          "address": 41024,
+          "value": 127
+        },
+        {
+          "address": 41025,
+          "value": 205
+        },
+        {
+          "address": 41026,
+          "value": 14
+        },
+        {
+          "address": 41027,
+          "value": 127
+        },
+        {
+          "address": 41028,
+          "value": 197
+        },
+        {
+          "address": 41029,
+          "value": 213
+        },
+        {
+          "address": 41030,
+          "value": 221
+        },
+        {
+          "address": 41031,
+          "value": 94
+        },
+        {
+          "address": 41032,
+          "value": 0
+        },
+        {
+          "address": 41033,
+          "value": 221
+        },
+        {
+          "address": 41034,
+          "value": 86
+        },
+        {
+          "address": 41035,
+          "value": 1
+        },
+        {
+          "address": 41036,
+          "value": 221
+        },
+        {
+          "address": 41037,
+          "value": 78
+        },
+        {
+          "address": 41038,
+          "value": 2
+        },
+        {
+          "address": 41039,
+          "value": 221
+        },
+        {
+          "address": 41040,
+          "value": 70
+        },
+        {
+          "address": 41041,
+          "value": 3
+        },
+        {
+          "address": 41042,
+          "value": 217
+        },
+        {
+          "address": 41043,
+          "value": 225
+        },
+        {
+          "address": 41044,
+          "value": 209
+        },
+        {
+          "address": 41045,
+          "value": 221
+        },
+        {
+          "address": 41046,
+          "value": 78
+        },
+        {
+          "address": 41047,
+          "value": 4
+        },
+        {
+          "address": 41048,
+          "value": 221
+        },
+        {
+          "address": 41049,
+          "value": 70
+        },
+        {
+          "address": 41050,
+          "value": 5
+        },
+        {
+          "address": 41051,
+          "value": 217
+        },
+        {
+          "address": 41052,
+          "value": 195
+        },
+        {
+          "address": 41053,
+          "value": 101
+        },
+        {
+          "address": 41054,
+          "value": 98
+        },
+        {
+          "address": 41055,
+          "value": 17
+        },
+        {
+          "address": 41056,
+          "value": 0
+        }
+      ],
+      "changed_bytes_from_candidate_list_start": [
+        {
+          "address": 40988,
+          "old": 255,
+          "new": 110
+        },
+        {
+          "address": 40989,
+          "old": 255,
+          "new": 4
+        },
+        {
+          "address": 40990,
+          "old": 255,
+          "new": 253
+        },
+        {
+          "address": 40991,
+          "old": 255,
+          "new": 102
+        },
+        {
+          "address": 40992,
+          "old": 255,
+          "new": 5
+        },
+        {
+          "address": 40993,
+          "old": 255,
+          "new": 253
+        },
+        {
+          "address": 40994,
+          "old": 255,
+          "new": 94
+        },
+        {
+          "address": 40995,
+          "old": 255,
+          "new": 6
+        },
+        {
+          "address": 40996,
+          "old": 255,
+          "new": 253
+        },
+        {
+          "address": 40997,
+          "old": 255,
+          "new": 86
+        },
+        {
+          "address": 40998,
+          "old": 254,
+          "new": 7
+        },
+        {
+          "address": 40999,
+          "old": 0,
+          "new": 237
+        },
+        {
+          "address": 41000,
+          "old": 0,
+          "new": 83
+        },
+        {
+          "address": 41001,
+          "old": 0,
+          "new": 35
+        },
+        {
+          "address": 41002,
+          "old": 0,
+          "new": 127
+        },
+        {
+          "address": 41003,
+          "old": 0,
+          "new": 34
+        },
+        {
+          "address": 41004,
+          "old": 0,
+          "new": 38
+        },
+        {
+          "address": 41005,
+          "old": 0,
+          "new": 127
+        },
+        {
+          "address": 41006,
+          "old": 0,
+          "new": 253
+        },
+        {
+          "address": 41007,
+          "old": 0,
+          "new": 110
+        },
+        {
+          "address": 41008,
+          "old": 0,
+          "new": 8
+        },
+        {
+          "address": 41009,
+          "old": 0,
+          "new": 253
+        },
+        {
+          "address": 41010,
+          "old": 0,
+          "new": 102
+        },
+        {
+          "address": 41011,
+          "old": 0,
+          "new": 9
+        },
+        {
+          "address": 41012,
+          "old": 0,
+          "new": 253
+        },
+        {
+          "address": 41013,
+          "old": 0,
+          "new": 94
+        },
+        {
+          "address": 41014,
+          "old": 0,
+          "new": 10
+        },
+        {
+          "address": 41015,
+          "old": 0,
+          "new": 253
+        },
+        {
+          "address": 41016,
+          "old": 0,
+          "new": 86
+        },
+        {
+          "address": 41017,
+          "old": 0,
+          "new": 11
+        },
+        {
+          "address": 41018,
+          "old": 0,
+          "new": 237
+        },
+        {
+          "address": 41019,
+          "old": 0,
+          "new": 83
+        },
+        {
+          "address": 41020,
+          "old": 0,
+          "new": 55
+        },
+        {
+          "address": 41021,
+          "old": 0,
+          "new": 127
+        },
+        {
+          "address": 41022,
+          "old": 0,
+          "new": 34
+        },
+        {
+          "address": 41023,
+          "old": 0,
+          "new": 58
+        },
+        {
+          "address": 41024,
+          "old": 0,
+          "new": 127
+        },
+        {
+          "address": 41025,
+          "old": 0,
+          "new": 205
+        },
+        {
+          "address": 41026,
+          "old": 0,
+          "new": 14
+        },
+        {
+          "address": 41027,
+          "old": 0,
+          "new": 127
+        },
+        {
+          "address": 41028,
+          "old": 0,
+          "new": 197
+        },
+        {
+          "address": 41029,
+          "old": 0,
+          "new": 213
+        },
+        {
+          "address": 41030,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41031,
+          "old": 0,
+          "new": 94
+        },
+        {
+          "address": 41033,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41034,
+          "old": 0,
+          "new": 86
+        },
+        {
+          "address": 41035,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "address": 41036,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41037,
+          "old": 0,
+          "new": 78
+        },
+        {
+          "address": 41038,
+          "old": 0,
+          "new": 2
+        },
+        {
+          "address": 41039,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41040,
+          "old": 0,
+          "new": 70
+        },
+        {
+          "address": 41041,
+          "old": 0,
+          "new": 3
+        },
+        {
+          "address": 41042,
+          "old": 0,
+          "new": 217
+        },
+        {
+          "address": 41043,
+          "old": 0,
+          "new": 225
+        },
+        {
+          "address": 41044,
+          "old": 0,
+          "new": 209
+        },
+        {
+          "address": 41045,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41046,
+          "old": 0,
+          "new": 78
+        },
+        {
+          "address": 41047,
+          "old": 0,
+          "new": 4
+        },
+        {
+          "address": 41048,
+          "old": 0,
+          "new": 221
+        },
+        {
+          "address": 41049,
+          "old": 0,
+          "new": 70
+        },
+        {
+          "address": 41050,
+          "old": 0,
+          "new": 5
+        },
+        {
+          "address": 41051,
+          "old": 0,
+          "new": 217
+        },
+        {
+          "address": 41052,
+          "old": 0,
+          "new": 195
+        },
+        {
+          "address": 41053,
+          "old": 0,
+          "new": 101
+        },
+        {
+          "address": 41054,
+          "old": 0,
+          "new": 98
+        },
+        {
+          "address": 41055,
+          "old": 0,
+          "new": 17
+        }
+      ],
+      "restored_HeaderWord0": 5889,
+      "continuation_D5D0_not_executed": false,
+      "renderer_continuation": {
+        "entry": 54736,
+        "stage_hits": [
+          {
+            "pc": 57075,
+            "name": "ClassifyProjectedVertices",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 56253,
+            "name": "RenderClippedRecords",
+            "SP": 24570
+          },
+          {
+            "pc": 58623,
+            "name": "SelectRenderQueueNode",
+            "SP": 24574
+          }
+        ],
+        "instructions": 77640,
+        "stop_reason": "corrupted_next_node_selected",
+        "stop_PC": 58545,
+        "stop_SP": 24574,
+        "stop_HL": 36652,
+        "page": 16,
+        "queue_before": "010000011700000000000000c01f",
+        "queue_after": "2c8e0036002c00000086003a001f",
+        "first_queue_writes": [
+          {
+            "pc": 55722,
+            "address": 36609,
+            "old": 0,
+            "value": 57,
+            "SP": 36609,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36610,
+            "old": 0,
+            "value": 0,
+            "SP": 36609,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36608,
+            "old": 1,
+            "value": 0,
+            "SP": 36607,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36614,
+            "old": 0,
+            "value": 58,
+            "SP": 36614,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36615,
+            "old": 0,
+            "value": 0,
+            "SP": 36614,
+            "page": 16
+          },
+          {
+            "pc": 56224,
+            "address": 36612,
+            "old": 23,
+            "value": 121,
+            "SP": 36612,
+            "page": 16
+          },
+          {
+            "pc": 56224,
+            "address": 36613,
+            "old": 0,
+            "value": 0,
+            "SP": 36612,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36619,
+            "old": 0,
+            "value": 58,
+            "SP": 36619,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36620,
+            "old": 192,
+            "value": 0,
+            "SP": 36619,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36617,
+            "old": 0,
+            "value": 134,
+            "SP": 36617,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36618,
+            "old": 0,
+            "value": 0,
+            "SP": 36617,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36608,
+            "old": 0,
+            "value": 44,
+            "SP": 36608,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36609,
+            "old": 57,
+            "value": 0,
+            "SP": 36608,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36613,
+            "old": 0,
+            "value": 44,
+            "SP": 36613,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36614,
+            "old": 58,
+            "value": 0,
+            "SP": 36613,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36611,
+            "old": 1,
+            "value": 133,
+            "SP": 36611,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36612,
+            "old": 121,
+            "value": 0,
+            "SP": 36611,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36611,
+            "old": 133,
+            "value": 54,
+            "SP": 36611,
+            "page": 16
+          },
+          {
+            "pc": 55722,
+            "address": 36612,
+            "old": 0,
+            "value": 0,
+            "SP": 36611,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36609,
+            "old": 0,
+            "value": 142,
+            "SP": 36609,
+            "page": 16
+          },
+          {
+            "pc": 56215,
+            "address": 36610,
+            "old": 0,
+            "value": 0,
+            "SP": 36609,
+            "page": 16
+          }
+        ],
+        "queue_selection": {
+          "pc": 58623,
+          "A": 44,
+          "HL": 36608,
+          "SP": 24574
+        },
+        "no_additional_input_preparation": true,
+        "first_ten_record_bytes_preserved": true,
+        "candidate_list_before": "6e04fd6605fd5e06fd5607",
+        "candidate_list_after": "6e04fd6605fd5e06fd5607",
+        "next_game_frame_not_executed": true
+      }
+    }
+  ],
+  "conclusions": [
+    "Подготовленная запись с ModelOffset=17 проходит реальные подготовку кадра, очередь и CALL копировщика",
+    "Допустимый показатель заголовка не предотвращает копию за начало списка кандидатов"
+  ],
+  "limitations": [
+    "Запись и её координаты заданы проверкой, штатный писатель нечётного ModelOffset не установлен",
+    "Подготовка снимка использует подмену TR-DOS, IRQ не исполняются",
+    "Продолжение ограничено возвратом рендерера либо повторным выбором повреждённого узла, следующий игровой кадр не исполняется",
+    "Не доказаны все источники индекса, все геометрии, сборка или нативная игра"
+  ]
+}

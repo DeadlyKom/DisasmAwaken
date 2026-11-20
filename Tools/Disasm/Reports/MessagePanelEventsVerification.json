@@ -4,7 +4,7 @@
   "removed_cases": 383,
   "redrawn_cases": 16,
   "bit7_early_cases": 520,
-  "hover_cases": 1024,
+  "hover_cases": 262144,
   "explicit_halt_wakeups": 16,
   "visited_event_instructions": [
     28101,
@@ -23,8 +23,37 @@
   "real_repaint_and_list_helpers": true,
   "geometry_action_disabled_in_fixture": true,
   "active_callback_disabled_in_fixture": true,
+  "fixture_list_uses_F3DE": true,
+  "glyph_code_preserved_when_list_installed": true,
+  "original_interface_terminator_80_preserved": true,
+  "list_boundary_cpu_writes_forbidden": true,
   "independent_full_bitmap_oracle": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_65536_AF_per_hover_entry": true,
+  "all_initial_R_per_hover_entry": true,
+  "all_hover_registers_except_T_checked": true,
+  "hover_original_instruction_bytes_checked": true,
+  "hover_proxy_M1": 2,
+  "hover_direct_RET_M1": 1,
+  "hover_varied_I_IM_IFF_preserved": true,
+  "hover_AF_by_R_full_cartesian_product_checked": false,
+  "action_own_physical_and_runtime_instruction_bytes_checked": true,
+  "action_own_R_increment_checked": true,
+  "action_own_M1": {
+    "6DC5": [
+      2,
+      5,
+      6,
+      7
+    ],
+    "6E82": [
+      2,
+      3
+    ]
+  },
+  "action_own_runtime_instructions_checked": 3501,
+  "action_full_helper_chain_R_proved": false,
+  "HALT_is_skipped_in_action_model": true
 }

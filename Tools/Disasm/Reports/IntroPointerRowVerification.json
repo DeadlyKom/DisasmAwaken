@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "profiles": 65536,
+  "all_initial_AF_combinations": true,
+  "all_initial_R_values": true,
+  "exact_CPU_write_order_address_and_value_checked": true,
+  "all_physical_RAM_compared_after_series": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "M1_per_call": 10,
+  "CPU_stack_writes": 0,
+  "source_pointer_rows_read": false,
+  "generated_transfer_executed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

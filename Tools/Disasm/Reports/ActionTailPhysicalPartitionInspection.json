@@ -1,0 +1,881 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
+  "groups": {
+    "unresolved_zero_gaps": {
+      "ranges": 41,
+      "bytes": 1871
+    },
+    "conditional_ROM_cells": {
+      "ranges": 41,
+      "bytes": 41
+    },
+    "polygon_scratch": {
+      "ranges": 1,
+      "bytes": 2
+    },
+    "final_tail": {
+      "ranges": 1,
+      "bytes": 32
+    }
+  },
+  "parts": [
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9866_9A21.bin",
+      "file_offset": 39014,
+      "length": 443,
+      "CPU_start": 63590,
+      "CPU_end_exclusive": 64033,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "2ba380ec3ae7aff244ac225a0328c408f1e7e7ccb4b27a474a48f95740d9e178"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFA21.bin",
+      "file_offset": 39457,
+      "length": 1,
+      "CPU_start": 64033,
+      "CPU_end_exclusive": 64034,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A22_9A27.bin",
+      "file_offset": 39458,
+      "length": 5,
+      "CPU_start": 64034,
+      "CPU_end_exclusive": 64039,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFA27.bin",
+      "file_offset": 39463,
+      "length": 1,
+      "CPU_start": 64039,
+      "CPU_end_exclusive": 64040,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A28_9A60.bin",
+      "file_offset": 39464,
+      "length": 56,
+      "CPU_start": 64040,
+      "CPU_end_exclusive": 64096,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "d4817aa5497628e7c77e6b606107042bbba3130888c5f47a375e6179be789fbb"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFA60.bin",
+      "file_offset": 39520,
+      "length": 1,
+      "CPU_start": 64096,
+      "CPU_end_exclusive": 64097,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+      "file_offset": 39521,
+      "length": 672,
+      "CPU_start": 64097,
+      "CPU_end_exclusive": 64769,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "f792b7f860bb94e55760c0daa727d58d13ba96276a2b52f29a645c8e08e73ec1"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD01.bin",
+      "file_offset": 40193,
+      "length": 1,
+      "CPU_start": 64769,
+      "CPU_end_exclusive": 64770,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D02_9D04.bin",
+      "file_offset": 40194,
+      "length": 2,
+      "CPU_start": 64770,
+      "CPU_end_exclusive": 64772,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD04.bin",
+      "file_offset": 40196,
+      "length": 1,
+      "CPU_start": 64772,
+      "CPU_end_exclusive": 64773,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D05_9D07.bin",
+      "file_offset": 40197,
+      "length": 2,
+      "CPU_start": 64773,
+      "CPU_end_exclusive": 64775,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD07.bin",
+      "file_offset": 40199,
+      "length": 1,
+      "CPU_start": 64775,
+      "CPU_end_exclusive": 64776,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D08_9D0A.bin",
+      "file_offset": 40200,
+      "length": 2,
+      "CPU_start": 64776,
+      "CPU_end_exclusive": 64778,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD0A.bin",
+      "file_offset": 40202,
+      "length": 1,
+      "CPU_start": 64778,
+      "CPU_end_exclusive": 64779,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0B_9D0E.bin",
+      "file_offset": 40203,
+      "length": 3,
+      "CPU_start": 64779,
+      "CPU_end_exclusive": 64782,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD0E.bin",
+      "file_offset": 40206,
+      "length": 1,
+      "CPU_start": 64782,
+      "CPU_end_exclusive": 64783,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D0F_9D14.bin",
+      "file_offset": 40207,
+      "length": 5,
+      "CPU_start": 64783,
+      "CPU_end_exclusive": 64788,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD14.bin",
+      "file_offset": 40212,
+      "length": 1,
+      "CPU_start": 64788,
+      "CPU_end_exclusive": 64789,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D15_9D3D.bin",
+      "file_offset": 40213,
+      "length": 40,
+      "CPU_start": 64789,
+      "CPU_end_exclusive": 64829,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD3D.bin",
+      "file_offset": 40253,
+      "length": 1,
+      "CPU_start": 64829,
+      "CPU_end_exclusive": 64830,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D3E_9D40.bin",
+      "file_offset": 40254,
+      "length": 2,
+      "CPU_start": 64830,
+      "CPU_end_exclusive": 64832,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD40.bin",
+      "file_offset": 40256,
+      "length": 1,
+      "CPU_start": 64832,
+      "CPU_end_exclusive": 64833,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D41_9D43.bin",
+      "file_offset": 40257,
+      "length": 2,
+      "CPU_start": 64833,
+      "CPU_end_exclusive": 64835,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD43.bin",
+      "file_offset": 40259,
+      "length": 1,
+      "CPU_start": 64835,
+      "CPU_end_exclusive": 64836,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D44_9D4D.bin",
+      "file_offset": 40260,
+      "length": 9,
+      "CPU_start": 64836,
+      "CPU_end_exclusive": 64845,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "3e7077fd2f66d689e0cee6a7cf5b37bf2dca7c979af356d0a31cbc5c85605c7d"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD4D.bin",
+      "file_offset": 40269,
+      "length": 1,
+      "CPU_start": 64845,
+      "CPU_end_exclusive": 64846,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D4E_9D5D.bin",
+      "file_offset": 40270,
+      "length": 15,
+      "CPU_start": 64846,
+      "CPU_end_exclusive": 64861,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "5322fecfc92a5e3248a297a3df3eddfb9bd9049504272e4f572b87fa36d4b3bd"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD5D.bin",
+      "file_offset": 40285,
+      "length": 1,
+      "CPU_start": 64861,
+      "CPU_end_exclusive": 64862,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D5E_9D63.bin",
+      "file_offset": 40286,
+      "length": 5,
+      "CPU_start": 64862,
+      "CPU_end_exclusive": 64867,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD63.bin",
+      "file_offset": 40291,
+      "length": 1,
+      "CPU_start": 64867,
+      "CPU_end_exclusive": 64868,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D64_9D7C.bin",
+      "file_offset": 40292,
+      "length": 24,
+      "CPU_start": 64868,
+      "CPU_end_exclusive": 64892,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD7C.bin",
+      "file_offset": 40316,
+      "length": 1,
+      "CPU_start": 64892,
+      "CPU_end_exclusive": 64893,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D7D_9D82.bin",
+      "file_offset": 40317,
+      "length": 5,
+      "CPU_start": 64893,
+      "CPU_end_exclusive": 64898,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD82.bin",
+      "file_offset": 40322,
+      "length": 1,
+      "CPU_start": 64898,
+      "CPU_end_exclusive": 64899,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D83_9D9C.bin",
+      "file_offset": 40323,
+      "length": 25,
+      "CPU_start": 64899,
+      "CPU_end_exclusive": 64924,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "61126de1b795b976f3ac878f48e88fa77a87d7308ba57c7642b9e1068403a496"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD9C.bin",
+      "file_offset": 40348,
+      "length": 1,
+      "CPU_start": 64924,
+      "CPU_end_exclusive": 64925,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9D9D_9D9F.bin",
+      "file_offset": 40349,
+      "length": 2,
+      "CPU_start": 64925,
+      "CPU_end_exclusive": 64927,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFD9F.bin",
+      "file_offset": 40351,
+      "length": 1,
+      "CPU_start": 64927,
+      "CPU_end_exclusive": 64928,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA0_9DA5.bin",
+      "file_offset": 40352,
+      "length": 5,
+      "CPU_start": 64928,
+      "CPU_end_exclusive": 64933,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFDA5.bin",
+      "file_offset": 40357,
+      "length": 1,
+      "CPU_start": 64933,
+      "CPU_end_exclusive": 64934,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DA6_9DAB.bin",
+      "file_offset": 40358,
+      "length": 5,
+      "CPU_start": 64934,
+      "CPU_end_exclusive": 64939,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFDAB.bin",
+      "file_offset": 40363,
+      "length": 1,
+      "CPU_start": 64939,
+      "CPU_end_exclusive": 64940,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DAC_9DBB.bin",
+      "file_offset": 40364,
+      "length": 15,
+      "CPU_start": 64940,
+      "CPU_end_exclusive": 64955,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "5322fecfc92a5e3248a297a3df3eddfb9bd9049504272e4f572b87fa36d4b3bd"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFDBB.bin",
+      "file_offset": 40379,
+      "length": 1,
+      "CPU_start": 64955,
+      "CPU_end_exclusive": 64956,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DBC_9DDE.bin",
+      "file_offset": 40380,
+      "length": 34,
+      "CPU_start": 64956,
+      "CPU_end_exclusive": 64990,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "eb142b0cae0baa72a767ebc0823d1be94e14c5bfc52d8e417fc4302fceb6240c"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFDDE.bin",
+      "file_offset": 40414,
+      "length": 1,
+      "CPU_start": 64990,
+      "CPU_end_exclusive": 64991,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9DDF_9E24.bin",
+      "file_offset": 40415,
+      "length": 69,
+      "CPU_start": 64991,
+      "CPU_end_exclusive": 65060,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "cd05c2283f62b7c74911008df6a66101d51ed5cb23e6b4b5c84af4bc60db0f3a"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE24.bin",
+      "file_offset": 40484,
+      "length": 1,
+      "CPU_start": 65060,
+      "CPU_end_exclusive": 65061,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E25_9E2A.bin",
+      "file_offset": 40485,
+      "length": 5,
+      "CPU_start": 65061,
+      "CPU_end_exclusive": 65066,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE2A.bin",
+      "file_offset": 40490,
+      "length": 1,
+      "CPU_start": 65066,
+      "CPU_end_exclusive": 65067,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E2B_9E5F.bin",
+      "file_offset": 40491,
+      "length": 52,
+      "CPU_start": 65067,
+      "CPU_end_exclusive": 65119,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "7955cb2de90dd9efc6df9fdbf5f5d10c114f4135a9a6b52db1003be749e32f7a"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE5F.bin",
+      "file_offset": 40543,
+      "length": 1,
+      "CPU_start": 65119,
+      "CPU_end_exclusive": 65120,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E60_9E63.bin",
+      "file_offset": 40544,
+      "length": 3,
+      "CPU_start": 65120,
+      "CPU_end_exclusive": 65123,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE63.bin",
+      "file_offset": 40547,
+      "length": 1,
+      "CPU_start": 65123,
+      "CPU_end_exclusive": 65124,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E64_9E65.bin",
+      "file_offset": 40548,
+      "length": 1,
+      "CPU_start": 65124,
+      "CPU_end_exclusive": 65125,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE65.bin",
+      "file_offset": 40549,
+      "length": 1,
+      "CPU_start": 65125,
+      "CPU_end_exclusive": 65126,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E66_9E7F.bin",
+      "file_offset": 40550,
+      "length": 25,
+      "CPU_start": 65126,
+      "CPU_end_exclusive": 65151,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "61126de1b795b976f3ac878f48e88fa77a87d7308ba57c7642b9e1068403a496"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE7F.bin",
+      "file_offset": 40575,
+      "length": 1,
+      "CPU_start": 65151,
+      "CPU_end_exclusive": 65152,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E80_9E85.bin",
+      "file_offset": 40576,
+      "length": 5,
+      "CPU_start": 65152,
+      "CPU_end_exclusive": 65157,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE85.bin",
+      "file_offset": 40581,
+      "length": 1,
+      "CPU_start": 65157,
+      "CPU_end_exclusive": 65158,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E86_9E9E.bin",
+      "file_offset": 40582,
+      "length": 24,
+      "CPU_start": 65158,
+      "CPU_end_exclusive": 65182,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFE9E.bin",
+      "file_offset": 40606,
+      "length": 1,
+      "CPU_start": 65182,
+      "CPU_end_exclusive": 65183,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9E9F_9EBE.bin",
+      "file_offset": 40607,
+      "length": 31,
+      "CPU_start": 65183,
+      "CPU_end_exclusive": 65214,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "fd08be957bda07dc529ad8100df732f9ce12ae3e42bcda6acabe12c02dfd6989"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFEBE.bin",
+      "file_offset": 40638,
+      "length": 1,
+      "CPU_start": 65214,
+      "CPU_end_exclusive": 65215,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EBF_9ED4.bin",
+      "file_offset": 40639,
+      "length": 21,
+      "CPU_start": 65215,
+      "CPU_end_exclusive": 65236,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "c90232586b801f9558a76f2f963eccd831d9fe6775e4c8f1446b2331aa2132f2"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFED4.bin",
+      "file_offset": 40660,
+      "length": 1,
+      "CPU_start": 65236,
+      "CPU_end_exclusive": 65237,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9ED5_9EDA.bin",
+      "file_offset": 40661,
+      "length": 5,
+      "CPU_start": 65237,
+      "CPU_end_exclusive": 65242,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFEDA.bin",
+      "file_offset": 40666,
+      "length": 1,
+      "CPU_start": 65242,
+      "CPU_end_exclusive": 65243,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9EDB_9F01.bin",
+      "file_offset": 40667,
+      "length": 38,
+      "CPU_start": 65243,
+      "CPU_end_exclusive": 65281,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "762b023699a0e48aa95763f0cf7c0467f1d6e9880308c78ebbc1c423de7072d3"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF01.bin",
+      "file_offset": 40705,
+      "length": 1,
+      "CPU_start": 65281,
+      "CPU_end_exclusive": 65282,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F02_9F07.bin",
+      "file_offset": 40706,
+      "length": 5,
+      "CPU_start": 65282,
+      "CPU_end_exclusive": 65287,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF07.bin",
+      "file_offset": 40711,
+      "length": 1,
+      "CPU_start": 65287,
+      "CPU_end_exclusive": 65288,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F08_9F13.bin",
+      "file_offset": 40712,
+      "length": 11,
+      "CPU_start": 65288,
+      "CPU_end_exclusive": 65299,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "71b6c1d53832f789a7f2435a7c629245fa3761ad8487775ebf4957330213a706"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF13.bin",
+      "file_offset": 40723,
+      "length": 1,
+      "CPU_start": 65299,
+      "CPU_end_exclusive": 65300,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F14_9F3F.bin",
+      "file_offset": 40724,
+      "length": 43,
+      "CPU_start": 65300,
+      "CPU_end_exclusive": 65343,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "859732b97382a08583d6a67f5842486505e50bee754bd9b57ac3abf81b9714f2"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF3F.bin",
+      "file_offset": 40767,
+      "length": 1,
+      "CPU_start": 65343,
+      "CPU_end_exclusive": 65344,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF40.bin",
+      "file_offset": 40768,
+      "length": 1,
+      "CPU_start": 65344,
+      "CPU_end_exclusive": 65345,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F41_9F45.bin",
+      "file_offset": 40769,
+      "length": 4,
+      "CPU_start": 65345,
+      "CPU_end_exclusive": 65349,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF45.bin",
+      "file_offset": 40773,
+      "length": 1,
+      "CPU_start": 65349,
+      "CPU_end_exclusive": 65350,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F46_9F7E.bin",
+      "file_offset": 40774,
+      "length": 56,
+      "CPU_start": 65350,
+      "CPU_end_exclusive": 65406,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "d4817aa5497628e7c77e6b606107042bbba3130888c5f47a375e6179be789fbb"
+    },
+    {
+      "path": "Source/Action/Resources/InitialNoiseIrqByteFF7E.bin",
+      "file_offset": 40830,
+      "length": 1,
+      "CPU_start": 65406,
+      "CPU_end_exclusive": 65407,
+      "physical_bank": 0,
+      "group": "conditional_ROM_cells",
+      "source_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+      "file_offset": 40831,
+      "length": 95,
+      "CPU_start": 65407,
+      "CPU_end_exclusive": 65502,
+      "physical_bank": 0,
+      "group": "unresolved_zero_gaps",
+      "source_sha256": "8542681424ecba28d65569c3be0d3962837fdf9d6cb770620108a86cf9e8d75f"
+    },
+    {
+      "path": "Source/Action/Data/PolygonScratch.asm",
+      "file_offset": 40926,
+      "length": 2,
+      "CPU_start": 65502,
+      "CPU_end_exclusive": 65504,
+      "physical_bank": 0,
+      "group": "polygon_scratch",
+      "source_sha256": "91736234aec59f911a67a0340ce14eb89f25ce5f0c50eb49cbe93c3f9a949d89"
+    },
+    {
+      "path": "Source/Action/Data/UnusedFinalTail.bin",
+      "file_offset": 40928,
+      "length": 32,
+      "CPU_start": 65504,
+      "CPU_end_exclusive": 65536,
+      "physical_bank": 0,
+      "group": "final_tail",
+      "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  ],
+  "file_offsets": [
+    39014,
+    40960
+  ],
+  "CPU_addresses": [
+    63590,
+    65536
+  ],
+  "physical_bank": 0,
+  "all_original_tail_bytes_zero": true,
+  "all_resource_bytes_or_literals_matched": true,
+  "include_placement_or_assembly_proved": false,
+  "runtime_accesses_rechecked": false,
+  "unresolved_gap_roles_proved": false,
+  "whole_game_unusedness_proved": false,
+  "assembly_executed": false
+}

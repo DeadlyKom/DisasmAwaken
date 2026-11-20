@@ -1,6 +1,7 @@
 """Полный домен слова для обоих входов, семи ограничений увеличения и всех пар запрет/опкод."""
 from collections import Counter
-import json,random
+import json,random,sys
+from hashlib import sha256
 from CheckIntro import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
 from CheckMusic import Simulator,get_registers
@@ -61,4 +62,81 @@ def main():
     print(json.dumps(report,indent=2))
 
 
-if __name__=='__main__':main()
+def inspect_two_key_reachability():
+    """Замыкание двух клавиш от исходной скорости при неизменённом ограничении.
+
+    Документация: ../../../Docs/ActionGaugeWordKeys.md#замкнутая-область-двух-клавиш
+    """
+    flat=flat_action()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    functions=json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes())
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    checked=0
+    for path in ('Source/Action/IncreaseGaugeWord.asm','Source/Action/DecreaseGaugeWord.asm'):
+        owner=next(row for row in functions if row['path']==path)
+        for group in flow:
+            if group['name']!=owner['region']:continue
+            for row in group['instructions']:
+                if row['slot']!=owner['slot'] or not owner['offset']<=row['offset']<owner['end_offset']:continue
+                raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+                assert raw==disk[offset:offset+len(raw)]==bytes(flat[row['address']:row['address']+len(raw)])
+                checked+=1
+    start=int.from_bytes(disk[entries[17]['offset']+0x478F:entries[17]['offset']+0x4791],'little')
+    assert start==20 and flat[0x7693:0x7695]==[0x88,0]
+    banks=[bytearray(0x4000) for _ in range(8)]
+    banks[5][:]=bytes(flat[0x4000:0x8000]);banks[2][:]=bytes(flat[0x8000:0xC000]);banks[0][:]=bytes(flat[0xC000:])
+    memory=RecordedBanks(banks=banks,out7ffd=16);cpu=Simulator(memory)
+    pending=[start];seen={start};edges=[]
+    # Проверка каждого перехода замыкания, другие писатели слова скорости исключены условием опыта.
+    while pending:
+        word=pending.pop()
+        for entry,name in ((0x7680,'increase'),(0x76A3,'decrease')):
+            memory.recording=False
+            for address,value in {0x6F59:0,0x6E72:58,0x7693:0x88,0x7694:0,
+                0xA78F:word&255,0xA790:word>>8,0x669F:0xA5,0xBFFE:255,0xBFFF:63}.items():memory[address]=value
+            initial=get_registers({'PC':entry,'SP':0xBFFE,'HL':0x1357,'DE':0x2468,'BC':0x369C,
+                'AF':0x5A5D,'IX':0xABCD,'IY':0x5C3A,'^HL':0x1234,'^DE':0x5678,'^BC':0x9ABC,'^AF':0xDEF0},None,False)
+            candidate=(word+8)&65535
+            result=(candidate if (candidate-136)&32768 else word) if name=='increase' else (
+                (word-8)&65535 if not word&32768 or word&16 else word)
+            reference=evaluate(initial,entry,0,58,word,136)
+            expected=[bytearray(bank) for bank in memory.banks]
+            writes=[]
+            for address,value in reference['writes']:
+                bank=5 if address<0x8000 else 2
+                expected[bank][address&0x3FFF]=value;writes.append((bank,address&0x3FFF,value))
+            cpu.registers[:]=initial;memory.writes=[];memory.recording=True
+            cpu.run(start=entry,stop=0x3FFF);memory.recording=False
+            wanted=reference['registers']
+            assert cpu.registers[:25]==wanted[:25] and cpu.registers[26:]==wanted[26:]
+            assert memory.writes==writes and memory.o7ffd==16
+            assert memory.banks==expected
+            assert memory[0xA78F]+256*memory[0xA790]==result
+            edges.append(dict(operation=name,source=word,target=result,written=bool(writes)))
+            if result not in seen:seen.add(result);pending.append(result)
+    signed=lambda word:word if word<32768 else word-65536
+    states=sorted(signed(word) for word in seen)
+    assert states==list(range(-20,133,8)) and len(edges)==40
+    report=dict(passed=True,method='reachable_state_closure_and_original_CPU_execution_of_every_edge',
+        original_disk_sha256=manifest['sha256'],original_instructions_checked=checked,
+        initial_speed=start,limit_word=136,skip_detail=0,motion_opcode=58,
+        reachable_signed_speeds=states,states=len(states),edges=edges,transition_cases=len(edges),
+        minimum_signed_speed=-20,maximum_signed_speed=132,step=8,
+        all_registers_except_time_compared=True,all_eight_RAM_banks_compared=True,
+        exact_write_order_checked=True,ordinary_returns_and_page_preserved=True,
+        only_two_key_handlers_enabled=True,other_speed_writers_executed=False,
+        key_dispatch_and_frames_executed=False,physical_speed_unit_proved=False,
+        irq_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionSpeedTwoKeyReachabilityVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+    print(json.dumps({key:report[key] for key in ('passed','states','transition_cases',
+        'minimum_signed_speed','maximum_signed_speed','only_two_key_handlers_enabled')},indent=2))
+
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--two-key-reachability']:inspect_two_key_reachability()
+    elif not sys.argv[1:]:main()
+    else:raise SystemExit('Usage: CheckActionGaugeWordKeys.py [--two-key-reachability]')

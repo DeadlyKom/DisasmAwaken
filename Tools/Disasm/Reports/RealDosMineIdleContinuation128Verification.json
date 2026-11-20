@@ -1,0 +1,347 @@
+{
+  "passed": true,
+  "checkpoint_complete_frames": 64,
+  "final_complete_frames": 128,
+  "additional_complete_frames": 64,
+  "continuation_instructions": 1669173,
+  "checkpoint_RAM_sha256": "acfe357f59d2eeea875f6f4ae183a2745f56d5ce0e18ea9fbe072d0a39424ab8",
+  "checkpoint_registers": [
+    16,
+    66,
+    227,
+    255,
+    0,
+    64,
+    231,
+    100,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    123,
+    81,
+    16,
+    237,
+    152,
+    0,
+    6,
+    231,
+    82,
+    43102,
+    87236109,
+    0,
+    1,
+    0,
+    0
+  ],
+  "final_registers": [
+    16,
+    66,
+    252,
+    127,
+    0,
+    64,
+    231,
+    118,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    41,
+    86,
+    16,
+    239,
+    149,
+    0,
+    12,
+    231,
+    82,
+    43102,
+    100650446,
+    0,
+    1,
+    0,
+    0
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "d3c572be8600deb8d2a0dd822c432041dffc34e76cef42031d9537bf3b3952e3",
+  "checkpoint_model_path": "Tools/Disasm/Research/CheckMinePurchaseFlight.py",
+  "checkpoint_report_path": "Tools/Disasm/Reports/MinePurchaseFlightVerification.json",
+  "checkpoint_model_sha256": "8db78663c158a813b56e78b95103b4e18bd61cd9fe46656bf176067bdbe2ab75",
+  "checkpoint_report_sha256": "1e82e97e76380424ab16103163e66cff86ba19eafba171457d09727aff5b2e4c",
+  "events": [
+    {
+      "kind": "read",
+      "field_offset": 12,
+      "pc": 63321,
+      "code_bank": 0,
+      "count": 129,
+      "values": {
+        "0": 129
+      },
+      "records": [
+        0,
+        1,
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 32232,
+      "code_bank": 5,
+      "count": 1,
+      "values": {
+        "0": 1
+      },
+      "records": [
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 63555,
+      "code_bank": 0,
+      "count": 129,
+      "values": {
+        "0": 129
+      },
+      "records": [
+        0,
+        1,
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 17,
+      "pc": 32229,
+      "code_bank": 5,
+      "count": 1,
+      "values": {
+        "68": 1
+      },
+      "records": [
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "final_target_bytes_match_initial_and_observed_writes": true,
+  "model_write_values": {
+    "60": 64,
+    "84": 1,
+    "204": 64
+  },
+  "odd_model_writes": 0,
+  "accepted_interrupts": 0,
+  "timed_interrupts_requested": true,
+  "input_profile": "idle",
+  "key_bindings": {
+    "target_request": {
+      "index": 10,
+      "row": 191,
+      "mask": 16,
+      "handler": 29410
+    },
+    "laser": {
+      "index": 6,
+      "row": 253,
+      "mask": 1,
+      "handler": 29463
+    },
+    "eject_mine": {
+      "index": 22,
+      "row": 251,
+      "mask": 4,
+      "handler": 30159
+    }
+  },
+  "input_schedule": [],
+  "watched_entry_visits": {
+    "Action.ToggleTargetRequest.Entry": 0,
+    "Action.RequestAimOrCollectTarget.Entry": 0,
+    "Action.RequestPairedAimLines.Entry": 0,
+    "Action.DrawLinearLine.DrawPacked": 0,
+    "Action.ToggleTargetRequest.ToggleRequest": 0,
+    "Action.RequestPairedAimLines.SetX": 0,
+    "Action.RequestPairedAimLines.SetY": 0,
+    "Action.HandleLinkedTargetState.Entry": 1,
+    "Action.HandleLinkedTargetState.CheckListGate": 1,
+    "Action.HandleLinkedTargetState.CheckLinked": 0,
+    "Action.HandleLinkedTargetState.RefreshClass": 1,
+    "Action.CheckCandidateListReady.Entry": 20,
+    "Action.FindNearestListedRecord.Entry": 0,
+    "Action.EjectMine.Entry": 0,
+    "Action.CreateCargoAndUpdateList.SpawnPrepared": 0
+  },
+  "target_request_values": [
+    {
+      "frame": 64,
+      "value": 0
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 128,
+      "value": 0
+    }
+  ],
+  "mine_stock_values": [
+    {
+      "frame": 64,
+      "value": 1
+    },
+    {
+      "frame": 65,
+      "value": 1
+    },
+    {
+      "frame": 66,
+      "value": 1
+    },
+    {
+      "frame": 96,
+      "value": 1
+    },
+    {
+      "frame": 128,
+      "value": 1
+    }
+  ],
+  "keyboard_condition_and_pointer_tables_unchanged": true,
+  "candidate_list": {
+    "initial_hex": "fffffffffffffffffffffe",
+    "final_hex": "fffffffffffffffffffffe",
+    "final_bytes_replayed_from_observed_writes": true,
+    "events": [
+      {
+        "kind": "read",
+        "pc": 59936,
+        "code_bank": 0,
+        "count": 220,
+        "values": {
+          "254": 20,
+          "255": 200
+        },
+        "addresses": {
+          "40988": 20,
+          "40989": 20,
+          "40990": 20,
+          "40991": 20,
+          "40992": 20,
+          "40993": 20,
+          "40994": 20,
+          "40995": 20,
+          "40996": 20,
+          "40997": 20,
+          "40998": 20
+        },
+        "record_contexts": [
+          [
+            41280,
+            1,
+            1,
+            255
+          ]
+        ]
+      }
+    ]
+  },
+  "state02_entry_contexts": [
+    {
+      "IX": 41344,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 1
+    }
+  ],
+  "state02_gate_contexts": [
+    {
+      "IX": 41344,
+      "ClassCode": 4,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 91,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    }
+  ],
+  "candidate_query_contexts": [
+    {
+      "IX": 41280,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 255,
+      "count": 20
+    }
+  ],
+  "checkpoint_controller_state_restored": true,
+  "same_checkpoint_port_model_and_state_restored": true,
+  "new_disk_reads": 0,
+  "game_fields_prepared_after_checkpoint": false,
+  "observation_scope": "opcode_body_memory_accesses",
+  "hardware_interrupt_entry_writes_not_claimed": true,
+  "all_game_paths_and_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

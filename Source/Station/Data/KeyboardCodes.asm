@@ -1,6 +1,6 @@
                 module KeyboardCodes
-; Документация [одиночная клавиша](../../../Docs/MatrixKey.md)
-; Anchor не проверяется, Code1D..Code5A задают код своей позицией, нулевые пары сохраняются
+                ; Документация [одиночная клавиша](../../../Docs/MatrixKey.md)
+                ; Anchor не проверяется, Code1D..Code5A задают код своей позицией, нулевые пары сохраняются
                 assert $ == #96AA
 Anchor:         FKeyBinding { #00, #00 }                                        ; якорь перед первым проверяемым элементом
 Code1D:         FKeyBinding { #FE, #01 }                                        ; RowMask, KeyMask для кода позиции

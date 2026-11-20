@@ -4,9 +4,58 @@ import json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
-from skoolkit.simutils import get_registers,A,F,D,E,H,L,SP,PC
+from skoolkit.simutils import get_registers,A,F,D,E,H,L,SP,PC,xA
 from CheckRowHighlight import make_context
 from CheckWorldSignature import logical_flags
+
+
+def check_quadrant_writer_domain():
+ from hashlib import sha256
+ import re
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==7)
+ source=disk[entry['offset']:entry['offset']+entry['length']]
+ flow=json.loads((reports/'ControlFlow.json').read_bytes())
+ suffix=[row for region in flow if region['name']=='Map' for row in region['instructions']
+         if 0xC093<=row['address']<0xC0A4]
+ assert [row['operation'] for row in suffix]==['EX AF,AF\'','LD H,A','XOR A','RLC E','CCF',
+     'RLA','RLC H','CCF','RLA','LD (#DFAD),A','CALL #DFC3']
+ for row in suffix:
+  raw=bytes.fromhex(row['hex'])
+  assert source[row['offset']:row['offset']+len(raw)]==raw
+ memory=bytearray(65536);memory[0xC000:0xC000+len(source)]=source
+ memory[0x7FFE:0x8000]=bytes((255,63))
+ simulator=Simulator(memory);r=simulator.registers;initial=get_registers({'SP':0x7FFE},None,False)
+ counts=[0]*4
+ for x_high in range(256):
+  for y_high in range(256):
+   memory[0xDFAD]=x_high^y_high
+   r[:]=initial;r[xA]=x_high;r[E]=y_high;r[PC]=0xC093
+   for step in range(11):simulator.opcodes[memory[r[PC]]]()
+   expected=int(x_high<128)|(int(y_high<128)<<1)
+   assert r[PC]==0xDFC3 and r[A]==expected and memory[0xDFAD]==expected
+   assert r[SP]==0x7FFC and memory[0x7FFC:0x7FFE]==bytes((0xA4,0xC0))
+   counts[expected]+=1
+ assert counts==[16384]*4
+ callers=[]
+ for region in flow:
+  for row in region['instructions']:
+   if re.fullmatch(r'(?:CALL|JP|JR) (?:(?:[A-Z]+),)?#DFC3',row['operation']):
+    callers.append(dict(region=region['name'],pc=row['address'],operation=row['operation']))
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],original_suffix_instructions_checked=11,
+     high_byte_pairs=65536,quadrant_value_counts=counts,all_prior_workspace_byte_values_sampled=True,
+     start=0xC093,stop=0xDFC3,upper_bits_always_zero_after_original_writer=True,
+     actual_CALL_and_return_frame_executed=True,registered_direct_numeric_dispatcher_targets=callers,
+     full_geometry_prefix_not_rerun=True,dispatcher_not_executed=True,
+     original_initial_0F_intent_proved=False,all_indirect_writers_or_entries_excluded=False,
+     IRQ_executed=False,assembly_executed=False,native_execution=False)
+ (reports/'ArcQuadrantWriterDomainVerification.json').write_text(
+     json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('QuadrantCode: 65536 пар знаковых байтов, результат только 0..3, исходный #0F сохранён.')
+ return report
 
 
 def main():
@@ -66,4 +115,10 @@ def main():
  print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--quadrant-writer-only',action='store_true')
+ args=parser.parse_args()
+ if args.quadrant_writer_only:check_quadrant_writer_domain()
+ else:main()

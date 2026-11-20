@@ -20,6 +20,13 @@ def source_lines(path):
     return [line.partition(';')[0].strip() for line in path.read_text('utf-8').splitlines()]
 
 
+def instruction_mnemonic(line):
+    """Мнемоника отдельно от операндов, пробел между ними имеет смысл."""
+    match = re.match(r'\s*([A-Za-z]+)(?=\s|$)', line)
+    assert match, line
+    return match[1].upper()
+
+
 def constants():
     result = structure_symbols()
     for relative in ('Includes/Const/ArchiveEngine.inc', 'Includes/Variables/ArchiveEngine.inc',
@@ -201,6 +208,8 @@ def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructio
         return re.sub(r'\s+', '', line)
 
     for address, actual, expected in instructions:
+        # Проверка мнемоники до удаления пробелов исключает совпадение RL D с RLD и RRC A с RRCA.
+        assert instruction_mnemonic(actual) == instruction_mnemonic(expected), (f'{address:04X}', actual, expected)
         assert normalize(actual) == normalize(expected), (f'{address:04X}', actual, expected)
     if instructions_out is not None:
         instructions_out.extend((address, normalize(actual)) for address, actual, _ in instructions)
@@ -263,6 +272,8 @@ def main():
     compare_layout(disk)
     result = dict(passed=True, slot=46, original_disk_offset=DISK_OFFSET, origin=ORIGIN,
                   instructions=instructions, structured_bytes=structured, verified_disk_layout_bytes=len(disk),
+                  instruction_mnemonics_compared_before_whitespace_removal=True,
+                  legacy_compact_instruction_output_preserved=True,
                   engine_physical_sha256=sha256(raw).hexdigest(), assembly_executed=False)
     (ROOT / 'Tools/Disasm/Reports/ArchiveEngineSourceVerification.json').write_text(
         json.dumps(result, indent=2) + '\n', encoding='utf-8')

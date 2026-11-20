@@ -625,10 +625,20 @@
     "slot": 3,
     "offset": 11371,
     "length": 41,
-    "kind": "unclassified",
-    "path": "Source/Resources/03_AWAKEN/Unclassified2C6B_2C94.bin",
+    "kind": "binary_resource",
+    "path": "Source/Intro/Data/DetachedScreenTail.bin",
     "origin": null,
-    "sha256": "6cff65cc85504b608fb276f905e35a3e9cd7d181dcb28ed44a28a17a4c7b8754"
+    "sha256": "6cff65cc85504b608fb276f905e35a3e9cd7d181dcb28ed44a28a17a4c7b8754",
+    "format": "UNUSED_DETACHED_INTRO_SCREEN_TAIL",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_copy_lifetime_checks",
+    "classification_scope": "registered_intro_paths_and_verified_station_load_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_reports": [
+      "Tools/Disasm/Reports/IntroTextureCopyTailVerification.json",
+      "Tools/Disasm/Reports/IntroTextureTailStationLoadVerification.json"
+    ]
   },
   {
     "slot": 3,
@@ -1644,7 +1654,7 @@
     "offset": 4421,
     "length": 3,
     "kind": "code",
-    "path": "Source/Station/HandleItem31.asm",
+    "path": "Source/Station/HandleMissionHover.asm",
     "origin": 28313,
     "sha256": "d8b97a28f03fb891d1030a62719fa63c3c9e804613f5926dd1116ca524915064"
   },
@@ -1698,7 +1708,7 @@
     "offset": 4721,
     "length": 41,
     "kind": "code",
-    "path": "Source/Station/DrawItem31.asm",
+    "path": "Source/Station/DrawMissionOfferName.asm",
     "origin": 28613,
     "sha256": "05e276f5538404d42214d3efd615c4ba0e794333f2c87b64402cfc96732418a5"
   },
@@ -1959,7 +1969,7 @@
     "offset": 6117,
     "length": 3,
     "kind": "code",
-    "path": "Source/Station/HandleItem40.asm",
+    "path": "Source/Station/HandleContextMenuHover.asm",
     "origin": 30009,
     "sha256": "2106d677b3cbcb763da4e39275cfa965c3845a8fc5c7921d39b28d58dd7539f6"
   },
@@ -1986,7 +1996,7 @@
     "offset": 6191,
     "length": 22,
     "kind": "code",
-    "path": "Source/Station/DrawItem40.asm",
+    "path": "Source/Station/DrawContextMenu.asm",
     "origin": 30083,
     "sha256": "f1b2bf60e78b7891376fb58cd8d707e70a5338187174b2d1f780b00b5f96bacb"
   },
@@ -2220,7 +2230,7 @@
     "offset": 7361,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem30.asm",
+    "path": "Source/Station/DrawShipTradeConfirmButton.asm",
     "origin": 31253,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2301,7 +2311,7 @@
     "offset": 7498,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem09.asm",
+    "path": "Source/Station/DrawHelpButton.asm",
     "origin": 31390,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2328,7 +2338,7 @@
     "offset": 7520,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem02.asm",
+    "path": "Source/Station/DrawGalaxyNewsButton.asm",
     "origin": 31412,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2355,7 +2365,7 @@
     "offset": 7607,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem03.asm",
+    "path": "Source/Station/DrawGalaxyMapButton.asm",
     "origin": 31499,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2553,7 +2563,7 @@
     "offset": 7978,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem14.asm",
+    "path": "Source/Station/DrawClearRouteButton.asm",
     "origin": 31870,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2580,7 +2590,7 @@
     "offset": 8034,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem15.asm",
+    "path": "Source/Station/DrawStoredPointCycleButton.asm",
     "origin": 31926,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2643,7 +2653,7 @@
     "offset": 8144,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem17.asm",
+    "path": "Source/Station/DrawCurrentMapCenterButton.asm",
     "origin": 32036,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2670,7 +2680,7 @@
     "offset": 8191,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem16.asm",
+    "path": "Source/Station/DrawRoutePositionButton.asm",
     "origin": 32083,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2724,7 +2734,7 @@
     "offset": 8261,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem04.asm",
+    "path": "Source/Station/DrawContractPanelsButton.asm",
     "origin": 32153,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2751,7 +2761,7 @@
     "offset": 8289,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem05.asm",
+    "path": "Source/Station/DrawTradePanelsButton.asm",
     "origin": 32181,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2778,7 +2788,7 @@
     "offset": 8333,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem06.asm",
+    "path": "Source/Station/DrawEquipmentPanelsButton.asm",
     "origin": 32225,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2823,7 +2833,7 @@
     "offset": 8447,
     "length": 109,
     "kind": "code",
-    "path": "Source/Station/HandleItem08.asm",
+    "path": "Source/Station/PrepareFlightTransition.asm",
     "origin": 32339,
     "sha256": "c2cbf64758bd319af146ecae08b8270755f19d77886f54572437fe457323f958"
   },
@@ -2850,7 +2860,7 @@
     "offset": 8637,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem08.asm",
+    "path": "Source/Station/DrawLaunchButton.asm",
     "origin": 32529,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -2886,7 +2896,7 @@
     "offset": 8673,
     "length": 87,
     "kind": "code",
-    "path": "Source/Station/DrawItem00.asm",
+    "path": "Source/Station/DrawPlayerStatus.asm",
     "origin": 32565,
     "sha256": "7426a9341323b46af5b216c29f363abde35b03c57b8bd7c463d4511d34a63aee"
   },
@@ -3892,7 +3902,7 @@
     "offset": 18158,
     "length": 130,
     "kind": "code",
-    "path": "Source/Station/DrawItem01.asm",
+    "path": "Source/Station/DrawStationCounter.asm",
     "origin": 42734,
     "sha256": "beb15ff9fa7c57443e9d07468dff913cb07a1064b7615b133d6c28aa5322e7f0"
   },
@@ -4153,7 +4163,7 @@
     "offset": 19023,
     "length": 6,
     "kind": "code",
-    "path": "Source/Station/DrawItem33.asm",
+    "path": "Source/Station/DrawNewMissionOfferButton.asm",
     "origin": 43599,
     "sha256": "c1e0c4e4787798c72b1b569a601837b6f49d0f0a91957bf69d2b42a02bd0eaa9"
   },
@@ -4199,7 +4209,7 @@
     "offset": 19077,
     "length": 225,
     "kind": "code",
-    "path": "Source/Station/DrawItem32.asm",
+    "path": "Source/Station/DrawMissionConditions.asm",
     "origin": 43653,
     "sha256": "6342cb870cc660b3dee6f1af4be477d922e6d6423177323a153961bcc49d2679"
   },
@@ -5658,7 +5668,7 @@
     "offset": 141,
     "length": 3,
     "kind": "code",
-    "path": "Source/Text/Command2C.asm",
+    "path": "Source/Text/ContinueAfterComma.asm",
     "origin": 49293,
     "sha256": "3539876ed6326ef4f96f1e6bfd590e6008ecb94cf81df0e4c3e62c443e5568c0"
   },
@@ -5748,7 +5758,7 @@
     "offset": 259,
     "length": 8,
     "kind": "code",
-    "path": "Source/Text/Command57.asm",
+    "path": "Source/Text/RequestFlightTransition.asm",
     "origin": 49411,
     "sha256": "c6951d656d34bec283984bd09a7fb004003691f691b7c8e17ab7ba4e418e6f61"
   },
@@ -5757,7 +5767,7 @@
     "offset": 267,
     "length": 3,
     "kind": "code",
-    "path": "Source/Text/Command23.asm",
+    "path": "Source/Text/ContinueAfterHash.asm",
     "origin": 49419,
     "sha256": "3539876ed6326ef4f96f1e6bfd590e6008ecb94cf81df0e4c3e62c443e5568c0"
   },
@@ -7119,11 +7129,10 @@
     "slot": 6,
     "offset": 2048,
     "length": 256,
-    "path": "Source/D3D/Resources/InitialPreviewContour.bin",
+    "path": "Source/D3D/Data/PreviewContourPoints.asm",
     "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
-    "kind": "binary_resource",
-    "origin": 51200,
-    "format": "INITIAL_PREVIEW_CONTOUR"
+    "kind": "typed_data",
+    "origin": 51200
   },
   {
     "slot": 6,
@@ -17998,10 +18007,17 @@
     "slot": 17,
     "offset": 40928,
     "length": 32,
-    "kind": "unclassified",
-    "path": "Source/Resources/17_ACTION/Unclassified9FE0_A000.bin",
+    "kind": "binary_resource",
+    "path": "Source/Action/Data/UnusedFinalTail.bin",
     "origin": null,
-    "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+    "format": "UNUSED_ACTION_FINAL_TAIL",
+    "usage_status": "unused_in_verified_current_version_profiles",
+    "classification_basis": "user_accepted_classification_after_registered_code_ROM_and_flight_checks",
+    "classification_scope": "registered_absolute_operands_noise_ROM_IRQ_and_recorded_render_flight_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/ActionFinalTailInspection.json"
   },
   {
     "slot": 18,
@@ -21591,10 +21607,22 @@
     "slot": 29,
     "offset": 378,
     "length": 24,
-    "kind": "unclassified",
-    "path": "Source/Resources/29_FINALF/Unclassified017A_0192.bin",
+    "kind": "binary_resource",
+    "path": "Source/Final/Data/UnusedBeforeIrqFrame.bin",
     "origin": null,
-    "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+    "format": "UNUSED_FINAL_CONTENT",
+    "usage_status": "unused_in_verified_current_version_profiles",
+    "classification_basis": "user_accepted_classification_after_final_loading_bitmap_and_IRQ_checks",
+    "classification_scope": "verified_final_initialization_display_cycles_and_IRQ_phase_delay_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_reports": [
+      "Tools/Disasm/Reports/FinalBitmapBoundaryVerification.json",
+      "Tools/Disasm/Reports/FinalCycleVerification.json",
+      "Tools/Disasm/Reports/FinalIrqPhaseCoverageVerification.json",
+      "Tools/Disasm/Reports/ArtifactFinalPathVerification.json"
+    ]
   },
   {
     "slot": 29,
@@ -21654,10 +21682,22 @@
     "slot": 29,
     "offset": 635,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/29_FINALF/Unclassified001.bin",
+    "kind": "binary_resource",
+    "path": "Source/Final/Data/UnusedBitmapTemplateGap.bin",
     "origin": null,
-    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+    "format": "UNUSED_FINAL_CONTENT",
+    "usage_status": "unused_in_verified_current_version_profiles",
+    "classification_basis": "user_accepted_classification_after_final_loading_bitmap_and_IRQ_checks",
+    "classification_scope": "verified_final_initialization_display_cycles_and_IRQ_phase_delay_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_reports": [
+      "Tools/Disasm/Reports/FinalBitmapBoundaryVerification.json",
+      "Tools/Disasm/Reports/FinalCycleVerification.json",
+      "Tools/Disasm/Reports/FinalIrqPhaseCoverageVerification.json",
+      "Tools/Disasm/Reports/ArtifactFinalPathVerification.json"
+    ]
   },
   {
     "slot": 29,
@@ -21672,10 +21712,22 @@
     "slot": 29,
     "offset": 660,
     "length": 2,
-    "kind": "unclassified",
-    "path": "Source/Resources/29_FINALF/Unclassified002.bin",
+    "kind": "binary_resource",
+    "path": "Source/Final/Data/UnusedAttributeTemplateGap.bin",
     "origin": null,
-    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+    "format": "UNUSED_FINAL_CONTENT",
+    "usage_status": "unused_in_verified_current_version_profiles",
+    "classification_basis": "user_accepted_classification_after_final_loading_bitmap_and_IRQ_checks",
+    "classification_scope": "verified_final_initialization_display_cycles_and_IRQ_phase_delay_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_reports": [
+      "Tools/Disasm/Reports/FinalBitmapBoundaryVerification.json",
+      "Tools/Disasm/Reports/FinalCycleVerification.json",
+      "Tools/Disasm/Reports/FinalIrqPhaseCoverageVerification.json",
+      "Tools/Disasm/Reports/ArtifactFinalPathVerification.json"
+    ]
   },
   {
     "slot": 29,
@@ -21729,10 +21781,22 @@
     "slot": 29,
     "offset": 19113,
     "length": 1,
-    "kind": "unclassified",
-    "path": "Source/Resources/29_FINALF/Unclassified004.bin",
+    "kind": "binary_resource",
+    "path": "Source/Final/Data/UnusedBitmapTail.bin",
     "origin": null,
-    "sha256": "6d90fbacc073ee0b4c43f3a3291cecda33764f6d66d14224ad60f471f2c8334b"
+    "sha256": "6d90fbacc073ee0b4c43f3a3291cecda33764f6d66d14224ad60f471f2c8334b",
+    "format": "UNUSED_FINAL_CONTENT",
+    "usage_status": "unused_in_verified_current_version_profiles",
+    "classification_basis": "user_accepted_classification_after_final_loading_bitmap_and_IRQ_checks",
+    "classification_scope": "verified_final_initialization_display_cycles_and_IRQ_phase_delay_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_reports": [
+      "Tools/Disasm/Reports/FinalBitmapBoundaryVerification.json",
+      "Tools/Disasm/Reports/FinalCycleVerification.json",
+      "Tools/Disasm/Reports/FinalIrqPhaseCoverageVerification.json",
+      "Tools/Disasm/Reports/ArtifactFinalPathVerification.json"
+    ]
   },
   {
     "slot": 29,
@@ -21834,10 +21898,17 @@
     "slot": 33,
     "offset": 7671,
     "length": 73,
-    "kind": "unclassified",
-    "path": "Source/Resources/33_BANK0/Unclassified1DF7_1E40.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/33_BANK0/UnusedGap.bin",
     "origin": null,
-    "sha256": "9c56f48ae9bafd205262034bfcc2232b2c63348cb723d681ec39f13409f990cc"
+    "sha256": "9c56f48ae9bafd205262034bfcc2232b2c63348cb723d681ec39f13409f990cc",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 33,
@@ -21892,10 +21963,17 @@
     "slot": 34,
     "offset": 7798,
     "length": 1380,
-    "kind": "unclassified",
-    "path": "Source/Resources/34_BANK1/Unclassified1E76_23DA.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/34_BANK1/UnusedGap.bin",
     "origin": null,
-    "sha256": "fc0b2fb82dfe0f3cacb3f0e4b40a5858c45694a7d844cdb27b7f3d974a21186a"
+    "sha256": "fc0b2fb82dfe0f3cacb3f0e4b40a5858c45694a7d844cdb27b7f3d974a21186a",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 34,
@@ -21950,10 +22028,17 @@
     "slot": 35,
     "offset": 7898,
     "length": 1364,
-    "kind": "unclassified",
-    "path": "Source/Resources/35_BANK2/Unclassified1EDA_242E.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/35_BANK2/UnusedGap.bin",
     "origin": null,
-    "sha256": "456986bfd4ef32cb4f7bedfcb8c6859fa1574f7ec98404a8d0fd61290cedc43a"
+    "sha256": "456986bfd4ef32cb4f7bedfcb8c6859fa1574f7ec98404a8d0fd61290cedc43a",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 35,
@@ -21989,10 +22074,17 @@
     "slot": 36,
     "offset": 7125,
     "length": 1609,
-    "kind": "unclassified",
-    "path": "Source/Resources/36_BANK3/Unclassified1BD5_221E.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/36_BANK3/UnusedGap.bin",
     "origin": null,
-    "sha256": "e0c2736e5160fb3f1284c4c16562183b3030a344de808d27fc3f4aa2451facd5"
+    "sha256": "e0c2736e5160fb3f1284c4c16562183b3030a344de808d27fc3f4aa2451facd5",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 36,
@@ -22047,10 +22139,17 @@
     "slot": 37,
     "offset": 8098,
     "length": 636,
-    "kind": "unclassified",
-    "path": "Source/Resources/37_BANK4/Unclassified1FA2_221E.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/37_BANK4/UnusedGap.bin",
     "origin": null,
-    "sha256": "1d66dd8cf9fa24eb753443eae68c05035ae9f6569bc9e6fd2a50f541c22c26c1"
+    "sha256": "1d66dd8cf9fa24eb753443eae68c05035ae9f6569bc9e6fd2a50f541c22c26c1",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 37,
@@ -22123,10 +22222,17 @@
     "slot": 38,
     "offset": 8198,
     "length": 536,
-    "kind": "unclassified",
-    "path": "Source/Resources/38_BANK5/Unclassified2006_221E.bin",
+    "kind": "binary_resource",
+    "path": "Source/Resources/38_BANK5/UnusedGap.bin",
     "origin": null,
-    "sha256": "7d73a488b95b99a42237504643b79aa49c55a9aad3cd97e58518f093d3e095df"
+    "sha256": "7d73a488b95b99a42237504643b79aa49c55a9aad3cd97e58518f093d3e095df",
+    "format": "BANK_UNUSED_GAP",
+    "usage_status": "unused_in_current_version",
+    "classification_basis": "user_accepted_classification_after_complete_known_route_checks",
+    "classification_scope": "twelve_archive_routes_both_renderers_and_verified_menu_profiles",
+    "historical_purpose_established": false,
+    "global_unusedness_proved": false,
+    "reference_report": "Tools/Disasm/Reports/BankStripArchiveConsumerVerification.json"
   },
   {
     "slot": 38,
@@ -22169,8 +22275,8 @@
     "slot": 39,
     "offset": 3076,
     "length": 252,
-    "kind": "binary_resource",
-    "path": "Source/Resources/39_BAR/SectorTail.bin",
+    "kind": "typed_data",
+    "path": "Source/Resources/39_BAR/CatalogueTail.asm",
     "origin": null,
     "format": "ORIGINAL_ALLOCATED_SECTOR_SUFFIX",
     "sha256": "7cb03d7318dc2d73f4b0a266714a4dc881e69a8a3473b61854909acca33e8d6a"

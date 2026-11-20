@@ -8,6 +8,8 @@ from skoolkit.simutils import get_registers,A,F,H,L,D,E,SP
 from CheckRowHighlight import make_context
 from CheckClipGeometry import intersection,classify
 from CheckGlyphRenderer import compare_flags
+from MapClipRegisterOracle import dispatch_context
+from CheckPreviewFrame import FrameRefreshTrace
 
 
 def signed(value,bits):
@@ -50,6 +52,15 @@ def main():
   '^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  decisions=json.loads((ROOT/'Tools/Disasm/Reports/ClipDecisionPaths.json').read_text('utf-8'))
  cases={(c['first'],c['second']):c for c in decisions['cases']};coverage=set();counts=collections.Counter();max_points=0
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+ operations={row['address']:row for region in flow if region['name']=='Map' for row in region['instructions']}
+ register_cases=0;register_coverage=set();register_outcomes=collections.Counter()
+ register_by_block={block:dict(cases=0,paths=set(),outcomes=collections.Counter(),R_values=set(),M1_values=set()) for block in (0,1)}
+ opcode_rows=[]
+ for row in operations.values():
+  code=bytes.fromhex(row['hex']);size=4 if code[:2] in (b'\xdd\xcb',b'\xfd\xcb') else 2 if code[0] in (0xCB,0xDD,0xED,0xFD) else 1
+  opcode_rows.append(dict(address=row['address'],hex=code[:size].hex()))
+ refresh=FrameRefreshTrace(opcode_rows,0)
  profiles=[(255,255,255,255),(15,23,16,24),(63,63,64,64),(127,95,128,96),(207,111,208,112),(239,175,240,176)]
  rng=random.Random(0xD4E6)
  for number,profile in enumerate(profiles):
@@ -76,13 +87,36 @@ def main():
     memory[0xDE39]=seen;memory[0xDE3A]=block;memory[0xDE3B]=0
     memory[0xF8FF:0xFA01]=bytes([0xA7])*258
     memory[0x7FF8:0x7FFE]=bytes([0xDD,0xD4])*3;memory[0x7FFE:0x8000]=bytes([255,63]);sim.registers[:]=initial
-    sim.run(start=case['entry'],stop=0x3FFF);r=sim.registers
+    r=sim.registers;initial_r=(register_cases//2)&255;r[15]=initial_r;r[14]=initial_r^0xA5;r[26]=initial_r&1;r[27]=initial_r%3;r[24]=case['entry'];before_registers=r.copy()
+    refresh.initial_r=initial_r;refresh.m1=refresh.steps=0;refresh.prefix_counts.clear()
+    # Проверка R каждого достигнутого помощника и подставных возвратов, операнды границ меняет настоящий установщик.
+    for _ in range(50000):
+     pc=r[24]
+     if pc==0x3FFF:break
+     refresh.before(memory,pc,r[15]);sim.run();refresh.after(r[15])
+    else:raise AssertionError(('Не завершён Case-путь',number,first,second,block))
+    refresh.finish(r[15]);register_by_block[block]['R_values'].add(initial_r);register_by_block[block]['M1_values'].add(refresh.m1)
     size=memory[0xDE3B];raw=memory[0xF900:0xF900+size];actual=list(zip(raw[::2],raw[1::2]))
     assert actual==wanted and size==2*len(wanted),(number,first,second,seen,block,exit,actual,wanted)
     assert memory[0xDE39]==new_seen and memory[0xDE3A]==block and memory[0xDE2F:0xDE39]==original_points
     assert memory[0xF8FF]==memory[0xFA00]==0xA7 and memory[0xF900+size:0xFA00]==bytes([0xA7])*(256-size)
     assert r[SP]==0x8000 and r[10:12]==initial[10:12] and r[18:24]==initial[18:24]
     assert (r[A],r[F])==((size,compare_flags(size,4)) if exit=='normal' else (0xD4,0x81))
+    if block in (0,1):
+     # Проверка AF, DE и AF' через числовые договоры примитивов, прямой Case-вход не выполняет обмен диспетчера.
+     context=dispatch_context(first,second,profile,seen,tuple(initial[16:18]),cases,operations,
+      swap_inside=False,initial_af=tuple(initial[:2]),initial_de=initial[D]*256+initial[E],block=block,
+      initial_hl=initial[H]*256+initial[L],initial_bc=initial[2]*256+initial[3],initial_ix=initial[8]*256+initial[9])
+     assert (r[A],r[F],r[D]*256+r[E],tuple(r[16:18]))==(*context['af'],context['de'],context['alt_af']),(number,first,second,seen,exit,path,r[:8],r[16:18],context)
+     assert (r[H]*256+r[L],r[2]*256+r[3],r[8]*256+r[9])==(context['hl'],context['bc'],context['ix']),(number,first,second,seen,block,exit,path,r,context)
+     wanted_registers=before_registers.copy()
+     wanted_registers[:8]=[*context['af'],context['bc']>>8,context['bc']&255,context['de']>>8,context['de']&255,context['hl']>>8,context['hl']&255]
+     wanted_registers[8:10]=[context['ix']>>8,context['ix']&255];wanted_registers[16:18]=context['alt_af'];wanted_registers[SP]=0x8000;wanted_registers[24]=0x3FFF;wanted_registers[15]=(initial_r&128)|((initial_r+refresh.m1)&127)
+     assert all(r[i]==wanted_registers[i] for i in range(len(r)) if i!=25)
+     assert context['output_size']==size and context['seen']==new_seen and context['exit']==exit
+     register_cases+=1;register_coverage.add((c1,c2,path));register_outcomes[exit]+=1
+     register_by_block[block]['cases']+=1;register_by_block[block]['paths'].add((c1,c2,path));register_by_block[block]['outcomes'][exit]+=1
+     if register_cases%32768==0:print('Проверено путей R:',register_cases,flush=True)
     coverage.add((c1,c2,path));counts['block_'+str(block)]+=1;counts[exit]+=1;max_points=max(max_points,len(wanted))
  report=dict(passed=True,cases=counts['block_0']+counts['block_1'],cases_by_mode_and_exit=dict(counts),
   physical_pairs_tested=81,semantic_paths_executed=len(coverage),symbolic_paths=241,maximum_output_points=max_points,
@@ -91,6 +125,18 @@ def main():
   decision_paths_derived_from_original_graph=True,independent_geometry_proof=False,
   direct_snapshot_targets_not_live_mutated_table=True,game_reachability_of_all_direct_entries_proved=False,
   irq_executed=False,native_execution=False,assembly_executed=False)
+ assert register_cases==counts['block_0']+counts['block_1'] and len(register_coverage)==241
+ for block,data in register_by_block.items():
+  assert data['cases']==counts['block_'+str(block)] and len(data['paths'])==241 and data['R_values']==set(range(256))
+  report['block_one_registers' if block else 'block_zero_registers']=dict(cases=data['cases'],semantic_paths_checked=len(data['paths']),outcomes=dict(data['outcomes']),
+   exact_AF_DE_AF_prime_checked=True,exact_HL_BC_IX_checked=True,all_registers_except_R_T_checked=True,output_size_seen_flags_and_exit_checked=True,
+   original_call_graph_with_independent_primitive_arithmetic=True,
+   direct_input_AF_DE_AF_prime_used=True,dispatch_inside_swap_performed=False,
+   full_register_context_proved=True,all_input_register_values_proved=False,
+   all_registers_except_T_checked=True,all_initial_R_values_per_block=True,
+   every_instruction_R_and_original_opcode_checked=True,mutable_immediate_operands_checked_each_step=False,
+   observed_M1_range=[min(data['M1_values']),max(data['M1_values'])],
+   R_bit7_and_varied_I_IM_IFF_preserved=True,independent_whole_path_M1_formula=False)
  (ROOT/'Tools/Disasm/Reports/ClipDecisionSemanticsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
  print(json.dumps(report,ensure_ascii=False,indent=2))
 

@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_instructions_checked": 1325,
+  "profiles": [
+    {
+      "side": 0,
+      "FrameWidth": 0,
+      "FrameHeight": 0,
+      "pixel_writes": 512,
+      "observed_rows": 2,
+      "row_starts": [
+        30464,
+        30812
+      ],
+      "pixel_address_min": 30464,
+      "pixel_address_max": 31067,
+      "effective_row_stride": 348,
+      "returned": false,
+      "stop_PC": 18393,
+      "stop_SP": 49150,
+      "height_counter_at_stop": 254
+    },
+    {
+      "side": 0,
+      "FrameWidth": 0,
+      "FrameHeight": 1,
+      "pixel_writes": 256,
+      "observed_rows": 1,
+      "row_starts": [
+        30464
+      ],
+      "pixel_address_min": 30464,
+      "pixel_address_max": 30719,
+      "effective_row_stride": 348,
+      "returned": true,
+      "stop_PC": 16383,
+      "stop_SP": 49152,
+      "height_counter_at_stop": 0
+    },
+    {
+      "side": 0,
+      "FrameWidth": 0,
+      "FrameHeight": 2,
+      "pixel_writes": 512,
+      "observed_rows": 2,
+      "row_starts": [
+        30464,
+        30812
+      ],
+      "pixel_address_min": 30464,
+      "pixel_address_max": 31067,
+      "effective_row_stride": 348,
+      "returned": true,
+      "stop_PC": 16383,
+      "stop_SP": 49152,
+      "height_counter_at_stop": 0
+    },
+    {
+      "side": 1,
+      "FrameWidth": 0,
+      "FrameHeight": 0,
+      "pixel_writes": 512,
+      "observed_rows": 2,
+      "row_starts": [
+        30464,
+        30300
+      ],
+      "pixel_address_min": 30045,
+      "pixel_address_max": 30464,
+      "effective_row_stride": -164,
+      "returned": false,
+      "stop_PC": 18317,
+      "stop_SP": 49150,
+      "height_counter_at_stop": 254
+    },
+    {
+      "side": 1,
+      "FrameWidth": 0,
+      "FrameHeight": 1,
+      "pixel_writes": 256,
+      "observed_rows": 1,
+      "row_starts": [
+        30464
+      ],
+      "pixel_address_min": 30209,
+      "pixel_address_max": 30464,
+      "effective_row_stride": -164,
+      "returned": true,
+      "stop_PC": 16383,
+      "stop_SP": 49152,
+      "height_counter_at_stop": 0
+    },
+    {
+      "side": 1,
+      "FrameWidth": 0,
+      "FrameHeight": 2,
+      "pixel_writes": 512,
+      "observed_rows": 2,
+      "row_starts": [
+        30464,
+        30300
+      ],
+      "pixel_address_min": 30045,
+      "pixel_address_max": 30464,
+      "effective_row_stride": -164,
+      "returned": true,
+      "stop_PC": 16383,
+      "stop_SP": 49152,
+      "height_counter_at_stop": 0
+    }
+  ],
+  "profile_count": 6,
+  "fixture_FrameDest": 30464,
+  "fixture_FrameSource": 255,
+  "fixture_BD_index": 0,
+  "unassigned_flat_memory_initially_zero": true,
+  "initial_low_source_range_00FF_to_04FE_zero": true,
+  "flat_64K_memory": true,
+  "physical_bank_switching_emulated": false,
+  "real_selector_instructions_executed_with_model_preset_Pentagon_dispatch": true,
+  "pixel_observer_enabled_only_during_CPU_run": true,
+  "all_256_zero_height_rows_executed": false,
+  "later_self_modification_and_unknown_field_accesses_excluded": false,
+  "actual_boundary_snapshots_rendered": false,
+  "full_game_boot_proved": false,
+  "DOS_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

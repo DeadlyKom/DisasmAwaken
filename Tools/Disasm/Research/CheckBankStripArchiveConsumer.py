@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from BankScreenStrips import all_tables, screen_position
+from BankUnusedGaps import FORMAT as UNUSED_GAP_FORMAT
 from CheckAwakenBasicRun import BasicReadPorts, model_rom_context
 from CheckControlsLegacySectorRead import run_with_rom
 from CheckInsetFrame import bitmap_address
@@ -37,7 +38,9 @@ class ExtendedMemory(SliceableMemory):
         self.gap_reads = Counter()
         self.gap_read_sites = Counter()
         source_map = json.loads((ROOT / 'Tools/Disasm/Reports/SourceMap.json').read_bytes())
-        bank_gaps = [row for row in source_map if row['slot'] in SLOTS and row['kind'] == 'unclassified']
+        # Исторические имена счётчиков сохранены, наблюдение продолжается после классификации промежутков.
+        bank_gaps = [row for row in source_map if row['slot'] in SLOTS
+                     and (row['kind']=='unclassified' or row.get('format')==UNUSED_GAP_FORMAT)]
         assert len(bank_gaps) == len(SLOTS)
         self.unclassified_ranges = {
             8 + row['slot'] - 33: (0xC000 + row['offset'], 0xC000 + row['offset'] + row['length'])
@@ -688,8 +691,8 @@ def main():
                                       distinct_drawn_strips=right_distinct, bytes_drawn=right_copied,
                                       read_sites=right_reads, staging_tail_checks=right_tails,
                                       mirror_lookup_bytes=len(bit_reverse), busy_buffer_and_frame_wrap_checked=True),
-                  residual_unclassified_bank_ranges=unclassified, residual_unclassified_bank_reads_in_all_routes=0,
-                  residual_unclassified_bank_writes_in_all_routes=0,
+                  unused_bank_ranges=unclassified, unused_bank_reads_in_all_routes=0,
+                  unused_bank_writes_in_all_routes=0,
                   original_start=archive_start,
                   real_trdos_loads=check_rom_loads(files, rom_profile) if rom_profile is not None else None,
                   original_start_with_rom=real_start,

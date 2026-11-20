@@ -12,5 +12,27 @@
   "independent_whole_frame_bitmap_oracle": false,
   "irq_delivered": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values_in_prefix": true,
+  "prefix_M1_special": 10,
+  "prefix_M1_general": 11,
+  "own_frame_M1_special": 14,
+  "own_frame_M1_general": 15,
+  "final_toggle_M1": 18,
+  "prefix_full_register_context_except_T_checked": true,
+  "full_frame_varied_I_IM_preserved": true,
+  "full_frame_each_instruction_R_checked": true,
+  "immutable_opcode_and_prefix_bytes_checked": true,
+  "mutable_raster_pairs_checked_from_captured_helper_inputs": true,
+  "mutable_immediate_operands_not_checked_each_step": true,
+  "indexed_CB_exact_four_original_bytes_and_two_M1_checked_steps": 352,
+  "full_frame_M1": {
+    "min": 4146,
+    "max": 8431
+  },
+  "queue_M1": {
+    "min": 4114,
+    "max": 8398
+  },
+  "independent_whole_frame_M1_oracle": false
 }

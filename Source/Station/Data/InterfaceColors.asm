@@ -1,5 +1,5 @@
                 module InterfaceColors
-; Документация [настройки](../../../Docs/SettingsLabels.md)
+                ; Документация [настройки](../../../Docs/SettingsLabels.md)
                 assert $ == #99C2
 InkBits:        FSettingWord { #00, #00 }                                       ; ValueOrRow, KeyMask, порядок исходного массива
 PaperRotate:    FSettingWord { #05, #00 }                                       ; ValueOrRow, KeyMask, порядок исходного массива

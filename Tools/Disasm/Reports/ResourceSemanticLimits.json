@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "9a37fbccac5150d5a83e593c8490d82336f525ba6f2ebd0b5885b3c1d4fce455",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
   "groups": [
     {
       "name": "bank_screen_strips",
@@ -25,7 +25,53 @@
       ],
       "limit": "заголовки и растры доказаны, внекаталожный загрузчик и рисователь проверены, вход из активной игры неизвестен",
       "document": "Docs/BankScreenStrips.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "files": [
+          {
+            "slot": 33,
+            "published_key": "BANK0   C",
+            "physical_sha256": "7f1ee7d1f6280d1c646d0066c9c42e56d4c7d2f8eec17f8bcba1e825e2d8ff07"
+          },
+          {
+            "slot": 34,
+            "published_key": "BANK1   C",
+            "physical_sha256": "9d8c5cd116db7ba399cd1d07eb6123d16eefc6cef1cd29320ffb803e0b39fbf6"
+          },
+          {
+            "slot": 35,
+            "published_key": "BANK2   C",
+            "physical_sha256": "e5596e1080d8886e5084a43317fd6632cdf5ea4e78fb9f69a50631a37c189a3b"
+          },
+          {
+            "slot": 36,
+            "published_key": "BANK3   C",
+            "physical_sha256": "2b64332cdb6e4c41454195fb2f2040f09d2f7a23ecdbc0fa0d2a42bd5b4054f5"
+          },
+          {
+            "slot": 37,
+            "published_key": "BANK4   C",
+            "physical_sha256": "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3"
+          },
+          {
+            "slot": 38,
+            "published_key": "BANK5   C",
+            "physical_sha256": "475a6e428c648fd4f4bd0bc4c1d8082171763f927cdc78a5d825a2fef62d9445"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "bank_partial_strip_copies",
@@ -37,7 +83,29 @@
       ],
       "limit": "точные заголовки и неполные копии растров установлены, штатные потребители неизвестны",
       "document": "Docs/BankScreenStrips.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          37,
+          38
+        ],
+        "files": [
+          {
+            "slot": 37,
+            "published_key": "BANK4   C",
+            "physical_sha256": "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3"
+          },
+          {
+            "slot": 38,
+            "published_key": "BANK5   C",
+            "physical_sha256": "475a6e428c648fd4f4bd0bc4c1d8082171763f927cdc78a5d825a2fef62d9445"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "bank_archive_route_copies",
@@ -51,7 +119,41 @@
       ],
       "limit": "формат маршрутов установлен по исходному архивному рисователю, чтение копий внутри BANK неизвестно",
       "document": "Docs/BankArchiveRouteCopies.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          34,
+          35,
+          37,
+          38
+        ],
+        "files": [
+          {
+            "slot": 34,
+            "published_key": "BANK1   C",
+            "physical_sha256": "9d8c5cd116db7ba399cd1d07eb6123d16eefc6cef1cd29320ffb803e0b39fbf6"
+          },
+          {
+            "slot": 35,
+            "published_key": "BANK2   C",
+            "physical_sha256": "e5596e1080d8886e5084a43317fd6632cdf5ea4e78fb9f69a50631a37c189a3b"
+          },
+          {
+            "slot": 37,
+            "published_key": "BANK4   C",
+            "physical_sha256": "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3"
+          },
+          {
+            "slot": 38,
+            "published_key": "BANK5   C",
+            "physical_sha256": "475a6e428c648fd4f4bd0bc4c1d8082171763f927cdc78a5d825a2fef62d9445"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "bank_strip_staging_tails",
@@ -67,7 +169,53 @@
       ],
       "limit": "исходный LDIR читает хвосты за растром, их подмена не меняет вывод, вход из активной игры неизвестен",
       "document": "Docs/BankStripArchiveConsumer.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "files": [
+          {
+            "slot": 33,
+            "published_key": "BANK0   C",
+            "physical_sha256": "7f1ee7d1f6280d1c646d0066c9c42e56d4c7d2f8eec17f8bcba1e825e2d8ff07"
+          },
+          {
+            "slot": 34,
+            "published_key": "BANK1   C",
+            "physical_sha256": "9d8c5cd116db7ba399cd1d07eb6123d16eefc6cef1cd29320ffb803e0b39fbf6"
+          },
+          {
+            "slot": 35,
+            "published_key": "BANK2   C",
+            "physical_sha256": "e5596e1080d8886e5084a43317fd6632cdf5ea4e78fb9f69a50631a37c189a3b"
+          },
+          {
+            "slot": 36,
+            "published_key": "BANK3   C",
+            "physical_sha256": "2b64332cdb6e4c41454195fb2f2040f09d2f7a23ecdbc0fa0d2a42bd5b4054f5"
+          },
+          {
+            "slot": 37,
+            "published_key": "BANK4   C",
+            "physical_sha256": "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3"
+          },
+          {
+            "slot": 38,
+            "published_key": "BANK5   C",
+            "physical_sha256": "475a6e428c648fd4f4bd0bc4c1d8082171763f927cdc78a5d825a2fef62d9445"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "bank_archive_tile_copies",
@@ -82,7 +230,47 @@
       ],
       "limit": "исходный растровый слой и его чтения подтверждены, использование копий внутри BANK не установлено",
       "document": "Docs/BankArchiveTileLayers.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          33,
+          34,
+          35,
+          37,
+          38
+        ],
+        "files": [
+          {
+            "slot": 33,
+            "published_key": "BANK0   C",
+            "physical_sha256": "7f1ee7d1f6280d1c646d0066c9c42e56d4c7d2f8eec17f8bcba1e825e2d8ff07"
+          },
+          {
+            "slot": 34,
+            "published_key": "BANK1   C",
+            "physical_sha256": "9d8c5cd116db7ba399cd1d07eb6123d16eefc6cef1cd29320ffb803e0b39fbf6"
+          },
+          {
+            "slot": 35,
+            "published_key": "BANK2   C",
+            "physical_sha256": "e5596e1080d8886e5084a43317fd6632cdf5ea4e78fb9f69a50631a37c189a3b"
+          },
+          {
+            "slot": 37,
+            "published_key": "BANK4   C",
+            "physical_sha256": "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3"
+          },
+          {
+            "slot": 38,
+            "published_key": "BANK5   C",
+            "physical_sha256": "475a6e428c648fd4f4bd0bc4c1d8082171763f927cdc78a5d825a2fef62d9445"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "scene1_pixel_planes",
@@ -93,7 +281,23 @@
       ],
       "limit": "исходное ПЗУ загрузило сцену, архивный вывод и восстановление из двух расширенных страниц сверены, вход из активной игры неизвестен",
       "document": "Docs/Scene1PixelPairs.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          30
+        ],
+        "files": [
+          {
+            "slot": 30,
+            "published_key": "scene1pos",
+            "physical_sha256": "059af5067ceffbf683fa614911809394cee26fdd3f118728f6f3490a419c19b1"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "embedded_author_notes",
@@ -122,7 +326,7 @@
         "Source/Resources/24_OBJECT3D/SectorTail.bin",
         "Source/Resources/29_FINALF/SectorTail.bin",
         "Source/Resources/30_scene1po/SectorTail.bin",
-        "Source/Resources/39_BAR/SectorTail.bin",
+        "Source/Resources/39_BAR/CatalogueTail.asm",
         "Source/Resources/40_BD0/SectorTail.bin",
         "Source/Resources/41_BD1/SectorTail.bin",
         "Source/Resources/42_BD2/SectorTail.bin",
@@ -262,7 +466,23 @@
       ],
       "limit": "проверены исходные пары маски и пикселей, геометрия и игровой потребитель не установлены",
       "document": "Docs/FighterAssets.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "published_release_membership": {
+        "scl_member": "MKDEMO2.SCL",
+        "original_slots": [
+          42
+        ],
+        "files": [
+          {
+            "slot": 42,
+            "published_key": "BD2     C",
+            "physical_sha256": "994e5c1afa7eda5d6b1f825c6204040bb3ed019bb75883e28eec892a07a47bdd"
+          }
+        ],
+        "ranges_within_matched_physical_allocations": true,
+        "proves_active_Awaken_entry": false,
+        "proves_every_consumer_or_writer": false
+      }
     },
     {
       "name": "action_transferred_context",
@@ -567,7 +787,27 @@
       ],
       "limit": "при RUN хвост записан в буфер и вытеснен до входа USR, происхождение исходных байтов неизвестно",
       "document": "Docs/BasicProgram.md",
-      "all_game_consumers_and_writers_proved": false
+      "all_game_consumers_and_writers_proved": false,
+      "bootstrap_scope": {
+        "report": "Tools/Disasm/Reports/AwakenBasicRunVerification.json",
+        "report_sha256": "9bd9279d78f1818cff3dc9aedc203927059e2109cad22b4106fd960b021ee703",
+        "resource_file_range": [
+          144,
+          256
+        ],
+        "observed_file_range": [
+          124,
+          256
+        ],
+        "original_values_read_before_overwrite": false,
+        "all_resource_bytes_overwritten_before_USR": true,
+        "USR_entry": 23873,
+        "scope": "original_tokenized_RUN_through_TRDOS_and_BASIC_to_first_USR",
+        "later_disk_sector_reads_excluded": false,
+        "source_bytes_provenance_established": false,
+        "whole_game_unusedness_proved": false,
+        "native_execution": false
+      }
     },
     {
       "name": "station_conditional_rebuild_shift_tail",
@@ -701,8 +941,36 @@
       "all_game_consumers_and_writers_proved": false
     }
   ],
+  "archive_release_provenance": {
+    "archive_sha256": "cd51aa138ee47bf7ce4d74351a1e5f56473efa967ef81e533ddb7fd3cc57eb90",
+    "scl_member": "MKDEMO2.SCL",
+    "scl_sha256": "78369216ce7ec2f876c8a050d4d48882cbf30dca39db88ed0b6d4756116506f0",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "files_physically_matched": 18,
+    "allocated_bytes_matched": 248832,
+    "extracted_manifest_members_additionally_checked": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "comparison_script": "Tools/Disasm/Research/CheckArchiveFighterRelease.py",
+    "comparison_script_sha256": "d7dc3cf2b810ac6e87a11d72fe40a562d2fb9a936bf5a5e63362c23a23a25f7e",
+    "active_Awaken_entry_proved": false,
+    "native_execution": false
+  },
   "classified_format_or_extent_bytes_with_unproved_game_use": 123645,
-  "unclassified_bytes": 10449,
+  "unclassified_bytes": 4749,
   "adjacent_control_header": {
     "control_header_offset": 328,
     "station_header_offset": 14409,

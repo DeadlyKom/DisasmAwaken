@@ -1,0 +1,775 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "a1c8fe73af7f639d570462b23d1b588f7e44a2513544a1d54a74c60fa23f1862",
+  "verified_Map_instructions": 4636,
+  "profiles": [
+    {
+      "root": 59009,
+      "states": 490,
+      "visited_pcs": 330,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58071,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58139,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "root": 59016,
+      "states": 490,
+      "visited_pcs": 330,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58071,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58139,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "root": 59023,
+      "states": 486,
+      "visited_pcs": 326,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58520,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58586,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "root": 59030,
+      "states": 486,
+      "visited_pcs": 326,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58520,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58586,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "root": 59037,
+      "states": 305,
+      "visited_pcs": 251,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58247,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "root": 59044,
+      "states": 305,
+      "visited_pcs": 251,
+      "SP_offset_interval": [
+        -6,
+        2
+      ],
+      "stack_write_offset_interval": [
+        -6,
+        -1
+      ],
+      "return_SP_offsets": [
+        2
+      ],
+      "original_CPU_SP_saved_at_boundaries": [
+        false
+      ],
+      "RasterStack_writers": [
+        {
+          "PC": 58247,
+          "offsets": [
+            -2
+          ]
+        }
+      ],
+      "RasterStack_restores": [
+        {
+          "PC": 58311,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58323,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58790,
+          "offsets": [
+            -2
+          ]
+        },
+        {
+          "PC": 58834,
+          "offsets": [
+            -2
+          ]
+        }
+      ]
+    }
+  ],
+  "direct_RasterStack_word_writers": [
+    58071,
+    58247,
+    58520
+  ],
+  "dispatcher": {
+    "root": 57283,
+    "states": 10590,
+    "visited_pcs": 1028,
+    "SP_offset_interval": [
+      -14,
+      2
+    ],
+    "stack_write_offset_interval": [
+      -14,
+      -1
+    ],
+    "return_SP_offsets": [
+      2
+    ],
+    "original_CPU_SP_saved_at_boundaries": [
+      false
+    ],
+    "RasterStack_writers": [
+      {
+        "PC": 58071,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58247,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58520,
+        "offsets": [
+          -4,
+          -2
+        ]
+      }
+    ],
+    "RasterStack_restores": [
+      {
+        "PC": 58139,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58311,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58323,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58586,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58790,
+        "offsets": [
+          -4,
+          -2
+        ]
+      },
+      {
+        "PC": 58834,
+        "offsets": [
+          -4,
+          -2
+        ]
+      }
+    ]
+  },
+  "DrawMapScene_prefix": {
+    "root": 49152,
+    "states": 10684,
+    "visited_pcs": 1122,
+    "SP_offset_interval": [
+      -16,
+      0
+    ],
+    "stack_write_offset_interval": [
+      -16,
+      -1
+    ],
+    "return_SP_offsets": [
+      0
+    ],
+    "original_CPU_SP_saved_at_boundaries": [
+      false
+    ],
+    "RasterStack_writers": [
+      {
+        "PC": 58071,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58247,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58520,
+        "offsets": [
+          -6,
+          -4
+        ]
+      }
+    ],
+    "RasterStack_restores": [
+      {
+        "PC": 58139,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58311,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58323,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58586,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58790,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58834,
+        "offsets": [
+          -6,
+          -4
+        ]
+      }
+    ]
+  },
+  "DrawMapScene_prefix_stop": 49316,
+  "Map_direct_dispatcher_calls": [
+    49313
+  ],
+  "clip_dispatch_report_sha256": "d797da19ea19eb18ec42600d0ee6b06222845b634cdca1611b3bf96b516035e1",
+  "original_clip_table_targets": [
+    54501,
+    54502,
+    54517,
+    54528,
+    54543,
+    54554,
+    54569,
+    54580,
+    54595,
+    54606,
+    54612,
+    54618,
+    54636,
+    54660,
+    54678,
+    54685,
+    54703,
+    54709,
+    54715,
+    54733,
+    54751,
+    54758,
+    54776,
+    54800,
+    54806,
+    54824,
+    54842,
+    54849,
+    54855,
+    54876,
+    54903,
+    54931,
+    54938,
+    54969,
+    54980,
+    54986,
+    55007,
+    55032,
+    55060,
+    55081,
+    55092,
+    55099,
+    55130,
+    55155,
+    55161,
+    55167,
+    55185,
+    55203,
+    55209,
+    55236,
+    55257,
+    55264,
+    55292,
+    55303,
+    55324,
+    55355,
+    55361,
+    55386,
+    55393,
+    55421,
+    55452,
+    55459,
+    55480,
+    55505,
+    55516,
+    55646,
+    55721,
+    55796,
+    55890,
+    56130,
+    56153
+  ],
+  "original_clip_table_words_preserved_required": true,
+  "DrawMapScene_before_sectors": {
+    "root": 49152,
+    "states": 630654,
+    "visited_pcs": 2920,
+    "SP_offset_interval": [
+      -24,
+      0
+    ],
+    "stack_write_offset_interval": [
+      -24,
+      -1
+    ],
+    "return_SP_offsets": [
+      0
+    ],
+    "original_CPU_SP_saved_at_boundaries": [
+      true
+    ],
+    "RasterStack_writers": [
+      {
+        "PC": 58071,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58247,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58520,
+        "offsets": [
+          -6,
+          -4
+        ]
+      }
+    ],
+    "RasterStack_restores": [
+      {
+        "PC": 58139,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58311,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58323,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58586,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58790,
+        "offsets": [
+          -6,
+          -4
+        ]
+      },
+      {
+        "PC": 58834,
+        "offsets": [
+          -6,
+          -4
+        ]
+      }
+    ]
+  },
+  "DrawMapScene_sector_boundary": 49523,
+  "incomplete_clip_frame_negative_control_rejected": true,
+  "HALT_C14B_requires_context_preserving_wakeup": true,
+  "sector_stack_report_sha256": "6d61aad47ee58a75a2948e72fdcdde0fd6f0ca27a0bf838058cfc572a16c47eb",
+  "full_DrawMapScene_stack_composition": {
+    "ordinary_stack_write_offsets": [
+      -24,
+      -1
+    ],
+    "original_SP_saved_at": 49484,
+    "restore_operand": 49710,
+    "restore_instruction": 49709,
+    "final_RET": 49712,
+    "final_SP_offset": 2,
+    "restore_operand_external_overwrite_excluded": true,
+    "sector_stack_profile": {
+      "name": "DrawMapScene",
+      "start": 49523,
+      "stop_before_SP_restore": 49709,
+      "states": 15879,
+      "visited_pcs": 131,
+      "SP_interval": [
+        61950,
+        62976
+      ],
+      "POP_read_interval": [
+        61950,
+        62975
+      ],
+      "potential_hardware_PC_interval": [
+        61948,
+        62975
+      ],
+      "exit_SP": [
+        62976
+      ],
+      "POP_sites": [
+        {
+          "PC": 49529,
+          "words": 1,
+          "first_SP": 61950,
+          "last_SP": 61950
+        },
+        {
+          "PC": 49530,
+          "words": 128,
+          "first_SP": 61952,
+          "last_SP": 62206
+        },
+        {
+          "PC": 49573,
+          "words": 128,
+          "first_SP": 62208,
+          "last_SP": 62462
+        },
+        {
+          "PC": 49619,
+          "words": 128,
+          "first_SP": 62464,
+          "last_SP": 62718
+        },
+        {
+          "PC": 49664,
+          "words": 128,
+          "first_SP": 62720,
+          "last_SP": 62974
+        }
+      ]
+    },
+    "raster_addresses_or_IRQ_safety_not_proved": true
+  },
+  "misplaced_CPU_SP_save_negative_control_detected": true,
+  "missing_RasterStack_writer_negative_control_rejected": true,
+  "all_condition_outcomes_included": true,
+  "preserved_return_words_required": true,
+  "RasterStack_external_overwrite_excluded": true,
+  "data_arithmetic_evaluated": false,
+  "IRQ_delivered": false,
+  "ordinary_caller_SP_not_established": true,
+  "global_marker_tail_nonuse_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

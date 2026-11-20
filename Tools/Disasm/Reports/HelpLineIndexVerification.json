@@ -30,5 +30,25 @@
   "nonprogress_height_14_proved": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values_in_complete_domain": true,
+  "normal_and_capacity_boundary_instruction_R_checked": true,
+  "all_256_first_LF_search_limit_C_values": true,
+  "immutable_opcodes_and_prefixes_checked": true,
+  "dry_glyph_JP_checked_from_skip_row_contract": true,
+  "other_mutable_immediates_not_checked_each_step": true,
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "own_M1_complete": "4120+11*N",
+  "own_M1_capacity_boundary_before_LDIR": 15384,
+  "own_M1_observed": {
+    "min": 4131,
+    "max": 15373
+  },
+  "full_M1_observed": {
+    "min": 4147,
+    "max": 238308
+  },
+  "full_capacity_boundary_M1_before_LDIR": 238537,
+  "nonprogress_probe_R_not_checked": true,
+  "independent_whole_index_M1_oracle": false
 }

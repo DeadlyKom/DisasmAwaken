@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "cases": 512,
-  "method": "original_compact_decimal_all_bytes_and_buffer_page_crossing",
+  "cases": 131072,
+  "method": "original_compact_decimal_all_AF_and_buffer_page_crossing",
   "omitted_zero_tens_values": [
     100,
     101,
@@ -28,5 +28,20 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_65536_input_AF_per_buffer": true,
+  "all_registers_except_T_checked": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "all_initial_R_values_per_A": true,
+  "exact_only_digit_writes_checked": true,
+  "cpu_stack_not_written": true,
+  "M1_formula": "24 + 3*(hundreds+tens+(hundreds>0)+(tens>0))",
+  "commands_equal_M1": true,
+  "observed_M1_range": [
+    24,
+    60
+  ],
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "varied_alternate_AF_preserved": true,
+  "interrupt_delivery_executed": false
 }

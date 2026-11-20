@@ -26,7 +26,19 @@
     255
   ],
   "IY_required": 23610,
-  "exact_registers_except_R": true,
+  "exact_registers_except_time_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_and_R_step_checked": true,
+  "exact_ROM_address_path_checked": true,
+  "IRQ_acknowledge_M1_checked": true,
+  "ROM_M1_without_low_word_overflow": 119,
+  "ROM_M1_with_low_word_overflow": 121,
+  "HALT_fetches_by_start_tstates": {
+    "0": 1,
+    "100": 17446,
+    "69880": 1
+  },
+  "total_M1_formula": "HALT_fetches + 123 + 2 * low_word_FRAMES_overflow",
   "full_logical_RAM_including_stack": true,
   "write_multiplicity_proved": true,
   "maximum_additional_stack_bytes": 14,

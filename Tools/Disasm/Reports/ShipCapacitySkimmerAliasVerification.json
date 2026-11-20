@@ -47,6 +47,388 @@
   "conditional_current_reader_of_all_four_Unknown00_proved": true,
   "ordinary_ship_selection_reaches_indices_7_to_10_proved": false,
   "actual_skimmer_purchase_or_capacity_use_proved": false,
+  "fixed_base_reader_speed_exclusion": {
+    "Price": {
+      "entry": 50665,
+      "base": 38915,
+      "width": 2,
+      "byte_indices": 256,
+      "distinct_data_read_addresses": 512,
+      "original_hex": "110398e12600e52929c109195e2356c9",
+      "speed_field_intersections": []
+    },
+    "Capacity": {
+      "entry": 50681,
+      "base": 38914,
+      "width": 1,
+      "byte_indices": 256,
+      "distinct_data_read_addresses": 256,
+      "original_hex": "110298e12600e52929c109195e1600c9",
+      "speed_field_intersections": []
+    },
+    "SaleField": {
+      "entry": 50697,
+      "base": 38918,
+      "width": 1,
+      "byte_indices": 256,
+      "distinct_data_read_addresses": 256,
+      "original_hex": "110698c3fcc5",
+      "speed_field_intersections": []
+    },
+    "SkimmerPrice": {
+      "entry": 50703,
+      "base": 38950,
+      "width": 2,
+      "byte_indices": 256,
+      "distinct_data_read_addresses": 512,
+      "original_hex": "112698c3ecc5",
+      "speed_field_intersections": []
+    },
+    "SkimmerLoad": {
+      "entry": 50709,
+      "base": 38953,
+      "width": 1,
+      "byte_indices": 256,
+      "distinct_data_read_addresses": 256,
+      "original_hex": "112998c3fcc5",
+      "speed_field_intersections": []
+    }
+  },
+  "shared_reader_entry_inventory": {
+    "registered_direct_transfers": [
+      {
+        "region": "Text",
+        "pc": 50700,
+        "operation": "JP #C5FC"
+      },
+      {
+        "region": "Text",
+        "pc": 50706,
+        "operation": "JP #C5EC"
+      },
+      {
+        "region": "Text",
+        "pc": 50712,
+        "operation": "JP #C5FC"
+      }
+    ],
+    "token_records_checked": 102,
+    "token_table_sha256": "975931942a75c00a71411af2fdb005d44f66a2de83e51666fc38e16df9a2640f",
+    "fixed_base_token_entries": [
+      {
+        "record": 78,
+        "handler": 50665
+      },
+      {
+        "record": 79,
+        "handler": 50681
+      },
+      {
+        "record": 80,
+        "handler": 50697
+      },
+      {
+        "record": 86,
+        "handler": 50703
+      },
+      {
+        "record": 87,
+        "handler": 50709
+      }
+    ],
+    "token_entries_to_shared_ReadAtBase": [],
+    "fixed_entry_fallthroughs_checked": true,
+    "arbitrary_indirect_entries_exhausted": false,
+    "code_generation_and_unregistered_patches_exhausted": false
+  },
+  "complete_registered_instruction_transport_literal_inventory": {
+    "original_instructions_checked": 50957,
+    "literal_references": [
+      {
+        "region": "Station",
+        "pc": 30763,
+        "slot": 4,
+        "offset": 6871,
+        "operation": "LD HL,#9819",
+        "role": "packed_text_cursor"
+      },
+      {
+        "region": "Text",
+        "pc": 50665,
+        "slot": 5,
+        "offset": 1513,
+        "operation": "LD DE,#9803",
+        "role": "ship_price_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50681,
+        "slot": 5,
+        "offset": 1529,
+        "operation": "LD DE,#9802",
+        "role": "ship_capacity_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50697,
+        "slot": 5,
+        "offset": 1545,
+        "operation": "LD DE,#9806",
+        "role": "ship_sale_field_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50703,
+        "slot": 5,
+        "offset": 1551,
+        "operation": "LD DE,#9826",
+        "role": "skimmer_price_base"
+      },
+      {
+        "region": "Text",
+        "pc": 50709,
+        "slot": 5,
+        "offset": 1557,
+        "operation": "LD DE,#9829",
+        "role": "skimmer_load_base"
+      },
+      {
+        "region": "Text",
+        "pc": 51449,
+        "slot": 5,
+        "offset": 2297,
+        "operation": "LD HL,#9829",
+        "role": "weighted_load_skimmer_base"
+      }
+    ],
+    "packed_cursor_not_pointer": {
+      "pc": 30763,
+      "value": 38937,
+      "x": 25,
+      "y": 152,
+      "destination": 25376,
+      "original_sequence": [
+        {
+          "address": 30763,
+          "operation": "LD HL,#9819",
+          "hex": "211998",
+          "slot": 4,
+          "offset": 6871
+        },
+        {
+          "address": 30766,
+          "operation": "LD (#6320),HL",
+          "hex": "222063",
+          "slot": 4,
+          "offset": 6874
+        },
+        {
+          "address": 30769,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 4,
+          "offset": 6877
+        }
+      ]
+    },
+    "address_bases_found": 6,
+    "other_direct_transport_literals_found": false,
+    "split_byte_or_computed_addresses_exhausted": false,
+    "table_pointer_data_exhausted": false,
+    "all_runtime_memory_accesses_exhausted": false
+  },
+  "station_to_flight_copy_speed_exclusion": {
+    "original_sequences": [
+      {
+        "path": "Source/Station/PrepareFlightTransition.asm",
+        "instructions": [
+          {
+            "address": 32423,
+            "operation": "LD HL,#983B",
+            "hex": "213b98",
+            "slot": 4,
+            "offset": 8531
+          },
+          {
+            "address": 32426,
+            "operation": "LD DE,#4000",
+            "hex": "110040",
+            "slot": 4,
+            "offset": 8534
+          },
+          {
+            "address": 32429,
+            "operation": "LD BC,#0200",
+            "hex": "010002",
+            "slot": 4,
+            "offset": 8537
+          },
+          {
+            "address": 32432,
+            "operation": "LDIR",
+            "hex": "edb0",
+            "slot": 4,
+            "offset": 8540
+          }
+        ]
+      },
+      {
+        "path": "Source/StationExit/LoadAction.asm",
+        "instructions": [
+          {
+            "address": 16951,
+            "operation": "LD HL,#4000",
+            "hex": "210040",
+            "slot": 4,
+            "offset": 8611
+          },
+          {
+            "address": 16954,
+            "operation": "LD DE,#9BBD",
+            "hex": "11bd9b",
+            "slot": 4,
+            "offset": 8614
+          },
+          {
+            "address": 16957,
+            "operation": "LD BC,#0200",
+            "hex": "010002",
+            "slot": 4,
+            "offset": 8617
+          },
+          {
+            "address": 16960,
+            "operation": "LDIR",
+            "hex": "edb0",
+            "slot": 4,
+            "offset": 8620
+          }
+        ]
+      }
+    ],
+    "context_source_start": 38971,
+    "context_source_end_exclusive": 39483,
+    "staging_start": 16384,
+    "flight_destination_start": 39869,
+    "bytes_copied": 512,
+    "transport_start": 38914,
+    "transport_end_exclusive": 38969,
+    "speed_addresses": [
+      38917,
+      38922,
+      38927,
+      38932,
+      38937,
+      38942,
+      38947,
+      38952,
+      38957,
+      38962,
+      38967
+    ],
+    "copied_speed_addresses": [],
+    "entire_transport_table_excluded_from_this_source_window": true,
+    "other_copy_or_consumer_paths_exhausted": false
+  },
+  "save_slot_speed_exclusion": {
+    "requests": [
+      {
+        "path": "Source/Station/HandleSaveSlotAction.asm",
+        "command": 6,
+        "sectors": 2,
+        "buffer_start": 38971,
+        "buffer_end_exclusive": 39483,
+        "instructions": [
+          {
+            "address": 29794,
+            "operation": "LD HL,#983B",
+            "hex": "213b98",
+            "slot": 4,
+            "offset": 5902
+          },
+          {
+            "address": 29797,
+            "operation": "LD DE,(#5CEB)",
+            "hex": "ed5beb5c",
+            "slot": 4,
+            "offset": 5905
+          },
+          {
+            "address": 29801,
+            "operation": "LD B,#02",
+            "hex": "0602",
+            "slot": 4,
+            "offset": 5909
+          },
+          {
+            "address": 29803,
+            "operation": "LD C,#06",
+            "hex": "0e06",
+            "slot": 4,
+            "offset": 5911
+          },
+          {
+            "address": 29805,
+            "operation": "CALL #3D13",
+            "hex": "cd133d",
+            "slot": 4,
+            "offset": 5913
+          }
+        ]
+      },
+      {
+        "path": "Source/Station/HandleLoadSlotAction.asm",
+        "command": 5,
+        "sectors": 2,
+        "buffer_start": 38971,
+        "buffer_end_exclusive": 39483,
+        "instructions": [
+          {
+            "address": 29931,
+            "operation": "LD HL,#983B",
+            "hex": "213b98",
+            "slot": 4,
+            "offset": 6039
+          },
+          {
+            "address": 29934,
+            "operation": "LD DE,(#5CEB)",
+            "hex": "ed5beb5c",
+            "slot": 4,
+            "offset": 6042
+          },
+          {
+            "address": 29938,
+            "operation": "LD B,#02",
+            "hex": "0602",
+            "slot": 4,
+            "offset": 6046
+          },
+          {
+            "address": 29940,
+            "operation": "LD C,#05",
+            "hex": "0e05",
+            "slot": 4,
+            "offset": 6048
+          },
+          {
+            "address": 29942,
+            "operation": "CALL #3D13",
+            "hex": "cd133d",
+            "slot": 4,
+            "offset": 6050
+          }
+        ]
+      }
+    ],
+    "speed_fields_in_transfer_buffer": [],
+    "transport_table_in_transfer_buffer": false,
+    "sector_bytes_assumed": 256,
+    "trdos_or_disk_execution_performed": false,
+    "all_other_persistence_paths_exhausted": false
+  },
+  "speed_fields_checked": 11,
+  "arbitrary_ReadAtBase_and_stack_accesses_exhausted": false,
   "unknown_speed_fields_purpose_proved": false,
   "CPU_execution_performed_by_this_check": false,
   "assembly_executed": false,

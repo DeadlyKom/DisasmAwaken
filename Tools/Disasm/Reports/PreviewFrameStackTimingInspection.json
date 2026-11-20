@@ -1,0 +1,4009 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "ca6f1b657251727375fdb2e1eedf91dcff7c87dac81b0ad02024767a8909757a",
+  "original_matrix_initialization_bytes": 39,
+  "windows": [
+    {
+      "window": [
+        128,
+        96
+      ],
+      "cases": 44,
+      "minimum_base_T": 124020,
+      "maximum_base_T": 333288,
+      "maximum_last_allocated_D3D_overlap_T": 102066
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "cases": 44,
+      "minimum_base_T": 123935,
+      "maximum_base_T": 352339,
+      "maximum_last_allocated_D3D_overlap_T": 102066
+    }
+  ],
+  "cases": [
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 25727,
+      "base_T": 189818,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7213
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85789,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 26228,
+      "base_T": 192980,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7246
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85917,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 26290,
+      "base_T": 193591,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7204
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85735,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 26871,
+      "base_T": 197250,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7201
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85717,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 29408,
+      "base_T": 209871,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5810
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70194,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 29349,
+      "base_T": 210028,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5815
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70178,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 27446,
+      "base_T": 197135,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5818
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70218,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 28092,
+      "base_T": 201169,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5835
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70296,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 17580,
+      "base_T": 131690,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5382
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62078,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 18204,
+      "base_T": 135595,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5386
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62056,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 18865,
+      "base_T": 139900,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5417
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62216,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 19283,
+      "base_T": 142419,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5415
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62204,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 17131,
+      "base_T": 124020,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3764
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49815,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 19294,
+      "base_T": 137870,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3729
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49631,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 20241,
+      "base_T": 144064,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3719
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49617,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 21089,
+      "base_T": 149364,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3733
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49677,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 29014,
+      "base_T": 213676,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8159,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87601,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 31258,
+      "base_T": 228363,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8161,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4383,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87591,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4383,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 31653,
+      "base_T": 230682,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8162,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87619,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 32662,
+      "base_T": 237381,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8143,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87505,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 30016,
+      "base_T": 214521,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6008
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68711,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 30428,
+      "base_T": 217516,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6007
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68683,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 30549,
+      "base_T": 217723,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6005
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68693,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 30512,
+      "base_T": 217437,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5974
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68579,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 25727,
+      "base_T": 189818,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7213
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85789,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 26228,
+      "base_T": 192980,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7246
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85917,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 26290,
+      "base_T": 193591,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7204
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85735,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 26871,
+      "base_T": 197250,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7201
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85717,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 36007,
+      "base_T": 260060,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7784
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86743,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 37627,
+      "base_T": 270734,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7765
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86655,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 39181,
+      "base_T": 280841,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7769
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86677,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 38431,
+      "base_T": 275940,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7784
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86743,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 20171,
+      "base_T": 149672,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5985
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68621,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 23328,
+      "base_T": 170290,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5997
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68671,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 24300,
+      "base_T": 176390,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6007
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68729,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 25110,
+      "base_T": 181618,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5980
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68591,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 20475,
+      "base_T": 150214,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5366
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 61982,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 24455,
+      "base_T": 176188,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5358
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 61912,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 24452,
+      "base_T": 175919,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5377
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62024,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 24444,
+      "base_T": 175406,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5393
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62096,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 38224,
+      "base_T": 276854,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9510
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101992,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 42625,
+      "base_T": 306093,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9526
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 102066,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 42125,
+      "base_T": 301925,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9501
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101962,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 47035,
+      "base_T": 333288,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9491
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101926,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 25703,
+      "base_T": 189681,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7213
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85789,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 26222,
+      "base_T": 192958,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7246
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85917,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 26289,
+      "base_T": 193543,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7204
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85735,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 26858,
+      "base_T": 197191,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7201
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85717,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 29447,
+      "base_T": 209951,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5810
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70194,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 29416,
+      "base_T": 210285,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5815
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70178,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 27507,
+      "base_T": 197395,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5818
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70218,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 28121,
+      "base_T": 201385,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5835
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 70296,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 17563,
+      "base_T": 131601,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5382
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62078,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 18213,
+      "base_T": 135632,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5386
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62056,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 18877,
+      "base_T": 139966,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5417
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62216,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 19282,
+      "base_T": 142404,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5415
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62204,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 17107,
+      "base_T": 123935,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3764
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49815,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 19265,
+      "base_T": 137726,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3729
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49631,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 20215,
+      "base_T": 144042,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3719
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49617,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 21101,
+      "base_T": 149438,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 3733
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50747,
+          "base_T": 49677,
+          "hardware_PC_addresses": [
+            50745,
+            50746
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 29015,
+      "base_T": 213726,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8159,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87601,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 31242,
+      "base_T": 228289,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8161,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4383,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87591,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4383,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 31637,
+      "base_T": 230597,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8162,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87619,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 32695,
+      "base_T": 237525,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 8143,
+        "D3D_code": 1
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50832,
+          "base_T": 87505,
+          "hardware_PC_addresses": [
+            50830,
+            50831
+          ]
+        },
+        "D3D_code": {
+          "pc": 60737,
+          "operation": "POP BC",
+          "SP": 61526,
+          "base_T": 4405,
+          "hardware_PC_addresses": [
+            61524,
+            61525
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 30021,
+      "base_T": 214524,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6008
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68711,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 30429,
+      "base_T": 217483,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6007
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68683,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 30569,
+      "base_T": 217785,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6005
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68693,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 30557,
+      "base_T": 217599,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5974
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68579,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 25703,
+      "base_T": 189681,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7213
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85789,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 26222,
+      "base_T": 192958,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7246
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85917,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 26289,
+      "base_T": 193543,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7204
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85735,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 26858,
+      "base_T": 197191,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7201
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50802,
+          "base_T": 85717,
+          "hardware_PC_addresses": [
+            50800,
+            50801
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 36023,
+      "base_T": 260184,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7784
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86743,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 37638,
+      "base_T": 270749,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7765
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86655,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 39173,
+      "base_T": 280814,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7769
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86677,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 38462,
+      "base_T": 276039,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 7784
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50822,
+          "base_T": 86743,
+          "hardware_PC_addresses": [
+            50820,
+            50821
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 20179,
+      "base_T": 149735,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5985
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68621,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 23340,
+      "base_T": 170301,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5997
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68671,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 24299,
+      "base_T": 176340,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 6007
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68729,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 25137,
+      "base_T": 181738,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5980
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50792,
+          "base_T": 68591,
+          "hardware_PC_addresses": [
+            50790,
+            50791
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 20448,
+      "base_T": 150152,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5366
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 61982,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 24464,
+      "base_T": 176207,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5358
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 61912,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 24490,
+      "base_T": 175997,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5377
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62024,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 24438,
+      "base_T": 175369,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 5393
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50782,
+          "base_T": 62096,
+          "hardware_PC_addresses": [
+            50780,
+            50781
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 0,
+      "accumulator": 0,
+      "instructions": 38191,
+      "base_T": 276678,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9510
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101992,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 1,
+      "accumulator": 1,
+      "instructions": 42615,
+      "base_T": 306144,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9526
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 657,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 102066,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 2,
+      "accumulator": 2,
+      "instructions": 44247,
+      "base_T": 320507,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9501
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101962,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "ordinal": 3,
+      "accumulator": 255,
+      "instructions": 48318,
+      "base_T": 352339,
+      "hypothetical_PUSH_PC_states": {
+        "allocated_D3D": 9491
+      },
+      "first_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 60593,
+          "operation": "LD A,#80",
+          "SP": 52672,
+          "base_T": 679,
+          "hardware_PC_addresses": [
+            52670,
+            52671
+          ]
+        }
+      },
+      "last_hypothetical_overlap": {
+        "allocated_D3D": {
+          "pc": 55824,
+          "operation": "LD SP,#0000",
+          "SP": 50852,
+          "base_T": 101926,
+          "hardware_PC_addresses": [
+            50850,
+            50851
+          ]
+        }
+      }
+    }
+  ],
+  "total_cases": 88,
+  "initial_IFF": 1,
+  "IRQ_delivery": false,
+  "original_DI_in_D3D": false,
+  "CPU_executed": true,
+  "EI_delay_not_used_to_filter_hypothetical_address_inventory": true,
+  "ordinary_entry_SP": 32766,
+  "input_accumulators": [
+    0,
+    1,
+    2,
+    255
+  ],
+  "state_preserved_between_four_frames": true,
+  "additional_wait_states_or_contention": false,
+  "T_origin": "Начало E07F, время предшествующего HALT и ISR не включено",
+  "observation_scope": "Базовое время исходных команд и гипотетические адреса PUSH PC",
+  "excluded": [
+    "Назначенный момент IRQ и его фактическое принятие",
+    "Период и фаза выбранного аппаратного режима",
+    "Доставка IRQ во время заимствованного SP",
+    "Все ориентации, глубины, окна и входные состояния",
+    "Доказательство повреждения либо безопасности всех игровых запусков"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

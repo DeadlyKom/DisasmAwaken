@@ -1193,6 +1193,7 @@ def main():
     from PreviewDrawStateTable import TABLE as PREVIEW_DRAW_STATE_TABLE
     from PreviewEdgeData import TABLES as PREVIEW_EDGE_TABLES, MASK_PATH as EDGE_MASK_PATH, render_masks as render_edge_masks, render as render_edge_records
     from PreviewPolygonData import TABLES as PREVIEWPOLYGONDATA_TABLES, render as render_previewpolygondata
+    from PreviewContourData import TABLES as PREVIEW_CONTOUR_TABLES, render as render_preview_contour
     from PreviewFaceGateData import TABLES as PREVIEWFACEGATEDATA_TABLES, render as render_previewfacegatedata
     from PreviewClipWorkData import TABLES as PREVIEWCLIPWORKDATA_TABLES, render as render_previewclipworkdata
     from PreviewClipProductData import TABLES as PREVIEWCLIPPRODUCTDATA_TABLES, render as render_previewclipproductdata
@@ -1202,6 +1203,13 @@ def main():
     for table in (*PREVIEW_SCENE_TABLES, PREVIEW_DRAW_STATE_TABLE, *PREVIEW_EDGE_TABLES, *PREVIEWPOLYGONDATA_TABLES, *PREVIEWFACEGATEDATA_TABLES, *PREVIEWCLIPWORKDATA_TABLES, *PREVIEWCLIPPRODUCTDATA_TABLES, *PREVIEWLINEWORKDATA_TABLES, *PREVIEWQUEUERENDERDATA_TABLES, *PREVIEWFRAMEDATA_TABLES):
         _, path, start, end, _, _, _ = table
         text, labels = (render_previewframedata if table in PREVIEWFRAMEDATA_TABLES else render_previewqueuerenderdata if table in PREVIEWQUEUERENDERDATA_TABLES else render_previewlineworkdata if table in PREVIEWLINEWORKDATA_TABLES else render_previewclipproductdata if table in PREVIEWCLIPPRODUCTDATA_TABLES else render_previewclipworkdata if table in PREVIEWCLIPWORKDATA_TABLES else render_previewfacegatedata if table in PREVIEWFACEGATEDATA_TABLES else render_previewpolygondata if table in PREVIEWPOLYGONDATA_TABLES else render_edge_records if table in PREVIEW_EDGE_TABLES else render_preview_scene)(data_by_slot[6], table)
+        write(path, text)
+        symbols.update(labels)
+        special[6, start] = (end, path, 0xC000+start)
+    # Физическая страница контура использует существующую структуру двухбайтовой точки.
+    for table in PREVIEW_CONTOUR_TABLES:
+        _, path, start, end, _, _, _ = table
+        text, labels = render_preview_contour(data_by_slot[6], table)
         write(path, text)
         symbols.update(labels)
         special[6, start] = (end, path, 0xC000+start)
@@ -1294,8 +1302,16 @@ def main():
     binary_resources[22,TEXT_FONT_START]=(TEXT_FONT_END,TEXT_FONT_PATH,TEXT_FONT_FORMAT)
     symbols["ControlsTextFont.Pixels"]=0xC600
     # Все байты выделенных суффиксов сохраняются, BASIC с машинными модулями исключён.
-    from AllocatedSectorSuffixResources import RANGES as ALLOCATED_SUFFIX_RANGES
-    for slot,start,end,path,declared in ALLOCATED_SUFFIX_RANGES:binary_resources[slot,start]=(end,path,"ORIGINAL_ALLOCATED_SECTOR_SUFFIX")
+    from AllocatedSectorSuffixResources import RANGES as ALLOCATED_SUFFIX_RANGES, TYPED_SUFFIX_PATHS
+    from BARDirectoryFragment import render as render_bar_directory
+    for slot,start,end,path,declared in ALLOCATED_SUFFIX_RANGES:
+        if slot in TYPED_SUFFIX_PATHS:
+            text,labels=render_bar_directory(data_by_slot[slot][start:end])
+            write(TYPED_SUFFIX_PATHS[slot],text)
+            symbols.update(labels)
+            special[slot,start]=(end,TYPED_SUFFIX_PATHS[slot],None)
+        else:
+            binary_resources[slot,start]=(end,path,"ORIGINAL_ALLOCATED_SECTOR_SUFFIX")
     binary_resources[7, 0x2900] = (0x2B00, "Source/Map/Resources/Squares.bin", "Z80_SPLIT_WORD_SQUARES")
     binary_resources[7, 0x2B00] = (0x2E00, "Source/Map/Resources/RootSeeds.bin", "ROOT_SEED_AND_SPLIT_OFFSET_PAGES")
     binary_resources[4, 0x2900] = (0x2A00, "Source/Station/Resources/FontWidths.bin", "FONT_WIDTHS_256")
@@ -1339,7 +1355,8 @@ def main():
 
     from ClassifyPreviewRenderWorkspace import RESOURCES as PREVIEW_RENDER_INITIAL_STORAGE
     for start,end,path,kind,_ in PREVIEW_RENDER_INITIAL_STORAGE:
-        if kind is not None:binary_resources[6,start]=(end,path,kind)
+        if kind is not None and kind != 'INITIAL_PREVIEW_CONTOUR':
+            binary_resources[6,start]=(end,path,kind)
 
     from ClassifyFighterMaskTail import RESOURCES as FIGHTER_MASK_TAIL
     for start,end,path,kind,_ in FIGHTER_MASK_TAIL:
@@ -1519,10 +1536,15 @@ def main():
                 continue
             if (slot, offset) in special:
                 end, path, origin = special[(slot,offset)]
-                lines.extend([asm(f"assert $ == #{offset:04X}"), asm(f"disp #{origin:04X}"),
-                              asm('include "../'+path[7:]+'"'), asm("ent")])
-                source_map.append(dict(slot=slot,offset=offset,length=end-offset,kind="typed_data",path=path,
-                                       origin=origin,sha256=hashlib.sha256(data[offset:end]).hexdigest()))
+                lines.append(asm(f"assert $ == #{offset:04X}"))
+                if origin is not None:lines.append(asm(f"disp #{origin:04X}"))
+                lines.append(asm('include "../'+path[7:]+'"'))
+                if origin is not None:lines.append(asm("ent"))
+                row=dict(slot=slot,offset=offset,length=end-offset,kind="typed_data",path=path,
+                         origin=origin,sha256=hashlib.sha256(data[offset:end]).hexdigest())
+                if slot in TYPED_SUFFIX_PATHS and path==TYPED_SUFFIX_PATHS[slot]:
+                    row['format']='ORIGINAL_ALLOCATED_SECTOR_SUFFIX'
+                source_map.append(row)
                 offset = end
                 continue
             if offset == 0 and slot in (9, 25, 26, 27, 28):

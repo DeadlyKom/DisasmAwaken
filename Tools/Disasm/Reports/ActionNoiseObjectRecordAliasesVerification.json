@@ -5,6 +5,8 @@
       "rom": "48.rom",
       "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
       "first_copy_seed": 149,
+      "prepared_noise_entry_R_before_probe": 90,
+      "probe_explicitly_sets_refresh_bit7": true,
       "previous_frame_iy": 42795,
       "no_aliases_for_seed_bit7_clear": true,
       "second_copy_seed": 236,
@@ -64,6 +66,8 @@
       "rom": "128-1.rom",
       "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
       "first_copy_seed": 149,
+      "prepared_noise_entry_R_before_probe": 90,
+      "probe_explicitly_sets_refresh_bit7": true,
       "previous_frame_iy": 42795,
       "no_aliases_for_seed_bit7_clear": true,
       "second_copy_seed": 245,
@@ -144,6 +148,69 @@
       "field": "Unknown2B"
     }
   ],
+  "refresh_bit7_writer_inventory": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "registered_instructions_checked": 50957,
+    "registered_game_LD_R_A_instructions": 0,
+    "ROMs": [
+      {
+        "rom": "48.rom",
+        "sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+        "physical_ED4F_candidates": [],
+        "register_restore_sequence": []
+      },
+      {
+        "rom": "128-0.rom",
+        "sha256": "3ba308f23b9471d13d9ba30c23030059a9ce5d4b317b85b86274b132651d1425",
+        "physical_ED4F_candidates": [],
+        "register_restore_sequence": []
+      },
+      {
+        "rom": "128-1.rom",
+        "sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+        "physical_ED4F_candidates": [],
+        "register_restore_sequence": []
+      },
+      {
+        "rom": "trdos504t.rom",
+        "sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+        "physical_ED4F_candidates": [
+          11967
+        ],
+        "register_restore_sequence": [
+          {
+            "pc": 11966,
+            "operation": "POP AF",
+            "hex": "f1"
+          },
+          {
+            "pc": 11967,
+            "operation": "LD R,A",
+            "hex": "ed4f"
+          },
+          {
+            "pc": 11969,
+            "operation": "POP AF",
+            "hex": "f1"
+          },
+          {
+            "pc": 11970,
+            "operation": "LD I,A",
+            "hex": "ed47"
+          },
+          {
+            "pc": 11972,
+            "operation": "DI",
+            "hex": "f3"
+          }
+        ]
+      }
+    ],
+    "ordinary_disk_loading_executes_restore_sequence_proved": false,
+    "initial_native_R_bit7_established": false,
+    "generated_and_unregistered_code_exhausted": false
+  },
   "actual_rom_irq_and_viewport_copy_executed": true,
   "refresh_bit7_and_frames_wrap_prepared": true,
   "key_A_prepared_at_second_irq": true,

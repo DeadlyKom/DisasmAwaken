@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "5b1a88c1d3cabc30a30baea482264e84564786f59187c52ee414e988a74e159a",
+  "original_music_instructions_checked": 1381,
+  "result": {
+    "states": 81,
+    "port_instruction_count": 30,
+    "ports": [
+      48893,
+      49149,
+      65533
+    ],
+    "exits": [
+      56203,
+      58236
+    ],
+    "sites": [
+      {
+        "pc": 56195,
+        "operation": "OUT (C),D",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 56199,
+        "operation": "OUT (C),E",
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "pc": 58137,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58140,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58143,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58146,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58149,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58152,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58155,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58158,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58161,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58164,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58167,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58170,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58173,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58182,
+        "operation": "OUT (C),A",
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "pc": 58186,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58191,
+        "operation": "OUT (C),A",
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "pc": 58195,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58198,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58201,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58204,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58207,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58210,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58213,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58216,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58219,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58222,
+        "operation": "OUTI",
+        "ports": [
+          48893
+        ]
+      },
+      {
+        "pc": 58229,
+        "operation": "OUT (C),L",
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "pc": 58232,
+        "operation": "OUT (C),A",
+        "ports": [
+          49149
+        ]
+      }
+    ]
+  },
+  "roots": [
+    56188,
+    58125
+  ],
+  "incoming_direct_control_transfers": [
+    {
+      "pc": 56072,
+      "target": 56188,
+      "operation": "JR #DB7C"
+    },
+    {
+      "pc": 58108,
+      "target": 58125,
+      "operation": "JP M,#E30D"
+    }
+  ],
+  "paging_decode_mask": 32770,
+  "paging_decode_value": 0,
+  "no_port_matches_7FFD_decode": true,
+  "negative_controls_rejected": 2,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "prerequisites": [
+    "Исходные команды и константы портов сохранены",
+    "Участки вывода входят через их начала или исходные внутренние ветви"
+  ],
+  "excluded": [
+    "Произвольные косвенные входы или возвраты в середину участков",
+    "Внешняя самомодификация команд и констант портов",
+    "Память проигрывателя и другие эффекты ISR",
+    "Полный аппаратный IRQ и слышимое аудио"
+  ]
+}

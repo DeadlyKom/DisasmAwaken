@@ -1,5 +1,5 @@
                 module MarketCategories
-; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
+                ; Документация [генерация рынка](../../../Docs/MarketGeneration.md)
                 assert $ == #94DC
 Category00:     db #03                                                          ; текстиль, общая специализация
 Category01:     db #00                                                          ; сельхозпродукты, аграрная специализация

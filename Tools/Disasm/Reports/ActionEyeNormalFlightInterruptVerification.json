@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "original_action_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+  "watched_addresses": [
+    39832,
+    39833,
+    39834,
+    39835,
+    39836,
+    39837,
+    39838,
+    39839,
+    39840
+  ],
+  "positive_control_real_IX_reader": 44088,
+  "positive_control_reads_by_address": {
+    "39832": 1,
+    "39833": 2,
+    "39834": 2,
+    "39835": 2,
+    "39836": 2,
+    "39837": 2,
+    "39838": 2,
+    "39839": 2,
+    "39840": 2
+  },
+  "CPU_accesses_only": true,
+  "profiles": [
+    {
+      "artificial_values_injected": false,
+      "values_before_first_frame_hex": "000000000000000000",
+      "complete_frame_returns": 64,
+      "accesses": [],
+      "final_values_hex": "000000000000000000",
+      "IFF1_zero_at_every_observed_instruction_after_DI": true,
+      "observed_instructions_after_DI": 1670097,
+      "executed_EI_sites": []
+    },
+    {
+      "artificial_values_injected": true,
+      "values_before_first_frame_hex": "000000000000000000",
+      "complete_frame_returns": 64,
+      "accesses": [],
+      "final_values_hex": "35526f8ca9c6e3001d",
+      "IFF1_zero_at_every_observed_instruction_after_DI": true,
+      "observed_instructions_after_DI": 1670097,
+      "executed_EI_sites": []
+    }
+  ],
+  "no_keys": true,
+  "trdos_substituted": true,
+  "irq_injected": false,
+  "all_game_paths_exhausted": false,
+  "original_STP_purpose_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "normal_flight_interrupt_state_checked": true,
+  "normal_maskable_IRQ_blocked_by_IFF1_in_profiles": true,
+  "original_EI_positive_control_sets_IFF1": true,
+  "registered_interrupt_control_sites": [
+    {
+      "region": "Action",
+      "pc": 24698,
+      "operation": "EI"
+    },
+    {
+      "region": "Action",
+      "pc": 24700,
+      "operation": "DI"
+    },
+    {
+      "region": "Action",
+      "pc": 16896,
+      "operation": "DI"
+    },
+    {
+      "region": "Action",
+      "pc": 16948,
+      "operation": "DI"
+    },
+    {
+      "region": "Action",
+      "pc": 16982,
+      "operation": "DI"
+    },
+    {
+      "region": "Action",
+      "pc": 43053,
+      "operation": "DI"
+    },
+    {
+      "region": "Controls",
+      "pc": 56105,
+      "operation": "DI"
+    },
+    {
+      "region": "Controls",
+      "pc": 24139,
+      "operation": "DI"
+    },
+    {
+      "region": "Controls",
+      "pc": 16384,
+      "operation": "DI"
+    },
+    {
+      "region": "Controls",
+      "pc": 56599,
+      "operation": "DI"
+    },
+    {
+      "region": "Controls",
+      "pc": 16927,
+      "operation": "DI"
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "unregistered_and_generated_instruction_paths_excluded": false,
+  "NMI_excluded": true,
+  "all_other_game_paths_exhausted": false
+}

@@ -1,0 +1,913 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 178,
+  "physical_station_tail": "Source/Resources/04_STATIONF/Unclassified94DE_A000.bin",
+  "station_bank_context": 0,
+  "original_interface_records": 46,
+  "cell_owner_code": 1,
+  "index_pair_high_byte": 0,
+  "original_DrawPointer_start": 25619,
+  "first_flag_read_PC": 25648,
+  "stop_PC": 25649,
+  "reads": [
+    {
+      "owner_table_index": 62,
+      "address": 62689,
+      "value": 0
+    },
+    {
+      "owner_table_index": 63,
+      "address": 62705,
+      "value": 0
+    },
+    {
+      "owner_table_index": 64,
+      "address": 62721,
+      "value": 0
+    },
+    {
+      "owner_table_index": 65,
+      "address": 62737,
+      "value": 0
+    },
+    {
+      "owner_table_index": 66,
+      "address": 62753,
+      "value": 0
+    },
+    {
+      "owner_table_index": 67,
+      "address": 62769,
+      "value": 0
+    },
+    {
+      "owner_table_index": 68,
+      "address": 62785,
+      "value": 0
+    },
+    {
+      "owner_table_index": 69,
+      "address": 62801,
+      "value": 0
+    },
+    {
+      "owner_table_index": 70,
+      "address": 62817,
+      "value": 0
+    },
+    {
+      "owner_table_index": 71,
+      "address": 62833,
+      "value": 0
+    },
+    {
+      "owner_table_index": 72,
+      "address": 62849,
+      "value": 0
+    },
+    {
+      "owner_table_index": 73,
+      "address": 62865,
+      "value": 0
+    },
+    {
+      "owner_table_index": 74,
+      "address": 62881,
+      "value": 0
+    },
+    {
+      "owner_table_index": 75,
+      "address": 62897,
+      "value": 0
+    },
+    {
+      "owner_table_index": 76,
+      "address": 62913,
+      "value": 0
+    },
+    {
+      "owner_table_index": 77,
+      "address": 62929,
+      "value": 0
+    },
+    {
+      "owner_table_index": 78,
+      "address": 62945,
+      "value": 0
+    },
+    {
+      "owner_table_index": 79,
+      "address": 62961,
+      "value": 0
+    },
+    {
+      "owner_table_index": 80,
+      "address": 62977,
+      "value": 0
+    },
+    {
+      "owner_table_index": 81,
+      "address": 62993,
+      "value": 0
+    },
+    {
+      "owner_table_index": 82,
+      "address": 63009,
+      "value": 0
+    },
+    {
+      "owner_table_index": 83,
+      "address": 63025,
+      "value": 0
+    },
+    {
+      "owner_table_index": 84,
+      "address": 63041,
+      "value": 0
+    },
+    {
+      "owner_table_index": 85,
+      "address": 63057,
+      "value": 0
+    },
+    {
+      "owner_table_index": 86,
+      "address": 63073,
+      "value": 0
+    },
+    {
+      "owner_table_index": 87,
+      "address": 63089,
+      "value": 0
+    },
+    {
+      "owner_table_index": 88,
+      "address": 63105,
+      "value": 0
+    },
+    {
+      "owner_table_index": 89,
+      "address": 63121,
+      "value": 0
+    },
+    {
+      "owner_table_index": 90,
+      "address": 63137,
+      "value": 0
+    },
+    {
+      "owner_table_index": 91,
+      "address": 63153,
+      "value": 0
+    },
+    {
+      "owner_table_index": 92,
+      "address": 63169,
+      "value": 0
+    },
+    {
+      "owner_table_index": 93,
+      "address": 63185,
+      "value": 0
+    },
+    {
+      "owner_table_index": 94,
+      "address": 63201,
+      "value": 0
+    },
+    {
+      "owner_table_index": 95,
+      "address": 63217,
+      "value": 0
+    },
+    {
+      "owner_table_index": 96,
+      "address": 63233,
+      "value": 0
+    },
+    {
+      "owner_table_index": 97,
+      "address": 63249,
+      "value": 0
+    },
+    {
+      "owner_table_index": 98,
+      "address": 63265,
+      "value": 0
+    },
+    {
+      "owner_table_index": 99,
+      "address": 63281,
+      "value": 0
+    },
+    {
+      "owner_table_index": 100,
+      "address": 63297,
+      "value": 0
+    },
+    {
+      "owner_table_index": 101,
+      "address": 63313,
+      "value": 0
+    },
+    {
+      "owner_table_index": 102,
+      "address": 63329,
+      "value": 0
+    },
+    {
+      "owner_table_index": 103,
+      "address": 63345,
+      "value": 0
+    },
+    {
+      "owner_table_index": 104,
+      "address": 63361,
+      "value": 0
+    },
+    {
+      "owner_table_index": 105,
+      "address": 63377,
+      "value": 0
+    },
+    {
+      "owner_table_index": 106,
+      "address": 63393,
+      "value": 0
+    },
+    {
+      "owner_table_index": 107,
+      "address": 63409,
+      "value": 0
+    },
+    {
+      "owner_table_index": 108,
+      "address": 63425,
+      "value": 0
+    },
+    {
+      "owner_table_index": 109,
+      "address": 63441,
+      "value": 0
+    },
+    {
+      "owner_table_index": 110,
+      "address": 63457,
+      "value": 0
+    },
+    {
+      "owner_table_index": 111,
+      "address": 63473,
+      "value": 0
+    },
+    {
+      "owner_table_index": 112,
+      "address": 63489,
+      "value": 0
+    },
+    {
+      "owner_table_index": 113,
+      "address": 63505,
+      "value": 0
+    },
+    {
+      "owner_table_index": 114,
+      "address": 63521,
+      "value": 0
+    },
+    {
+      "owner_table_index": 115,
+      "address": 63537,
+      "value": 0
+    },
+    {
+      "owner_table_index": 116,
+      "address": 63553,
+      "value": 0
+    },
+    {
+      "owner_table_index": 117,
+      "address": 63569,
+      "value": 0
+    },
+    {
+      "owner_table_index": 118,
+      "address": 63585,
+      "value": 0
+    },
+    {
+      "owner_table_index": 119,
+      "address": 63601,
+      "value": 0
+    },
+    {
+      "owner_table_index": 120,
+      "address": 63617,
+      "value": 0
+    },
+    {
+      "owner_table_index": 121,
+      "address": 63633,
+      "value": 0
+    },
+    {
+      "owner_table_index": 122,
+      "address": 63649,
+      "value": 0
+    },
+    {
+      "owner_table_index": 123,
+      "address": 63665,
+      "value": 0
+    },
+    {
+      "owner_table_index": 124,
+      "address": 63681,
+      "value": 0
+    },
+    {
+      "owner_table_index": 125,
+      "address": 63697,
+      "value": 0
+    },
+    {
+      "owner_table_index": 126,
+      "address": 63713,
+      "value": 0
+    },
+    {
+      "owner_table_index": 127,
+      "address": 63729,
+      "value": 0
+    },
+    {
+      "owner_table_index": 128,
+      "address": 63745,
+      "value": 0
+    },
+    {
+      "owner_table_index": 129,
+      "address": 63761,
+      "value": 0
+    },
+    {
+      "owner_table_index": 130,
+      "address": 63777,
+      "value": 0
+    },
+    {
+      "owner_table_index": 131,
+      "address": 63793,
+      "value": 0
+    },
+    {
+      "owner_table_index": 132,
+      "address": 63809,
+      "value": 0
+    },
+    {
+      "owner_table_index": 133,
+      "address": 63825,
+      "value": 0
+    },
+    {
+      "owner_table_index": 134,
+      "address": 63841,
+      "value": 0
+    },
+    {
+      "owner_table_index": 135,
+      "address": 63857,
+      "value": 0
+    },
+    {
+      "owner_table_index": 136,
+      "address": 63873,
+      "value": 0
+    },
+    {
+      "owner_table_index": 137,
+      "address": 63889,
+      "value": 0
+    },
+    {
+      "owner_table_index": 138,
+      "address": 63905,
+      "value": 0
+    },
+    {
+      "owner_table_index": 139,
+      "address": 63921,
+      "value": 0
+    },
+    {
+      "owner_table_index": 140,
+      "address": 63937,
+      "value": 0
+    },
+    {
+      "owner_table_index": 141,
+      "address": 63953,
+      "value": 0
+    },
+    {
+      "owner_table_index": 142,
+      "address": 63969,
+      "value": 0
+    },
+    {
+      "owner_table_index": 143,
+      "address": 63985,
+      "value": 0
+    },
+    {
+      "owner_table_index": 144,
+      "address": 64001,
+      "value": 0
+    },
+    {
+      "owner_table_index": 145,
+      "address": 64017,
+      "value": 0
+    },
+    {
+      "owner_table_index": 146,
+      "address": 64033,
+      "value": 0
+    },
+    {
+      "owner_table_index": 147,
+      "address": 64049,
+      "value": 0
+    },
+    {
+      "owner_table_index": 148,
+      "address": 64065,
+      "value": 0
+    },
+    {
+      "owner_table_index": 149,
+      "address": 64081,
+      "value": 0
+    },
+    {
+      "owner_table_index": 150,
+      "address": 64097,
+      "value": 0
+    },
+    {
+      "owner_table_index": 151,
+      "address": 64113,
+      "value": 0
+    },
+    {
+      "owner_table_index": 152,
+      "address": 64129,
+      "value": 0
+    },
+    {
+      "owner_table_index": 153,
+      "address": 64145,
+      "value": 0
+    },
+    {
+      "owner_table_index": 154,
+      "address": 64161,
+      "value": 0
+    },
+    {
+      "owner_table_index": 155,
+      "address": 64177,
+      "value": 0
+    },
+    {
+      "owner_table_index": 156,
+      "address": 64193,
+      "value": 0
+    },
+    {
+      "owner_table_index": 157,
+      "address": 64209,
+      "value": 0
+    },
+    {
+      "owner_table_index": 158,
+      "address": 64225,
+      "value": 0
+    },
+    {
+      "owner_table_index": 159,
+      "address": 64241,
+      "value": 0
+    },
+    {
+      "owner_table_index": 160,
+      "address": 64257,
+      "value": 0
+    },
+    {
+      "owner_table_index": 161,
+      "address": 64273,
+      "value": 0
+    },
+    {
+      "owner_table_index": 162,
+      "address": 64289,
+      "value": 0
+    },
+    {
+      "owner_table_index": 163,
+      "address": 64305,
+      "value": 0
+    },
+    {
+      "owner_table_index": 164,
+      "address": 64321,
+      "value": 0
+    },
+    {
+      "owner_table_index": 165,
+      "address": 64337,
+      "value": 0
+    },
+    {
+      "owner_table_index": 166,
+      "address": 64353,
+      "value": 0
+    },
+    {
+      "owner_table_index": 167,
+      "address": 64369,
+      "value": 0
+    },
+    {
+      "owner_table_index": 168,
+      "address": 64385,
+      "value": 0
+    },
+    {
+      "owner_table_index": 169,
+      "address": 64401,
+      "value": 0
+    },
+    {
+      "owner_table_index": 170,
+      "address": 64417,
+      "value": 0
+    },
+    {
+      "owner_table_index": 171,
+      "address": 64433,
+      "value": 0
+    },
+    {
+      "owner_table_index": 172,
+      "address": 64449,
+      "value": 0
+    },
+    {
+      "owner_table_index": 173,
+      "address": 64465,
+      "value": 0
+    },
+    {
+      "owner_table_index": 174,
+      "address": 64481,
+      "value": 0
+    },
+    {
+      "owner_table_index": 175,
+      "address": 64497,
+      "value": 0
+    },
+    {
+      "owner_table_index": 176,
+      "address": 64513,
+      "value": 0
+    },
+    {
+      "owner_table_index": 177,
+      "address": 64529,
+      "value": 0
+    },
+    {
+      "owner_table_index": 178,
+      "address": 64545,
+      "value": 0
+    },
+    {
+      "owner_table_index": 179,
+      "address": 64561,
+      "value": 0
+    },
+    {
+      "owner_table_index": 180,
+      "address": 64577,
+      "value": 0
+    },
+    {
+      "owner_table_index": 181,
+      "address": 64593,
+      "value": 0
+    },
+    {
+      "owner_table_index": 182,
+      "address": 64609,
+      "value": 0
+    },
+    {
+      "owner_table_index": 183,
+      "address": 64625,
+      "value": 0
+    },
+    {
+      "owner_table_index": 184,
+      "address": 64641,
+      "value": 0
+    },
+    {
+      "owner_table_index": 185,
+      "address": 64657,
+      "value": 0
+    },
+    {
+      "owner_table_index": 186,
+      "address": 64673,
+      "value": 0
+    },
+    {
+      "owner_table_index": 187,
+      "address": 64689,
+      "value": 0
+    },
+    {
+      "owner_table_index": 188,
+      "address": 64705,
+      "value": 0
+    },
+    {
+      "owner_table_index": 189,
+      "address": 64721,
+      "value": 0
+    },
+    {
+      "owner_table_index": 190,
+      "address": 64737,
+      "value": 0
+    },
+    {
+      "owner_table_index": 191,
+      "address": 64753,
+      "value": 0
+    },
+    {
+      "owner_table_index": 192,
+      "address": 64769,
+      "value": 0
+    },
+    {
+      "owner_table_index": 193,
+      "address": 64785,
+      "value": 0
+    },
+    {
+      "owner_table_index": 194,
+      "address": 64801,
+      "value": 0
+    },
+    {
+      "owner_table_index": 195,
+      "address": 64817,
+      "value": 0
+    },
+    {
+      "owner_table_index": 196,
+      "address": 64833,
+      "value": 0
+    },
+    {
+      "owner_table_index": 197,
+      "address": 64849,
+      "value": 0
+    },
+    {
+      "owner_table_index": 198,
+      "address": 64865,
+      "value": 0
+    },
+    {
+      "owner_table_index": 199,
+      "address": 64881,
+      "value": 0
+    },
+    {
+      "owner_table_index": 200,
+      "address": 64897,
+      "value": 0
+    },
+    {
+      "owner_table_index": 201,
+      "address": 64913,
+      "value": 0
+    },
+    {
+      "owner_table_index": 202,
+      "address": 64929,
+      "value": 0
+    },
+    {
+      "owner_table_index": 203,
+      "address": 64945,
+      "value": 0
+    },
+    {
+      "owner_table_index": 204,
+      "address": 64961,
+      "value": 0
+    },
+    {
+      "owner_table_index": 205,
+      "address": 64977,
+      "value": 0
+    },
+    {
+      "owner_table_index": 206,
+      "address": 64993,
+      "value": 0
+    },
+    {
+      "owner_table_index": 207,
+      "address": 65009,
+      "value": 0
+    },
+    {
+      "owner_table_index": 208,
+      "address": 65025,
+      "value": 0
+    },
+    {
+      "owner_table_index": 209,
+      "address": 65041,
+      "value": 0
+    },
+    {
+      "owner_table_index": 210,
+      "address": 65057,
+      "value": 0
+    },
+    {
+      "owner_table_index": 211,
+      "address": 65073,
+      "value": 0
+    },
+    {
+      "owner_table_index": 212,
+      "address": 65089,
+      "value": 0
+    },
+    {
+      "owner_table_index": 213,
+      "address": 65105,
+      "value": 0
+    },
+    {
+      "owner_table_index": 214,
+      "address": 65121,
+      "value": 0
+    },
+    {
+      "owner_table_index": 215,
+      "address": 65137,
+      "value": 0
+    },
+    {
+      "owner_table_index": 216,
+      "address": 65153,
+      "value": 0
+    },
+    {
+      "owner_table_index": 217,
+      "address": 65169,
+      "value": 0
+    },
+    {
+      "owner_table_index": 218,
+      "address": 65185,
+      "value": 0
+    },
+    {
+      "owner_table_index": 219,
+      "address": 65201,
+      "value": 0
+    },
+    {
+      "owner_table_index": 220,
+      "address": 65217,
+      "value": 0
+    },
+    {
+      "owner_table_index": 221,
+      "address": 65233,
+      "value": 0
+    },
+    {
+      "owner_table_index": 222,
+      "address": 65249,
+      "value": 0
+    },
+    {
+      "owner_table_index": 223,
+      "address": 65265,
+      "value": 0
+    },
+    {
+      "owner_table_index": 224,
+      "address": 65281,
+      "value": 0
+    },
+    {
+      "owner_table_index": 225,
+      "address": 65297,
+      "value": 0
+    },
+    {
+      "owner_table_index": 226,
+      "address": 65313,
+      "value": 0
+    },
+    {
+      "owner_table_index": 227,
+      "address": 65329,
+      "value": 0
+    },
+    {
+      "owner_table_index": 228,
+      "address": 65345,
+      "value": 0
+    },
+    {
+      "owner_table_index": 229,
+      "address": 65361,
+      "value": 0
+    },
+    {
+      "owner_table_index": 230,
+      "address": 65377,
+      "value": 0
+    },
+    {
+      "owner_table_index": 231,
+      "address": 65393,
+      "value": 0
+    },
+    {
+      "owner_table_index": 232,
+      "address": 65409,
+      "value": 0
+    },
+    {
+      "owner_table_index": 233,
+      "address": 65425,
+      "value": 0
+    },
+    {
+      "owner_table_index": 234,
+      "address": 65441,
+      "value": 0
+    },
+    {
+      "owner_table_index": 235,
+      "address": 65457,
+      "value": 0
+    },
+    {
+      "owner_table_index": 236,
+      "address": 65473,
+      "value": 0
+    },
+    {
+      "owner_table_index": 237,
+      "address": 65489,
+      "value": 0
+    },
+    {
+      "owner_table_index": 238,
+      "address": 65505,
+      "value": 0
+    },
+    {
+      "owner_table_index": 239,
+      "address": 65521,
+      "value": 0
+    }
+  ],
+  "tail_writes": 0,
+  "original_tail_bytes_preserved": true,
+  "invalid_owner_indices_supplied": true,
+  "normal_game_origin_of_these_indices_proved": false,
+  "full_DrawPointer_or_callback_executed": false,
+  "physical_paging_emulated": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

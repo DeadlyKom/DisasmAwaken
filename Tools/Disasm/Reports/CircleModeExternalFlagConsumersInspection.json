@@ -1,0 +1,281 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "method": "original_bytes_and_two_established_return_routes",
+  "common_control_return": [
+    {
+      "region": "Controls",
+      "address": 53796,
+      "operation": "JP #D232",
+      "hex": "c332d2"
+    },
+    {
+      "region": "Controls",
+      "address": 53810,
+      "operation": "CALL #D236",
+      "hex": "cd36d2"
+    },
+    {
+      "region": "Controls",
+      "address": 53813,
+      "operation": "RET",
+      "hex": "c9"
+    },
+    {
+      "region": "Controls",
+      "address": 52999,
+      "operation": "CALL #D21A",
+      "hex": "cd1ad2"
+    },
+    {
+      "region": "Controls",
+      "address": 53002,
+      "operation": "RET",
+      "hex": "c9"
+    }
+  ],
+  "returned_Mode_tests": [
+    [
+      {
+        "region": "Controls",
+        "address": 53769,
+        "operation": "LD A,(#D18C)",
+        "hex": "3a8cd1"
+      },
+      {
+        "region": "Controls",
+        "address": 53772,
+        "operation": "AND A",
+        "hex": "a7"
+      }
+    ],
+    [
+      {
+        "region": "Controls",
+        "address": 53778,
+        "operation": "LD A,(#D18C)",
+        "hex": "3a8cd1"
+      },
+      {
+        "region": "Controls",
+        "address": 53781,
+        "operation": "AND A",
+        "hex": "a7"
+      }
+    ],
+    [
+      {
+        "region": "Controls",
+        "address": 54521,
+        "operation": "LD A,(#D18C)",
+        "hex": "3a8cd1"
+      },
+      {
+        "region": "Controls",
+        "address": 54524,
+        "operation": "AND A",
+        "hex": "a7"
+      }
+    ]
+  ],
+  "flags_preserving_page_switch": [
+    {
+      "region": "Action",
+      "address": 43803,
+      "operation": "PUSH BC",
+      "hex": "c5"
+    },
+    {
+      "region": "Action",
+      "address": 43804,
+      "operation": "LD BC,#7FFD",
+      "hex": "01fd7f"
+    },
+    {
+      "region": "Action",
+      "address": 43807,
+      "operation": "OUT (C),A",
+      "hex": "ed79"
+    },
+    {
+      "region": "Action",
+      "address": 43809,
+      "operation": "POP BC",
+      "hex": "c1"
+    },
+    {
+      "region": "Action",
+      "address": 43810,
+      "operation": "RET",
+      "hex": "c9"
+    }
+  ],
+  "routes": [
+    {
+      "name": "body_then_wide_vectors",
+      "verified_instructions": [
+        {
+          "region": "Action",
+          "address": 27405,
+          "operation": "CALL #CEFA",
+          "hex": "cdface"
+        },
+        {
+          "region": "Action",
+          "address": 27408,
+          "operation": "LD A,#10",
+          "hex": "3e10"
+        },
+        {
+          "region": "Action",
+          "address": 27410,
+          "operation": "CALL #AB1B",
+          "hex": "cd1bab"
+        },
+        {
+          "region": "Action",
+          "address": 27413,
+          "operation": "RET",
+          "hex": "c9"
+        },
+        {
+          "region": "Action",
+          "address": 57541,
+          "operation": "CALL NZ,#6A6E",
+          "hex": "c46e6a"
+        },
+        {
+          "region": "Action",
+          "address": 57544,
+          "operation": "CALL #6B16",
+          "hex": "cd166b"
+        },
+        {
+          "region": "Action",
+          "address": 27414,
+          "operation": "LD A,#80",
+          "hex": "3e80"
+        },
+        {
+          "region": "Action",
+          "address": 27416,
+          "operation": "LD (#9B87),A",
+          "hex": "32879b"
+        },
+        {
+          "region": "Action",
+          "address": 27419,
+          "operation": "LD (#9B88),A",
+          "hex": "32889b"
+        },
+        {
+          "region": "Action",
+          "address": 27422,
+          "operation": "LD (#9B89),A",
+          "hex": "32899b"
+        },
+        {
+          "region": "Action",
+          "address": 27425,
+          "operation": "LD A,(#688B)",
+          "hex": "3a8b68"
+        },
+        {
+          "region": "Action",
+          "address": 27428,
+          "operation": "OR A",
+          "hex": "b7"
+        },
+        {
+          "region": "Action",
+          "address": 27429,
+          "operation": "RET Z",
+          "hex": "c8"
+        }
+      ],
+      "returned_Mode_dependent_flag_mask": 236,
+      "normalized_at": 27428,
+      "dependency_mask_after_normalizer": 0,
+      "next_condition_at": 27429
+    },
+    {
+      "name": "wide_vector_loop",
+      "verified_instructions": [
+        {
+          "region": "Action",
+          "address": 27782,
+          "operation": "CALL #CEFA",
+          "hex": "cdface"
+        },
+        {
+          "region": "Action",
+          "address": 27785,
+          "operation": "LD A,#10",
+          "hex": "3e10"
+        },
+        {
+          "region": "Action",
+          "address": 27787,
+          "operation": "CALL #AB1B",
+          "hex": "cd1bab"
+        },
+        {
+          "region": "Action",
+          "address": 27790,
+          "operation": "RET",
+          "hex": "c9"
+        },
+        {
+          "region": "Action",
+          "address": 27464,
+          "operation": "CALL #6C7E",
+          "hex": "cd7e6c"
+        },
+        {
+          "region": "Action",
+          "address": 27467,
+          "operation": "POP BC",
+          "hex": "c1"
+        },
+        {
+          "region": "Action",
+          "address": 27468,
+          "operation": "POP IY",
+          "hex": "fde1"
+        },
+        {
+          "region": "Action",
+          "address": 27470,
+          "operation": "POP DE",
+          "hex": "d1"
+        },
+        {
+          "region": "Action",
+          "address": 27471,
+          "operation": "DEC C",
+          "hex": "0d"
+        },
+        {
+          "region": "Action",
+          "address": 27472,
+          "operation": "JR NZ,#6B64",
+          "hex": "2012"
+        }
+      ],
+      "returned_Mode_dependent_flag_mask": 236,
+      "normalized_at": 27471,
+      "dependency_mask_after_normalizer": 0,
+      "next_condition_at": 27472
+    }
+  ],
+  "AND_Mode_Carry_constant_zero": true,
+  "DEC_C_does_not_erase_arbitrary_Carry": true,
+  "valid_call_frames_and_child_contracts_required": true,
+  "prior_saved_AF_and_other_register_dependencies_not_reproved": true,
+  "complete_external_call_graph_proved": false,
+  "whole_raster_independence_proved": false,
+  "original_graphics_intent_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

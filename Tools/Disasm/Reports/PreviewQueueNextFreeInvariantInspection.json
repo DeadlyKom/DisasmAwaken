@@ -1,0 +1,219 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_transition_instructions_checked": 13,
+  "direct_absolute_writers_all_contexts": [
+    {
+      "region": "Action",
+      "address": 49153,
+      "operation": "LD (#CF03),A"
+    },
+    {
+      "region": "Action",
+      "address": 51523,
+      "operation": "LD (#CF03),A"
+    },
+    {
+      "region": "ThreeD",
+      "address": 49153,
+      "operation": "LD (#CF03),A"
+    },
+    {
+      "region": "ThreeD",
+      "address": 51523,
+      "operation": "LD (#CF03),A"
+    },
+    {
+      "region": "D3D",
+      "address": 60570,
+      "operation": "LD (#CF02),HL"
+    },
+    {
+      "region": "D3D",
+      "address": 61135,
+      "operation": "LD (#CF03),A"
+    }
+  ],
+  "D3D_direct_absolute_writers": [
+    60570,
+    61135
+  ],
+  "reachable_index_states_under_assumptions": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    98,
+    112,
+    126,
+    140,
+    154,
+    168,
+    182,
+    196,
+    210,
+    224,
+    238,
+    252
+  ],
+  "successful_transitions": [
+    {
+      "old": 0,
+      "new": 14,
+      "first_node_byte": 50944,
+      "last_node_byte": 50957,
+      "final_SP": 50945
+    },
+    {
+      "old": 14,
+      "new": 28,
+      "first_node_byte": 50958,
+      "last_node_byte": 50971,
+      "final_SP": 50959
+    },
+    {
+      "old": 28,
+      "new": 42,
+      "first_node_byte": 50972,
+      "last_node_byte": 50985,
+      "final_SP": 50973
+    },
+    {
+      "old": 42,
+      "new": 56,
+      "first_node_byte": 50986,
+      "last_node_byte": 50999,
+      "final_SP": 50987
+    },
+    {
+      "old": 56,
+      "new": 70,
+      "first_node_byte": 51000,
+      "last_node_byte": 51013,
+      "final_SP": 51001
+    },
+    {
+      "old": 70,
+      "new": 84,
+      "first_node_byte": 51014,
+      "last_node_byte": 51027,
+      "final_SP": 51015
+    },
+    {
+      "old": 84,
+      "new": 98,
+      "first_node_byte": 51028,
+      "last_node_byte": 51041,
+      "final_SP": 51029
+    },
+    {
+      "old": 98,
+      "new": 112,
+      "first_node_byte": 51042,
+      "last_node_byte": 51055,
+      "final_SP": 51043
+    },
+    {
+      "old": 112,
+      "new": 126,
+      "first_node_byte": 51056,
+      "last_node_byte": 51069,
+      "final_SP": 51057
+    },
+    {
+      "old": 126,
+      "new": 140,
+      "first_node_byte": 51070,
+      "last_node_byte": 51083,
+      "final_SP": 51071
+    },
+    {
+      "old": 140,
+      "new": 154,
+      "first_node_byte": 51084,
+      "last_node_byte": 51097,
+      "final_SP": 51085
+    },
+    {
+      "old": 154,
+      "new": 168,
+      "first_node_byte": 51098,
+      "last_node_byte": 51111,
+      "final_SP": 51099
+    },
+    {
+      "old": 168,
+      "new": 182,
+      "first_node_byte": 51112,
+      "last_node_byte": 51125,
+      "final_SP": 51113
+    },
+    {
+      "old": 182,
+      "new": 196,
+      "first_node_byte": 51126,
+      "last_node_byte": 51139,
+      "final_SP": 51127
+    },
+    {
+      "old": 196,
+      "new": 210,
+      "first_node_byte": 51140,
+      "last_node_byte": 51153,
+      "final_SP": 51141
+    },
+    {
+      "old": 210,
+      "new": 224,
+      "first_node_byte": 51154,
+      "last_node_byte": 51167,
+      "final_SP": 51155
+    },
+    {
+      "old": 224,
+      "new": 238,
+      "first_node_byte": 51168,
+      "last_node_byte": 51181,
+      "final_SP": 51169
+    },
+    {
+      "old": 238,
+      "new": 252,
+      "first_node_byte": 51182,
+      "last_node_byte": 51195,
+      "final_SP": 51183
+    }
+  ],
+  "stop_index": 252,
+  "full_guard_precedes_all_three_insert_paths": true,
+  "insert_body_instructions_physically_checked": 86,
+  "guarded_memory_store_sites": [
+    61089,
+    61091,
+    61104,
+    61110,
+    61128,
+    61131,
+    61135,
+    61140,
+    61141,
+    61145,
+    61149,
+    61153,
+    61158,
+    61162
+  ],
+  "assumptions": [
+    "Начало BuildPreviewQueue и выполнение его обнуления NextFree.",
+    "Между обнулением и вставками нет посторонних записей индекса или изменения инструкций.",
+    "Очередь и CPU-стек удовлетворяют договорам, прерывания не вмешиваются."
+  ],
+  "scope": "Условная индукция по двум исходным обновлениям D3D. Числовые совпадения писателей в Action/ThreeD сохранены отдельно, косвенные и внешние записи этой проверкой не исключены.",
+  "all_external_or_indirect_writers_exhausted": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

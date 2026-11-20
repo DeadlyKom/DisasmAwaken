@@ -1,0 +1,108 @@
+{
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "bank": 4,
+  "slot": 6,
+  "bank_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "pointer_count": 22,
+  "unique_models": 10,
+  "exponent3_model": 62379,
+  "scene_matrix": [
+    [
+      127,
+      0,
+      0
+    ],
+    [
+      0,
+      127,
+      0
+    ],
+    [
+      0,
+      0,
+      127
+    ]
+  ],
+  "zero_product_values": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "zero_partial_values": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rotate_identity_cases": 256,
+  "combination_algebra_cases": 262144,
+  "general_angle_pairs": 65536,
+  "general_group_bounds": 458752,
+  "general_conservative_absolute_byte_bound": 126,
+  "bound_witness": {
+    "first": 6,
+    "third": 238,
+    "group": 62381,
+    "parameters": [
+      37,
+      10,
+      109
+    ],
+    "model_row": [
+      55,
+      117,
+      18
+    ]
+  },
+  "shortcut_angles": 256,
+  "shortcut_vertices": 8192,
+  "shortcut_maximum_absolute_byte": 110,
+  "exponent3_scaled_absolute_bound": 504,
+  "exponent2_universal_scaled_absolute_bound": 256,
+  "conditional_zoom_projection": {
+    "initial_third": 1500,
+    "allowed_steps": [
+      32,
+      -32
+    ],
+    "reachable_count": 112,
+    "reachable_min": 540,
+    "reachable_max": 4092,
+    "residue_modulo32": 28,
+    "cpu_zoom_calls": 224,
+    "rejected_boundary_calls": 2,
+    "cpu_zoom_instructions": 2010,
+    "cpu_transform_calls": 112,
+    "cpu_transform_instructions": 47488,
+    "transformed_depth_min": 535,
+    "transformed_depth_max": 4060,
+    "exponent3_final_depth_min": 31,
+    "exponent3_axis_absolute_bound": 512,
+    "projection_absolute_displacement_bound": 4228,
+    "same_centre_projection_difference_bound": 8456,
+    "assumptions": [
+      "Запись начинается исходными First=Second=0, Third=1500",
+      "Третье слово меняется только через E0B5 с шагами +32 и -32",
+      "Матрица сцены diag(127,127,127), исходная геометрия моделей сохранена",
+      "Перспектива сравнивается с общим центром без переполнения знакового слова"
+    ],
+    "exclusions": [
+      "Отсутствие остальных прямых, косвенных и растровых писателей не доказано",
+      "Полный станционный callback, IRQ, проекция и клиппинг в этой CPU-серии не исполняются"
+    ]
+  },
+  "limitations": [
+    "Граница локальной глубины числовая, CPU исполняется только для изменения координаты и мирового преобразования",
+    "Сцена строго diag(127,127,127), прочие матрицы не охвачены",
+    "Мировая глубина установлена условно, все писатели zoom и нормальная достижимость не доказаны",
+    "Граница 126 консервативна, достижение равенства не доказано",
+    "Проекция, клиппинг, заливка, IRQ, сборка и нативная игра не проверяются"
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "passed": true,
+  "source_script_sha256": "56d06f0abebf6b04374c58877294ddb3fcbc088b1e6499e9fd05dcf329980031",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "timing_report_sha256": "8de6e7220128327cac80ae3ccc6ee96994e30a4b3bfb95a252298db0fd85fb17",
+  "observations": [
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 0,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 0,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 0,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 0,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 1,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4383,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 1,
+        "PC": 61522,
+        "base_T": 7958
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 1,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4383,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 1,
+        "PC": 61525,
+        "base_T": 7971
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 2,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 2,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 2,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 2,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 3,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 3,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "ordinal": 3,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 3,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 0,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 0,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 0,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 0,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 1,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4383,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 1,
+        "PC": 61522,
+        "base_T": 7958
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 1,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4383,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 1,
+        "PC": 61525,
+        "base_T": 7971
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 2,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 2,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 2,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 2,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 3,
+      "address": 61524,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 3,
+        "PC": 61522,
+        "base_T": 7980
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "ordinal": 3,
+      "address": 61525,
+      "hypothetical_IRQ": {
+        "pc": 60737,
+        "operation": "POP BC",
+        "SP": 61526,
+        "base_T": 4405,
+        "hardware_PC_addresses": [
+          61524,
+          61525
+        ]
+      },
+      "first_access": {
+        "kind": "read",
+        "ordinal": 3,
+        "PC": 61525,
+        "base_T": 7993
+      }
+    }
+  ],
+  "original_bytes_preserved": true,
+  "IRQ_delivered": false,
+  "ISR_executed": false,
+  "physical_banking_modeled": false,
+  "all_hypothetical_data_overlaps_checked": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

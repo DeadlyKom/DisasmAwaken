@@ -1,0 +1,2276 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 0,
+      "after": 0,
+      "writes": [],
+      "instructions": 63111,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 1,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39092,
+          "value": 0
+        }
+      ],
+      "instructions": 67416,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 127,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39092,
+          "value": 0
+        }
+      ],
+      "instructions": 67422,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 128,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39092,
+          "value": 128
+        }
+      ],
+      "instructions": 67416,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 129,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39092,
+          "value": 128
+        }
+      ],
+      "instructions": 67417,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 49,
+      "target": 39092,
+      "before": 255,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39092,
+          "value": 128
+        }
+      ],
+      "instructions": 67423,
+      "selection": {
+        "cargo_base": 1,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 16950,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 0,
+      "after": 0,
+      "writes": [],
+      "instructions": 61280,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 1,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39094,
+          "value": 0
+        }
+      ],
+      "instructions": 65585,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 127,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39094,
+          "value": 0
+        }
+      ],
+      "instructions": 65591,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 128,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39094,
+          "value": 128
+        }
+      ],
+      "instructions": 65585,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 129,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39094,
+          "value": 128
+        }
+      ],
+      "instructions": 65586,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 50,
+      "target": 39094,
+      "before": 255,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39094,
+          "value": 128
+        }
+      ],
+      "instructions": 65592,
+      "selection": {
+        "cargo_base": 2,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 15119,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 0,
+      "after": 0,
+      "writes": [],
+      "instructions": 59823,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 1,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39096,
+          "value": 0
+        }
+      ],
+      "instructions": 64128,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 127,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39096,
+          "value": 0
+        }
+      ],
+      "instructions": 64134,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 128,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39096,
+          "value": 128
+        }
+      ],
+      "instructions": 64128,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 129,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39096,
+          "value": 128
+        }
+      ],
+      "instructions": 64129,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 51,
+      "target": 39096,
+      "before": 255,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39096,
+          "value": 128
+        }
+      ],
+      "instructions": 64135,
+      "selection": {
+        "cargo_base": 3,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13662,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 0,
+      "after": 0,
+      "writes": [],
+      "instructions": 59218,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 1,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39098,
+          "value": 0
+        }
+      ],
+      "instructions": 63523,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 127,
+      "after": 0,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39098,
+          "value": 0
+        }
+      ],
+      "instructions": 63529,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 128,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39098,
+          "value": 128
+        }
+      ],
+      "instructions": 63523,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 129,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39098,
+          "value": 128
+        }
+      ],
+      "instructions": 63524,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    },
+    {
+      "index": 52,
+      "target": 39098,
+      "before": 255,
+      "after": 128,
+      "writes": [
+        {
+          "pc": 50868,
+          "address": 39098,
+          "value": 128
+        }
+      ],
+      "instructions": 63530,
+      "selection": {
+        "cargo_base": 4,
+        "cargo_row": 48,
+        "height_cells": 11,
+        "hover_rows": 6,
+        "first_pointer_y": 51,
+        "second_pointer_y": 0,
+        "second_hit_call": 41783,
+        "pointer_change_injected": false,
+        "irq_executed": true,
+        "columns_redrawn": true,
+        "redraw_instruction_steps": 13057,
+        "irq_steps": 316
+      },
+      "port_writes": [
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "interpreter_returns": 1,
+      "IRQ_count": 2,
+      "screen_calls": [
+        32565,
+        28785
+      ],
+      "final_cargo_row": 0,
+      "final_hover_rows": 6,
+      "full_port_writes": [
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          22
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          23
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          24
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "wrapper_returned_to_callback": true,
+      "installation_IRQ_count": 2,
+      "callback_cleared_after_close": true
+    }
+  ],
+  "cases": 24,
+  "event": 11,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_slots_verified_against_original_disk": [
+    4,
+    5,
+    7
+  ],
+  "original_script_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+  "original_script_bytes": 1161,
+  "original_script_unchanged": true,
+  "original_lang_sha256": "92f1f656d150b82844697329625d4fea9607f9a62181e8558091f6594e4a27b1",
+  "original_script_and_interpreter_executed": true,
+  "hover_controls_without_pointer_change": [
+    {
+      "cargo_base": 1,
+      "cargo_row": 0,
+      "height_cells": 11,
+      "hover_rows": 6,
+      "first_pointer_y": 51,
+      "second_pointer_y": 51,
+      "second_hit_call": 41783,
+      "pointer_change_injected": false,
+      "irq_executed": true,
+      "columns_redrawn": true,
+      "redraw_instruction_steps": 16950
+    },
+    {
+      "cargo_base": 2,
+      "cargo_row": 0,
+      "height_cells": 11,
+      "hover_rows": 6,
+      "first_pointer_y": 51,
+      "second_pointer_y": 51,
+      "second_hit_call": 41783,
+      "pointer_change_injected": false,
+      "irq_executed": true,
+      "columns_redrawn": true,
+      "redraw_instruction_steps": 15119
+    },
+    {
+      "cargo_base": 3,
+      "cargo_row": 0,
+      "height_cells": 11,
+      "hover_rows": 6,
+      "first_pointer_y": 51,
+      "second_pointer_y": 51,
+      "second_hit_call": 41783,
+      "pointer_change_injected": false,
+      "irq_executed": true,
+      "columns_redrawn": true,
+      "redraw_instruction_steps": 13662
+    },
+    {
+      "cargo_base": 4,
+      "cargo_row": 0,
+      "height_cells": 11,
+      "hover_rows": 6,
+      "first_pointer_y": 51,
+      "second_pointer_y": 51,
+      "second_hit_call": 41783,
+      "pointer_change_injected": false,
+      "irq_executed": true,
+      "columns_redrawn": true,
+      "redraw_instruction_steps": 13057
+    }
+  ],
+  "index_prepared_outside_ui": false,
+  "real_hover_with_prepared_geometry_executed": true,
+  "columns_redrawn_before_hover": true,
+  "observed_fields_preserved_by_redraw_and_hover": true,
+  "normal_ui_reachability_proven": false,
+  "historical_field_meaning_proven": false,
+  "irq_executed": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "wrapper_prefix_executed": true,
+  "wrapper_entry": 28740,
+  "stopped_before_screen_update": null,
+  "screen_update_executed": true,
+  "bank_selection_by_original_instructions": true,
+  "event_code_written_by_original_wrapper": true,
+  "first_and_last_port_writes": [
+    [
+      32765,
+      22
+    ],
+    [
+      32765,
+      16
+    ]
+  ],
+  "final_page_and_shadow": 16,
+  "final_SP": 32768,
+  "wrapper_external_return_executed": true,
+  "interpreter_return_executed": true,
+  "IRQ_executed": true,
+  "IRQ_only_at_explicit_HALTs": false,
+  "music_disabled": true,
+  "full_asynchronous_IRQ_timing_proven": false,
+  "whole_bitmap_independent_oracle": false,
+  "final_I": 128,
+  "final_IM": 2,
+  "final_IFF": 1,
+  "status_and_trade_drawers_executed": true,
+  "real_mouse_IRQ_before_second_hover_hit": true,
+  "pointer_coordinate_change_injected": false,
+  "hover_IRQ_boundary": 41783,
+  "mouse_port_counters": [
+    212,
+    238
+  ],
+  "pointer_Y_before_and_after_IRQ": [
+    51,
+    0
+  ],
+  "IRQ_scope": "IRQ между проверками наведения, IRQ в HALT активации, контура и торговой обёртки",
+  "hover_IRQ_count": 28,
+  "wrapper_IRQ_count": 24,
+  "sale_callback_executed": true,
+  "sale_callback_entry": 32099,
+  "event_selected_by_original_callback": true,
+  "entry_A_deliberately_not_event_code": 90,
+  "wrapper_return_to_callback": 32113,
+  "final_cargo_row": 0,
+  "interface_event_dispatch_executed": false,
+  "installation_handler_executed": 32089,
+  "close_active_item_executed": 40567,
+  "callback_installed_by_original_code": true,
+  "callback_cleared_by_original_code": true,
+  "visible_Item35_geometry_prepared": [
+    25,
+    0,
+    5,
+    3
+  ],
+  "Item35_Flags": 96,
+  "pointer_suspended_before_activation_by_original_code": true,
+  "callback_entry_AF": 68,
+  "callback_entry_SP": 32760,
+  "close_caller_HL_DE_preserved": true,
+  "activation_IRQ_count": 48,
+  "close_frame_IRQ_count": 24
+}

@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "cases": 2112,
+  "edge_pairs": 7491,
+  "accepted_pairs": 6037,
+  "pixel_operations": 429874,
+  "outcomes": {
+    "clip_cross": 4639,
+    "inside_pair": 1362,
+    "pair_common_reject": 1454,
+    "clip_touch": 36
+  },
+  "clipped_code_pairs": {
+    "4:0": 816,
+    "0:8": 852,
+    "8:0": 854,
+    "0:4": 795,
+    "8:4": 670,
+    "4:8": 688
+  },
+  "configured_maxima": [
+    [
+      63,
+      63
+    ],
+    [
+      127,
+      95
+    ],
+    [
+      239,
+      175
+    ]
+  ],
+  "actual_table_builder_and_window_setter_executed": true,
+  "synthetic_table_alignment_DE": 61688,
+  "point_count_domain": [
+    0,
+    10
+  ],
+  "all_three_pixel_modes": true,
+  "x_always_inside": true,
+  "individual_top_bottom_intersections_checked": true,
+  "full_bitmap_and_attributes_independently_checked": true,
+  "original_records_and_order_preserved": true,
+  "projected_points_and_codes_checked": true,
+  "full_register_context_proved": true,
+  "corner_intersections_checked": false,
+  "all_fixture_register_contexts_checked": true,
+  "full_context_cases": 2112,
+  "early_context_cases": 643,
+  "vertical_AF_prime_checked_at_original_return_cases": 4675,
+  "corner_clip_AF_DE_AF_prime_checked_at_original_return_cases": 0,
+  "register_oracle_uses_original_call_graph_and_independent_arithmetic": false,
+  "normal_primary_AF_DE_independently_checked_cases": 1469,
+  "pending_normal_contexts": {},
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_opcode_checked": true,
+  "mutable_immediate_operands_checked_each_step": false,
+  "raster_patches_expected_from_captured_input_points": true,
+  "observed_full_M1_range": [
+    3,
+    21245
+  ],
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "independent_whole_chain_M1_formula": false,
+  "all_48_directed_noncommon_clip_pairs_checked": false,
+  "calls_stubbed": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

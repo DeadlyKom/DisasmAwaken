@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "adapters": 11,
+  "prefix_cases": 5632,
+  "return_cases": 5632,
+  "all_initial_R": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "prefix_M1_entry_action": [
+    3,
+    2
+  ],
+  "suffix_RET_M1": 1,
+  "whole_own_M1_if_helper_returns_entry_action": [
+    4,
+    3
+  ],
+  "only_prefix_stack_return_word_written": true,
+  "actual_helper_executed": false,
+  "callback_operation_executed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

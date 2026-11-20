@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "source_script_sha256": "42be6e2f9179294c871f08be1d965dfc554108f8e0a57ab4428267160f497190",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "cases": 512,
+  "profiles": [
+    {
+      "start": 57293,
+      "writer": 57299,
+      "target": 56878,
+      "destination": 57496,
+      "cases": 256,
+      "opcode_01_cases": 255,
+      "opcode_22_cases": 1,
+      "opcode_22_requires_initial_B": 1,
+      "initial_B_0_selects_01": true
+    },
+    {
+      "start": 58275,
+      "writer": 58281,
+      "target": 57020,
+      "destination": 57752,
+      "cases": 256,
+      "opcode_01_cases": 255,
+      "opcode_22_cases": 1,
+      "opcode_22_requires_initial_B": 1,
+      "initial_B_0_selects_01": true
+    }
+  ],
+  "input_HL_fixture": 9320,
+  "target_word_fixture": 42330,
+  "both_patched_instructions_really_executed": true,
+  "full_RAM_and_all_write_events_checked": true,
+  "opcode_domain": [
+    1,
+    34
+  ],
+  "only_registered_opcode_writers_found": 2,
+  "new_store_address_operands_unchanged": true,
+  "count_688B_written": false,
+  "selector_prefix_only_not_full_music_frame": true,
+  "arbitrary_unregistered_writes_and_IRQ_excluded": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

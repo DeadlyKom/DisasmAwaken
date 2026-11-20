@@ -17,8 +17,10 @@
                 ;   X, Y, Width и Height выбранных записей восстановлены из Saved-полей, прочие поля сохранены
                 ;   EventEnabled=0, список с физическим хвостом изменён, bitmap и активная страница сохранены
                 ; Corrupt:
-                ;   HL, DE, AF, RefreshPending, первые четыре поля выбранных FInterfaceItem, список и EventEnabled
+                ;   HL, DE, AF, R, RefreshPending, первые четыре поля выбранных FInterfaceItem, список и EventEnabled
                 ; Note:
+                ;   временные слова FRestoreBoundsFrame, вложенные кадры MoveItemToTail и адреса CALL перезаписывают CPU-стек
+                ;   собственный вклад R равен 24 M1, вклад RestoreItemBounds и его детей добавляется отдельно
                 ;   RestoreItemBounds принимает адрес рисователя, его изменяемое слово задаёт ключ, вход не является прямым индексом
                 ;   при алиасе ключа сохраняется первый существующий адрес, исходный либо чужой C9 не включается автоматически
                 ;   каждое найденное удаление сдвигает ровно 128 байтов, хвост за ограничителем является частью результата
@@ -43,17 +45,17 @@ Entry:          LD A, #01
                 ; подготовка сохранённой геометрии DrawSecondaryPointToggle, позиция 5 из 11
                 LD HL, @Station.DrawSecondaryPointToggle.Entry
                 CALL @Station.RestoreItemBounds.Entry
-                ; подготовка сохранённой геометрии DrawItem14, позиция 6 из 11
-                LD HL, @Station.DrawItem14.Entry
+                ; подготовка сохранённой геометрии DrawClearRouteButton, позиция 6 из 11
+                LD HL, @Station.DrawClearRouteButton.Entry
                 CALL @Station.RestoreItemBounds.Entry
-                ; подготовка сохранённой геометрии DrawItem15, позиция 7 из 11
-                LD HL, @Station.DrawItem15.Entry
+                ; подготовка сохранённой геометрии DrawStoredPointCycleButton, позиция 7 из 11
+                LD HL, @Station.DrawStoredPointCycleButton.Entry
                 CALL @Station.RestoreItemBounds.Entry
-                ; подготовка сохранённой геометрии DrawItem17, позиция 8 из 11
-                LD HL, @Station.DrawItem17.Entry
+                ; подготовка сохранённой геометрии DrawCurrentMapCenterButton, позиция 8 из 11
+                LD HL, @Station.DrawCurrentMapCenterButton.Entry
                 CALL @Station.RestoreItemBounds.Entry
-                ; подготовка сохранённой геометрии DrawItem16, позиция 9 из 11
-                LD HL, @Station.DrawItem16.Entry
+                ; подготовка сохранённой геометрии DrawRoutePositionButton, позиция 9 из 11
+                LD HL, @Station.DrawRoutePositionButton.Entry
                 CALL @Station.RestoreItemBounds.Entry
                 ; подготовка сохранённой геометрии DrawMapPanel, позиция 10 из 11
                 LD HL, @Station.DrawMapPanel.Entry

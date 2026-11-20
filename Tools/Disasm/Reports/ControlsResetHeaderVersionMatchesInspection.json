@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "method": "overlapping_exact_byte_search_in_complete_original_and_six_archived_disks",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "header_file_range": [
+    328,
+    336
+  ],
+  "header_hex": "06ff0000d0070032",
+  "template_file_range": [
+    315,
+    445
+  ],
+  "template_sha256": "683240644a985bb185e19009527d5f450149ce7e9fb9cfb96494d448b9b9eebf",
+  "original_header_disk_offsets": [
+    315464
+  ],
+  "original_template_disk_offsets": [
+    315451
+  ],
+  "archived_disks": [
+    {
+      "member": "awk1.trd",
+      "bytes": 655360,
+      "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+      "header_matches": [],
+      "template_matches": []
+    },
+    {
+      "member": "awk2.trd",
+      "bytes": 655360,
+      "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+      "header_matches": [],
+      "template_matches": []
+    },
+    {
+      "member": "awk3.trd",
+      "bytes": 655360,
+      "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+      "header_matches": [],
+      "template_matches": []
+    },
+    {
+      "member": "awk4.trd",
+      "bytes": 655360,
+      "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+      "header_matches": [],
+      "template_matches": []
+    },
+    {
+      "member": "awk5.trd",
+      "bytes": 655360,
+      "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+      "header_matches": [],
+      "template_matches": []
+    },
+    {
+      "member": "awk6.trd",
+      "bytes": 655360,
+      "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+      "header_matches": [],
+      "template_matches": []
+    }
+  ],
+  "archived_header_matches": 0,
+  "archived_template_matches": 0,
+  "directory_deleted_and_unallocated_bytes_scanned": true,
+  "missing_exact_copy_does_not_prove_unused": true,
+  "field_semantics_proved": false,
+  "compressed_or_generated_copies_excluded": false,
+  "runtime_consumers_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

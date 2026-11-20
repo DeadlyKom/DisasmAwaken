@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "68b6cbed07fa8bb59d142c9dc0076ce6e16f4ef58f135da843036b9804f5b533",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "bank": 0,
+  "cpu_start": 65504,
+  "file_offset": 40928,
+  "length": 32,
+  "resource": "Source/Action/Data/UnusedFinalTail.bin",
+  "resource_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "registered_instructions": {
+    "instructions_checked": 25702,
+    "regions": {
+      "ActionBoot": 260,
+      "Action": 12040,
+      "ThreeD": 4319,
+      "Voxel": 3451,
+      "Controls": 5632
+    },
+    "conservative_absolute_memory_candidates": [],
+    "literal_candidates": [
+      {
+        "region": "Action",
+        "pc": 29361,
+        "operation": "LD DE,#FFFF",
+        "value": 65535
+      },
+      {
+        "region": "Action",
+        "pc": 45345,
+        "operation": "LD BC,#FFFF",
+        "value": 65535
+      },
+      {
+        "region": "Action",
+        "pc": 53521,
+        "operation": "LD HL,#FFFF",
+        "value": 65535
+      },
+      {
+        "region": "Action",
+        "pc": 54723,
+        "operation": "LD SP,#FFE0",
+        "value": 65504
+      },
+      {
+        "region": "Action",
+        "pc": 59320,
+        "operation": "LD DE,#FFFF",
+        "value": 65535
+      },
+      {
+        "region": "Action",
+        "pc": 60118,
+        "operation": "LD BC,#FFEB",
+        "value": 65515
+      },
+      {
+        "region": "Action",
+        "pc": 60591,
+        "operation": "LD BC,#FFFD",
+        "value": 65533
+      },
+      {
+        "region": "Action",
+        "pc": 60668,
+        "operation": "LD BC,#FFFD",
+        "value": 65533
+      },
+      {
+        "region": "ThreeD",
+        "pc": 53521,
+        "operation": "LD HL,#FFFF",
+        "value": 65535
+      },
+      {
+        "region": "ThreeD",
+        "pc": 54723,
+        "operation": "LD SP,#FFE0",
+        "value": 65504
+      },
+      {
+        "region": "Controls",
+        "pc": 54666,
+        "operation": "LD HL,#FFE0",
+        "value": 65504
+      },
+      {
+        "region": "Controls",
+        "pc": 24124,
+        "operation": "LD BC,#FFFD",
+        "value": 65533
+      }
+    ],
+    "indirect_accesses_exhausted": false
+  },
+  "fresh_rom_irq_checks": [
+    {
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "instructions": 193,
+      "control_states": 194,
+      "checked_bytes": 32,
+      "possible_accesses": 0,
+      "verified_noise_stack_frame_required": true
+    },
+    {
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "instructions": 564,
+      "control_states": 975,
+      "checked_bytes": 32,
+      "possible_accesses": 0,
+      "verified_noise_stack_frame_required": true
+    }
+  ],
+  "historical_trace_evidence": [
+    {
+      "report": "Tools/Disasm/Reports/ActionNonemptyRenderFrameVerification.json",
+      "sha256": "dae399278e9275c45fa20a594d02881ae52efd9f17a7167bd8e41aece5295cca",
+      "observed_addresses": [
+        65502,
+        65503
+      ],
+      "rerun_in_this_check": false,
+      "possible_tail_accesses_in_recorded_trace": 0
+    },
+    {
+      "report": "Tools/Disasm/Reports/ActionStationTemplateFlightVerification.json",
+      "sha256": "839a0d8fd5a1f7c62fec3d6ca14a7db1011f1ca829cf26aa74715ba90b9de855",
+      "observed_addresses": [
+        65502,
+        65503
+      ],
+      "rerun_in_this_check": false,
+      "possible_tail_accesses_in_recorded_trace": 0
+    }
+  ],
+  "zero_fill_is_not_usage_evidence": true,
+  "synthetic_cross_boundary_word_candidate_detected": true,
+  "global_unusedness_proved": false,
+  "all_game_states_exhausted": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

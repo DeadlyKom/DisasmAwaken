@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "method": "original_zero_SAVE5_count_dependency_classes_and_native_model_witnesses",
+  "source_script_sha256": "34478bae64249c60a04f27cbe887b5e67bc64c5bcc378224abef6c860f42e9e7",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "fields": [
+    {
+      "address": 39484,
+      "name": "ModeM09"
+    },
+    {
+      "address": 39489,
+      "name": "ModeM14"
+    },
+    {
+      "address": 39494,
+      "name": "ModeE04"
+    },
+    {
+      "address": 39499,
+      "name": "Payload01+0"
+    },
+    {
+      "address": 39504,
+      "name": "Payload02+1"
+    },
+    {
+      "address": 39509,
+      "name": "Payload03+2"
+    }
+  ],
+  "all_byte_branch_classes_checked": 256,
+  "class_combination_cases": 729,
+  "one_field_all_byte_cases": 1536,
+  "CPU_cases": 2265,
+  "observed_counts": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+  ],
+  "examples": [
+    {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39519,
+      "count": 58,
+      "last_order_write": 39338
+    },
+    {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        255
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39519,
+      "count": 57,
+      "last_order_write": 39337
+    },
+    {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 56,
+      "last_order_write": 39336
+    },
+    {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        255,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 55,
+      "last_order_write": 39335
+    },
+    {
+      "values": [
+        0,
+        0,
+        0,
+        255,
+        255,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 54,
+      "last_order_write": 39334
+    },
+    {
+      "values": [
+        0,
+        0,
+        255,
+        255,
+        255,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 53,
+      "last_order_write": 39333
+    },
+    {
+      "values": [
+        0,
+        255,
+        255,
+        255,
+        255,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 52,
+      "last_order_write": 39332
+    },
+    {
+      "values": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        128
+      ],
+      "fixture_kind": "all_class_combinations",
+      "terminator": 39509,
+      "count": 51,
+      "last_order_write": 39331
+    }
+  ],
+  "fixed_initial_count": 51,
+  "fixed_positive_opcode_address": 39514,
+  "fixed_final_end_operand_address": 39519,
+  "SAVE5_bytes_not_modified": true,
+  "six_external_fields_prepared": true,
+  "initial_Cursor_prepared": 39229,
+  "exact_full_64K_and_RAM_writes_compared": true,
+  "every_executed_Map_instruction_original_bytes_checked": true,
+  "all_six_raw_byte_combinations_exhaustively_CPU_executed": false,
+  "branch_class_reduction_requires_fixed_other_memory_and_original_code": true,
+  "real_startup_field_values_and_UI_SAVE5_load_executed": false,
+  "global_Layout_or_marker_code_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

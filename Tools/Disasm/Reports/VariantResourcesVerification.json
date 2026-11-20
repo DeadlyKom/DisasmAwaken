@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "direct_cases": 6144,
+  "direct_cases": 9216,
   "prepare_cases": 1024,
   "method": "original_variant_resource_priority_all_variant_bytes_and_all_prepare_counts",
   "negative_empty_byte_terminates_secondary_scan": true,
@@ -9,5 +9,68 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "direct_refresh": {
+    "cases": 9216,
+    "all_initial_R_values": true,
+    "every_instruction_R_and_original_bytes_checked": true,
+    "input_Count_and_Wanted_operands_checked": true,
+    "all_final_registers_except_T_checked": true,
+    "fixed_profile_M1": {
+      "current": [
+        24
+      ],
+      "selected": [
+        23
+      ],
+      "stored": [
+        60
+      ],
+      "empty_before_match": [
+        39
+      ],
+      "end": [
+        39
+      ],
+      "wrong_value": [
+        68
+      ],
+      "wrong_second": [
+        53
+      ],
+      "wrong_first": [
+        64
+      ],
+      "second_key_diff": [
+        32
+      ]
+    },
+    "current_key_second_word_mismatch_and_record_word_mismatches_checked": true,
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "arbitrary_list_length_proved_by_model": false,
+    "interrupt_delivery_executed": false
+  },
+  "prepare_refresh": {
+    "cases": 1024,
+    "all_initial_R_values": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "all_final_registers_except_T_checked": true,
+    "own_M1_formula": "2+4*n for n=1..5, otherwise 25 for six pointers",
+    "own_M1_values": [
+      6,
+      10,
+      14,
+      18,
+      22,
+      25
+    ],
+    "observed_full_M1_range": [
+      29,
+      380
+    ],
+    "independent_whole_selector_M1_formula": false,
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "interrupt_delivery_executed": false
+  }
 }

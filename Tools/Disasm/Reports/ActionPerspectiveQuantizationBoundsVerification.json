@@ -1,0 +1,207 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 682,
+  "normalized_bias_values": [
+    0,
+    128,
+    192,
+    224,
+    240,
+    248,
+    252,
+    254,
+    255
+  ],
+  "all_high_depth_bias_endpoint_checks": 585216,
+  "quotient_delta_from_ordinary_division_inclusive": [
+    0,
+    1
+  ],
+  "monotonicity_argument": "256*n=q0*z+r, 0<=r<z, 0<=b<256<=z, floor((r+b)/z) is 0 or 1",
+  "numeric_magnitude_cases": 311302,
+  "all_magnitudes_at_depths": [
+    1,
+    127,
+    128,
+    129,
+    255,
+    256,
+    257,
+    258,
+    511,
+    512,
+    1024,
+    32767
+  ],
+  "quotient_delta_counts": {
+    "0": 310752,
+    "1": 550
+  },
+  "high_depth_zero_bypasses": 7,
+  "accepted_axis_modular_error_inclusive": [
+    -2,
+    2
+  ],
+  "CPU_witnesses": [
+    {
+      "name": "zero_low",
+      "vertex": [
+        0,
+        0,
+        0
+      ],
+      "base": [
+        1,
+        0,
+        0
+      ],
+      "first": 49,
+      "second": 129,
+      "translated_coordinate": 0,
+      "saved_Carry": 0,
+      "ordinary_truncated_first": 48,
+      "error": 1
+    },
+    {
+      "name": "zero_high",
+      "vertex": [
+        0,
+        0,
+        0
+      ],
+      "base": [
+        256,
+        0,
+        0
+      ],
+      "first": 48,
+      "second": 128,
+      "translated_coordinate": 0,
+      "saved_Carry": 0,
+      "ordinary_truncated_first": 48,
+      "error": 0
+    },
+    {
+      "name": "positive_two",
+      "vertex": [
+        0,
+        0,
+        0
+      ],
+      "base": [
+        258,
+        2,
+        2
+      ],
+      "first": 51,
+      "second": 131,
+      "translated_coordinate": 2,
+      "saved_Carry": 0,
+      "ordinary_truncated_first": 49,
+      "error": 2
+    },
+    {
+      "name": "negative_two",
+      "vertex": [
+        0,
+        0,
+        0
+      ],
+      "base": [
+        258,
+        65534,
+        65534
+      ],
+      "first": 45,
+      "second": 125,
+      "translated_coordinate": -2,
+      "saved_Carry": 0,
+      "ordinary_truncated_first": 47,
+      "error": -2
+    },
+    {
+      "name": "positive_with_carry",
+      "vertex": [
+        0,
+        3,
+        3
+      ],
+      "base": [
+        258,
+        65535,
+        65535
+      ],
+      "first": 50,
+      "second": 130,
+      "translated_coordinate": 2,
+      "saved_Carry": 1,
+      "ordinary_truncated_first": 49,
+      "error": 1
+    },
+    {
+      "name": "zero_high_with_carry",
+      "vertex": [
+        0,
+        1,
+        1
+      ],
+      "base": [
+        256,
+        65535,
+        65535
+      ],
+      "first": 47,
+      "second": 127,
+      "translated_coordinate": 0,
+      "saved_Carry": 1,
+      "ordinary_truncated_first": 48,
+      "error": -1
+    },
+    {
+      "name": "zero_low_with_carry",
+      "vertex": [
+        0,
+        1,
+        1
+      ],
+      "base": [
+        1,
+        65535,
+        65535
+      ],
+      "first": 48,
+      "second": 128,
+      "translated_coordinate": 0,
+      "saved_Carry": 1,
+      "ordinary_truncated_first": 48,
+      "error": 0
+    },
+    {
+      "name": "largest_negative_word",
+      "vertex": [
+        0,
+        0,
+        0
+      ],
+      "base": [
+        32767,
+        32768,
+        32768
+      ],
+      "first": 65327,
+      "second": 65407,
+      "translated_coordinate": -32768,
+      "saved_Carry": 0,
+      "ordinary_truncated_first": -208,
+      "error": -1
+    }
+  ],
+  "all_eight_banks_and_write_multiplicity_checked_for_witnesses": true,
+  "complete_depth_magnitude_CPU_product_exhausted": false,
+  "physical_distance_unit_proved": false,
+  "full_register_or_raster_proof_added": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

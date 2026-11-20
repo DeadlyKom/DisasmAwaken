@@ -1,12 +1,12 @@
 """Полный числовой путь выражения и скобок на исходных инструкциях языка."""
 from pathlib import Path
 from itertools import product
-import json,sys
+import hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
 from skoolkit.pagingtracer import SliceableMemory
-from skoolkit.simutils import get_registers,A,F,D,E,SP,PC
+from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,SP,PC
 from CheckMultiplyBranches import reference as multiply
 from CheckGlyphRenderer import compare_flags
 
@@ -86,6 +86,18 @@ def check_nested_storage(source, initial):
 def main():
  manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'));e=next(e for e in manifest['entries'] if e['slot']==5)
  source=(ROOT/(e['path']+'.sectors.bin')).read_bytes();memory=bytearray(65536);memory[0xC000:0xC000+len(source)]=source;sim=Simulator(memory)
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ assert source==disk[e['offset']:e['offset']+e['allocated_length']]
+ operator_table={}
+ for index in range(11):
+  offset=0x95F+3*(index+1)
+  symbol=source[offset]
+  assert symbol not in operator_table
+  operator_table[symbol]=int.from_bytes(source[offset+1:offset+3],'little')
+ emitted_targets=set()
+ called_targets=set()
+ emitted_count=called_count=0
  initial=get_registers({'SP':0x7FF0,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5C,'IX':0xB000,'IY':0x5C3A,
   '^HL':0xB800,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  ops={'=':lambda x,y:int(x==y),'*':lambda x,y:multiply(x,y)[0],'+':lambda x,y:min(x+y,65535),
@@ -93,12 +105,44 @@ def main():
   '[':lambda x,y:int(x<=y),']':lambda x,y:int(x>=y),'&':lambda x,y:x&y,'!':lambda x,y:x|y,':':lambda x,y:y}
  count=nested=0
  def check(body,value,kind):
+  nonlocal emitted_count,called_count
   sim.registers[:]=initial;r=sim.registers;end=')' if kind=='parenthesis' else ':' if kind=='condition' else '@'
   text=(body+end).encode();memory[0xB000:0xB000+len(text)]=text;memory[0x7FF0:0x7FF2]=bytes([255,63])
   entry,stop,base=(0xC32C,0x3FFF,0xB800) if kind=='parenthesis' else (0xC039,0xC00C,0xCA67)
   r[PC]=entry
+  operator_sources={}
+  pending_operator=None
   for _ in range(10000):
    if r[PC]==stop:break
+   pc=r[PC]
+   assert not 0x735F<=pc<0x741E,(body,kind,hex(pc))
+   if pc==0xC79C:
+    assert pending_operator is None
+    symbol=memory[r[8]*256+r[9]]
+    assert symbol in operator_table,(body,symbol)
+    pending_operator=operator_table[symbol]
+   elif pc==0xC7B5:
+    # Проверка созданного слова обработчика непосредственно перед возвратом EmitOperator.
+    assert pending_operator is not None and memory[pc]==0xC9
+    address=(r[22]*256+r[23]-2)&65535
+    handler=int.from_bytes(memory[address:address+2],'little')
+    assert handler==pending_operator,(body,address,handler,pending_operator)
+    operator_sources[address]=handler
+    emitted_targets.add(handler)
+    emitted_count+=1
+    pending_operator=None
+   elif pc==0xC848:
+    # Проверка происхождения Handler и рамки до настоящего хвостового перехода.
+    assert memory[pc]==0xE9
+    record=r[22]*256+r[23]
+    handler=r[H]*256+r[L]
+    assert operator_sources.get(record+2)==handler,(body,kind,record,handler,operator_sources)
+    assert int.from_bytes(memory[record+2:record+4],'little')==handler
+    assert int.from_bytes(memory[record:record+2],'little')==r[D]*256+r[E]
+    assert int.from_bytes(memory[record+4:record+6],'little')==r[B]*256+r[C]
+    assert int.from_bytes(memory[r[SP]:r[SP]+2],'little')==0xC1B9
+    called_targets.add(handler)
+    called_count+=1
    sim.opcodes[memory[r[PC]]]()
   else:raise AssertionError(('limit',body,kind,hex(r[PC])))
   assert memory[base:base+2]==value.to_bytes(2,'little'),(body,kind,value,memory[base:base+2])
@@ -115,10 +159,22 @@ def main():
  for body,result in cases:
   for kind in ('parenthesis','condition','inverse'):check(body,result,kind);nested+=1
  check('1:2:3',3,'parenthesis');nested+=1
+ assert emitted_targets==called_targets==set(operator_table.values())
+ assert emitted_count==called_count
  report=dict(passed=True,operator_cases=count,nested_and_chain_cases=nested,
   nested_storage_profiles=check_nested_storage(source,initial),
   method='original_numeric_readers_dispatch_operators_expression_call_and_control',all_eleven_operators=True,
   evaluation_left_to_right=True,explicit_nested_parentheses=True,calls_stubbed=False,
+  source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],
+  operator_table=[dict(symbol=k,target=v) for k,v in operator_table.items()],
+  observed_EmitOperator_returns=emitted_count,observed_CallExpression_JP_count=called_count,
+  observed_CallExpression_targets=sorted(called_targets),
+  every_observed_Handler_traced_to_EmitOperator_table_selection=True,
+  Left_Right_and_PushExpressionWord_return_checked_at_every_observed_JP=True,
+  observed_jump_scope=dict(operator_cases=count,nested_and_chain_cases=nested,nested_storage_profiles_included=False),
+  secondary_list_entered_in_observed_profiles=False,
+  all_possible_expression_sources_and_stack_aliases_exhausted=False,
   irq_executed=False,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/ExpressionControlVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
  print(json.dumps(report,ensure_ascii=False,indent=2))

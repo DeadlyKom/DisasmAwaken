@@ -28,20 +28,64 @@ class FullLinkedMachine(LinkedMachine,LargeClassMachine):
     pass
 
 
-def main():
+class Byte11Banks(RecordedBanks):
+    """Наблюдение текущего параметра, без чтений исследовательской обвязки."""
+    cpu=None
+    watched=0xA111
+
+    def __getitem__(self,index):
+        value=super().__getitem__(index)
+        if self.recording and self.cpu is not None:
+            if isinstance(index,int) and index==self.watched:
+                self.byte11_events.append(('read',self.cpu.registers[24],value))
+            elif isinstance(index,slice) and self.watched in range(*index.indices(65536)):
+                self.byte11_events.append(('read',self.cpu.registers[24],super().__getitem__(self.watched)))
+        return value
+
+    def __setitem__(self,index,value):
+        if self.recording and self.cpu is not None and index==self.watched:
+            self.byte11_events.append(('write',self.cpu.registers[24],value))
+        super().__setitem__(index,value)
+
+
+def main(byte11_only=False):
     flat=flat_action();flat[0x9100:0x9200]=[v&255 for v in LOG];flat[0x9200:0x9300]=[v>>8 for v in LOG];flat[0x9300:0x9400]=EXP
     banks=[bytearray([0xA0+i]*0x4000) for i in range(8)]
     banks[5],banks[2],banks[0]=bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
     banks[1]=bytearray(base_memory()[0xC000:]);ratio=bytes(flat[0x9A00:0x9B00]);root=bytes(banks[1][:768])
-    memory=RecordedBanks(banks=banks,out7ffd=16);baseline=[bytearray(bank) for bank in banks]
+    memory=(Byte11Banks if byte11_only else RecordedBanks)(banks=banks,out7ffd=16);baseline=[bytearray(bank) for bank in banks]
     banks[3][:]=bytes(memory_image()[0xC000:])
     objects=(ROOT/'Tools/Disasm/Extracted/Active/24_OBJECT3D.C.bin').read_bytes();banks[4][:len(objects)]=objects
     rom=bytes((i*71+39+(i>>8)*13)&255 for i in range(0x4000));memory.roms=(memory.roms[0],rom)
     baseline=[bytearray(b) for b in memory.banks]
     simulator=Simulator(memory);cases=0;paths=Counter();depth=0;r_proved=0
-    for index in range(256):
+    byte11_summary={}
+    if byte11_only:
+        from hashlib import sha256
+        manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+        disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+        assert sha256(disk).hexdigest()==manifest['sha256']
+        entry=next(row for row in manifest['entries'] if row['slot']==17)
+        assert (ROOT/'Tools/Disasm/Extracted/Active/17_ACTION.C.bin').read_bytes()==disk[entry['offset']:entry['offset']+entry['length']]
+        flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+        instructions=next(row['instructions'] for row in flow if row['name']=='Action')
+        read_pc=next(row['address'] for row in instructions if 0xF009<=row['address']<0xF03D and row['operation']=='LD A,(HL)')
+        write_pc=next(row['address'] for row in instructions if row['address']>=0xC000 and row['operation']=='LD (HL),A')
+        memory.cpu=simulator;memory.byte11_events=[];memory.writes=[]
+        simulator.registers[6],simulator.registers[7]=0xA1,0x11
+        simulator.registers[0]=memory[0xA111]
+        # Положительный контроль чтения и записи исходными инструкциями, отдельно от сценариев.
+        memory.recording=True
+        for pc in (read_pc,write_pc):
+            simulator.registers[24]=pc
+            simulator.run()
+        memory.recording=False
+        assert [event[0] for event in memory.byte11_events]==['read','write']
+    for sample in range(256):
+        index=1 if byte11_only else sample
         for mode in range(4):
             for code in (*range(26),*range(128,154)):
+                if byte11_only and code!=9:continue
                 for bit4 in (0,16):
                     memory.recording=False
                     for page in range(8):memory.banks[page][:]=baseline[page]
@@ -52,6 +96,8 @@ def main():
                     ix=0xA100;selected=0xA100+64*index
                     for axis,value in enumerate((0x1234,0x2345,0x3456)):memory[ix+2*axis],memory[ix+2*axis+1]=value&255,value>>8
                     memory[ix+18],memory[ix+11],memory[ix+21],memory[ix+22]=code,index,0 if cases&1 else 255,13 if cases&2 else 12
+                    if byte11_only:
+                        memory[ix+10],memory[ix+17],memory[ix+22]=14,sample,0
                     memory[ix+8],memory[ix+9],memory[ix+37]=cases*73&255,cases*109&255,(0,1,2,3,127,128,255)[cases%7]
                     if index<25:
                         for axis,delta in enumerate((0,255,65535) if mode!=3 else (256,1024,0xF000)):
@@ -83,7 +129,9 @@ def main():
                             (record[7],(record[8]+128)&255,record[9]),0x3FFF)
                         wanted=result['registers'];apply(result['writes'])
                     model.r=wanted;paths['common/'+common_path]+=1
-                    simulator.registers[:]=initial;trace=PortTrace(simulator);simulator.set_tracer(trace);memory.writes=[];memory.recording=True
+                    simulator.registers[:]=initial;trace=PortTrace(simulator);simulator.set_tracer(trace);memory.writes=[]
+                    if byte11_only:memory.byte11_events=[]
+                    memory.recording=True
                     for _ in range(5000):
                         if simulator.registers[24]==0x3FFF:break
                         simulator.run()
@@ -93,11 +141,19 @@ def main():
                     assert all(model.r[i]==simulator.registers[i] for i in compared),(cases,index,mode,model.path,[(i,model.r[i],simulator.registers[i]) for i in compared if model.r[i]!=simulator.registers[i]])
                     assert memory.banks==model.banks and Counter(memory.writes)==Counter(model.writes),(cases,'RAM',model.path)
                     assert trace.writes==model.ports and memory.o7ffd==16
+                    if byte11_only:
+                        assert not memory.byte11_events,(cases,mode,bit4,memory.byte11_events)
+                        assert memory[ix+17]==sample
+                        key=f'{mode}/{bit4}'
+                        summary=byte11_summary.setdefault(key,dict(cases=0,old_values=[],accesses=Counter(),outcomes=Counter()))
+                        summary['cases']+=1;summary['old_values'].append(sample)
+                        summary['accesses'].update(f'{kind}/{pc:04X}/{value:02X}' for kind,pc,value in memory.byte11_events)
+                        summary['outcomes'].update([f'{memory[ix+10]:02X}/{memory[ix+17]:02X}'])
                     for bank,offset,_ in memory.writes:
                         if bank==2 and stack-20<=offset+0x8000<stack:depth=max(depth,stack-offset-0x8000)
                     r_proved+=1;paths.update(model.path);cases+=1
                     if cases%32768==0:print(str(cases)+' linked proximity cases passed',flush=True)
-    assert cases==106496 and paths['large_effect_boundary'] and paths['far_geometry'] and paths['near_class_refresh']
+    assert cases==(2048 if byte11_only else 106496) and paths['large_effect_boundary'] and paths['far_geometry'] and paths['near_class_refresh']
     result=dict(passed=True,total_cases=cases,paths=dict(paths),all_256_indices_with_modes_and_class_aliases=True,
         exact_registers_flags_sp_and_all_ram=True,exact_R_cases=r_proved,far_geometry_R_proved=True,
         full_eight_bank_ram_and_write_multiplicity_compared=True,real_ports_compared=True,
@@ -105,8 +161,18 @@ def main():
         synthetic_ROM_used=True,correlated_phase_scale_profiles=True,exact_T_claimed=False,
         boundaries=[0x3FFF],all_input_products_exhausted=False,
         assembly_executed=False,irq_executed=False,native_execution=False)
-    (ROOT/'Tools/Disasm/Reports/ActionLinkedProximityCompositionVerification.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({k:v for k,v in result.items() if k!='paths'},indent=2))
+    filename='ActionLinkedProximityCompositionVerification.json'
+    if byte11_only:
+        result.update(all_256_indices_with_modes_and_class_aliases=False,
+                      fixed_class=9,fixed_link_index=1,fixed_saved_state=0,
+                      all_256_current_byte11_values_in_each_mode=True,
+                      current_record_byte11_only_watched=True,current_record_byte11_unchanged=True,
+                      observer_read_and_write_controls_passed=True,
+                      original_disk_sha256=manifest['sha256'],byte11_summary=byte11_summary)
+        filename='ActionState0EByte11PathsVerification.json'
+    (ROOT/'Tools/Disasm/Reports'/filename).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:v for k,v in result.items() if k not in ('paths','byte11_summary')},indent=2))
+    return result
 
 
 if __name__=='__main__':main()

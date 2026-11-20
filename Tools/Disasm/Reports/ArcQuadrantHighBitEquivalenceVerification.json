@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 3072,
+  "original_CPU_steps": 4976896,
+  "window": [
+    64,
+    64
+  ],
+  "all_256_quadrant_codes_per_profile": true,
+  "profiles": [
+    {
+      "radius": 8,
+      "offset_x": 0,
+      "offset_y": 0,
+      "mode": 56,
+      "paths": [
+        "small_radius"
+      ],
+      "differing_register_indices": [],
+      "register_difference_cases": 0,
+      "differing_stack_addresses": [],
+      "stack_difference_cases": 0
+    },
+    {
+      "radius": 8,
+      "offset_x": 0,
+      "offset_y": 0,
+      "mode": 48,
+      "paths": [
+        "small_radius"
+      ],
+      "differing_register_indices": [],
+      "register_difference_cases": 0,
+      "differing_stack_addresses": [],
+      "stack_difference_cases": 0
+    },
+    {
+      "radius": 40,
+      "offset_x": 0,
+      "offset_y": 0,
+      "mode": 56,
+      "paths": [
+        "inside_two_x_borders"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 40,
+      "offset_x": 0,
+      "offset_y": 0,
+      "mode": 48,
+      "paths": [
+        "inside_two_x_borders"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 40,
+      "offset_x": 33,
+      "offset_y": 0,
+      "mode": 56,
+      "paths": [
+        "outside_x_one_side_pair"
+      ],
+      "differing_register_indices": [],
+      "register_difference_cases": 0,
+      "differing_stack_addresses": [],
+      "stack_difference_cases": 0
+    },
+    {
+      "radius": 40,
+      "offset_x": 33,
+      "offset_y": 0,
+      "mode": 48,
+      "paths": [
+        "outside_x_one_side_pair"
+      ],
+      "differing_register_indices": [],
+      "register_difference_cases": 0,
+      "differing_stack_addresses": [],
+      "stack_difference_cases": 0
+    },
+    {
+      "radius": 40,
+      "offset_x": 0,
+      "offset_y": 33,
+      "mode": 56,
+      "paths": [
+        "outside_y_far_vertical"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 40,
+      "offset_x": 0,
+      "offset_y": 33,
+      "mode": 48,
+      "paths": [
+        "outside_y_far_vertical"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 40,
+      "offset_x": 33,
+      "offset_y": 33,
+      "mode": 56,
+      "paths": [
+        "outside_xy_one_edge"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 40,
+      "offset_x": 33,
+      "offset_y": 33,
+      "mode": 48,
+      "paths": [
+        "outside_xy_one_edge"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 120,
+      "offset_x": 63,
+      "offset_y": 63,
+      "mode": 56,
+      "paths": [
+        "outside_xy_far_vertical"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    },
+    {
+      "radius": 120,
+      "offset_x": 63,
+      "offset_y": 63,
+      "mode": 48,
+      "paths": [
+        "outside_xy_far_vertical"
+      ],
+      "differing_register_indices": [
+        0,
+        1
+      ],
+      "register_difference_cases": 252,
+      "differing_stack_addresses": [
+        32762,
+        32763
+      ],
+      "stack_difference_cases": 252
+    }
+  ],
+  "whole_bitmap_and_work_fields_equal_to_low_two_bits": true,
+  "complete_PC_path_and_step_count_equal": true,
+  "excluded_workspace_byte": 57261,
+  "all_output_register_slots_compared": true,
+  "compared_stack_window": [
+    32512,
+    32768
+  ],
+  "all_stack_memory_compared": false,
+  "all_geometries_exhausted": false,
+  "global_high_bit_purpose_proved": false,
+  "calls_stubbed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

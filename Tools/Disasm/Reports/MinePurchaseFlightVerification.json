@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "8db78663c158a813b56e78b95103b4e18bd61cd9fe46656bf176067bdbe2ab75",
+  "loader_harness_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+  "trading_harness_sha256": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b",
+  "basic_rom": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "trdos_rom": "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom",
+  "trdos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "purchase": {
+    "ship": 6,
+    "credits_before": 2000,
+    "mines_before": 0,
+    "price": 20,
+    "messages": [],
+    "credits_after": 1980,
+    "mines_after": 1
+  },
+  "flight": {
+    "ship": 6,
+    "credits_after_transfer": 1980,
+    "mines_after_64_frames": 1,
+    "complete_frames": 64,
+    "final_PC": 43102,
+    "final_SP": 49148,
+    "final_page": 16,
+    "trdos_calls_substituted": false,
+    "return_system_purchase_fixture_used": false
+  },
+  "underlying_result_sha256": "62ceb0fc28bc53807ff1284634781dffa5b025f7de05b66c8051395d6cbb7aeb",
+  "original_ship_and_starting_credits_used": true,
+  "mine_stock_not_assigned_by_fixture": true,
+  "trade_event_and_departure_entry_prepared": true,
+  "full_mouse_UI_path_proved": false,
+  "all_interrupt_schedules_or_game_paths_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

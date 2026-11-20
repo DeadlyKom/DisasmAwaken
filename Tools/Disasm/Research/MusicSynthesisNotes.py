@@ -38,6 +38,8 @@ def build(functions,instructions,facts):
    if op=='BIT 6,D':before(address,'проверка AccumToneBit, нужно ли сохранять тональную поправку')
    if op=='LD BC,#0000':before(address,'чтение прежнего накопленного смещения тона перед записью периода')
    if address==p['target']-1:before(address,'чтение целевой ноты для получения её слова периода')
+   if address==p['target']+1:before(address,'расчёт временного SP по формуле #DD00 + ((TargetNote * 2) AND #FF)')
+   if address==p['target']+6:before(address,'чтение выбранного слова, индексы 96..127 адресуют данные за таблицей периодов')
    if address==p['note']-1:before(address,'проверка направления по целевой и текущей нотам')
    if op=='DEC A' and p['counter']<address<role['LimitTarget']:before(address,'расчёт уменьшенного счётчика тонального скольжения')
    if op=='LD HL,#0000' and address>p['counter']:before(address,'чтение слова шага и прибавление к прежнему SlideOffset')

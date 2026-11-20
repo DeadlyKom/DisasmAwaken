@@ -1,0 +1,1370 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_Action_instruction_sites_checked": 12040,
+  "stack_operations": [
+    {
+      "pc": 27309,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 3306,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/RestoreBodyStack.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 27288,
+          "target": 27310,
+          "target_instruction": 27309,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/PrepareBodyTransform.asm",
+          "writer_slot": 17,
+          "writer_offset": 3285,
+          "target_slot": 17,
+          "target_offset": 3307,
+          "target_path": "Source/Action/RestoreBodyStack.asm",
+          "target_region": "Action",
+          "writer_bank": 5,
+          "target_bank": 5
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 27712,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 3709,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/RestoreComponentStack.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 27691,
+          "target": 27713,
+          "size": 2,
+          "writer_slot": 17,
+          "writer_offset": 3688,
+          "target_slot": 17,
+          "target_offset": 3710,
+          "target_instruction": 27712,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/TransformWorkComponents.asm",
+          "target_path": "Source/Action/RestoreComponentStack.asm",
+          "target_region": "Action",
+          "writer_bank": 5,
+          "target_bank": 5
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 27825,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 3822,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/RestoreThirdGlyphStack.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 27814,
+          "target": 27826,
+          "size": 2,
+          "writer_slot": 17,
+          "writer_offset": 3811,
+          "target_slot": 17,
+          "target_offset": 3823,
+          "target_instruction": 27825,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/UpdateThirdGlyphVector.asm",
+          "target_path": "Source/Action/RestoreThirdGlyphStack.asm",
+          "target_region": "Action",
+          "writer_bank": 5,
+          "target_bank": 5
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 28113,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 4110,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ResumeVisualEffect.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 28102,
+          "target": 28114,
+          "target_instruction": 28113,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/UpdateVisualEffects.asm",
+          "writer_bank": 5,
+          "target_region": "Action",
+          "target_bank": 5,
+          "target_slot": 17,
+          "target_path": "Source/Action/ResumeVisualEffect.asm",
+          "writer_source_classified": true,
+          "target_source_classified": true,
+          "target_offset": 4111,
+          "writer_slot": 17,
+          "writer_offset": 4099
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 16914,
+      "operation": "LD SP,#5000",
+      "hex": "310050",
+      "slot": 17,
+      "file_offset": 5146,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ReloadActionAfterHyperJump.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 16960,
+      "operation": "LD SP,#5FFF",
+      "hex": "31ff5f",
+      "slot": 17,
+      "file_offset": 5192,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ReloadActionAfterHyperJump.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29512,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 5509,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29543,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 5540,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29544,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 5541,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29573,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 5570,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29574,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 5571,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 29603,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 5600,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/RequestAimOrCollectTarget.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 29508,
+          "target": 29604,
+          "size": 2,
+          "target_instruction": 29603,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/RequestAimOrCollectTarget.asm",
+          "target_path": "Source/Action/RequestAimOrCollectTarget.asm",
+          "target_region": "Action",
+          "target_slot": 17,
+          "target_offset": 5601,
+          "writer_slot": 17,
+          "writer_offset": 5505,
+          "writer_bank": 5,
+          "target_bank": 5
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44295,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 19719,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/TransformVectorTransposed.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 44284,
+          "target": 44296,
+          "target_instruction": 44295,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/TransformVectorTransposed.asm",
+          "writer_slot": 17,
+          "writer_offset": 19708,
+          "target_slot": 17,
+          "target_offset": 19720,
+          "target_path": "Source/Action/TransformVectorTransposed.asm",
+          "target_region": "Action",
+          "writer_bank": 2,
+          "target_bank": 2
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44884,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20308,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44903,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20327,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44939,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20363,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44959,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20383,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 44996,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20420,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 45016,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 20440,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ComputePatchedVector.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 53518,
+      "operation": "LD SP,#8C00",
+      "hex": "31008c",
+      "slot": 17,
+      "file_offset": 28942,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ClearWorkBuffer.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 53544,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 28968,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ClearWorkBuffer.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 53514,
+          "target": 53545,
+          "target_instruction": 53544,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/ClearWorkBuffer.asm",
+          "writer_bank": 0,
+          "target_bank": 0,
+          "target_region": "Action",
+          "target_slot": 17,
+          "target_offset": 28969,
+          "writer_source_classified": true,
+          "target_source_classified": true,
+          "target_path": "Source/Action/ClearWorkBuffer.asm",
+          "writer_slot": 17,
+          "writer_offset": 28938
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 53859,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 29283,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/PolygonFillRows.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 54698,
+          "target": 53860,
+          "target_instruction": 53859,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/PreparePolygonFill.asm",
+          "target_source_classified": true,
+          "target_path": "Source/Action/PolygonFillRows.asm",
+          "target_region": "Action",
+          "target_slot": 17,
+          "target_offset": 29284,
+          "writer_slot": 17,
+          "writer_offset": 30122,
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 54723,
+      "operation": "LD SP,#FFE0",
+      "hex": "31e0ff",
+      "slot": 17,
+      "file_offset": 30147,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/PreparePolygonFill.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 54936,
+      "operation": "LD SP,#8E00",
+      "hex": "31008e",
+      "slot": 17,
+      "file_offset": 30360,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ProjectRenderVertexGroup.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 54741,
+          "target": 54937,
+          "target_instruction": 54936,
+          "size": 1,
+          "target_operation": "LD SP,#8E00",
+          "path": "Source/Action/TransformObjectVertices.asm",
+          "writer_slot": 17,
+          "writer_offset": 30165,
+          "target_slot": 17,
+          "target_offset": 30361,
+          "target_path": "Source/Action/ProjectRenderVertexGroup.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        },
+        {
+          "region": "Action",
+          "writer": 55193,
+          "target": 54937,
+          "target_instruction": 54936,
+          "size": 1,
+          "target_operation": "LD SP,#8E00",
+          "path": "Source/Action/ProjectRenderVertexGroup.asm",
+          "writer_slot": 17,
+          "writer_offset": 30617,
+          "target_slot": 17,
+          "target_offset": 30361,
+          "target_path": "Source/Action/ProjectRenderVertexGroup.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 55196,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 30620,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ProjectRenderVertexGroup.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 54932,
+          "target": 55197,
+          "target_instruction": 55196,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/ProjectRenderVertexGroup.asm",
+          "writer_slot": 17,
+          "writer_offset": 30356,
+          "target_slot": 17,
+          "target_offset": 30621,
+          "target_path": "Source/Action/ProjectRenderVertexGroup.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 56220,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 31644,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ProjectRenderVertex.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 56229,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 31653,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ProjectRenderVertex.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 56240,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 31664,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ProjectRenderVertex.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 56250,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 31674,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ProjectRenderVertex.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 56832,
+      "operation": "LD SP,#0020",
+      "hex": "312000",
+      "slot": 17,
+      "file_offset": 32256,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/DrawLinearLine.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57068,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 32492,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/DrawLinearLine.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 56828,
+          "target": 57069,
+          "target_instruction": 57068,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/DrawLinearLine.asm",
+          "writer_slot": 17,
+          "writer_offset": 32252,
+          "target_slot": 17,
+          "target_offset": 32493,
+          "target_path": "Source/Action/DrawLinearLine.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57299,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 32723,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/CheckFaceOrientation.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57305,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 32729,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/CheckFaceOrientation.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57311,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 32735,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/CheckFaceOrientation.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57315,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 32739,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/CheckFaceOrientation.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 57295,
+          "target": 57316,
+          "target_instruction": 57315,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/CheckFaceOrientation.asm",
+          "writer_slot": 17,
+          "writer_offset": 32719,
+          "target_slot": 17,
+          "target_offset": 32740,
+          "target_path": "Source/Action/CheckFaceOrientation.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57572,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 32996,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/RenderSceneFrame.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57691,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 33115,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/RenderSceneFrame.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 57778,
+      "operation": "LD SP,(#E4A7)",
+      "hex": "ed7ba7e4",
+      "slot": 17,
+      "file_offset": 33202,
+      "kind": "memory_word",
+      "owners": [
+        "Source/Action/RenderSceneFrame.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58508,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 33932,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/InsertRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58522,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 33946,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/InsertRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58534,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 33958,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ReadRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 57559,
+          "target": 58535,
+          "target_instruction": 58534,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/RenderSceneFrame.asm",
+          "writer_slot": 17,
+          "writer_offset": 32983,
+          "target_slot": 17,
+          "target_offset": 33959,
+          "target_path": "Source/Action/ReadRenderQueue.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58553,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 33977,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/ReadRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58562,
+      "operation": "DEC SP",
+      "hex": "3b",
+      "slot": 17,
+      "file_offset": 33986,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/ReadRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58581,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 34005,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/ReadRenderQueue.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 58546,
+          "target": 58582,
+          "target_instruction": 58581,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/ReadRenderQueue.asm",
+          "writer_slot": 17,
+          "writer_offset": 33970,
+          "target_slot": 17,
+          "target_offset": 34006,
+          "target_path": "Source/Action/ReadRenderQueue.asm",
+          "target_region": "Action",
+          "writer_bank": 0,
+          "target_bank": 0
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58798,
+      "operation": "LD SP,HL",
+      "hex": "f9",
+      "slot": 17,
+      "file_offset": 34222,
+      "kind": "register_pair",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58839,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 34263,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58840,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 34264,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58866,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 34290,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58867,
+      "operation": "INC SP",
+      "hex": "33",
+      "slot": 17,
+      "file_offset": 34291,
+      "kind": "relative_adjustment",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58884,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "slot": 17,
+      "file_offset": 34308,
+      "kind": "immediate_operand",
+      "owners": [
+        "Source/Action/UpdateRecordComponents.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [
+        1,
+        2
+      ],
+      "operand_writers": [
+        {
+          "region": "Action",
+          "writer": 58716,
+          "target": 58885,
+          "target_instruction": 58884,
+          "size": 2,
+          "target_operation": "LD SP,#0000",
+          "path": "Source/Action/PrepareRecordScale.asm",
+          "writer_bank": 0,
+          "writer_offset": 34140,
+          "writer_source_classified": true,
+          "target_region": "Action",
+          "target_bank": 0,
+          "target_slot": 17,
+          "target_offset": 34309,
+          "target_source_classified": true,
+          "target_path": "Source/Action/UpdateRecordComponents.asm",
+          "writer_slot": 17
+        }
+      ],
+      "runtime_SP_value_proved": false
+    },
+    {
+      "pc": 58968,
+      "operation": "LD SP,(#E605)",
+      "hex": "ed7b05e6",
+      "slot": 17,
+      "file_offset": 34392,
+      "kind": "memory_word",
+      "owners": [
+        "Source/Action/RejectRecordUpdate.asm"
+      ],
+      "operand_byte_offsets_written_by_registered_SMC": [],
+      "operand_writers": [],
+      "runtime_SP_value_proved": false
+    }
+  ],
+  "counts": {
+    "immediate_operand": 20,
+    "register_pair": 19,
+    "relative_adjustment": 10,
+    "memory_word": 2
+  },
+  "immediate_sites_with_registered_operand_writers": 15,
+  "line_stride_interval": {
+    "start": 56832,
+    "restore_instruction": 57068,
+    "SP_constant": 32,
+    "original_instruction_sites": 145,
+    "ADD_HL_SP_sites": [
+      56920,
+      56948,
+      57020,
+      57048
+    ],
+    "direct_branch_sites_checked": 29,
+    "no_original_implicit_stack_operations_before_restore": true,
+    "requires_IRQ_absence_and_valid_SMC_opcodes_and_saved_SP": true,
+    "all_runtime_patches_or_entries_exhausted": false
+  },
+  "polygon_scratch_stack_domain": {
+    "entry": 53801,
+    "initial_SP": 65504,
+    "stop_before_restore": 53859,
+    "visited_PC_SP_states": 557,
+    "SP_values": [
+      65502,
+      65504
+    ],
+    "PUSH_sites": [
+      53875,
+      54190
+    ],
+    "POP_sites": [
+      54006,
+      54035,
+      54052,
+      54147,
+      54178,
+      54325,
+      54353,
+      54369,
+      54463,
+      54526
+    ],
+    "implicit_stack_write_addresses": [
+      65502,
+      65503
+    ],
+    "implicit_stack_read_addresses": [
+      65502,
+      65503
+    ],
+    "all_restore_entries_have_SP": 65504,
+    "RowBranch_values": [
+      54,
+      59,
+      69
+    ],
+    "RowBranch_targets": [
+      53859,
+      53864,
+      53874
+    ],
+    "span_targets": [
+      53698,
+      53700,
+      53702,
+      53704,
+      53706,
+      53708,
+      53710,
+      53712,
+      53714,
+      53716,
+      53718,
+      53720,
+      53722,
+      53724,
+      53726,
+      53728,
+      53730,
+      53732,
+      53734,
+      53736,
+      53738,
+      53740,
+      53742,
+      53744,
+      53746,
+      53748,
+      53750,
+      53752,
+      53754,
+      53756,
+      53758
+    ],
+    "scope": "original_registered_instructions_with_valid_SMC_targets_and_no_IRQ",
+    "all_data_pointer_accesses_or_runtime_opcodes_proved": false
+  },
+  "polygon_registered_operand_patches": {
+    "registered_writer_records": 36,
+    "instruction_sites": 16,
+    "all_registered_writes_touch_operands_only": true,
+    "original_PUSH_POP_opcodes_unchanged_by_registered_writers": true,
+    "control_instruction_sites": [
+      53803,
+      53827
+    ],
+    "sites": [
+      {
+        "pc": 53758,
+        "operation": "XOR #00",
+        "operand_addresses": [
+          53759
+        ],
+        "writers": [
+          54634
+        ]
+      },
+      {
+        "pc": 53778,
+        "operation": "SUB #00",
+        "operand_addresses": [
+          53779
+        ],
+        "writers": [
+          53983,
+          54012,
+          54044,
+          54123,
+          54169
+        ]
+      },
+      {
+        "pc": 53782,
+        "operation": "ADD A,#00",
+        "operand_addresses": [
+          53783
+        ],
+        "writers": [
+          53896
+        ]
+      },
+      {
+        "pc": 53790,
+        "operation": "SUB #00",
+        "operand_addresses": [
+          53791
+        ],
+        "writers": [
+          54302,
+          54330,
+          54361,
+          54438,
+          54517
+        ]
+      },
+      {
+        "pc": 53794,
+        "operation": "ADD A,#00",
+        "operand_addresses": [
+          53795
+        ],
+        "writers": [
+          54214
+        ]
+      },
+      {
+        "pc": 53801,
+        "operation": "CP #00",
+        "operand_addresses": [
+          53802
+        ],
+        "writers": [
+          54157,
+          54480,
+          54495,
+          54506,
+          54714
+        ]
+      },
+      {
+        "pc": 53803,
+        "operation": "JR NC,#D263",
+        "operand_addresses": [
+          53804
+        ],
+        "writers": [
+          54162,
+          54485,
+          54500,
+          54511,
+          54719
+        ]
+      },
+      {
+        "pc": 53827,
+        "operation": "JP #D100",
+        "operand_addresses": [
+          53828
+        ],
+        "writers": [
+          53817
+        ]
+      },
+      {
+        "pc": 53847,
+        "operation": "XOR #00",
+        "operand_addresses": [
+          53848
+        ],
+        "writers": [
+          54637
+        ]
+      },
+      {
+        "pc": 53859,
+        "operation": "LD SP,#0000",
+        "operand_addresses": [
+          53860,
+          53861
+        ],
+        "writers": [
+          54698
+        ]
+      },
+      {
+        "pc": 53876,
+        "operation": "LD HL,#0000",
+        "operand_addresses": [
+          53877,
+          53878
+        ],
+        "writers": [
+          53892,
+          54604
+        ]
+      },
+      {
+        "pc": 54150,
+        "operation": "LD L,#00",
+        "operand_addresses": [
+          54151
+        ],
+        "writers": [
+          54223,
+          54590
+        ]
+      },
+      {
+        "pc": 54191,
+        "operation": "LD HL,#0000",
+        "operand_addresses": [
+          54192,
+          54193
+        ],
+        "writers": [
+          54210,
+          54620
+        ]
+      },
+      {
+        "pc": 54198,
+        "operation": "CP #00",
+        "operand_addresses": [
+          54199
+        ],
+        "writers": [
+          54551
+        ]
+      },
+      {
+        "pc": 54465,
+        "operation": "LD L,#00",
+        "operand_addresses": [
+          54466
+        ],
+        "writers": [
+          54583
+        ]
+      },
+      {
+        "pc": 54467,
+        "operation": "LD E,#00",
+        "operand_addresses": [
+          54468
+        ],
+        "writers": [
+          53904,
+          54587
+        ]
+      }
+    ],
+    "unregistered_indirect_stores_and_runtime_code_corruption_excluded": false
+  },
+  "limitations": [
+    "Реестр охватывает явные LD SP и INC/DEC SP зарегистрированного ACTION",
+    "CALL, RET, PUSH, POP, EX (SP), прерывания и создаваемый код здесь не анализируются",
+    "Содержимое операнда, адрес слова и фактический SP после чтения различаются",
+    "Отсутствие писателя в реестре не исключает косвенных записей",
+    "Значения SP, все входы и отсутствие обращений к неразобранным байтам не доказаны"
+  ],
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

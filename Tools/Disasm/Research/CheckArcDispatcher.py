@@ -1,6 +1,7 @@
 """Диспетчер четырёх положений центра, корни с исходным Carry и независимые растровые рекурсии."""
 from pathlib import Path
 import json,math,random,sys
+from hashlib import sha256
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
@@ -95,6 +96,81 @@ def reference(raw,radius,b,c,quadrant,mode,width,height):
  if reaches_far:
   far_vertical(0);return screen,fields,'outside_xy_far_vertical'
  near_vertical(0,0,False);return screen,fields,'outside_xy_one_edge'
+
+
+def inspect_quadrant_high_bits():
+ """Сопоставление всех кодов с их младшей парой битов на полном оригинальном растре.
+
+ Документация: ../../../Docs/ArcWorkspace.md
+ """
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ _,source,banks=make_context()
+ entry=next(row for row in manifest['entries'] if row['slot']==7)
+ assert bytes(source)==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+ memory=bytearray(65536);memory[0x4000:0x8000]=bytes(banks[5]);memory[0x8000:0xC000]=bytes(banks[2])
+ memory[0xC000:0xC000+len(source)]=source
+ initial=get_registers(dict(SP=0x7FFE,HL=0x1357,DE=0x247A,BC=0x36C9,
+     AF=0x5A5D,IX=0x2468,IY=0x5C3A),None,False)
+ memory[0x7FFE:0x8000]=bytes([255,63])
+ cpu=Simulator(memory);cpu.registers[:]=initial;cpu.registers[D]=cpu.registers[E]=0
+ cpu.run(start=0xC49B,stop=0x3FFF)
+ cpu.registers[:]=initial;cpu.registers[H]=cpu.registers[L]=63
+ cpu.registers[D]=cpu.registers[E]=0;cpu.run(start=0xD0C3,stop=0x3FFF)
+ template=bytes(memory);profiles=[];cases=0;steps=0
+ for radius,b,c in ((8,0,0),(40,0,0),(40,33,0),(40,0,33),(40,33,33),(120,63,63)):
+  for mode in (0x38,0x30):
+   baseline={};paths=set();baseline_registers={};baseline_stack={}
+   register_differences=set();stack_differences=set();different_register_cases=0;different_stack_cases=0
+   for q in range(256):
+    memory[:]=template;memory[0x4000:0x5B00]=bytes([0xA7])*0x1B00
+    memory[0xDFAB:0xDFAF]=bytes([c,b,q,radius]);memory[0xDFAF:0xDFB4]=bytes([0xA7])*5
+    memory[0xDFB6:0xDFBA]=bytes([0xA7])*4;memory[0xDFC4]=int(mode==0x38)
+    cpu=Simulator(memory);cpu.registers[:]=initial;cpu.registers[24]=0xDFC3
+    trace=sha256();count=0
+    # Проверка полного пути до исходного RET, без замены корня или растровых помощников.
+    for _ in range(200000):
+     pc=cpu.registers[24]
+     if pc==0x3FFF:break
+     trace.update(pc.to_bytes(2,'little'));cpu.run();count+=1
+    else:raise AssertionError(('Диспетчер не вернулся',radius,b,c,q,mode))
+    assert cpu.registers[SP]==0x8000
+    snapshot=(bytes(memory[0x4000:0x5B00]),bytes(memory[0xDFAB:0xDFAD]+memory[0xDFAE:0xDFC3]),
+              count,trace.hexdigest())
+    registers=tuple(cpu.registers);stack=bytes(memory[0x7F00:0x8000])
+    if q<4:
+     expected,_,path=reference(bytes([0xA7])*0x1B00,radius,b,c,q,mode,64,64)
+     assert snapshot[0]==expected
+     baseline[q]=snapshot;paths.add(path)
+     baseline_registers[q]=registers;baseline_stack[q]=stack
+    else:
+     assert snapshot==baseline[q&3],(radius,b,c,q,mode)
+     # Поиск оставшихся различий регистров и наблюдаемого окна временного стека.
+     changed_registers={i for i,(actual,expected) in enumerate(zip(registers,baseline_registers[q&3]))
+                        if actual!=expected}
+     changed_stack={0x7F00+i for i,(actual,expected) in enumerate(zip(stack,baseline_stack[q&3]))
+                    if actual!=expected}
+     register_differences.update(changed_registers);stack_differences.update(changed_stack)
+     different_register_cases+=bool(changed_registers);different_stack_cases+=bool(changed_stack)
+    cases+=1;steps+=count
+   assert register_differences <= {A,F}
+   assert stack_differences <= {0x7FFA,0x7FFB}
+   profiles.append(dict(radius=radius,offset_x=b,offset_y=c,mode=mode,paths=sorted(paths),
+       differing_register_indices=sorted(register_differences),register_difference_cases=different_register_cases,
+       differing_stack_addresses=sorted(stack_differences),stack_difference_cases=different_stack_cases))
+ assert cases==3072
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],cases=cases,
+     original_CPU_steps=steps,window=[64,64],all_256_quadrant_codes_per_profile=True,
+     profiles=profiles,whole_bitmap_and_work_fields_equal_to_low_two_bits=True,
+     complete_PC_path_and_step_count_equal=True,excluded_workspace_byte=0xDFAD,
+     all_output_register_slots_compared=True,compared_stack_window=[0x7F00,0x8000],
+     all_stack_memory_compared=False,all_geometries_exhausted=False,
+     global_high_bit_purpose_proved=False,calls_stubbed=False,IRQ_executed=False,
+     assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/ArcQuadrantHighBitEquivalenceVerification.json').write_text(
+     json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,cases=cases,steps=steps)))
 
 
 def main():

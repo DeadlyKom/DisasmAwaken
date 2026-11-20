@@ -13,6 +13,17 @@
   "glyph_events": 29121,
   "scroll_events": 2873,
   "all_eight_banks_except_stack_66_and_scroll_saved_SP_compared": true,
+  "source_script_sha256": "027bf3aac97d1b0623488f7d52176b58b438386b73f1f2f1c4251be32892e8b1",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_sector_tail_sha256": "f22d6b1b5b27a4fd66a33da764b67b3523974991c2c6fc2df82c887154ae68c7",
+  "original_sector_tail_loaded_in_bank1": true,
+  "watched_sector_tail_interval": [
+    62504,
+    62686
+  ],
+  "CPU_read_and_write_watch_positive_control": true,
+  "sector_tail_CPU_accesses_in_checked_profiles": 0,
+  "all_possible_queue_pointers_writers_and_game_phases_exhausted": false,
   "IX_IY_preserved": true,
   "exact_registers_R_T_and_write_multiplicity_proved": false,
   "assembly_executed": false,

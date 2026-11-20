@@ -36,7 +36,7 @@ NextEntry:      LD A, H
 
                 INC A
                 ; Обновление очередного физического байта Values, затем очистка накопителя произведения в другом наборе.
-StoreEntry:     LD (IX+#00), A
+StoreEntry:     LD (IX + @ExponentialConst.ValueByte), A
                 XOR A
                 EXX
                 LD L, A

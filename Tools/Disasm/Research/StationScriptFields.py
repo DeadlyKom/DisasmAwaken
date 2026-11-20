@@ -140,11 +140,91 @@ def check_runtime(station, lang):
                 marker_routes=[list(profile[:3]) for profile in markers])
 
 
+def inspect_mode_address_domains(lang):
+    """Полный арифметический домен адресов m/e, без заявления об игровой достижимости."""
+    from hashlib import sha256
+
+    # Сверка общего сложения, обмена режима и байтовой записи с оригинальными командами.
+    assert bytes(lang[0x17D:0x181]) == bytes.fromhex('190877c9')
+    specs = (
+        ('read_m', 0xC34D, 0x9A33, 'cdeac611339a18f3', 0xC348),
+        ('read_e', 0xC342, 0x9A42, 'cdeac611429a197ec344c2', 0xC348),
+        ('write_m', 0xC189, 0x9A32, 'cdeac611329a18ec', 0xC17D),
+        ('write_e', 0xC191, 0x9A41, 'cdeac611419a18e4', 0xC17D),
+    )
+    # ReadAtBase читает целый байт, затем передаёт его AppendByte.
+    assert bytes(lang[0x348:0x34D]) == bytes.fromhex('197ec344c2')
+    rows = []
+    for name, entry, base, code_hex, common_entry in specs:
+        code = bytes.fromhex(code_hex)
+        assert bytes(lang[entry - 0xC000:entry - 0xC000 + len(code)]) == code
+        # Проверка биекции сложения по модулю слова и её обратной формулы.
+        addresses = {(base + index) & 0xFFFF for index in range(65536)}
+        assert addresses == set(range(65536))
+        assert all((base + ((address - base) & 0xFFFF)) & 0xFFFF == address
+                   for address in range(65536))
+        rows.append(dict(operation=name, entry=entry, base=base, original_entry_bytes=code_hex,
+                         common_tail=common_entry, computed_virtual_addresses=65536,
+                         inverse_index_formula='(virtual_address - base) AND 65535'))
+    return dict(original_LANG_sha256=sha256(lang).hexdigest(), handlers=rows,
+                numeric_parser_entry=0xC6EA, numeric_parser_contract='five decimal digits, result modulo 65536',
+                address_formula='(base + parsed_index) AND 65535',
+                parser_subtracts_one=False, intrinsic_array_bounds_check=False,
+                proof_kind='original_instruction_sequences_and_modular_address_bijections',
+                CPU_execution_in_this_inspection=False, original_script_reachability_proved=False,
+                ROM_write_effect_or_post_self_modification_return_proved=False,
+                bank_selected_by_this_arithmetic=False)
+
+
+def inspect_original_market_script(lang):
+    """Лексические контексты m/e/p/t в неизменённом активном сценарии товаров."""
+    import hashlib
+    import json
+    from CheckStationFlightCycle import ROOT
+    from MarketScriptTable import PATH as script_path, ORIGIN as script_origin, extract, parse
+
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
+    assert hashlib.sha256(disk).hexdigest() == manifest['sha256']
+    entry = next(row for row in manifest['entries'] if row['slot'] == 5)
+    assert bytes(lang) == disk[entry['offset']:entry['offset'] + entry['length']]
+    active, _ = extract(lang)
+    assert parse((ROOT / script_path).read_text('utf-8'))[0] == bytes(active)
+    # Проверка всех вхождений спорных символов, включая суффиксы иных полей.
+    positions = {chr(symbol): [script_origin + index for index, value in enumerate(active) if value == symbol]
+                 for symbol in b'empt'}
+    contexts = [
+        (0xCAD1, b'G.m>J', 2, 'market_projected_load_suffix'),
+        (0xCB45, b':m11', 1, 'queue_text_command'),
+        (0xCBBA, b':m11', 1, 'queue_text_command'),
+        (0xCC9B, b':m11', 1, 'queue_text_command'),
+        (0xCDFC, b':m11', 1, 'queue_text_command'),
+        (0xCEC7, b'\rm15', 1, 'queue_text_command'),
+        (0xCC25, b'K.t<j', 2, 'ship_capacity_suffix'),
+        (0xCC47, b'K.t,T', 2, 'ship_capacity_suffix'),
+    ]
+    assert positions['e'] == positions['p'] == []
+    assert sorted(positions['m'] + positions['t']) == sorted(row[0] for row in contexts)
+    rows = []
+    for address, context, relative, role in contexts:
+        start = address - script_origin - relative
+        assert bytes(active[start:start + len(context)]) == context
+        rows.append(dict(address=address, context=context.decode('ascii'), lexical_role=role))
+    return dict(original_disk_sha256=manifest['sha256'], active_script_sha256=hashlib.sha256(active).hexdigest(),
+                active_script_bytes=len(active), symbol_addresses=positions, classified_occurrences=rows,
+                explicit_e_m_mode_and_p_t_resource_queries_found=False,
+                scope='literal_active_market_script_before_first_NUL_only',
+                execution_or_global_consumer_graph_proved=False,
+                suffix_m_is_not_ReadFieldLowerm=True, command_m_is_not_ReadFieldLowerm=True)
+
+
 if __name__ == '__main__':
     import json
     from CheckStationFlightCycle import ROOT, payload
 
     report = dict(passed=True, **check_runtime(payload(4), payload(5)),
+                  original_market_script=inspect_original_market_script(payload(5)),
+                  mode_address_domains=inspect_mode_address_domains(payload(5)),
                   physical_bytes=END - START, mode_and_record_game_meanings_proved=False,
                   assembly_executed=False, native_execution=False)
     output = ROOT / 'Tools/Disasm/Reports/StationScriptFieldsVerification.json'

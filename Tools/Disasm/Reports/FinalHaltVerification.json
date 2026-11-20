@@ -25,5 +25,18 @@
   "nmi_executed": false,
   "timing_proved": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_at_initial_HALT": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "M1_before_HALT": 1553,
+  "M1_through_initial_HALT": 1554,
+  "commands_through_initial_HALT": 783,
+  "LDIR_iterations": 767,
+  "LDIR_M1": 1534,
+  "repeated_HALT_steps_checked": 262144,
+  "repeated_HALT_steps_per_case": 16,
+  "R_after_extra_HALT_M1": "(initial_R & 128) | ((initial_R + 1554 + extra_M1) & 127)",
+  "R_bit7_preserved": true,
+  "hardware_HALT_bus_and_contention_not_proved": true
 }

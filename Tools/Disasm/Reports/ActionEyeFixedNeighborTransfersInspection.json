@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 73,
+  "transfers": [
+    {
+      "region": "Action",
+      "prefix_pc": 27246,
+      "source": 39791,
+      "target": 39710,
+      "bytes": 9,
+      "source_end_exclusive": 39800,
+      "target_end_exclusive": 39719,
+      "operation": "nine_unconditional_LDI"
+    },
+    {
+      "region": "Action",
+      "prefix_pc": 16917,
+      "source": 39869,
+      "target": 16384,
+      "bytes": 481,
+      "source_end_exclusive": 40350,
+      "target_end_exclusive": 16865,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "prefix_pc": 16949,
+      "source": 16384,
+      "target": 39869,
+      "bytes": 481,
+      "source_end_exclusive": 16865,
+      "target_end_exclusive": 40350,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "prefix_pc": 56576,
+      "source": 39869,
+      "target": 16384,
+      "bytes": 512,
+      "source_end_exclusive": 40381,
+      "target_end_exclusive": 16896,
+      "operation": "LDIR"
+    },
+    {
+      "region": "StationExit",
+      "prefix_pc": 16951,
+      "source": 16384,
+      "target": 39869,
+      "bytes": 512,
+      "source_end_exclusive": 16896,
+      "target_end_exclusive": 40381,
+      "operation": "LDIR"
+    }
+  ],
+  "parameter_set_reads": [
+    {
+      "pc": 44128,
+      "address": 39844
+    },
+    {
+      "pc": 44133,
+      "address": 39845
+    },
+    {
+      "pc": 44135,
+      "address": 39846
+    },
+    {
+      "pc": 44140,
+      "address": 39847
+    },
+    {
+      "pc": 44145,
+      "address": 39848
+    },
+    {
+      "pc": 44150,
+      "address": 39849
+    },
+    {
+      "pc": 44155,
+      "address": 39850
+    },
+    {
+      "pc": 44163,
+      "address": 39851
+    },
+    {
+      "pc": 44168,
+      "address": 39852
+    },
+    {
+      "pc": 44173,
+      "address": 39853
+    },
+    {
+      "pc": 44178,
+      "address": 39854
+    },
+    {
+      "pc": 44183,
+      "address": 39855
+    },
+    {
+      "pc": 44188,
+      "address": 39856
+    },
+    {
+      "pc": 44193,
+      "address": 39857
+    },
+    {
+      "pc": 44198,
+      "address": 39858
+    }
+  ],
+  "selected_domains_overlap_EYE_STP": false,
+  "block_instructions_follow_original_forward_direction": true,
+  "all_project_transfers_exhausted": false,
+  "computed_addresses_stack_and_generated_code_exhausted": false,
+  "STP_field_purposes_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

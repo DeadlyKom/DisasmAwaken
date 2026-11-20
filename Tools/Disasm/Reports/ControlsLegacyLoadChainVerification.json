@@ -41,7 +41,157 @@
       "first_copy_destination": 42216,
       "first_copy_value": 255,
       "first_copy_bank": 2,
-      "initial_copy_count": 56542
+      "initial_copy_count": 56542,
+      "copy_steps_through_first_ClassCode": 23,
+      "first_ClassCode_address": 42194,
+      "first_ClassCode_record_index": 15,
+      "first_ClassCode_source": 40135,
+      "first_ClassCode_value": 255,
+      "copied_prefix_values": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "remaining_copy_count_after_first_ClassCode": 56519,
+      "copy_steps_through_Record00_ClassCode": 983,
+      "copied_extended_prefix_sha256": "053d13fa951c6b0ab26640c948435b6892e6dd76f735a1a5ce025bf44ca907c3",
+      "ClassCode_writes": [
+        {
+          "step": 23,
+          "address": 42194,
+          "record_index": 15,
+          "source": 40135,
+          "value": 255
+        },
+        {
+          "step": 87,
+          "address": 42130,
+          "record_index": 14,
+          "source": 40071,
+          "value": 0
+        },
+        {
+          "step": 151,
+          "address": 42066,
+          "record_index": 13,
+          "source": 40007,
+          "value": 0
+        },
+        {
+          "step": 215,
+          "address": 42002,
+          "record_index": 12,
+          "source": 39943,
+          "value": 0
+        },
+        {
+          "step": 279,
+          "address": 41938,
+          "record_index": 11,
+          "source": 39879,
+          "value": 75
+        },
+        {
+          "step": 343,
+          "address": 41874,
+          "record_index": 10,
+          "source": 39815,
+          "value": 0
+        },
+        {
+          "step": 407,
+          "address": 41810,
+          "record_index": 9,
+          "source": 39751,
+          "value": 0
+        },
+        {
+          "step": 471,
+          "address": 41746,
+          "record_index": 8,
+          "source": 39687,
+          "value": 0
+        },
+        {
+          "step": 535,
+          "address": 41682,
+          "record_index": 7,
+          "source": 39623,
+          "value": 58
+        },
+        {
+          "step": 599,
+          "address": 41618,
+          "record_index": 6,
+          "source": 39559,
+          "value": 55
+        },
+        {
+          "step": 663,
+          "address": 41554,
+          "record_index": 5,
+          "source": 39495,
+          "value": 48
+        },
+        {
+          "step": 727,
+          "address": 41490,
+          "record_index": 4,
+          "source": 39431,
+          "value": 10
+        },
+        {
+          "step": 791,
+          "address": 41426,
+          "record_index": 3,
+          "source": 39367,
+          "value": 130
+        },
+        {
+          "step": 855,
+          "address": 41362,
+          "record_index": 2,
+          "source": 39303,
+          "value": 234
+        },
+        {
+          "step": 919,
+          "address": 41298,
+          "record_index": 1,
+          "source": 39239,
+          "value": 126
+        },
+        {
+          "step": 983,
+          "address": 41234,
+          "record_index": 0,
+          "source": 39175,
+          "value": 22
+        }
+      ],
+      "full_eight_bank_RAM_compared": true,
+      "remaining_copy_count": 55559,
+      "remaining_LDDR_and_decoder_not_executed": true
     },
     {
       "retry_first": true,
@@ -52,10 +202,163 @@
       "first_copy_destination": 42216,
       "first_copy_value": 255,
       "first_copy_bank": 2,
-      "initial_copy_count": 56542
+      "initial_copy_count": 56542,
+      "copy_steps_through_first_ClassCode": 23,
+      "first_ClassCode_address": 42194,
+      "first_ClassCode_record_index": 15,
+      "first_ClassCode_source": 40135,
+      "first_ClassCode_value": 255,
+      "copied_prefix_values": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "remaining_copy_count_after_first_ClassCode": 56519,
+      "copy_steps_through_Record00_ClassCode": 983,
+      "copied_extended_prefix_sha256": "053d13fa951c6b0ab26640c948435b6892e6dd76f735a1a5ce025bf44ca907c3",
+      "ClassCode_writes": [
+        {
+          "step": 23,
+          "address": 42194,
+          "record_index": 15,
+          "source": 40135,
+          "value": 255
+        },
+        {
+          "step": 87,
+          "address": 42130,
+          "record_index": 14,
+          "source": 40071,
+          "value": 0
+        },
+        {
+          "step": 151,
+          "address": 42066,
+          "record_index": 13,
+          "source": 40007,
+          "value": 0
+        },
+        {
+          "step": 215,
+          "address": 42002,
+          "record_index": 12,
+          "source": 39943,
+          "value": 0
+        },
+        {
+          "step": 279,
+          "address": 41938,
+          "record_index": 11,
+          "source": 39879,
+          "value": 75
+        },
+        {
+          "step": 343,
+          "address": 41874,
+          "record_index": 10,
+          "source": 39815,
+          "value": 0
+        },
+        {
+          "step": 407,
+          "address": 41810,
+          "record_index": 9,
+          "source": 39751,
+          "value": 0
+        },
+        {
+          "step": 471,
+          "address": 41746,
+          "record_index": 8,
+          "source": 39687,
+          "value": 0
+        },
+        {
+          "step": 535,
+          "address": 41682,
+          "record_index": 7,
+          "source": 39623,
+          "value": 58
+        },
+        {
+          "step": 599,
+          "address": 41618,
+          "record_index": 6,
+          "source": 39559,
+          "value": 55
+        },
+        {
+          "step": 663,
+          "address": 41554,
+          "record_index": 5,
+          "source": 39495,
+          "value": 48
+        },
+        {
+          "step": 727,
+          "address": 41490,
+          "record_index": 4,
+          "source": 39431,
+          "value": 10
+        },
+        {
+          "step": 791,
+          "address": 41426,
+          "record_index": 3,
+          "source": 39367,
+          "value": 130
+        },
+        {
+          "step": 855,
+          "address": 41362,
+          "record_index": 2,
+          "source": 39303,
+          "value": 234
+        },
+        {
+          "step": 919,
+          "address": 41298,
+          "record_index": 1,
+          "source": 39239,
+          "value": 126
+        },
+        {
+          "step": 983,
+          "address": 41234,
+          "record_index": 0,
+          "source": 39175,
+          "value": 22
+        }
+      ],
+      "full_eight_bank_RAM_compared": true,
+      "remaining_copy_count": 55559,
+      "remaining_LDDR_and_decoder_not_executed": true
     }
   ],
-  "control0_stops_after_first_out_of_window_copy": true,
+  "control0_stops_after_first_out_of_window_copy": false,
+  "control0_stops_after_first_ClassCode_write": false,
+  "control0_stops_after_Record00_ClassCode_write": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "dos_rom": "trdos504t.rom",
   "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
   "basic_rom": "128-1.rom",

@@ -1,0 +1,1082 @@
+{
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source": "Source/Text/Data/MarketScript.asm",
+  "source_sha256": "7ea9bb07cbdfcbf84d99bf13b5acfc64feb8e9a859b765acdd4332d448c7001d",
+  "inspection_script_sha256": "7f4009ec528fa633f91b5f4d6d4f0d371c7e7be5dbab64a8299795d2cd2bb625",
+  "slot": 5,
+  "origin": 51855,
+  "length": 1161,
+  "disk_offset": 129167,
+  "script_bytes_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+  "source_DB_matches_original": true,
+  "first_NUL_offset": 1160,
+  "registered_writer_inspection": {
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "original_instructions_checked": 50957,
+    "absolute_LD_stores_checked": 2514,
+    "numeric_address_overlaps_in_other_regions": [
+      {
+        "region": "Station",
+        "pc": 51338,
+        "slot": 4,
+        "operation": "LD (#CADF),A",
+        "target": 51935,
+        "size": 1
+      },
+      {
+        "region": "Station",
+        "pc": 51395,
+        "slot": 4,
+        "operation": "LD (#CAAC),A",
+        "target": 51884,
+        "size": 1
+      },
+      {
+        "region": "Station",
+        "pc": 51398,
+        "slot": 4,
+        "operation": "LD (#CAB1),A",
+        "target": 51889,
+        "size": 1
+      },
+      {
+        "region": "Station",
+        "pc": 52197,
+        "slot": 4,
+        "operation": "LD (#CC17),A",
+        "target": 52247,
+        "size": 1
+      },
+      {
+        "region": "Station",
+        "pc": 52206,
+        "slot": 4,
+        "operation": "LD (#CC17),A",
+        "target": 52247,
+        "size": 1
+      },
+      {
+        "region": "Station",
+        "pc": 52257,
+        "slot": 4,
+        "operation": "LD (#CCA4),HL",
+        "target": 52388,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 43492,
+        "slot": 17,
+        "operation": "LD (#CA96),A",
+        "target": 51862,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43498,
+        "slot": 17,
+        "operation": "LD (#CB9F),A",
+        "target": 52127,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43501,
+        "slot": 17,
+        "operation": "LD (#CBA4),A",
+        "target": 52132,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43504,
+        "slot": 17,
+        "operation": "LD (#CC77),A",
+        "target": 52343,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43507,
+        "slot": 17,
+        "operation": "LD (#CCE5),A",
+        "target": 52453,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43510,
+        "slot": 17,
+        "operation": "LD (#CD79),A",
+        "target": 52601,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43513,
+        "slot": 17,
+        "operation": "LD (#CDC3),A",
+        "target": 52675,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43516,
+        "slot": 17,
+        "operation": "LD (#CE28),A",
+        "target": 52776,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43519,
+        "slot": 17,
+        "operation": "LD (#CE6C),A",
+        "target": 52844,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43522,
+        "slot": 17,
+        "operation": "LD (#CE9D),A",
+        "target": 52893,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43635,
+        "slot": 17,
+        "operation": "LD (#CB29),A",
+        "target": 52009,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43638,
+        "slot": 17,
+        "operation": "LD (#CB39),A",
+        "target": 52025,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43641,
+        "slot": 17,
+        "operation": "LD (#CE0E),A",
+        "target": 52750,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 43644,
+        "slot": 17,
+        "operation": "LD (#CE1C),A",
+        "target": 52764,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 44324,
+        "slot": 17,
+        "operation": "LD (#CB54),HL",
+        "target": 52052,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 44327,
+        "slot": 17,
+        "operation": "LD (#CB8B),DE",
+        "target": 52107,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 44338,
+        "slot": 17,
+        "operation": "LD (#CB6F),HL",
+        "target": 52079,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 44341,
+        "slot": 17,
+        "operation": "LD (#CBD8),DE",
+        "target": 52184,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 44352,
+        "slot": 17,
+        "operation": "LD (#CBBC),HL",
+        "target": 52156,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 44355,
+        "slot": 17,
+        "operation": "LD (#CBEE),DE",
+        "target": 52206,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 49153,
+        "slot": 17,
+        "operation": "LD (#CF03),A",
+        "target": 52995,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 49159,
+        "slot": 17,
+        "operation": "LD (#CF07),A",
+        "target": 52999,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 49197,
+        "slot": 17,
+        "operation": "LD (#CF0B),HL",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 49203,
+        "slot": 17,
+        "operation": "LD (#CF0D),HL",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 49209,
+        "slot": 17,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51523,
+        "slot": 17,
+        "operation": "LD (#CF03),A",
+        "target": 52995,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51537,
+        "slot": 17,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51554,
+        "slot": 17,
+        "operation": "LD (#CF0B),DE",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 51568,
+        "slot": 17,
+        "operation": "LD (#CF0D),DE",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 51628,
+        "slot": 17,
+        "operation": "LD (#CB38),A",
+        "target": 52024,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51631,
+        "slot": 17,
+        "operation": "LD (#CC29),A",
+        "target": 52265,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51636,
+        "slot": 17,
+        "operation": "LD (#CC25),A",
+        "target": 52261,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51641,
+        "slot": 17,
+        "operation": "LD (#CB3C),A",
+        "target": 52028,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51645,
+        "slot": 17,
+        "operation": "LD (#CD22),A",
+        "target": 52514,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51648,
+        "slot": 17,
+        "operation": "LD (#CB3A),A",
+        "target": 52026,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51651,
+        "slot": 17,
+        "operation": "LD (#CC27),A",
+        "target": 52263,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51654,
+        "slot": 17,
+        "operation": "LD (#CD26),A",
+        "target": 52518,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51659,
+        "slot": 17,
+        "operation": "LD (#CD24),A",
+        "target": 52516,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51696,
+        "slot": 17,
+        "operation": "LD (#CD22),A",
+        "target": 52514,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51722,
+        "slot": 17,
+        "operation": "LD (#CB38),A",
+        "target": 52024,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51741,
+        "slot": 17,
+        "operation": "LD (#CC25),A",
+        "target": 52261,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51797,
+        "slot": 17,
+        "operation": "LD (#CB3A),A",
+        "target": 52026,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51814,
+        "slot": 17,
+        "operation": "LD (#CD24),A",
+        "target": 52516,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51870,
+        "slot": 17,
+        "operation": "LD (#CC27),A",
+        "target": 52263,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51926,
+        "slot": 17,
+        "operation": "LD (#CB3C),A",
+        "target": 52028,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51943,
+        "slot": 17,
+        "operation": "LD (#CD26),A",
+        "target": 52518,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 51999,
+        "slot": 17,
+        "operation": "LD (#CC29),A",
+        "target": 52265,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 56544,
+        "slot": 17,
+        "operation": "LD (#CF0B),HL",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 56550,
+        "slot": 17,
+        "operation": "LD (#CF0D),HL",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "Action",
+        "pc": 56556,
+        "slot": 17,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57445,
+        "slot": 17,
+        "operation": "LD (#CB3E),A",
+        "target": 52030,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57456,
+        "slot": 17,
+        "operation": "LD (#CB8B),A",
+        "target": 52107,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57467,
+        "slot": 17,
+        "operation": "LD (#CBD8),A",
+        "target": 52184,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57478,
+        "slot": 17,
+        "operation": "LD (#CB54),A",
+        "target": 52052,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57489,
+        "slot": 17,
+        "operation": "LD (#CBA1),A",
+        "target": 52129,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57500,
+        "slot": 17,
+        "operation": "LD (#CBEE),A",
+        "target": 52206,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57511,
+        "slot": 17,
+        "operation": "LD (#CB6F),A",
+        "target": 52079,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57522,
+        "slot": 17,
+        "operation": "LD (#CBBC),A",
+        "target": 52156,
+        "size": 1
+      },
+      {
+        "region": "Action",
+        "pc": 57533,
+        "slot": 17,
+        "operation": "LD (#CC09),A",
+        "target": 52233,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 49153,
+        "slot": 19,
+        "operation": "LD (#CF03),A",
+        "target": 52995,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 49159,
+        "slot": 19,
+        "operation": "LD (#CF07),A",
+        "target": 52999,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 49197,
+        "slot": 19,
+        "operation": "LD (#CF0B),HL",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 49203,
+        "slot": 19,
+        "operation": "LD (#CF0D),HL",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 49209,
+        "slot": 19,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51523,
+        "slot": 19,
+        "operation": "LD (#CF03),A",
+        "target": 52995,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51537,
+        "slot": 19,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51554,
+        "slot": 19,
+        "operation": "LD (#CF0B),DE",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51568,
+        "slot": 19,
+        "operation": "LD (#CF0D),DE",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51628,
+        "slot": 19,
+        "operation": "LD (#CB38),A",
+        "target": 52024,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51631,
+        "slot": 19,
+        "operation": "LD (#CC29),A",
+        "target": 52265,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51636,
+        "slot": 19,
+        "operation": "LD (#CC25),A",
+        "target": 52261,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51641,
+        "slot": 19,
+        "operation": "LD (#CB3C),A",
+        "target": 52028,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51645,
+        "slot": 19,
+        "operation": "LD (#CD22),A",
+        "target": 52514,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51648,
+        "slot": 19,
+        "operation": "LD (#CB3A),A",
+        "target": 52026,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51651,
+        "slot": 19,
+        "operation": "LD (#CC27),A",
+        "target": 52263,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51654,
+        "slot": 19,
+        "operation": "LD (#CD26),A",
+        "target": 52518,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51659,
+        "slot": 19,
+        "operation": "LD (#CD24),A",
+        "target": 52516,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51696,
+        "slot": 19,
+        "operation": "LD (#CD22),A",
+        "target": 52514,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51722,
+        "slot": 19,
+        "operation": "LD (#CB38),A",
+        "target": 52024,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51741,
+        "slot": 19,
+        "operation": "LD (#CC25),A",
+        "target": 52261,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51797,
+        "slot": 19,
+        "operation": "LD (#CB3A),A",
+        "target": 52026,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51814,
+        "slot": 19,
+        "operation": "LD (#CD24),A",
+        "target": 52516,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51870,
+        "slot": 19,
+        "operation": "LD (#CC27),A",
+        "target": 52263,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51926,
+        "slot": 19,
+        "operation": "LD (#CB3C),A",
+        "target": 52028,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51943,
+        "slot": 19,
+        "operation": "LD (#CD26),A",
+        "target": 52518,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 51999,
+        "slot": 19,
+        "operation": "LD (#CC29),A",
+        "target": 52265,
+        "size": 1
+      },
+      {
+        "region": "ThreeD",
+        "pc": 56544,
+        "slot": 19,
+        "operation": "LD (#CF0B),HL",
+        "target": 53003,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 56550,
+        "slot": 19,
+        "operation": "LD (#CF0D),HL",
+        "target": 53005,
+        "size": 2
+      },
+      {
+        "region": "ThreeD",
+        "pc": 56556,
+        "slot": 19,
+        "operation": "LD (#CF0F),A",
+        "target": 53007,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 51885,
+        "slot": 22,
+        "operation": "LD (#CA8F),HL",
+        "target": 51855,
+        "size": 2
+      },
+      {
+        "region": "Controls",
+        "pc": 52295,
+        "slot": 22,
+        "operation": "LD (#CE1E),A",
+        "target": 52766,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52298,
+        "slot": 22,
+        "operation": "LD (#CE65),A",
+        "target": 52837,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52304,
+        "slot": 22,
+        "operation": "LD (#CCD2),A",
+        "target": 52434,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52309,
+        "slot": 22,
+        "operation": "LD (#CD9D),A",
+        "target": 52637,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52317,
+        "slot": 22,
+        "operation": "LD (#CC7E),A",
+        "target": 52350,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52320,
+        "slot": 22,
+        "operation": "LD (#CD49),A",
+        "target": 52553,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52335,
+        "slot": 22,
+        "operation": "LD (#CD31),HL",
+        "target": 52529,
+        "size": 2
+      },
+      {
+        "region": "Controls",
+        "pc": 52338,
+        "slot": 22,
+        "operation": "LD (#CDFC),HL",
+        "target": 52732,
+        "size": 2
+      },
+      {
+        "region": "Controls",
+        "pc": 52543,
+        "slot": 22,
+        "operation": "LD (#CE0B),A",
+        "target": 52747,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52762,
+        "slot": 22,
+        "operation": "LD (#CE17),A",
+        "target": 52759,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52833,
+        "slot": 22,
+        "operation": "LD (#CE5E),A",
+        "target": 52830,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52910,
+        "slot": 22,
+        "operation": "LD (#CEB4),A",
+        "target": 52916,
+        "size": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 52991,
+        "slot": 22,
+        "operation": "LD (#CEF9),A",
+        "target": 52985,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57476,
+        "slot": 6,
+        "operation": "LD (#CDC7),A",
+        "target": 52679,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57480,
+        "slot": 6,
+        "operation": "LD (#CDC9),A",
+        "target": 52681,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57488,
+        "slot": 6,
+        "operation": "LD (#CDC8),A",
+        "target": 52680,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57498,
+        "slot": 6,
+        "operation": "LD (#CDC7),A",
+        "target": 52679,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57506,
+        "slot": 6,
+        "operation": "LD (#CDC8),A",
+        "target": 52680,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57514,
+        "slot": 6,
+        "operation": "LD (#CDC9),A",
+        "target": 52681,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57537,
+        "slot": 6,
+        "operation": "LD (#CDC4),HL",
+        "target": 52676,
+        "size": 2
+      },
+      {
+        "region": "D3D",
+        "pc": 57545,
+        "slot": 6,
+        "operation": "LD (#CE8C),A",
+        "target": 52876,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57591,
+        "slot": 6,
+        "operation": "LD (#CE8C),A",
+        "target": 52876,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 57680,
+        "slot": 6,
+        "operation": "LD (#CDC6),A",
+        "target": 52678,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 60570,
+        "slot": 6,
+        "operation": "LD (#CF02),HL",
+        "target": 52994,
+        "size": 2
+      },
+      {
+        "region": "D3D",
+        "pc": 60600,
+        "slot": 6,
+        "operation": "LD (#CEFC),HL",
+        "target": 52988,
+        "size": 2
+      },
+      {
+        "region": "D3D",
+        "pc": 60618,
+        "slot": 6,
+        "operation": "LD (#CEFE),HL",
+        "target": 52990,
+        "size": 2
+      },
+      {
+        "region": "D3D",
+        "pc": 60636,
+        "slot": 6,
+        "operation": "LD (#CF00),HL",
+        "target": 52992,
+        "size": 2
+      },
+      {
+        "region": "D3D",
+        "pc": 60655,
+        "slot": 6,
+        "operation": "LD (#CEFB),A",
+        "target": 52987,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 60679,
+        "slot": 6,
+        "operation": "LD (#CEFA),A",
+        "target": 52986,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 60725,
+        "slot": 6,
+        "operation": "LD (#CEFB),A",
+        "target": 52987,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 61091,
+        "slot": 6,
+        "operation": "LD (#CF02),A",
+        "target": 52994,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 61135,
+        "slot": 6,
+        "operation": "LD (#CF03),A",
+        "target": 52995,
+        "size": 1
+      },
+      {
+        "region": "D3D",
+        "pc": 61183,
+        "slot": 6,
+        "operation": "LD (#CEFA),DE",
+        "target": 52986,
+        "size": 2
+      }
+    ],
+    "Text_absolute_LD_stores_touching_script": [],
+    "registered_modified_code_writes_touching_LANG_script": [],
+    "registered_mutation_count": 1624,
+    "other_region_bank_contexts_exhausted": false,
+    "indirect_indexed_stack_and_block_writes_exhausted": false,
+    "runtime_script_immutability_proved": false
+  },
+  "lower_i_count": 0,
+  "upper_I_count": 0,
+  "original_token_bindings": [
+    {
+      "role": "reader",
+      "address": 51593,
+      "raw": "69e6c1",
+      "handler": 49638
+    },
+    {
+      "role": "writer",
+      "address": 51788,
+      "raw": "69e4c6",
+      "handler": 50916
+    }
+  ],
+  "literal_i_dispatch_from_unchanged_script_excluded": true,
+  "computed_or_indirect_accesses_exhausted": false,
+  "runtime_script_writers_exhausted": false,
+  "all_speed_field_consumers_exhausted": false,
+  "CPU_execution_performed": false,
+  "build_performed": false,
+  "native_run_performed": false
+}

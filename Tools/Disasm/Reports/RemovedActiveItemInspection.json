@@ -1,0 +1,760 @@
+{
+  "passed": true,
+  "cases": 46,
+  "profiles": [
+    {
+      "active_key": 0,
+      "removed_handler": 32565,
+      "appended_candidate": 42734,
+      "appended_candidate_key": 1
+    },
+    {
+      "active_key": 1,
+      "removed_handler": 42734,
+      "appended_candidate": 31412,
+      "appended_candidate_key": 2
+    },
+    {
+      "active_key": 2,
+      "removed_handler": 31412,
+      "appended_candidate": 31499,
+      "appended_candidate_key": 3
+    },
+    {
+      "active_key": 3,
+      "removed_handler": 31499,
+      "appended_candidate": 32153,
+      "appended_candidate_key": 4
+    },
+    {
+      "active_key": 4,
+      "removed_handler": 32153,
+      "appended_candidate": 32181,
+      "appended_candidate_key": 5
+    },
+    {
+      "active_key": 5,
+      "removed_handler": 32181,
+      "appended_candidate": 32225,
+      "appended_candidate_key": 6
+    },
+    {
+      "active_key": 6,
+      "removed_handler": 32225,
+      "appended_candidate": 32281,
+      "appended_candidate_key": 7
+    },
+    {
+      "active_key": 7,
+      "removed_handler": 32281,
+      "appended_candidate": 32529,
+      "appended_candidate_key": 8
+    },
+    {
+      "active_key": 8,
+      "removed_handler": 32529,
+      "appended_candidate": 31390,
+      "appended_candidate_key": 9
+    },
+    {
+      "active_key": 9,
+      "removed_handler": 31390,
+      "appended_candidate": 28298,
+      "appended_candidate_key": 10
+    },
+    {
+      "active_key": 10,
+      "removed_handler": 28298,
+      "appended_candidate": 28072,
+      "appended_candidate_key": 11
+    },
+    {
+      "active_key": 11,
+      "removed_handler": 28072,
+      "appended_candidate": 31656,
+      "appended_candidate_key": 12
+    },
+    {
+      "active_key": 12,
+      "removed_handler": 31656,
+      "appended_candidate": 31774,
+      "appended_candidate_key": 13
+    },
+    {
+      "active_key": 13,
+      "removed_handler": 31774,
+      "appended_candidate": 31870,
+      "appended_candidate_key": 14
+    },
+    {
+      "active_key": 14,
+      "removed_handler": 31870,
+      "appended_candidate": 31926,
+      "appended_candidate_key": 15
+    },
+    {
+      "active_key": 15,
+      "removed_handler": 31926,
+      "appended_candidate": 32083,
+      "appended_candidate_key": 16
+    },
+    {
+      "active_key": 16,
+      "removed_handler": 32083,
+      "appended_candidate": 32036,
+      "appended_candidate_key": 17
+    },
+    {
+      "active_key": 17,
+      "removed_handler": 32036,
+      "appended_candidate": 31992,
+      "appended_candidate_key": 18
+    },
+    {
+      "active_key": 18,
+      "removed_handler": 31992,
+      "appended_candidate": 30351,
+      "appended_candidate_key": 19
+    },
+    {
+      "active_key": 19,
+      "removed_handler": 30351,
+      "appended_candidate": 30860,
+      "appended_candidate_key": 20
+    },
+    {
+      "active_key": 20,
+      "removed_handler": 30860,
+      "appended_candidate": 31569,
+      "appended_candidate_key": 21
+    },
+    {
+      "active_key": 21,
+      "removed_handler": 31569,
+      "appended_candidate": 27227,
+      "appended_candidate_key": 22
+    },
+    {
+      "active_key": 22,
+      "removed_handler": 27227,
+      "appended_candidate": 27048,
+      "appended_candidate_key": 23
+    },
+    {
+      "active_key": 23,
+      "removed_handler": 27048,
+      "appended_candidate": 28116,
+      "appended_candidate_key": 24
+    },
+    {
+      "active_key": 24,
+      "removed_handler": 28116,
+      "appended_candidate": 26592,
+      "appended_candidate_key": 25
+    },
+    {
+      "active_key": 25,
+      "removed_handler": 26592,
+      "appended_candidate": 26743,
+      "appended_candidate_key": 26
+    },
+    {
+      "active_key": 26,
+      "removed_handler": 26743,
+      "appended_candidate": 26949,
+      "appended_candidate_key": 27
+    },
+    {
+      "active_key": 27,
+      "removed_handler": 26949,
+      "appended_candidate": 31317,
+      "appended_candidate_key": 28
+    },
+    {
+      "active_key": 28,
+      "removed_handler": 31317,
+      "appended_candidate": 31362,
+      "appended_candidate_key": 29
+    },
+    {
+      "active_key": 29,
+      "removed_handler": 31362,
+      "appended_candidate": 31253,
+      "appended_candidate_key": 30
+    },
+    {
+      "active_key": 30,
+      "removed_handler": 31253,
+      "appended_candidate": 28613,
+      "appended_candidate_key": 31
+    },
+    {
+      "active_key": 31,
+      "removed_handler": 28613,
+      "appended_candidate": 43653,
+      "appended_candidate_key": 32
+    },
+    {
+      "active_key": 32,
+      "removed_handler": 43653,
+      "appended_candidate": 43599,
+      "appended_candidate_key": 33
+    },
+    {
+      "active_key": 33,
+      "removed_handler": 43599,
+      "appended_candidate": 28785,
+      "appended_candidate_key": 34
+    },
+    {
+      "active_key": 34,
+      "removed_handler": 28785,
+      "appended_candidate": 32119,
+      "appended_candidate_key": 35
+    },
+    {
+      "active_key": 35,
+      "removed_handler": 32119,
+      "appended_candidate": 31552,
+      "appended_candidate_key": 36
+    },
+    {
+      "active_key": 36,
+      "removed_handler": 31552,
+      "appended_candidate": 31525,
+      "appended_candidate_key": 37
+    },
+    {
+      "active_key": 37,
+      "removed_handler": 31525,
+      "appended_candidate": 29223,
+      "appended_candidate_key": 38
+    },
+    {
+      "active_key": 38,
+      "removed_handler": 29223,
+      "appended_candidate": 27318,
+      "appended_candidate_key": 39
+    },
+    {
+      "active_key": 39,
+      "removed_handler": 27318,
+      "appended_candidate": 30083,
+      "appended_candidate_key": 40
+    },
+    {
+      "active_key": 40,
+      "removed_handler": 30083,
+      "appended_candidate": 27557,
+      "appended_candidate_key": 41
+    },
+    {
+      "active_key": 41,
+      "removed_handler": 27557,
+      "appended_candidate": 30263,
+      "appended_candidate_key": 42
+    },
+    {
+      "active_key": 42,
+      "removed_handler": 30263,
+      "appended_candidate": 29842,
+      "appended_candidate_key": 43
+    },
+    {
+      "active_key": 43,
+      "removed_handler": 29842,
+      "appended_candidate": 29979,
+      "appended_candidate_key": 44
+    },
+    {
+      "active_key": 44,
+      "removed_handler": 29979,
+      "appended_candidate": 31061,
+      "appended_candidate_key": 45
+    },
+    {
+      "active_key": 45,
+      "removed_handler": 31061,
+      "appended_candidate": 32565,
+      "appended_candidate_key": 0
+    }
+  ],
+  "method": "original_DropItemDraw_then_CloseActiveItem_prefix_with_original_initialized_wrappers",
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "prepared_single_item_list": true,
+  "external_call_registers_prepared_separately": true,
+  "active_flag_preserved_by_drop": true,
+  "active_index_preserved_by_drop": true,
+  "absent_active_key_causes_candidate_append": true,
+  "close_stop_before_ToggleItemFrame": 40579,
+  "original_dispatch_cleanup_cases": 4,
+  "original_dispatch_cleanup_profiles": [
+    {
+      "active_key": 10,
+      "initial_flags": 33,
+      "previous_input": 1,
+      "current_input": 2,
+      "first_stop": 39553,
+      "stop_before_HALT": 39559,
+      "active_key_removed": true,
+      "CloseActiveItem_reached": false,
+      "RebuildInterface_reached_but_blocked_by_active": true
+    },
+    {
+      "active_key": 40,
+      "initial_flags": 38,
+      "previous_input": 1,
+      "current_input": 2,
+      "first_stop": 39553,
+      "stop_before_HALT": 39559,
+      "active_key_removed": true,
+      "CloseActiveItem_reached": false,
+      "RebuildInterface_reached_but_blocked_by_active": true
+    },
+    {
+      "active_key": 43,
+      "initial_flags": 38,
+      "previous_input": 1,
+      "current_input": 2,
+      "first_stop": 39553,
+      "stop_before_HALT": 39559,
+      "active_key_removed": true,
+      "CloseActiveItem_reached": false,
+      "RebuildInterface_reached_but_blocked_by_active": true
+    },
+    {
+      "active_key": 44,
+      "initial_flags": 38,
+      "previous_input": 1,
+      "current_input": 2,
+      "first_stop": 39553,
+      "stop_before_HALT": 39559,
+      "active_key_removed": true,
+      "CloseActiveItem_reached": false,
+      "RebuildInterface_reached_but_blocked_by_active": true
+    }
+  ],
+  "dispatch_entry_after_MergeActionInputs": 39630,
+  "original_dispatch_cleanup_no_PC_redirection": true,
+  "direct_dispatch_activation_routes": {
+    "direct_calls": 23,
+    "dispatcher_routes": [
+      {
+        "key": 2,
+        "flags": 64,
+        "event_wrapper": 31396,
+        "action_entry": 31399,
+        "call_site": 31402,
+        "path": [
+          {
+            "pc": 31399,
+            "operation": "LD HL,#7AAE"
+          },
+          {
+            "pc": 31402,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 3,
+        "flags": 64,
+        "event_wrapper": 31418,
+        "action_entry": 31421,
+        "call_site": 31424,
+        "path": [
+          {
+            "pc": 31421,
+            "operation": "LD HL,#7AC4"
+          },
+          {
+            "pc": 31424,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 4,
+        "flags": 64,
+        "event_wrapper": 32125,
+        "action_entry": 32128,
+        "call_site": 32131,
+        "path": [
+          {
+            "pc": 32128,
+            "operation": "LD HL,#7D87"
+          },
+          {
+            "pc": 32131,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 5,
+        "flags": 64,
+        "event_wrapper": 32159,
+        "action_entry": 32162,
+        "call_site": 32165,
+        "path": [
+          {
+            "pc": 32162,
+            "operation": "LD HL,#7DA9"
+          },
+          {
+            "pc": 32165,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 6,
+        "flags": 64,
+        "event_wrapper": 32187,
+        "action_entry": 32190,
+        "call_site": 32193,
+        "path": [
+          {
+            "pc": 32190,
+            "operation": "LD HL,#7DC5"
+          },
+          {
+            "pc": 32193,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 7,
+        "flags": 64,
+        "event_wrapper": 32231,
+        "action_entry": 32234,
+        "call_site": 32237,
+        "path": [
+          {
+            "pc": 32234,
+            "operation": "LD HL,#7DF1"
+          },
+          {
+            "pc": 32237,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 8,
+        "flags": 64,
+        "event_wrapper": 32339,
+        "action_entry": 32342,
+        "call_site": 32342,
+        "path": [
+          {
+            "pc": 32342,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 9,
+        "flags": 64,
+        "event_wrapper": 31368,
+        "action_entry": 31371,
+        "call_site": 31374,
+        "path": [
+          {
+            "pc": 31371,
+            "operation": "LD HL,#7A92"
+          },
+          {
+            "pc": 31374,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 12,
+        "flags": 96,
+        "event_wrapper": 31575,
+        "action_entry": 31578,
+        "call_site": 31581,
+        "path": [
+          {
+            "pc": 31578,
+            "operation": "LD HL,#7B61"
+          },
+          {
+            "pc": 31581,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 13,
+        "flags": 96,
+        "event_wrapper": 31670,
+        "action_entry": 31673,
+        "call_site": 31676,
+        "path": [
+          {
+            "pc": 31673,
+            "operation": "LD HL,#7BC0"
+          },
+          {
+            "pc": 31676,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 14,
+        "flags": 96,
+        "event_wrapper": 31834,
+        "action_entry": 31837,
+        "call_site": 31840,
+        "path": [
+          {
+            "pc": 31837,
+            "operation": "LD HL,#7C64"
+          },
+          {
+            "pc": 31840,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 15,
+        "flags": 96,
+        "event_wrapper": 31876,
+        "action_entry": 31879,
+        "call_site": 31882,
+        "path": [
+          {
+            "pc": 31879,
+            "operation": "LD HL,#7C8E"
+          },
+          {
+            "pc": 31882,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 16,
+        "flags": 96,
+        "event_wrapper": 32042,
+        "action_entry": 32045,
+        "call_site": 32048,
+        "path": [
+          {
+            "pc": 32045,
+            "operation": "LD HL,#7D34"
+          },
+          {
+            "pc": 32048,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 17,
+        "flags": 96,
+        "event_wrapper": 31998,
+        "action_entry": 32001,
+        "call_site": 32004,
+        "path": [
+          {
+            "pc": 32001,
+            "operation": "LD HL,#7D08"
+          },
+          {
+            "pc": 32004,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 18,
+        "flags": 96,
+        "event_wrapper": 31932,
+        "action_entry": 31935,
+        "call_site": 31938,
+        "path": [
+          {
+            "pc": 31935,
+            "operation": "LD HL,#7CC6"
+          },
+          {
+            "pc": 31938,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 21,
+        "flags": 96,
+        "event_wrapper": 31558,
+        "action_entry": 31561,
+        "call_site": 31564,
+        "path": [
+          {
+            "pc": 31561,
+            "operation": "LD HL,#7B50"
+          },
+          {
+            "pc": 31564,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 28,
+        "flags": 112,
+        "event_wrapper": 31259,
+        "action_entry": 31262,
+        "call_site": 31265,
+        "path": [
+          {
+            "pc": 31262,
+            "operation": "LD HL,#7A24"
+          },
+          {
+            "pc": 31265,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 29,
+        "flags": 113,
+        "event_wrapper": 31323,
+        "action_entry": 31326,
+        "call_site": 31329,
+        "path": [
+          {
+            "pc": 31326,
+            "operation": "LD HL,#7A64"
+          },
+          {
+            "pc": 31329,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 30,
+        "flags": 96,
+        "event_wrapper": 31165,
+        "action_entry": 31168,
+        "call_site": 31171,
+        "path": [
+          {
+            "pc": 31168,
+            "operation": "LD HL,#79C7"
+          },
+          {
+            "pc": 31171,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 33,
+        "flags": 96,
+        "event_wrapper": 43571,
+        "action_entry": 43574,
+        "call_site": 43577,
+        "path": [
+          {
+            "pc": 43574,
+            "operation": "LD HL,#AA3D"
+          },
+          {
+            "pc": 43577,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 35,
+        "flags": 96,
+        "event_wrapper": 32089,
+        "action_entry": 32092,
+        "call_site": 32095,
+        "path": [
+          {
+            "pc": 32092,
+            "operation": "LD HL,#7D63"
+          },
+          {
+            "pc": 32095,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 36,
+        "flags": 112,
+        "event_wrapper": 31531,
+        "action_entry": 31534,
+        "call_site": 31537,
+        "path": [
+          {
+            "pc": 31534,
+            "operation": "LD HL,#7B34"
+          },
+          {
+            "pc": 31537,
+            "operation": "CALL #CC21"
+          }
+        ]
+      },
+      {
+        "key": 37,
+        "flags": 113,
+        "event_wrapper": 31505,
+        "action_entry": 31508,
+        "call_site": 31511,
+        "path": [
+          {
+            "pc": 31508,
+            "operation": "LD HL,#7B1A"
+          },
+          {
+            "pc": 31511,
+            "operation": "CALL #CC21"
+          }
+        ]
+      }
+    ],
+    "DE_preserved_before_each_direct_call": true,
+    "popup_group_keys": [
+      10,
+      40,
+      43,
+      44
+    ],
+    "popup_keys_among_these_routes": false,
+    "active_index_direct_writers": [
+      {
+        "region": "Station",
+        "pc": 52375,
+        "operation": "LD (#9E7E),DE",
+        "target": 40574,
+        "size": 2,
+        "hex": "ed537e9e"
+      }
+    ],
+    "registered_regions_checked": 20,
+    "active_index_modified_code_registry_matches": true,
+    "indirect_or_block_writes_checked": false,
+    "indirect_entries_or_writers_excluded": false,
+    "all_activation_paths_proved": false
+  },
+  "full_close_executed": false,
+  "game_reachability_proved": false,
+  "interrupt_handler_executed": false,
+  "native_execution_verified": false,
+  "assembly_executed": false
+}

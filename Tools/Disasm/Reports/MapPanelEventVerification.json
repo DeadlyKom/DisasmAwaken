@@ -14,5 +14,51 @@
   "method": "original_dispatcher_and_helpers_until_separately_proved_pan_or_selection_entry",
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "every_instruction_opcode_prefix_and_R_checked": true,
+  "mutable_immediate_operands_checked_per_instruction": false,
+  "exit_instruction_AND_A_checked": true,
+  "all_initial_R_values": true,
+  "varied_I_IM_IFF_preserved": true,
+  "own_M1_by_path": {
+    "early_carry": 2,
+    "select_tail": 4,
+    "negative_event_pan_tail": 7,
+    "different_row_pan_tail": 9,
+    "close": 42
+  },
+  "observed_own_M1": [
+    2,
+    4,
+    7,
+    9,
+    42
+  ],
+  "full_M1_range": [
+    11,
+    4366
+  ],
+  "full_repaint_R_proved": false,
+  "pan_and_selection_bodies_R_proved": false,
+  "arbitrary_callbacks_R_proved": false,
+  "scratch_code_isolation": {
+    "instances": 35968,
+    "guarded_opcode_dispatches": 2394066,
+    "nearby_instructions_decoded": 0,
+    "instruction_byte_overlaps": 0,
+    "protected_ranges": [
+      {
+        "start": "B400",
+        "end_exclusive": "B486"
+      },
+      {
+        "start": "B400",
+        "end_exclusive": "B49A"
+      }
+    ],
+    "irq_supported": false,
+    "native_execution": false,
+    "isolated_scenario_only": true,
+    "full_game_proved": false
+  }
 }

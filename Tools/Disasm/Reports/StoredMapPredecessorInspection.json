@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "source_script_sha256": "17e36d3b7faefb09b166b9f8644882e0051b068964d55563e630c68cbd57c199",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "physical_gap": {
+    "slot": 4,
+    "offset": 14596,
+    "length": 2,
+    "bytes": "50ff",
+    "path": "Source/Resources/04_STATIONF/Unclassified3904_3906.bin"
+  },
+  "entry": 50191,
+  "initial_IX": 39173,
+  "record_stride": 5,
+  "first_record_read": 39178,
+  "first_record_read_PC": 50204,
+  "original_prefix_instructions_checked": 5,
+  "initial_IX_is_predecessor_not_dereferenced_before_first_increment": true,
+  "alternate_entries_loop_wraparound_and_other_gap_consumers_exhausted": false,
+  "gap_semantic_role_proved": false,
+  "gap_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,11 +1,38 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_by_path": {
+    "early_0x7f17": [
+      3
+    ],
+    "early_0x7f1a": [
+      2
+    ],
+    "draw_0x7f17": [
+      11
+    ],
+    "draw_0x7f1a": [
+      10
+    ],
+    "last_0x7f17": [
+      7
+    ],
+    "last_0x7f1a": [
+      6
+    ]
+  },
+  "early_all_R_full_context_except_time": true,
+  "both_public_entries_checked": true,
+  "whole_physical_512_byte_list_compared": true,
+  "no_bitmap_change_when_last": true,
+  "whole_geometry_callback_draw_and_return_tail_R_not_checked": true,
   "cases_by_path": {
+    "early_both_entries_full_context": 32768,
     "early_carry_all_af_with_z_clear": 16384,
-    "full_action": 2096,
-    "synthetic_draw_frames": 1048,
-    "actual_status_draws": 1024,
-    "ret_alias_draws": 24
+    "full_action": 4192,
+    "synthetic_draw_frames": 2096,
+    "actual_status_draws": 2048,
+    "ret_alias_draws": 48
   },
   "all_input_a_bytes": true,
   "z_selects_geometry_independently_of_a": true,

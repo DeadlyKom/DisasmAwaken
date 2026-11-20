@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "method": "original_completion_compare_reward_and_subtraction_all_byte_pairs",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 13,
+  "cases": 65536,
+  "accepted": 32896,
+  "rejected": 32640,
+  "accepted_bit7_transitions": {
+    "0_to_0": 8256,
+    "0_to_1": 0,
+    "1_to_0": 16384,
+    "1_to_1": 8256
+  },
+  "examples": [
+    {
+      "quantity": 128,
+      "required": 1,
+      "result": 127
+    },
+    {
+      "quantity": 128,
+      "required": 128,
+      "result": 0
+    },
+    {
+      "quantity": 255,
+      "required": 127,
+      "result": 128
+    },
+    {
+      "quantity": 255,
+      "required": 128,
+      "result": 127
+    }
+  ],
+  "all_CPU_writes_checked": true,
+  "cargo_quantity_reads_checked": true,
+  "price_not_read_or_written": true,
+  "observer_positive_control_passed": true,
+  "entry": 43773,
+  "success_boundary": 43808,
+  "rejection_boundary": 43872,
+  "zero_money_and_reward": true,
+  "neighbor_MessageIndex": 179,
+  "neighbor_Price": 199,
+  "prior_active_mission_and_matching_key_assumed": true,
+  "full_register_context_checked": false,
+  "full_mission_entry_executed": false,
+  "script_executed": false,
+  "drawers_executed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "cargo_bit7_global_gameplay_purpose_proved": false
+}

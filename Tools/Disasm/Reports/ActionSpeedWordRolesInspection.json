@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 25702,
+  "initial_word": 20,
+  "physical_address": 42895,
+  "structure": "FPanelSignedWord.Value",
+  "direct_accesses": [
+    {
+      "region": "Action",
+      "pc": 26279,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "модуль знакового слова для шестой шкалы",
+      "source": "Source/Action/UpdatePanelGauges.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28279,
+      "operation": "LD DE,(#A78F)",
+      "direction": "read",
+      "role": "масштабирование компоненты движения C20",
+      "source": "Source/Action/UpdateMotionFromControls.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28298,
+      "operation": "LD DE,(#A78F)",
+      "direction": "read",
+      "role": "масштабирование компоненты движения C21",
+      "source": "Source/Action/UpdateMotionFromControls.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28317,
+      "operation": "LD DE,(#A78F)",
+      "direction": "read",
+      "role": "масштабирование компоненты движения C22",
+      "source": "Source/Action/UpdateMotionFromControls.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28339,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "исходное слово шага около нуля",
+      "source": "Source/Action/StepNearZeroWord.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28373,
+      "operation": "LD (#A78F),HL",
+      "direction": "write",
+      "role": "условная запись результата шага около нуля",
+      "source": "Source/Action/StepNearZeroWord.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28426,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "исходное слово разворота скорости",
+      "source": "Source/Action/ReverseScaledVector.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28441,
+      "operation": "LD (#A78F),HL",
+      "direction": "write",
+      "role": "запись результата разворота скорости",
+      "source": "Source/Action/ReverseScaledVector.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 28526,
+      "operation": "LD (#A78F),HL",
+      "direction": "write",
+      "role": "сброс скорости после завершения ускорения",
+      "source": "Source/Action/LatchControlsAndDecay.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 30347,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "чтение для кандидата увеличения на 8",
+      "source": "Source/Action/IncreaseGaugeWord.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 30362,
+      "operation": "LD (#A78F),HL",
+      "direction": "write",
+      "role": "условная запись увеличенного слова",
+      "source": "Source/Action/IncreaseGaugeWord.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 30382,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "чтение для кандидата уменьшения на 8",
+      "source": "Source/Action/DecreaseGaugeWord.asm"
+    },
+    {
+      "region": "Action",
+      "pc": 30398,
+      "operation": "LD (#A78F),HL",
+      "direction": "write",
+      "role": "условная запись уменьшенного слова",
+      "source": "Source/Action/DecreaseGaugeWord.asm"
+    },
+    {
+      "region": "Controls",
+      "pc": 58009,
+      "operation": "LD HL,(#A78F)",
+      "direction": "read",
+      "role": "арифметический сдвиг на 2 и младший байт приращения фона радара",
+      "source": "Source/Controls/DrawRadar.asm"
+    }
+  ],
+  "word_reads": 9,
+  "word_writes": 5,
+  "adjacent_literal_word_overlap_candidates_found": false,
+  "indirect_accesses_exhausted": false,
+  "known_indirect_high_byte_reader": {
+    "pc": 25748,
+    "IX": 42880,
+    "address": 42896,
+    "role": "старший байт как беззнаковый родительский масштаб выброса груза либо мины",
+    "proof": "Tools/Disasm/Reports/ActionArchivedPlayerPanelVerification.json"
+  },
+  "physical_speed_unit_proved": false,
+  "no_global_flag_byte_interpretation_assigned": true,
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

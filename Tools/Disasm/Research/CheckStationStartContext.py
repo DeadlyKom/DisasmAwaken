@@ -3,6 +3,8 @@
 Документация: ../../../Docs/StationBootstrap.md#передача-в-основной-цикл-станции
 """
 import json
+from hashlib import sha256
+from pathlib import Path
 
 from CheckStationFlightCycle import payload, DISK, ENTRIES
 from CheckMapViewCenter import reference
@@ -37,7 +39,7 @@ class DevicePorts(Ports):
         return super().read_port(registers,port)
 
 
-def main():
+def main(report_name='StationStartContextVerification.json'):
     original = payload(4)
     assert (ROOT/'Tools/Disasm/Extracted/Active/04_STATIONF.C.bin').read_bytes()==original
     records = []
@@ -101,6 +103,8 @@ def main():
         assert (r[PC],r[SP],r[14],r[26],r[27],memory.o7ffd)==(0x9A59,0x5FFF,0x80,1,2,0x10)
         assert r[13]==initial[13] and memory[0x6306]==0x10
         assert r[:8]==[original[0x39B3],flags,expected_bc>>8,expected_bc&255,expected_de>>8,expected_de&255,0x99,0x3D],(seed,r[:8])
+        # Проверка реального слова курсора после переиспользования области начального bootstrap.
+        assert bytes(memory[a] for a in (0x6309,0x630A))==b'\x3D\x99'
         assert len(backdrop)==1
         screen = screens[backdrop[0]]
         start = ENTRIES[9]['offset']+screen['offset']
@@ -146,6 +150,10 @@ def main():
             final_IX=marker,final_IY=r[10]*256+r[11],final_SP=r[SP]))
     assert backdrop_indices==set(range(16))
     report = dict(passed=True,total_cases=len(profiles),profiles=profiles,
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        original_disk_sha256=sha256(DISK).hexdigest(),
+        secondary_cursor_word_address=0x6309,secondary_cursor_word_value=0x993D,
+        secondary_cursor_RAM_word_compared_in_every_profile=True,
         original_interface_records=len(records),all_16_backdrops_observed=True,
         all_8_binary_device_predicate_combinations=True,
         map_dimensions=[width,height],map_origin=[origin_x,origin_y],
@@ -157,7 +165,7 @@ def main():
         initial_station_RAM_and_entry_prepared=True,independent_full_RAM_comparison=False,
         all_saved_settings_or_input_states_exhausted=False,IRQ_executed=False,
         assembly_executed=False,native_execution=False)
-    (ROOT/'Tools/Disasm/Reports/StationStartContextVerification.json').write_text(
+    (ROOT/'Tools/Disasm/Reports'/report_name).write_text(
         json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({key:value for key,value in report.items() if key!='profiles'},indent=2))
 

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "cases": 768,
+  "all_initial_R_and_F_per_entry": true,
+  "all_registers_except_T_checked": true,
+  "original_hover_instruction_bytes_checked": true,
+  "disabled_drawer_RET_is_fixture": true,
+  "all_RAM_and_page_preserved": true,
+  "M1_by_entry": {
+    "6A83": 2,
+    "6AAE": 1,
+    "6AB6_disabled": 1
+  },
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "interrupt_delivery_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

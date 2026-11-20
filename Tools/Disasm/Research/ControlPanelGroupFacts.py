@@ -39,6 +39,15 @@ CONTRACTS['Station',0x7D63]=(
   'продаётся текущий вид груза, перебора всех товаров здесь нет',
   'после успеха, штрафа или отказа сценария строка всё равно становится нулевой',
   'поле ограничения продажи проверяет исходный сценарий, этот callback самостоятельно флаговые биты не фильтрует'])
+CONTRACTS['Station',0x7D59][3][:]=[line.replace('действие callback была исполнена','действие callback было исполнено') for line in CONTRACTS['Station',0x7D59][3]]
+CONTRACTS['Station',0x7D63][2][:]=[
+ "HL, AF, R на пропуске, DE, BC, HL', DE', BC', AF', IX и IY по сценарию и перерисовке на активном пути",
+ 'CargoRow после активного обновления, EventCode, CurrentPage, порт #7FFD, снимок банка 7 и состояние указателя',
+ 'деньги, груз, сообщения, рабочие данные рисователей и временные слова CPU-стека по RunTradeEventAndRedraw']
+CONTRACTS['Station',0x7D63][3].extend([
+ 'пять собственных команд пропуска дают 5 M1, девять команд активного пути дают 9 M1 без вклада детей',
+ 'локальный пропуск RAM не записывает, активный CALL создаёт адрес возврата и наследует временный стек сценария и рисунка',
+ 'модель сверяет каждый собственный шаг R, HALT пропущен вместе с opcode, ожиданием и ISR, полного R сценария она не доказывает'])
 COMMENTS.update({0x7D63:(['чтение исходного слова с номером строки в L и соседним кодом инструкции в H'],None),
  0x7D68:(['проверка отсутствия выбранной строки'],None),
  0x7D69:([], 'переход, если CargoRow равен FF, продажу и перерисовку пропустить'),
@@ -62,6 +71,17 @@ for a,(targets,order) in GROUPS.items():
  if a==0x7DC5:COMMENTS[a]=(['сброс индекса LF-текста описания оснащения перед открытием группы'],None)
  for i,target in enumerate(targets):COMMENTS[a+offset+6*i]=(['восстановление следующей панели в исходной последовательности '+order],None)
 
+# Три группы без банкового сброса корабельного выбора.
+for address,cost in ((0x7D87,6),(0x7DA9,4),(0x7DC5,10)):
+ contract=CONTRACTS['Station',address]
+ contract[0].append('банк станции 0 выбран, стек вмещает FRestoreBoundsFrame и вложенные кадры MoveItemToTail')
+ contract[2][:]=['HL, DE, AF, R, первые четыре поля выбранных FInterfaceItem, список с физическим хвостом и EventEnabled',
+  'временные слова FRestoreBoundsFrame, вложенные кадры MoveItemToTail и адреса CALL на CPU-стеке']
+ if address==0x7DC5:contract[2].append('EquipmentInfoState.TextIndex перед восстановлением первой панели')
+ contract[3].extend(['собственные инструкции дают '+str(cost)+' M1, вклад RestoreItemBounds и его детей считается отдельно',
+  'модель сверяет исходные команды и каждый собственный шаг R, весь 512-байтовый список и исходный код B400 сохранены раздельно'])
+for address in TARGETS:
+ CONTRACTS['Station',address][3][:]=[line.replace('действие callback была исполнена','действие callback было исполнено') for line in CONTRACTS['Station',address][3]]
 CONTRACTS['Station',0x7E1F]=(
  ['AF - A сохраняемый селектор корабельных панелей, рабочие индексы DrawItemState.Index28 и Index29 допустимы',
   'тень CurrentPage и аппаратный порт согласованы, bit5 снят, CPU-стек вне сменяемого окна'],
@@ -92,6 +112,17 @@ ship[0]=['условия ResetShipPanelSelection, актуальные инде�
 ship[1]=[line for line in ship[1] if 'параметры текстовых выборок' not in line]+['перед восстановлением выполнен ResetShipPanelSelection с A=0, его изменения режима, рамок и банка 4 сохранены']
 ship[3]=[*ship[3],'ResetShipPanelSelection вызывается до обхода списка, режим и рамки меняются даже у отключённых рисователей']
 CONTRACTS['Station',0x7DF1]=tuple(ship)
+CONTRACTS['Station',0x7E1F][2][:]=['HL, AF, R, Selector, PendingRedraw, OwnedMode и PanelHoverState.ShipsRow',
+ 'бит FrameBit записей Index29 и Index28, D3DPreviewState.RowOperand именно банка 4, CurrentPage и порт #7FFD',
+ 'четыре временных байта CPU-стека последнего CALL и сохранения BC']
+CONTRACTS['Station',0x7E1F][3].extend(['собственные инструкции дают 24 M1, два GetItemField по 15 M1 и два SelectRamBank по 13 M1, всего 80 M1 без IRQ',
+ 'модель сверяет каждый шаг полного R и все восемь банков, включая точные четыре остаточных байта стека, минимальный SP равен входному минус четыре'])
+CONTRACTS['Station',0x7DF1][0].append('банк станции 0 выбран, стек вмещает сброс выбора и кадры RestoreItemBounds с вложенными MoveItemToTail')
+CONTRACTS['Station',0x7DF1][2][:]=['HL, DE, AF, R, первые четыре поля шести FInterfaceItem, список с физическим хвостом и EventEnabled',
+ 'Selector, PendingRedraw, OwnedMode, ShipsRow, FrameBit двух кнопок, RowOperand банка 4, CurrentPage и порт #7FFD по ResetShipPanelSelection',
+ 'временные слова сброса, FRestoreBoundsFrame, MoveItemToTail и адреса CALL на CPU-стеке']
+CONTRACTS['Station',0x7DF1][3].extend(['четырнадцать собственных команд дают 14 M1, ResetShipPanelSelection добавляет 80 M1, вклад восстановителей геометрии отдельно',
+ 'модель сверяет собственные команды и каждый их шаг R, все 512 байтов физического списка и неизменность исходного кода B400'])
 COMMENTS[0x7DF1]=(['выбор селектора 0 и сброс корабельного списка до восстановления границ'],None)
 COMMENTS[0x7E19]=(['чтение изменяемого индекса управляющего элемента корабля, C9 отключает этот вход'],None)
 
@@ -110,7 +141,7 @@ def name_operands(region,address,operation):
   operation=operation.replace('CALL #CBA9','CALL @Station.RestoreItemBounds.Entry').replace('JP #CBA9','JP @Station.RestoreItemBounds.Entry')
   from Knowledge import FUNCTIONS as KNOWN
   for value in GROUPS[address][0]:
-   fallback={0x6FC5:'DrawItem31',0xAA4F:'DrawItem33',0xAA85:'DrawItem32',0x6AB6:'DrawItem39',0x7B40:'DrawItem36',0x7B25:'DrawItem37',0x7227:'DrawItem38',0x7A15:'DrawItem30',0x7A82:'DrawItem29',0x7A55:'DrawItem28',0x67E0:'DrawItem25',0x6945:'DrawItem27',0x6877:'DrawItem26'}
+   fallback={0x6FC5:'DrawMissionOfferName',0xAA4F:'DrawNewMissionOfferButton',0xAA85:'DrawMissionConditions',0x6AB6:'DrawEquipmentInfo',0x7B40:'DrawEquipmentSale',0x7B25:'DrawEquipmentPurchase',0x7227:'DrawEquipmentList',0x7A15:'DrawShipTradeConfirmButton',0x7A82:'DrawPurchaseModeButton',0x7A55:'DrawSaleModeButton',0x67E0:'DrawModelListPanel',0x6945:'DrawModelDescriptionPanel',0x6877:'DrawShipPreview'}
    name=KNOWN['Station'][value][0] if value in KNOWN['Station'] else fallback[value]
    operation=operation.replace('LD HL, #'+format(value,'04X'),'LD HL, @Station.'+name+'.Entry')
  return operation

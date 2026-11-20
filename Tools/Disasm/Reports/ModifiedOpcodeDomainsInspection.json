@@ -1,0 +1,1727 @@
+{
+  "passed": true,
+  "source_script_sha256": "1907b639cf05ae4b891fec41ed1d7652d66608286766fd2043c1b5c4c5ee0a8f",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_instructions_checked": 50957,
+  "registrations_matching_original_instruction_start": 88,
+  "runtime_data_overlay_sites": [
+    {
+      "region": "StationBoot",
+      "writer": 17068,
+      "target": 25353,
+      "size": 2,
+      "original_snapshot_operation": "LD (HL),L",
+      "runtime_target_kind": "state_word",
+      "runtime_symbol": "SecondaryPointState.Cursor",
+      "runtime_value": 39229,
+      "is_opcode_change_in_checked_startup_phase": false,
+      "startup_model_report": "Tools/Disasm/Reports/StationCursorRuntimeOverlayVerification.json",
+      "startup_model_report_sha256": "1332ddc633d70b7d7820961ee63705029d6605a396a86ade972ad5bc893b6d05",
+      "model_reexecuted_in_static_scan": false,
+      "original_ModifiedCode_record_preserved": true,
+      "arbitrary_bootstrap_reexecution_and_other_phases_proved": false
+    }
+  ],
+  "runtime_data_overlay_site_count": 1,
+  "conditional_line_mode_sites": [
+    {
+      "region": "Action",
+      "writer": 56885,
+      "target": 56895,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 56891,
+      "target": 56898,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DE4F"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DE4F"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 56936,
+      "target": 56946,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 56942,
+      "target": 56956,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DE84"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DE84"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 56985,
+      "target": 56995,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 56991,
+      "target": 56998,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEB3"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEB3"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 57036,
+      "target": 57046,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Action",
+      "writer": 57042,
+      "target": 57056,
+      "path": "Source/Action/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEE8"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEE8"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 56924,
+      "target": 56934,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49775,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 56930,
+      "target": 56937,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49776,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DE74"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DE74"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 56987,
+      "target": 56997,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49775,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 56993,
+      "target": 57023,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49776,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEC5"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEC5"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 57048,
+      "target": 57058,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49775,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 57054,
+      "target": 57061,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49776,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEF0"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEF0"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 57111,
+      "target": 57121,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49775,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "D3D",
+      "writer": 57117,
+      "target": 57147,
+      "path": "Source/D3D/RasterizePreviewEdge.asm",
+      "mode_source": 49776,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DF41"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DF41"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54062,
+      "target": 54072,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56892,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54068,
+      "target": 54075,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56893,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#D346"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#D346"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54125,
+      "target": 54135,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56892,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54131,
+      "target": 54161,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56893,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#D397"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#D397"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54186,
+      "target": 54196,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56892,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54192,
+      "target": 54199,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56893,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#D3C2"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#D3C2"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54249,
+      "target": 54259,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56892,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "Map",
+      "writer": 54255,
+      "target": 54285,
+      "path": "Source/Map/RasterizeMapLine.asm",
+      "mode_source": 56893,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#D413"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#D413"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56885,
+      "target": 56895,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56891,
+      "target": 56898,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DE4F"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DE4F"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56936,
+      "target": 56946,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56942,
+      "target": 56956,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DE84"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DE84"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56985,
+      "target": 56995,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 56991,
+      "target": 56998,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEB3"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEB3"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 57036,
+      "target": 57046,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36174,
+      "role": "pixel_register_ALU",
+      "values": [
+        {
+          "opcode": 161,
+          "operation": "AND C"
+        },
+        {
+          "opcode": 177,
+          "operation": "OR C"
+        },
+        {
+          "opcode": 169,
+          "operation": "XOR C"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 57042,
+      "target": 57056,
+      "path": "Source/ThreeD/DrawLinearLine.asm",
+      "mode_source": 36175,
+      "role": "byte_cross_conditional_branch",
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#DEE8"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#DEE8"
+        }
+      ],
+      "data_address_operand_created": false,
+      "instruction_length_preserved": true
+    }
+  ],
+  "conditional_line_mode_site_count": 32,
+  "line_mode_domain_assumed_not_proved_for_all_writers": true,
+  "line_mutations_create_no_new_memory_stores_under_valid_modes": true,
+  "music_constant_fragment_sites": [
+    {
+      "region": "Music",
+      "writer": 56220,
+      "target": 57195,
+      "path": "Source/Music/ReadEnvelopeSlide.asm",
+      "immediate_load": 56218,
+      "constant_opcode": 6,
+      "original_operation": "JR #DF7F",
+      "patched_operation": "LD B,#12",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 56796,
+      "target": 56976,
+      "path": "Source/Music/SetGateTimingA.asm",
+      "immediate_load": 56794,
+      "constant_opcode": 6,
+      "original_operation": "JR #DEA3",
+      "patched_operation": "LD B,#11",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 56828,
+      "target": 57118,
+      "path": "Source/Music/SetGateTimingB.asm",
+      "immediate_load": 56826,
+      "constant_opcode": 6,
+      "original_operation": "JR #DF31",
+      "patched_operation": "LD B,#11",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 56869,
+      "target": 56863,
+      "path": "Source/Music/TickDispatch.asm",
+      "immediate_load": 56867,
+      "constant_opcode": 195,
+      "original_operation": "JP #DFE3",
+      "patched_operation": "JP #DFE3",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 58353,
+      "target": 56904,
+      "path": "Source/Music/PatternCommandsA.asm",
+      "immediate_load": 58351,
+      "constant_opcode": 47,
+      "original_operation": "CPL",
+      "patched_operation": "CPL",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 58526,
+      "target": 57046,
+      "path": "Source/Music/PatternCommandsB.asm",
+      "immediate_load": 58524,
+      "constant_opcode": 47,
+      "original_operation": "CPL",
+      "patched_operation": "CPL",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 58958,
+      "target": 56995,
+      "path": "Source/Music/SetSamplePositionA.asm",
+      "immediate_load": 58956,
+      "constant_opcode": 6,
+      "original_operation": "JR #DEAE",
+      "patched_operation": "LD B,#09",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 58969,
+      "target": 57006,
+      "path": "Source/Music/SetOrnamentPositionA.asm",
+      "immediate_load": 58967,
+      "constant_opcode": 6,
+      "original_operation": "JR #DEB9",
+      "patched_operation": "LD B,#09",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 59039,
+      "target": 57137,
+      "path": "Source/Music/SetSamplePositionB.asm",
+      "immediate_load": 59037,
+      "constant_opcode": 6,
+      "original_operation": "JR #DF3C",
+      "patched_operation": "LD B,#09",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    },
+    {
+      "region": "Music",
+      "writer": 59050,
+      "target": 57148,
+      "path": "Source/Music/SetOrnamentPositionB.asm",
+      "immediate_load": 59048,
+      "constant_opcode": 6,
+      "original_operation": "JR #DF47",
+      "patched_operation": "LD B,#09",
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "entry_through_immediate_load_required": true
+    }
+  ],
+  "music_constant_fragment_site_count": 10,
+  "all_target_opcode_writers_or_external_middle_entries_exhausted": false,
+  "music_E_rearm_domains": {
+    "root": 56875,
+    "stop_before": 57221,
+    "original_instructions": 144,
+    "visited_instructions": 144,
+    "all_branch_outcomes_included": true,
+    "source_E": 24,
+    "sites": [
+      {
+        "region": "Music",
+        "writer": 56979,
+        "target": 56976,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 56796,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57003,
+        "target": 56995,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 58958,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57014,
+        "target": 57006,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 58969,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57121,
+        "target": 57118,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 56828,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57145,
+        "target": 57137,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 59039,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57156,
+        "target": 57148,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 59050,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      },
+      {
+        "region": "Music",
+        "writer": 57212,
+        "target": 57195,
+        "frame_root": 56875,
+        "frame_stop_before": 57221,
+        "value_from_E": 24,
+        "constant_writer": 56220,
+        "registered_target_writer_count": 2,
+        "guarded_target_opcode_domain": [
+          6,
+          24
+        ],
+        "data_memory_store_created": false
+      }
+    ],
+    "correct_staging_opcode_forms_and_original_instruction_lengths_required": true,
+    "entry_through_root_and_no_external_E_change_required": true,
+    "arbitrary_middle_entries_unregistered_writes_and_IRQ_exhausted": false
+  },
+  "music_E_rearm_site_count": 7,
+  "music_E_overwrite_negative_control_rejected": true,
+  "music_marker_copy_domains": {
+    "marker_islands": [
+      {
+        "start": 58356,
+        "register": "H",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58390,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58410,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58500,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58529,
+        "register": "H",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58563,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58583,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58680,
+        "register": "B",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58911,
+        "register": "E",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58947,
+        "register": "E",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 58992,
+        "register": "E",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      },
+      {
+        "start": 59028,
+        "register": "E",
+        "source": "alternate_D",
+        "alternate_D_unchanged": true,
+        "copy_value_if_alternate_D_06": 6
+      }
+    ],
+    "marker_island_instructions": 36,
+    "sites": [
+      {
+        "region": "Music",
+        "writer": 57304,
+        "target": 56929,
+        "source_register": "B",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#0F"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DE72"
+          }
+        ],
+        "creates_data_memory_store": false
+      },
+      {
+        "region": "Music",
+        "writer": 57308,
+        "target": 56881,
+        "source_register": "H",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#29"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DE5C"
+          }
+        ],
+        "creates_data_memory_store": false
+      },
+      {
+        "region": "Music",
+        "writer": 57312,
+        "target": 56946,
+        "source_register": "E",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#1C"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DE90"
+          }
+        ],
+        "creates_data_memory_store": false
+      },
+      {
+        "region": "Music",
+        "writer": 58286,
+        "target": 57071,
+        "source_register": "B",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#0F"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DF00"
+          }
+        ],
+        "creates_data_memory_store": false
+      },
+      {
+        "region": "Music",
+        "writer": 58290,
+        "target": 57023,
+        "source_register": "H",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#29"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DEEA"
+          }
+        ],
+        "creates_data_memory_store": false
+      },
+      {
+        "region": "Music",
+        "writer": 58294,
+        "target": 57088,
+        "source_register": "E",
+        "conditional_marker_domain": [
+          6,
+          24
+        ],
+        "variants": [
+          {
+            "opcode": 6,
+            "operation": "LD B,#1C"
+          },
+          {
+            "opcode": 24,
+            "operation": "JR #DF1E"
+          }
+        ],
+        "creates_data_memory_store": false
+      }
+    ],
+    "abstract_marker_states": 8,
+    "single_island_abstract_transfers": 96,
+    "initial_marker_values_required": [
+      24
+    ],
+    "alternate_D_required": 6,
+    "repeated_listed_islands_preserve_marker_domain": [
+      6,
+      24
+    ],
+    "all_EXX_in_decoder_span_accounted_for": true,
+    "full_decoder_deferred_stack_and_arbitrary_handler_closure_proved": false,
+    "entry_through_balanced_islands_and_final_control_EXX_required": true,
+    "other_commands_required_to_preserve_alternate_pairs": true,
+    "unsupported_stream_handlers_external_writes_and_IRQ_exhausted": false
+  },
+  "music_marker_copy_site_count": 6,
+  "music_model_report_sha256": "4c002eba8680e7a55d48cfa21f47e6ec9c313e03a4effc5bbac51f1abd26f543",
+  "music_model_reexecuted": false,
+  "music_verified_writer_sites": 2,
+  "remaining_opcode_start_sites": [],
+  "music_tick_entry_site_count": 1,
+  "music_tick_entry_report_sha256": "15ef743d29f14bb2c47437c55c5747996b07c306c22830a96c2285ce4c5699f7",
+  "music_tick_entry_model_reexecuted": false,
+  "all_26_Music_opcode_start_registrations_accounted_for": true,
+  "intro_opcode_domains": {
+    "original_operations_checked": 12,
+    "phase_byte_domain_size": 256,
+    "sites": [
+      {
+        "region": "Intro",
+        "writer": 26623,
+        "target": 26681,
+        "size": 2,
+        "original_instruction_count": 2,
+        "variants": [
+          {
+            "word": 0,
+            "bytes": "0000",
+            "operations": [
+              "NOP",
+              "NOP"
+            ]
+          },
+          {
+            "word": 5120,
+            "bytes": "0014",
+            "operations": [
+              "NOP",
+              "INC D"
+            ]
+          }
+        ],
+        "value_1400_requires_original_phase": 128,
+        "new_memory_store_created": false
+      },
+      {
+        "region": "Intro",
+        "writer": 28089,
+        "target": 27610,
+        "size": 1,
+        "opcode": 195,
+        "original_operation": "CALL #6BE3",
+        "patched_operation": "JP #6BE3",
+        "target_address_unchanged": true,
+        "CPU_return_push_removed": true,
+        "new_memory_store_created": false
+      }
+    ],
+    "entry_through_checked_value_preparation_required": true,
+    "all_other_writers_middle_entries_and_IRQ_exhausted": false,
+    "full_interlaced_frame_or_mirrored_phase_not_executed": true
+  },
+  "intro_opcode_site_count": 2,
+  "spawn_gate_opcode_site_count": 1,
+  "spawn_gate_model_report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+  "spawn_gate_model_reexecuted": false,
+  "spawn_gate_opcode_domain": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    201
+  ],
+  "spawn_gate_conditional_indirect_store": {
+    "PC": 31584,
+    "BC_fixture": 26763,
+    "value": 128,
+    "bank": 5,
+    "natural_caller_BC_proved": false
+  },
+  "station_text_line_end_sites": [
+    {
+      "writer": 49932,
+      "target": 48463,
+      "opcode": 201,
+      "operation": "RET",
+      "instruction_length": 1,
+      "entry_through_immediate_load_required": true,
+      "remaining_JP_operand_bytes_preserved": true,
+      "CPU_stack_return_read": true
+    },
+    {
+      "writer": 49987,
+      "target": 48463,
+      "opcode": 195,
+      "operation": "JP #BD08",
+      "instruction_length": 3,
+      "entry_through_immediate_load_required": true,
+      "remaining_JP_operand_bytes_preserved": true,
+      "CPU_stack_return_read": false
+    }
+  ],
+  "station_text_line_end_site_count": 2,
+  "station_text_registered_writers_exhausted": true,
+  "station_repaint_exit_sites": [
+    {
+      "writer": 52197,
+      "target": 52247,
+      "opcode": 167,
+      "operation": "AND A",
+      "output_Carry": 0,
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "AF_restored_by_paired_EX_AF": true,
+      "reached_only_if_preceding_RET_C_not_taken": true
+    },
+    {
+      "writer": 52206,
+      "target": 52247,
+      "opcode": 55,
+      "operation": "SCF",
+      "output_Carry": 1,
+      "instruction_length_preserved": true,
+      "creates_data_memory_store": false,
+      "AF_restored_by_paired_EX_AF": true,
+      "reached_only_if_preceding_RET_C_not_taken": true
+    }
+  ],
+  "station_repaint_exit_site_count": 2,
+  "station_repaint_registered_writers_exhausted": true,
+  "map_arc_branch_sites": [
+    {
+      "writer": 57292,
+      "target": 58406,
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#E42B"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#E42B"
+        }
+      ],
+      "destination": 58411,
+      "fallthrough": 58408,
+      "instruction_length_preserved": true,
+      "entry_through_mode_RRA_required": true,
+      "mode_bit0_set_opcode": 56,
+      "mode_bit0_clear_opcode": 48,
+      "creates_data_memory_store": false
+    },
+    {
+      "writer": 57295,
+      "target": 58424,
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#E43E"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#E43E"
+        }
+      ],
+      "destination": 58430,
+      "fallthrough": 58426,
+      "instruction_length_preserved": true,
+      "entry_through_mode_RRA_required": true,
+      "mode_bit0_set_opcode": 56,
+      "mode_bit0_clear_opcode": 48,
+      "creates_data_memory_store": false
+    },
+    {
+      "writer": 57298,
+      "target": 58447,
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#E454"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#E454"
+        }
+      ],
+      "destination": 58452,
+      "fallthrough": 58449,
+      "instruction_length_preserved": true,
+      "entry_through_mode_RRA_required": true,
+      "mode_bit0_set_opcode": 56,
+      "mode_bit0_clear_opcode": 48,
+      "creates_data_memory_store": false
+    },
+    {
+      "writer": 57301,
+      "target": 58464,
+      "values": [
+        {
+          "opcode": 48,
+          "operation": "JR NC,#E466"
+        },
+        {
+          "opcode": 56,
+          "operation": "JR C,#E466"
+        }
+      ],
+      "destination": 58470,
+      "fallthrough": 58466,
+      "instruction_length_preserved": true,
+      "entry_through_mode_RRA_required": true,
+      "mode_bit0_set_opcode": 56,
+      "mode_bit0_clear_opcode": 48,
+      "creates_data_memory_store": false
+    }
+  ],
+  "map_arc_branch_site_count": 4,
+  "map_arc_mode_bit0_domain_proved_for_prepared_prefix": true,
+  "voxel_sprite_parity_site_count": 1,
+  "voxel_sprite_parity_values": [
+    {
+      "opcode": 48,
+      "operation": "JR NC,#EE53",
+      "left_edge_bit0": 0,
+      "destination": 61011,
+      "fallthrough": 61004
+    },
+    {
+      "opcode": 56,
+      "operation": "JR C,#EE53",
+      "left_edge_bit0": 1,
+      "destination": 61011,
+      "fallthrough": 61004
+    }
+  ],
+  "voxel_sprite_parity_writer": 60720,
+  "voxel_sprite_parity_target": 61002,
+  "voxel_sprite_parity_creates_data_memory_store": false,
+  "voxel_sprite_parity_entry_through_SRL_E_required": true,
+  "action_view_direction_sites": [
+    {
+      "writer": 30281,
+      "target": 28277,
+      "word": 0,
+      "operations": [
+        "NOP",
+        "NOP"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28279,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    },
+    {
+      "writer": 30310,
+      "target": 28277,
+      "word": 17645,
+      "operations": [
+        "NEG"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28279,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    },
+    {
+      "writer": 30284,
+      "target": 28296,
+      "word": 0,
+      "operations": [
+        "NOP",
+        "NOP"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28298,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    },
+    {
+      "writer": 30313,
+      "target": 28296,
+      "word": 17645,
+      "operations": [
+        "NEG"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28298,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    },
+    {
+      "writer": 30287,
+      "target": 28315,
+      "word": 0,
+      "operations": [
+        "NOP",
+        "NOP"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28317,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    },
+    {
+      "writer": 30316,
+      "target": 28315,
+      "word": 17645,
+      "operations": [
+        "NEG"
+      ],
+      "span_bytes": 2,
+      "next_original_instruction": 28317,
+      "creates_data_memory_store": false,
+      "preparation_has_no_call_between_load_and_store": true
+    }
+  ],
+  "action_view_direction_site_count": 6,
+  "action_view_direction_registered_pair_writers_exhausted": true,
+  "action_free_flight_site_count": 1,
+  "action_free_flight_values": [
+    {
+      "opcode": 58,
+      "operation": "LD A,(#CBD8)",
+      "instruction_length": 3,
+      "CPU_stack_return_read": false,
+      "absolute_data_read": true
+    },
+    {
+      "opcode": 201,
+      "operation": "RET",
+      "instruction_length": 1,
+      "CPU_stack_return_read": true,
+      "absolute_data_read": false
+    }
+  ],
+  "action_free_flight_writer": 30088,
+  "action_free_flight_target": 28274,
+  "action_free_flight_registered_opcode_writers_exhausted": true,
+  "action_free_flight_creates_data_memory_store": false,
+  "station_mouse_setup_site_count": 1,
+  "station_mouse_setup_writer": 26018,
+  "station_mouse_setup_target": 26055,
+  "station_mouse_setup_original_jump": 25998,
+  "station_mouse_setup_patched_continuation": 26057,
+  "station_mouse_setup_registered_pair_writers_exhausted": true,
+  "station_mouse_setup_creates_data_memory_store": false,
+  "station_skip_glyph_patch_sites": [
+    {
+      "writer": 44349,
+      "target": 44757,
+      "size": 1,
+      "value": 195,
+      "part_of_coordinated_three_byte_patch": true
+    },
+    {
+      "writer": 44355,
+      "target": 44758,
+      "size": 2,
+      "value": 46356,
+      "part_of_coordinated_three_byte_patch": true
+    },
+    {
+      "writer": 44444,
+      "target": 44757,
+      "size": 1,
+      "value": 104,
+      "part_of_coordinated_three_byte_patch": true
+    },
+    {
+      "writer": 44450,
+      "target": 44758,
+      "size": 2,
+      "value": 9800,
+      "part_of_coordinated_three_byte_patch": true
+    }
+  ],
+  "station_skip_glyph_patch_site_count": 4,
+  "station_skip_glyph_patch_installed_jump": 46356,
+  "station_skip_glyph_patch_intermediate_install_jump": 9800,
+  "station_skip_glyph_patch_original_four_bytes": "68482682",
+  "station_skip_glyph_patch_installed_four_bytes": "c314b582",
+  "station_skip_glyph_patch_execution_between_writes_excluded_by_precondition": true,
+  "station_skip_glyph_patch_registered_writers_exhausted": true,
+  "station_frame_edge_sites": [
+    {
+      "writer": 48977,
+      "target": 49532,
+      "size": 2,
+      "value": 11378,
+      "enables_original_indirect_store": true,
+      "indirect_store_address_register": "HL",
+      "absolute_destination_bound_proved_here": false
+    },
+    {
+      "writer": 48982,
+      "target": 49596,
+      "size": 1,
+      "value": 113,
+      "enables_original_indirect_store": true,
+      "indirect_store_address_register": "HL",
+      "absolute_destination_bound_proved_here": false
+    },
+    {
+      "writer": 48999,
+      "target": 49532,
+      "size": 1,
+      "value": 0,
+      "enables_original_indirect_store": false,
+      "indirect_store_address_register": "HL",
+      "absolute_destination_bound_proved_here": false
+    },
+    {
+      "writer": 49002,
+      "target": 49533,
+      "size": 1,
+      "value": 0,
+      "enables_original_indirect_store": false,
+      "indirect_store_address_register": "HL",
+      "absolute_destination_bound_proved_here": false
+    },
+    {
+      "writer": 49027,
+      "target": 49596,
+      "size": 1,
+      "value": 0,
+      "enables_original_indirect_store": false,
+      "indirect_store_address_register": "HL",
+      "absolute_destination_bound_proved_here": false
+    }
+  ],
+  "station_frame_edge_site_count": 5,
+  "station_frame_edge_registered_writers_exhausted": true,
+  "station_frame_edge_indirect_destination_domain_proved_here": false,
+  "selected_opcode_start_registrations_categorized": true,
+  "remaining_opcode_start_count": 0,
+  "registered_mutation_ranges_scanned_for_later_prefix_opcodes": 1624,
+  "later_prefix_opcode_sites": [
+    {
+      "region": "Intro",
+      "writer": 26470,
+      "target_region": "Intro",
+      "target_byte": 26510,
+      "instruction": 26509,
+      "original_hex": "fd6f",
+      "original_operation": "LD IYL,A"
+    },
+    {
+      "region": "Voxel",
+      "writer": 61031,
+      "target_region": "Voxel",
+      "target_byte": 63749,
+      "instruction": 63748,
+      "original_hex": "cbe9",
+      "original_operation": "SET 5,C"
+    }
+  ],
+  "later_prefix_opcode_site_count": 2,
+  "later_prefix_opcode_remaining_sites": [],
+  "later_prefix_opcode_remaining_count": 0,
+  "voxel_row_half_second_opcode_site_count": 1,
+  "voxel_row_half_second_opcode_values": [
+    {
+      "second_opcode": 169,
+      "operation": "RES 5,C",
+      "skip_group_bit0": 1,
+      "palette_page": 195
+    },
+    {
+      "second_opcode": 233,
+      "operation": "SET 5,C",
+      "skip_group_bit0": 0,
+      "palette_page": 192
+    }
+  ],
+  "voxel_row_half_second_opcode_creates_memory_store": false,
+  "intro_lookup_second_opcode_site_count": 1,
+  "intro_lookup_second_opcode_values": [
+    {
+      "second_opcode": 111,
+      "operation": "LD IYL,A",
+      "changes_flags_except_Carry": false,
+      "creates_data_memory_store": false
+    },
+    {
+      "second_opcode": 44,
+      "operation": "INC IYL",
+      "changes_flags_except_Carry": true,
+      "creates_data_memory_store": false
+    }
+  ],
+  "intro_lookup_direct_callers": [
+    [
+      "Intro",
+      26173
+    ],
+    [
+      "Intro",
+      28050
+    ]
+  ],
+  "initial_snapshot_later_prefix_opcode_registrations_categorized": true,
+  "mutations_to_later_prefix_opcode_bytes_or_cross_instruction_bytes_exhausted": false,
+  "whole_modified_code_semantics_complete": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

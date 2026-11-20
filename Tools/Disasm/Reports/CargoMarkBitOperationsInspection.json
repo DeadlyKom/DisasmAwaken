@@ -1,0 +1,761 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "source_script_sha256": "c23b0c269441d0bf56ffef5b80bd63eefa76a85f7272effc59c61bb1c9d60ba1",
+  "original_instructions_checked": 50957,
+  "candidate_count": 5,
+  "candidates": [
+    {
+      "region": "Station",
+      "PC": 43449,
+      "slot": 4,
+      "offset": 18873,
+      "operation": "XOR #80",
+      "function": "GenerateMarket",
+      "role": "MarketState.MarkMode_XOR_80_mask_before_merge",
+      "output_formula": "((MarkMode XOR 128) AND old_HL_byte) OR D",
+      "writes_through_HL": true,
+      "market_row_context_required": true,
+      "arbitrary_HL_cannot_alias_owned_cargo_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 25157,
+      "slot": 17,
+      "offset": 1154,
+      "operation": "XOR #80",
+      "function": "StepRandomizedThirdPhase",
+      "role": "phase_timer_direction_toggle",
+      "target": "IX+FActionRecord.PhaseMoveTimer",
+      "displacement": 23,
+      "valid_object_record_pointer_required": true
+    },
+    {
+      "region": "Controls",
+      "PC": 58519,
+      "slot": 23,
+      "offset": 2489,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 22317
+    },
+    {
+      "region": "Controls",
+      "PC": 58529,
+      "slot": 23,
+      "offset": 2499,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 20557
+    },
+    {
+      "region": "Controls",
+      "PC": 58538,
+      "slot": 23,
+      "offset": 2508,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 20813
+    }
+  ],
+  "expanded_bit_operation_sites": [
+    {
+      "region": "Intro",
+      "PC": 26297,
+      "slot": 3,
+      "offset": 953,
+      "operation": "OR #80",
+      "function": "DrawScrolledTexture"
+    },
+    {
+      "region": "Intro",
+      "PC": 26563,
+      "slot": 3,
+      "offset": 1219,
+      "operation": "SET 7,D",
+      "function": "BuildTextureLookup"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16918,
+      "slot": 4,
+      "offset": 1327,
+      "operation": "RES 7,A",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16951,
+      "slot": 4,
+      "offset": 1360,
+      "operation": "RES 7,A",
+      "function": "StartStation"
+    },
+    {
+      "region": "Station",
+      "PC": 28870,
+      "slot": 4,
+      "offset": 4978,
+      "operation": "AND #7F",
+      "function": "DrawTradeNumericColumns"
+    },
+    {
+      "region": "Station",
+      "PC": 28935,
+      "slot": 4,
+      "offset": 5043,
+      "operation": "AND #7F",
+      "function": "DrawTradeNumericColumns"
+    },
+    {
+      "region": "Station",
+      "PC": 40380,
+      "slot": 4,
+      "offset": 15804,
+      "operation": "OR #80",
+      "function": "DispatchInterfaceEvent"
+    },
+    {
+      "region": "Station",
+      "PC": 43421,
+      "slot": 4,
+      "offset": 18845,
+      "operation": "SET 7,E",
+      "function": "GenerateMarket"
+    },
+    {
+      "region": "Station",
+      "PC": 43430,
+      "slot": 4,
+      "offset": 18854,
+      "operation": "RES 7,C",
+      "function": "GenerateMarket"
+    },
+    {
+      "region": "Station",
+      "PC": 43432,
+      "slot": 4,
+      "offset": 18856,
+      "operation": "AND #80",
+      "function": "GenerateMarket"
+    },
+    {
+      "region": "Station",
+      "PC": 43449,
+      "slot": 4,
+      "offset": 18873,
+      "operation": "XOR #80",
+      "function": "GenerateMarket",
+      "role": "MarketState.MarkMode_XOR_80_mask_before_merge",
+      "output_formula": "((MarkMode XOR 128) AND old_HL_byte) OR D",
+      "writes_through_HL": true,
+      "market_row_context_required": true,
+      "arbitrary_HL_cannot_alias_owned_cargo_proved": false
+    },
+    {
+      "region": "Station",
+      "PC": 52192,
+      "slot": 4,
+      "offset": 27616,
+      "operation": "RES 7,A",
+      "function": "RepaintAndTrack"
+    },
+    {
+      "region": "Text",
+      "PC": 49795,
+      "slot": 5,
+      "offset": 643,
+      "operation": "AND #7F",
+      "function": "ReadMarketField"
+    },
+    {
+      "region": "Text",
+      "PC": 50861,
+      "slot": 5,
+      "offset": 1709,
+      "operation": "AND #7F",
+      "function": "PushCargo7BitWriter"
+    },
+    {
+      "region": "Text",
+      "PC": 50865,
+      "slot": 5,
+      "offset": 1713,
+      "operation": "AND #80",
+      "function": "PushCargo7BitWriter"
+    },
+    {
+      "region": "Text",
+      "PC": 51328,
+      "slot": 5,
+      "offset": 2176,
+      "operation": "AND #7F",
+      "function": "ComputeWeightedLoad"
+    },
+    {
+      "region": "Action",
+      "PC": 25098,
+      "slot": 17,
+      "offset": 1095,
+      "operation": "AND #7F",
+      "function": "StepRandomizedThirdPhase"
+    },
+    {
+      "region": "Action",
+      "PC": 25110,
+      "slot": 17,
+      "offset": 1107,
+      "operation": "AND #80",
+      "function": "StepRandomizedThirdPhase"
+    },
+    {
+      "region": "Action",
+      "PC": 25119,
+      "slot": 17,
+      "offset": 1116,
+      "operation": "AND #7F",
+      "function": "StepRandomizedThirdPhase"
+    },
+    {
+      "region": "Action",
+      "PC": 25157,
+      "slot": 17,
+      "offset": 1154,
+      "operation": "XOR #80",
+      "function": "StepRandomizedThirdPhase",
+      "role": "phase_timer_direction_toggle",
+      "target": "IX+FActionRecord.PhaseMoveTimer",
+      "displacement": 23,
+      "valid_object_record_pointer_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 25655,
+      "slot": 17,
+      "offset": 1652,
+      "operation": "SET 7,L",
+      "function": "CreateCargoAndUpdateList"
+    },
+    {
+      "region": "Action",
+      "PC": 25788,
+      "slot": 17,
+      "offset": 1785,
+      "operation": "RES 7,B",
+      "function": "CreateCargoAndUpdateList"
+    },
+    {
+      "region": "Action",
+      "PC": 27331,
+      "slot": 17,
+      "offset": 3328,
+      "operation": "SET 7,H",
+      "function": "PublishTransformedBody"
+    },
+    {
+      "region": "Action",
+      "PC": 27360,
+      "slot": 17,
+      "offset": 3357,
+      "operation": "SET 7,H",
+      "function": "PublishTransformedBody"
+    },
+    {
+      "region": "Action",
+      "PC": 27383,
+      "slot": 17,
+      "offset": 3380,
+      "operation": "SET 7,H",
+      "function": "PublishTransformedBody"
+    },
+    {
+      "region": "Action",
+      "PC": 27730,
+      "slot": 17,
+      "offset": 3727,
+      "operation": "SET 7,H",
+      "function": "EncodeSignedComponents"
+    },
+    {
+      "region": "Action",
+      "PC": 27740,
+      "slot": 17,
+      "offset": 3737,
+      "operation": "SET 7,H",
+      "function": "EncodeSignedComponents"
+    },
+    {
+      "region": "Action",
+      "PC": 27768,
+      "slot": 17,
+      "offset": 3765,
+      "operation": "SET 7,H",
+      "function": "EncodeSignedComponents"
+    },
+    {
+      "region": "Action",
+      "PC": 32536,
+      "slot": 17,
+      "offset": 8533,
+      "operation": "AND #80",
+      "function": "ClampPatchedVectorWords"
+    },
+    {
+      "region": "Action",
+      "PC": 32556,
+      "slot": 17,
+      "offset": 8553,
+      "operation": "AND #80",
+      "function": "ClampPatchedVectorWords"
+    },
+    {
+      "region": "Action",
+      "PC": 32576,
+      "slot": 17,
+      "offset": 8573,
+      "operation": "AND #80",
+      "function": "ClampPatchedVectorWords"
+    },
+    {
+      "region": "Action",
+      "PC": 59550,
+      "slot": 17,
+      "offset": 34974,
+      "operation": "AND #7F",
+      "function": "SpawnLinkedClass9Records"
+    },
+    {
+      "region": "Voxel",
+      "PC": 60724,
+      "slot": 21,
+      "offset": 308,
+      "operation": "SET 7,H",
+      "function": "ClipSprite"
+    },
+    {
+      "region": "Controls",
+      "PC": 51913,
+      "slot": 22,
+      "offset": 2761,
+      "operation": "AND #7F",
+      "function": "InitializeBufferPoints"
+    },
+    {
+      "region": "Controls",
+      "PC": 51996,
+      "slot": 22,
+      "offset": 2844,
+      "operation": "AND #7F",
+      "function": "UpdateBufferPoints"
+    },
+    {
+      "region": "Controls",
+      "PC": 52067,
+      "slot": 22,
+      "offset": 2915,
+      "operation": "AND #7F",
+      "function": "UpdateBufferPoints"
+    },
+    {
+      "region": "Controls",
+      "PC": 52168,
+      "slot": 22,
+      "offset": 3016,
+      "operation": "AND #7F",
+      "function": "UpdateBufferPoints"
+    },
+    {
+      "region": "Controls",
+      "PC": 52243,
+      "slot": 22,
+      "offset": 3091,
+      "operation": "AND #7F",
+      "function": "UpdateBufferPoints"
+    },
+    {
+      "region": "Controls",
+      "PC": 53023,
+      "slot": 22,
+      "offset": 3871,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53052,
+      "slot": 22,
+      "offset": 3900,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53086,
+      "slot": 22,
+      "offset": 3934,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53194,
+      "slot": 22,
+      "offset": 4042,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53219,
+      "slot": 22,
+      "offset": 4067,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53241,
+      "slot": 22,
+      "offset": 4089,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53270,
+      "slot": 22,
+      "offset": 4118,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 53304,
+      "slot": 22,
+      "offset": 4152,
+      "operation": "AND #7F",
+      "function": "BuildBodyProjection"
+    },
+    {
+      "region": "Controls",
+      "PC": 55981,
+      "slot": 22,
+      "offset": 6829,
+      "operation": "SET 7,D",
+      "function": "DrawSmallBody"
+    },
+    {
+      "region": "Controls",
+      "PC": 56001,
+      "slot": 22,
+      "offset": 6849,
+      "operation": "AND #7F",
+      "function": "CompareComponents"
+    },
+    {
+      "region": "Controls",
+      "PC": 56007,
+      "slot": 22,
+      "offset": 6855,
+      "operation": "AND #7F",
+      "function": "CompareComponents"
+    },
+    {
+      "region": "Controls",
+      "PC": 24233,
+      "slot": 23,
+      "offset": 265,
+      "operation": "AND #7F",
+      "function": "ReadLegacySectors"
+    },
+    {
+      "region": "Controls",
+      "PC": 58519,
+      "slot": 23,
+      "offset": 2489,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 22317
+    },
+    {
+      "region": "Controls",
+      "PC": 58529,
+      "slot": 23,
+      "offset": 2499,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 20557
+    },
+    {
+      "region": "Controls",
+      "PC": 58538,
+      "slot": 23,
+      "offset": 2508,
+      "operation": "SET 7,(HL)",
+      "function": "DrawRadar",
+      "role": "radar_center_bitmap_pixel",
+      "target_address": 20813
+    },
+    {
+      "region": "D3D",
+      "PC": 56282,
+      "slot": 6,
+      "offset": 7130,
+      "operation": "RES 7,B",
+      "function": "ConfigurePreviewProjectionScale"
+    },
+    {
+      "region": "D3D",
+      "PC": 60739,
+      "slot": 6,
+      "offset": 11587,
+      "operation": "AND #80",
+      "function": "BuildPreviewQueue"
+    },
+    {
+      "region": "D3D",
+      "PC": 60746,
+      "slot": 6,
+      "offset": 11594,
+      "operation": "RES 7,B",
+      "function": "BuildPreviewQueue"
+    }
+  ],
+  "expanded_opcode_search_scope": [
+    "SET 7,register_or_memory",
+    "RES 7,register_or_memory",
+    "XOR immediate 80",
+    "OR immediate 80",
+    "AND immediate 7F",
+    "AND immediate 80"
+  ],
+  "expanded_sites_are_candidates_not_complete_writer_provenance": true,
+  "LANG_store_C6A5_preserves_old_bit_7": true,
+  "LANG_store_formula": "(old_byte AND 128) OR ((127 if D_nonzero else E) AND 127)",
+  "cargo_creation_temporary_bit_consumed_by_IY_18_and_cleared_before_IY_23": true,
+  "cargo_creation_target_fields": [
+    "FActionRecord.ReuseByte",
+    "FActionRecord.PickupKind"
+  ],
+  "numeric_array_absolute_reads": [
+    {
+      "region": "Station",
+      "PC": 28407,
+      "slot": 4,
+      "offset": 4515,
+      "operation": "LD HL,(#9852)",
+      "function": "ProcessMissionAction",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994,
+        38995
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 28513,
+      "slot": 4,
+      "offset": 4621,
+      "operation": "LD A,(#9852)",
+      "function": "CancelMission",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 32640,
+      "slot": 4,
+      "offset": 8748,
+      "operation": "LD BC,(#9851)",
+      "function": "DrawPlayerStatus",
+      "numeric_array": "station",
+      "address": 38993,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 39866,
+      "slot": 4,
+      "offset": 15290,
+      "operation": "LD HL,(#9C0D)",
+      "function": "Interrupt",
+      "numeric_array": "flight",
+      "address": 39949,
+      "overlapping_bytes": [
+        39949,
+        39950
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 43776,
+      "slot": 4,
+      "offset": 19200,
+      "operation": "LD A,(#9852)",
+      "function": "DrawMissionConditions",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 43798,
+      "slot": 4,
+      "offset": 19222,
+      "operation": "LD A,(#9852)",
+      "function": "DrawMissionConditions",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Text",
+      "PC": 50809,
+      "slot": 5,
+      "offset": 1657,
+      "operation": "LD HL,(#9851)",
+      "function": "PushByteJWriter",
+      "numeric_array": "station",
+      "address": 38993,
+      "overlapping_bytes": [
+        38994
+      ]
+    }
+  ],
+  "numeric_array_absolute_writes": [
+    {
+      "region": "Station",
+      "PC": 28416,
+      "slot": 4,
+      "offset": 4524,
+      "operation": "LD (#9852),A",
+      "function": "ProcessMissionAction",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 28433,
+      "slot": 4,
+      "offset": 4541,
+      "operation": "LD (#9853),A",
+      "function": "ProcessMissionAction",
+      "numeric_array": "station",
+      "address": 38995,
+      "overlapping_bytes": [
+        38995
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 28528,
+      "slot": 4,
+      "offset": 4636,
+      "operation": "LD (#9852),A",
+      "function": "CancelMission",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 28582,
+      "slot": 4,
+      "offset": 4690,
+      "operation": "LD (#9852),A",
+      "function": "CancelMission",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 39659,
+      "slot": 4,
+      "offset": 15083,
+      "operation": "LD (#9C0D),SP",
+      "function": "Interrupt",
+      "numeric_array": "flight",
+      "address": 39949,
+      "overlapping_bytes": [
+        39949,
+        39950
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 39873,
+      "slot": 4,
+      "offset": 15297,
+      "operation": "LD (#9C0D),HL",
+      "function": "Interrupt",
+      "numeric_array": "flight",
+      "address": 39949,
+      "overlapping_bytes": [
+        39949,
+        39950
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 43805,
+      "slot": 4,
+      "offset": 19229,
+      "operation": "LD (#9852),A",
+      "function": "DrawMissionConditions",
+      "numeric_array": "station",
+      "address": 38994,
+      "overlapping_bytes": [
+        38994
+      ]
+    }
+  ],
+  "numeric_overlap_does_not_prove_runtime_cargo_access": true,
+  "direct_station_QuantityAndMark_store_sites": [
+    28416,
+    28528,
+    28582,
+    43805
+  ],
+  "direct_flight_array_absolute_stores_in_Action_or_Controls": 0,
+  "Station_9C0D_overlaps_flight_address_range_but_is_Interrupt_saved_SP": true,
+  "Text_C679_reads_first_quantity_as_neighbor_then_zeroes_H": true,
+  "Station_7F80_reads_first_quantity_as_neighbor_then_zeroes_B": true,
+  "opcode_search_scope": [
+    "SET 7,(memory)",
+    "RES 7,(memory)",
+    "XOR immediate 80"
+  ],
+  "registered_RES_7_memory_sites": 0,
+  "other_immediates_arithmetic_block_stack_and_generated_writes_exhausted": false,
+  "all_owned_cargo_mark_writers_exhausted": false,
+  "owned_cargo_high_bit_game_purpose_proved": false,
+  "CPU_execution": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

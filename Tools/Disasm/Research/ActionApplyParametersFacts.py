@@ -50,7 +50,7 @@ COMMENTS = {
     0xAC97: (['применение поля 0B к порогу SavedLowLimit'],None),
     0xAC9C: (['применение поля 0C к маске SpawnValueMask'],None),
     0xACA1: (['применение поля 0D к операнду SpawnValueCap'],None),
-    0xACA6: (['применение поля 0E к маске SpawnField11, это же значение остаётся в A'],None),
+    0xACA6: (['Установка значения SpawnField11 для новых записей, это же значение остаётся в A.'],None),
 }
 
 

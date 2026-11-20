@@ -88,9 +88,9 @@
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## Command2C
+## ContinueAfterComma
 
-[Text.Command2C](../../Source/Text/Command2C.asm)
+[Text.ContinueAfterComma](../../Source/Text/ContinueAfterComma.asm)
 
 Разделитель команд, хвостовое продолжение интерпретатора.
 
@@ -228,9 +228,9 @@
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## Command57
+## RequestFlightTransition
 
-[Text.Command57](../../Source/Text/Command57.asm)
+[Text.RequestFlightTransition](../../Source/Text/RequestFlightTransition.asm)
 
 Команда W, установка байта события и вход в станционный переход.
 
@@ -242,9 +242,9 @@
 - Ввод и вывод: нет.
 - Косвенное завершение: нет в этом фрагменте.
 
-## Command23
+## ContinueAfterHash
 
-[Text.Command23](../../Source/Text/Command23.asm)
+[Text.ContinueAfterHash](../../Source/Text/ContinueAfterHash.asm)
 
 Команда решётки, хвостовое продолжение интерпретатора.
 

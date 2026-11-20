@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "method": "original_loader_arguments_catalogue_sector_extents_and_cached_ROM_trace",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "loads": [
+    {
+      "slot": 40,
+      "key": "BD0     C",
+      "key_source": [
+        18426,
+        18435
+      ],
+      "destination": [
+        49152,
+        65536
+      ],
+      "logical_bytes": 16268,
+      "allocated_bytes": 16384,
+      "sector_tail_bytes": 116,
+      "physical_source": [
+        492288,
+        508672
+      ],
+      "source_sha256": "a4d47c9ca6b7fc974748b84aed91ef16a419949ccc2c0fe91a31399afbb8c0a5",
+      "upper_window_page": 8,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 41,
+      "key": "BD1     C",
+      "key_source": [
+        18435,
+        18444
+      ],
+      "destination": [
+        49152,
+        65536
+      ],
+      "logical_bytes": 16152,
+      "allocated_bytes": 16384,
+      "sector_tail_bytes": 232,
+      "physical_source": [
+        508672,
+        525056
+      ],
+      "source_sha256": "b74e0669392cf962e331319a352619c8589695793c7d57625b296b4654e3a847",
+      "upper_window_page": 9,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 42,
+      "key": "BD2     C",
+      "key_source": [
+        18444,
+        18453
+      ],
+      "destination": [
+        49152,
+        65536
+      ],
+      "logical_bytes": 16248,
+      "allocated_bytes": 16384,
+      "sector_tail_bytes": 136,
+      "physical_source": [
+        525056,
+        541440
+      ],
+      "source_sha256": "994e5c1afa7eda5d6b1f825c6204040bb3ed019bb75883e28eec892a07a47bdd",
+      "upper_window_page": 10,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 43,
+      "key": "BD3     C",
+      "key_source": [
+        18453,
+        18462
+      ],
+      "destination": [
+        49152,
+        61440
+      ],
+      "logical_bytes": 12048,
+      "allocated_bytes": 12288,
+      "sector_tail_bytes": 240,
+      "physical_source": [
+        541440,
+        553728
+      ],
+      "source_sha256": "6e5a9a6b502ef74d855523ad69307ae0eef284d301ae52e5522005a7ed30b77b",
+      "upper_window_page": 11,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 30,
+      "key": "scene1pos",
+      "key_source": [
+        20544,
+        20553
+      ],
+      "destination": [
+        30464,
+        49152
+      ],
+      "logical_bytes": 18676,
+      "allocated_bytes": 18688,
+      "sector_tail_bytes": 12,
+      "physical_source": [
+        358144,
+        376832
+      ],
+      "source_sha256": "059af5067ceffbf683fa614911809394cee26fdd3f118728f6f3490a419c19b1",
+      "upper_window_page": 11,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "key_source": [
+        20553,
+        20562
+      ],
+      "destination": [
+        49152,
+        52480
+      ],
+      "logical_bytes": 3076,
+      "allocated_bytes": 3328,
+      "sector_tail_bytes": 252,
+      "physical_source": [
+        488960,
+        492288
+      ],
+      "source_sha256": "08bd40978ed4800e6faff00508b79290e571d232a358bd8478d094e94aa7627f",
+      "upper_window_page": 0,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "key_source": [
+        20562,
+        20571
+      ],
+      "destination": [
+        53248,
+        56576
+      ],
+      "logical_bytes": 3076,
+      "allocated_bytes": 3328,
+      "sector_tail_bytes": 252,
+      "physical_source": [
+        488960,
+        492288
+      ],
+      "source_sha256": "08bd40978ed4800e6faff00508b79290e571d232a358bd8478d094e94aa7627f",
+      "upper_window_page": 0,
+      "direct_fixed_window_overlap": false,
+      "upper_window_alias_to_fixed_page_5": false
+    }
+  ],
+  "load_requests": 7,
+  "watched_addresses": [
+    19025,
+    19026,
+    19030
+  ],
+  "total_payload_bytes": 86784,
+  "file_payload_and_key_copies_exclude_scene_unknowns": true,
+  "bank_mapping_scope": "Pentagon_256K_7FFD_bit6_model",
+  "bank_mapping_preserved_during_payload_transfer_required": true,
+  "other_hardware_mappings_proved": false,
+  "cached_ROM_trace": "Tools/Disasm/Reports/ArchiveSceneFieldsRomTraceVerification.json",
+  "cached_ROM_trace_sha256": "864349fc66ef8d8359fa7355bb273456b5028b5f7355026b479c93b8b854978d",
+  "cached_trace_reexecuted": false,
+  "model_catalogue_restored_for_handoff": true,
+  "actual_original_catalogue_routes_proved": false,
+  "ROM_internal_scratch_and_stack_accesses_exhausted": false,
+  "initial_ENGINE_load_excluded_from_resource_load_scope": true,
+  "global_scene_fields_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

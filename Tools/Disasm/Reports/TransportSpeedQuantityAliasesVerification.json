@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profiles": [
+    {
+      "target": 38917,
+      "selector_number": 65296,
+      "original_byte": 130,
+      "original_byte_reader_result": 125,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38922,
+      "selector_number": 65301,
+      "original_byte": 120,
+      "original_byte_reader_result": 120,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38927,
+      "selector_number": 65306,
+      "original_byte": 140,
+      "original_byte_reader_result": 115,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38932,
+      "selector_number": 65311,
+      "original_byte": 110,
+      "original_byte_reader_result": 110,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38937,
+      "selector_number": 65316,
+      "original_byte": 90,
+      "original_byte_reader_result": 90,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38942,
+      "selector_number": 65321,
+      "original_byte": 100,
+      "original_byte_reader_result": 100,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38947,
+      "selector_number": 65326,
+      "original_byte": 70,
+      "original_byte_reader_result": 70,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38952,
+      "selector_number": 65331,
+      "original_byte": 170,
+      "original_byte_reader_result": 85,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38957,
+      "selector_number": 65336,
+      "original_byte": 150,
+      "original_byte_reader_result": 105,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38962,
+      "selector_number": 65341,
+      "original_byte": 130,
+      "original_byte_reader_result": 125,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    },
+    {
+      "target": 38967,
+      "selector_number": 65346,
+      "original_byte": 100,
+      "original_byte_reader_result": 100,
+      "reader_PCs": [
+        49628
+      ],
+      "values_checked": 256
+    }
+  ],
+  "cases": 2816,
+  "source_script_sha256": "0a8f409dc698644eba2d67c3d747238a7383598e05afa653c8140c9ad6820ce6",
+  "original_MarketScript_bytes": 1161,
+  "original_MarketScript_contains_i": false,
+  "full_eight_bank_RAM_compared": true,
+  "original_return_word_preserved": true,
+  "entered_at_ReadSecondQuantity_not_token_dispatch": true,
+  "explicit_numeric_text_and_target_values_prepared": true,
+  "normal_game_speed_role_or_units_proved": false,
+  "native_reachability_of_large_indices_proved": false,
+  "CPU_executed": true,
+  "interrupts_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

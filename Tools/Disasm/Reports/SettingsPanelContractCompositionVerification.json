@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "method": "static_original_instruction_composition",
+  "entries": {
+    "TryDrawEnvironmentPanel": {
+      "address": 27550,
+      "own_instruction_count": 3,
+      "own_M1": 3,
+      "original_physical_bytes_checked": true
+    },
+    "TryDrawGameSettings": {
+      "address": 30256,
+      "own_instruction_count": 3,
+      "own_M1": 3,
+      "original_physical_bytes_checked": true
+    },
+    "DrawEnvironmentPanel": {
+      "address": 27557,
+      "own_instruction_count": 10,
+      "own_M1": 10,
+      "original_physical_bytes_checked": true
+    },
+    "DrawGameSettings": {
+      "address": 30263,
+      "own_instruction_count": 10,
+      "own_M1": 10,
+      "original_physical_bytes_checked": true
+    },
+    "DrawEnvironmentPanel.RenderRows": {
+      "address": 27574,
+      "own_instruction_count": 4,
+      "own_M1": 4,
+      "original_physical_bytes_checked": true
+    },
+    "DrawGameSettings.RenderRows": {
+      "address": 30280,
+      "own_instruction_count": 4,
+      "own_M1": 4,
+      "original_physical_bytes_checked": true
+    }
+  },
+  "helper_execution_M1_proved": false,
+  "HALT_and_IRQ_M1_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

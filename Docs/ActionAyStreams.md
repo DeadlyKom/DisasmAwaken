@@ -18,7 +18,7 @@
 | PairedAimRow00 | EE34 | 6 | EE4C | RequestPairedAimLines задаёт поток A после фазового допуска и расхода ThirdValue |
 | WaitLoopRow00 | EE4D | 53 | EF21 | ShowNoiseBeforeReload задаёт поток B перед ожиданием, общий хвост большого эффекта использует тот же поток |
 | EventBit0Row00 | EF22 | 6 | EF3A | UpdateFrame задаёт поток A при обработке бита 0 состояния A78C |
-| RecordRow00 | EF3B | 5 | EF4F | ещё не разобранная цепочка 635B задаёт поток A |
+| RecordRow00 | EF3B | 5 | EF4F | [ApplyPendingRecordLink](ActionRecordLinkEvent.md) задаёт поток A после обработки ненулевого PendingRecord, игровой источник события ещё не доказан |
 
 Имена EventBit0, EventBit1, WaitLoop и Record обозначают установленный контекст записи указателя. Полный игровой смысл этих событий ещё не доказан. Звуковой ресурс Missile также устанавливается на пути потерянной цели, его имя не означает подтверждённого полёта ракеты.
 

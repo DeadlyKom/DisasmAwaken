@@ -95,7 +95,7 @@ Entry:          LD (#DAD7), HL
                 OR A
                 ; расчёт HalfX без входного переноса, значение размножается по рабочим операндам
                 RRA
-                LD (#E109), A
+                LD (@MapArcPatch.HalfXEdgeBias), A
                 LD (@MapArcState.ReferenceX), A
                 LD (#E00A), A
                 LD (#E017), A
@@ -118,7 +118,7 @@ Entry:          LD (#DAD7), HL
                 LD A, H
                 RRA
                 LD (#DFC0), A
-                LD (#E006), A
+                LD (@MapArcPatch.HalfYCompare), A
                 LD (#E094), A
                 LD (#E1BE), A
                 ; сохранение MaxX в C для заключительного обращения к таблице колонок

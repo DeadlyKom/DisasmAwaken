@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "cases": 6144,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1": 2,
+  "initial_R_values": 256,
+  "restored_four_bounds_all_other_fields_preserved": true,
+  "whole_512_byte_physical_list_compared": true,
+  "empty_last_nonlast_duplicate_and_C9_alias_cases": true,
+  "disabled_drawers_not_enabled": true,
+  "screen_attributes_and_B400_code_preserved": true,
+  "no_port_writes": true,
+  "whole_restore_helper_R_not_checked": true,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -10,6 +10,62 @@ from CheckWorldSignature import logical_flags
 from CheckGeometryReturnEntries import Memory
 
 
+def inspect_numeric_address_domain():
+ """Полный адресный домен прямых количественных чтений, без нового исполнения CPU.
+
+ Документация: ../../../Docs/WeightFields.md#полный-адресный-домен-явного-индекса
+ """
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ digest=hashlib.sha256(disk).hexdigest()
+ assert digest=='55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ entries={row['slot']:row for row in manifest['entries']}
+ flow_bytes=(reports/'ControlFlow.json').read_bytes()
+ code={row['address']:row for region in json.loads(flow_bytes)
+       if region['name']=='Text' for row in region['instructions']}
+ # Проверка двух баз, полного сложения HL+DE и чтения по полученному адресу.
+ expected={0xC1D8:('LD DE,#988E','118e98'),0xC1DB:('ADD HL,DE','19'),
+           0xC1DC:('LD A,(HL)','7e'),0xC1DD:('OR A','b7'),
+           0xC1DE:('JP P,#C1E2','f2e2c1'),0xC1E1:('CPL','2f'),
+           0xC1E2:('LD E,A','5f'),0xC1E3:('LD D,#00','1600'),
+           0xC1FC:('LD DE,#98F6','11f698'),0xC1FF:('JR #C1DB','18da')}
+ for pc,(op,encoding) in expected.items():
+  row=code[pc]
+  assert (row['operation'],row['hex'])==(op,encoding)
+  raw=bytes.fromhex(encoding);offset=entries[row['slot']]['offset']+row['offset']
+  assert disk[offset:offset+len(raw)]==raw
+ # Проверка области ранее выполненной модели всех пятизначных чисел с точкой и без.
+ proof_bytes=(reports/'FieldSuffixVerification.json').read_bytes()
+ proof=json.loads(proof_bytes)
+ assert proof['passed'] and proof['physical_disk_and_sector_hashes_checked']
+ assert proof['cases']['decimal']==200000 and not proof['decimal_reader_stubbed']
+ profiles=[]
+ for base in (0x988E,0x98F6):
+  addresses=set()
+  for number in range(65536):
+   # Расчёт индекса после DEC HL и суммы без обрезания индекса до байта.
+   index=(number-1)&65535
+   target=(base+index)&65535
+   addresses.add(target)
+   # Проверка обратного выбора номера для каждого полученного адреса.
+   assert (target-base+1)&65535==number
+  assert len(addresses)==65536 and min(addresses)==0 and max(addresses)==65535
+  profiles.append(dict(base=base,numeric_values=65536,distinct_CPU_addresses=65536,
+                       zero_number_target=(base-1)&65535,
+                       inverse_formula='number = (target - base + 1) AND FFFF'))
+ return dict(passed=True,original_disk_sha256=digest,
+             control_flow_sha256=hashlib.sha256(flow_bytes).hexdigest(),profiles=profiles,
+             verified_original_instructions=len(expected),
+             reused_parser_report='Tools/Disasm/Reports/FieldSuffixVerification.json',
+             reused_parser_report_sha256=hashlib.sha256(proof_bytes).hexdigest(),
+             all_numeric_values_can_be_written_as_five_ASCII_digits=True,
+             physical_owner_depends_on_paging_and_resident_load_context=True,
+             unrestricted_native_script_inputs_or_reachability_proved=False,
+             original_target_byte_preservation_before_read_proved=False,
+             CPU_executed_by_this_inspection=False,assembly_executed=False,native_execution=False)
+
+
 def main(with_expression_wrappers=False):
  manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
  sources={e['slot']:(ROOT/(e['path']+'.sectors.bin')).read_bytes() for e in manifest['entries'] if e['slot'] in (4,5)}

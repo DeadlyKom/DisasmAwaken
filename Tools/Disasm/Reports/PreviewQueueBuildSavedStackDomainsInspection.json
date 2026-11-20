@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "build_instructions_physically_checked": 188,
+  "helper_instructions_physically_checked": {
+    "TransformPreviewCoords": 67,
+    "MultiplyPreviewCoordinate": 79,
+    "CheckPreviewBounds": 71
+  },
+  "all_local_build_instructions_reached": true,
+  "conditional_branches_both_followed": true,
+  "push_sites": [
+    {
+      "address": 60774,
+      "operation": "PUSH BC",
+      "relative_to_entry_SP": [
+        [
+          -2,
+          -1
+        ]
+      ]
+    },
+    {
+      "address": 60775,
+      "operation": "PUSH HL",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    },
+    {
+      "address": 60799,
+      "operation": "PUSH HL",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    },
+    {
+      "address": 60819,
+      "operation": "PUSH HL",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    }
+  ],
+  "own_stack_write_domain_relative_to_entry_SP": [
+    -4,
+    -1
+  ],
+  "saved_SP_captured_before_work_SP": true,
+  "own_nonstack_indirect_store": {
+    "address": 60745,
+    "target": 52986,
+    "operation": "LD (HL),A"
+  },
+  "helper_CPU_stack_accesses_absent": true,
+  "temporary_frame_released_before_bounds": true,
+  "allowed_model_scale_exponents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "original_model_pointer_headers": [
+    {
+      "pointer_address": 53248,
+      "target": 61795,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53250,
+      "target": 61795,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53252,
+      "target": 62144,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53254,
+      "target": 62144,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53256,
+      "target": 61686,
+      "original_header_hex": "6002",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53258,
+      "target": 61686,
+      "original_header_hex": "6002",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53260,
+      "target": 62065,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53262,
+      "target": 62065,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53264,
+      "target": 61526,
+      "original_header_hex": "7802",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53266,
+      "target": 61526,
+      "original_header_hex": "7802",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53268,
+      "target": 61942,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53270,
+      "target": 61942,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53272,
+      "target": 61795,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53274,
+      "target": 61795,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53276,
+      "target": 62673,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53278,
+      "target": 62673,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53280,
+      "target": 62271,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53282,
+      "target": 62271,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53284,
+      "target": 62567,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53286,
+      "target": 62567,
+      "original_header_hex": "6d02",
+      "scale_exponent": 2
+    },
+    {
+      "pointer_address": 53288,
+      "target": 62379,
+      "original_header_hex": "6d03",
+      "scale_exponent": 3
+    },
+    {
+      "pointer_address": 53290,
+      "target": 62379,
+      "original_header_hex": "6d03",
+      "scale_exponent": 3
+    }
+  ],
+  "assumptions": [
+    "Неизменённые инструкции и сохранённый операнд EEEF..EEF0, IRQ/NMI не вмешиваются.",
+    "Входной CPU-стек допустим, его четыре временных байта не повреждают исполняемый код или данные алгоритма.",
+    "TransformPreviewCoords возвращается по заданному IY согласно своему договору, его SP после возврата неизвестен.",
+    "Показатель b выбранного заголовка в диапазоне 1..6, входы в середину не рассматриваются."
+  ],
+  "scope": "Собственные четыре PUSH начальной фазы BuildPreviewQueue до перехода к CheckPreviewBounds. Упаковка InsertPreviewQueue проверяется отдельно, весь игровой кадр и внешние писатели не включены.",
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

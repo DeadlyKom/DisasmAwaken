@@ -1,5 +1,30 @@
 {
   "passed": true,
+  "own_M1": {
+    "direct": [
+      4
+    ],
+    "expanded": [
+      25
+    ]
+  },
+  "full_M1_range": {
+    "direct": [
+      43,
+      285
+    ],
+    "expanded": [
+      181,
+      1117
+    ]
+  },
+  "stack_depth_below_entry": {
+    "direct": 16,
+    "expanded": 20
+  },
+  "initial_R_values": 256,
+  "each_original_own_instruction_checked": true,
+  "full_each_step_R_checked_without_IRQ": true,
   "cases_by_path": {
     "four_glyph_lookup": 330,
     "direct_glyph": 2230

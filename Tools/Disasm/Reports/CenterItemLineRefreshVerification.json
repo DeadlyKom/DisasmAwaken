@@ -1,0 +1,31 @@
+{
+  "method": "original_centered_item_with_full_bitmap_map_and_stack_comparison",
+  "passed": true,
+  "cases": 1216,
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "glyph_pixels_executed": true,
+  "bitmap_and_attributes_compared": true,
+  "geometry_and_text_are_synthetic": true,
+  "irq_enabled": false,
+  "native_execution_verified": false,
+  "assembly_executed": false,
+  "line_each_original_instruction_checked": true,
+  "whole_chain_each_step_R_without_IRQ": true,
+  "initial_R_values": 256,
+  "own_M1_range": [
+    11,
+    141
+  ],
+  "full_M1_range": [
+    1369,
+    34455
+  ],
+  "line_paths": {
+    "center": 1704,
+    "too_wide": 189,
+    "next_line": 1259,
+    "final_words": 771,
+    "finish": 1216
+  },
+  "preserved_alternate_index_and_system_registers_checked_from_internal_entry": true
+}

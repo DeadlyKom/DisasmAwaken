@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "method": "four_original_copy_fragments_all_values_of_each_Order3_byte",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "cases": 4096,
+  "values_per_byte": 256,
+  "record_bytes": 16,
+  "original_copy_fragments_executed": 16384,
+  "stages": [
+    {
+      "region": "Station",
+      "start": 32423,
+      "end_exclusive": 32434,
+      "bank": 0,
+      "source": 38971,
+      "destination": 16384,
+      "length": 512,
+      "hex": "213b98110040010002edb0"
+    },
+    {
+      "region": "StationExit",
+      "start": 16951,
+      "end_exclusive": 16962,
+      "bank": 0,
+      "source": 16384,
+      "destination": 39869,
+      "length": 512,
+      "hex": "21004011bd9b010002edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 56576,
+      "end_exclusive": 56587,
+      "bank": 1,
+      "source": 39869,
+      "destination": 16384,
+      "length": 512,
+      "hex": "21bd9b110040010002edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 16928,
+      "end_exclusive": 16939,
+      "bank": 1,
+      "source": 16384,
+      "destination": 38971,
+      "length": 481,
+      "hex": "210040113b9801e101edb0"
+    }
+  ],
+  "field_map": [
+    {
+      "field": "Marker",
+      "action_symbol": "ActionDeliveryOrders.Order3.Marker",
+      "action_address": 40056,
+      "station_symbol": "StationSecondaryQuantities.Item00.Code",
+      "station_address": 39158,
+      "intermediate_address": 16571,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte01",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte01",
+      "action_address": 40057,
+      "station_symbol": "StationSecondaryQuantities.Item01.Code",
+      "station_address": 39159,
+      "intermediate_address": 16572,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte02",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte02",
+      "action_address": 40058,
+      "station_symbol": "StationSecondaryQuantities.Item02.Code",
+      "station_address": 39160,
+      "intermediate_address": 16573,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte03",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte03",
+      "action_address": 40059,
+      "station_symbol": "StationSecondaryQuantities.Item03.Code",
+      "station_address": 39161,
+      "intermediate_address": 16574,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte04",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte04",
+      "action_address": 40060,
+      "station_symbol": "StationSecondaryQuantities.Item04.Code",
+      "station_address": 39162,
+      "intermediate_address": 16575,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte05",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte05",
+      "action_address": 40061,
+      "station_symbol": "StationSecondaryQuantities.Item05.Code",
+      "station_address": 39163,
+      "intermediate_address": 16576,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte06",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte06",
+      "action_address": 40062,
+      "station_symbol": "StationSecondaryQuantities.Item06.Code",
+      "station_address": 39164,
+      "intermediate_address": 16577,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte07",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte07",
+      "action_address": 40063,
+      "station_symbol": "StationSecondaryQuantities.Item07.Code",
+      "station_address": 39165,
+      "intermediate_address": 16578,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte08",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte08",
+      "action_address": 40064,
+      "station_symbol": "StationSecondaryQuantities.Item08.Code",
+      "station_address": 39166,
+      "intermediate_address": 16579,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte09",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte09",
+      "action_address": 40065,
+      "station_symbol": "StationSecondaryQuantities.Item09.Code",
+      "station_address": 39167,
+      "intermediate_address": 16580,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte10",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte10",
+      "action_address": 40066,
+      "station_symbol": "StationSecondaryQuantities.Item0A.Code",
+      "station_address": 39168,
+      "intermediate_address": 16581,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte11",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte11",
+      "action_address": 40067,
+      "station_symbol": "StationSecondaryQuantities.Item0B.Code",
+      "station_address": 39169,
+      "intermediate_address": 16582,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte12",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte12",
+      "action_address": 40068,
+      "station_symbol": "StationSecondaryQuantities.Item0C.Code",
+      "station_address": 39170,
+      "intermediate_address": 16583,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte13",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte13",
+      "action_address": 40069,
+      "station_symbol": "StationSecondaryQuantities.Item0D.Code",
+      "station_address": 39171,
+      "intermediate_address": 16584,
+      "semantics": "код количества второго оснащения"
+    },
+    {
+      "field": "Byte14",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte14",
+      "action_address": 40070,
+      "station_symbol": null,
+      "station_address": 39172,
+      "intermediate_address": 16585,
+      "semantics": "назначение станционного байта неизвестно"
+    },
+    {
+      "field": "Byte15",
+      "action_symbol": "ActionDeliveryOrders.Order3.Byte15",
+      "action_address": 40071,
+      "station_symbol": null,
+      "station_address": 39173,
+      "intermediate_address": 16586,
+      "semantics": "назначение станционного байта неизвестно"
+    }
+  ],
+  "fresh_ACTION_disk_Order3_initializer_checked": true,
+  "all_512_or_481_destination_bytes_compared_each_stage": true,
+  "final_481_byte_state_matches_initial": true,
+  "known_secondary_quantity_bytes": 14,
+  "unknown_following_station_bytes": 2,
+  "ordinary_original_copy_instructions_executed": true,
+  "disk_calls_and_full_callers_executed": false,
+  "flight_between_copies_executed": false,
+  "game_can_generate_every_test_byte_proved": false,
+  "generic_ORDER_delivery_semantics_proved": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

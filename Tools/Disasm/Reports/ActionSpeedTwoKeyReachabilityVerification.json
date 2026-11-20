@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "method": "reachable_state_closure_and_original_CPU_execution_of_every_edge",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 36,
+  "initial_speed": 20,
+  "limit_word": 136,
+  "skip_detail": 0,
+  "motion_opcode": 58,
+  "reachable_signed_speeds": [
+    -20,
+    -12,
+    -4,
+    4,
+    12,
+    20,
+    28,
+    36,
+    44,
+    52,
+    60,
+    68,
+    76,
+    84,
+    92,
+    100,
+    108,
+    116,
+    124,
+    132
+  ],
+  "states": 20,
+  "edges": [
+    {
+      "operation": "increase",
+      "source": 20,
+      "target": 28,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 20,
+      "target": 12,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 12,
+      "target": 20,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 12,
+      "target": 4,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 4,
+      "target": 12,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 4,
+      "target": 65532,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 65532,
+      "target": 4,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 65532,
+      "target": 65524,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 65524,
+      "target": 65532,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 65524,
+      "target": 65516,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 65516,
+      "target": 65524,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 65516,
+      "target": 65516,
+      "written": false
+    },
+    {
+      "operation": "increase",
+      "source": 28,
+      "target": 36,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 28,
+      "target": 20,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 36,
+      "target": 44,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 36,
+      "target": 28,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 44,
+      "target": 52,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 44,
+      "target": 36,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 52,
+      "target": 60,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 52,
+      "target": 44,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 60,
+      "target": 68,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 60,
+      "target": 52,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 68,
+      "target": 76,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 68,
+      "target": 60,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 76,
+      "target": 84,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 76,
+      "target": 68,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 84,
+      "target": 92,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 84,
+      "target": 76,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 92,
+      "target": 100,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 92,
+      "target": 84,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 100,
+      "target": 108,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 100,
+      "target": 92,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 108,
+      "target": 116,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 108,
+      "target": 100,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 116,
+      "target": 124,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 116,
+      "target": 108,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 124,
+      "target": 132,
+      "written": true
+    },
+    {
+      "operation": "decrease",
+      "source": 124,
+      "target": 116,
+      "written": true
+    },
+    {
+      "operation": "increase",
+      "source": 132,
+      "target": 132,
+      "written": false
+    },
+    {
+      "operation": "decrease",
+      "source": 132,
+      "target": 124,
+      "written": true
+    }
+  ],
+  "transition_cases": 40,
+  "minimum_signed_speed": -20,
+  "maximum_signed_speed": 132,
+  "step": 8,
+  "all_registers_except_time_compared": true,
+  "all_eight_RAM_banks_compared": true,
+  "exact_write_order_checked": true,
+  "ordinary_returns_and_page_preserved": true,
+  "only_two_key_handlers_enabled": true,
+  "other_speed_writers_executed": false,
+  "key_dispatch_and_frames_executed": false,
+  "physical_speed_unit_proved": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

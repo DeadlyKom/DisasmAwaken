@@ -1,12 +1,12 @@
 {
   "passed": true,
-  "cases": 1586,
+  "cases": 1596,
   "synthetic_header_cases": 12,
   "accepted_objects": 275,
   "record_count_fixtures": {
     "1": 740,
     "2": 185,
-    "0": 212,
+    "0": 222,
     "3": 230,
     "4": 219
   },
@@ -33,5 +33,25 @@
   "rendering_pass_not_executed": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values": true,
+  "every_instruction_R_checked_to_restore_boundary": true,
+  "immutable_opcode_and_prefix_bytes_checked": true,
+  "mutable_immediate_operands_not_checked_each_step": true,
+  "all_registers_except_T_checked_to_restore_boundary": true,
+  "R_bit7_and_I_IM_preserved": true,
+  "IFF_stays_disabled": true,
+  "restore_is_separate_one_M1_step": true,
+  "render_queue_not_in_M1_count": true,
+  "empty_record_list_M1_formula": "56+number_of_original_coefficient_80_bytes",
+  "all_coefficient_80_counts_0_through_9": true,
+  "full_M1_to_EEEE_observed": {
+    "min": 56,
+    "max": 3126
+  },
+  "own_M1_to_EEEE_observed": {
+    "min": 56,
+    "max": 600
+  },
+  "independent_whole_build_M1_oracle": false
 }

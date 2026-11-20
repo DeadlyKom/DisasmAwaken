@@ -35,6 +35,20 @@
   "real_bank_and_text_calls": true,
   "independent_name_and_signature_reference": true,
   "independent_whole_bitmap": false,
+  "own_original_instructions": 45,
+  "own_original_and_prepared_entry_bytes_checked": true,
+  "own_active_M1": [
+    47
+  ],
+  "tail_after_caption_M1_range": [
+    1702,
+    46932
+  ],
+  "tail_initial_R_values": 92,
+  "tail_every_banked_opcode_prefix_and_R_checked": true,
+  "whole_caption_R_verified": false,
+  "disabled_all_R_and_registers_except_time_checked": true,
+  "disabled_RET_M1": 1,
   "original_im2_only_at_caption_halt": true,
   "music_disabled": true,
   "native_execution": false,

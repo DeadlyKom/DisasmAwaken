@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "total_cases": 131584,
+  "all_65536_input_words": true,
+  "all_65536_offsets_separately": true,
+  "destination_E_and_addition_carry_pairs": 512,
+  "all_initial_F_and_R_values": true,
+  "all_registers_except_time_checked": true,
+  "every_original_instruction_and_R_step_checked": true,
+  "M1_per_copy": 7,
+  "commands_per_copy": 6,
+  "all_physical_RAM_compared": true,
+  "exact_single_write_checked": true,
+  "controlled_ROM_and_RAM_source_patterns": true,
+  "address_bit14_cleared_after_word_addition": true,
+  "source_stack_crosses_fixed_selected_bank": true,
+  "source_SP_wrap_to_zero_checked": true,
+  "all_word_offset_combinations_exhausted": false,
+  "arbitrary_aliases_proved": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

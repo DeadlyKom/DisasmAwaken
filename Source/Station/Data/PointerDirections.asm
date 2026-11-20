@@ -1,6 +1,6 @@
                 module PointerDirections
-; Документация [опрос ввода](../../../Docs/PointerInputs.md)
-; индекс из младших четырёх битов текущей выборки, порядок 0..15
+                ; Документация [опрос ввода](../../../Docs/PointerInputs.md)
+                ; индекс из младших четырёх битов текущей выборки, порядок 0..15
                 assert $ == #66EE
 None:           FPointerDirection { @Station.NoPointerMotion.Entry }            ; Handler для маски #0
 Right:          FPointerDirection { @Station.StepRight.Entry }                  ; Handler для маски #1

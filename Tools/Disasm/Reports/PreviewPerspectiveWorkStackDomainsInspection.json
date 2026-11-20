@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 312,
+  "all_local_instructions_reached": true,
+  "conditional_branches_both_followed": true,
+  "data_HL_unknown_except_four_stable_stack_constants": true,
+  "stores": [
+    {
+      "address": 56042,
+      "operation": "PUSH HL",
+      "relative_to_entry_SP": [
+        [
+          -2,
+          -1
+        ]
+      ]
+    },
+    {
+      "address": 56248,
+      "operation": "PUSH HL",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    },
+    {
+      "address": 56254,
+      "operation": "LD (#0000),BC",
+      "relative_to_entry_SP": [
+        [
+          -6,
+          -5
+        ]
+      ]
+    },
+    {
+      "address": 56260,
+      "operation": "PUSH DE",
+      "relative_to_entry_SP": [
+        [
+          -2,
+          -1
+        ]
+      ]
+    },
+    {
+      "address": 56263,
+      "operation": "PUSH DE",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    },
+    {
+      "address": 56273,
+      "operation": "PUSH DE",
+      "relative_to_entry_SP": [
+        [
+          -4,
+          -3
+        ]
+      ]
+    }
+  ],
+  "own_write_domain_relative_to_entry_SP": [
+    -6,
+    -1
+  ],
+  "all_exit_SP_offsets": [
+    5
+  ],
+  "configured_scale_JR_sites": [
+    55839,
+    55866,
+    56056
+  ],
+  "allowed_scale_exponents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "mutable_preserve_target_writer": 56242,
+  "mutable_preserve_target_operand": 56256,
+  "single_vertex_domain_for_arbitrary_C6_cursor_inclusive": [
+    50682,
+    50942
+  ],
+  "original_22_model_cursor_profiles": [
+    {
+      "model_offset": 0,
+      "pointer": 61795,
+      "vertices": 22,
+      "first_p": 50692,
+      "last_p": 50797,
+      "own_write_bounds_inclusive": [
+        50686,
+        50796
+      ]
+    },
+    {
+      "model_offset": 2,
+      "pointer": 61795,
+      "vertices": 22,
+      "first_p": 50692,
+      "last_p": 50797,
+      "own_write_bounds_inclusive": [
+        50686,
+        50796
+      ]
+    },
+    {
+      "model_offset": 4,
+      "pointer": 62144,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 6,
+      "pointer": 62144,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 8,
+      "pointer": 61686,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 10,
+      "pointer": 61686,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 12,
+      "pointer": 62065,
+      "vertices": 11,
+      "first_p": 50692,
+      "last_p": 50742,
+      "own_write_bounds_inclusive": [
+        50686,
+        50741
+      ]
+    },
+    {
+      "model_offset": 14,
+      "pointer": 62065,
+      "vertices": 11,
+      "first_p": 50692,
+      "last_p": 50742,
+      "own_write_bounds_inclusive": [
+        50686,
+        50741
+      ]
+    },
+    {
+      "model_offset": 16,
+      "pointer": 61526,
+      "vertices": 28,
+      "first_p": 50692,
+      "last_p": 50827,
+      "own_write_bounds_inclusive": [
+        50686,
+        50826
+      ]
+    },
+    {
+      "model_offset": 18,
+      "pointer": 61526,
+      "vertices": 28,
+      "first_p": 50692,
+      "last_p": 50827,
+      "own_write_bounds_inclusive": [
+        50686,
+        50826
+      ]
+    },
+    {
+      "model_offset": 20,
+      "pointer": 61942,
+      "vertices": 20,
+      "first_p": 50692,
+      "last_p": 50787,
+      "own_write_bounds_inclusive": [
+        50686,
+        50786
+      ]
+    },
+    {
+      "model_offset": 22,
+      "pointer": 61942,
+      "vertices": 20,
+      "first_p": 50692,
+      "last_p": 50787,
+      "own_write_bounds_inclusive": [
+        50686,
+        50786
+      ]
+    },
+    {
+      "model_offset": 24,
+      "pointer": 61795,
+      "vertices": 22,
+      "first_p": 50692,
+      "last_p": 50797,
+      "own_write_bounds_inclusive": [
+        50686,
+        50796
+      ]
+    },
+    {
+      "model_offset": 26,
+      "pointer": 61795,
+      "vertices": 22,
+      "first_p": 50692,
+      "last_p": 50797,
+      "own_write_bounds_inclusive": [
+        50686,
+        50796
+      ]
+    },
+    {
+      "model_offset": 28,
+      "pointer": 62673,
+      "vertices": 26,
+      "first_p": 50692,
+      "last_p": 50817,
+      "own_write_bounds_inclusive": [
+        50686,
+        50816
+      ]
+    },
+    {
+      "model_offset": 30,
+      "pointer": 62673,
+      "vertices": 26,
+      "first_p": 50692,
+      "last_p": 50817,
+      "own_write_bounds_inclusive": [
+        50686,
+        50816
+      ]
+    },
+    {
+      "model_offset": 32,
+      "pointer": 62271,
+      "vertices": 20,
+      "first_p": 50692,
+      "last_p": 50787,
+      "own_write_bounds_inclusive": [
+        50686,
+        50786
+      ]
+    },
+    {
+      "model_offset": 34,
+      "pointer": 62271,
+      "vertices": 20,
+      "first_p": 50692,
+      "last_p": 50787,
+      "own_write_bounds_inclusive": [
+        50686,
+        50786
+      ]
+    },
+    {
+      "model_offset": 36,
+      "pointer": 62567,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 38,
+      "pointer": 62567,
+      "vertices": 18,
+      "first_p": 50692,
+      "last_p": 50777,
+      "own_write_bounds_inclusive": [
+        50686,
+        50776
+      ]
+    },
+    {
+      "model_offset": 40,
+      "pointer": 62379,
+      "vertices": 32,
+      "first_p": 50692,
+      "last_p": 50847,
+      "own_write_bounds_inclusive": [
+        50686,
+        50846
+      ]
+    },
+    {
+      "model_offset": 42,
+      "pointer": 62379,
+      "vertices": 32,
+      "first_p": 50692,
+      "last_p": 50847,
+      "own_write_bounds_inclusive": [
+        50686,
+        50846
+      ]
+    }
+  ],
+  "assumptions": [
+    "Вход с DA14, неизменённые инструкции кроме предусмотренных изменяемых операндов.",
+    "IRQ/NMI не вмешиваются, p-6..p-1 доступны, они не перекрывают исполняемые инструкции.",
+    "Четыре константы FFFD/0009 сохраняются, все другие загружаемые данные HL считаются неизвестными.",
+    "Три JR масштабирования настроены для показателей 1..6, дисковые самопереходы не выдаются за рабочие значения."
+  ],
+  "whole_group_stack_restore_or_all_external_writers_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

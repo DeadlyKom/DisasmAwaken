@@ -1,5 +1,5 @@
                 module StationTimer
-; Документация [StationInterrupt](../../../Docs/StationInterrupt.md)
+                ; Документация [StationInterrupt](../../../Docs/StationInterrupt.md)
                 assert $ == #983B
 Counter:        FStationBcdCounter {
                     #22,                                                        ; FStationBcdCounter.MidHigh

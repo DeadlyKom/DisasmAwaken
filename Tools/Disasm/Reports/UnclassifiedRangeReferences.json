@@ -1,9 +1,9 @@
 {
   "passed": true,
   "method": "physical_range_integrity_and_registered_region_and_fixed_window_literal_candidates",
-  "source_map_sha256": "9a37fbccac5150d5a83e593c8490d82336f525ba6f2ebd0b5885b3c1d4fce455",
-  "ranges": 75,
-  "unclassified_bytes": 10449,
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "ranges": 63,
+  "unclassified_bytes": 4749,
   "entries": [
     {
       "slot": 4,
@@ -73,7 +73,7 @@
           "slot": 4,
           "offset": 19287,
           "operation": "LD HL,#FDE8",
-          "function_path": "Source/Station/DrawItem32.asm",
+          "function_path": "Source/Station/DrawMissionConditions.asm",
           "region": "Station",
           "literal": 65000,
           "candidate_target_offset": 40424,
@@ -171,122 +171,6 @@
       "candidate_reference_count": 13,
       "semantic_purpose_proved": false,
       "original_disk_offset": 123614,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 17,
-      "offset": 40928,
-      "length": 32,
-      "kind": "unclassified",
-      "path": "Source/Resources/17_ACTION/Unclassified9FE0_A000.bin",
-      "origin": null,
-      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
-      "runtime_contexts": [
-        {
-          "region": "Action",
-          "file_offset": 40928,
-          "length": 32,
-          "start_address": 65504,
-          "end_exclusive": 65536,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [
-        {
-          "address": 54723,
-          "slot": 17,
-          "offset": 30147,
-          "operation": "LD SP,#FFE0",
-          "function_path": "Source/Action/PreparePolygonFill.asm",
-          "region": "Action",
-          "literal": 65504,
-          "candidate_target_offset": 40928,
-          "use_context": "stack_top_before_push"
-        },
-        {
-          "address": 60118,
-          "slot": 17,
-          "offset": 35542,
-          "operation": "LD BC,#FFEB",
-          "function_path": "Source/Action/AllocateLargeEffect.asm",
-          "region": "Action",
-          "literal": 65515,
-          "candidate_target_offset": 40939,
-          "use_context": "numeric_value"
-        },
-        {
-          "address": 60591,
-          "slot": 17,
-          "offset": 36015,
-          "operation": "LD BC,#FFFD",
-          "function_path": "Source/Action/UpdateAyEffects.asm",
-          "region": "Action",
-          "literal": 65533,
-          "candidate_target_offset": 40957,
-          "use_context": "io_port"
-        },
-        {
-          "address": 60668,
-          "slot": 17,
-          "offset": 36092,
-          "operation": "LD BC,#FFFD",
-          "function_path": "Source/Action/UpdateAyEffects.asm",
-          "region": "Action",
-          "literal": 65533,
-          "candidate_target_offset": 40957,
-          "use_context": "io_port"
-        },
-        {
-          "address": 29361,
-          "slot": 17,
-          "offset": 5358,
-          "operation": "LD DE,#FFFF",
-          "function_path": "Source/Action/ActivateAntimissileSystem.asm",
-          "region": "Action",
-          "literal": 65535,
-          "candidate_target_offset": 40959,
-          "use_context": "numeric_value"
-        },
-        {
-          "address": 45345,
-          "slot": 17,
-          "offset": 20769,
-          "operation": "LD BC,#FFFF",
-          "function_path": "Source/Action/SqrtWordCached.asm",
-          "region": "Action",
-          "literal": 65535,
-          "candidate_target_offset": 40959,
-          "use_context": "numeric_value"
-        },
-        {
-          "address": 53521,
-          "slot": 17,
-          "offset": 28945,
-          "operation": "LD HL,#FFFF",
-          "function_path": "Source/Action/ClearWorkBuffer.asm",
-          "region": "Action",
-          "literal": 65535,
-          "candidate_target_offset": 40959,
-          "use_context": "numeric_value"
-        },
-        {
-          "address": 59320,
-          "slot": 17,
-          "offset": 34744,
-          "operation": "LD DE,#FFFF",
-          "function_path": "Source/Action/LoadLinkedRecordVectors.asm",
-          "region": "Action",
-          "literal": 65535,
-          "candidate_target_offset": 40959,
-          "use_context": "numeric_value"
-        }
-      ],
-      "candidate_reference_count": 8,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 277216,
       "original_disk_bytes_matched": true,
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
@@ -513,60 +397,6 @@
       ]
     },
     {
-      "slot": 36,
-      "offset": 7125,
-      "length": 1609,
-      "kind": "unclassified",
-      "path": "Source/Resources/36_BANK3/Unclassified1BD5_221E.bin",
-      "origin": null,
-      "sha256": "e0c2736e5160fb3f1284c4c16562183b3030a344de808d27fc3f4aa2451facd5",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 446933,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 34,
-      "offset": 7798,
-      "length": 1380,
-      "kind": "unclassified",
-      "path": "Source/Resources/34_BANK1/Unclassified1E76_23DA.bin",
-      "origin": null,
-      "sha256": "fc0b2fb82dfe0f3cacb3f0e4b40a5858c45694a7d844cdb27b7f3d974a21186a",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 414838,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 35,
-      "offset": 7898,
-      "length": 1364,
-      "kind": "unclassified",
-      "path": "Source/Resources/35_BANK2/Unclassified1EDA_242E.bin",
-      "origin": null,
-      "sha256": "456986bfd4ef32cb4f7bedfcb8c6859fa1574f7ec98404a8d0fd61290cedc43a",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 431322,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
       "slot": 17,
       "offset": 39521,
       "length": 672,
@@ -594,42 +424,6 @@
       "nonzero_file_bytes": []
     },
     {
-      "slot": 37,
-      "offset": 8098,
-      "length": 636,
-      "kind": "unclassified",
-      "path": "Source/Resources/37_BANK4/Unclassified1FA2_221E.bin",
-      "origin": null,
-      "sha256": "1d66dd8cf9fa24eb753443eae68c05035ae9f6569bc9e6fd2a50f541c22c26c1",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 464290,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 38,
-      "offset": 8198,
-      "length": 536,
-      "kind": "unclassified",
-      "path": "Source/Resources/38_BANK5/Unclassified2006_221E.bin",
-      "origin": null,
-      "sha256": "7d73a488b95b99a42237504643b79aa49c55a9aad3cd97e58518f093d3e095df",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 480774,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
       "slot": 17,
       "offset": 39014,
       "length": 443,
@@ -651,24 +445,6 @@
       "candidate_reference_count": 0,
       "semantic_purpose_proved": false,
       "original_disk_offset": 275302,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 33,
-      "offset": 7671,
-      "length": 73,
-      "kind": "unclassified",
-      "path": "Source/Resources/33_BANK0/Unclassified1DF7_1E40.bin",
-      "origin": null,
-      "sha256": "9c56f48ae9bafd205262034bfcc2232b2c63348cb723d681ec39f13409f990cc",
-      "runtime_contexts": [],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 398327,
       "original_disk_bytes_matched": true,
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
@@ -781,78 +557,6 @@
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
-    },
-    {
-      "slot": 3,
-      "offset": 11371,
-      "length": 41,
-      "kind": "unclassified",
-      "path": "Source/Resources/03_AWAKEN/Unclassified2C6B_2C94.bin",
-      "origin": null,
-      "sha256": "6cff65cc85504b608fb276f905e35a3e9cd7d181dcb28ed44a28a17a4c7b8754",
-      "runtime_contexts": [
-        {
-          "region": "IntroUnpack",
-          "file_offset": 11371,
-          "length": 41,
-          "start_address": 29803,
-          "end_exclusive": 29844,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 85355,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 11,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 11371,
-          "value": 128
-        },
-        {
-          "file_offset": 11400,
-          "value": 239
-        },
-        {
-          "file_offset": 11401,
-          "value": 187
-        },
-        {
-          "file_offset": 11402,
-          "value": 187
-        },
-        {
-          "file_offset": 11403,
-          "value": 176
-        },
-        {
-          "file_offset": 11406,
-          "value": 255
-        },
-        {
-          "file_offset": 11407,
-          "value": 193
-        },
-        {
-          "file_offset": 11408,
-          "value": 255
-        },
-        {
-          "file_offset": 11409,
-          "value": 135
-        },
-        {
-          "file_offset": 11410,
-          "value": 254
-        },
-        {
-          "file_offset": 11411,
-          "value": 255
-        }
-      ]
     },
     {
       "slot": 17,
@@ -1038,33 +742,6 @@
       "candidate_reference_count": 0,
       "semantic_purpose_proved": false,
       "original_disk_offset": 276870,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 29,
-      "offset": 378,
-      "length": 24,
-      "kind": "unclassified",
-      "path": "Source/Resources/29_FINALF/Unclassified017A_0192.bin",
-      "origin": null,
-      "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
-      "runtime_contexts": [
-        {
-          "region": "Final",
-          "file_offset": 378,
-          "length": 24,
-          "start_address": 24954,
-          "end_exclusive": 24978,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 339322,
       "original_disk_bytes_matched": true,
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
@@ -1872,60 +1549,6 @@
       "nonzero_file_bytes": []
     },
     {
-      "slot": 29,
-      "offset": 635,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/29_FINALF/Unclassified001.bin",
-      "origin": null,
-      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
-      "runtime_contexts": [
-        {
-          "region": "Final",
-          "file_offset": 635,
-          "length": 2,
-          "start_address": 25211,
-          "end_exclusive": 25213,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 339579,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
-      "slot": 29,
-      "offset": 660,
-      "length": 2,
-      "kind": "unclassified",
-      "path": "Source/Resources/29_FINALF/Unclassified002.bin",
-      "origin": null,
-      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
-      "runtime_contexts": [
-        {
-          "region": "Final",
-          "file_offset": 660,
-          "length": 2,
-          "start_address": 25236,
-          "end_exclusive": 25238,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 339604,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": true,
-      "nonzero_byte_count": 0,
-      "nonzero_file_bytes": []
-    },
-    {
       "slot": 4,
       "offset": 14599,
       "length": 1,
@@ -2221,38 +1844,6 @@
       "all_bytes_zero": true,
       "nonzero_byte_count": 0,
       "nonzero_file_bytes": []
-    },
-    {
-      "slot": 29,
-      "offset": 19113,
-      "length": 1,
-      "kind": "unclassified",
-      "path": "Source/Resources/29_FINALF/Unclassified004.bin",
-      "origin": null,
-      "sha256": "6d90fbacc073ee0b4c43f3a3291cecda33764f6d66d14224ad60f471f2c8334b",
-      "runtime_contexts": [
-        {
-          "region": "Final",
-          "file_offset": 19113,
-          "length": 1,
-          "start_address": 43689,
-          "end_exclusive": 43690,
-          "bank_context_not_added_by_this_check": true
-        }
-      ],
-      "candidate_literal_references": [],
-      "candidate_reference_count": 0,
-      "semantic_purpose_proved": false,
-      "original_disk_offset": 358057,
-      "original_disk_bytes_matched": true,
-      "all_bytes_zero": false,
-      "nonzero_byte_count": 1,
-      "nonzero_file_bytes": [
-        {
-          "file_offset": 19113,
-          "value": 163
-        }
-      ]
     }
   ],
   "literal_matches_are_not_memory_access_proof": true,
@@ -2263,12 +1854,12 @@
   "assembly_executed": false,
   "native_execution": false,
   "byte_contents": {
-    "all_zero_ranges": 67,
-    "all_zero_range_bytes": 10395,
-    "ranges_containing_nonzero_bytes": 8,
-    "mixed_or_nonzero_range_bytes": 54,
-    "nonzero_bytes": 24,
-    "zero_bytes_in_nonzero_ranges": 30,
+    "all_zero_ranges": 57,
+    "all_zero_range_bytes": 4737,
+    "ranges_containing_nonzero_bytes": 6,
+    "mixed_or_nonzero_range_bytes": 12,
+    "nonzero_bytes": 12,
+    "zero_bytes_in_nonzero_ranges": 0,
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "original_disk_bytes_matched": true,
     "zero_fill_does_not_prove_unused": true,
@@ -2277,9 +1868,8 @@
   "object_table_alignment_classified": true,
   "literal_use_contexts": {
     "d3d_bank4": 2,
-    "io_port": 6,
-    "numeric_value": 19,
-    "stack_top_before_push": 1,
+    "io_port": 4,
+    "numeric_value": 14,
     "voxel_bank3": 1,
     "stored_map_points_before_first": 1
   },

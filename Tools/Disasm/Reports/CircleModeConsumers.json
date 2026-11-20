@@ -129,6 +129,31 @@
       "value": 1
     }
   ],
+  "writer_entry_contexts": {
+    "main_entry": 53786,
+    "main_writer": 53793,
+    "main_value": 0,
+    "alternate_entry": 53799,
+    "alternate_writer": 53807,
+    "alternate_value": 1,
+    "alternate_entry_usage": {
+      "status": "unused_in_current_version",
+      "basis": "user_accepted_classification_after_reference_search",
+      "reason": "в исследованном графе текущей версии вход не используется, алгоритм и исходные байты сохранены",
+      "reference_report": "Tools/Disasm/Reports/BodyPrimaryReferencesInspection.json",
+      "contract_scope": "standalone_entry_and_shared_large_circle_tail",
+      "global_unreachability_proved": false,
+      "native_execution_proved": false
+    },
+    "reference_report": "Tools/Disasm/Reports/BodyPrimaryReferencesInspection.json",
+    "reference_report_sha256": "08ab428d2759d69acd7aea074bd368005a9fcec3c9913b75a2a849b2ebf18193",
+    "current_modified_code_registry_checked": true,
+    "both_writes_require_large_radius_return": true,
+    "main_JP_skips_alternate_entry": true,
+    "alternate_fallthrough_to_common_tail": 53810,
+    "current_Mode_constant_in_all_game_states_proved": false,
+    "all_indirect_writers_exhausted": false
+  },
   "archived_provenance": {
     "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
     "source": "awk1.trd:STARHSUN.a",
@@ -199,6 +224,231 @@
     "all_incoming_flags_replaced_at": 27428,
     "arbitrary_indirect_callers_excluded": false,
     "primary_mask_real_caller_proved": false
+  },
+  "absolute_and_logical_domain": {
+    "original_instructions_checked": 50957,
+    "absolute_loads_in_all_registered_regions": [
+      {
+        "region": "Controls",
+        "pc": 53659,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53679,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53700,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53720,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53741,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53761,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53769,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53778,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54333,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54387,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54489,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54521,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54570,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54619,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 54651,
+        "slot": 22,
+        "operation": "LD A,(#D18C)",
+        "width": 1
+      }
+    ],
+    "absolute_stores_in_all_registered_regions": [
+      {
+        "region": "Controls",
+        "pc": 53793,
+        "slot": 22,
+        "operation": "LD (#D18C),A",
+        "width": 1
+      },
+      {
+        "region": "Controls",
+        "pc": 53807,
+        "slot": 22,
+        "operation": "LD (#D18C),A",
+        "width": 1
+      }
+    ],
+    "overlapping_word_accesses_found": false,
+    "address_wrap_included": true,
+    "every_direct_byte_load_immediately_followed_by_AND_A": true,
+    "actual_two_instruction_CPU_cases": 65536,
+    "input_Mode_and_old_F_full_product": true,
+    "logical_F_classes": [
+      {
+        "flags": 16,
+        "mode_count": 16,
+        "representative": 1
+      },
+      {
+        "flags": 20,
+        "mode_count": 15,
+        "representative": 3
+      },
+      {
+        "flags": 24,
+        "mode_count": 16,
+        "representative": 8
+      },
+      {
+        "flags": 28,
+        "mode_count": 16,
+        "representative": 9
+      },
+      {
+        "flags": 48,
+        "mode_count": 16,
+        "representative": 32
+      },
+      {
+        "flags": 52,
+        "mode_count": 16,
+        "representative": 33
+      },
+      {
+        "flags": 56,
+        "mode_count": 16,
+        "representative": 41
+      },
+      {
+        "flags": 60,
+        "mode_count": 16,
+        "representative": 40
+      },
+      {
+        "flags": 84,
+        "mode_count": 1,
+        "representative": 0
+      },
+      {
+        "flags": 144,
+        "mode_count": 16,
+        "representative": 128
+      },
+      {
+        "flags": 148,
+        "mode_count": 16,
+        "representative": 129
+      },
+      {
+        "flags": 152,
+        "mode_count": 16,
+        "representative": 137
+      },
+      {
+        "flags": 156,
+        "mode_count": 16,
+        "representative": 136
+      },
+      {
+        "flags": 176,
+        "mode_count": 16,
+        "representative": 161
+      },
+      {
+        "flags": 180,
+        "mode_count": 16,
+        "representative": 160
+      },
+      {
+        "flags": 184,
+        "mode_count": 16,
+        "representative": 168
+      },
+      {
+        "flags": 188,
+        "mode_count": 16,
+        "representative": 169
+      }
+    ],
+    "final_F_independent_of_old_F": true,
+    "indirect_block_stack_and_generated_accesses_excluded": false,
+    "independent_circle_control_bits_assigned": false,
+    "intended_graphical_mode_purpose_proved": false,
+    "IRQ_executed": false,
+    "assembly_executed": false,
+    "native_execution": false
   },
   "full_interprocedural_dataflow_proved": false,
   "indirect_accesses_excluded": false,

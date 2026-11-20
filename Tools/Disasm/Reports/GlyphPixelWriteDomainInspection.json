@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "method": "address_projection_of_original_kernels_all_physical_origins",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "kernel_functions": 30,
+  "kernel_instructions_checked": 2722,
+  "physical_routes": 128,
+  "origin_cases": 47360,
+  "physical_x": [
+    0,
+    255
+  ],
+  "physical_y": [
+    0,
+    184
+  ],
+  "pixel_store_events": 700040,
+  "pixel_write_domain_inclusive": [
+    16384,
+    22527
+  ],
+  "distinct_pixel_addresses": 6144,
+  "every_store_order_matches_independent_row_formula": true,
+  "arbitrary_pixel_values_cannot_change_address_projection": true,
+  "data_only_operations": [
+    "AND #01",
+    "AND #03",
+    "AND #07",
+    "AND #0F",
+    "AND #1F",
+    "INC E",
+    "LD A,(DE)",
+    "LD A,C",
+    "LD C,#00",
+    "LD C,A",
+    "RL C",
+    "RLA",
+    "RLCA",
+    "RR C",
+    "RRA",
+    "SRL A",
+    "XOR (HL)",
+    "XOR A"
+  ],
+  "glyph_values_or_pixel_results_modelled": false,
+  "assumptions": [
+    "Ядро получает принятые DrawGlyph физические X и Y и правильный кадр FGlyphFrame",
+    "Маршруты по 9200 и таблицы ULA 8200/8300/8400 исходные и сохранны",
+    "Код и DispatchTarget не меняются посторонними писателями, IRQ, NMI или повторным входом",
+    "CPU-стек отделён от кода, таблиц и защищённых данных"
+  ],
+  "setup_dispatch_and_nonpixel_writes_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

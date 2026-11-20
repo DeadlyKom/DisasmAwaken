@@ -2675,6 +2675,18 @@
       }
     ],
     "encoded_or_computed_targets_excluded": false,
+    "current_Station_instructions_checked": 11622,
+    "current_Station_incoming_transfers": [],
+    "current_Station_CALL_or_RST_returns": [],
+    "preceding_current_Station_instruction": {
+      "address": 25513,
+      "operation": "RET",
+      "hex": "c9",
+      "slot": 4,
+      "offset": 1621
+    },
+    "preceding_RET_blocks_fallthrough": true,
+    "arbitrary_computed_or_stack_entries_excluded": false,
     "archived_call_stack_origin_proved": false,
     "current_caller_origin_proved": false
   },

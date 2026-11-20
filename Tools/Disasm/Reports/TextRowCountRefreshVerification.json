@@ -1,0 +1,37 @@
+{
+  "method": "original_text_pagination_against_composed_row_contracts",
+  "passed": true,
+  "count_own_original_full_bytes_each_R_checked": true,
+  "count_own_M1": [
+    11,
+    18,
+    25,
+    32,
+    39,
+    67,
+    81,
+    123,
+    137,
+    242,
+    704
+  ],
+  "count_independent_4_plus_7N_M1_formula": true,
+  "stalled_34_call_prefix_own_M1": [
+    238
+  ],
+  "low_height_full_M1": 14,
+  "low_height_all_R_full_context_except_time_and_all_RAM_cases": 256,
+  "child_and_print_R_not_checked": true,
+  "cases": 180,
+  "by_kind": {
+    "count": 180
+  },
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "full_renderer_pixels_disabled_in_fixture": true,
+  "original_glyph_executed": true,
+  "glyph_prefix_adjusted_at_layout_entries": true,
+  "demonstrated_nonprogress_cases": 2,
+  "irq_enabled": false,
+  "native_execution_verified": false,
+  "assembly_executed": false
+}

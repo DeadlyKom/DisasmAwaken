@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instruction_counts": {
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632
+  },
+  "original_instructions_checked": 25702,
+  "physical_records": 26,
+  "tail_offset_range": [
+    39,
+    63
+  ],
+  "watched_bytes": 650,
+  "immediate_pointer_addresses_checked": 676,
+  "absolute_byte_and_overlapping_word_accesses": [],
+  "immediate_register_pair_pointers_to_tail_or_previous_byte": [],
+  "word_access_starting_one_byte_before_tail_included": true,
+  "indexed_computed_block_stack_and_ROM_accesses_not_excluded": true,
+  "other_loaded_overlays_not_interpreted_as_flight_owners": true,
+  "complete_consumer_graph_proved": false,
+  "code_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

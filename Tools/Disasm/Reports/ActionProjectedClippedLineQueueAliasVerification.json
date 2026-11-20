@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "cases": 768,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_sectors_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+  "points": [
+    [
+      24915,
+      -19277
+    ],
+    [
+      -11635,
+      49
+    ]
+  ],
+  "consistent_region_codes": true,
+  "packet": [
+    178,
+    0,
+    5,
+    0
+  ],
+  "entry": 56253,
+  "output_points": [
+    [
+      255,
+      121
+    ],
+    [
+      0,
+      95
+    ]
+  ],
+  "target": 36638,
+  "target_node": 2,
+  "target_field_offset": 2,
+  "changed_target_cases": 768,
+  "target_initial_patterns": [
+    0,
+    85,
+    255
+  ],
+  "target_read_sites": [
+    57021
+  ],
+  "target_store_sites": [
+    57011
+  ],
+  "division_inputs": [
+    {
+      "N": -481507290,
+      "d": 28986
+    },
+    {
+      "N": -476579160,
+      "d": 28986
+    }
+  ],
+  "all_division_contract_guards_checked": true,
+  "translated_coordinate_words": [
+    {
+      "pc": 50600,
+      "value": 29647
+    },
+    {
+      "pc": 50692,
+      "value": 29817
+    }
+  ],
+  "target_results": [
+    {
+      "before": 0,
+      "after": 127
+    },
+    {
+      "before": 85,
+      "after": 42
+    },
+    {
+      "before": 255,
+      "after": 128
+    }
+  ],
+  "all_initial_R_values": true,
+  "exact_registers_including_R": true,
+  "M1_counts": [
+    3569
+  ],
+  "exact_R_and_M1_scope": "DBBD_to_return_only",
+  "projection_classifier_R_and_T_independently_proved": false,
+  "all_eight_banks_and_write_multiplicity": true,
+  "original_clip_cases_division_and_raster_executed": true,
+  "oracle_numeric_helpers_not_CPU_stubs": true,
+  "prepared_points_not_full_game_reachability": false,
+  "full_game_reachability_proved": false,
+  "original_projection_and_classifier_executed": true,
+  "projection_base": [
+    39,
+    0,
+    0
+  ],
+  "projection_exponent": 6,
+  "prepared_local_vertices": [
+    [
+      0,
+      164,
+      118
+    ],
+    [
+      0,
+      0,
+      200
+    ]
+  ],
+  "projection_and_classifier_each_phase_full_RAM_and_writes_checked": true,
+  "fixture_sets_call_frames_between_projection_classifier_and_renderer": true,
+  "fixture_prepares_entry_registers_between_phases": true,
+  "source_model_vertex_membership_and_full_callers_proved": false,
+  "live_queue_invariants_after_pixel_overwrite_proved": false,
+  "exact_T_claimed": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

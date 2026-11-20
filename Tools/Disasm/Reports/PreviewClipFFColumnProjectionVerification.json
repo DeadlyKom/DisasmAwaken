@@ -1,0 +1,347 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "upper_parameters_H_L": [
+    71,
+    111
+  ],
+  "lower_parameters_D_E": [
+    0,
+    0
+  ],
+  "helper_profiles": [
+    {
+      "boundary": "Top",
+      "cached_entry": false,
+      "entry": 58980,
+      "input_points_column_row": [
+        [
+          254,
+          -1
+        ],
+        [
+          256,
+          1
+        ]
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "quotient": 1,
+      "projected_word_before_byte_store": 255,
+      "output_pair": [
+        255,
+        0
+      ],
+      "instructions": 193,
+      "normal_return_and_input_points_preserved": true
+    },
+    {
+      "boundary": "Top",
+      "cached_entry": true,
+      "entry": 58983,
+      "input_points_column_row": [
+        [
+          254,
+          -1
+        ],
+        [
+          256,
+          1
+        ]
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "quotient": 1,
+      "projected_word_before_byte_store": 255,
+      "output_pair": [
+        255,
+        0
+      ],
+      "instructions": 120,
+      "normal_return_and_input_points_preserved": true
+    },
+    {
+      "boundary": "Bottom",
+      "cached_entry": false,
+      "entry": 59055,
+      "input_points_column_row": [
+        [
+          254,
+          70
+        ],
+        [
+          256,
+          72
+        ]
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "quotient": 1,
+      "projected_word_before_byte_store": 255,
+      "output_pair": [
+        255,
+        71
+      ],
+      "instructions": 193,
+      "normal_return_and_input_points_preserved": true
+    },
+    {
+      "boundary": "Bottom",
+      "cached_entry": true,
+      "entry": 59058,
+      "input_points_column_row": [
+        [
+          254,
+          70
+        ],
+        [
+          256,
+          72
+        ]
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "quotient": 1,
+      "projected_word_before_byte_store": 255,
+      "output_pair": [
+        255,
+        71
+      ],
+      "instructions": 120,
+      "normal_return_and_input_points_preserved": true
+    }
+  ],
+  "local_helpers_can_preserve_FF_with_non_FF_maximum": true,
+  "complete_triangle": {
+    "input_vertices_column_row": [
+      [
+        254,
+        -1
+      ],
+      [
+        256,
+        1
+      ],
+      [
+        50,
+        30
+      ]
+    ],
+    "classifier_outcodes": [
+      105,
+      225,
+      240
+    ],
+    "classifier_entry": 57158,
+    "polygon_dispatch_entry": 57713,
+    "output_bytes": [
+      111,
+      20,
+      111,
+      21,
+      50,
+      30
+    ],
+    "intersection_entry_hits": [
+      {
+        "address": 58980,
+        "hits": 0
+      },
+      {
+        "address": 58983,
+        "hits": 0
+      },
+      {
+        "address": 59055,
+        "hits": 0
+      },
+      {
+        "address": 59058,
+        "hits": 0
+      },
+      {
+        "address": 59130,
+        "hits": 0
+      },
+      {
+        "address": 59133,
+        "hits": 0
+      },
+      {
+        "address": 59223,
+        "hits": 1
+      },
+      {
+        "address": 59226,
+        "hits": 2
+      }
+    ],
+    "output_has_no_FF": true,
+    "ordinary_return": true
+  },
+  "wrapped_triangle": {
+    "input_vertices_column_row": [
+      [
+        -32512,
+        -32512
+      ],
+      [
+        0,
+        766
+      ],
+      [
+        50,
+        30
+      ]
+    ],
+    "classifier_outcodes": [
+      90,
+      180,
+      240
+    ],
+    "output_bytes": [
+      19,
+      0,
+      255,
+      0,
+      184,
+      71,
+      47,
+      71,
+      50,
+      30
+    ],
+    "ByteCount": 10,
+    "Carry": 0,
+    "SeenFlags": 8,
+    "instructions": 1239,
+    "reference_edges": [
+      {
+        "first": [
+          50,
+          30
+        ],
+        "second": [
+          -32512,
+          -32512
+        ],
+        "side_codes": [
+          0,
+          10
+        ],
+        "selected_path": 0,
+        "appended_points": [
+          [
+            19,
+            0
+          ]
+        ]
+      },
+      {
+        "first": [
+          -32512,
+          -32512
+        ],
+        "second": [
+          0,
+          766
+        ],
+        "side_codes": [
+          10,
+          4
+        ],
+        "selected_path": 3,
+        "appended_points": [
+          [
+            255,
+            0
+          ],
+          [
+            184,
+            71
+          ]
+        ]
+      },
+      {
+        "first": [
+          0,
+          766
+        ],
+        "second": [
+          50,
+          30
+        ],
+        "side_codes": [
+          4,
+          0
+        ],
+        "selected_path": 0,
+        "appended_points": [
+          [
+            47,
+            71
+          ],
+          [
+            50,
+            30
+          ]
+        ]
+      }
+    ],
+    "division_calls": [
+      {
+        "numerator_raw": 976860,
+        "numerator_signed": 976860,
+        "denominator": -32542,
+        "unsigned_quotient_magnitude": 30,
+        "expected_quotient_word": 65505,
+        "return_pc": 59007,
+        "origin_word": 50,
+        "computed_coordinate_word": 19
+      },
+      {
+        "numerator_raw": 1057030144,
+        "numerator_signed": 1057030144,
+        "denominator": -32258,
+        "unsigned_quotient_magnitude": 32768,
+        "expected_quotient_word": 32767,
+        "return_pc": 59007,
+        "origin_word": 33024,
+        "computed_coordinate_word": 255
+      },
+      {
+        "numerator_raw": 1059338496,
+        "numerator_signed": 1059338496,
+        "denominator": -32258,
+        "unsigned_quotient_magnitude": 32839,
+        "expected_quotient_word": 32696,
+        "return_pc": 59082,
+        "origin_word": 33024,
+        "computed_coordinate_word": 184
+      },
+      {
+        "numerator_raw": 4294932546,
+        "numerator_signed": -34750,
+        "denominator": -736,
+        "unsigned_quotient_magnitude": 47,
+        "expected_quotient_word": 47,
+        "return_pc": 59082,
+        "origin_word": 0,
+        "computed_coordinate_word": 47
+      }
+    ],
+    "reference_case_paths_sha256": "fbf53e2da92b7a8a3af1567b718d50f16c980bc1646dd279a9e9e0e53683c711",
+    "unsigned_word_division_guards_checked_at_every_actual_call": true,
+    "accepted_contour_contains_FF_column": true,
+    "all_coordinate_pairs_within_window": false
+  },
+  "non_FF_limits_do_not_guarantee_no_FF_in_accepted_dispatch_output": true,
+  "explicit_points_not_an_original_model_trace": true,
+  "entry_register_frames_reset_between_stages": true,
+  "no_FF_in_all_accepted_game_contours_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

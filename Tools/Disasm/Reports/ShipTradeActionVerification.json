@@ -1,15 +1,16 @@
 {
   "passed": true,
   "cases_by_path": {
-    "complete_action": 168,
+    "independent_trade_state": 224,
+    "complete_action": 224,
     "all_mode_and_selector_bytes": 512,
     "ff_return_all_flags": 256
   },
   "per_event": {
-    "1": 42,
-    "3": 42,
-    "2": 42,
-    "4": 42
+    "1": 56,
+    "3": 56,
+    "2": 56,
+    "4": 56
   },
   "final_bc_values": [
     [
@@ -20,6 +21,26 @@
   "actual_original_lang": true,
   "real_status_redraw_and_six_removals": true,
   "independent_whole_status_bitmap": false,
+  "own_original_instructions": 34,
+  "own_M1": {
+    "before_lang": [
+      21,
+      22,
+      23
+    ],
+    "complete": [
+      33,
+      34,
+      35
+    ],
+    "ff": [
+      3
+    ]
+  },
+  "own_full_bytes_except_mode_and_each_R_checked": true,
+  "initial_R_values": 256,
+  "full_LANG_and_children_R_verified": false,
+  "ff_all_R_and_full_registers_except_time": true,
   "all_mode_and_selector_bytes": true,
   "ff_does_not_select_bank": true,
   "irq_executed": false,

@@ -1,4 +1,9 @@
-"""Тридцать физических пар груза ACTION, авторские литералы и связь с сохраняемым блоком станции."""
+"""Тридцать физических пар груза ACTION, авторские литералы и связь с сохраняемым блоком станции.
+
+Документация: ../../../Docs/ActionOwnedCargoPhysicalData.md#авторское-пояснение-квадрата-в-рыночной-колонке
+Прямые писатели: ../../../Docs/CargoField.md#прямые-абсолютные-записи-и-другой-образ-ram
+"""
+import argparse
 import hashlib,json,re
 from CheckIntro import ROOT
 from PreviewSceneTables import render as render_records,parse as parse_records
@@ -45,6 +50,109 @@ def parse(text,origin,table):return parse_records(text,table,origin)
 def structures():return ''
 
 
+def inspect_archived_mark_caption():
+    """Авторское пояснение рыночного квадрата, без переноса смысла на грузовой байт другой версии."""
+    from ArchivedSourceInventory import ARCHIVE,load_sources
+    from InspectUnresolvedAuthorSymbols import inspect as inspect_storm
+    digest=hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()
+    assert digest=='d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b'
+    sources,_,_=load_sources(ARCHIVE)
+    mentions=[]
+    for source in sources:
+        for number,line in enumerate(source['content'].split(b'\r'),1):
+            if re.search(rb'(?<![A-Z0-9_])TWRI(?![A-Z0-9_])',line,re.I):
+                mentions.append(dict(member=source['member'],slot=source['slot'],name=source['name'],
+                                     line=number,raw_line_hex=line.hex()))
+    assert len(sources)==129 and len(mentions)==14
+    source=next(row for row in sources if row['member']=='awk6.trd' and row['slot']==52)
+    lines=source['content'].split(b'\r')
+    caption='КООРД. ПЕЧАТИ "■" КАК ЗАПР. ТОВАР'.encode('cp866')
+    caption_index=lines.index(caption)
+    assert caption_index==1314
+    assert b'109' in lines[caption_index+1] and b'RST_\x06\x82"\xfe"' in lines[caption_index+4]
+    assert b'134' in lines[1343] and b'RST_\x06\x82"\xfe"' in lines[1345]
+    contexts=[]
+    for name,start,end in (('market_marker',1312,1320),('owned_marker',1342,1346)):
+        contexts.append(dict(kind=name,first_line=start,
+            lines=[dict(line=index+1,raw_line_hex=lines[index].hex(),CP866=lines[index].decode('cp866'))
+                   for index in range(start-1,end)]))
+    storm=inspect_storm({'TWRI'})
+    assert storm['source_entries']==31 and len(storm['mentions'])==1
+    assert storm['mentions'][0]['kind']=='definition'
+    report=dict(passed=True,archive_sha256=digest,text_sources_checked=len(sources),
+        TWRI_text_occurrences=mentions,structured_STORM_inspection=storm,
+        total_source_entries_checked=len(sources)+storm['source_entries'],
+        archived_UI_source=dict(member=source['member'],slot=source['slot'],name=source['name'],
+                               sha256=hashlib.sha256(source['content']).hexdigest()),
+        marker_contexts=contexts,market_marker_caption=caption.decode('cp866'),
+        archived_market_marker_X=109,archived_owned_marker_X=134,marker_code=254,
+        archived_owned_marker_has_same_square_literal=True,
+        owned_bit7_game_meaning_proved=False,current_binary_equivalence_proved=False,
+        numeric_or_aliased_consumers_excluded=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ArchivedCargoMarkCaptionInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('160 исходников, 15 упоминаний TWRI, пояснение квадрата относится к рыночной колонке.')
+    return report
+
+
+def inspect_absolute_writers():
+    """Прямые LD (nn),r в виртуальные интервалы обеих копий груза, с физическим контекстом."""
+    reports = ROOT/'Tools/Disasm/Reports'
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert hashlib.sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    mapping = json.loads((reports/'SourceMap.json').read_bytes())
+    flow = json.loads((reports/'ControlFlow.json').read_bytes())
+    widths = dict(A=1, BC=2, DE=2, HL=2, SP=2, IX=2, IY=2)
+    roles = {
+        0x6F00: 'байтовое увеличение количества первой строки при принятии миссии',
+        0x6F11: 'цена первой строки 0A при принятии миссии',
+        0x6F70: 'младший байт полного вычитания при отмене миссии',
+        0x6FA6: 'обнуление количества при полном заёме отмены миссии',
+        0xAB1D: 'вычитание требуемого груза при завершении миссии',
+        0x9AEB: 'сохранение SP в операнде станционного IRQ, другой образ RAM',
+        0x9BC1: 'обновление сохранённого SP станционного IRQ, другой образ RAM',
+    }
+    rows = []
+    checked = 0
+    for region in flow:
+        for instruction in region['instructions']:
+            raw = bytes.fromhex(instruction['hex'])
+            offset = entries[instruction['slot']]['offset']+instruction['offset']
+            assert disk[offset:offset+len(raw)] == raw
+            checked += 1
+            match = re.fullmatch(r'LD \(#([0-9A-F]{4})\),(A|BC|DE|HL|SP|IX|IY)', instruction['operation'])
+            if not match:
+                continue
+            address, size = int(match[1], 16), widths[match[2]]
+            for name, base in (('station', 0x9852), ('action', 0x9BD4)):
+                overlap = sorted(set((address+index)&65535 for index in range(size)) & set(range(base, base+60)))
+                if not overlap:
+                    continue
+                owners = [item for item in mapping if item['kind']=='code'
+                          and item['slot']==instruction['slot']
+                          and item['offset']<=instruction['offset']<item['offset']+item['length']]
+                assert len(owners)==1 and region['name']=='Station' and instruction['slot']==4
+                rows.append(dict(region=region['name'], pc=instruction['address'],
+                                 slot=instruction['slot'], offset=instruction['offset'], path=owners[0]['path'],
+                                 operation=instruction['operation'], target=address, size=size,
+                                 numeric_range=name, touched_bytes=overlap, role=roles[instruction['address']],
+                                 cargo_writer=name=='station'))
+    assert len(rows)==7 and {row['pc'] for row in rows}==set(roles)
+    assert sum(row['cargo_writer'] for row in rows)==5
+    report = dict(passed=True, original_disk_sha256=manifest['sha256'],
+                  original_instructions_checked=checked, absolute_LD_candidates=rows,
+                  confirmed_station_cargo_store_sites=5, other_overlay_store_sites=2,
+                  scope='registered_absolute_LD_nn_A_BC_DE_HL_SP_IX_IY_only',
+                  computed_indexed_block_and_loader_writes_covered=False,
+                  cargo_bit7_game_meaning_proved=False, writer_inventory_globally_complete=False,
+                  assembly_executed=False, native_execution=False)
+    (reports/'OwnedCargoAbsoluteWritersInspection.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print('Прямые LD: 50957 инструкций, пять писателей груза станции, два совпадения с IRQ другого образа.')
+
+
 def main():
     source=(ROOT/'Tools/Disasm/Extracted/Active/17_ACTION.C.bin').read_bytes()
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes());entry=next(e for e in manifest['entries'] if e['slot']==17)
@@ -56,4 +164,8 @@ def main():
     print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inspect-absolute-writers', action='store_true')
+    args = parser.parse_args()
+    inspect_absolute_writers() if args.inspect_absolute_writers else main()

@@ -39,9 +39,9 @@ CONTRACTS={
   ['входной D передаётся GetPointerRow непосредственно, умножения на восемь здесь нет',*NOTES]),
  ('Station',0x7573):(
  ['IX - запись контекстного меню Item40, действуют договоры UpdatePixelHover и его графических вызовов',
-  'операнд PreviousRow по #757A доступен для записи, после DrawItem40 он равен #FF',
+  'операнд PreviousRow по #757A доступен для записи, после DrawContextMenu он равен #FF',
   'PointerY=0..191, таблицы экрана и владельцев подготовлены, банк 0 выбран и не заблокирован'],
- ['HL, DE, BC и AF соответствуют UpdatePixelHover с параметрами HL=DrawItem40, D=64, E=3',
+ ['HL, DE, BC и AF соответствуют UpdatePixelHover с параметрами HL=DrawContextMenu, D=64, E=3',
   "HL', DE', BC' сохранены, AF' рабочий по UpdatePixelHover, IX, IY, I и IFF сохранены, SP восстановлен",
   'при Z=0 A записан в операнд PreviousRow, при Z=1 прежний операнд сохранён'],
  ['HL, DE, BC, AF, AF\''],
@@ -93,10 +93,10 @@ COMMENTS[0xA31D]=(['перевод числа строк в пиксели и о
 
 def name_operands(region,address,operation):
     if region!='Station' or address not in FUNCTIONS:return operation
-    return (operation.replace('LD HL, #7583','LD HL, @Station.DrawItem40.Entry')
+    return (operation.replace('LD HL, #7583','LD HL, @Station.DrawContextMenu.Entry')
             .replace('(#757A)','(@PopupState.PreviousRow)'))
 
-FUNCTIONS[0x7539]=("HandleItem40","Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu")
+FUNCTIONS[0x7539]=("HandleContextMenuHover","Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu")
 DOCUMENTS["Station",0x7539]=("RowHover","обёртка наведения и отдельный вход действия меню")
 CONTRACTS["Station",0x7539]=CONTRACTS["Station",0x7573]
 COMMENTS[0x7539]=(["передача наведения исходной обёрткой, вход действия расположен по Entry+3"],None)

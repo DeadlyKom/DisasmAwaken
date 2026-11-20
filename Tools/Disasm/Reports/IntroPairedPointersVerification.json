@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "profiles": 65797,
+  "all_count_A_values": true,
+  "all_table_low_byte_values": true,
+  "all_initial_DE_and_step_BC_values_separately": true,
+  "joint_inputs_exhausted": false,
+  "all_initial_F_R_values": true,
+  "profiles_with_repeated_table_slots": 195,
+  "exact_write_order_address_and_value_checked": true,
+  "all_flat_RAM_compared_after_series": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "M1_formula": "17*n+1, n=A if A!=0 else 256",
+  "CPU_stack_writes": 0,
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

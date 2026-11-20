@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "cases": 688,
+  "independent_glyphs": 25162,
+  "karen_owned_cases": 54,
+  "all_selectors": true,
+  "zero_and_two_nonzero_owned_flags": true,
+  "real_header_body_and_glyphs": true,
+  "whole_bitmap_and_attributes_compared": true,
+  "entire_bank_compared": true,
+  "temporary_record_end_restored": true,
+  "byte_cursor_row_count_checked": true,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_checked": true,
+  "immutable_opcodes_and_prefixes_checked": true,
+  "mutable_immediate_operands_not_checked_each_step": true,
+  "own_M1_market": "29+(selector==1)",
+  "own_M1_owned": "47+(selector==1)+2*(index==6)",
+  "own_M1_observed": [
+    29,
+    30,
+    47,
+    48,
+    49
+  ],
+  "full_M1_observed": {
+    "min": 206,
+    "max": 27389
+  },
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "independent_whole_text_M1_oracle": false,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_price_instructions_physically_checked": 53,
+  "owned_cases_with_two_indirect_stores": 428,
+  "market_cases_without_indirect_stores": 260,
+  "temporary_store_pc": 57601,
+  "restore_store_pc": 57613,
+  "temporary_CR_to_LF_and_restore_to_CR_checked": true,
+  "targets": [
+    {
+      "skimmer": false,
+      "index": 0,
+      "address": 52815,
+      "cases": 54
+    },
+    {
+      "skimmer": false,
+      "index": 1,
+      "address": 52828,
+      "cases": 54
+    },
+    {
+      "skimmer": false,
+      "index": 2,
+      "address": 52841,
+      "cases": 54
+    },
+    {
+      "skimmer": false,
+      "index": 3,
+      "address": 52852,
+      "cases": 55
+    },
+    {
+      "skimmer": false,
+      "index": 4,
+      "address": 52864,
+      "cases": 54
+    },
+    {
+      "skimmer": false,
+      "index": 5,
+      "address": 52889,
+      "cases": 54
+    },
+    {
+      "skimmer": false,
+      "index": 6,
+      "address": 52889,
+      "cases": 54
+    },
+    {
+      "skimmer": true,
+      "index": 0,
+      "address": 52903,
+      "cases": 12
+    },
+    {
+      "skimmer": true,
+      "index": 1,
+      "address": 52916,
+      "cases": 13
+    },
+    {
+      "skimmer": true,
+      "index": 2,
+      "address": 52929,
+      "cases": 12
+    },
+    {
+      "skimmer": true,
+      "index": 3,
+      "address": 52953,
+      "cases": 12
+    }
+  ],
+  "distinct_target_addresses": [
+    52815,
+    52828,
+    52841,
+    52852,
+    52864,
+    52889,
+    52903,
+    52916,
+    52929,
+    52953
+  ],
+  "original_primitive_headers_checked": 223,
+  "target_intersection_with_original_primitive_headers": [],
+  "arbitrary_index_values_or_all_external_writers_proved": false
+}

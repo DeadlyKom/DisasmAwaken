@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "name": "opcode_inside",
+      "rejected": true,
+      "guarded_opcode_dispatches": 0
+    },
+    {
+      "name": "operand_inside",
+      "rejected": true,
+      "guarded_opcode_dispatches": 0
+    },
+    {
+      "name": "adjacent_before",
+      "rejected": false,
+      "guarded_opcode_dispatches": 1
+    },
+    {
+      "name": "adjacent_after",
+      "rejected": false,
+      "guarded_opcode_dispatches": 1
+    },
+    {
+      "name": "operand_in_run_loop",
+      "rejected": true,
+      "guarded_opcode_dispatches": 1
+    }
+  ],
+  "opcode_and_operand_overlap_rejected": true,
+  "adjacent_instructions_allowed": true,
+  "run_stop_loop_checked": true,
+  "synthetic_memory_only": true,
+  "irq_executed": false,
+  "assembly_executed": false
+}

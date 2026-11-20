@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "functions": [
+    {
+      "path": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "entry": 56297,
+      "pointer_pair": "DE",
+      "original_instructions": 168,
+      "stores": [
+        {
+          "address": 56357,
+          "operation": "LD (DE),A",
+          "high_byte": 200
+        },
+        {
+          "address": 56362,
+          "operation": "LD (DE),A",
+          "high_byte": 200
+        }
+      ],
+      "own_store_domain_inclusive": [
+        51200,
+        51455
+      ],
+      "external_continuations": [],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "entry": 56655,
+      "pointer_pair": "DE",
+      "original_instructions": 98,
+      "stores": [
+        {
+          "address": 56700,
+          "operation": "LD (DE),A",
+          "high_byte": 200
+        },
+        {
+          "address": 56705,
+          "operation": "LD (DE),A",
+          "high_byte": 200
+        }
+      ],
+      "own_store_domain_inclusive": [
+        51200,
+        51455
+      ],
+      "external_continuations": [],
+      "all_local_instructions_reached": true
+    },
+    {
+      "path": "Source/D3D/ClassifyPreviewVertices.asm",
+      "entry": 57158,
+      "pointer_pair": "HL",
+      "original_instructions": 61,
+      "stores": [
+        {
+          "address": 57237,
+          "operation": "LD (HL),A",
+          "high_byte": 198
+        }
+      ],
+      "own_store_domain_inclusive": [
+        50688,
+        50943
+      ],
+      "external_continuations": [],
+      "all_local_instructions_reached": true
+    }
+  ],
+  "original_instructions_physically_checked": 327,
+  "indirect_store_sites": 5,
+  "high_unknown_at_entry_and_after_calls": true,
+  "conditional_branches_both_followed": true,
+  "arbitrary_low_byte_and_wrap_preserve_page": true,
+  "scope": "Собственные LD (DE),A двух проходов граней и LD (HL),A классификатора при входе с начала. CALL возвращается обычно, его результаты страницы не предполагаются. Записи помощников, CPU-стека, IRQ, продолжений вне файла и изменённых инструкций не включены.",
+  "all_D3D_indirect_writes_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

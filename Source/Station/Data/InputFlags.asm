@@ -1,5 +1,5 @@
                 module InputFlags
-; Документация [опрос ввода](../../../Docs/PointerInputs.md)
+                ; Документация [опрос ввода](../../../Docs/PointerInputs.md)
                 assert $ == #66E8
 State:          FInputFlags {
                     #00,                                                        ; FInputFlags.Right

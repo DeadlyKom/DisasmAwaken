@@ -368,7 +368,7 @@
       "halt_wakeups": 3
     }
   ],
-  "method": "complete_original_DrawItem32_caption_printing_system_name_script_reward_offer_and_recursive_redraw",
+  "method": "complete_original_DrawMissionConditions_caption_printing_system_name_script_reward_offer_and_recursive_redraw",
   "model_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
   "emulator_rom_match_verified": false,
   "calls_stubbed": false,

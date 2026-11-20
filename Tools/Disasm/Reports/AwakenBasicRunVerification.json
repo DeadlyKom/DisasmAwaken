@@ -14,6 +14,27 @@
       124,
       256
     ],
+    "observer_controls": {
+      "isolated_CPU_read_controls": 132,
+      "same_value_CPU_write_controls": 132,
+      "slice_read_controls": 132,
+      "slice_outside_endpoints_excluded": true,
+      "controls": [
+        {
+          "operation": "read",
+          "isolated_opcode": 126,
+          "ROM_byte_offset": 27,
+          "watched_addresses": 132
+        },
+        {
+          "operation": "write",
+          "isolated_opcode": 119,
+          "ROM_byte_offset": 754,
+          "watched_addresses": 132
+        }
+      ],
+      "separate_memory_from_boot_profile": true
+    },
     "buffer_addresses": [
       23969,
       24101

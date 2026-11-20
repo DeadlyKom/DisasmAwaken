@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "source_script_sha256": "c5f2ccbd7c01f038ca7ecbeee2b45c08b9097603073b1448fcd7f7b56bba2581",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_disk_offset": 569600,
+  "original_instructions_checked": 1325,
+  "direct_code_write_sites": [
+    {
+      "writer": 16416,
+      "operation": "LD(#4FB6),DE",
+      "target": 20406,
+      "width": 2,
+      "instruction": 20405,
+      "target_operation": "JP#0",
+      "touches_opcode": false
+    },
+    {
+      "writer": 17984,
+      "operation": "LD(#4669),SP",
+      "target": 18025,
+      "width": 2,
+      "instruction": 18024,
+      "target_operation": "LDSP,#0",
+      "touches_opcode": false
+    },
+    {
+      "writer": 18205,
+      "operation": "LD(#4740),A",
+      "target": 18240,
+      "width": 1,
+      "instruction": 18239,
+      "target_operation": "CP#0",
+      "touches_opcode": false
+    },
+    {
+      "writer": 18740,
+      "operation": "LD(#4A44),HL",
+      "target": 19012,
+      "width": 2,
+      "instruction": 19011,
+      "target_operation": "LDBC,#0",
+      "touches_opcode": false
+    }
+  ],
+  "direct_memory_address_operands_modified_by_these_sites": false,
+  "indexed_displacements_modified_by_these_sites": false,
+  "opcode_bytes_modified_by_these_sites": false,
+  "SP_BC_and_dispatch_changes_can_affect_indirect_addresses": true,
+  "indirect_block_stack_ROM_or_external_code_writers_exhausted": false,
+  "arbitrary_patch_values_or_reentry_proved_safe": false,
+  "global_scene_unknown_fields_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

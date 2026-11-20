@@ -1,0 +1,3876 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "LANG_sectors_sha256": "92f1f656d150b82844697329625d4fea9607f9a62181e8558091f6594e4a27b1",
+  "profiles": [
+    {
+      "initial_cargo": 0,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 10,
+          "credits": 0
+        },
+        {
+          "cargo": 0,
+          "stock": 10,
+          "credits": 0
+        }
+      ]
+    },
+    {
+      "initial_cargo": 1,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 11,
+          "credits": 5
+        },
+        {
+          "cargo": 0,
+          "stock": 11,
+          "credits": 5
+        }
+      ]
+    },
+    {
+      "initial_cargo": 2,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 12,
+          "credits": 10
+        },
+        {
+          "cargo": 0,
+          "stock": 12,
+          "credits": 10
+        }
+      ]
+    },
+    {
+      "initial_cargo": 3,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 13,
+          "credits": 15
+        },
+        {
+          "cargo": 0,
+          "stock": 13,
+          "credits": 15
+        }
+      ]
+    },
+    {
+      "initial_cargo": 4,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 14,
+          "credits": 20
+        },
+        {
+          "cargo": 0,
+          "stock": 14,
+          "credits": 20
+        }
+      ]
+    },
+    {
+      "initial_cargo": 5,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 15,
+          "credits": 25
+        },
+        {
+          "cargo": 0,
+          "stock": 15,
+          "credits": 25
+        }
+      ]
+    },
+    {
+      "initial_cargo": 6,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 16,
+          "credits": 30
+        },
+        {
+          "cargo": 0,
+          "stock": 16,
+          "credits": 30
+        }
+      ]
+    },
+    {
+      "initial_cargo": 7,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 17,
+          "credits": 35
+        },
+        {
+          "cargo": 0,
+          "stock": 17,
+          "credits": 35
+        }
+      ]
+    },
+    {
+      "initial_cargo": 8,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 18,
+          "credits": 40
+        },
+        {
+          "cargo": 0,
+          "stock": 18,
+          "credits": 40
+        }
+      ]
+    },
+    {
+      "initial_cargo": 9,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 19,
+          "credits": 45
+        },
+        {
+          "cargo": 0,
+          "stock": 19,
+          "credits": 45
+        }
+      ]
+    },
+    {
+      "initial_cargo": 10,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 20,
+          "credits": 50
+        },
+        {
+          "cargo": 0,
+          "stock": 20,
+          "credits": 50
+        }
+      ]
+    },
+    {
+      "initial_cargo": 11,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 21,
+          "credits": 55
+        },
+        {
+          "cargo": 0,
+          "stock": 21,
+          "credits": 55
+        }
+      ]
+    },
+    {
+      "initial_cargo": 12,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 22,
+          "credits": 60
+        },
+        {
+          "cargo": 0,
+          "stock": 22,
+          "credits": 60
+        }
+      ]
+    },
+    {
+      "initial_cargo": 13,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 23,
+          "credits": 65
+        },
+        {
+          "cargo": 0,
+          "stock": 23,
+          "credits": 65
+        }
+      ]
+    },
+    {
+      "initial_cargo": 14,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 24,
+          "credits": 70
+        },
+        {
+          "cargo": 0,
+          "stock": 24,
+          "credits": 70
+        }
+      ]
+    },
+    {
+      "initial_cargo": 15,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 25,
+          "credits": 75
+        },
+        {
+          "cargo": 0,
+          "stock": 25,
+          "credits": 75
+        }
+      ]
+    },
+    {
+      "initial_cargo": 16,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 26,
+          "credits": 80
+        },
+        {
+          "cargo": 0,
+          "stock": 26,
+          "credits": 80
+        }
+      ]
+    },
+    {
+      "initial_cargo": 17,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 27,
+          "credits": 85
+        },
+        {
+          "cargo": 0,
+          "stock": 27,
+          "credits": 85
+        }
+      ]
+    },
+    {
+      "initial_cargo": 18,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 28,
+          "credits": 90
+        },
+        {
+          "cargo": 0,
+          "stock": 28,
+          "credits": 90
+        }
+      ]
+    },
+    {
+      "initial_cargo": 19,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 29,
+          "credits": 95
+        },
+        {
+          "cargo": 0,
+          "stock": 29,
+          "credits": 95
+        }
+      ]
+    },
+    {
+      "initial_cargo": 20,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 30,
+          "credits": 100
+        },
+        {
+          "cargo": 0,
+          "stock": 30,
+          "credits": 100
+        }
+      ]
+    },
+    {
+      "initial_cargo": 21,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 31,
+          "credits": 105
+        },
+        {
+          "cargo": 0,
+          "stock": 31,
+          "credits": 105
+        }
+      ]
+    },
+    {
+      "initial_cargo": 22,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 32,
+          "credits": 110
+        },
+        {
+          "cargo": 0,
+          "stock": 32,
+          "credits": 110
+        }
+      ]
+    },
+    {
+      "initial_cargo": 23,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 33,
+          "credits": 115
+        },
+        {
+          "cargo": 0,
+          "stock": 33,
+          "credits": 115
+        }
+      ]
+    },
+    {
+      "initial_cargo": 24,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 34,
+          "credits": 120
+        },
+        {
+          "cargo": 0,
+          "stock": 34,
+          "credits": 120
+        }
+      ]
+    },
+    {
+      "initial_cargo": 25,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 35,
+          "credits": 125
+        },
+        {
+          "cargo": 0,
+          "stock": 35,
+          "credits": 125
+        }
+      ]
+    },
+    {
+      "initial_cargo": 26,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 36,
+          "credits": 130
+        },
+        {
+          "cargo": 0,
+          "stock": 36,
+          "credits": 130
+        }
+      ]
+    },
+    {
+      "initial_cargo": 27,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 37,
+          "credits": 135
+        },
+        {
+          "cargo": 0,
+          "stock": 37,
+          "credits": 135
+        }
+      ]
+    },
+    {
+      "initial_cargo": 28,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 38,
+          "credits": 140
+        },
+        {
+          "cargo": 0,
+          "stock": 38,
+          "credits": 140
+        }
+      ]
+    },
+    {
+      "initial_cargo": 29,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 39,
+          "credits": 145
+        },
+        {
+          "cargo": 0,
+          "stock": 39,
+          "credits": 145
+        }
+      ]
+    },
+    {
+      "initial_cargo": 30,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 40,
+          "credits": 150
+        },
+        {
+          "cargo": 0,
+          "stock": 40,
+          "credits": 150
+        }
+      ]
+    },
+    {
+      "initial_cargo": 31,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 41,
+          "credits": 155
+        },
+        {
+          "cargo": 0,
+          "stock": 41,
+          "credits": 155
+        }
+      ]
+    },
+    {
+      "initial_cargo": 32,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 42,
+          "credits": 160
+        },
+        {
+          "cargo": 0,
+          "stock": 42,
+          "credits": 160
+        }
+      ]
+    },
+    {
+      "initial_cargo": 33,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 43,
+          "credits": 165
+        },
+        {
+          "cargo": 0,
+          "stock": 43,
+          "credits": 165
+        }
+      ]
+    },
+    {
+      "initial_cargo": 34,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 44,
+          "credits": 170
+        },
+        {
+          "cargo": 0,
+          "stock": 44,
+          "credits": 170
+        }
+      ]
+    },
+    {
+      "initial_cargo": 35,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 45,
+          "credits": 175
+        },
+        {
+          "cargo": 0,
+          "stock": 45,
+          "credits": 175
+        }
+      ]
+    },
+    {
+      "initial_cargo": 36,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 46,
+          "credits": 180
+        },
+        {
+          "cargo": 0,
+          "stock": 46,
+          "credits": 180
+        }
+      ]
+    },
+    {
+      "initial_cargo": 37,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 47,
+          "credits": 185
+        },
+        {
+          "cargo": 0,
+          "stock": 47,
+          "credits": 185
+        }
+      ]
+    },
+    {
+      "initial_cargo": 38,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 48,
+          "credits": 190
+        },
+        {
+          "cargo": 0,
+          "stock": 48,
+          "credits": 190
+        }
+      ]
+    },
+    {
+      "initial_cargo": 39,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 49,
+          "credits": 195
+        },
+        {
+          "cargo": 0,
+          "stock": 49,
+          "credits": 195
+        }
+      ]
+    },
+    {
+      "initial_cargo": 40,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 50,
+          "credits": 200
+        },
+        {
+          "cargo": 0,
+          "stock": 50,
+          "credits": 200
+        }
+      ]
+    },
+    {
+      "initial_cargo": 41,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 51,
+          "credits": 205
+        },
+        {
+          "cargo": 0,
+          "stock": 51,
+          "credits": 205
+        }
+      ]
+    },
+    {
+      "initial_cargo": 42,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 52,
+          "credits": 210
+        },
+        {
+          "cargo": 0,
+          "stock": 52,
+          "credits": 210
+        }
+      ]
+    },
+    {
+      "initial_cargo": 43,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 53,
+          "credits": 215
+        },
+        {
+          "cargo": 0,
+          "stock": 53,
+          "credits": 215
+        }
+      ]
+    },
+    {
+      "initial_cargo": 44,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 54,
+          "credits": 220
+        },
+        {
+          "cargo": 0,
+          "stock": 54,
+          "credits": 220
+        }
+      ]
+    },
+    {
+      "initial_cargo": 45,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 55,
+          "credits": 225
+        },
+        {
+          "cargo": 0,
+          "stock": 55,
+          "credits": 225
+        }
+      ]
+    },
+    {
+      "initial_cargo": 46,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 56,
+          "credits": 230
+        },
+        {
+          "cargo": 0,
+          "stock": 56,
+          "credits": 230
+        }
+      ]
+    },
+    {
+      "initial_cargo": 47,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 57,
+          "credits": 235
+        },
+        {
+          "cargo": 0,
+          "stock": 57,
+          "credits": 235
+        }
+      ]
+    },
+    {
+      "initial_cargo": 48,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 58,
+          "credits": 240
+        },
+        {
+          "cargo": 0,
+          "stock": 58,
+          "credits": 240
+        }
+      ]
+    },
+    {
+      "initial_cargo": 49,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 59,
+          "credits": 245
+        },
+        {
+          "cargo": 0,
+          "stock": 59,
+          "credits": 245
+        }
+      ]
+    },
+    {
+      "initial_cargo": 50,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 60,
+          "credits": 250
+        },
+        {
+          "cargo": 0,
+          "stock": 60,
+          "credits": 250
+        }
+      ]
+    },
+    {
+      "initial_cargo": 51,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 61,
+          "credits": 255
+        },
+        {
+          "cargo": 0,
+          "stock": 61,
+          "credits": 255
+        }
+      ]
+    },
+    {
+      "initial_cargo": 52,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 62,
+          "credits": 260
+        },
+        {
+          "cargo": 0,
+          "stock": 62,
+          "credits": 260
+        }
+      ]
+    },
+    {
+      "initial_cargo": 53,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 63,
+          "credits": 265
+        },
+        {
+          "cargo": 0,
+          "stock": 63,
+          "credits": 265
+        }
+      ]
+    },
+    {
+      "initial_cargo": 54,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 64,
+          "credits": 270
+        },
+        {
+          "cargo": 0,
+          "stock": 64,
+          "credits": 270
+        }
+      ]
+    },
+    {
+      "initial_cargo": 55,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 65,
+          "credits": 275
+        },
+        {
+          "cargo": 0,
+          "stock": 65,
+          "credits": 275
+        }
+      ]
+    },
+    {
+      "initial_cargo": 56,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 66,
+          "credits": 280
+        },
+        {
+          "cargo": 0,
+          "stock": 66,
+          "credits": 280
+        }
+      ]
+    },
+    {
+      "initial_cargo": 57,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 67,
+          "credits": 285
+        },
+        {
+          "cargo": 0,
+          "stock": 67,
+          "credits": 285
+        }
+      ]
+    },
+    {
+      "initial_cargo": 58,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 68,
+          "credits": 290
+        },
+        {
+          "cargo": 0,
+          "stock": 68,
+          "credits": 290
+        }
+      ]
+    },
+    {
+      "initial_cargo": 59,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 69,
+          "credits": 295
+        },
+        {
+          "cargo": 0,
+          "stock": 69,
+          "credits": 295
+        }
+      ]
+    },
+    {
+      "initial_cargo": 60,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 70,
+          "credits": 300
+        },
+        {
+          "cargo": 0,
+          "stock": 70,
+          "credits": 300
+        }
+      ]
+    },
+    {
+      "initial_cargo": 61,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 71,
+          "credits": 305
+        },
+        {
+          "cargo": 0,
+          "stock": 71,
+          "credits": 305
+        }
+      ]
+    },
+    {
+      "initial_cargo": 62,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 72,
+          "credits": 310
+        },
+        {
+          "cargo": 0,
+          "stock": 72,
+          "credits": 310
+        }
+      ]
+    },
+    {
+      "initial_cargo": 63,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 73,
+          "credits": 315
+        },
+        {
+          "cargo": 0,
+          "stock": 73,
+          "credits": 315
+        }
+      ]
+    },
+    {
+      "initial_cargo": 64,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 74,
+          "credits": 320
+        },
+        {
+          "cargo": 0,
+          "stock": 74,
+          "credits": 320
+        }
+      ]
+    },
+    {
+      "initial_cargo": 65,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 75,
+          "credits": 325
+        },
+        {
+          "cargo": 0,
+          "stock": 75,
+          "credits": 325
+        }
+      ]
+    },
+    {
+      "initial_cargo": 66,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 76,
+          "credits": 330
+        },
+        {
+          "cargo": 0,
+          "stock": 76,
+          "credits": 330
+        }
+      ]
+    },
+    {
+      "initial_cargo": 67,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 77,
+          "credits": 335
+        },
+        {
+          "cargo": 0,
+          "stock": 77,
+          "credits": 335
+        }
+      ]
+    },
+    {
+      "initial_cargo": 68,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 78,
+          "credits": 340
+        },
+        {
+          "cargo": 0,
+          "stock": 78,
+          "credits": 340
+        }
+      ]
+    },
+    {
+      "initial_cargo": 69,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 79,
+          "credits": 345
+        },
+        {
+          "cargo": 0,
+          "stock": 79,
+          "credits": 345
+        }
+      ]
+    },
+    {
+      "initial_cargo": 70,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 80,
+          "credits": 350
+        },
+        {
+          "cargo": 0,
+          "stock": 80,
+          "credits": 350
+        }
+      ]
+    },
+    {
+      "initial_cargo": 71,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 81,
+          "credits": 355
+        },
+        {
+          "cargo": 0,
+          "stock": 81,
+          "credits": 355
+        }
+      ]
+    },
+    {
+      "initial_cargo": 72,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 82,
+          "credits": 360
+        },
+        {
+          "cargo": 0,
+          "stock": 82,
+          "credits": 360
+        }
+      ]
+    },
+    {
+      "initial_cargo": 73,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 83,
+          "credits": 365
+        },
+        {
+          "cargo": 0,
+          "stock": 83,
+          "credits": 365
+        }
+      ]
+    },
+    {
+      "initial_cargo": 74,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 84,
+          "credits": 370
+        },
+        {
+          "cargo": 0,
+          "stock": 84,
+          "credits": 370
+        }
+      ]
+    },
+    {
+      "initial_cargo": 75,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 85,
+          "credits": 375
+        },
+        {
+          "cargo": 0,
+          "stock": 85,
+          "credits": 375
+        }
+      ]
+    },
+    {
+      "initial_cargo": 76,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 86,
+          "credits": 380
+        },
+        {
+          "cargo": 0,
+          "stock": 86,
+          "credits": 380
+        }
+      ]
+    },
+    {
+      "initial_cargo": 77,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 87,
+          "credits": 385
+        },
+        {
+          "cargo": 0,
+          "stock": 87,
+          "credits": 385
+        }
+      ]
+    },
+    {
+      "initial_cargo": 78,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 88,
+          "credits": 390
+        },
+        {
+          "cargo": 0,
+          "stock": 88,
+          "credits": 390
+        }
+      ]
+    },
+    {
+      "initial_cargo": 79,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 89,
+          "credits": 395
+        },
+        {
+          "cargo": 0,
+          "stock": 89,
+          "credits": 395
+        }
+      ]
+    },
+    {
+      "initial_cargo": 80,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 90,
+          "credits": 400
+        },
+        {
+          "cargo": 0,
+          "stock": 90,
+          "credits": 400
+        }
+      ]
+    },
+    {
+      "initial_cargo": 81,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 91,
+          "credits": 405
+        },
+        {
+          "cargo": 0,
+          "stock": 91,
+          "credits": 405
+        }
+      ]
+    },
+    {
+      "initial_cargo": 82,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 92,
+          "credits": 410
+        },
+        {
+          "cargo": 0,
+          "stock": 92,
+          "credits": 410
+        }
+      ]
+    },
+    {
+      "initial_cargo": 83,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 93,
+          "credits": 415
+        },
+        {
+          "cargo": 0,
+          "stock": 93,
+          "credits": 415
+        }
+      ]
+    },
+    {
+      "initial_cargo": 84,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 94,
+          "credits": 420
+        },
+        {
+          "cargo": 0,
+          "stock": 94,
+          "credits": 420
+        }
+      ]
+    },
+    {
+      "initial_cargo": 85,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 95,
+          "credits": 425
+        },
+        {
+          "cargo": 0,
+          "stock": 95,
+          "credits": 425
+        }
+      ]
+    },
+    {
+      "initial_cargo": 86,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 96,
+          "credits": 430
+        },
+        {
+          "cargo": 0,
+          "stock": 96,
+          "credits": 430
+        }
+      ]
+    },
+    {
+      "initial_cargo": 87,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 97,
+          "credits": 435
+        },
+        {
+          "cargo": 0,
+          "stock": 97,
+          "credits": 435
+        }
+      ]
+    },
+    {
+      "initial_cargo": 88,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 98,
+          "credits": 440
+        },
+        {
+          "cargo": 0,
+          "stock": 98,
+          "credits": 440
+        }
+      ]
+    },
+    {
+      "initial_cargo": 89,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 99,
+          "credits": 445
+        },
+        {
+          "cargo": 0,
+          "stock": 99,
+          "credits": 445
+        }
+      ]
+    },
+    {
+      "initial_cargo": 90,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 100,
+          "credits": 450
+        },
+        {
+          "cargo": 0,
+          "stock": 100,
+          "credits": 450
+        }
+      ]
+    },
+    {
+      "initial_cargo": 91,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 101,
+          "credits": 455
+        },
+        {
+          "cargo": 0,
+          "stock": 101,
+          "credits": 455
+        }
+      ]
+    },
+    {
+      "initial_cargo": 92,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 102,
+          "credits": 460
+        },
+        {
+          "cargo": 0,
+          "stock": 102,
+          "credits": 460
+        }
+      ]
+    },
+    {
+      "initial_cargo": 93,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 103,
+          "credits": 465
+        },
+        {
+          "cargo": 0,
+          "stock": 103,
+          "credits": 465
+        }
+      ]
+    },
+    {
+      "initial_cargo": 94,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 104,
+          "credits": 470
+        },
+        {
+          "cargo": 0,
+          "stock": 104,
+          "credits": 470
+        }
+      ]
+    },
+    {
+      "initial_cargo": 95,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 105,
+          "credits": 475
+        },
+        {
+          "cargo": 0,
+          "stock": 105,
+          "credits": 475
+        }
+      ]
+    },
+    {
+      "initial_cargo": 96,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 106,
+          "credits": 480
+        },
+        {
+          "cargo": 0,
+          "stock": 106,
+          "credits": 480
+        }
+      ]
+    },
+    {
+      "initial_cargo": 97,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 107,
+          "credits": 485
+        },
+        {
+          "cargo": 0,
+          "stock": 107,
+          "credits": 485
+        }
+      ]
+    },
+    {
+      "initial_cargo": 98,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 108,
+          "credits": 490
+        },
+        {
+          "cargo": 0,
+          "stock": 108,
+          "credits": 490
+        }
+      ]
+    },
+    {
+      "initial_cargo": 99,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 109,
+          "credits": 495
+        },
+        {
+          "cargo": 0,
+          "stock": 109,
+          "credits": 495
+        }
+      ]
+    },
+    {
+      "initial_cargo": 100,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 110,
+          "credits": 500
+        },
+        {
+          "cargo": 0,
+          "stock": 110,
+          "credits": 500
+        }
+      ]
+    },
+    {
+      "initial_cargo": 101,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 111,
+          "credits": 505
+        },
+        {
+          "cargo": 0,
+          "stock": 111,
+          "credits": 505
+        }
+      ]
+    },
+    {
+      "initial_cargo": 102,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 112,
+          "credits": 510
+        },
+        {
+          "cargo": 0,
+          "stock": 112,
+          "credits": 510
+        }
+      ]
+    },
+    {
+      "initial_cargo": 103,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 113,
+          "credits": 515
+        },
+        {
+          "cargo": 0,
+          "stock": 113,
+          "credits": 515
+        }
+      ]
+    },
+    {
+      "initial_cargo": 104,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 114,
+          "credits": 520
+        },
+        {
+          "cargo": 0,
+          "stock": 114,
+          "credits": 520
+        }
+      ]
+    },
+    {
+      "initial_cargo": 105,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 115,
+          "credits": 525
+        },
+        {
+          "cargo": 0,
+          "stock": 115,
+          "credits": 525
+        }
+      ]
+    },
+    {
+      "initial_cargo": 106,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 116,
+          "credits": 530
+        },
+        {
+          "cargo": 0,
+          "stock": 116,
+          "credits": 530
+        }
+      ]
+    },
+    {
+      "initial_cargo": 107,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 117,
+          "credits": 535
+        },
+        {
+          "cargo": 0,
+          "stock": 117,
+          "credits": 535
+        }
+      ]
+    },
+    {
+      "initial_cargo": 108,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 118,
+          "credits": 540
+        },
+        {
+          "cargo": 0,
+          "stock": 118,
+          "credits": 540
+        }
+      ]
+    },
+    {
+      "initial_cargo": 109,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 119,
+          "credits": 545
+        },
+        {
+          "cargo": 0,
+          "stock": 119,
+          "credits": 545
+        }
+      ]
+    },
+    {
+      "initial_cargo": 110,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 120,
+          "credits": 550
+        },
+        {
+          "cargo": 0,
+          "stock": 120,
+          "credits": 550
+        }
+      ]
+    },
+    {
+      "initial_cargo": 111,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 121,
+          "credits": 555
+        },
+        {
+          "cargo": 0,
+          "stock": 121,
+          "credits": 555
+        }
+      ]
+    },
+    {
+      "initial_cargo": 112,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 122,
+          "credits": 560
+        },
+        {
+          "cargo": 0,
+          "stock": 122,
+          "credits": 560
+        }
+      ]
+    },
+    {
+      "initial_cargo": 113,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 123,
+          "credits": 565
+        },
+        {
+          "cargo": 0,
+          "stock": 123,
+          "credits": 565
+        }
+      ]
+    },
+    {
+      "initial_cargo": 114,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 124,
+          "credits": 570
+        },
+        {
+          "cargo": 0,
+          "stock": 124,
+          "credits": 570
+        }
+      ]
+    },
+    {
+      "initial_cargo": 115,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 125,
+          "credits": 575
+        },
+        {
+          "cargo": 0,
+          "stock": 125,
+          "credits": 575
+        }
+      ]
+    },
+    {
+      "initial_cargo": 116,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 126,
+          "credits": 580
+        },
+        {
+          "cargo": 0,
+          "stock": 126,
+          "credits": 580
+        }
+      ]
+    },
+    {
+      "initial_cargo": 117,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 127,
+          "credits": 585
+        },
+        {
+          "cargo": 0,
+          "stock": 127,
+          "credits": 585
+        }
+      ]
+    },
+    {
+      "initial_cargo": 118,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 0,
+          "credits": 590
+        },
+        {
+          "cargo": 0,
+          "stock": 0,
+          "credits": 590
+        }
+      ]
+    },
+    {
+      "initial_cargo": 119,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 1,
+          "credits": 595
+        },
+        {
+          "cargo": 0,
+          "stock": 1,
+          "credits": 595
+        }
+      ]
+    },
+    {
+      "initial_cargo": 120,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 2,
+          "credits": 600
+        },
+        {
+          "cargo": 0,
+          "stock": 2,
+          "credits": 600
+        }
+      ]
+    },
+    {
+      "initial_cargo": 121,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 3,
+          "credits": 605
+        },
+        {
+          "cargo": 0,
+          "stock": 3,
+          "credits": 605
+        }
+      ]
+    },
+    {
+      "initial_cargo": 122,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 4,
+          "credits": 610
+        },
+        {
+          "cargo": 0,
+          "stock": 4,
+          "credits": 610
+        }
+      ]
+    },
+    {
+      "initial_cargo": 123,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 5,
+          "credits": 615
+        },
+        {
+          "cargo": 0,
+          "stock": 5,
+          "credits": 615
+        }
+      ]
+    },
+    {
+      "initial_cargo": 124,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 6,
+          "credits": 620
+        },
+        {
+          "cargo": 0,
+          "stock": 6,
+          "credits": 620
+        }
+      ]
+    },
+    {
+      "initial_cargo": 125,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 7,
+          "credits": 625
+        },
+        {
+          "cargo": 0,
+          "stock": 7,
+          "credits": 625
+        }
+      ]
+    },
+    {
+      "initial_cargo": 126,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 8,
+          "credits": 630
+        },
+        {
+          "cargo": 0,
+          "stock": 8,
+          "credits": 630
+        }
+      ]
+    },
+    {
+      "initial_cargo": 127,
+      "turns": [
+        {
+          "cargo": 0,
+          "stock": 9,
+          "credits": 635
+        },
+        {
+          "cargo": 0,
+          "stock": 9,
+          "credits": 635
+        }
+      ]
+    },
+    {
+      "initial_cargo": 128,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 10,
+          "credits": 640
+        },
+        {
+          "cargo": 128,
+          "stock": 10,
+          "credits": 1280
+        }
+      ]
+    },
+    {
+      "initial_cargo": 129,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 11,
+          "credits": 645
+        },
+        {
+          "cargo": 128,
+          "stock": 11,
+          "credits": 1285
+        }
+      ]
+    },
+    {
+      "initial_cargo": 130,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 12,
+          "credits": 650
+        },
+        {
+          "cargo": 128,
+          "stock": 12,
+          "credits": 1290
+        }
+      ]
+    },
+    {
+      "initial_cargo": 131,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 13,
+          "credits": 655
+        },
+        {
+          "cargo": 128,
+          "stock": 13,
+          "credits": 1295
+        }
+      ]
+    },
+    {
+      "initial_cargo": 132,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 14,
+          "credits": 660
+        },
+        {
+          "cargo": 128,
+          "stock": 14,
+          "credits": 1300
+        }
+      ]
+    },
+    {
+      "initial_cargo": 133,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 15,
+          "credits": 665
+        },
+        {
+          "cargo": 128,
+          "stock": 15,
+          "credits": 1305
+        }
+      ]
+    },
+    {
+      "initial_cargo": 134,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 16,
+          "credits": 670
+        },
+        {
+          "cargo": 128,
+          "stock": 16,
+          "credits": 1310
+        }
+      ]
+    },
+    {
+      "initial_cargo": 135,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 17,
+          "credits": 675
+        },
+        {
+          "cargo": 128,
+          "stock": 17,
+          "credits": 1315
+        }
+      ]
+    },
+    {
+      "initial_cargo": 136,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 18,
+          "credits": 680
+        },
+        {
+          "cargo": 128,
+          "stock": 18,
+          "credits": 1320
+        }
+      ]
+    },
+    {
+      "initial_cargo": 137,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 19,
+          "credits": 685
+        },
+        {
+          "cargo": 128,
+          "stock": 19,
+          "credits": 1325
+        }
+      ]
+    },
+    {
+      "initial_cargo": 138,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 20,
+          "credits": 690
+        },
+        {
+          "cargo": 128,
+          "stock": 20,
+          "credits": 1330
+        }
+      ]
+    },
+    {
+      "initial_cargo": 139,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 21,
+          "credits": 695
+        },
+        {
+          "cargo": 128,
+          "stock": 21,
+          "credits": 1335
+        }
+      ]
+    },
+    {
+      "initial_cargo": 140,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 22,
+          "credits": 700
+        },
+        {
+          "cargo": 128,
+          "stock": 22,
+          "credits": 1340
+        }
+      ]
+    },
+    {
+      "initial_cargo": 141,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 23,
+          "credits": 705
+        },
+        {
+          "cargo": 128,
+          "stock": 23,
+          "credits": 1345
+        }
+      ]
+    },
+    {
+      "initial_cargo": 142,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 24,
+          "credits": 710
+        },
+        {
+          "cargo": 128,
+          "stock": 24,
+          "credits": 1350
+        }
+      ]
+    },
+    {
+      "initial_cargo": 143,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 25,
+          "credits": 715
+        },
+        {
+          "cargo": 128,
+          "stock": 25,
+          "credits": 1355
+        }
+      ]
+    },
+    {
+      "initial_cargo": 144,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 26,
+          "credits": 720
+        },
+        {
+          "cargo": 128,
+          "stock": 26,
+          "credits": 1360
+        }
+      ]
+    },
+    {
+      "initial_cargo": 145,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 27,
+          "credits": 725
+        },
+        {
+          "cargo": 128,
+          "stock": 27,
+          "credits": 1365
+        }
+      ]
+    },
+    {
+      "initial_cargo": 146,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 28,
+          "credits": 730
+        },
+        {
+          "cargo": 128,
+          "stock": 28,
+          "credits": 1370
+        }
+      ]
+    },
+    {
+      "initial_cargo": 147,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 29,
+          "credits": 735
+        },
+        {
+          "cargo": 128,
+          "stock": 29,
+          "credits": 1375
+        }
+      ]
+    },
+    {
+      "initial_cargo": 148,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 30,
+          "credits": 740
+        },
+        {
+          "cargo": 128,
+          "stock": 30,
+          "credits": 1380
+        }
+      ]
+    },
+    {
+      "initial_cargo": 149,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 31,
+          "credits": 745
+        },
+        {
+          "cargo": 128,
+          "stock": 31,
+          "credits": 1385
+        }
+      ]
+    },
+    {
+      "initial_cargo": 150,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 32,
+          "credits": 750
+        },
+        {
+          "cargo": 128,
+          "stock": 32,
+          "credits": 1390
+        }
+      ]
+    },
+    {
+      "initial_cargo": 151,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 33,
+          "credits": 755
+        },
+        {
+          "cargo": 128,
+          "stock": 33,
+          "credits": 1395
+        }
+      ]
+    },
+    {
+      "initial_cargo": 152,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 34,
+          "credits": 760
+        },
+        {
+          "cargo": 128,
+          "stock": 34,
+          "credits": 1400
+        }
+      ]
+    },
+    {
+      "initial_cargo": 153,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 35,
+          "credits": 765
+        },
+        {
+          "cargo": 128,
+          "stock": 35,
+          "credits": 1405
+        }
+      ]
+    },
+    {
+      "initial_cargo": 154,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 36,
+          "credits": 770
+        },
+        {
+          "cargo": 128,
+          "stock": 36,
+          "credits": 1410
+        }
+      ]
+    },
+    {
+      "initial_cargo": 155,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 37,
+          "credits": 775
+        },
+        {
+          "cargo": 128,
+          "stock": 37,
+          "credits": 1415
+        }
+      ]
+    },
+    {
+      "initial_cargo": 156,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 38,
+          "credits": 780
+        },
+        {
+          "cargo": 128,
+          "stock": 38,
+          "credits": 1420
+        }
+      ]
+    },
+    {
+      "initial_cargo": 157,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 39,
+          "credits": 785
+        },
+        {
+          "cargo": 128,
+          "stock": 39,
+          "credits": 1425
+        }
+      ]
+    },
+    {
+      "initial_cargo": 158,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 40,
+          "credits": 790
+        },
+        {
+          "cargo": 128,
+          "stock": 40,
+          "credits": 1430
+        }
+      ]
+    },
+    {
+      "initial_cargo": 159,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 41,
+          "credits": 795
+        },
+        {
+          "cargo": 128,
+          "stock": 41,
+          "credits": 1435
+        }
+      ]
+    },
+    {
+      "initial_cargo": 160,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 42,
+          "credits": 800
+        },
+        {
+          "cargo": 128,
+          "stock": 42,
+          "credits": 1440
+        }
+      ]
+    },
+    {
+      "initial_cargo": 161,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 43,
+          "credits": 805
+        },
+        {
+          "cargo": 128,
+          "stock": 43,
+          "credits": 1445
+        }
+      ]
+    },
+    {
+      "initial_cargo": 162,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 44,
+          "credits": 810
+        },
+        {
+          "cargo": 128,
+          "stock": 44,
+          "credits": 1450
+        }
+      ]
+    },
+    {
+      "initial_cargo": 163,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 45,
+          "credits": 815
+        },
+        {
+          "cargo": 128,
+          "stock": 45,
+          "credits": 1455
+        }
+      ]
+    },
+    {
+      "initial_cargo": 164,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 46,
+          "credits": 820
+        },
+        {
+          "cargo": 128,
+          "stock": 46,
+          "credits": 1460
+        }
+      ]
+    },
+    {
+      "initial_cargo": 165,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 47,
+          "credits": 825
+        },
+        {
+          "cargo": 128,
+          "stock": 47,
+          "credits": 1465
+        }
+      ]
+    },
+    {
+      "initial_cargo": 166,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 48,
+          "credits": 830
+        },
+        {
+          "cargo": 128,
+          "stock": 48,
+          "credits": 1470
+        }
+      ]
+    },
+    {
+      "initial_cargo": 167,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 49,
+          "credits": 835
+        },
+        {
+          "cargo": 128,
+          "stock": 49,
+          "credits": 1475
+        }
+      ]
+    },
+    {
+      "initial_cargo": 168,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 50,
+          "credits": 840
+        },
+        {
+          "cargo": 128,
+          "stock": 50,
+          "credits": 1480
+        }
+      ]
+    },
+    {
+      "initial_cargo": 169,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 51,
+          "credits": 845
+        },
+        {
+          "cargo": 128,
+          "stock": 51,
+          "credits": 1485
+        }
+      ]
+    },
+    {
+      "initial_cargo": 170,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 52,
+          "credits": 850
+        },
+        {
+          "cargo": 128,
+          "stock": 52,
+          "credits": 1490
+        }
+      ]
+    },
+    {
+      "initial_cargo": 171,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 53,
+          "credits": 855
+        },
+        {
+          "cargo": 128,
+          "stock": 53,
+          "credits": 1495
+        }
+      ]
+    },
+    {
+      "initial_cargo": 172,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 54,
+          "credits": 860
+        },
+        {
+          "cargo": 128,
+          "stock": 54,
+          "credits": 1500
+        }
+      ]
+    },
+    {
+      "initial_cargo": 173,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 55,
+          "credits": 865
+        },
+        {
+          "cargo": 128,
+          "stock": 55,
+          "credits": 1505
+        }
+      ]
+    },
+    {
+      "initial_cargo": 174,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 56,
+          "credits": 870
+        },
+        {
+          "cargo": 128,
+          "stock": 56,
+          "credits": 1510
+        }
+      ]
+    },
+    {
+      "initial_cargo": 175,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 57,
+          "credits": 875
+        },
+        {
+          "cargo": 128,
+          "stock": 57,
+          "credits": 1515
+        }
+      ]
+    },
+    {
+      "initial_cargo": 176,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 58,
+          "credits": 880
+        },
+        {
+          "cargo": 128,
+          "stock": 58,
+          "credits": 1520
+        }
+      ]
+    },
+    {
+      "initial_cargo": 177,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 59,
+          "credits": 885
+        },
+        {
+          "cargo": 128,
+          "stock": 59,
+          "credits": 1525
+        }
+      ]
+    },
+    {
+      "initial_cargo": 178,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 60,
+          "credits": 890
+        },
+        {
+          "cargo": 128,
+          "stock": 60,
+          "credits": 1530
+        }
+      ]
+    },
+    {
+      "initial_cargo": 179,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 61,
+          "credits": 895
+        },
+        {
+          "cargo": 128,
+          "stock": 61,
+          "credits": 1535
+        }
+      ]
+    },
+    {
+      "initial_cargo": 180,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 62,
+          "credits": 900
+        },
+        {
+          "cargo": 128,
+          "stock": 62,
+          "credits": 1540
+        }
+      ]
+    },
+    {
+      "initial_cargo": 181,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 63,
+          "credits": 905
+        },
+        {
+          "cargo": 128,
+          "stock": 63,
+          "credits": 1545
+        }
+      ]
+    },
+    {
+      "initial_cargo": 182,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 64,
+          "credits": 910
+        },
+        {
+          "cargo": 128,
+          "stock": 64,
+          "credits": 1550
+        }
+      ]
+    },
+    {
+      "initial_cargo": 183,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 65,
+          "credits": 915
+        },
+        {
+          "cargo": 128,
+          "stock": 65,
+          "credits": 1555
+        }
+      ]
+    },
+    {
+      "initial_cargo": 184,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 66,
+          "credits": 920
+        },
+        {
+          "cargo": 128,
+          "stock": 66,
+          "credits": 1560
+        }
+      ]
+    },
+    {
+      "initial_cargo": 185,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 67,
+          "credits": 925
+        },
+        {
+          "cargo": 128,
+          "stock": 67,
+          "credits": 1565
+        }
+      ]
+    },
+    {
+      "initial_cargo": 186,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 68,
+          "credits": 930
+        },
+        {
+          "cargo": 128,
+          "stock": 68,
+          "credits": 1570
+        }
+      ]
+    },
+    {
+      "initial_cargo": 187,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 69,
+          "credits": 935
+        },
+        {
+          "cargo": 128,
+          "stock": 69,
+          "credits": 1575
+        }
+      ]
+    },
+    {
+      "initial_cargo": 188,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 70,
+          "credits": 940
+        },
+        {
+          "cargo": 128,
+          "stock": 70,
+          "credits": 1580
+        }
+      ]
+    },
+    {
+      "initial_cargo": 189,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 71,
+          "credits": 945
+        },
+        {
+          "cargo": 128,
+          "stock": 71,
+          "credits": 1585
+        }
+      ]
+    },
+    {
+      "initial_cargo": 190,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 72,
+          "credits": 950
+        },
+        {
+          "cargo": 128,
+          "stock": 72,
+          "credits": 1590
+        }
+      ]
+    },
+    {
+      "initial_cargo": 191,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 73,
+          "credits": 955
+        },
+        {
+          "cargo": 128,
+          "stock": 73,
+          "credits": 1595
+        }
+      ]
+    },
+    {
+      "initial_cargo": 192,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 74,
+          "credits": 960
+        },
+        {
+          "cargo": 128,
+          "stock": 74,
+          "credits": 1600
+        }
+      ]
+    },
+    {
+      "initial_cargo": 193,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 75,
+          "credits": 965
+        },
+        {
+          "cargo": 128,
+          "stock": 75,
+          "credits": 1605
+        }
+      ]
+    },
+    {
+      "initial_cargo": 194,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 76,
+          "credits": 970
+        },
+        {
+          "cargo": 128,
+          "stock": 76,
+          "credits": 1610
+        }
+      ]
+    },
+    {
+      "initial_cargo": 195,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 77,
+          "credits": 975
+        },
+        {
+          "cargo": 128,
+          "stock": 77,
+          "credits": 1615
+        }
+      ]
+    },
+    {
+      "initial_cargo": 196,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 78,
+          "credits": 980
+        },
+        {
+          "cargo": 128,
+          "stock": 78,
+          "credits": 1620
+        }
+      ]
+    },
+    {
+      "initial_cargo": 197,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 79,
+          "credits": 985
+        },
+        {
+          "cargo": 128,
+          "stock": 79,
+          "credits": 1625
+        }
+      ]
+    },
+    {
+      "initial_cargo": 198,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 80,
+          "credits": 990
+        },
+        {
+          "cargo": 128,
+          "stock": 80,
+          "credits": 1630
+        }
+      ]
+    },
+    {
+      "initial_cargo": 199,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 81,
+          "credits": 995
+        },
+        {
+          "cargo": 128,
+          "stock": 81,
+          "credits": 1635
+        }
+      ]
+    },
+    {
+      "initial_cargo": 200,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 82,
+          "credits": 1000
+        },
+        {
+          "cargo": 128,
+          "stock": 82,
+          "credits": 1640
+        }
+      ]
+    },
+    {
+      "initial_cargo": 201,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 83,
+          "credits": 1005
+        },
+        {
+          "cargo": 128,
+          "stock": 83,
+          "credits": 1645
+        }
+      ]
+    },
+    {
+      "initial_cargo": 202,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 84,
+          "credits": 1010
+        },
+        {
+          "cargo": 128,
+          "stock": 84,
+          "credits": 1650
+        }
+      ]
+    },
+    {
+      "initial_cargo": 203,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 85,
+          "credits": 1015
+        },
+        {
+          "cargo": 128,
+          "stock": 85,
+          "credits": 1655
+        }
+      ]
+    },
+    {
+      "initial_cargo": 204,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 86,
+          "credits": 1020
+        },
+        {
+          "cargo": 128,
+          "stock": 86,
+          "credits": 1660
+        }
+      ]
+    },
+    {
+      "initial_cargo": 205,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 87,
+          "credits": 1025
+        },
+        {
+          "cargo": 128,
+          "stock": 87,
+          "credits": 1665
+        }
+      ]
+    },
+    {
+      "initial_cargo": 206,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 88,
+          "credits": 1030
+        },
+        {
+          "cargo": 128,
+          "stock": 88,
+          "credits": 1670
+        }
+      ]
+    },
+    {
+      "initial_cargo": 207,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 89,
+          "credits": 1035
+        },
+        {
+          "cargo": 128,
+          "stock": 89,
+          "credits": 1675
+        }
+      ]
+    },
+    {
+      "initial_cargo": 208,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 90,
+          "credits": 1040
+        },
+        {
+          "cargo": 128,
+          "stock": 90,
+          "credits": 1680
+        }
+      ]
+    },
+    {
+      "initial_cargo": 209,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 91,
+          "credits": 1045
+        },
+        {
+          "cargo": 128,
+          "stock": 91,
+          "credits": 1685
+        }
+      ]
+    },
+    {
+      "initial_cargo": 210,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 92,
+          "credits": 1050
+        },
+        {
+          "cargo": 128,
+          "stock": 92,
+          "credits": 1690
+        }
+      ]
+    },
+    {
+      "initial_cargo": 211,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 93,
+          "credits": 1055
+        },
+        {
+          "cargo": 128,
+          "stock": 93,
+          "credits": 1695
+        }
+      ]
+    },
+    {
+      "initial_cargo": 212,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 94,
+          "credits": 1060
+        },
+        {
+          "cargo": 128,
+          "stock": 94,
+          "credits": 1700
+        }
+      ]
+    },
+    {
+      "initial_cargo": 213,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 95,
+          "credits": 1065
+        },
+        {
+          "cargo": 128,
+          "stock": 95,
+          "credits": 1705
+        }
+      ]
+    },
+    {
+      "initial_cargo": 214,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 96,
+          "credits": 1070
+        },
+        {
+          "cargo": 128,
+          "stock": 96,
+          "credits": 1710
+        }
+      ]
+    },
+    {
+      "initial_cargo": 215,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 97,
+          "credits": 1075
+        },
+        {
+          "cargo": 128,
+          "stock": 97,
+          "credits": 1715
+        }
+      ]
+    },
+    {
+      "initial_cargo": 216,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 98,
+          "credits": 1080
+        },
+        {
+          "cargo": 128,
+          "stock": 98,
+          "credits": 1720
+        }
+      ]
+    },
+    {
+      "initial_cargo": 217,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 99,
+          "credits": 1085
+        },
+        {
+          "cargo": 128,
+          "stock": 99,
+          "credits": 1725
+        }
+      ]
+    },
+    {
+      "initial_cargo": 218,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 100,
+          "credits": 1090
+        },
+        {
+          "cargo": 128,
+          "stock": 100,
+          "credits": 1730
+        }
+      ]
+    },
+    {
+      "initial_cargo": 219,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 101,
+          "credits": 1095
+        },
+        {
+          "cargo": 128,
+          "stock": 101,
+          "credits": 1735
+        }
+      ]
+    },
+    {
+      "initial_cargo": 220,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 102,
+          "credits": 1100
+        },
+        {
+          "cargo": 128,
+          "stock": 102,
+          "credits": 1740
+        }
+      ]
+    },
+    {
+      "initial_cargo": 221,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 103,
+          "credits": 1105
+        },
+        {
+          "cargo": 128,
+          "stock": 103,
+          "credits": 1745
+        }
+      ]
+    },
+    {
+      "initial_cargo": 222,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 104,
+          "credits": 1110
+        },
+        {
+          "cargo": 128,
+          "stock": 104,
+          "credits": 1750
+        }
+      ]
+    },
+    {
+      "initial_cargo": 223,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 105,
+          "credits": 1115
+        },
+        {
+          "cargo": 128,
+          "stock": 105,
+          "credits": 1755
+        }
+      ]
+    },
+    {
+      "initial_cargo": 224,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 106,
+          "credits": 1120
+        },
+        {
+          "cargo": 128,
+          "stock": 106,
+          "credits": 1760
+        }
+      ]
+    },
+    {
+      "initial_cargo": 225,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 107,
+          "credits": 1125
+        },
+        {
+          "cargo": 128,
+          "stock": 107,
+          "credits": 1765
+        }
+      ]
+    },
+    {
+      "initial_cargo": 226,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 108,
+          "credits": 1130
+        },
+        {
+          "cargo": 128,
+          "stock": 108,
+          "credits": 1770
+        }
+      ]
+    },
+    {
+      "initial_cargo": 227,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 109,
+          "credits": 1135
+        },
+        {
+          "cargo": 128,
+          "stock": 109,
+          "credits": 1775
+        }
+      ]
+    },
+    {
+      "initial_cargo": 228,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 110,
+          "credits": 1140
+        },
+        {
+          "cargo": 128,
+          "stock": 110,
+          "credits": 1780
+        }
+      ]
+    },
+    {
+      "initial_cargo": 229,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 111,
+          "credits": 1145
+        },
+        {
+          "cargo": 128,
+          "stock": 111,
+          "credits": 1785
+        }
+      ]
+    },
+    {
+      "initial_cargo": 230,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 112,
+          "credits": 1150
+        },
+        {
+          "cargo": 128,
+          "stock": 112,
+          "credits": 1790
+        }
+      ]
+    },
+    {
+      "initial_cargo": 231,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 113,
+          "credits": 1155
+        },
+        {
+          "cargo": 128,
+          "stock": 113,
+          "credits": 1795
+        }
+      ]
+    },
+    {
+      "initial_cargo": 232,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 114,
+          "credits": 1160
+        },
+        {
+          "cargo": 128,
+          "stock": 114,
+          "credits": 1800
+        }
+      ]
+    },
+    {
+      "initial_cargo": 233,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 115,
+          "credits": 1165
+        },
+        {
+          "cargo": 128,
+          "stock": 115,
+          "credits": 1805
+        }
+      ]
+    },
+    {
+      "initial_cargo": 234,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 116,
+          "credits": 1170
+        },
+        {
+          "cargo": 128,
+          "stock": 116,
+          "credits": 1810
+        }
+      ]
+    },
+    {
+      "initial_cargo": 235,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 117,
+          "credits": 1175
+        },
+        {
+          "cargo": 128,
+          "stock": 117,
+          "credits": 1815
+        }
+      ]
+    },
+    {
+      "initial_cargo": 236,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 118,
+          "credits": 1180
+        },
+        {
+          "cargo": 128,
+          "stock": 118,
+          "credits": 1820
+        }
+      ]
+    },
+    {
+      "initial_cargo": 237,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 119,
+          "credits": 1185
+        },
+        {
+          "cargo": 128,
+          "stock": 119,
+          "credits": 1825
+        }
+      ]
+    },
+    {
+      "initial_cargo": 238,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 120,
+          "credits": 1190
+        },
+        {
+          "cargo": 128,
+          "stock": 120,
+          "credits": 1830
+        }
+      ]
+    },
+    {
+      "initial_cargo": 239,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 121,
+          "credits": 1195
+        },
+        {
+          "cargo": 128,
+          "stock": 121,
+          "credits": 1835
+        }
+      ]
+    },
+    {
+      "initial_cargo": 240,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 122,
+          "credits": 1200
+        },
+        {
+          "cargo": 128,
+          "stock": 122,
+          "credits": 1840
+        }
+      ]
+    },
+    {
+      "initial_cargo": 241,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 123,
+          "credits": 1205
+        },
+        {
+          "cargo": 128,
+          "stock": 123,
+          "credits": 1845
+        }
+      ]
+    },
+    {
+      "initial_cargo": 242,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 124,
+          "credits": 1210
+        },
+        {
+          "cargo": 128,
+          "stock": 124,
+          "credits": 1850
+        }
+      ]
+    },
+    {
+      "initial_cargo": 243,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 125,
+          "credits": 1215
+        },
+        {
+          "cargo": 128,
+          "stock": 125,
+          "credits": 1855
+        }
+      ]
+    },
+    {
+      "initial_cargo": 244,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 126,
+          "credits": 1220
+        },
+        {
+          "cargo": 128,
+          "stock": 126,
+          "credits": 1860
+        }
+      ]
+    },
+    {
+      "initial_cargo": 245,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1225
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1865
+        }
+      ]
+    },
+    {
+      "initial_cargo": 246,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1230
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1870
+        }
+      ]
+    },
+    {
+      "initial_cargo": 247,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1235
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1875
+        }
+      ]
+    },
+    {
+      "initial_cargo": 248,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1240
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1880
+        }
+      ]
+    },
+    {
+      "initial_cargo": 249,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1245
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1885
+        }
+      ]
+    },
+    {
+      "initial_cargo": 250,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1250
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1890
+        }
+      ]
+    },
+    {
+      "initial_cargo": 251,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1255
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1895
+        }
+      ]
+    },
+    {
+      "initial_cargo": 252,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1260
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1900
+        }
+      ]
+    },
+    {
+      "initial_cargo": 253,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1265
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1905
+        }
+      ]
+    },
+    {
+      "initial_cargo": 254,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1270
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1910
+        }
+      ]
+    },
+    {
+      "initial_cargo": 255,
+      "turns": [
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1275
+        },
+        {
+          "cargo": 128,
+          "stock": 127,
+          "credits": 1915
+        }
+      ]
+    }
+  ],
+  "all_256_initial_cargo_bytes": true,
+  "script_executions": 512,
+  "fixed_market_stock": 10,
+  "fixed_price": 5,
+  "fixed_initial_credits": 0,
+  "first_turn_residual_is_initial_high_bit": true,
+  "bit7_clear_profiles_second_turn_unchanged": 128,
+  "bit7_set_profiles_second_credit_increment": 640,
+  "first_turn_market_stock_saturates_for_initial_cargo": [
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255
+  ],
+  "original_interpreter_and_trade_script_executed": true,
+  "every_physical_cargo_row_exhausted": false,
+  "independent_state_fixture_per_initial_byte": true,
+  "all_CPU_registers_and_RAM_compared": false,
+  "intended_high_bit_purpose_proved": false,
+  "docking_and_saved_context_transfer_executed": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

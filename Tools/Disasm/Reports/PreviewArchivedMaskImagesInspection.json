@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "current_mask_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+  "current_D3D_and_ACTION_pages_identical": true,
+  "mask_bytes": 512,
+  "regular_mode_bytes": 320,
+  "extra_mode_bytes": 192,
+  "original_extra_nonzero_bytes": 79,
+  "archived_images": [
+    {
+      "member": "awk1.trd",
+      "slot": 9,
+      "catalog_header_hex": "44393030302020206461740002020412",
+      "sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+      "different_bytes": 0,
+      "regular_differences": 0,
+      "extra_differences": 0,
+      "extra_nonzero_bytes": 79
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 30,
+      "catalog_header_hex": "44393030302b20204300900002020226",
+      "sha256": "c75bbf593a33566184ac132f79ea9011019f0feeed6693a43fd7b07ba563103b",
+      "different_bytes": 79,
+      "regular_differences": 0,
+      "extra_differences": 79,
+      "extra_nonzero_bytes": 0
+    },
+    {
+      "member": "awk2.trd",
+      "slot": 31,
+      "catalog_header_hex": "44393030302020204300900002020426",
+      "sha256": "96a9bac8c9e145059f645aa4c7a2df88ce25662c85acef996da786cc19bf5d19",
+      "different_bytes": 277,
+      "regular_differences": 150,
+      "extra_differences": 127,
+      "extra_nonzero_bytes": 96
+    },
+    {
+      "member": "awk4.trd",
+      "slot": 26,
+      "catalog_header_hex": "44393030302020204300900002020325",
+      "sha256": "96a9bac8c9e145059f645aa4c7a2df88ce25662c85acef996da786cc19bf5d19",
+      "different_bytes": 277,
+      "regular_differences": 150,
+      "extra_differences": 127,
+      "extra_nonzero_bytes": 96
+    },
+    {
+      "member": "awk6.trd",
+      "slot": 20,
+      "catalog_header_hex": "44393030302020206461740002020f15",
+      "sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+      "different_bytes": 0,
+      "regular_differences": 0,
+      "extra_differences": 0,
+      "extra_nonzero_bytes": 79
+    }
+  ],
+  "source_include": {
+    "member": "awk1.trd",
+    "slot": 49,
+    "line": 5,
+    "raw_line_hex": "068c056d2244393030302e64617422",
+    "source_sha256": "c27de69ee1534f602284b67c27efe937c3d44e8bf94ca898d8300bc6a9e4d6fd"
+  },
+  "plus_variant_preserves_all_regular_bytes": true,
+  "plus_variant_has_all_extra_bytes_zero": true,
+  "plus_variant_applied_to_current_project": false,
+  "extra_byte_original_purpose_proved": false,
+  "global_extra_mode_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

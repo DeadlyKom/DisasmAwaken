@@ -135,7 +135,7 @@ NextRoute:      LD C, (HL)
                 LD (@GlyphState.DispatchTarget), BC
                 EXX
                 ; передача управления выбранному числу строк ядра сдвига
-Dispatch:       JP #0000
+Dispatch:       JP @ModifiedCodeTemplateConst.ZeroTarget
 
                 endmodule
                 endmodule

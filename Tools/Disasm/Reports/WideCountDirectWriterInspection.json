@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "method": "registered_absolute_writer_inventory_and_exact_seed_fold_domain",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "42be6e2f9179294c871f08be1d965dfc554108f8e0a57ab4428267160f497190",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "original_instructions_checked": 50957,
+  "absolute_store_instructions": 2514,
+  "operand": 26763,
+  "original_operand": 0,
+  "writers": [
+    {
+      "region": "Controls",
+      "pc": 56861,
+      "operation": "LD (#688B),A",
+      "slot": 23,
+      "offset": 831,
+      "width": 1
+    }
+  ],
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_absolute_store_mutations": {
+    "original_absolute_store_mutation_sites": [
+      {
+        "region": "D3D",
+        "writer": 56242,
+        "target": 56256,
+        "size": 2,
+        "instruction": 56254,
+        "operation": "LD (#0000),BC",
+        "mutation_kind": "address_operand",
+        "original_address": 0
+      },
+      {
+        "region": "Music",
+        "writer": 57299,
+        "target": 56878,
+        "size": 1,
+        "instruction": 56878,
+        "operation": "LD (#E098),HL",
+        "mutation_kind": "opcode_only",
+        "original_address": 57496
+      },
+      {
+        "region": "Music",
+        "writer": 58281,
+        "target": 57020,
+        "size": 1,
+        "instruction": 57020,
+        "operation": "LD (#E198),HL",
+        "mutation_kind": "opcode_only",
+        "original_address": 57752
+      }
+    ],
+    "D3D_address_operand_count": 1,
+    "Music_opcode_only_count": 2,
+    "D3D_patch_address_relative_to_SP_at_DBAB": -4,
+    "D3D_existing_work_stack_proof": "Tools/Disasm/Reports/PreviewPerspectiveWorkStackDomainsInspection.json",
+    "D3D_existing_work_stack_proof_sha256": "22e2ecab237e0fbb9e6712b389bd6f95e2dab3e6c2b9c8577080f586441af278",
+    "D3D_proof_reexecuted": false,
+    "D3D_entry_work_SP_C600_to_C6FF_required": true,
+    "D3D_write_domain_inclusive": [
+      50682,
+      50942
+    ],
+    "count_688B_in_that_domain": false,
+    "Music_opcode_domain_model": "Tools/Disasm/Reports/MusicResetOpcodeDomainVerification.json",
+    "Music_opcode_domain_model_sha256": "4c002eba8680e7a55d48cfa21f47e6ec9c313e03a4effc5bbac51f1abd26f543",
+    "Music_model_reexecuted_in_static_scan": false,
+    "Music_registered_opcode_domain": [
+      1,
+      34
+    ],
+    "Music_full_frames_and_arbitrary_new_decoding_streams_proved": false,
+    "mutations_creating_stores_from_other_original_operations_exhausted": false,
+    "all_modified_address_or_indirect_writers_excluded": false
+  },
+  "opcode_address_mixup_negative_control_rejected": true,
+  "overlapping_word_stores_and_address_wrap_included": true,
+  "xor_domain_sizes_after_each_byte": [
+    256,
+    256,
+    256,
+    256
+  ],
+  "xor_domain_after_four_bytes_is_all_256_values": true,
+  "folded_domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "result_domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "mathematical_seed_input_bits": 32,
+  "no_sampling_of_seed_words": true,
+  "children_preserve_saved_alternate_AF_by_absence_of_EX_AF_AF": [
+    {
+      "region": "Action",
+      "name": "ClassifyCoordinateRegion",
+      "entry": 28203,
+      "instructions": 40
+    },
+    {
+      "region": "Controls",
+      "name": "StepWordRandom",
+      "entry": 56669,
+      "instructions": 30
+    }
+  ],
+  "repeated_direct_writer_cannot_produce_count_above_6": true,
+  "assumptions": [
+    "исходные команды не изменены, кроме зарегистрированных операндов",
+    "стек не перекрывает код и данные вызванной цепочки",
+    "IRQ не вмешиваются",
+    "вызовы детей возвращаются обычным путём"
+  ],
+  "indirect_block_stack_and_modified_address_writers_excluded": false,
+  "count_above_6_globally_unreachable_proved": false,
+  "original_field_tail_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

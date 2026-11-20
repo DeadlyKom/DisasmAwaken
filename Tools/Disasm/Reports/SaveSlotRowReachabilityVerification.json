@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "method": "actual_pixel_hover_wrappers_and_closed_previous_row_set",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 14208,
+  "counts": {
+    "stable": 2688,
+    "late_pointer_change": 11520
+  },
+  "profiles": [
+    {
+      "entry": 29826,
+      "name": "UpdateToPositionHover",
+      "record_index": 43,
+      "row_operand": 29833,
+      "cases": {
+        "stable": 1344,
+        "late_pointer_change": 5760
+      },
+      "stored_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        40,
+        255
+      ]
+    },
+    {
+      "entry": 29963,
+      "name": "UpdateFromPositionHover",
+      "record_index": 44,
+      "row_operand": 29970,
+      "cases": {
+        "stable": 1344,
+        "late_pointer_change": 5760
+      },
+      "stored_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        40,
+        255
+      ]
+    }
+  ],
+  "known_station_direct_writers": [
+    {
+      "pc": 29838,
+      "operation": "LD (#7489),A",
+      "fields": [
+        29833
+      ]
+    },
+    {
+      "pc": 29850,
+      "operation": "LD (#7489),A",
+      "fields": [
+        29833
+      ]
+    },
+    {
+      "pc": 29975,
+      "operation": "LD (#7512),A",
+      "fields": [
+        29970
+      ]
+    },
+    {
+      "pc": 29987,
+      "operation": "LD (#7512),A",
+      "fields": [
+        29970
+      ]
+    }
+  ],
+  "closed_row_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    40,
+    255
+  ],
+  "original_row_initializers_and_panel_resets_FF_checked": true,
+  "both_hover_operands_2803_and_store_Z_gate_checked": true,
+  "filename_formula_examples": {
+    "0": "SAVE0   s",
+    "1": "SAVE1   s",
+    "2": "SAVE2   s",
+    "3": "SAVE3   s",
+    "4": "SAVE4   s",
+    "40": "SAVEX   s",
+    "255": "SAVE/   s"
+  },
+  "row_5_not_in_closed_set": true,
+  "original_40_pixel_parameter_required": true,
+  "pointer_y_range": [
+    0,
+    191
+  ],
+  "first_pointer_stable_cases_exhausted_for_closed_set": true,
+  "late_second_pointer_all_values_for_each_first_row": true,
+  "late_first_pixel_within_row_all_eight_values_exhausted": false,
+  "model_mutates_PointerY_without_executing_IRQ": true,
+  "pointer_owner_and_panel_geometry_prepared": true,
+  "full_bitmap_and_general_registers_not_compared": true,
+  "full_event_dispatch_and_DOS_executed": false,
+  "arbitrary_indirect_or_generated_row_writers_exhausted": false,
+  "global_SAVE5_unreachable_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

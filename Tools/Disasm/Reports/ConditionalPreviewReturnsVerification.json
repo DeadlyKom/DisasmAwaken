@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "entries": {
+    "6870": {
+      "cases": 69376,
+      "found_disabled": 2561,
+      "full_m1_total": 1974526,
+      "renderer": 26743
+    },
+    "693E": {
+      "cases": 69376,
+      "found_disabled": 2561,
+      "full_m1_total": 1974526,
+      "renderer": 26949
+    }
+  },
+  "independent_pointer_and_m1_oracle": true,
+  "every_instruction_and_R_step_checked": true,
+  "all_pointer_words_checked": true,
+  "sentinel_before_comparison_checked": true,
+  "duplicate_first_match_checked": true,
+  "all_initial_R_values_per_entry": true,
+  "I_IM_IFF_preserved": true,
+  "all_memory_and_four_stack_writes_checked": true,
+  "fixed_stack_fixture": true,
+  "hardware_stack_bus_order_proved": false,
+  "active_graphics_executed": false,
+  "full_joint_register_cartesian": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

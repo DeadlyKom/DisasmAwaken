@@ -1,0 +1,309 @@
+{
+  "passed": true,
+  "method": "original_wide_motion_prefix_EYE_STP_write_aliases",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 90,
+  "cases": 256,
+  "axis_steps": [
+    1,
+    1,
+    1
+  ],
+  "count_operand": 26763,
+  "list_base": 39719,
+  "stride": 12,
+  "watched_range": [
+    39832,
+    39841
+  ],
+  "first_writes": [
+    {
+      "count": 10,
+      "pc": 26893,
+      "address": 39832,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26904,
+      "address": 39833,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26907,
+      "address": 39834,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26930,
+      "address": 39835,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26933,
+      "address": 39836,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26944,
+      "address": 39837,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 10,
+      "pc": 26947,
+      "address": 39838,
+      "before": 0,
+      "wide_vector_index": 9,
+      "after": 255
+    },
+    {
+      "count": 11,
+      "pc": 26850,
+      "address": 39839,
+      "before": 0,
+      "wide_vector_index": 10,
+      "after": 255
+    },
+    {
+      "count": 11,
+      "pc": 26853,
+      "address": 39840,
+      "before": 0,
+      "wide_vector_index": 10,
+      "after": 255
+    }
+  ],
+  "selected_profiles": [
+    {
+      "count": 0,
+      "writes": []
+    },
+    {
+      "count": 6,
+      "writes": []
+    },
+    {
+      "count": 9,
+      "writes": []
+    },
+    {
+      "count": 10,
+      "writes": [
+        {
+          "pc": 26893,
+          "address": 39832,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26904,
+          "address": 39833,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26907,
+          "address": 39834,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26930,
+          "address": 39835,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26933,
+          "address": 39836,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26944,
+          "address": 39837,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26947,
+          "address": 39838,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        }
+      ]
+    },
+    {
+      "count": 11,
+      "writes": [
+        {
+          "pc": 26893,
+          "address": 39832,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26904,
+          "address": 39833,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26907,
+          "address": 39834,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26930,
+          "address": 39835,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26933,
+          "address": 39836,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26944,
+          "address": 39837,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26947,
+          "address": 39838,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26850,
+          "address": 39839,
+          "before": 0,
+          "wide_vector_index": 10,
+          "after": 255
+        },
+        {
+          "pc": 26853,
+          "address": 39840,
+          "before": 0,
+          "wide_vector_index": 10,
+          "after": 255
+        }
+      ]
+    },
+    {
+      "count": 255,
+      "writes": [
+        {
+          "pc": 26893,
+          "address": 39832,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26904,
+          "address": 39833,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26907,
+          "address": 39834,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26930,
+          "address": 39835,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26933,
+          "address": 39836,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26944,
+          "address": 39837,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26947,
+          "address": 39838,
+          "before": 0,
+          "wide_vector_index": 9,
+          "after": 255
+        },
+        {
+          "pc": 26850,
+          "address": 39839,
+          "before": 0,
+          "wide_vector_index": 10,
+          "after": 255
+        },
+        {
+          "pc": 26853,
+          "address": 39840,
+          "before": 0,
+          "wide_vector_index": 10,
+          "after": 255
+        }
+      ]
+    }
+  ],
+  "all_byte_count_write_addresses_checked": true,
+  "all_32_bit_coordinate_results_compared": true,
+  "exact_data_write_order_checked": true,
+  "count_is_prepared_fixture": true,
+  "positive_counts_stop_before_call": 26960,
+  "full_function_return_for_positive_counts": false,
+  "full_count_writer_graph_proved": false,
+  "intended_EYE_STP_roles_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

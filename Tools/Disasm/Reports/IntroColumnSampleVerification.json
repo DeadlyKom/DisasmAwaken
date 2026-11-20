@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "total_cases": 197498,
+  "all_65536_coordinates": true,
+  "all_65536_steps_separately": true,
+  "all_65536_first_index_and_second_offset_pairs": true,
+  "all_512_destination_E_and_final_carry_pairs": true,
+  "all_pixel_byte_values": true,
+  "destination_start_page_range_inclusive": [
+    128,
+    249
+  ],
+  "all_initial_F_and_R_values": true,
+  "every_original_instruction_and_R_step_checked": true,
+  "all_registers_except_time_checked": true,
+  "M1_per_copy": 25,
+  "commands_per_copy": 25,
+  "exact_seven_write_order_checked": true,
+  "all_physical_RAM_compared": true,
+  "SP_unchanged_and_unused": true,
+  "source_and_lookup_pages": [
+    97,
+    96
+  ],
+  "full_joint_input_space_exhausted": false,
+  "arbitrary_aliases_and_ROM_destinations_proved": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_price_bytes_checked": 186,
+  "source": "Source/D3D/Data/PreviewPrices.asm",
+  "own_instructions_checked": 53,
+  "helper_instructions_physically_checked": {
+    "SkipCrRecords": 8,
+    "SkipLfRecords": 12,
+    "PrintAfterCR": 2,
+    "PrintText": 88
+  },
+  "certificate": [
+    {
+      "pc": 57541,
+      "operation": "PUSH HL"
+    },
+    {
+      "pc": 57542,
+      "operation": "PUSH AF"
+    },
+    {
+      "pc": 57545,
+      "operation": "LD (#CE8C),A"
+    },
+    {
+      "pc": 57557,
+      "operation": "CALL #BD08"
+    },
+    {
+      "pc": 57566,
+      "operation": "POP AF"
+    },
+    {
+      "pc": 57567,
+      "operation": "DEC A"
+    },
+    {
+      "pc": 57568,
+      "operation": "LD HL,#CE40"
+    },
+    {
+      "pc": 57571,
+      "operation": "JR NZ,#E0E8"
+    },
+    {
+      "pc": 57573,
+      "operation": "LD HL,#CE99"
+    },
+    {
+      "pc": 57576,
+      "operation": "POP AF"
+    },
+    {
+      "pc": 57577,
+      "operation": "OR A"
+    },
+    {
+      "pc": 57578,
+      "operation": "JR Z,#E110"
+    },
+    {
+      "pc": 57581,
+      "operation": "EX AF,AF'"
+    },
+    {
+      "pc": 57582,
+      "operation": "LD C,A"
+    },
+    {
+      "pc": 57585,
+      "operation": "CP #06"
+    },
+    {
+      "pc": 57587,
+      "operation": "JR NZ,#E0FA"
+    },
+    {
+      "pc": 57591,
+      "operation": "LD (#CE8C),A"
+    },
+    {
+      "pc": 57594,
+      "operation": "LD A,C"
+    },
+    {
+      "pc": 57595,
+      "operation": "INC A"
+    },
+    {
+      "pc": 57596,
+      "operation": "CALL #A380"
+    },
+    {
+      "pc": 57599,
+      "operation": "DEC HL"
+    },
+    {
+      "pc": 57601,
+      "operation": "LD (HL),#0A"
+    },
+    {
+      "pc": 57603,
+      "operation": "EX DE,HL"
+    },
+    {
+      "pc": 57609,
+      "operation": "CALL #A36E"
+    },
+    {
+      "pc": 57613,
+      "operation": "LD (DE),A"
+    }
+  ],
+  "targets": [
+    {
+      "skimmer": false,
+      "index": 0,
+      "target": 52815,
+      "bytes_scanned": 16
+    },
+    {
+      "skimmer": false,
+      "index": 1,
+      "target": 52828,
+      "bytes_scanned": 29
+    },
+    {
+      "skimmer": false,
+      "index": 2,
+      "target": 52841,
+      "bytes_scanned": 42
+    },
+    {
+      "skimmer": false,
+      "index": 3,
+      "target": 52852,
+      "bytes_scanned": 53
+    },
+    {
+      "skimmer": false,
+      "index": 4,
+      "target": 52864,
+      "bytes_scanned": 65
+    },
+    {
+      "skimmer": false,
+      "index": 5,
+      "target": 52889,
+      "bytes_scanned": 90
+    },
+    {
+      "skimmer": false,
+      "index": 6,
+      "target": 52889,
+      "bytes_scanned": 90
+    },
+    {
+      "skimmer": true,
+      "index": 0,
+      "target": 52903,
+      "bytes_scanned": 15
+    },
+    {
+      "skimmer": true,
+      "index": 1,
+      "target": 52916,
+      "bytes_scanned": 28
+    },
+    {
+      "skimmer": true,
+      "index": 2,
+      "target": 52929,
+      "bytes_scanned": 41
+    },
+    {
+      "skimmer": true,
+      "index": 3,
+      "target": 52953,
+      "bytes_scanned": 65
+    }
+  ],
+  "distinct_target_addresses": [
+    52815,
+    52828,
+    52841,
+    52852,
+    52864,
+    52889,
+    52903,
+    52916,
+    52929,
+    52953
+  ],
+  "own_store_sites": [
+    57601,
+    57613
+  ],
+  "real_SkipCrRecords_CPU_calls": 2816,
+  "CPU_instructions": 209664,
+  "maximum_search_bytes": 90,
+  "minimum_first_CPIR_limit": 65280,
+  "all_first_limit_C_values_checked": true,
+  "scan_has_no_counter_exhaustion_or_address_wrap": true,
+  "assumptions": [
+    "Неизменённые исходные ценовые байты, кроме штатной границы Karen и временного конца",
+    "Собственный индекс корабля 0..6, скиммера 0..3, только селектор 1 выбирает скиммеры",
+    "PrintText заголовка сохраняет альтернативный AF, PrintAfterCR тела сохраняет DE",
+    "Печать и CPU-стек не меняют ценовой блок и собственные инструкции, IRQ не вмешиваются"
+  ],
+  "conclusion": "Обе собственные записи направлены в один из десяти указанных адресов, независимо от геометрии печати при соблюдении контрактов",
+  "limitations": [
+    "Печать и полный DrawPreviewPrices в этой серии не исполняются, используется их доказанный контракт сохранения регистров",
+    "Превышение допустимого индекса, сторонние писатели и полный нативный игровой путь не охвачены",
+    "Не доказывается завершение печати при произвольной геометрии окна",
+    "Сборка и аппаратные IRQ не выполнялись"
+  ]
+}

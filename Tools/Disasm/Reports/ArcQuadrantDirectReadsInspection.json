@@ -1,0 +1,725 @@
+{
+  "passed": true,
+  "method": "all_registered_regions_absolute_LD_accesses_and_Map_consumer_inventory",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "ab5fe59dfc951106d5a8a3c2d9fc02e868ed0f0a0f858660e2a77319c6d1e42b",
+  "all_registered_instructions_checked": 50957,
+  "all_regions_absolute_LD_accesses": [
+    {
+      "region": "Map",
+      "pc": 49310,
+      "slot": 7,
+      "operation": "LD (#DFAD),A",
+      "width": 1,
+      "kind": "write"
+    },
+    {
+      "region": "Map",
+      "pc": 57318,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57412,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57439,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57542,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57593,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57630,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57642,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57701,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57718,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57748,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57772,
+      "slot": 7,
+      "operation": "LD A,(#DFAD)",
+      "width": 1,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57868,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    },
+    {
+      "region": "Map",
+      "pc": 57980,
+      "slot": 7,
+      "operation": "LD DE,(#DFAD)",
+      "width": 2,
+      "kind": "read"
+    }
+  ],
+  "SP_word_loads_and_stores_included": true,
+  "numeric_absolute_accesses_outside_Map_found": false,
+  "arbitrary_region_bank_contexts_proved": false,
+  "registered_Map_instructions_checked": 4636,
+  "quadrant_address": 57261,
+  "direct_byte_reads": 7,
+  "direct_word_reads": 6,
+  "reads": [
+    {
+      "pc": 57318,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57318,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57322,
+          "operation": "LD A,(#DFC0)"
+        },
+        {
+          "pc": 57325,
+          "operation": "BIT 1,E"
+        },
+        {
+          "pc": 57327,
+          "operation": "JR NZ,#DFF3"
+        },
+        {
+          "pc": 57329,
+          "operation": "ADD A,C"
+        },
+        {
+          "pc": 57330,
+          "operation": "ADD A,C"
+        },
+        {
+          "pc": 57331,
+          "operation": "SUB C"
+        },
+        {
+          "pc": 57332,
+          "operation": "LD (#DFB1),A"
+        },
+        {
+          "pc": 57335,
+          "operation": "LD A,(#DFBF)"
+        }
+      ]
+    },
+    {
+      "pc": 57412,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57412,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57415,
+          "operation": "BIT 0,A"
+        },
+        {
+          "pc": 57417,
+          "operation": "CALL Z,#E696"
+        },
+        {
+          "pc": 57420,
+          "operation": "CALL NZ,#E688"
+        },
+        {
+          "pc": 57423,
+          "operation": "LD A,(#DFB3)"
+        },
+        {
+          "pc": 57426,
+          "operation": "LD B,A"
+        },
+        {
+          "pc": 57427,
+          "operation": "LD A,(#DFB1)"
+        },
+        {
+          "pc": 57430,
+          "operation": "CALL #E621"
+        },
+        {
+          "pc": 57433,
+          "operation": "CALL #E299"
+        }
+      ]
+    },
+    {
+      "pc": 57439,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57439,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57442,
+          "operation": "BIT 0,A"
+        },
+        {
+          "pc": 57444,
+          "operation": "CALL Z,#E68F"
+        },
+        {
+          "pc": 57447,
+          "operation": "CALL NZ,#E681"
+        },
+        {
+          "pc": 57450,
+          "operation": "RET"
+        },
+        {
+          "pc": 57451,
+          "operation": "EX AF,AF'"
+        },
+        {
+          "pc": 57452,
+          "operation": "JP NC,#E1B8"
+        },
+        {
+          "pc": 57455,
+          "operation": "LD A,B"
+        },
+        {
+          "pc": 57456,
+          "operation": "SUB #00"
+        }
+      ]
+    },
+    {
+      "pc": 57542,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57542,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57546,
+          "operation": "LD A,C"
+        },
+        {
+          "pc": 57547,
+          "operation": "CALL #E554"
+        },
+        {
+          "pc": 57550,
+          "operation": "LD (#DFB3),A"
+        },
+        {
+          "pc": 57553,
+          "operation": "LD A,C"
+        },
+        {
+          "pc": 57554,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57555,
+          "operation": "LD E,A"
+        },
+        {
+          "pc": 57556,
+          "operation": "LD A,(#DFB3)"
+        },
+        {
+          "pc": 57559,
+          "operation": "NEG"
+        }
+      ]
+    },
+    {
+      "pc": 57593,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57593,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57596,
+          "operation": "BIT 1,A"
+        },
+        {
+          "pc": 57598,
+          "operation": "CALL NZ,#E681"
+        },
+        {
+          "pc": 57601,
+          "operation": "CALL Z,#E688"
+        },
+        {
+          "pc": 57604,
+          "operation": "RET"
+        },
+        {
+          "pc": 57605,
+          "operation": "LD A,(#DFB3)"
+        },
+        {
+          "pc": 57608,
+          "operation": "ADD A,#00"
+        },
+        {
+          "pc": 57610,
+          "operation": "SUB B"
+        },
+        {
+          "pc": 57611,
+          "operation": "LD C,#00"
+        }
+      ]
+    },
+    {
+      "pc": 57630,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57630,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57633,
+          "operation": "BIT 1,A"
+        },
+        {
+          "pc": 57635,
+          "operation": "CALL NZ,#E68F"
+        },
+        {
+          "pc": 57638,
+          "operation": "CALL Z,#E696"
+        },
+        {
+          "pc": 57641,
+          "operation": "RET"
+        },
+        {
+          "pc": 57642,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57646,
+          "operation": "LD A,C"
+        },
+        {
+          "pc": 57647,
+          "operation": "CALL #E554"
+        },
+        {
+          "pc": 57650,
+          "operation": "LD (#DFB3),A"
+        }
+      ]
+    },
+    {
+      "pc": 57642,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57642,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57646,
+          "operation": "LD A,C"
+        },
+        {
+          "pc": 57647,
+          "operation": "CALL #E554"
+        },
+        {
+          "pc": 57650,
+          "operation": "LD (#DFB3),A"
+        },
+        {
+          "pc": 57653,
+          "operation": "LD A,C"
+        },
+        {
+          "pc": 57654,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57655,
+          "operation": "LD E,A"
+        },
+        {
+          "pc": 57656,
+          "operation": "LD A,(#DFB3)"
+        },
+        {
+          "pc": 57659,
+          "operation": "NEG"
+        }
+      ]
+    },
+    {
+      "pc": 57701,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57701,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57704,
+          "operation": "BIT 1,A"
+        },
+        {
+          "pc": 57706,
+          "operation": "CALL NZ,#E69D"
+        },
+        {
+          "pc": 57709,
+          "operation": "CALL Z,#E6A4"
+        },
+        {
+          "pc": 57712,
+          "operation": "RET"
+        },
+        {
+          "pc": 57713,
+          "operation": "LD A,B"
+        },
+        {
+          "pc": 57714,
+          "operation": "SUB #00"
+        },
+        {
+          "pc": 57716,
+          "operation": "INC A"
+        },
+        {
+          "pc": 57717,
+          "operation": "EX AF,AF'"
+        }
+      ]
+    },
+    {
+      "pc": 57718,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57718,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57722,
+          "operation": "LD A,(#DFC2)"
+        },
+        {
+          "pc": 57725,
+          "operation": "ADD A,B"
+        },
+        {
+          "pc": 57726,
+          "operation": "CALL #E554"
+        },
+        {
+          "pc": 57729,
+          "operation": "LD (#DFB3),A"
+        },
+        {
+          "pc": 57732,
+          "operation": "SUB C"
+        },
+        {
+          "pc": 57733,
+          "operation": "LD B,A"
+        },
+        {
+          "pc": 57734,
+          "operation": "BIT 1,E"
+        },
+        {
+          "pc": 57736,
+          "operation": "JR Z,#E1A0"
+        }
+      ]
+    },
+    {
+      "pc": 57748,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57748,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57751,
+          "operation": "BIT 0,A"
+        },
+        {
+          "pc": 57753,
+          "operation": "CALL Z,#E68F"
+        },
+        {
+          "pc": 57756,
+          "operation": "CALL NZ,#E681"
+        },
+        {
+          "pc": 57759,
+          "operation": "RET"
+        },
+        {
+          "pc": 57760,
+          "operation": "LD A,(#DFBE)"
+        },
+        {
+          "pc": 57763,
+          "operation": "CALL #E5E3"
+        },
+        {
+          "pc": 57766,
+          "operation": "CALL #E299"
+        },
+        {
+          "pc": 57769,
+          "operation": "CALL #E5D8"
+        }
+      ]
+    },
+    {
+      "pc": 57772,
+      "operation": "LD A,(#DFAD)",
+      "start": 57261,
+      "width": 1,
+      "register": "A",
+      "context": [
+        {
+          "pc": 57772,
+          "operation": "LD A,(#DFAD)"
+        },
+        {
+          "pc": 57775,
+          "operation": "BIT 0,A"
+        },
+        {
+          "pc": 57777,
+          "operation": "CALL Z,#E696"
+        },
+        {
+          "pc": 57780,
+          "operation": "CALL NZ,#E688"
+        },
+        {
+          "pc": 57783,
+          "operation": "RET"
+        },
+        {
+          "pc": 57784,
+          "operation": "LD A,B"
+        },
+        {
+          "pc": 57785,
+          "operation": "SUB #00"
+        },
+        {
+          "pc": 57787,
+          "operation": "LD B,A"
+        },
+        {
+          "pc": 57788,
+          "operation": "LD A,C"
+        }
+      ]
+    },
+    {
+      "pc": 57868,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57868,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57872,
+          "operation": "LD A,D"
+        },
+        {
+          "pc": 57873,
+          "operation": "NEG"
+        },
+        {
+          "pc": 57875,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57876,
+          "operation": "LD C,A"
+        },
+        {
+          "pc": 57877,
+          "operation": "LD E,#00"
+        },
+        {
+          "pc": 57879,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57880,
+          "operation": "LD A,B"
+        },
+        {
+          "pc": 57881,
+          "operation": "SUB D"
+        }
+      ]
+    },
+    {
+      "pc": 57980,
+      "operation": "LD DE,(#DFAD)",
+      "start": 57261,
+      "width": 2,
+      "register": "DE",
+      "context": [
+        {
+          "pc": 57980,
+          "operation": "LD DE,(#DFAD)"
+        },
+        {
+          "pc": 57984,
+          "operation": "LD A,D"
+        },
+        {
+          "pc": 57985,
+          "operation": "NEG"
+        },
+        {
+          "pc": 57987,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57988,
+          "operation": "LD C,A"
+        },
+        {
+          "pc": 57989,
+          "operation": "LD E,#00"
+        },
+        {
+          "pc": 57991,
+          "operation": "EXX"
+        },
+        {
+          "pc": 57992,
+          "operation": "RET"
+        },
+        {
+          "pc": 57993,
+          "operation": "LD BC,(#DFAF)"
+        }
+      ]
+    }
+  ],
+  "word_read_from_previous_byte_found": false,
+  "all_direct_byte_reads_immediately_test_bit_0_or_1": true,
+  "word_reads_preserve_full_quadrant_byte_in_E": true,
+  "indirect_and_block_read_graph_complete": false,
+  "generated_code_checked": false,
+  "global_high_bit_purpose_proved": false,
+  "assembly_executed": false,
+  "CPU_execution": false,
+  "native_execution": false
+}

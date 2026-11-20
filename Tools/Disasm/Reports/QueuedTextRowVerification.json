@@ -1,5 +1,70 @@
 {
   "passed": true,
+  "command_cases_by_entry": {
+    "0xc0ec": 1554,
+    "0xc100": 1554
+  },
+  "StopAtLine_input_values_by_entry": {
+    "0xc0ec": 256,
+    "0xc100": 256
+  },
+  "all_StopAtLine_bytes_preserved_by_m_and_set_to_one_by_M": true,
+  "command_own_M1": {
+    "0xc0ec": [
+      11
+    ],
+    "0xc100": [
+      10
+    ]
+  },
+  "command_full_M1_range": {
+    "0xc0ec": [
+      146,
+      570
+    ],
+    "0xc100": [
+      145,
+      569
+    ]
+  },
+  "command_stack_depth_below_entry": {
+    "0xc0ec": [
+      20,
+      24
+    ],
+    "0xc100": [
+      20,
+      24
+    ]
+  },
+  "command_initial_R_values": 256,
+  "command_each_original_own_instruction_and_whole_chain_R_checked": true,
+  "command_all_preserved_registers_and_parser_BC_checked": true,
+  "queue_own_original_full_bytes_each_R_checked": true,
+  "queue_whole_execution_each_R_checked_without_IRQ": true,
+  "own_fixed_M1": 6,
+  "own_banked_wrapper_M1": 8,
+  "combined_queue_and_wrapper_M1_by_entry": {
+    "0xa85f": [
+      6
+    ],
+    "0xa86b": [
+      14
+    ]
+  },
+  "queue_full_M1_by_entry": {
+    "0xa85f": [
+      87,
+      391
+    ],
+    "0xa86b": [
+      121,
+      425
+    ]
+  },
+  "queue_initial_R_values": 256,
+  "whole_512_byte_list_and_complete_record_compared": true,
+  "command_body_R_not_checked": false,
   "method": "original_text_row_queue_restore_bounds_and_M_m_commands",
   "cases": {
     "fixed": 1536,

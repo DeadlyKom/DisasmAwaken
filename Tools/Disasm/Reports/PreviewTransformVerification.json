@@ -19,5 +19,35 @@
   "alternate_and_index_registers_checked": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "independent_composed_M1_in_all_cases": true,
+  "instruction_R_and_original_bytes_sampled_by_outcome": {
+    "complete": 593,
+    "overflow_row_1_term_3": 35,
+    "overflow_row_1_term_2": 35,
+    "overflow_row_2_term_3": 35,
+    "overflow_row_2_term_2": 33,
+    "overflow_row_3_term_3": 35,
+    "overflow_row_3_term_2": 33
+  },
+  "changed_immediates_checked_from_input_coordinates": true,
+  "return_operand_checked_from_captured_multiplier_DE": true,
+  "all_256_IY_continuation_low_bytes": true,
+  "own_M1": {
+    "complete": 80,
+    "overflow_row_1_term_2": 16,
+    "overflow_row_1_term_3": 25,
+    "overflow_row_2_term_2": 42,
+    "overflow_row_2_term_3": 52,
+    "overflow_row_3_term_2": 69,
+    "overflow_row_3_term_3": 79
+  },
+  "full_M1": {
+    "min": 112,
+    "max": 692
+  },
+  "R_bit7_and_I_IM_preserved": true,
+  "IFF_stays_disabled": true
 }

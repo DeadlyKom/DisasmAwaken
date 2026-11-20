@@ -22,5 +22,26 @@
   "explicit_halt_wakeups": 384,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "partial_context_cases": 393216,
+  "all_partial_registers_except_T_checked": true,
+  "independent_partial_M1_formula_checked_every_case": true,
+  "partial_original_full_instruction_byte_traces": 24832,
+  "partial_byte_trace_sampling": "all 256 input-tail cases and every 16th direction/origin case",
+  "all_initial_R_values": true,
+  "varied_I_IM_IFF_preserved_in_partial_cases": true,
+  "apply_delta_M1_formula": "51 + (dx<0) + (dy<0) + 3*reject_x + 3*reject_y + (not changed_high_word)",
+  "direction_prefix_M1": {
+    "left": 36,
+    "right": 39,
+    "up": 44,
+    "down": 45
+  },
+  "action_tail_M1_before_repeat_branch": 16,
+  "partial_M1_range": [
+    51,
+    103
+  ],
+  "whole_graphics_path_R_proved": false,
+  "HALT_is_skipped_in_whole_graphics_model": true
 }

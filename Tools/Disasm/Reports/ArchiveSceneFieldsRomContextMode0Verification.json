@@ -1,0 +1,327 @@
+{
+  "passed": true,
+  "mode": 0,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "dos_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "unknown_addresses": [
+    19025,
+    19026,
+    19030
+  ],
+  "unknown_accesses": [],
+  "positive_accesses": [
+    {
+      "kind": "read",
+      "pc": 17210,
+      "address": 19031,
+      "count": 66
+    },
+    {
+      "kind": "read",
+      "pc": 17315,
+      "address": 19019,
+      "count": 66
+    },
+    {
+      "kind": "read",
+      "pc": 18224,
+      "address": 19019,
+      "count": 5510
+    },
+    {
+      "kind": "read",
+      "pc": 18338,
+      "address": 19019,
+      "count": 2841
+    },
+    {
+      "kind": "read",
+      "pc": 18407,
+      "address": 19019,
+      "count": 2841
+    },
+    {
+      "kind": "read",
+      "pc": 18733,
+      "address": 19019,
+      "count": 1
+    },
+    {
+      "kind": "read",
+      "pc": 18743,
+      "address": 19019,
+      "count": 1
+    },
+    {
+      "kind": "read",
+      "pc": 18785,
+      "address": 19019,
+      "count": 1
+    },
+    {
+      "kind": "read",
+      "pc": 18809,
+      "address": 19029,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18812,
+      "address": 19019,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18819,
+      "address": 19031,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18819,
+      "address": 19032,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18854,
+      "address": 19019,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18907,
+      "address": 19019,
+      "count": 32
+    },
+    {
+      "kind": "read",
+      "pc": 18928,
+      "address": 19019,
+      "count": 256
+    },
+    {
+      "kind": "read",
+      "pc": 19174,
+      "address": 19019,
+      "count": 1056
+    },
+    {
+      "kind": "read",
+      "pc": 19186,
+      "address": 19019,
+      "count": 33
+    },
+    {
+      "kind": "read",
+      "pc": 19190,
+      "address": 19029,
+      "count": 33
+    },
+    {
+      "kind": "read",
+      "pc": 19198,
+      "address": 19031,
+      "count": 33
+    },
+    {
+      "kind": "read",
+      "pc": 19198,
+      "address": 19032,
+      "count": 33
+    },
+    {
+      "kind": "read",
+      "pc": 19228,
+      "address": 19019,
+      "count": 512
+    },
+    {
+      "kind": "write",
+      "pc": 16753,
+      "address": 19029,
+      "count": 32
+    },
+    {
+      "kind": "write",
+      "pc": 18765,
+      "address": 19031,
+      "count": 1
+    },
+    {
+      "kind": "write",
+      "pc": 18765,
+      "address": 19032,
+      "count": 1
+    }
+  ],
+  "original_instruction_read_write_controls": 6,
+  "slice_read_control_passed": true,
+  "outside_CPU_run_excluded": true,
+  "observed_CPU_steps": 3607018,
+  "observed_ROM_steps": 2615261,
+  "observed_DOS_entries": 7,
+  "engine_loads": [
+    {
+      "slot": 40,
+      "key": "BD0     C",
+      "address": 49152,
+      "port_value": 88,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          124,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 41,
+      "key": "BD1     C",
+      "address": 49152,
+      "port_value": 89,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          128,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 42,
+      "key": "BD2     C",
+      "address": 49152,
+      "port_value": 90,
+      "physical_sectors": 64,
+      "final_sector_read": [
+        [
+          132,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 43,
+      "key": "BD3     C",
+      "address": 49152,
+      "port_value": 91,
+      "physical_sectors": 48,
+      "final_sector_read": [
+        [
+          135,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 30,
+      "key": "scene1pos",
+      "address": 30464,
+      "port_value": 91,
+      "physical_sectors": 73,
+      "final_sector_read": [
+        [
+          91,
+          16
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 49152,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    },
+    {
+      "slot": 39,
+      "key": "BAR     C",
+      "address": 53248,
+      "port_value": 24,
+      "physical_sectors": 13,
+      "final_sector_read": [
+        [
+          120,
+          3
+        ],
+        23845
+      ]
+    }
+  ],
+  "engine_frames": 32,
+  "prior_handoff_report_preserved": true,
+  "prior_handoff_report_sha256": "bd2e9b8293e0c83ae04cbf8c5cf5da7b761de09c475a434f9eaf0460ebb9d4a7",
+  "model_catalogue_restores_archived_names_and_file_count": true,
+  "original_game_and_ROM_instructions_executed": true,
+  "disk_controller_responses_modelled": true,
+  "injected_frame_IRQs": true,
+  "nested_IRQs_exhausted": false,
+  "hardware_interrupt_acceptance_outside_run_excluded": true,
+  "all_original_catalogue_routes_proved": false,
+  "global_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "observed_ROM_IY_values": [
+    23610
+  ],
+  "observed_ROM_SP_values": [
+    24522,
+    24524,
+    24526,
+    24528,
+    24530,
+    24532,
+    24534,
+    24536,
+    24538,
+    24540,
+    24542,
+    24544,
+    24546,
+    24548,
+    24550,
+    24552,
+    24554,
+    24556,
+    24558,
+    24560,
+    24562,
+    24564,
+    24566,
+    24568,
+    24570
+  ],
+  "conservative_IY_signed_displacement_intervals": [
+    [
+      23482,
+      23738
+    ]
+  ],
+  "conservative_standard_stack_word_intervals": [
+    [
+      24520,
+      24572
+    ]
+  ],
+  "observed_IY_relative_and_standard_stack_windows_exclude_scene_unknowns": true,
+  "context_collected_before_each_ROM_CPU_step": true,
+  "prior_ROM_trace_report": "Tools/Disasm/Reports/ArchiveSceneFieldsRomTraceVerification.json",
+  "prior_ROM_trace_report_sha256": "864349fc66ef8d8359fa7355bb273456b5028b5f7355026b479c93b8b854978d",
+  "all_prior_ROM_trace_fields_reproduced_exactly": true,
+  "full_ROM_register_state_space_exhausted": false,
+  "ROM_other_indirect_address_domains_exhausted": false
+}

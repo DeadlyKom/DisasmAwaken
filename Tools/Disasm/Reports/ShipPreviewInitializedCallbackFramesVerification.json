@@ -1,0 +1,1168 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": [
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b5c527df5bf3c895988e36ddfb52d476ca1f037a95132dc29883cedb8821b472",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "28feb2b7f8e0e52a9ffa205f6f5f68336a18f6a03a80a6f645eaa02c7c861278",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "67088a24ce137095b1d32a0b9b30f278f60a5fd60bcf6cbe57416353440a8d5e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b5c527df5bf3c895988e36ddfb52d476ca1f037a95132dc29883cedb8821b472",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "28feb2b7f8e0e52a9ffa205f6f5f68336a18f6a03a80a6f645eaa02c7c861278",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "67088a24ce137095b1d32a0b9b30f278f60a5fd60bcf6cbe57416353440a8d5e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "81b8a26bd83247bcb87bbb9cffa12aa32adda16dba543cddfa4753b8b747f445",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "a27b2cbed2b835850563c87482ccc1a6363aee38fc6a99207dc416d63a1c5673",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "d5218dbf43fc0d8ece5d6e6c660940418c74d06ab93fa2b6939f54356e854658",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "81b8a26bd83247bcb87bbb9cffa12aa32adda16dba543cddfa4753b8b747f445",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "a27b2cbed2b835850563c87482ccc1a6363aee38fc6a99207dc416d63a1c5673",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "d5218dbf43fc0d8ece5d6e6c660940418c74d06ab93fa2b6939f54356e854658",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b8a351b67e6cb6c2e9e1d752a61f1564601222fc26ca3ae4629015918afa91c5",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "70367ac87bb583940ac839e377609da06a4df07a8f32af1f025baf3525d43f6f",
+      "events": 5,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "f25d62fbf29511480ef97614ae0297d662d0eafd0721df975e5ac2c222135fe6",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b8a351b67e6cb6c2e9e1d752a61f1564601222fc26ca3ae4629015918afa91c5",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "70367ac87bb583940ac839e377609da06a4df07a8f32af1f025baf3525d43f6f",
+      "events": 5,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "f25d62fbf29511480ef97614ae0297d662d0eafd0721df975e5ac2c222135fe6",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "5b5a51554c531fea02155f41577cb13c48208d629c540a76e5cbc124636e16bb",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "47e5aceeb575082081e34ba143b90941e798823868a783c0e4f80bf736612cfa",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "5a277e14f8a9a02f26921fcae2b6c3208edd57ca03cee73dd12286c32e8c2a26",
+      "events": 6,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "5b5a51554c531fea02155f41577cb13c48208d629c540a76e5cbc124636e16bb",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "47e5aceeb575082081e34ba143b90941e798823868a783c0e4f80bf736612cfa",
+      "events": 7,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "5a277e14f8a9a02f26921fcae2b6c3208edd57ca03cee73dd12286c32e8c2a26",
+      "events": 6,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "cba09e51068712703ca014f8b2ba107c79f8a9e555133bb13e55e13e9569251e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8c085ce1f89f512da16b4b869d225a5866b14de0ad204f3838e4d066358f3062",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "a477654abc8218dbb56483a0ec181cfea65b5693a53e9189ee6c4d76a15ffbbc",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "cba09e51068712703ca014f8b2ba107c79f8a9e555133bb13e55e13e9569251e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8c085ce1f89f512da16b4b869d225a5866b14de0ad204f3838e4d066358f3062",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 4,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "a477654abc8218dbb56483a0ec181cfea65b5693a53e9189ee6c4d76a15ffbbc",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "eecae53d604a5bf7bd1a915eb6f136ee73d96b86afdbd4c54ff588ef217feb48",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8d2781d4e71ef2a2258d31e9a9fa99d2069c8841cba836dc19d2d60ff7b02c17",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "ecaa036dbfed8a5641000c8e75416c8bcdedda874a96d4001dcd10e2181e9f98",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "eecae53d604a5bf7bd1a915eb6f136ee73d96b86afdbd4c54ff588ef217feb48",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8d2781d4e71ef2a2258d31e9a9fa99d2069c8841cba836dc19d2d60ff7b02c17",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 5,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "ecaa036dbfed8a5641000c8e75416c8bcdedda874a96d4001dcd10e2181e9f98",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b5c527df5bf3c895988e36ddfb52d476ca1f037a95132dc29883cedb8821b472",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "28feb2b7f8e0e52a9ffa205f6f5f68336a18f6a03a80a6f645eaa02c7c861278",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "67088a24ce137095b1d32a0b9b30f278f60a5fd60bcf6cbe57416353440a8d5e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b5c527df5bf3c895988e36ddfb52d476ca1f037a95132dc29883cedb8821b472",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "28feb2b7f8e0e52a9ffa205f6f5f68336a18f6a03a80a6f645eaa02c7c861278",
+      "events": 12,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 0,
+      "model": 6,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "67088a24ce137095b1d32a0b9b30f278f60a5fd60bcf6cbe57416353440a8d5e",
+      "events": 11,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "970faaf88953e8fac81edee9bdd91690de27f17db618d7e6d195a862e1d9cf6a",
+      "events": 17,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b9a48aafaa21dfca342d1c837f518687bd77588a4dd1e8aef437445a5e0a5191",
+      "events": 18,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "3f5a9110e09e1f1d688421c1f4c7036497e44ccfedaf709b82bc11a12dcc2b39",
+      "events": 18,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "970faaf88953e8fac81edee9bdd91690de27f17db618d7e6d195a862e1d9cf6a",
+      "events": 17,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "b9a48aafaa21dfca342d1c837f518687bd77588a4dd1e8aef437445a5e0a5191",
+      "events": 18,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 0,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "3f5a9110e09e1f1d688421c1f4c7036497e44ccfedaf709b82bc11a12dcc2b39",
+      "events": 18,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "0eaba3b36bc7298c6afda312d9820f3ca0009dcb8453017e225823baa2047b57",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "bac0d5bb987059fa75946833a2c461f18d6d8a6fa7fcb30678656fa5acc16057",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "80765a2a193195724a7104bd342ad183de2426c3f63596869879ef9041e5557c",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "0eaba3b36bc7298c6afda312d9820f3ca0009dcb8453017e225823baa2047b57",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "bac0d5bb987059fa75946833a2c461f18d6d8a6fa7fcb30678656fa5acc16057",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 1,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "80765a2a193195724a7104bd342ad183de2426c3f63596869879ef9041e5557c",
+      "events": 9,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "dc93b1f7dc495dde6bc102ceab76b9b466c6ed6d8e6fa88e9b2a8eb11f4218fc",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8b526a31bbaac6f1189b67ae422398a63ed3689aea56834bb160d17040e0c1e4",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "76c8c1a82328be6fc08e0a6b5de79b82f354904e7ebf036cdc628abb1bb6dce7",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "dc93b1f7dc495dde6bc102ceab76b9b466c6ed6d8e6fa88e9b2a8eb11f4218fc",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "8b526a31bbaac6f1189b67ae422398a63ed3689aea56834bb160d17040e0c1e4",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 2,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "76c8c1a82328be6fc08e0a6b5de79b82f354904e7ebf036cdc628abb1bb6dce7",
+      "events": 10,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "f0532ff4124a77754641734e503e8b8a8586f6054601e2bb7c4d9817383d4717",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "71ce2540ec10b7a23b5d7c93ded5c2eca77c74e02dbcc7082f034c6054b644ab",
+      "events": 14,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 16,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "6e866a2c21fe56c693d140a24738b2f3efccf11daa95f4159caf38665e6c3b5c",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 24,
+      "frame": 1,
+      "callback_start": 26743,
+      "IRQ_wakes": 2,
+      "return_pc": 26822,
+      "entry_SP": 32764,
+      "bitmap_sha256": "f0532ff4124a77754641734e503e8b8a8586f6054601e2bb7c4d9817383d4717",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 24,
+      "returned_page": 16,
+      "frame": 2,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "71ce2540ec10b7a23b5d7c93ded5c2eca77c74e02dbcc7082f034c6054b644ab",
+      "events": 14,
+      "renderers": [
+        "inside"
+      ]
+    },
+    {
+      "selector": 1,
+      "model": 3,
+      "initial_page": 24,
+      "entry_page": 16,
+      "returned_page": 16,
+      "frame": 3,
+      "callback_start": 26858,
+      "IRQ_wakes": 1,
+      "return_pc": 26890,
+      "entry_SP": 32764,
+      "bitmap_sha256": "6e866a2c21fe56c693d140a24738b2f3efccf11daa95f4159caf38665e6c3b5c",
+      "events": 13,
+      "renderers": [
+        "inside"
+      ]
+    }
+  ],
+  "total_frames": 66,
+  "initial_draws": 22,
+  "periodic_frames": 44,
+  "IM2_wakes": 88,
+  "pixel_events": 714,
+  "original_matrix_initialization_executed": true,
+  "bootstrap_instruction_count": 15,
+  "initialized_bank_contents_supplied_as_fixture": true,
+  "whole_disk_boot_executed": false,
+  "independent_E07F_expectation_computed_at_entry": true,
+  "entire_4000_5FFF_frame_memory_compared": true,
+  "queue_projection_angles_face_flag_and_headers_compared": true,
+  "real_station_draw_periodic_callbacks_bank_switches_and_IM2": true,
+  "music_disabled": true,
+  "IRQ_only_at_explicit_HALTs": true,
+  "fixture_rectangle": [
+    1,
+    1,
+    16,
+    12
+  ],
+  "fixture_clip_profile": [
+    111,
+    71,
+    112,
+    72
+  ],
+  "fixture_screen_origin": [
+    24,
+    16
+  ],
+  "all_11_original_models": true,
+  "initial_screen_pages_checked": [
+    16,
+    24
+  ],
+  "whole_station_frame_bitmap_independently_proved": false,
+  "all_gameplay_or_asynchronous_IRQ_timing_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,5 +1,9 @@
-"""Композиционная проверка DE0A, ранее независимо проверенные дети исполняются без подмен."""
+"""Композиционная проверка DE0A, ранее независимо проверенные дети исполняются без подмен.
+
+Наблюдение EYE/STP: ../../../Docs/ActionInputContextData.md#полная-подготовка-и-активация
+"""
 from collections import Counter
+from hashlib import sha256
 import json
 from ClassifyControlsTextDisplay import ROOT
 from CheckControlsTextQueue import base_memory
@@ -11,7 +15,7 @@ from ReferenceControlsPointRespawn import refresh
 from CheckActionRegionType import reference as region_type
 
 
-def main():
+def main(observe_eye=False):
     def read(name):
         return json.loads((ROOT/('Tools/Disasm/Reports/'+name+'.json')).read_text('utf-8'))
     for name in ('ControlsParameterTablesVerification','ActionApplyParametersVerification','ActionParameterActivationVerification'):
@@ -20,10 +24,34 @@ def main():
     baseline = [bytearray([0xA0+i]*0x4000) for i in range(8)]
     baseline[5],baseline[2],baseline[0] = bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
     baseline[1] = bytearray(base_memory()[0xC000:])
+    eye_accesses=Counter();final_counts=Counter();eye_pattern=bytes((0xA5+17*i)&255 for i in range(9))
+    class EyeMemory(RecordedBanks):
+        def __init__(self,**kwargs):
+            super().__init__(**kwargs)
+            for i,value in enumerate(eye_pattern):self[0x9B98+i]=value
+        def __getitem__(self,address):
+            if self.recording and isinstance(address,int) and 0x9B98<=address<0x9BA1:
+                eye_accesses['read',address]+=1
+            return super().__getitem__(address)
+        def __setitem__(self,address,value):
+            if self.recording and isinstance(address,int) and 0x9B98<=address<0x9BA1:
+                eye_accesses['write',address]+=1
+            super().__setitem__(address,value)
+    if observe_eye:
+        # Проверка наблюдателя настоящими LD A,(HL) и LD (HL),A для каждого байта.
+        probe=EyeMemory(banks=[bytearray(bank) for bank in baseline],out7ffd=0x11)
+        probe[0x4000],probe[0x4001]=0x7E,0x77;probe.writes=[]
+        cpu=Simulator(probe)
+        for address in range(0x9B98,0x9BA1):
+            cpu.registers[:]=get_registers({'PC':0x4000,'HL':address},None,False)
+            probe.recording=True;cpu.run();cpu.run();probe.recording=False
+        assert sum(eye_accesses.values())==18 and len(eye_accesses)==18
+        eye_accesses.clear()
     cases = 0
     count_by_page = Counter()
     def fixture(first,second,control,old):
-        memory = RecordedBanks(banks=[bytearray(bank) for bank in baseline],out7ffd=old)
+        memory_type=EyeMemory if observe_eye else RecordedBanks
+        memory = memory_type(banks=[bytearray(bank) for bank in baseline],out7ffd=old)
         put(memory,0x9BC1,[first&255,first>>8,second&255,second>>8,control])
         put(memory,0xBFFE,[0xFF,0x3F])
         return memory
@@ -91,6 +119,10 @@ def main():
         assert trace.writes==[(0x7FFD,0x10)] and actual_memory.o7ffd==0x10
         assert all(a==b for a,b in zip(actual_memory.banks,expected)) and Counter(actual_memory.writes)==Counter(writes)
         assert min(index for bank,index,_ in actual_memory.writes if bank==2 and index>=0x3F00)>=0x3FF4
+        if observe_eye:
+            assert bytes(actual_memory[0x9B98+i] for i in range(9))==eye_pattern
+            assert not eye_accesses
+            final_counts[actual_memory[0x688B]]+=1
         cases += 1
         count_by_page[old] += 1
     # Проверка всех управляющих байтов в каждой исходной координатной области.
@@ -109,10 +141,28 @@ def main():
         every_physical_ram_byte_and_write_checked=True,maximum_additional_stack_bytes=10,
         wrapper_extra_refresh_m1=64,game_field_names_proved=False,
         assembly_executed=False,irq_executed=False,native_execution=False)
-    (ROOT/'Tools/Disasm/Reports/ControlsParameterActivationVerification.json').write_bytes(
+    if observe_eye:
+        manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+        disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+        assert sha256(disk).hexdigest()==manifest['sha256']
+        for slot in (17,23):
+            entry=next(row for row in manifest['entries'] if row['slot']==slot)
+            assert (ROOT/(entry['path']+'.bin')).read_bytes()==disk[entry['offset']:entry['offset']+entry['length']]
+        assert set(final_counts)==set(range(7))
+        result.update(original_disk_sha256=manifest['sha256'],observed_EYE_STP_addresses=list(range(0x9B98,0x9BA1)),
+            nonzero_field_fixture=list(eye_pattern),CPU_read_accesses=0,CPU_write_accesses=0,
+            CPU_observer_positive_control_accesses=18,final_counter_distribution=dict(sorted(final_counts.items())),
+            final_counter_range=[0,6],full_DE0A_parent_and_activation_executed=True,
+            observer_covers_actual_parent_and_compositional_child=True,
+            whole_seed_pair_product_or_global_writers_exhausted=False,global_unusedness_proved=False)
+    name='ControlsParameterActivationEyeAccessVerification' if observe_eye else 'ControlsParameterActivationVerification'
+    (ROOT/('Tools/Disasm/Reports/'+name+'.json')).write_bytes(
         (json.dumps(result,indent=2)+'\n').encode('utf-8'))
     print(json.dumps(result,indent=2))
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--observe-eye',action='store_true')
+    main(observe_eye=parser.parse_args().observe_eye)

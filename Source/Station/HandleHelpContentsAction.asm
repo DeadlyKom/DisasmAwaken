@@ -54,7 +54,7 @@ ScrollTitles:   CALL @Station.DisableTextWrap.Entry
                 LD (@PanelHoverState.IndexRow), A
                 ; обновление callback на внутренний вход печати заголовков без новой рамки
                 LD HL, @Station.DrawHelpContents.RenderTitles
-                LD (#A265), HL
+                LD (@ScrollState.RenderCall), HL
                 ; подготовка предела 7 для восьми исходных CR-заголовков
                 LD HL, #0007
                 LD (#A235), HL

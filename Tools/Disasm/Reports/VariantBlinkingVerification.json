@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": 65791,
+  "outcomes": {
+    "other": 65535,
+    "selected_on": 128,
+    "selected_off": 128
+  },
+  "all_65536_resource_pointers": true,
+  "all_256_masks_for_Selected": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "input_mutable_mask_operand_checked": true,
+  "exact_all_registers_except_T": true,
+  "exact_only_mask_write_when_selected": true,
+  "M1_other": 6,
+  "M1_selected_on": 10,
+  "M1_selected_off": 12,
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "calls_stubbed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

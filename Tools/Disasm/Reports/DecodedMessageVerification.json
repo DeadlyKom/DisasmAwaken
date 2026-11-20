@@ -13,5 +13,18 @@
   "method": "original_6E76_and_PrintAfterLF_PrintText_DrawGlyph_against_text_cursor_and_font_xor_models",
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "every_instruction_opcode_prefix_and_R_checked": true,
+  "mutable_immediate_operands_checked_per_instruction": false,
+  "own_physical_bytes_checked": true,
+  "own_M1": 3,
+  "all_initial_R_per_message": true,
+  "varied_I_IM_IFF_preserved": true,
+  "R_bit7_preserved": true,
+  "full_M1_range": [
+    76,
+    45989
+  ],
+  "all_input_register_values_proved": false
 }

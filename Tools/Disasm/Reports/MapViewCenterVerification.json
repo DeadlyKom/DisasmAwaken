@@ -7,5 +7,24 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "M1_formula": "33 + clipped_X + clipped_Y",
+  "commands_formula": "26 + clipped_X + clipped_Y",
+  "M1_values": [
+    33,
+    34,
+    35
+  ],
+  "clamp_paths": {
+    "(True, True)": 916,
+    "(False, True)": 32996,
+    "(False, False)": 1804,
+    "(True, False)": 32874
+  },
+  "exact_four_origin_byte_writes_only": true,
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "interrupt_delivery_executed": false
 }

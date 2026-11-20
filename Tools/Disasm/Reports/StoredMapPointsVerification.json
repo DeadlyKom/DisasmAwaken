@@ -26,5 +26,24 @@
   "calls_stubbed": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "selection_refresh": {
+    "cases": 18432,
+    "all_initial_R_values": true,
+    "every_instruction_R_and_original_bytes_checked": true,
+    "all_registers_except_T_checked": true,
+    "own_M1": 8,
+    "center_M1_for_test_coordinates": 33,
+    "full_M1_range": [
+      57,
+      163
+    ],
+    "lookup_M1_range": [
+      16,
+      122
+    ],
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "independent_whole_lookup_M1_formula": false,
+    "interrupt_delivery_executed": false
+  }
 }

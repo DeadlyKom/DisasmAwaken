@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "profiles": 634,
+  "all_step_C_and_initial_E_L_values_separately": true,
+  "all_safe_tested_destination_pages_with_both_final_Carry_values": true,
+  "excluded_destination_pages": [
+    "5F stack",
+    "6D code",
+    "70 source"
+  ],
+  "joint_inputs_exhausted": false,
+  "exact_write_order_address_and_value_checked": true,
+  "all_flat_RAM_compared": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "M1_formula": "11*(256-initial_E)+2",
+  "CPU_stack_writes": 0,
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -5,6 +5,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
+import argparse
 
 from CheckActionParameterActivation import flat_action
 from CheckMapRaster import ObservedMemory
@@ -17,6 +18,10 @@ from skoolkit.simutils import get_registers, PC, SP, R, I, IM, IFF
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--cycle-seeds',action='store_true')
+    args=parser.parse_args()
+    cycle_seeds=[]
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
     assert sha256(DISK).hexdigest()==manifest['sha256']
     baseline=flat_action()
@@ -110,6 +115,10 @@ def main():
             assert m1==491+70*warm and minimum==stack-6
             assert list(memory)==expected,(initial_r,variant,'RAM')
             assert Counter(address for address,value in memory.writes)==writes,(initial_r,variant,'writes')
+            if args.cycle_seeds and variant==0:
+                # Сохранение только пятнадцати состояний после проверенного исходного профиля, не всей RAM.
+                cycle_seeds.append(dict(initial_R=initial_r,sampled_R=sampled,warm_calls=warm,
+                    states=[memory[address]+256*memory[address+1]+65536*memory[address+2] for _,_,address in STREAMS]))
             profiles.append(dict(variant=variant,initial_R=initial_r,sampled_R=sampled,warm_calls=warm,
                 total_stream0_calls=warm+7,M1=m1,final_R=r[R],final_HL=state['word'],final_F=r[1],
                 minimum_SP=minimum,stream0_fold=state['fold']))
@@ -127,6 +136,16 @@ def main():
         assert json.loads(path.read_bytes())==result
     else:
         path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if args.cycle_seeds:
+        assert len(cycle_seeds)==256 and {p['initial_R'] for p in cycle_seeds}==set(range(256))
+        seeds=dict(passed=True,original_disk_sha256=manifest['sha256'],
+            original_ACTION_sha256=sha256(payload(17)).hexdigest(),
+            stream_order=[index for index,_,_ in STREAMS],profiles=cycle_seeds,
+            original_state_profiles=256,all_verified_boot_profiles=len(profiles),
+            actual_Z80_initialization_executed=True,all_registers_memory_and_write_multiplicity_checked=True,
+            IRQ_executed=False,native_execution=False,assembly_executed=False)
+        target=ROOT/'Tools/Disasm/Reports/ActionBootRandomCycleSeedsVerification.json'
+        target.write_text(json.dumps(seeds,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='profiles'},ensure_ascii=False))
 
 

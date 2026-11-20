@@ -1,5 +1,6 @@
                 module Music
                 module AdvancePatternBC
+                ; [Фазовый допуск C и opcode входа тика](../../Docs/ModifiedOpcodeDomains.md#фаза-c-и-вход-tickdispatch)
                 ; Документация [декодирование паттернов](../../Docs/MusicPattern.md)
                 ; -----------------------------------------
                 ; Распределение фаз разбора B и C, счётчиков строк и кодов подготовки следующего кадра

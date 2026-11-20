@@ -1,5 +1,6 @@
                 module Music
                 module TickDispatch
+                ; [Писатели и исполнение двух opcode входа](../../Docs/ModifiedOpcodeDomains.md#фаза-c-и-вход-tickdispatch)
                 ; Документация [отложенные состояния каналов](../../Docs/MusicChannelStaging.md)
                 ; -----------------------------------------
                 ; Изменяемый вход тика, выбор синтеза либо перенос подготовленных параметров строки A

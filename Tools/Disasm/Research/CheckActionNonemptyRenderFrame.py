@@ -12,6 +12,7 @@ from CheckMusic import PC, SP, Simulator, get_registers
 from CheckScreenUpdate import PortTrace
 from ReferenceActionLogRatio import EXP, LOG
 from ReferenceActionPatchedVector import evaluate
+from skoolkit.simutils import H, L, xH, xL
 
 
 RETURN_FLAGS = {0xC0: (0x40, False), 0xC8: (0x40, True),
@@ -81,7 +82,7 @@ def code_bank(memory, address):
     return 2 if address >= 0x8000 else 5
 
 
-def main(report_name='ActionNonemptyRenderFrameVerification.json'):
+def main(report_name='ActionNonemptyRenderFrameVerification.json', *, observe_capture_pointer=False):
     flat = flat_action()
     baseline = [bytearray(0x4000) for _ in range(8)]
     for bank, start in ((5, 0x4000), (2, 0x8000), (0, 0xC000)):
@@ -102,6 +103,8 @@ def main(report_name='ActionNonemptyRenderFrameVerification.json'):
     profiles_with_tail_accesses = 0
     cases = 0
     catalogue = set()
+    pointer_boundaries = Counter()
+    captured_pointers = Counter()
     mixed = product((0, 12, 32, 64), ((0x1000,), (0x2000, 0x3000, 0x1000), (0x2200, 0x2200, 0x2200)),
                     (0, 0x180, 0x600, -1), ((0, 0, 0), (1, 7, 11)))
     originals = ((offset, (0x2200,), 0, (0, 0, 0)) for offset in range(0, 256, 2))
@@ -155,6 +158,11 @@ def main(report_name='ActionNonemptyRenderFrameVerification.json'):
                             len(order))
             order.insert(position, index)
         put(0xA100 + 64 * len(depths), 0x80FF)
+        if observe_capture_pointer:
+            # Фикстура разрешает захват и центрирует точку отсчёта, штатный источник запроса этим не доказывается.
+            memory[0xE310] = 0
+            memory[0x9B19], memory[0x9B1A] = 0x77, 0x2B
+            put(0x635C, 0)
 
         sim = Simulator(memory)
         trace = PortTrace(sim)
@@ -163,11 +171,27 @@ def main(report_name='ActionNonemptyRenderFrameVerification.json'):
         loaded, rendered = [], []
         context = (model, depths, lateral, phases, tail_pointer)
         case_paths = Counter()
+        current_record = None
+        scanning_records = True
         for _ in range(500000):
             r = sim.registers
             pc = r[PC]
             if pc == 0x3FFF:
                 break
+            if observe_capture_pointer:
+                if pc == 0xE4A6:
+                    scanning_records = False
+                if scanning_records and pc == 0xE0E4:
+                    current_record = r[H] * 256 + r[L]
+                    assert current_record in {0xA100 + 64 * index for index in range(len(depths) + 1)}, context
+                if scanning_records and current_record is not None:
+                    if pc in (0xAF43, 0xE14C, 0xE1B9, 0xE213, 0xE299, 0xE30F):
+                        assert r[xH] * 256 + r[xL] == current_record, (hex(pc), context)
+                        pointer_boundaries[pc] += 1
+                    if pc == 0xE366:
+                        # EXX уже выполнен, база текущей записи теперь находится в обычном HL.
+                        assert r[H] * 256 + r[L] == current_record, context
+                        assert current_record in {0xA100 + 64 * index for index in range(len(depths))}, context
             clip.observe(memory, r)
             if pc == 0xE4A6:
                 assert memory[0x9BA1] == 14 * order[0] and memory[0x9BA2] == 14 * len(order), context
@@ -194,6 +218,9 @@ def main(report_name='ActionNonemptyRenderFrameVerification.json'):
             memory.executing = True
             sim.run()
             memory.executing = False
+            if observe_capture_pointer and scanning_records and pc == 0xE366:
+                assert word(0x635C) == current_record and memory[0xE310] == 1, context
+                captured_pointers[current_record] += 1
             if returned is not None:
                 target, writer = returned
                 assert (r[PC], r[SP]) == (target, sp + 2), (pc, writer, target, context)
@@ -265,6 +292,14 @@ def main(report_name='ActionNonemptyRenderFrameVerification.json'):
                   ret_targets_and_last_writers_of_both_stack_bytes_observed=True,
                   ret_targets_on_page_cf=0, all_game_ret_paths_proved=False,
                   checked_order_payload_stack_and_paging=True, assembly_executed=False, native_execution=False)
+    if observe_capture_pointer:
+        assert captured_pointers and pointer_boundaries[0xE30F]
+        report.update(capture_pointer_profile=True,fixture_initial_Gate=0,
+            fixture_initial_reference_xy=[0x77,0x2B],fixture_initial_PendingRecord=0,
+            pointer_boundary_visits=[dict(pc=pc,count=count) for pc,count in sorted(pointer_boundaries.items())],
+            captured_record_bases=[dict(address=address,count=count) for address,count in sorted(captured_pointers.items())],
+            captured_pointer_matches_current_scan_record=True,
+            natural_gate_enable_event_proved=False,full_capture_pointer_invariant_proved=False)
     payload = json.dumps(report, indent=2) + '\n'
     (ROOT / 'Tools/Disasm/Reports' / report_name).write_text(payload, encoding='utf-8')
     print(payload)

@@ -235,7 +235,7 @@ RestoreContext: POP AF
                 ; разрешение IRQ с задержкой до завершения следующего JP
                 EI
                 ; продолжение сохранённого аппаратного PC через изменяемый JP вместо RET
-                JP #0000
+                JP @ModifiedCodeTemplateConst.ZeroTarget
 
                 endmodule
                 endmodule

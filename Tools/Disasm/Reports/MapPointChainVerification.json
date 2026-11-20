@@ -17,6 +17,9 @@
     0,
     10
   ],
+  "header_variants_checked": 176,
+  "all_header_bit_positions_varied": true,
+  "all_256_header_values_tested": false,
   "repeated_and_permuted_indices": true,
   "top_bottom_common_reject_checked": true,
   "individual_top_bottom_clipped_edges_tested": false,
@@ -31,7 +34,26 @@
   "irq_executed": false,
   "native_execution": false,
   "assembly_executed": false,
-  "header_variants_checked": 176,
-  "all_header_bit_positions_varied": true,
-  "all_256_header_values_tested": false
+  "every_instruction_R_and_original_opcode_checked": true,
+  "all_initial_R_values": true,
+  "mutable_immediate_operands_checked_each_step": false,
+  "raster_opcode_pairs_expected_from_captured_input_points_and_scene_mode": true,
+  "full_chain_R_traced_cases": 4224,
+  "raster_calls_with_expected_patch_sites": 13614,
+  "early_all_registers_except_T_checked_cases": 1358,
+  "all_final_registers_proved": false,
+  "normal_AF_DE_independently_checked_cases": 2866,
+  "normal_all_registers_except_T_checked_cases": 2866,
+  "normal_pending_AF_prime_cases": {},
+  "all_fixture_register_contexts_proved": true,
+  "side_clip_AF_prime_checked_at_original_return_cases": 4043,
+  "zero_count_M1": 3,
+  "one_count_M1": 5,
+  "observed_full_M1_range": [
+    3,
+    24747
+  ],
+  "independent_whole_chain_M1_formula": false,
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "interrupt_delivery_executed": false
 }

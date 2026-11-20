@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "total_cases": 131072,
+  "all_threshold_and_low_byte_pairs": true,
+  "entries": [
+    61969,
+    62435
+  ],
+  "stop_before_linked_attack_call": [
+    61975,
+    62442
+  ],
+  "stop_before_missile_create_call": 62012,
+  "common_tail_stop": 61688,
+  "counts": {
+    "02": {
+      "common_tail": 32655,
+      "missile_create_call": 241,
+      "linked_attack_call": 32640
+    },
+    "10": {
+      "common_tail": 32655,
+      "missile_create_call": 241,
+      "linked_attack_call": 32640
+    }
+  },
+  "matrices_equal": true,
+  "selection_matrix_sha256": "de1670d6321e478b2a38d66db1daa7ffa11ba9955854aed9231cd20b6f983693",
+  "matrix_order": "threshold_0_to_255_then_L_0_to_255",
+  "matrix_codes": {
+    "linked_attack_call": 0,
+    "missile_create_call": 1,
+    "common_tail": 2
+  },
+  "fixture_H": 95,
+  "fixture_ClassCode": 0,
+  "fixture_MissileDelay": 0,
+  "missile_create_possible_threshold_inclusive": [
+    0,
+    240
+  ],
+  "missile_create_excluded_threshold_inclusive": [
+    241,
+    255
+  ],
+  "memory_writes_in_executed_prefixes": 0,
+  "children_executed": false,
+  "random_stream_distribution_proved": false,
+  "full_state_entry_executed": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

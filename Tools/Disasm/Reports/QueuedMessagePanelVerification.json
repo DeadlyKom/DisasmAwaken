@@ -49,5 +49,19 @@
   "arbitrary_row_indices_valid": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_M1": 6,
+  "own_runtime_instructions_checked": 612,
+  "own_physical_and_prepared_Index10_Row_bytes_checked": true,
+  "own_instruction_R_checked": true,
+  "text_tail_all_registers_except_T_checked": true,
+  "text_tail_every_instruction_opcode_prefix_and_R_checked": true,
+  "text_tail_mutable_immediate_operands_checked_per_instruction": false,
+  "text_tail_full_M1_range": [
+    22,
+    42724
+  ],
+  "whole_frame_R_proved": false,
+  "HALT_is_skipped_in_model": true,
+  "actual_IRQ_and_wait_time_proved": false
 }

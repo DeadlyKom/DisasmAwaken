@@ -1,0 +1,2630 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "field_offset": 132,
+  "station_address": 39103,
+  "action_address": 40001,
+  "buffer_address": 16516,
+  "field_values": 256,
+  "original_copy_fragments_executed": 1024,
+  "stages": [
+    {
+      "region": "Station",
+      "start": 32423,
+      "end_exclusive": 32434,
+      "bank": 0,
+      "source": 38971,
+      "destination": 16384,
+      "length": 512,
+      "hex": "213b98110040010002edb0"
+    },
+    {
+      "region": "StationExit",
+      "start": 16951,
+      "end_exclusive": 16962,
+      "bank": 0,
+      "source": 16384,
+      "destination": 39869,
+      "length": 512,
+      "hex": "21004011bd9b010002edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 56576,
+      "end_exclusive": 56587,
+      "bank": 1,
+      "source": 39869,
+      "destination": 16384,
+      "length": 512,
+      "hex": "21bd9b110040010002edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 16928,
+      "end_exclusive": 16939,
+      "bank": 1,
+      "source": 16384,
+      "destination": 38971,
+      "length": 481,
+      "hex": "210040113b9801e101edb0"
+    }
+  ],
+  "station_reader": {
+    "PC": 28278,
+    "source": "Source/Station/PrintDecodedMessage.asm",
+    "all_256_values_reached_A": true,
+    "text_search_or_rendering_executed": false
+  },
+  "cases": [
+    {
+      "input": 0,
+      "stage_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reader_A": 0
+    },
+    {
+      "input": 1,
+      "stage_values": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reader_A": 1
+    },
+    {
+      "input": 2,
+      "stage_values": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reader_A": 2
+    },
+    {
+      "input": 3,
+      "stage_values": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "reader_A": 3
+    },
+    {
+      "input": 4,
+      "stage_values": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reader_A": 4
+    },
+    {
+      "input": 5,
+      "stage_values": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reader_A": 5
+    },
+    {
+      "input": 6,
+      "stage_values": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "reader_A": 6
+    },
+    {
+      "input": 7,
+      "stage_values": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "reader_A": 7
+    },
+    {
+      "input": 8,
+      "stage_values": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "reader_A": 8
+    },
+    {
+      "input": 9,
+      "stage_values": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "reader_A": 9
+    },
+    {
+      "input": 10,
+      "stage_values": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "reader_A": 10
+    },
+    {
+      "input": 11,
+      "stage_values": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "reader_A": 11
+    },
+    {
+      "input": 12,
+      "stage_values": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "reader_A": 12
+    },
+    {
+      "input": 13,
+      "stage_values": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "reader_A": 13
+    },
+    {
+      "input": 14,
+      "stage_values": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "reader_A": 14
+    },
+    {
+      "input": 15,
+      "stage_values": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "reader_A": 15
+    },
+    {
+      "input": 16,
+      "stage_values": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "reader_A": 16
+    },
+    {
+      "input": 17,
+      "stage_values": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "reader_A": 17
+    },
+    {
+      "input": 18,
+      "stage_values": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "reader_A": 18
+    },
+    {
+      "input": 19,
+      "stage_values": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "reader_A": 19
+    },
+    {
+      "input": 20,
+      "stage_values": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "reader_A": 20
+    },
+    {
+      "input": 21,
+      "stage_values": [
+        21,
+        21,
+        21,
+        21
+      ],
+      "reader_A": 21
+    },
+    {
+      "input": 22,
+      "stage_values": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "reader_A": 22
+    },
+    {
+      "input": 23,
+      "stage_values": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "reader_A": 23
+    },
+    {
+      "input": 24,
+      "stage_values": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "reader_A": 24
+    },
+    {
+      "input": 25,
+      "stage_values": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "reader_A": 25
+    },
+    {
+      "input": 26,
+      "stage_values": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "reader_A": 26
+    },
+    {
+      "input": 27,
+      "stage_values": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "reader_A": 27
+    },
+    {
+      "input": 28,
+      "stage_values": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "reader_A": 28
+    },
+    {
+      "input": 29,
+      "stage_values": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "reader_A": 29
+    },
+    {
+      "input": 30,
+      "stage_values": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "reader_A": 30
+    },
+    {
+      "input": 31,
+      "stage_values": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "reader_A": 31
+    },
+    {
+      "input": 32,
+      "stage_values": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "reader_A": 32
+    },
+    {
+      "input": 33,
+      "stage_values": [
+        33,
+        33,
+        33,
+        33
+      ],
+      "reader_A": 33
+    },
+    {
+      "input": 34,
+      "stage_values": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "reader_A": 34
+    },
+    {
+      "input": 35,
+      "stage_values": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "reader_A": 35
+    },
+    {
+      "input": 36,
+      "stage_values": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "reader_A": 36
+    },
+    {
+      "input": 37,
+      "stage_values": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "reader_A": 37
+    },
+    {
+      "input": 38,
+      "stage_values": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "reader_A": 38
+    },
+    {
+      "input": 39,
+      "stage_values": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "reader_A": 39
+    },
+    {
+      "input": 40,
+      "stage_values": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "reader_A": 40
+    },
+    {
+      "input": 41,
+      "stage_values": [
+        41,
+        41,
+        41,
+        41
+      ],
+      "reader_A": 41
+    },
+    {
+      "input": 42,
+      "stage_values": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "reader_A": 42
+    },
+    {
+      "input": 43,
+      "stage_values": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "reader_A": 43
+    },
+    {
+      "input": 44,
+      "stage_values": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "reader_A": 44
+    },
+    {
+      "input": 45,
+      "stage_values": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "reader_A": 45
+    },
+    {
+      "input": 46,
+      "stage_values": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "reader_A": 46
+    },
+    {
+      "input": 47,
+      "stage_values": [
+        47,
+        47,
+        47,
+        47
+      ],
+      "reader_A": 47
+    },
+    {
+      "input": 48,
+      "stage_values": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "reader_A": 48
+    },
+    {
+      "input": 49,
+      "stage_values": [
+        49,
+        49,
+        49,
+        49
+      ],
+      "reader_A": 49
+    },
+    {
+      "input": 50,
+      "stage_values": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "reader_A": 50
+    },
+    {
+      "input": 51,
+      "stage_values": [
+        51,
+        51,
+        51,
+        51
+      ],
+      "reader_A": 51
+    },
+    {
+      "input": 52,
+      "stage_values": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "reader_A": 52
+    },
+    {
+      "input": 53,
+      "stage_values": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "reader_A": 53
+    },
+    {
+      "input": 54,
+      "stage_values": [
+        54,
+        54,
+        54,
+        54
+      ],
+      "reader_A": 54
+    },
+    {
+      "input": 55,
+      "stage_values": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "reader_A": 55
+    },
+    {
+      "input": 56,
+      "stage_values": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "reader_A": 56
+    },
+    {
+      "input": 57,
+      "stage_values": [
+        57,
+        57,
+        57,
+        57
+      ],
+      "reader_A": 57
+    },
+    {
+      "input": 58,
+      "stage_values": [
+        58,
+        58,
+        58,
+        58
+      ],
+      "reader_A": 58
+    },
+    {
+      "input": 59,
+      "stage_values": [
+        59,
+        59,
+        59,
+        59
+      ],
+      "reader_A": 59
+    },
+    {
+      "input": 60,
+      "stage_values": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "reader_A": 60
+    },
+    {
+      "input": 61,
+      "stage_values": [
+        61,
+        61,
+        61,
+        61
+      ],
+      "reader_A": 61
+    },
+    {
+      "input": 62,
+      "stage_values": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "reader_A": 62
+    },
+    {
+      "input": 63,
+      "stage_values": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "reader_A": 63
+    },
+    {
+      "input": 64,
+      "stage_values": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "reader_A": 64
+    },
+    {
+      "input": 65,
+      "stage_values": [
+        65,
+        65,
+        65,
+        65
+      ],
+      "reader_A": 65
+    },
+    {
+      "input": 66,
+      "stage_values": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "reader_A": 66
+    },
+    {
+      "input": 67,
+      "stage_values": [
+        67,
+        67,
+        67,
+        67
+      ],
+      "reader_A": 67
+    },
+    {
+      "input": 68,
+      "stage_values": [
+        68,
+        68,
+        68,
+        68
+      ],
+      "reader_A": 68
+    },
+    {
+      "input": 69,
+      "stage_values": [
+        69,
+        69,
+        69,
+        69
+      ],
+      "reader_A": 69
+    },
+    {
+      "input": 70,
+      "stage_values": [
+        70,
+        70,
+        70,
+        70
+      ],
+      "reader_A": 70
+    },
+    {
+      "input": 71,
+      "stage_values": [
+        71,
+        71,
+        71,
+        71
+      ],
+      "reader_A": 71
+    },
+    {
+      "input": 72,
+      "stage_values": [
+        72,
+        72,
+        72,
+        72
+      ],
+      "reader_A": 72
+    },
+    {
+      "input": 73,
+      "stage_values": [
+        73,
+        73,
+        73,
+        73
+      ],
+      "reader_A": 73
+    },
+    {
+      "input": 74,
+      "stage_values": [
+        74,
+        74,
+        74,
+        74
+      ],
+      "reader_A": 74
+    },
+    {
+      "input": 75,
+      "stage_values": [
+        75,
+        75,
+        75,
+        75
+      ],
+      "reader_A": 75
+    },
+    {
+      "input": 76,
+      "stage_values": [
+        76,
+        76,
+        76,
+        76
+      ],
+      "reader_A": 76
+    },
+    {
+      "input": 77,
+      "stage_values": [
+        77,
+        77,
+        77,
+        77
+      ],
+      "reader_A": 77
+    },
+    {
+      "input": 78,
+      "stage_values": [
+        78,
+        78,
+        78,
+        78
+      ],
+      "reader_A": 78
+    },
+    {
+      "input": 79,
+      "stage_values": [
+        79,
+        79,
+        79,
+        79
+      ],
+      "reader_A": 79
+    },
+    {
+      "input": 80,
+      "stage_values": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "reader_A": 80
+    },
+    {
+      "input": 81,
+      "stage_values": [
+        81,
+        81,
+        81,
+        81
+      ],
+      "reader_A": 81
+    },
+    {
+      "input": 82,
+      "stage_values": [
+        82,
+        82,
+        82,
+        82
+      ],
+      "reader_A": 82
+    },
+    {
+      "input": 83,
+      "stage_values": [
+        83,
+        83,
+        83,
+        83
+      ],
+      "reader_A": 83
+    },
+    {
+      "input": 84,
+      "stage_values": [
+        84,
+        84,
+        84,
+        84
+      ],
+      "reader_A": 84
+    },
+    {
+      "input": 85,
+      "stage_values": [
+        85,
+        85,
+        85,
+        85
+      ],
+      "reader_A": 85
+    },
+    {
+      "input": 86,
+      "stage_values": [
+        86,
+        86,
+        86,
+        86
+      ],
+      "reader_A": 86
+    },
+    {
+      "input": 87,
+      "stage_values": [
+        87,
+        87,
+        87,
+        87
+      ],
+      "reader_A": 87
+    },
+    {
+      "input": 88,
+      "stage_values": [
+        88,
+        88,
+        88,
+        88
+      ],
+      "reader_A": 88
+    },
+    {
+      "input": 89,
+      "stage_values": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "reader_A": 89
+    },
+    {
+      "input": 90,
+      "stage_values": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "reader_A": 90
+    },
+    {
+      "input": 91,
+      "stage_values": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "reader_A": 91
+    },
+    {
+      "input": 92,
+      "stage_values": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "reader_A": 92
+    },
+    {
+      "input": 93,
+      "stage_values": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "reader_A": 93
+    },
+    {
+      "input": 94,
+      "stage_values": [
+        94,
+        94,
+        94,
+        94
+      ],
+      "reader_A": 94
+    },
+    {
+      "input": 95,
+      "stage_values": [
+        95,
+        95,
+        95,
+        95
+      ],
+      "reader_A": 95
+    },
+    {
+      "input": 96,
+      "stage_values": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "reader_A": 96
+    },
+    {
+      "input": 97,
+      "stage_values": [
+        97,
+        97,
+        97,
+        97
+      ],
+      "reader_A": 97
+    },
+    {
+      "input": 98,
+      "stage_values": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "reader_A": 98
+    },
+    {
+      "input": 99,
+      "stage_values": [
+        99,
+        99,
+        99,
+        99
+      ],
+      "reader_A": 99
+    },
+    {
+      "input": 100,
+      "stage_values": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "reader_A": 100
+    },
+    {
+      "input": 101,
+      "stage_values": [
+        101,
+        101,
+        101,
+        101
+      ],
+      "reader_A": 101
+    },
+    {
+      "input": 102,
+      "stage_values": [
+        102,
+        102,
+        102,
+        102
+      ],
+      "reader_A": 102
+    },
+    {
+      "input": 103,
+      "stage_values": [
+        103,
+        103,
+        103,
+        103
+      ],
+      "reader_A": 103
+    },
+    {
+      "input": 104,
+      "stage_values": [
+        104,
+        104,
+        104,
+        104
+      ],
+      "reader_A": 104
+    },
+    {
+      "input": 105,
+      "stage_values": [
+        105,
+        105,
+        105,
+        105
+      ],
+      "reader_A": 105
+    },
+    {
+      "input": 106,
+      "stage_values": [
+        106,
+        106,
+        106,
+        106
+      ],
+      "reader_A": 106
+    },
+    {
+      "input": 107,
+      "stage_values": [
+        107,
+        107,
+        107,
+        107
+      ],
+      "reader_A": 107
+    },
+    {
+      "input": 108,
+      "stage_values": [
+        108,
+        108,
+        108,
+        108
+      ],
+      "reader_A": 108
+    },
+    {
+      "input": 109,
+      "stage_values": [
+        109,
+        109,
+        109,
+        109
+      ],
+      "reader_A": 109
+    },
+    {
+      "input": 110,
+      "stage_values": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "reader_A": 110
+    },
+    {
+      "input": 111,
+      "stage_values": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "reader_A": 111
+    },
+    {
+      "input": 112,
+      "stage_values": [
+        112,
+        112,
+        112,
+        112
+      ],
+      "reader_A": 112
+    },
+    {
+      "input": 113,
+      "stage_values": [
+        113,
+        113,
+        113,
+        113
+      ],
+      "reader_A": 113
+    },
+    {
+      "input": 114,
+      "stage_values": [
+        114,
+        114,
+        114,
+        114
+      ],
+      "reader_A": 114
+    },
+    {
+      "input": 115,
+      "stage_values": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "reader_A": 115
+    },
+    {
+      "input": 116,
+      "stage_values": [
+        116,
+        116,
+        116,
+        116
+      ],
+      "reader_A": 116
+    },
+    {
+      "input": 117,
+      "stage_values": [
+        117,
+        117,
+        117,
+        117
+      ],
+      "reader_A": 117
+    },
+    {
+      "input": 118,
+      "stage_values": [
+        118,
+        118,
+        118,
+        118
+      ],
+      "reader_A": 118
+    },
+    {
+      "input": 119,
+      "stage_values": [
+        119,
+        119,
+        119,
+        119
+      ],
+      "reader_A": 119
+    },
+    {
+      "input": 120,
+      "stage_values": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "reader_A": 120
+    },
+    {
+      "input": 121,
+      "stage_values": [
+        121,
+        121,
+        121,
+        121
+      ],
+      "reader_A": 121
+    },
+    {
+      "input": 122,
+      "stage_values": [
+        122,
+        122,
+        122,
+        122
+      ],
+      "reader_A": 122
+    },
+    {
+      "input": 123,
+      "stage_values": [
+        123,
+        123,
+        123,
+        123
+      ],
+      "reader_A": 123
+    },
+    {
+      "input": 124,
+      "stage_values": [
+        124,
+        124,
+        124,
+        124
+      ],
+      "reader_A": 124
+    },
+    {
+      "input": 125,
+      "stage_values": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "reader_A": 125
+    },
+    {
+      "input": 126,
+      "stage_values": [
+        126,
+        126,
+        126,
+        126
+      ],
+      "reader_A": 126
+    },
+    {
+      "input": 127,
+      "stage_values": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "reader_A": 127
+    },
+    {
+      "input": 128,
+      "stage_values": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "reader_A": 128
+    },
+    {
+      "input": 129,
+      "stage_values": [
+        129,
+        129,
+        129,
+        129
+      ],
+      "reader_A": 129
+    },
+    {
+      "input": 130,
+      "stage_values": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "reader_A": 130
+    },
+    {
+      "input": 131,
+      "stage_values": [
+        131,
+        131,
+        131,
+        131
+      ],
+      "reader_A": 131
+    },
+    {
+      "input": 132,
+      "stage_values": [
+        132,
+        132,
+        132,
+        132
+      ],
+      "reader_A": 132
+    },
+    {
+      "input": 133,
+      "stage_values": [
+        133,
+        133,
+        133,
+        133
+      ],
+      "reader_A": 133
+    },
+    {
+      "input": 134,
+      "stage_values": [
+        134,
+        134,
+        134,
+        134
+      ],
+      "reader_A": 134
+    },
+    {
+      "input": 135,
+      "stage_values": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "reader_A": 135
+    },
+    {
+      "input": 136,
+      "stage_values": [
+        136,
+        136,
+        136,
+        136
+      ],
+      "reader_A": 136
+    },
+    {
+      "input": 137,
+      "stage_values": [
+        137,
+        137,
+        137,
+        137
+      ],
+      "reader_A": 137
+    },
+    {
+      "input": 138,
+      "stage_values": [
+        138,
+        138,
+        138,
+        138
+      ],
+      "reader_A": 138
+    },
+    {
+      "input": 139,
+      "stage_values": [
+        139,
+        139,
+        139,
+        139
+      ],
+      "reader_A": 139
+    },
+    {
+      "input": 140,
+      "stage_values": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "reader_A": 140
+    },
+    {
+      "input": 141,
+      "stage_values": [
+        141,
+        141,
+        141,
+        141
+      ],
+      "reader_A": 141
+    },
+    {
+      "input": 142,
+      "stage_values": [
+        142,
+        142,
+        142,
+        142
+      ],
+      "reader_A": 142
+    },
+    {
+      "input": 143,
+      "stage_values": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "reader_A": 143
+    },
+    {
+      "input": 144,
+      "stage_values": [
+        144,
+        144,
+        144,
+        144
+      ],
+      "reader_A": 144
+    },
+    {
+      "input": 145,
+      "stage_values": [
+        145,
+        145,
+        145,
+        145
+      ],
+      "reader_A": 145
+    },
+    {
+      "input": 146,
+      "stage_values": [
+        146,
+        146,
+        146,
+        146
+      ],
+      "reader_A": 146
+    },
+    {
+      "input": 147,
+      "stage_values": [
+        147,
+        147,
+        147,
+        147
+      ],
+      "reader_A": 147
+    },
+    {
+      "input": 148,
+      "stage_values": [
+        148,
+        148,
+        148,
+        148
+      ],
+      "reader_A": 148
+    },
+    {
+      "input": 149,
+      "stage_values": [
+        149,
+        149,
+        149,
+        149
+      ],
+      "reader_A": 149
+    },
+    {
+      "input": 150,
+      "stage_values": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "reader_A": 150
+    },
+    {
+      "input": 151,
+      "stage_values": [
+        151,
+        151,
+        151,
+        151
+      ],
+      "reader_A": 151
+    },
+    {
+      "input": 152,
+      "stage_values": [
+        152,
+        152,
+        152,
+        152
+      ],
+      "reader_A": 152
+    },
+    {
+      "input": 153,
+      "stage_values": [
+        153,
+        153,
+        153,
+        153
+      ],
+      "reader_A": 153
+    },
+    {
+      "input": 154,
+      "stage_values": [
+        154,
+        154,
+        154,
+        154
+      ],
+      "reader_A": 154
+    },
+    {
+      "input": 155,
+      "stage_values": [
+        155,
+        155,
+        155,
+        155
+      ],
+      "reader_A": 155
+    },
+    {
+      "input": 156,
+      "stage_values": [
+        156,
+        156,
+        156,
+        156
+      ],
+      "reader_A": 156
+    },
+    {
+      "input": 157,
+      "stage_values": [
+        157,
+        157,
+        157,
+        157
+      ],
+      "reader_A": 157
+    },
+    {
+      "input": 158,
+      "stage_values": [
+        158,
+        158,
+        158,
+        158
+      ],
+      "reader_A": 158
+    },
+    {
+      "input": 159,
+      "stage_values": [
+        159,
+        159,
+        159,
+        159
+      ],
+      "reader_A": 159
+    },
+    {
+      "input": 160,
+      "stage_values": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "reader_A": 160
+    },
+    {
+      "input": 161,
+      "stage_values": [
+        161,
+        161,
+        161,
+        161
+      ],
+      "reader_A": 161
+    },
+    {
+      "input": 162,
+      "stage_values": [
+        162,
+        162,
+        162,
+        162
+      ],
+      "reader_A": 162
+    },
+    {
+      "input": 163,
+      "stage_values": [
+        163,
+        163,
+        163,
+        163
+      ],
+      "reader_A": 163
+    },
+    {
+      "input": 164,
+      "stage_values": [
+        164,
+        164,
+        164,
+        164
+      ],
+      "reader_A": 164
+    },
+    {
+      "input": 165,
+      "stage_values": [
+        165,
+        165,
+        165,
+        165
+      ],
+      "reader_A": 165
+    },
+    {
+      "input": 166,
+      "stage_values": [
+        166,
+        166,
+        166,
+        166
+      ],
+      "reader_A": 166
+    },
+    {
+      "input": 167,
+      "stage_values": [
+        167,
+        167,
+        167,
+        167
+      ],
+      "reader_A": 167
+    },
+    {
+      "input": 168,
+      "stage_values": [
+        168,
+        168,
+        168,
+        168
+      ],
+      "reader_A": 168
+    },
+    {
+      "input": 169,
+      "stage_values": [
+        169,
+        169,
+        169,
+        169
+      ],
+      "reader_A": 169
+    },
+    {
+      "input": 170,
+      "stage_values": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "reader_A": 170
+    },
+    {
+      "input": 171,
+      "stage_values": [
+        171,
+        171,
+        171,
+        171
+      ],
+      "reader_A": 171
+    },
+    {
+      "input": 172,
+      "stage_values": [
+        172,
+        172,
+        172,
+        172
+      ],
+      "reader_A": 172
+    },
+    {
+      "input": 173,
+      "stage_values": [
+        173,
+        173,
+        173,
+        173
+      ],
+      "reader_A": 173
+    },
+    {
+      "input": 174,
+      "stage_values": [
+        174,
+        174,
+        174,
+        174
+      ],
+      "reader_A": 174
+    },
+    {
+      "input": 175,
+      "stage_values": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "reader_A": 175
+    },
+    {
+      "input": 176,
+      "stage_values": [
+        176,
+        176,
+        176,
+        176
+      ],
+      "reader_A": 176
+    },
+    {
+      "input": 177,
+      "stage_values": [
+        177,
+        177,
+        177,
+        177
+      ],
+      "reader_A": 177
+    },
+    {
+      "input": 178,
+      "stage_values": [
+        178,
+        178,
+        178,
+        178
+      ],
+      "reader_A": 178
+    },
+    {
+      "input": 179,
+      "stage_values": [
+        179,
+        179,
+        179,
+        179
+      ],
+      "reader_A": 179
+    },
+    {
+      "input": 180,
+      "stage_values": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "reader_A": 180
+    },
+    {
+      "input": 181,
+      "stage_values": [
+        181,
+        181,
+        181,
+        181
+      ],
+      "reader_A": 181
+    },
+    {
+      "input": 182,
+      "stage_values": [
+        182,
+        182,
+        182,
+        182
+      ],
+      "reader_A": 182
+    },
+    {
+      "input": 183,
+      "stage_values": [
+        183,
+        183,
+        183,
+        183
+      ],
+      "reader_A": 183
+    },
+    {
+      "input": 184,
+      "stage_values": [
+        184,
+        184,
+        184,
+        184
+      ],
+      "reader_A": 184
+    },
+    {
+      "input": 185,
+      "stage_values": [
+        185,
+        185,
+        185,
+        185
+      ],
+      "reader_A": 185
+    },
+    {
+      "input": 186,
+      "stage_values": [
+        186,
+        186,
+        186,
+        186
+      ],
+      "reader_A": 186
+    },
+    {
+      "input": 187,
+      "stage_values": [
+        187,
+        187,
+        187,
+        187
+      ],
+      "reader_A": 187
+    },
+    {
+      "input": 188,
+      "stage_values": [
+        188,
+        188,
+        188,
+        188
+      ],
+      "reader_A": 188
+    },
+    {
+      "input": 189,
+      "stage_values": [
+        189,
+        189,
+        189,
+        189
+      ],
+      "reader_A": 189
+    },
+    {
+      "input": 190,
+      "stage_values": [
+        190,
+        190,
+        190,
+        190
+      ],
+      "reader_A": 190
+    },
+    {
+      "input": 191,
+      "stage_values": [
+        191,
+        191,
+        191,
+        191
+      ],
+      "reader_A": 191
+    },
+    {
+      "input": 192,
+      "stage_values": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "reader_A": 192
+    },
+    {
+      "input": 193,
+      "stage_values": [
+        193,
+        193,
+        193,
+        193
+      ],
+      "reader_A": 193
+    },
+    {
+      "input": 194,
+      "stage_values": [
+        194,
+        194,
+        194,
+        194
+      ],
+      "reader_A": 194
+    },
+    {
+      "input": 195,
+      "stage_values": [
+        195,
+        195,
+        195,
+        195
+      ],
+      "reader_A": 195
+    },
+    {
+      "input": 196,
+      "stage_values": [
+        196,
+        196,
+        196,
+        196
+      ],
+      "reader_A": 196
+    },
+    {
+      "input": 197,
+      "stage_values": [
+        197,
+        197,
+        197,
+        197
+      ],
+      "reader_A": 197
+    },
+    {
+      "input": 198,
+      "stage_values": [
+        198,
+        198,
+        198,
+        198
+      ],
+      "reader_A": 198
+    },
+    {
+      "input": 199,
+      "stage_values": [
+        199,
+        199,
+        199,
+        199
+      ],
+      "reader_A": 199
+    },
+    {
+      "input": 200,
+      "stage_values": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "reader_A": 200
+    },
+    {
+      "input": 201,
+      "stage_values": [
+        201,
+        201,
+        201,
+        201
+      ],
+      "reader_A": 201
+    },
+    {
+      "input": 202,
+      "stage_values": [
+        202,
+        202,
+        202,
+        202
+      ],
+      "reader_A": 202
+    },
+    {
+      "input": 203,
+      "stage_values": [
+        203,
+        203,
+        203,
+        203
+      ],
+      "reader_A": 203
+    },
+    {
+      "input": 204,
+      "stage_values": [
+        204,
+        204,
+        204,
+        204
+      ],
+      "reader_A": 204
+    },
+    {
+      "input": 205,
+      "stage_values": [
+        205,
+        205,
+        205,
+        205
+      ],
+      "reader_A": 205
+    },
+    {
+      "input": 206,
+      "stage_values": [
+        206,
+        206,
+        206,
+        206
+      ],
+      "reader_A": 206
+    },
+    {
+      "input": 207,
+      "stage_values": [
+        207,
+        207,
+        207,
+        207
+      ],
+      "reader_A": 207
+    },
+    {
+      "input": 208,
+      "stage_values": [
+        208,
+        208,
+        208,
+        208
+      ],
+      "reader_A": 208
+    },
+    {
+      "input": 209,
+      "stage_values": [
+        209,
+        209,
+        209,
+        209
+      ],
+      "reader_A": 209
+    },
+    {
+      "input": 210,
+      "stage_values": [
+        210,
+        210,
+        210,
+        210
+      ],
+      "reader_A": 210
+    },
+    {
+      "input": 211,
+      "stage_values": [
+        211,
+        211,
+        211,
+        211
+      ],
+      "reader_A": 211
+    },
+    {
+      "input": 212,
+      "stage_values": [
+        212,
+        212,
+        212,
+        212
+      ],
+      "reader_A": 212
+    },
+    {
+      "input": 213,
+      "stage_values": [
+        213,
+        213,
+        213,
+        213
+      ],
+      "reader_A": 213
+    },
+    {
+      "input": 214,
+      "stage_values": [
+        214,
+        214,
+        214,
+        214
+      ],
+      "reader_A": 214
+    },
+    {
+      "input": 215,
+      "stage_values": [
+        215,
+        215,
+        215,
+        215
+      ],
+      "reader_A": 215
+    },
+    {
+      "input": 216,
+      "stage_values": [
+        216,
+        216,
+        216,
+        216
+      ],
+      "reader_A": 216
+    },
+    {
+      "input": 217,
+      "stage_values": [
+        217,
+        217,
+        217,
+        217
+      ],
+      "reader_A": 217
+    },
+    {
+      "input": 218,
+      "stage_values": [
+        218,
+        218,
+        218,
+        218
+      ],
+      "reader_A": 218
+    },
+    {
+      "input": 219,
+      "stage_values": [
+        219,
+        219,
+        219,
+        219
+      ],
+      "reader_A": 219
+    },
+    {
+      "input": 220,
+      "stage_values": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "reader_A": 220
+    },
+    {
+      "input": 221,
+      "stage_values": [
+        221,
+        221,
+        221,
+        221
+      ],
+      "reader_A": 221
+    },
+    {
+      "input": 222,
+      "stage_values": [
+        222,
+        222,
+        222,
+        222
+      ],
+      "reader_A": 222
+    },
+    {
+      "input": 223,
+      "stage_values": [
+        223,
+        223,
+        223,
+        223
+      ],
+      "reader_A": 223
+    },
+    {
+      "input": 224,
+      "stage_values": [
+        224,
+        224,
+        224,
+        224
+      ],
+      "reader_A": 224
+    },
+    {
+      "input": 225,
+      "stage_values": [
+        225,
+        225,
+        225,
+        225
+      ],
+      "reader_A": 225
+    },
+    {
+      "input": 226,
+      "stage_values": [
+        226,
+        226,
+        226,
+        226
+      ],
+      "reader_A": 226
+    },
+    {
+      "input": 227,
+      "stage_values": [
+        227,
+        227,
+        227,
+        227
+      ],
+      "reader_A": 227
+    },
+    {
+      "input": 228,
+      "stage_values": [
+        228,
+        228,
+        228,
+        228
+      ],
+      "reader_A": 228
+    },
+    {
+      "input": 229,
+      "stage_values": [
+        229,
+        229,
+        229,
+        229
+      ],
+      "reader_A": 229
+    },
+    {
+      "input": 230,
+      "stage_values": [
+        230,
+        230,
+        230,
+        230
+      ],
+      "reader_A": 230
+    },
+    {
+      "input": 231,
+      "stage_values": [
+        231,
+        231,
+        231,
+        231
+      ],
+      "reader_A": 231
+    },
+    {
+      "input": 232,
+      "stage_values": [
+        232,
+        232,
+        232,
+        232
+      ],
+      "reader_A": 232
+    },
+    {
+      "input": 233,
+      "stage_values": [
+        233,
+        233,
+        233,
+        233
+      ],
+      "reader_A": 233
+    },
+    {
+      "input": 234,
+      "stage_values": [
+        234,
+        234,
+        234,
+        234
+      ],
+      "reader_A": 234
+    },
+    {
+      "input": 235,
+      "stage_values": [
+        235,
+        235,
+        235,
+        235
+      ],
+      "reader_A": 235
+    },
+    {
+      "input": 236,
+      "stage_values": [
+        236,
+        236,
+        236,
+        236
+      ],
+      "reader_A": 236
+    },
+    {
+      "input": 237,
+      "stage_values": [
+        237,
+        237,
+        237,
+        237
+      ],
+      "reader_A": 237
+    },
+    {
+      "input": 238,
+      "stage_values": [
+        238,
+        238,
+        238,
+        238
+      ],
+      "reader_A": 238
+    },
+    {
+      "input": 239,
+      "stage_values": [
+        239,
+        239,
+        239,
+        239
+      ],
+      "reader_A": 239
+    },
+    {
+      "input": 240,
+      "stage_values": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "reader_A": 240
+    },
+    {
+      "input": 241,
+      "stage_values": [
+        241,
+        241,
+        241,
+        241
+      ],
+      "reader_A": 241
+    },
+    {
+      "input": 242,
+      "stage_values": [
+        242,
+        242,
+        242,
+        242
+      ],
+      "reader_A": 242
+    },
+    {
+      "input": 243,
+      "stage_values": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "reader_A": 243
+    },
+    {
+      "input": 244,
+      "stage_values": [
+        244,
+        244,
+        244,
+        244
+      ],
+      "reader_A": 244
+    },
+    {
+      "input": 245,
+      "stage_values": [
+        245,
+        245,
+        245,
+        245
+      ],
+      "reader_A": 245
+    },
+    {
+      "input": 246,
+      "stage_values": [
+        246,
+        246,
+        246,
+        246
+      ],
+      "reader_A": 246
+    },
+    {
+      "input": 247,
+      "stage_values": [
+        247,
+        247,
+        247,
+        247
+      ],
+      "reader_A": 247
+    },
+    {
+      "input": 248,
+      "stage_values": [
+        248,
+        248,
+        248,
+        248
+      ],
+      "reader_A": 248
+    },
+    {
+      "input": 249,
+      "stage_values": [
+        249,
+        249,
+        249,
+        249
+      ],
+      "reader_A": 249
+    },
+    {
+      "input": 250,
+      "stage_values": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "reader_A": 250
+    },
+    {
+      "input": 251,
+      "stage_values": [
+        251,
+        251,
+        251,
+        251
+      ],
+      "reader_A": 251
+    },
+    {
+      "input": 252,
+      "stage_values": [
+        252,
+        252,
+        252,
+        252
+      ],
+      "reader_A": 252
+    },
+    {
+      "input": 253,
+      "stage_values": [
+        253,
+        253,
+        253,
+        253
+      ],
+      "reader_A": 253
+    },
+    {
+      "input": 254,
+      "stage_values": [
+        254,
+        254,
+        254,
+        254
+      ],
+      "reader_A": 254
+    },
+    {
+      "input": 255,
+      "stage_values": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "reader_A": 255
+    }
+  ],
+  "limitations": [
+    "Исполняются отдельные исходные фрагменты, их входы и страницы подготовлены",
+    "Состояние загрузки ACTION и свежего STATIONF задано стендом, дисковые вызовы не исполняются",
+    "Перестановки BCD-пар вне позиции 84 и прочие префиксы переходов здесь не исполняются",
+    "Полётный код между копированиями, IRQ и нативный цикл не исполняются",
+    "Читатель загружает все байтовые значения, установленный текстовый договор охватывает только 0 и 1"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

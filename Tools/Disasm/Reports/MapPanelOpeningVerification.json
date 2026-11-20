@@ -1,5 +1,9 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1": 24,
+  "all_initial_R": true,
+  "whole_helper_R_not_checked": true,
   "cases_by_path": {
     "eleven_panels_whole_physical_list": 4096
   },

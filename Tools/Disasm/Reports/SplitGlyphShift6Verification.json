@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "sequential_ReturnGlyph": false,
+  "input_Carry_values": 2,
+  "cases": 28672,
+  "initial_R_values": 256,
+  "rows_entries": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "own_M1_formula": "18*N+6 carry / 18*N+9 no carry",
+  "full_M1_formula": "171 carry / 174 no carry",
+  "shift": 6,
+  "edge": false,
+  "split_prefix": true,
+  "own_M1": {
+    "1": [
+      24,
+      27
+    ],
+    "2": [
+      42,
+      45
+    ],
+    "3": [
+      60,
+      63
+    ],
+    "4": [
+      78,
+      81
+    ],
+    "5": [
+      96,
+      99
+    ],
+    "6": [
+      114,
+      117
+    ],
+    "7": [
+      132,
+      135
+    ]
+  },
+  "full_M1": {
+    "1": [
+      171,
+      174
+    ],
+    "2": [
+      171,
+      174
+    ],
+    "3": [
+      171,
+      174
+    ],
+    "4": [
+      171,
+      174
+    ],
+    "5": [
+      171,
+      174
+    ],
+    "6": [
+      171,
+      174
+    ],
+    "7": [
+      171,
+      174
+    ]
+  },
+  "every_original_instruction_and_R_checked": true,
+  "exact_XOR_write_sequence": true,
+  "full_restored_context_checked": true,
+  "no_stack_writes": true,
+  "frame_bytes": 16,
+  "synthetic_row_patterns": true,
+  "arbitrary_frame_overlap_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

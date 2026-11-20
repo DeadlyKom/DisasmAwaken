@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 61,
+  "all_local_instructions_reached": true,
+  "conditional_branches_both_followed": true,
+  "initial_H_unknown": true,
+  "own_indirect_write_sites": [
+    57237
+  ],
+  "own_indirect_write_domain_inclusive": [
+    50688,
+    50943
+  ],
+  "arbitrary_flags_coordinates_and_counter": true,
+  "termination_or_semantic_result_proved": false,
+  "scope": "Только исходный DF46..DFA5 при входе DF46, без изменения инструкций и вмешательства IRQ/NMI. PUSH HL пишет в CPU-стек, его область здесь не ограничивается.",
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

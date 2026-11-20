@@ -1,7 +1,9 @@
 """Сохранение геометрии, фильтр закрытия списка и пять HALT исходных команд меню."""
 from pathlib import Path
 from itertools import product
+import argparse
 import json
+from CheckPreviewFrame import FrameRefreshTrace
 import sys
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -96,11 +98,45 @@ def check_close_menu_chain(base):
     return result
 
 
+def check_hide(station,base,initial):
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xA770<=row['address']<0xA781]
+    for row in rows:
+        raw=bytes.fromhex(row['hex']);assert station[row['offset']:row['offset']+len(raw)]==raw
+    cases=0
+    for flags in range(256):
+        memory=MenuChainMemory(banks=[bank.copy() for bank in base],out7ffd=0x10)
+        simulator=Simulator(memory);simulator.registers[:]=initial;r=simulator.registers
+        put(memory,0x7FFE,[255,63]);r[A]=flags^0x5A;r[F]=flags;r[15]=flags;r[14]=flags^0xA5;r[26]=flags&1;r[27]=flags%3;r[PC]=0xA770
+        wanted=r.copy();before=[bytearray(bank) for bank in memory.banks];memory.events=[];memory.recording=True;proof=FrameRefreshTrace(rows,flags);wakes=0
+        while r[PC]!=0x3FFF:
+            if 0xA77B<=r[PC]<=0xA77F:
+                assert memory[r[PC]]==0x76;r[PC]+=1;wakes+=1
+            else:
+                proof.before(memory,r[PC],r[15]);simulator.run();proof.after(r[15])
+        memory.recording=False;proof.finish(r[15]);assert proof.m1==proof.steps==5 and wakes==5
+        wanted[A]=1;wanted[H:L+1]=[0x9A,0x58];wanted[SP]=0x8000;wanted[PC]=0x3FFF;wanted[15]=(flags&128)|((flags+5)&127)
+        assert all(r[index]==value for index,value in enumerate(wanted) if index!=25)
+        before[2][0x1A89:0x1A8B]=bytes((0x58,0x9A));before[2][0x1CAA]=1
+        assert all(bytes(bank)==bytes(expected) for bank,expected in zip(memory.banks,before))
+        assert sorted(memory.events)==[(0x9A89,0x58),(0x9A8A,0x9A),(0x9CAA,1)]
+        cases+=1
+    return dict(passed=True,hide_cases=cases,own_original_nonHALT_each_R_checked=True,executed_nonHALT_M1=5,
+                all_initial_F_and_R=True,full_context_except_time_checked=True,all_eight_banks_compared=True,
+                only_declared_three_bytes_written=True,no_stack_writes=True,
+                halt_opcode_wait_and_IRQ_excluded=True,irq_executed=False,native_execution=False,assembly_executed=False)
+
+
 def main():
-    _,_,base=make_context()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--hide-only',action='store_true');args=parser.parse_args()
+    station,_,base=make_context()
     initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,
                            'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,
                            '^BC':0x58BE,'^AF':0x69CF},None,False)
+    if args.hide_only:
+        report=check_hide(station,base,initial)
+        (ROOT/'Tools/Disasm/Reports/HideAllItemsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(report,ensure_ascii=False,indent=2));return
     saves=closes=hides=0;close_m1=set()
     def fixture():
         memory=MenuChainMemory(banks=[bank.copy() for bank in base],out7ffd=0x10)
@@ -174,17 +210,7 @@ def main():
         assert r[SP]==0x8000 and r[8]*256+r[9]==0xF3DE+2*len(expected)
         for reg in (*range(2,4),*range(10,12),*range(16,24)):assert r[reg]==initial[reg]
         closes+=1
-    # Проверка пяти исходных HALT с явным пробуждением, без подмены команды RET.
-    for flags in range(256):
-        memory,simulator,r=fixture();r[F]=flags;r[PC]=0xA770;wakes=0
-        while r[PC]!=0x3FFF:
-            if 0xA77B<=r[PC]<=0xA77F:
-                assert memory[r[PC]]==0x76;r[PC]+=1;wakes+=1
-            else:simulator.run()
-        assert wakes==5 and memory[0x9A89:0x9A8B]==[0x58,0x9A] and memory[0x9CAA]==1
-        assert (r[A],r[F],r[H],r[L],r[SP])==(1,flags,0x9A,0x58,0x8000)
-        for reg in (*range(2,6),*range(8,12),*range(16,24)):assert r[reg]==initial[reg]
-        hides+=1
+    hides=check_hide(station,base,initial)['hide_cases']
     report=dict(passed=True,method='original_menu_commands_geometry_copy_close_filter_and_explicit_halt_wakeups',
                 save_geometry_cases=saves,close_filter_cases=closes,hide_cases=hides,
                 close_menu_chain=check_close_menu_chain(base),

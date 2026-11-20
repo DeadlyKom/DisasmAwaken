@@ -12,6 +12,24 @@
   "exact_wrapper_stack_writes_checked": true,
   "entry": 28113,
   "continuation": 27980,
+  "action_zero_tail_alias": {
+    "file_offset": 39464,
+    "length": 56,
+    "sha256": "d4817aa5497628e7c77e6b606107042bbba3130888c5f47a375e6179be789fbb",
+    "cpu_range": [
+      64040,
+      64096
+    ],
+    "physical_bank": 0,
+    "reads_by_bank": {
+      "3": 9400
+    },
+    "no_bank0_reads_or_writes_in_checked_cases": true,
+    "bank0_original_bytes_preserved": true,
+    "drawing_entry_bank": 3,
+    "other_consumers_excluded": false,
+    "global_tail_purpose_proved": false
+  },
   "native_execution": false,
   "assembly_executed": false
 }

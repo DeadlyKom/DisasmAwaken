@@ -1,6 +1,7 @@
 """Физические изменения двух пятибайтовых списков, исходные поиски и точные направления LDIR/LDDR."""
 from pathlib import Path
-import json,sys
+import collections,json,sys
+from CheckPreviewFrame import FrameRefreshTrace
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
@@ -12,17 +13,36 @@ from CheckMapViewCenter import reference as center
 
 
 def main():
- _,_,banks=make_context();initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
+ station,_,banks=make_context();initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  m=SliceableMemory(banks=[b.copy() for b in banks],out7ffd=0x10);s=Simulator(m);trace=PortTrace(s);s.set_tracer(trace);counts=dict(toggle_a=0,insert_b=0,delete_b=0,clear_b=0,seek_b=0,cycle_a=0,center_key=0);shifted=0
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+ ranges=((0x7B61,0x7B9B),(0x7BAE,0x7BB6),(0x7BC0,0x7C1E),(0x7C24,0x7C4A),(0x7C64,0x7C7E),(0x7C8E,0x7CB6),(0x7D08,0x7D14),(0x7D14,0x7D24),(0x7D34,0x7D53))
+ groups={start:[row for region in flow if region['name']=='Station' for row in region['instructions'] if start<=row['address']<end] for start,end in ranges}
+ for rows in groups.values():
+  for row in rows:
+   raw=bytes.fromhex(row['hex']);assert station[row['offset']:row['offset']+len(raw)]==raw
+ # Проверка изменяемого Cursor по opcode LD HL,nn, его слово устанавливается сценарием.
+ groups[0x7C8E]=[dict(row,hex=row['hex'][:2]) if row['address']==0x7C98 else row for row in groups[0x7C8E]]
+ costs=collections.defaultdict(set);own_steps=collections.Counter();serial=0
  def put(address,data):
   for i,b in enumerate(data):m[address+i]=b
  def fixture(a,b,selected,cursor):
   m.out7ffd(0x10);m[0x6306]=0x10;m[0x78D7]=0xA7;put(0x990A,b''.join(a)+bytes([0x80]));put(0x993D,b''.join(b)+bytes([0x80]));put(0x9844,selected);put(0x6309,cursor.to_bytes(2,'little'));put(0x7FFE,[255,63]);s.registers[:]=initial
- def run(entry):
-  r=s.registers;r[PC]=entry
+ def run(entry,allow_center=False):
+  nonlocal serial
+  r=s.registers;r[PC]=entry;r[15]=serial&255;serial+=1
+  own={start:FrameRefreshTrace(rows,r[15]) for start,rows in groups.items()}
+  def finish():
+   if entry==0x7C64:assert own[entry].m1==9+6*((r[H]*256+r[L]-0x993D)//5)
+   for start,proof in own.items():
+    if proof.steps:costs[start].add(proof.m1);own_steps[start]+=proof.steps
+   return r[PC]
   for _ in range(10000):
-   if r[PC] in (0x7B9B,0x7C4A,0x7D14,0x3FFF):return r[PC]
+   if r[PC] in ((0x7B9B,0x7C4A,0x3FFF) if allow_center else (0x7B9B,0x7C4A,0x7D14,0x3FFF)):return finish()
+   proof=next((proof for proof in own.values() if r[PC] in proof.instructions),None)
+   if proof:proof.before(m,r[PC],r[15])
    s.run()
+   if proof:proof.after(r[15])
   raise AssertionError(('instruction_limit',hex(entry),hex(r[PC])))
  def assert_common(expected_a,expected_b,pending=1):
   assert bytes(m[0x990A:0x993D])==b''.join(expected_a)+bytes([0x80]) and bytes(m[0x993D:0x9970])==b''.join(expected_b)+bytes([0x80])
@@ -60,6 +80,19 @@ def main():
    rows=[empty[i] if mask&(1<<i) else filled[i] for i in range(10)];rows[position]=selected;expected=rows.copy()
    expected[position:9]=rows[position+1:];expected[9]=bytes([255])+rows[9][1:]
    fixture(filled,rows,selected,0x993D+5*position);assert run(0x7BC0)==0x7C4A;assert_common(filled,expected);counts['delete_b']+=1
+ # Проверка точного маркера 80 для всех длин от нуля до десяти, прочие отрицательные коды очищаются.
+ clear_lengths=0
+ for quantity in range(11):
+  for marker in (0x7F,0x81,0xFE,0xFF):
+   rows=[bytes([marker])+row[1:] for row in filled]
+   fixture(filled,rows,selected,0x993D+45);m[0x993D+5*quantity]=0x80
+   expected=bytearray(m[0x993D:0x9970])
+   for index in range(quantity):expected[5*index]=255
+   assert run(0x7C64)==0x7C4A and bytes(m[0x993D:0x9970])==expected
+   assert m[0x6309:0x630B]==[0x3D,0x99] and m[0x78D7]==1
+   assert s.registers[H]*256+s.registers[L]==0x993D+5*quantity and s.registers[B:C+1]==[0,5]
+   assert s.registers[A:F+1]==[0x80,0x42] and s.registers[SP]==0x7FFE
+   clear_lengths+=1
  # Проверка очистки только первого байта каждой записи, остальных четырёх байтов и курсора.
  for mask in range(1024):
   rows=[empty[i] if mask&(1<<i) else filled[i] for i in range(10)];expected=[bytes([255])+p[1:] for p in rows]
@@ -71,6 +104,16 @@ def main():
    if position<10:rows[position]=key
    fixture(filled,rows,key[:4]+bytes([variant^255]),0x993D+45);stop=run(0x7D34);assert stop==(0x7B9B if position<10 else 0x3FFF);assert_common(filled,rows)
    assert m[0x6309]+256*m[0x630A]==0x993D+5*(position if position<10 else 9);counts['seek_b']+=1
+ # Проверка полного контекста раннего выхода цикла для всех входных F, первой FF достаточно для отказа.
+ cycle_early=0
+ for flags in range(256):
+  fixture(empty,filled,selected,0x993D);r=s.registers;r[F]=flags;seed=serial&255;r[14]=flags^0xA5;r[26]=flags&1;r[27]=flags%3;wanted=r.copy();before=[bytes(bank) for bank in m.banks]
+  assert run(0x7C8E)==0x3FFF
+  wanted[A]=0;wanted[F]=0x50|(flags&1);wanted[15]=(seed&128)|((seed+5)&127);wanted[PC]=0x3FFF;wanted[SP]=0x8000
+  assert all(r[index]==value for index,value in enumerate(wanted) if index!=25)
+  expected=list(before);bank=bytearray(expected[5]);bank[0x38D7]=1;expected[5]=bytes(bank)
+  assert [bytes(bank) for bank in m.banks]==expected
+  cycle_early+=1
  # Проверка циклического выбора A, пустота в первой записи запрещает действие даже при последующих занятых.
  for mask in range(1024):
   rows=[empty[i] if mask&(1<<i) else filled[i] for i in range(10)]
@@ -90,16 +133,13 @@ def main():
     if matched:rows[0]=key
     fixture(rows,empty,selected,0x993D);put(0x6304,[size,255-size]);put(0x983F,key[:4]+bytes([size^255]));r=s.registers;r[D],r[E]=first>>8,first&255;r[H],r[L]=second>>8,second&255
     entry=0x7D08 if size&1 else 0x7D14;r[PC]=entry
-    # Продолжение через 7D14 разрешено только в этой проверке, в циклическом выборе это граница наблюдения.
-    for _ in range(3000):
-     if r[PC]==0x7B9B:break
-     s.run()
-    else:raise AssertionError('Центрирование не достигло хвоста рисунка')
+    # Проверка продолжения через 7D14 только в центрировании, циклический выбор останавливается перед ним.
+    assert run(entry,allow_center=True)==0x7B9B
     x=((first&255)<<8)|(second&255);y=(first&0xFF00)|(second>>8);cx,cy,flags=center(x,y,size,255-size)
     assert bytes(m[0x6300:0x6304])==bytes([cx&255,cy&255,cx>>8,cy>>8]) and bytes(m[0x9844:0x9849])==key[:4]+bytes([size if matched else 0])
     assert (r[H]*256+r[L],r[D]*256+r[E],r[B]*256+r[C],r[A],r[F],r[SP])==(((cy>>8)<<8)|(cx>>8),((cy&255)<<8)|(cx&255),0xFF00|(-((255-size)>>1)&255),0x10,flags,0x7FFE)
     assert m[0x78D7]==(1 if entry==0x7D08 else 0xA7) and m[0x6306]==0x10 and r[10:12]==initial[10:12];counts['center_key']+=1
- report=dict(passed=True,cases=counts,shifted_insert_cases=shifted,variant_ignored_by_lookup=True,all_ten_slot_hole_masks=True,insertion_immediate_hole_and_shifted_hole_have_different_target=True,first_byte_only_tombstones=True,scope='original_mutations_and_banked_lookup_until_refresh_or_secondary_order_entry',redraw_executed=False,secondary_order_executed=False,irq_executed=False,native_execution=False,assembly_executed=False)
+ report=dict(passed=True,cycle_early_all_F_full_context_except_time=cycle_early,selection_own_each_R_checked=True,cycle_mutable_cursor_opcode_only=True,selection_original_full_bytes_except_cursor_immediate=True,selection_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key>=0x7C8E},mutation_own_original_full_bytes_each_R_checked=True,mutation_initial_R_values=256,clear_lengths_0_to_10_and_nonterminating_negative_bytes=clear_lengths,mutation_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key<0x7C8E},mutation_own_steps_by_address={hex(key):value for key,value in own_steps.items() if key<0x7C8E},banked_search_and_redraw_R_not_checked=True,cases=counts,shifted_insert_cases=shifted,variant_ignored_by_lookup=True,all_ten_slot_hole_masks=True,insertion_immediate_hole_and_shifted_hole_have_different_target=True,first_byte_only_tombstones=True,scope='original_mutations_and_banked_lookup_until_refresh_or_secondary_order_entry',redraw_executed=False,secondary_order_executed=False,irq_executed=False,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/StoredPointEditsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

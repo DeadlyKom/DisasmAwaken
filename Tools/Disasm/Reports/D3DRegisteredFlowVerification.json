@@ -1,8 +1,8 @@
 {
   "passed": true,
   "region": "D3D",
-  "instructions": 4084,
-  "procedure_roots": 70,
+  "instructions": 4086,
+  "procedure_roots": 71,
   "calls": 58,
   "branches": 394,
   "indirect_continuations": 7,

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "total_cases": 2375,
+  "cases_by_kind": {
+    "canonical_positions_and_routes": 2000,
+    "canonical_rejection": 375
+  },
+  "routes": {
+    "three_components": 2300,
+    "state_off": 1000,
+    "request_warning": 620,
+    "class12_missing": 250,
+    "arm_warning": 418,
+    "bound_0": 25,
+    "bound_1": 25,
+    "bound_2": 25,
+    "warning_disarmed": 12
+  },
+  "queue_results": {
+    "accepted": 620
+  },
+  "all_words_in_each_component": false,
+  "all_scale_HL_words_at_E5A0": false,
+  "all_256_class_codes_at_five_entries": false,
+  "all_five_original_dispatch_entries": true,
+  "independent_numeric_oracle": true,
+  "exact_registers_except_R": true,
+  "all_26_physical_record_positions": false,
+  "refresh_R_proved": false,
+  "all_physical_ram_bytes_proved": true,
+  "write_multiplicity_proved": true,
+  "actual_children_and_banked_queue_executed": true,
+  "partial_component_updates_preserved_on_rejection": true,
+  "all_queue_cursors": false,
+  "queue_masks_checked": 1,
+  "full_component_product_exhausted": false,
+  "all_possible_base_offset_pairs_exhausted": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "timing_proved": false,
+  "all_25_ordinary_record_positions": true,
+  "original_marker_address": 42816,
+  "original_marker_word": 32896,
+  "original_marker_preserved_after_each_case": true,
+  "PLAYER_A780_to_A794_preserved_after_each_case": true,
+  "classes_checked": [
+    18,
+    20
+  ],
+  "synthetic_26_slot_list_used": false
+}

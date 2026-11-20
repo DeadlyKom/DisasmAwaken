@@ -4,7 +4,7 @@
 
 При ненулевом новом таймере [PrepareLinkedRecordContext](../Source/Action/PrepareLinkedRecordContext.asm) выбирает связанную запись и сохраняет Components текущей. Если он вернул Z, обработчик сразу продолжает общий F0F8. Иначе обновляется отдельный поток 0.
 
-При L нового слова не меньше полного Unknown11 управление передаётся в [CheckMissileSpawnWindow](../Source/Action/CheckMissileSpawnWindow.asm). Его проверки A=F0, H>=5F, класса и MissileRepeatDelay могут создать ребёнка и обновить MissileRepeatDelay. При L<Unknown11 исполняется [CheckAndToggleLinkedOverlay](../Source/Action/CheckAndToggleLinkedOverlay.asm) до полного возврата, включая оба проецируемых вектора, отсечение и XOR-пиксели. Его Carry обработчик игнорирует. Оба пути затем доходят до F0F8.
+При L нового слова не меньше полного Unknown11 управление передаётся в [CheckMissileSpawnWindow](../Source/Action/CheckMissileSpawnWindow.asm). Его проверки A=F0, H>=5F, класса и MissileDelay могут создать ребёнка и обновить MissileDelay. При L<Unknown11 исполняется [CheckAndToggleLinkedOverlay](../Source/Action/CheckAndToggleLinkedOverlay.asm) до полного возврата, включая оба проецируемых вектора, отсечение и XOR-пиксели. Его Carry обработчик игнорирует. Оба пути затем доходят до F0F8.
 
 IX, I, IM, IFF и paging сохраняются. Рабочие пары, альтернативные регистры и IY определяются реально достигнутыми детьми. Внешний SP сохраняется. Изменения таймера, кэша и обратной связи не откатываются при последующем экранном отказе.
 

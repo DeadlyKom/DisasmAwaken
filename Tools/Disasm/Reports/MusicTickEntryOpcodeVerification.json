@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "source_script_sha256": "ea7ba73fcaf729d612276ab47de7c1a5e7e93cb9a869133d0a5e63949e8c4b87",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_instructions_checked": 9,
+  "phase_cases": 256,
+  "paths": {
+    "channel_C": 1,
+    "channel_B": 1,
+    "ordinary_return": 254
+  },
+  "AdvanceC_reached_only_for_initial_phase_1": true,
+  "A_before_AdvanceC_INC_always_0": true,
+  "writer_value": 1,
+  "registered_entry_opcode_writer_sites": [
+    56869,
+    58299
+  ],
+  "entry_opcode_domain_under_checked_paths": [
+    1,
+    195
+  ],
+  "original_C3_entry_runs": 255,
+  "modified_01_entry_runs": 1,
+  "full_RAM_and_all_write_events_checked": true,
+  "phase_operand_prepared_for_each_case": true,
+  "actual_other_channel_bodies_full_frames_and_indirect_middle_entries_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

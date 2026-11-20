@@ -1,7 +1,9 @@
 """Два исходных рисователя окна, включая ручную инъекцию аппаратного PUSH PC в заимствованный стек."""
 from pathlib import Path
 from itertools import product
+import argparse
 import hashlib
+from CheckPreviewFrame import FrameRefreshTrace
 import json
 import sys
 
@@ -19,6 +21,7 @@ from CheckGlyphRenderer import and_flags
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--body-only',action='store_true');args=parser.parse_args()
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
     entry=next(e for e in manifest['entries'] if e['slot']==4)
     source=(ROOT/(entry['path']+'.sectors.bin')).read_bytes()
@@ -33,6 +36,12 @@ def main():
                     memory[instruction['address']:instruction['address']+len(raw)]=raw
     simulator=Simulator(memory);simulator.run(start=0x41B7,stop=0x41E3)
     original=memory[:];dis=decoder(original)
+    body_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xA05B<=row['address']<0xA102]
+    for row in body_rows:
+        raw=bytes.fromhex(row['hex']);assert source[row['offset']:row['offset']+len(raw)]==raw
+    # Проверка opcode двух изменяемых операндов, их значения отдельно сверяются с режимом заливки и исходным SP.
+    body_rows=[dict(row,hex=row['hex'][:2]) if row['address'] in (0xA0A2,0xA0C0) else row for row in body_rows]
+    body_costs=set();body_seeds=set();root_costs=set()
     initial=get_registers({'SP':0x7FFE,'HL':0x7000,'DE':0x247A,'BC':0x36C9,'IX':0x2468,
                            'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
     bindings=[tuple(memory[a:a+2]) for a in range(0x99B6,0x99C2,2)]
@@ -57,6 +66,8 @@ def main():
         memory[0x7FFE:0x8000]=[255,63]
         simulator.registers[:]=initial;r=simulator.registers;r[PC]=0xA05B;r[IFF]=1
         simulator.set_tracer(InterruptPorts(bindings,0,0xA5))
+        seed=(body_cases*73+19)&255;r[15]=seed;r[14]=seed^0xA5;r[27]=seed%3;proof=FrameRefreshTrace(body_rows,seed);root_m1=0;body_seeds.add(seed)
+        before_memory=memory[:] if interrupt_slot is None else None
         injected=False
         for step in range(18000):
             pc=r[PC]
@@ -73,11 +84,11 @@ def main():
                 assert memory[0xA104:0xA116]==original[0xA104:0xA116]
                 injections+=1;irq_stack_positions.add(sp);injected=True
             assert 0xA05B<=r[PC]<0xA102,hex(r[PC])
-            instruction=dis.disassemble(r[PC],r[PC]+1,'h')[0]
-            raw=bytes(memory[r[PC]:r[PC]+len(instruction.bytes)])
+            raw=proof.instructions[r[PC]]
             if raw==bytes(original[r[PC]:r[PC]+len(raw)]):observed[f'{r[PC]:04X}']=raw.hex()
             else:assert r[PC] in (0xA0A2,0xA0C0)
-            simulator.run()
+            pc=r[PC];proof.before(memory,pc,r[15]);simulator.run();proof.after(r[15])
+            if pc<0xA0C4:root_m1+=proof.increment
         else:raise AssertionError('Заливка не завершилась')
         assert interrupt_slot is None or injected
         expected=baseline[:];fill=0 if mode&1 else 255
@@ -85,11 +96,25 @@ def main():
             address=bitmap_address(row,x+1)-0x4000
             expected[address:address+width-2]=[fill]*(width-2)
         assert memory[0x4000:0x6000]==expected,(x,y,width,height,mode)
+        if interrupt_slot is None:
+            expected_memory=before_memory[:];expected_memory[0x4000:0x6000]=expected
+            expected_memory[0xA0A3]=fill;expected_memory[0xA0C1:0xA0C3]=[0xFE,0x7F]
+            assert memory[:]==expected_memory
         assert r[SP]==0x8000 and r[H]*256+r[L]==0xA102-2*(width-1)
         assert r[D]*256+r[E]==bitmap_address(8*(y+height-1),x+1)
         assert r[B]==0 and r[C]==(bitmap_address(8*(y+height-2),x+1)&255)
         assert r[8:12]==initial[8:12] and r[16:24]==initial[16:24]
         assert memory[0xA0A3]==fill and memory[0xA0C1:0xA0C3]==[0xFE,0x7F]
+        # Расчёт независимого M1, восемь строк каждой группы и коррекция D только без переноса E+32.
+        setup_m1=sum(2 if bytes.fromhex(row['hex'])[0] in (0xCB,0xED,0xDD,0xFD) else 1 for row in body_rows if row['address']<0xA09F)-int(not mode&1)
+        groups=height-3;corrections=sum((bitmap_address(8*(y+2+j),x+1)&255)<224 for j in range(groups))
+        assert setup_m1==41+(mode&1)
+        expected_root=setup_m1+23*groups+3*corrections+2
+        expected_total=expected_root+8*groups*(2*width-2)
+        assert root_m1==expected_root and proof.m1==expected_total
+        if interrupt_slot is None:proof.finish(r[15])
+        assert r[14]==seed^0xA5 and r[27]==seed%3
+        body_costs.add(proof.m1);root_costs.add(root_m1)
         body_cases+=1
 
     # Проверка всех штатных размеров тела на противоположных краях и обоих значениях разряда заливки.
@@ -98,6 +123,15 @@ def main():
     # Проверка каждого положения SP, которое достигается восемью возвратами одного знакоместа.
     for width,height,slot,mode in product((2,3,16,32),(4,12,24),range(9),(0,255)):
         run_body(0,0,width,height,mode,slot)
+    body_report=dict(passed=True,body_cases=body_cases,injected_isr_calls=injections,original_body_each_R_checked=True,
+                     mutable_fill_and_saved_SP_opcode_only=True,independent_M1_formula_checked=True,
+                     own_root_M1_min=min(root_costs),own_root_M1_max=max(root_costs),
+                     total_body_M1_min=min(body_costs),total_body_M1_max=max(body_costs),initial_R_values=len(body_seeds),
+                     exact_bitmap_oracle=True,no_IRQ_whole_64K_RAM_compared=body_cases-injections,manual_IRQ_ack_M1_not_modelled=True,full_ISR_R_not_checked=True,
+                     hardware_irq_timing=False,native_execution=False,assembly_executed=False)
+    (ROOT/'Tools/Disasm/Reports/WindowBodyRefreshVerification.json').write_text(json.dumps(body_report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if args.body_only:
+        print(json.dumps(body_report,ensure_ascii=False,indent=2));return
     # Проверка четырёхбайтовой иконки в 32 пиксельные строки с произвольным исходным BC.
     image=[(i*19+0x35)&255 for i in range(128)]
     for x,y,bc in product(range(28),range(20),(0,1,127,128,65535)):

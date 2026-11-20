@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "cases": 512,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_station_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "saved_context_offset": 204,
+  "target_address": 39175,
+  "physical_bank": 2,
+  "profiles": [
+    {
+      "hardware_word_address": 39175,
+      "interrupted_SP": 39177,
+      "target_read_pc": 39869,
+      "cases": 256,
+      "instruction_count": 311,
+      "full_eight_bank_RAM_compared": true,
+      "original_commands_equal_for_all_values": true
+    },
+    {
+      "hardware_word_address": 39174,
+      "interrupted_SP": 39176,
+      "target_read_pc": 39871,
+      "cases": 256,
+      "instruction_count": 311,
+      "full_eight_bank_RAM_compared": true,
+      "original_commands_equal_for_all_values": true
+    }
+  ],
+  "full_original_nonmusic_ISR_and_input_children_executed": true,
+  "target_read_once_and_no_CPU_target_writes": true,
+  "all_saved_registers_and_return_PC_checked": true,
+  "hardware_PC_push_is_fixture": true,
+  "hardware_interrupt_entry": false,
+  "interrupted_SP_reachable_in_game_proved": false,
+  "other_inputs_or_music_modes_exhausted": false,
+  "semantic_field_purpose_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

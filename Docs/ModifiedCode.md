@@ -4,23 +4,198 @@
 отдельно доказанные косвенные и межмодульные цели. Они включают сохранение SP, операнды и переключаемые
 ветви. Не перечисляют все косвенные записи и генерируемые области.
 
+Для ScrollState.RenderCall по #A265 проверяется полнота девяти прямых
+записей LD (#A265),HL в коде станции. Добавлены ранее пропущенные
+писатели #6927 из HandleModelDescriptionClick и #701A из HandleTradePanelClick.
+Предшествующие LD HL задают соответственно #6952 и #708E, исходные
+байты обеих пар команд и изменяемого CALL #0000 сверены с TRD.
+Удаление одного писателя из копии реестра отвергается проверкой.
+Исправлены регистрация и описание, инструкции игры не менялись.
+
+Общая сверка прямых LD (nn),A/HL/DE/BC/SP/IX/IY обнаружила ещё
+26 пропущенных писателей фиксированных окон, 23 в Station и 3 в Action.
+Для каждой новой записи сверены дисковые байты писателя и цели,
+принадлежность текущим процедурам, размер записываемого операнда и
+физическое размещение в SourceMap. Адреса обоих концов находятся
+в фиксированных окнах #4000..#BFFF, банк 5 ниже #8000 и банк 2 выше.
+Код процедур не изменён, добавлены только записи реестра и таблицы.
+
+Проверка теперь сопоставляет с реестром все 438 таких прямых пар,
+начальный адрес записи которых лежит внутри зарегистрированной
+инструкции той же области. Пропуск писателя отвергается контрольной
+проверкой на копии реестра. Это отдельная проверка полноты данного
+класса записей, она не заменяет анализ косвенных и межмодульных записей.
+
+[Кандидаты банкового окна](../Tools/Disasm/Reports/DirectCodeWriteCandidates.json)
+содержали 79 числовых совпадений перед завершающей банковой квалификацией. Они не добавляются автоматически
+в доказанную самомодификацию: для них требуется проверить выбранный
+банк и физического владельца адреса. Писатель может менять данные
+другого банка по тому же CPU-адресу. Сохранены хеши исходного диска,
+реестра и ControlFlow, сборка и исполнение CPU этим проходом не выполняются.
+
+Дополнительно квалифицированы 23 пропущенных писателя Music в том же
+MUZ1 банка 3. Их физический источник и цель относятся к записи 10,
+размер и байты каждой записи сверены с оригиналом и SourceMap.
+Они настраивают операнды каналов A/B и две позиции декодирования C.
+Все исходники музыкальных процедур сохранены побайтно.
+
+Квалификация требует обычного входного контекста Music: оригинальный
+MUZ1 загружен по #DB00 в банк 3, выбран этот банк, прерывания не
+меняют страницу во время работы. Загрузчик выбирает #13 перед
+чтением MUZ1 и инициализацией, станционный ISR выбирает банк 3
+перед PlayFrame. Эти условия описаны в [интерфейсе музыки](Music.md).
+Реестр не утверждает, что произвольный вход по тем же CPU-адресам
+с другим банком выполняет данный код. Для новых записей явно заданы
+writer_bank=3, target_bank=3, дисковые смещения и целевой исходник.
+
+Проверка полноты теперь отдельно обнаруживает пропуск прямого писателя
+внутри этого музыкального контекста. Контрольное удаление #DE4E
+из копии реестра отвергается, оставшиеся после этой музыкальной серии 215 банковых кандидатов
+по-прежнему не считаются доказанной самомодификацией автоматически.
+
+Следующая серия добавила 136 писателей, у которых исходная инструкция
+LD и целевая инструкция принадлежат верхнему окну одного загруженного
+модуля: 88 в Map, 35 в D3D, 10 в Action и 3 в Station. Для всех
+проверены физические байты, файлы-владельцы и диапазоны SourceMap,
+запись целиком помещается в указанную целевую инструкцию.
+
+| Контекст исходного модуля | Дисковая запись | Банк верхнего окна |
+|---|---:|---:|
+| Station | 4 | 0 |
+| Map, KARTA | 7 | 1 |
+| Action | 17 | 0 |
+| D3D | 6 | 4 |
+| Music, MUZ1 | 10 | 3 |
+| Controls, CONTROL0 и CONTROL | 22, 23 | 1 |
+| Text, LANG | 5 | 6 |
+| Voxel, VOXAL0 и VOXAL | 20, 21 | 3 |
+| Help | 8 | 7 |
+| ThreeD, условное отображение 3DPART как ACTION | 19 | 0 |
+
+Это условия исполнения соответствующего исходного модуля. Когда
+инструкция LD уже выбрана из его верхнего окна, запись по другому
+адресу этого окна относится к тому же выбранному банку. LD сама
+страницу не переключает, прерывание между её машинными циклами
+не исполняется. Наличие копии похожих байтов в другом банке не
+переносит на неё данную привязку, для иной копии нужен свой контекст.
+
+В этой серии проверка полноты учитывала 811 таких пар в пяти контекстах,
+контрольное удаление писателя Map #C390 обнаруживается. В новых
+записях явно указаны writer_bank, target_bank, дисковые смещения и
+целевой исходник. Все файлы процедур до и после регистрации совпали
+побайтно. Вход в произвольный банк, косвенные адреса и оставшиеся
+79 кандидатов этой серией не объявляются разобранными.
+
+Завершающая квалификация разобрала эти 79 совпадений. Для 69 из них
+исходный участок UpdateFrame по #A981..#AA89 выбирает банк 4,
+изменяет байты заголовков граней OBJECT3D и возвращает банк 0.
+Все 80 записей участка уже находятся в
+[реестре данных банка 4](../Tools/Disasm/Reports/ActionBank4DataWrites.json),
+из них только 69 численно совпадают с адресами инструкций ACTION
+банка 0. Они не являются записью в эти инструкции. Общая проверка
+теперь использует это доказанное исключение и сверяет физические
+байты самого квалифицирующего участка.
+
+Остальные десять записей добавлены в реестр самомодификации:
+
+| Писатели | Банки писателя и цели | Основание |
+|---|---|---|
+| Station #A1D6 | 2 → 0 | Запись TopOffset при входе ScrollWindowRows до переключения страницы |
+| Action #6D18, #6D26, #6D32 | 5 → 0 | Выходы ApplyObjectOffsetVector при выбранном ACTION банка 0 |
+| Action #A885 | 2 → 0 | UpdateFrame после выбора страницы #10 и возврата рисователей |
+| Action #AF7A, #AFB3, #AFEC | 2 → 0 | Последовательные выходы ComputePatchedVector по его договору банка 0 |
+| Action #EA60, #EA6C | 0 → 5 | AllocateLargeEffect пишет фиксированные операнды ядра |
+
+В новых записях сохранено основание банковой квалификации, исходные
+байты писателя и цели, физические смещения и существующие пути.
+Контрольное удаление писателя #6D18 отвергается проверкой.
+В DirectCodeWriteCandidates теперь нет неразобранных совпадений
+проверенного класса прямых записей внутри той же области, отдельно
+сохранены 69 исключённых совпадений с данными. Это не утверждение
+полноты косвенных записей, межмодульных целей или всего смыслового
+разбора игры. Исходники процедур и образ TRD не изменены.
+
 [Проверка путей реестра](../Tools/Disasm/Research/CheckModifiedCodePaths.py)
-сверяет 1427 записей, существование указанных исходников и записи с
-явными физическими смещениями целей (всего 413). У 41 из этих записей недостающие смещения
-дополнены по существующему целевому файлу, реальным инструкциям и SourceMap.
+сверяет 1624 записи, существование указанных исходников и физические
+смещения всех 1624 писателей и целей. У 41 записи смещения были
+дополнены ранее, теперь привязаны и остальные 1014 целевых файлов
+по реальным инструкциям и SourceMap. Конфликтов с прежними значениями нет.
 Выбранный во время исполнения банк из этого соответствия не выводится,
-исходные банковые поля сохранены. Остальные 1014 записей отдельного
-target_path не содержат. Такая проверка не устанавливает
+исходные банковые поля сохранены. У каждой записи явно указаны
+writer_slot, writer_offset, target_slot, target_offset и target_path.
+Такая проверка не устанавливает
 все косвенные записи. При согласовании имён исправлены 16 устаревших
 путей, адреса записей и исходные инструкции сохранены. Контрольная
 подстановка существующего, но неверного целевого файла отвергается без
 изменения файлов проекта. Сборка и нативное исполнение не выполняются.
 
 Дополнительно проверяется принадлежность каждого писателя текущей
-процедуре и оригинальные дисковые байты 1420 различных инструкций.
+процедуре и оригинальные дисковые байты 1617 различных инструкций.
 Неверная привязка писателя 706D исправлена на UpdateTradeRowHover,
 инструкция LD (7068),A не менялась. Отдельная подстановка существующего,
 но неверного файла писателя отвергается в памяти.
+
+У 18 записей двухбайтовое изменение пересекает границу инструкций,
+например заменяет пару NOP. Для них target_instruction_spans содержит
+все затрагиваемые инструкции с адресами, дисковыми смещениями, байтами
+и операциями. Первичная target_instruction сохраняет прежнее значение,
+она больше не является единственным описанием такого диапазона.
+Пропуск составного описания и подмена физического смещения писателя
+обнаруживаются отдельными контрольными проверками без изменения реестра
+на диске. При дополнении метаданных все прежние поля сохранены,
+исходники процедур совпали побайтно, сборка не запускалась.
+
+В банковых полях дополнены 325 писателей и 319 целей фиксированных
+окон. В принятой карте памяти Spectrum 128 область #4000..#7FFF
+относится к банку 5, #8000..#BFFF к банку 2 независимо от выбранной
+верхней страницы. Все ранее записанные значения совпали с этой
+привязкой и сохранены. Подмена банка фиксированной цели на 4
+отвергается отдельной проверкой реестра.
+
+После этой серии незаполненными оставались 622 writer_bank и 623 target_bank,
+все относятся к верхнему окну. Их нельзя заполнить по одному
+CPU-адресу, для них сохраняется отдельная задача проверки контекста
+загруженного модуля. Эти числовые итоги относятся к полям метаданных,
+не к количеству неразобранных процедур игры. Физические файлы и
+смещения всех 1624 записей уже определены, код не изменялся.
+
+Следующая проверка дополнила все 622 writer_bank верхних модулей
+и 582 target_bank для целей в том же верхнем окне. Таблица контекстов
+выше расширена CONTROL, LANG, VOXAL, HELP и условным 3DPART.
+Существующие значения, включая прежний условный контекст ThreeD
+банка 0, сохранены. Такая привязка не является подтверждением
+нативной загрузки отдельного 3DPART.
+
+После этой серии у всех 1624 записей определён банк писателя, у 1583
+определён банк цели. Осталась 41 цель, записываемая из фиксированной
+RAM в верхнее окно, для них нужна проверка текущей страницы перед
+записью. Банк такой цели не выводится только из имени области.
+Проверка отвергает подмену банка писателя LANG с 6 на 0 независимо
+от правильности его физического файла. Исходники игры не изменены.
+
+Для оставшейся 41 цели подтверждён банк 0 при штатных условиях входа.
+35 записей относятся к ACTION, шесть к станции. У ActivateParameterSet
+проверены исходные LD A,#10, CALL #AB1B и CALL #AC5D перед обнулением
+курсоров. PrepareFrameRaster вызывается из трёх позиций верхнего
+станционного кода #C0A4, #C3AB и #C439. Его тело не вызывает других
+процедур и не выполняет портовых записей, поэтому банк 0 сохраняется
+до изменения LeftCode/RightCode. DispatchInterfaceEvent требует
+станционный банк 0 на входе.
+
+У записей ACTION основание задано договорами входов и штатной
+вызывающей цепочкой банка 0: обновление движения, обработчики ввода,
+AY-запросы, обновление кадра и обмен слов коэффициентов. Эти условия
+сохранены в target_bank_basis, они не подменяются утверждением о
+любом произвольном входе с другой страницей. Подмена банка цели
+UpdateMotionFromControls с 0 на 1 отвергается проверкой. Отдельно
+проверяются десять ранее квалифицированных направленных записей.
+
+Текущий реестр содержит банки писателя и цели для всех 1624 записей.
+Физические смещения, файлы и первоначальные значения сохранены,
+проверки соответствия контекстам проходят. Полнота этих аннотаций
+не означает исчерпания всех косвенных писателей, доказательства
+любого игрового пути или завершения всего дизассемблера. Исходники
+игры и TRD не изменялись, сборка и нативный запуск не выполнялись.
 
 Девять косвенных записей BuildParameterTables через HL меняют операнды
 выбора классов 0..8 по 7B97+6*i. Писатели находятся по DE88 и DE93
@@ -84,9 +259,14 @@ target_path не содержат. Такая проверка не устана
 | Action | #6C1C | #AF48 | `LD DE,#0000` | [TransformWorkComponents.asm](../Source/Action/TransformWorkComponents.asm) |
 | Action | #6C22 | #AF56 | `LD DE,#0000` | [TransformWorkComponents.asm](../Source/Action/TransformWorkComponents.asm) |
 | Action | #6C28 | #AF69 | `LD DE,#0000` | [TransformWorkComponents.asm](../Source/Action/TransformWorkComponents.asm) |
+| Action | #6C2B | #6C41 | `LD SP,#0000` | [TransformWorkComponents.asm](../Source/Action/TransformWorkComponents.asm) |
 | Action | #6C97 | #AF48 | `LD DE,#0000` | [UpdateThirdGlyphVector.asm](../Source/Action/UpdateThirdGlyphVector.asm) |
 | Action | #6C9D | #AF56 | `LD DE,#0000` | [UpdateThirdGlyphVector.asm](../Source/Action/UpdateThirdGlyphVector.asm) |
 | Action | #6CA3 | #AF69 | `LD DE,#0000` | [UpdateThirdGlyphVector.asm](../Source/Action/UpdateThirdGlyphVector.asm) |
+| Action | #6CA6 | #6CB2 | `LD SP,#0000` | [UpdateThirdGlyphVector.asm](../Source/Action/UpdateThirdGlyphVector.asm) |
+| Action | #6D18 | #E5B0 | `LD HL,#0000` | [ApplyObjectOffsetVector.asm](../Source/Action/ApplyObjectOffsetVector.asm) |
+| Action | #6D26 | #E5CF | `LD HL,#0000` | [ApplyObjectOffsetVector.asm](../Source/Action/ApplyObjectOffsetVector.asm) |
+| Action | #6D32 | #E5EA | `LD HL,#0000` | [ApplyObjectOffsetVector.asm](../Source/Action/ApplyObjectOffsetVector.asm) |
 | Action | #6D42 | #6D39 | `LD A,#00` | [UpdateVisualEffects.asm](../Source/Action/UpdateVisualEffects.asm) |
 | Action | #6D45 | #6D3D | `LD A,#00` | [UpdateVisualEffects.asm](../Source/Action/UpdateVisualEffects.asm) |
 | Action | #6D61 | #AF69 | `LD DE,#0000` | [UpdateVisualEffects.asm](../Source/Action/UpdateVisualEffects.asm) |
@@ -119,6 +299,7 @@ target_path не содержат. Такая проверка не устана
 | Action | #6FF2 | #76F0 | `LD A,#00` | [LatchControlsAndDecay.asm](../Source/Action/LatchControlsAndDecay.asm) |
 | Action | #6FF8 | #6FF6 | `LD A,#92` | [LatchControlsAndDecay.asm](../Source/Action/LatchControlsAndDecay.asm) |
 | Action | #7060 | #ECA9 | `LD HL,#0000` | [CompleteMissileLaunch.asm](../Source/Action/CompleteMissileLaunch.asm) |
+| Action | #70A9 | #A85F | `LD A,#00` | [CheckMissileLaunch.asm](../Source/Action/CheckMissileLaunch.asm) |
 | Action | #7235 | #A85F | `LD A,#00` | [ActivateAntimissileSystem.asm](../Source/Action/ActivateAntimissileSystem.asm) |
 | Action | #7243 | #ECA9 | `LD HL,#0000` | [ActivateAntimissileSystem.asm](../Source/Action/ActivateAntimissileSystem.asm) |
 | Action | #729B | #D9B6 | `LD BC,#0000` | [ActivateAntimissileSystem.asm](../Source/Action/ActivateAntimissileSystem.asm) |
@@ -203,6 +384,7 @@ target_path не содержат. Такая проверка не устана
 | Action | #7EE9 | #7F37 | `LD DE,#0000` | [StepRecordTowardWideVector.asm](../Source/Action/StepRecordTowardWideVector.asm) |
 | Action | #7EED | #7F3A | `LD HL,#0000` | [StepRecordTowardWideVector.asm](../Source/Action/StepRecordTowardWideVector.asm) |
 | Action | #A864 | #A85F | `LD A,#00` | [UpdateFrame.asm](../Source/Action/UpdateFrame.asm) |
+| Action | #A885 | #E310 | `LD A,#01` | [UpdateFrame.asm](../Source/Action/UpdateFrame.asm) |
 | Action | #A89F | #E507 | `LD A,#00` | [UpdateFrame.asm](../Source/Action/UpdateFrame.asm) |
 | Action | #A8AF | #664A | `LD A,#00` | [UpdateFrame.asm](../Source/Action/UpdateFrame.asm) |
 | Action | #A8B6 | #A8B3 | `LD A,#00` | [UpdateFrame.asm](../Source/Action/UpdateFrame.asm) |
@@ -245,6 +427,9 @@ target_path не содержат. Такая проверка не устана
 | Action | #AF10 | #AF14 | `JR NZ,#AF13` | [DivideScaledLogarithmic.asm](../Source/Action/DivideScaledLogarithmic.asm) |
 | Action | #AF2B | #AF2F | `JR NZ,#AF2E` | [DivideScaledLogarithmic.asm](../Source/Action/DivideScaledLogarithmic.asm) |
 | Action | #AF43 | #AFF1 | `LD IX,#0000` | [ComputePatchedVector.asm](../Source/Action/ComputePatchedVector.asm) |
+| Action | #AF7A | #D9B6 | `LD BC,#0000` | [ComputePatchedVector.asm](../Source/Action/ComputePatchedVector.asm) |
+| Action | #AFB3 | #D7C4 | `LD BC,#0000` | [ComputePatchedVector.asm](../Source/Action/ComputePatchedVector.asm) |
+| Action | #AFEC | #D7A2 | `LD DE,#0000` | [ComputePatchedVector.asm](../Source/Action/ComputePatchedVector.asm) |
 | Action | #B075 | #6D0E | `LD A,#00` | [BuildObjectOffsetCoefficients.asm](../Source/Action/BuildObjectOffsetCoefficients.asm) |
 | Action | #B0AD | #6D1C | `LD A,#00` | [BuildObjectOffsetCoefficients.asm](../Source/Action/BuildObjectOffsetCoefficients.asm) |
 | Action | #B0E5 | #6D2A | `LD A,#00` | [BuildObjectOffsetCoefficients.asm](../Source/Action/BuildObjectOffsetCoefficients.asm) |
@@ -415,6 +600,9 @@ target_path не содержат. Такая проверка не устана
 | Action | #E3D2 | #ECA9 | `LD HL,#0000` | [FollowProjectedTarget.asm](../Source/Action/FollowProjectedTarget.asm) |
 | Action | #E3ED | #ECA9 | `LD HL,#0000` | [FollowProjectedTarget.asm](../Source/Action/FollowProjectedTarget.asm) |
 | Action | #E4B2 | #E4D6 | `LD SP,#0000` | [ReadRenderQueue.asm](../Source/Action/ReadRenderQueue.asm) |
+| Action | #E4C8 | #D9B6 | `LD BC,#0000` | [ReadRenderQueue.asm](../Source/Action/ReadRenderQueue.asm) |
+| Action | #E4CC | #D7C4 | `LD BC,#0000` | [ReadRenderQueue.asm](../Source/Action/ReadRenderQueue.asm) |
+| Action | #E4D1 | #D7A2 | `LD DE,#0000` | [ReadRenderQueue.asm](../Source/Action/ReadRenderQueue.asm) |
 | Action | #E54D | #E507 | `LD A,#00` | [ReverseCloseRecordState.asm](../Source/Action/ReverseCloseRecordState.asm) |
 | Action | #E55C | #E605 | `LD SP,#0000` | [PrepareRecordScale.asm](../Source/Action/PrepareRecordScale.asm) |
 | Action | #E56A | #E68C | `LD HL,#0000` | [PrepareRecordScale.asm](../Source/Action/PrepareRecordScale.asm) |
@@ -433,17 +621,26 @@ target_path не содержат. Такая проверка не устана
 | Action | #E77E | #F1ED | `LD DE,#0000` | [PrepareLinkedRecordContext.asm](../Source/Action/PrepareLinkedRecordContext.asm) |
 | Action | #E787 | #F1F0 | `LD BC,#0000` | [PrepareLinkedRecordContext.asm](../Source/Action/PrepareLinkedRecordContext.asm) |
 | Action | #E790 | #F1FE | `LD BC,#0000` | [PrepareLinkedRecordContext.asm](../Source/Action/PrepareLinkedRecordContext.asm) |
+| Action | #E7A2 | #D9B6 | `LD BC,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7A6 | #AF48 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7AA | #AF56 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7AE | #AF69 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
+| Action | #E7B5 | #D7C4 | `LD BC,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
+| Action | #E7BB | #D7A2 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7D3 | #AF48 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7DC | #AF56 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E7E5 | #AF69 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
+| Action | #E7EC | #D9B6 | `LD BC,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
+| Action | #E7F6 | #D7C4 | `LD BC,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
+| Action | #E7FF | #D7A2 | `LD DE,#0000` | [LoadLinkedRecordVectors.asm](../Source/Action/LoadLinkedRecordVectors.asm) |
 | Action | #E870 | #E8F1 | `LD (IY+#0A),#02` | [SpawnLinkedClass9Records.asm](../Source/Action/SpawnLinkedClass9Records.asm) |
 | Action | #E9C4 | #E9E7 | `CP #FF` | [FindNearestListedRecord.asm](../Source/Action/FindNearestListedRecord.asm) |
 | Action | #E9EA | #E9E7 | `CP #FF` | [FindNearestListedRecord.asm](../Source/Action/FindNearestListedRecord.asm) |
 | Action | #E9F0 | #E9FE | `LD A,#00` | [FindNearestListedRecord.asm](../Source/Action/FindNearestListedRecord.asm) |
 | Action | #EA34 | #EAC4 | `OR #A0` | [PrepareLargeEffect.asm](../Source/Action/PrepareLargeEffect.asm) |
+| Action | #EA60 | #6D39 | `LD A,#00` | [AllocateLargeEffect.asm](../Source/Action/AllocateLargeEffect.asm) |
+| Action | #EA6C | #6D3D | `LD A,#00` | [AllocateLargeEffect.asm](../Source/Action/AllocateLargeEffect.asm) |
+| Action | #EAE3 | #ECF6 | `LD HL,#0000` | [AllocateLargeEffect.asm](../Source/Action/AllocateLargeEffect.asm) |
 | Action | #ECDD | #ECA9 | `LD HL,#0000` | [UpdateAyEffects.asm](../Source/Action/UpdateAyEffects.asm) |
 | Action | #ECE4 | #ECAA | `LD HL,#0000` | [UpdateAyEffects.asm](../Source/Action/UpdateAyEffects.asm) |
 | Action | #ED2E | #ECF6 | `LD HL,#0000` | [UpdateAyEffects.asm](../Source/Action/UpdateAyEffects.asm) |
@@ -641,7 +838,42 @@ target_path не содержат. Такая проверка не устана
 | D3D | #DEDE | #DEE5 | `JR C,#DEF0` | [RasterizePreviewEdge.asm](../Source/D3D/RasterizePreviewEdge.asm) |
 | D3D | #DF17 | #DF21 | `NOP` | [RasterizePreviewEdge.asm](../Source/D3D/RasterizePreviewEdge.asm) |
 | D3D | #DF1D | #DF3B | `JR C,#DF41` | [RasterizePreviewEdge.asm](../Source/D3D/RasterizePreviewEdge.asm) |
+| D3D | #E015 | #DAE7 | `LD BC,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E01C | #DBA5 | `LD DE,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E01F | #E7DB | `LD DE,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E022 | #E7BA | `LD DE,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E029 | #E7D0 | `LD DE,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E02C | #E7C5 | `LD DE,#00FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E031 | #E613 | `LD BC,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E034 | #E6E0 | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E037 | #E6F3 | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E03A | #E72E | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E03D | #E78B | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E041 | #DF7F | `CP #FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E045 | #E5F4 | `LD BC,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E048 | #E695 | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E04B | #E6A8 | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E04E | #E73F | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E051 | #E79C | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E055 | #E646 | `LD BC,#00FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E058 | #E69D | `LD L,#FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E05B | #E6E8 | `LD L,#FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E05E | #E788 | `LD (HL),#FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E061 | #E799 | `LD (HL),#FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E064 | #E7AB | `LD (HL),#FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E068 | #DF64 | `CP #FF` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E06C | #E627 | `LD BC,#0000` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E06F | #E692 | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E072 | #E6DD | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E075 | #E72B | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E078 | #E73C | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E07B | #E74E | `LD (HL),#00` | [ConfigurePreviewClip.asm](../Source/D3D/ConfigurePreviewClip.asm) |
+| D3D | #E106 | #E148 | `ADD A,#00` | [DrawPreviewPrices.asm](../Source/D3D/DrawPreviewPrices.asm) |
+| D3D | #E111 | #E148 | `ADD A,#00` | [DrawPreviewPrices.asm](../Source/D3D/DrawPreviewPrices.asm) |
 | D3D | #EB10 | #EB7C | `JP #0000` | [MultiplyPreviewCoordinate.asm](../Source/D3D/MultiplyPreviewCoordinate.asm) |
+| D3D | #EBB1 | #DAF6 | `LD BC,#0000` | [TransformPreviewCoords.asm](../Source/D3D/TransformPreviewCoords.asm) |
+| D3D | #EBEA | #DA38 | `LD BC,#0000` | [TransformPreviewCoords.asm](../Source/D3D/TransformPreviewCoords.asm) |
+| D3D | #EC23 | #DA16 | `LD DE,#0000` | [TransformPreviewCoords.asm](../Source/D3D/TransformPreviewCoords.asm) |
 | D3D | #EC3C | #D567 | `LD A,#00` | [BuildPreviewQueue.asm](../Source/D3D/BuildPreviewQueue.asm) |
 | D3D | #EC47 | #D599 | `LD A,#00` | [BuildPreviewQueue.asm](../Source/D3D/BuildPreviewQueue.asm) |
 | D3D | #EC52 | #D5CB | `LD A,#00` | [BuildPreviewQueue.asm](../Source/D3D/BuildPreviewQueue.asm) |
@@ -732,9 +964,97 @@ target_path не содержат. Такая проверка не устана
 | Map | #C164 | #C1B6 | `CP #31` | [DrawMapScene.asm](../Source/Map/DrawMapScene.asm) |
 | Map | #C16A | #C174 | `LD BC,#8070` | [DrawMapScene.asm](../Source/Map/DrawMapScene.asm) |
 | Map | #C170 | #C1D1 | `LD BC,#8091` | [DrawMapScene.asm](../Source/Map/DrawMapScene.asm) |
+| Map | #C390 | #C3D0 | `LD DE,#FFFF` | [SelectNearestVisiblePoint.asm](../Source/Map/SelectNearestVisiblePoint.asm) |
+| Map | #C3D8 | #C3D0 | `LD DE,#FFFF` | [SelectNearestVisiblePoint.asm](../Source/Map/SelectNearestVisiblePoint.asm) |
+| Map | #C3DD | #C3E8 | `LD HL,#0000` | [SelectNearestVisiblePoint.asm](../Source/Map/SelectNearestVisiblePoint.asm) |
+| Map | #C4E6 | #C5B6 | `LD SP,#0000` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C4F5 | #C52B | `CP #D0` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C4F8 | #C590 | `CP #D0` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C4FE | #C5CA | `CP #31` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C501 | #C55C | `CP #31` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C507 | #C511 | `LD BC,#8170` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C50D | #C579 | `LD BC,#8191` | [BuildVisibleMapPoints.asm](../Source/Map/BuildVisibleMapPoints.asm) |
+| Map | #C5FF | #C668 | `LD DE,#FFFF` | [SelectNearestMapVariant.asm](../Source/Map/SelectNearestMapVariant.asm) |
+| Map | #C671 | #C668 | `LD DE,#FFFF` | [UpdateMapDistanceMinimum.asm](../Source/Map/UpdateMapDistanceMinimum.asm) |
+| Map | #C677 | #C7B6 | `LD A,#00` | [DrawVariantCluster.asm](../Source/Map/DrawVariantCluster.asm) |
+| Map | #C6C6 | #C845 | `LD HL,#0000` | [AnimateVariant0.asm](../Source/Map/AnimateVariant0.asm) |
+| Map | #C6D9 | #C6CA | `LD HL,#CAF7` | [AnimateVariant0.asm](../Source/Map/AnimateVariant0.asm) |
+| Map | #C6E3 | #C845 | `LD HL,#0000` | [AnimateVariant1.asm](../Source/Map/AnimateVariant1.asm) |
+| Map | #C6F6 | #C6E7 | `LD HL,#CA9A` | [AnimateVariant1.asm](../Source/Map/AnimateVariant1.asm) |
+| Map | #C700 | #C845 | `LD HL,#0000` | [AnimateVariant2.asm](../Source/Map/AnimateVariant2.asm) |
+| Map | #C713 | #C704 | `LD HL,#CA51` | [AnimateVariant2.asm](../Source/Map/AnimateVariant2.asm) |
+| Map | #C71D | #C845 | `LD HL,#0000` | [AnimateVariant3.asm](../Source/Map/AnimateVariant3.asm) |
+| Map | #C730 | #C721 | `LD HL,#CB74` | [AnimateVariant3.asm](../Source/Map/AnimateVariant3.asm) |
+| Map | #C73A | #C845 | `LD HL,#0000` | [AnimateVariant4.asm](../Source/Map/AnimateVariant4.asm) |
+| Map | #C74D | #C73E | `LD HL,#CC1D` | [AnimateVariant4.asm](../Source/Map/AnimateVariant4.asm) |
+| Map | #C757 | #C845 | `LD HL,#0000` | [AnimateVariant5.asm](../Source/Map/AnimateVariant5.asm) |
+| Map | #C76A | #C75B | `LD HL,#CC52` | [AnimateVariant5.asm](../Source/Map/AnimateVariant5.asm) |
+| Map | #C779 | #C777 | `LD A,#CC` | [SelectBlinkingVariant.asm](../Source/Map/SelectBlinkingVariant.asm) |
 | Map | #C782 | #C7B6 | `LD A,#00` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C788 | #C6C1 | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C790 | #C6DE | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C798 | #C6FB | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C7A0 | #C718 | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C7A8 | #C735 | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
+| Map | #C7B0 | #C752 | `LD HL,#0000` | [PrepareVariantResources.asm](../Source/Map/PrepareVariantResources.asm) |
 | Map | #C7E6 | #C817 | `LD A,#00` | [SelectVariantResource.asm](../Source/Map/SelectVariantResource.asm) |
 | Map | #C90D | #C91D | `JR #C91E` | [XorSelectionBand.asm](../Source/Map/XorSelectionBand.asm) |
+| Map | #D0C3 | #DAD7 | `LD DE,#FFFF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0C6 | #DAB6 | `LD DE,#0000` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0CD | #DACC | `LD DE,#FF00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0D0 | #DAC1 | `LD DE,#00FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0D5 | #D90D | `LD BC,#00FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0D8 | #D9DA | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0DB | #D9ED | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0DE | #DA29 | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0E1 | #DA87 | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0E5 | #D468 | `CP #FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0E9 | #D8EE | `LD BC,#0000` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0EC | #D98F | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0EF | #D9A2 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0F2 | #DA3A | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0F5 | #DA98 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0F9 | #D940 | `LD BC,#00FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0FC | #D997 | `LD L,#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D0FF | #D9E2 | `LD L,#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D102 | #DA84 | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D105 | #DA95 | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D108 | #DAA7 | `LD (HL),#FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D10C | #D44D | `CP #FF` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D110 | #D921 | `LD BC,#0000` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D113 | #D98C | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D116 | #D9D7 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D119 | #DA26 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D11C | #DA37 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D11F | #DA49 | `LD (HL),#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D128 | #E0ED | `LD C,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D12B | #E112 | `LD C,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D130 | #E078 | `SUB #F0` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D133 | #E1DB | `ADD A,#F8` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D138 | #E109 | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D13E | #E00A | `CP #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D141 | #E017 | `CP #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D144 | #E021 | `CP #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D147 | #E071 | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D14A | #E1BA | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D14D | #E089 | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D150 | #E1F3 | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D153 | #E07E | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D156 | #E1E8 | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D15F | #E0E4 | `ADD A,#00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D164 | #E173 | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D167 | #E22A | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D16A | #E0C3 | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D172 | #E006 | `CP #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D175 | #E094 | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D178 | #E1BE | `SUB #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D194 | #E11A | `OR #01` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D197 | #E273 | `OR #01` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D19A | #E5DC | `OR #01` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D19F | #E0F5 | `OR #1E` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D1A2 | #E25B | `OR #1E` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D1A5 | #E5EE | `OR #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
+| Map | #D1A8 | #E62C | `OR #00` | [SetupMapRasterWindow.asm](../Source/Map/SetupMapRasterWindow.asm) |
 | Map | #D21F | #D306 | `ADD A,#00` | [DrawMapPointChain.asm](../Source/Map/DrawMapPointChain.asm) |
 | Map | #D32E | #D338 | `NOP` | [RasterizeMapLine.asm](../Source/Map/RasterizeMapLine.asm) |
 | Map | #D334 | #D33B | `JR C,#D346` | [RasterizeMapLine.asm](../Source/Map/RasterizeMapLine.asm) |
@@ -792,17 +1112,26 @@ target_path не содержат. Такая проверка не устана
 | Music | #DE42 | #E0D7 | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE45 | #E06C | `LD HL,#0000` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE49 | #DFEF | `LD A,#FF` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE4E | #E0BB | `CP #00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE54 | #DFF6 | `LD SP,#0000` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE59 | #E011 | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE5E | #E02D | `ADD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE64 | #E07C | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE6A | #E078 | `LD SP,#0000` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE6F | #E037 | `OR #00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE76 | #E0B3 | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE7B | #E09F | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE7E | #E0CE | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE84 | #E0A8 | `LD HL,#0000` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE89 | #E0AF | `JR #E0CD` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
+| Music | #DE8D | #E0D7 | `LD A,#00` | [TickDispatch.asm](../Source/Music/TickDispatch.asm) |
 | Music | #DE93 | #DE90 | `JR #DEA3` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
 | Music | #DE98 | #E0E9 | `LD A,#00` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
 | Music | #DE9B | #E0D7 | `LD A,#00` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
 | Music | #DEA0 | #E0E5 | `LD A,#00` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
+| Music | #DEA7 | #DFFA | `LD A,#00` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
 | Music | #DEAB | #DEA3 | `JR #DEAE` | [StageGateAndSampleA.asm](../Source/Music/StageGateAndSampleA.asm) |
+| Music | #DEB2 | #E07C | `LD A,#00` | [StageOrnamentA.asm](../Source/Music/StageOrnamentA.asm) |
 | Music | #DEB6 | #DEAE | `JR #DEB9` | [StageOrnamentA.asm](../Source/Music/StageOrnamentA.asm) |
 | Music | #DEBC | #E198 | `LD BC,#0000` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEC1 | #E0F9 | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
@@ -813,14 +1142,26 @@ target_path не содержат. Такая проверка не устана
 | Music | #DED0 | #E1D7 | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DED3 | #E16C | `LD HL,#0000` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DED7 | #E0EE | `LD A,#FF` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DEDC | #E1BB | `CP #00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEE2 | #E0F5 | `LD SP,#0000` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEE7 | #E110 | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEEC | #E12C | `ADD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEF2 | #E17C | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEF8 | #E178 | `LD SP,#0000` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DEFD | #E136 | `OR #00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF04 | #E1B3 | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF09 | #E19F | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF0C | #E1CE | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF12 | #E1A8 | `LD HL,#0000` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF17 | #E1AF | `JR #E1CD` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
+| Music | #DF1B | #E1D7 | `LD A,#00` | [StageChannelBRow.asm](../Source/Music/StageChannelBRow.asm) |
 | Music | #DF21 | #DF1E | `JR #DF31` | [StageGateB.asm](../Source/Music/StageGateB.asm) |
+| Music | #DF26 | #E1E9 | `LD A,#00` | [StageGateB.asm](../Source/Music/StageGateB.asm) |
+| Music | #DF29 | #E1D7 | `LD A,#00` | [StageGateB.asm](../Source/Music/StageGateB.asm) |
+| Music | #DF2E | #E1E5 | `LD A,#00` | [StageGateB.asm](../Source/Music/StageGateB.asm) |
+| Music | #DF35 | #E0F9 | `LD A,#00` | [StageSampleB.asm](../Source/Music/StageSampleB.asm) |
 | Music | #DF39 | #DF31 | `JR #DF3C` | [StageSampleB.asm](../Source/Music/StageSampleB.asm) |
+| Music | #DF40 | #E17C | `LD A,#00` | [StageOrnamentB.asm](../Source/Music/StageOrnamentB.asm) |
 | Music | #DF44 | #DF3C | `JR #DF47` | [StageOrnamentB.asm](../Source/Music/StageOrnamentB.asm) |
 | Music | #DF52 | #E2F1 | `LD HL,#0000` | [StageEnvelopeAndNoise.asm](../Source/Music/StageEnvelopeAndNoise.asm) |
 | Music | #DF58 | #DF48 | `LD A,#00` | [StageEnvelopeAndNoise.asm](../Source/Music/StageEnvelopeAndNoise.asm) |
@@ -929,12 +1270,14 @@ target_path не содержат. Такая проверка не устана
 | Music | #E570 | #E235 | `OR #00` | [PatternCommandsC.asm](../Source/Music/PatternCommandsC.asm) |
 | Music | #E574 | #E27A | `LD A,#00` | [PatternCommandsC.asm](../Source/Music/PatternCommandsC.asm) |
 | Music | #E57F | #E1F5 | `LD SP,#0000` | [PatternCommandsC.asm](../Source/Music/PatternCommandsC.asm) |
+| Music | #E5AD | #E6EC | `LD (HL),#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5B8 | #E3D0 | `LD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5C0 | #DF48 | `LD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5C5 | #DF51 | `LD HL,#0000` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5CA | #DF50 | `LD HL,#0000` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5DC | #E276 | `LD SP,#0000` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5E1 | #E27A | `LD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
+| Music | #E5E6 | #E2B9 | `CP #00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5EC | #E1F9 | `LD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5EF | #E23C | `LD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
 | Music | #E5F2 | #E253 | `ADD A,#00` | [DecodePatternC.asm](../Source/Music/DecodePatternC.asm) |
@@ -1006,8 +1349,13 @@ target_path не содержат. Такая проверка не устана
 | Station | #67EC | #67D7 | `LD A,#FF` | [DrawModelListPanel.asm](../Source/Station/DrawModelListPanel.asm) |
 | Station | #67F1 | #BD73 | `LD A,#00` | [DrawModelListPanel.asm](../Source/Station/DrawModelListPanel.asm) |
 | Station | #6833 | #67D2 | `LD DE,#1E1B` | [DrawModelListPanel.asm](../Source/Station/DrawModelListPanel.asm) |
+| Station | #6849 | #9A89 | `CALL #9A58` | [HandleModelPreviewClick.asm](../Source/Station/HandleModelPreviewClick.asm) |
 | Station | #6891 | #9A89 | `CALL #9A58` | [DrawShipPreview.asm](../Source/Station/DrawShipPreview.asm) |
 | Station | #68D1 | #68EB | `LD A,#00` | [RefreshShipPanels.asm](../Source/Station/RefreshShipPanels.asm) |
+| Station | #6927 | #A265 | `CALL #0000` | [HandleModelDescriptionClick.asm](../Source/Station/HandleModelDescriptionClick.asm) |
+| Station | #692D | #A235 | `LD DE,#0000` | [HandleModelDescriptionClick.asm](../Source/Station/HandleModelDescriptionClick.asm) |
+| Station | #6938 | #6933 | `LD HL,#0000` | [HandleModelDescriptionClick.asm](../Source/Station/HandleModelDescriptionClick.asm) |
+| Station | #6973 | #692B | `LD HL,#0000` | [CountModelDescriptionRows.asm](../Source/Station/CountModelDescriptionRows.asm) |
 | Station | #6991 | #A265 | `CALL #0000` | [HandleHelpTextAction.asm](../Source/Station/HandleHelpTextAction.asm) |
 | Station | #6997 | #A235 | `LD DE,#0000` | [HandleHelpTextAction.asm](../Source/Station/HandleHelpTextAction.asm) |
 | Station | #69A2 | #699D | `LD HL,#0000` | [HandleHelpTextAction.asm](../Source/Station/HandleHelpTextAction.asm) |
@@ -1037,15 +1385,22 @@ target_path не содержат. Такая проверка не устана
 | Station | #6BBA | #6B90 | `LD DE,#1E0B` | [DrawEnvironmentPanel.asm](../Source/Station/DrawEnvironmentPanel.asm) |
 | Station | #6C01 | #BD26 | `LD A,#00` | [SetupEnvironmentText.asm](../Source/Station/SetupEnvironmentText.asm) |
 | Station | #6C06 | #BD73 | `LD A,#00` | [SetupEnvironmentText.asm](../Source/Station/SetupEnvironmentText.asm) |
+| Station | #6C6A | #9A89 | `CALL #9A58` | [HandleMapPanelEvent.asm](../Source/Station/HandleMapPanelEvent.asm) |
+| Station | #6CF7 | #6D7B | `LD A,#00` | [PanMapView.asm](../Source/Station/PanMapView.asm) |
 | Station | #6DA1 | #6D75 | `LD A,#00` | [DrawMapPanelContents.asm](../Source/Station/DrawMapPanelContents.asm) |
 | Station | #6DA4 | #6D90 | `LD A,#00` | [DrawMapPanelContents.asm](../Source/Station/DrawMapPanelContents.asm) |
 | Station | #6DB6 | #6D7B | `LD A,#00` | [DrawMapPanel.asm](../Source/Station/DrawMapPanel.asm) |
 | Station | #6DB9 | #6D75 | `LD A,#00` | [DrawMapPanel.asm](../Source/Station/DrawMapPanel.asm) |
 | Station | #6DBC | #6D90 | `LD A,#00` | [DrawMapPanel.asm](../Source/Station/DrawMapPanel.asm) |
 | Station | #6DDC | #BD26 | `LD A,#00` | [DrawDecodedMessagePanel.asm](../Source/Station/DrawDecodedMessagePanel.asm) |
+| Station | #6F30 | #6F54 | `LD A,#FF` | [ProcessMissionAction.asm](../Source/Station/ProcessMissionAction.asm) |
 | Station | #6F59 | #6F54 | `LD A,#FF` | [UpdateMissionRowHover.asm](../Source/Station/UpdateMissionRowHover.asm) |
-| Station | #6FCD | #6F54 | `LD A,#FF` | [DrawItem31.asm](../Source/Station/DrawItem31.asm) |
-| Station | #6FD1 | #BD26 | `LD A,#00` | [DrawItem31.asm](../Source/Station/DrawItem31.asm) |
+| Station | #6FCD | #6F54 | `LD A,#FF` | [DrawMissionOfferName.asm](../Source/Station/DrawMissionOfferName.asm) |
+| Station | #6FD1 | #BD26 | `LD A,#00` | [DrawMissionOfferName.asm](../Source/Station/DrawMissionOfferName.asm) |
+| Station | #7014 | #7068 | `LD A,#FF` | [HandleTradePanelClick.asm](../Source/Station/HandleTradePanelClick.asm) |
+| Station | #701A | #A265 | `CALL #0000` | [HandleTradePanelClick.asm](../Source/Station/HandleTradePanelClick.asm) |
+| Station | #7020 | #A235 | `LD DE,#0000` | [HandleTradePanelClick.asm](../Source/Station/HandleTradePanelClick.asm) |
+| Station | #702B | #7026 | `LD HL,#0000` | [HandleTradePanelClick.asm](../Source/Station/HandleTradePanelClick.asm) |
 | Station | #706D | #7068 | `LD A,#FF` | [UpdateTradeRowHover.asm](../Source/Station/UpdateTradeRowHover.asm) |
 | Station | #707C | #7068 | `LD A,#FF` | [DrawTradePanel.asm](../Source/Station/DrawTradePanel.asm) |
 | Station | #7092 | #7063 | `LD DE,#1E23` | [DrawTradePanel.asm](../Source/Station/DrawTradePanel.asm) |
@@ -1088,8 +1443,8 @@ target_path не содержат. Такая проверка не устана
 | Station | #7523 | #7512 | `LD A,#FF` | [DrawLoadSlotPanel.asm](../Source/Station/DrawLoadSlotPanel.asm) |
 | Station | #7527 | #BD26 | `LD A,#00` | [DrawLoadSlotPanel.asm](../Source/Station/DrawLoadSlotPanel.asm) |
 | Station | #757F | #757A | `LD A,#FF` | [HoverContextMenu.asm](../Source/Station/HoverContextMenu.asm) |
-| Station | #758B | #757A | `LD A,#FF` | [DrawItem40.asm](../Source/Station/DrawItem40.asm) |
-| Station | #7590 | #BD26 | `LD A,#00` | [DrawItem40.asm](../Source/Station/DrawItem40.asm) |
+| Station | #758B | #757A | `LD A,#FF` | [DrawContextMenu.asm](../Source/Station/DrawContextMenu.asm) |
+| Station | #7590 | #BD26 | `LD A,#00` | [DrawContextMenu.asm](../Source/Station/DrawContextMenu.asm) |
 | Station | #75C1 | #7627 | `LD A,#FF` | [HandleGameSettingsAction.asm](../Source/Station/HandleGameSettingsAction.asm) |
 | Station | #75C7 | #A265 | `CALL #0000` | [HandleGameSettingsAction.asm](../Source/Station/HandleGameSettingsAction.asm) |
 | Station | #75CD | #A235 | `LD DE,#0000` | [HandleGameSettingsAction.asm](../Source/Station/HandleGameSettingsAction.asm) |
@@ -1102,6 +1457,9 @@ target_path не содержат. Такая проверка не устана
 | Station | #7696 | #BD26 | `LD A,#00` | [DrawSystemInfoPanel.asm](../Source/Station/DrawSystemInfoPanel.asm) |
 | Station | #784B | #9A89 | `CALL #9A58` | [HandleSystemMapAction.asm](../Source/Station/HandleSystemMapAction.asm) |
 | Station | #78A6 | #9A89 | `CALL #9A58` | [DrawVariantPanel.asm](../Source/Station/DrawVariantPanel.asm) |
+| Station | #78C3 | #78D7 | `LD A,#00` | [RefreshVariantPanel.asm](../Source/Station/RefreshVariantPanel.asm) |
+| Station | #78DE | #78DC | `LD A,#80` | [UpdateVariantPanel.asm](../Source/Station/UpdateVariantPanel.asm) |
+| Station | #792B | #7942 | `LD A,#00` | [UpdateVariantPanel.asm](../Source/Station/UpdateVariantPanel.asm) |
 | Station | #795D | #BD26 | `LD A,#00` | [DrawWelcomePanel.asm](../Source/Station/DrawWelcomePanel.asm) |
 | Station | #79D4 | #E146 | `LD A,#00` | [ConfirmShipModelTrade.asm](../Source/Station/ConfirmShipModelTrade.asm) |
 | Station | #7A11 | #9E78 | `LD A,#00` | [ConfirmShipModelTrade.asm](../Source/Station/ConfirmShipModelTrade.asm) |
@@ -1114,13 +1472,21 @@ target_path не содержат. Такая проверка не устана
 | Station | #7AC6 | #78D7 | `LD A,#00` | [OpenMapPanelGroup.asm](../Source/Station/OpenMapPanelGroup.asm) |
 | Station | #7B1C | #71EC | `LD A,#00` | [SelectEquipmentPurchase.asm](../Source/Station/SelectEquipmentPurchase.asm) |
 | Station | #7B37 | #71EC | `LD A,#00` | [SelectEquipmentSale.asm](../Source/Station/SelectEquipmentSale.asm) |
+| Station | #7B63 | #78D7 | `LD A,#00` | [ToggleStoredMapPoint.asm](../Source/Station/ToggleStoredMapPoint.asm) |
+| Station | #7BC2 | #78D7 | `LD A,#00` | [ToggleSecondaryMapPoint.asm](../Source/Station/ToggleSecondaryMapPoint.asm) |
+| Station | #7C66 | #78D7 | `LD A,#00` | [ClearSecondaryMapPoints.asm](../Source/Station/ClearSecondaryMapPoints.asm) |
+| Station | #7C90 | #78D7 | `LD A,#00` | [CycleStoredMapPoint.asm](../Source/Station/CycleStoredMapPoint.asm) |
 | Station | #7CA9 | #7C99 | `LD HL,#990A` | [CycleStoredMapPoint.asm](../Source/Station/CycleStoredMapPoint.asm) |
 | Station | #7CDB | #7CCC | `LD HL,#99A3` | [CenterContractMap.asm](../Source/Station/CenterContractMap.asm) |
+| Station | #7D0A | #78D7 | `LD A,#00` | [CenterCurrentMapPoint.asm](../Source/Station/CenterCurrentMapPoint.asm) |
+| Station | #7D36 | #78D7 | `LD A,#00` | [SelectSecondaryListCursor.asm](../Source/Station/SelectSecondaryListCursor.asm) |
 | Station | #7D73 | #7068 | `LD A,#FF` | [SellCurrentCargo.asm](../Source/Station/SellCurrentCargo.asm) |
 | Station | #7DC6 | #6ACC | `LD A,#00` | [OpenEquipmentPanels.asm](../Source/Station/OpenEquipmentPanels.asm) |
+| Station | #7E1F | #6906 | `LD A,#00` | [ResetShipPanelSelection.asm](../Source/Station/ResetShipPanelSelection.asm) |
+| Station | #7E24 | #68EB | `LD A,#00` | [ResetShipPanelSelection.asm](../Source/Station/ResetShipPanelSelection.asm) |
 | Station | #7E29 | #67D7 | `LD A,#FF` | [ResetShipPanelSelection.asm](../Source/Station/ResetShipPanelSelection.asm) |
 | Station | #7E2D | #79DD | `LD A,#00` | [ResetShipPanelSelection.asm](../Source/Station/ResetShipPanelSelection.asm) |
-| Station | #7F3A | #BD26 | `LD A,#00` | [DrawItem00.asm](../Source/Station/DrawItem00.asm) |
+| Station | #7F3A | #BD26 | `LD A,#00` | [DrawPlayerStatus.asm](../Source/Station/DrawPlayerStatus.asm) |
 | Station | #9A5A | #9AB7 | `LD A,#00` | [MainLoop.asm](../Source/Station/MainLoop.asm) |
 | Station | #9A5D | #9A99 | `LD A,#00` | [MainLoop.asm](../Source/Station/MainLoop.asm) |
 | Station | #9A62 | #A9A9 | `AND #80` | [MainLoop.asm](../Source/Station/MainLoop.asm) |
@@ -1150,6 +1516,8 @@ target_path не содержат. Такая проверка не устана
 | Station | #9E90 | #9E8B | `CALL #9A58` | [CloseActiveItem.asm](../Source/Station/CloseActiveItem.asm) |
 | Station | #A098 | #A0A3 | `LD A,#FF` | [FillWindowBody.asm](../Source/Station/FillWindowBody.asm) |
 | Station | #A09B | #A0C1 | `LD SP,#0000` | [FillWindowBody.asm](../Source/Station/FillWindowBody.asm) |
+| Station | #A1D6 | #C6E3 | `ADD A,#00` | [ScrollWindowRows.asm](../Source/Station/ScrollWindowRows.asm) |
+| Station | #A1F9 | #A25E | `LD A,#00` | [ScrollWindowRows.asm](../Source/Station/ScrollWindowRows.asm) |
 | Station | #A383 | #A397 | `LD A,#0A` | [SkipCrRecords.asm](../Source/Station/SkipCrRecords.asm) |
 | Station | #A38C | #A397 | `LD A,#0A` | [SkipCrRecords.asm](../Source/Station/SkipCrRecords.asm) |
 | Station | #A402 | #A437 | `LD A,#00` | [SaveTextWindow.asm](../Source/Station/SaveTextWindow.asm) |
@@ -1169,10 +1537,11 @@ target_path не содержат. Такая проверка не устана
 | Station | #A451 | #AEAB | `CP #00` | [RestoreTextWindow.asm](../Source/Station/RestoreTextWindow.asm) |
 | Station | #A456 | #BD26 | `LD A,#00` | [RestoreTextWindow.asm](../Source/Station/RestoreTextWindow.asm) |
 | Station | #A4A4 | #9B16 | `LD A,#00` | [BeginScreenUpdate.asm](../Source/Station/BeginScreenUpdate.asm) |
-| Station | #A6F3 | #BD26 | `LD A,#00` | [DrawItem01.asm](../Source/Station/DrawItem01.asm) |
+| Station | #A6F3 | #BD26 | `LD A,#00` | [DrawStationCounter.asm](../Source/Station/DrawStationCounter.asm) |
 | Station | #A773 | #9A89 | `CALL #9A58` | [HideAllItems.asm](../Source/Station/HideAllItems.asm) |
 | Station | #A778 | #9CAA | `LD A,#00` | [HideAllItems.asm](../Source/Station/HideAllItems.asm) |
 | Station | #A784 | #9A89 | `CALL #9A58` | [CloseAllItems.asm](../Source/Station/CloseAllItems.asm) |
+| Station | #A860 | #6E91 | `LD A,#00` | [QueueTextRow.asm](../Source/Station/QueueTextRow.asm) |
 | Station | #A925 | #A999 | `LD A,#00` | [GenerateMarket.asm](../Source/Station/GenerateMarket.asm) |
 | Station | #A929 | #A967 | `LD A,#00` | [GenerateMarket.asm](../Source/Station/GenerateMarket.asm) |
 | Station | #AA69 | #9A89 | `CALL #9A58` | [HandleMissionGroupAction.asm](../Source/Station/HandleMissionGroupAction.asm) |
@@ -1222,6 +1591,9 @@ target_path не содержат. Такая проверка не устана
 | Station | #C56C | #C570 | `JR #C571` | [XorOutlineRow.asm](../Source/Station/XorOutlineRow.asm) |
 | Station | #C643 | #C658 | `JR #C659` | [FillRectangle.asm](../Source/Station/FillRectangle.asm) |
 | Station | #C64F | #C656 | `LD A,#00` | [FillRectangle.asm](../Source/Station/FillRectangle.asm) |
+| Station | #C731 | #C754 | `JR #C755` | [ClearScrollWindowBody.asm](../Source/Station/ClearScrollWindowBody.asm) |
+| Station | #C734 | #C7AE | `JR #C7AF` | [ClearScrollWindowBody.asm](../Source/Station/ClearScrollWindowBody.asm) |
+| Station | #C737 | #C80B | `JR #C80C` | [ClearScrollWindowBody.asm](../Source/Station/ClearScrollWindowBody.asm) |
 | Station | #C878 | #9A82 | `LD A,#00` | [DropItemDraw.asm](../Source/Station/DropItemDraw.asm) |
 | Station | #C887 | #C9BF | `CP #01` | [TrackItemGeometry.asm](../Source/Station/TrackItemGeometry.asm) |
 | Station | #C88A | #CADF | `CP #01` | [TrackItemGeometry.asm](../Source/Station/TrackItemGeometry.asm) |

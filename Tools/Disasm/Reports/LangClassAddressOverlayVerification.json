@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "model_script": "=g1121:25\r",
+  "substituted_script_in_RAM_only": true,
+  "script_target": 41234,
+  "physical_bank": 2,
+  "station_owner": {
+    "path": "Source/Station/Data/WindowFillChain.asm",
+    "field": "WindowFillChain.State.AfterGroup.Low",
+    "original_word": 41140,
+    "after_assignment": 41113
+  },
+  "interpreter_target_reads": [
+    [
+      49951,
+      180
+    ],
+    [
+      50864,
+      180
+    ]
+  ],
+  "interpreter_target_writes": [
+    [
+      50868,
+      153
+    ]
+  ],
+  "action_owner": {
+    "path": "Source/Action/Data/ObjectRecords.asm",
+    "field": "Record00.ClassCode",
+    "original_value": 0
+  },
+  "ACTION_full_load_replaces_target_with_zero": true,
+  "target_outside_saved_and_transferred_512_byte_context": true,
+  "PANEL_in_bank6_unpacked_bytes": 6912,
+  "LANG_logical_bytes": 3864,
+  "PANEL_overwrites_entire_LANG_address_interval": true,
+  "panel_unpacked_sha256": "baad62078fd18c517dc1b8ccdca49f1fb6cb909b99b9ba44a458b73d328dad54",
+  "overlay_load_checked_from_original_files": true,
+  "actual_departure_executed": false,
+  "radar_executed": false,
+  "original_script_contains_assignment_proved": false,
+  "original_market_script_contains_literal_g1121": false,
+  "natural_ClassCode_writer_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

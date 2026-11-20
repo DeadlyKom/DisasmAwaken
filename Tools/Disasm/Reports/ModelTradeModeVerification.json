@@ -1,5 +1,9 @@
 {
   "passed": true,
+  "button_wrapper_relative_R_M1": 2,
+  "disabled_button_RET_M1": 1,
+  "disabled_button_all_R_and_context_except_time": true,
+  "button_full_context_except_R_and_time_equivalence": true,
   "cases_by_path": {
     "carry_guard_returns": 65536,
     "all_selector_owned_pairs_before_contour": 65536,
@@ -15,6 +19,41 @@
   "original_bank_4_row_operand_only_reset": true,
   "both_screen_bits_preserved": true,
   "real_centered_frames_and_pointer": true,
+  "own_original_full_bytes_and_each_R_checked": true,
+  "own_M1_pairs_sale_purchase": {
+    "full": [
+      [
+        0,
+        13
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        23,
+        0
+      ]
+    ],
+    "apply": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "carry_guard_all_R_and_full_registers_except_time": true,
+  "carry_guard_RET_M1": 1,
+  "whole_centered_renderer_R_not_checked_here": true,
+  "partial_65536_pair_R_not_checked": true,
   "shared_tail_does_not_reset_row_or_pending": true,
   "independent_whole_contour_bitmap": false,
   "irq_executed": false,

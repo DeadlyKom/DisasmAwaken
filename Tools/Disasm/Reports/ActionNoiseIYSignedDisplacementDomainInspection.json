@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "rom": "48.rom",
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "seed_displacement_pairs": 65536,
+      "bit7_clear_pairs": 32768,
+      "bit7_clear_tail_alias_count": 0,
+      "bit7_set_alias_seeds": [
+        {
+          "seed": 149,
+          "IY": 42795,
+          "alias_count": 96,
+          "first_address": 42667,
+          "last_address": 42879
+        },
+        {
+          "seed": 227,
+          "IY": 43002,
+          "alias_count": 6,
+          "first_address": 42874,
+          "last_address": 42879
+        }
+      ]
+    },
+    {
+      "rom": "128-1.rom",
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "seed_displacement_pairs": 65536,
+      "bit7_clear_pairs": 32768,
+      "bit7_clear_tail_alias_count": 0,
+      "bit7_set_alias_seeds": [
+        {
+          "seed": 149,
+          "IY": 42795,
+          "alias_count": 96,
+          "first_address": 42667,
+          "last_address": 42879
+        },
+        {
+          "seed": 227,
+          "IY": 43002,
+          "alias_count": 6,
+          "first_address": 42874,
+          "last_address": 42879
+        }
+      ]
+    }
+  ],
+  "physical_tail_bytes": 650,
+  "signed_displacement_range": [
+    -128,
+    127
+  ],
+  "address_arithmetic_wraps_at_65536": true,
+  "scope": "Арифметический адрес IY+d при IY из words ROM[10FE+seed]. Не доказывает достижимость seed, сохранение IY обработчиком, неизменность таблицы ROM, иные способы адресации или все игровые пути.",
+  "CPU_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

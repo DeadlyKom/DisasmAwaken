@@ -1,6 +1,6 @@
 """Локальные арифметические участки миссии, без подмены полного игрового запуска."""
 from pathlib import Path
-import json,sys
+import hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
 from skoolkit.simulator import Simulator
@@ -62,4 +62,149 @@ def main():
  print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+def cargo_byte_pairs():
+ # Сверка исходного TRD, извлечённого STATIONF и перенесённых команд модели.
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'))
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==4)
+ station,_,banks=make_context()
+ assert station==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+ memory=bytearray(65536)
+ memory[0x4000:0x8000]=bytes(banks[5]);memory[0x8000:0xC000]=bytes(banks[2])
+ slices=[]
+ for start,end in ((0x6ED6,0x6F14),(0x6F5D,0x6F73)):
+  offset=start-0x6322+0x5CE;data=bytes(memory[start:end])
+  assert data==station[offset:offset+end-start]
+  slices.append(dict(start=start,end_exclusive=end,slot=4,file_offset=offset,hex=data.hex()))
+ sim=Simulator(memory)
+ initial=get_registers({'SP':0x5FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5C},None,False)
+ def execute(start,stop):
+  sim.registers[PC]=start
+  for _ in range(100):
+   if sim.registers[PC]==stop:return
+   sim.opcodes[memory[sim.registers[PC]]]()
+  raise AssertionError(('instruction_limit',hex(sim.registers[PC])))
+ profiles=[]
+ for mode in ('accept','cancel_equal_high','cancel_greater_high','cancel_lower_high'):
+  counts=[0,0,0,0]
+  # Проверка всех независимых пар сырого количества и байтового требования.
+  for quantity in range(256):
+   for required in range(256):
+    sim.registers[:]=initial
+    # Восстановление ActiveCode исключает перенос результата принятия в следующий случай.
+    memory[0x99A3:0x99A5]=bytes([0xA5,0x5A])
+    memory[0x9850:0x9854]=bytes([0,255,quantity,0xC7])
+    memory[0x98BE:0x98C0]=bytes([required,0xB3])
+    if mode=='accept':
+     execute(0x6ED6,0x6F14);expected=(quantity+required)&255
+     assert memory[0x99A3:0x99A5]==bytes([1,0])
+     assert memory[0x9850:0x9852]==bytes([required,255]) and memory[0x9853]==10
+    else:
+     high_left=int(mode=='cancel_greater_high');high_right=int(mode=='cancel_lower_high')
+     sim.registers[H]=high_left;sim.registers[D]=high_right
+     execute(0x6F5D,0x6F73)
+     # Расчёт независимого результата полного словного вычитания с насыщением при займе.
+     expected=0 if 256*high_left+quantity<256*high_right+required else (quantity-required)&255
+     assert memory[0x99A3:0x99A5]==bytes([0,0x5A])
+     assert memory[0x9850:0x9852]==bytes([0,255]) and memory[0x9853]==0xC7
+    actual=memory[0x9852]
+    assert actual==expected,(mode,quantity,required,actual,expected)
+    assert sim.registers[SP]==initial[SP]
+    counts[2*(quantity>>7)+(actual>>7)]+=1
+  profiles.append(dict(mode=mode,cases=65536,bit7_transitions=dict(zip(('0_to_0','0_to_1','1_to_0','1_to_1'),counts))))
+ report=dict(passed=True,method='original_z80_mission_slices_all_independent_cargo_requirement_byte_pairs',
+  cases=sum(row['cases'] for row in profiles),profiles=profiles,original_disk_sha256=manifest['sha256'],
+  physical_slices=slices,active_code_reset_each_case=True,accept_used=0,accept_capacity=255,
+  cancellation_high_profiles=[[0,0],[1,0],[0,1]],quantity_values=256,required_values=256,
+  checked_outputs=['QuantityAndMark','ActiveCode','CompletionCode','UsedTonnage','Capacity','Price','SP'],
+  full_register_context_checked=False,all_memory_writes_checked=False,
+  script_executed=False,drawers_executed=False,irq_executed=False,native_execution=False,
+  assembly_executed=False,all_full_game_entry_states_reachable_proved=False,cargo_bit7_gameplay_purpose_proved=False)
+ (ROOT/'Tools/Disasm/Reports/MissionCargoBytePairsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps({key:value for key,value in report.items() if key!='physical_slices'},ensure_ascii=False,indent=2))
+
+
+def cargo_completion_byte_pairs():
+ """Полный грузовой байт в допуске и списании при выполнении миссии.
+
+ Документация: ../../../Docs/MissionAction.md#старший-разряд-при-выполнении-миссии
+ """
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ _,_,banks=make_context()
+ class Memory(list):
+  recording=False
+  def __getitem__(self,index):
+   if self.recording and isinstance(index,int) and index in (0x9852,0x9853):self.reads.append(index)
+   return super().__getitem__(index)
+  def __setitem__(self,index,value):
+   if self.recording:
+    assert isinstance(index,int)
+    self.writes.append((index,value))
+   super().__setitem__(index,value)
+ memory=Memory([0]*65536)
+ memory[0x4000:0x8000]=banks[5];memory[0x8000:0xC000]=banks[2]
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+ rows=[row for region in flow if region['name']=='Station' for row in region['instructions']
+       if 0xAAFD<=row['address']<0xAB20]
+ assert len(rows)==13
+ for row in rows:
+  raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+  assert raw==disk[offset:offset+len(raw)]==bytes(memory[row['address']:row['address']+len(raw)])
+ sim=Simulator(memory)
+ initial=get_registers({'SP':0x5FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,
+  'AF':0x5A5C,'IX':0x2468,'IY':0x5C3A},None,False)
+ transitions=[0,0,0,0];accepted=rejected=0;examples=[]
+ # Проверка всех независимых байтов количества и требования, предшествующий допуск ключа задан условием.
+ for quantity in range(256):
+  for required in range(256):
+   sim.registers[:]=initial;sim.registers[PC]=0xAAFD
+   memory[0x9852:0x9854]=[quantity,0xC7]
+   memory[0x98BC:0x98C0]=[0,0,required,0xB3]
+   memory[0x984E:0x9850]=[0,0]
+   memory.reads=[];memory.writes=[];memory.recording=True
+   for _ in range(20):
+    if sim.registers[PC] in (0xAB20,0xAB60):break
+    sim.opcodes[memory[sim.registers[PC]]]()
+   else:raise AssertionError('Локальный участок не достиг границы')
+   memory.recording=False
+   success=quantity>=required
+   assert sim.registers[PC]==(0xAB20 if success else 0xAB60)
+   expected=quantity-required if success else quantity
+   assert memory[0x9852]==expected and memory[0x9853]==0xC7
+   assert memory.writes==([(0x984E,0),(0x984F,0),(0x9852,expected)] if success else [])
+   assert memory.reads==([0x9852,0x9852] if success else [0x9852])
+   assert sim.registers[SP]==initial[SP]
+   if success:
+    accepted+=1;transitions[2*(quantity>>7)+(expected>>7)]+=1
+    if (quantity,required) in ((128,1),(128,128),(255,127),(255,128)):
+     examples.append(dict(quantity=quantity,required=required,result=expected))
+   else:rejected+=1
+ # Контроль наблюдателя, чтение соседнего Price и запись вне списка должны обнаруживаться.
+ memory.recording=True;memory[0x9853];memory[0x9853]=0xC7;memory.recording=False
+ assert memory.reads[-1]==0x9853 and memory.writes[-1]==(0x9853,0xC7)
+ report=dict(passed=True,method='original_completion_compare_reward_and_subtraction_all_byte_pairs',
+  original_disk_sha256=manifest['sha256'],original_instructions_checked=len(rows),
+  cases=accepted+rejected,accepted=accepted,rejected=rejected,
+  accepted_bit7_transitions=dict(zip(('0_to_0','0_to_1','1_to_0','1_to_1'),transitions)),
+  examples=examples,all_CPU_writes_checked=True,cargo_quantity_reads_checked=True,
+  price_not_read_or_written=True,observer_positive_control_passed=True,
+  entry=0xAAFD,success_boundary=0xAB20,rejection_boundary=0xAB60,
+  zero_money_and_reward=True,neighbor_MessageIndex=0xB3,neighbor_Price=0xC7,
+  prior_active_mission_and_matching_key_assumed=True,full_register_context_checked=False,
+  full_mission_entry_executed=False,script_executed=False,drawers_executed=False,
+  irq_executed=False,native_execution=False,assembly_executed=False,
+  cargo_bit7_global_gameplay_purpose_proved=False)
+ (ROOT/'Tools/Disasm/Reports/MissionCompletionCargoBytePairsVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(report,ensure_ascii=False,indent=2))
+
+
+if __name__=='__main__':
+ if sys.argv[1:]==['--cargo-byte-pairs']:cargo_byte_pairs()
+ elif sys.argv[1:]==['--cargo-completion-byte-pairs']:cargo_completion_byte_pairs()
+ elif not sys.argv[1:]:main()
+ else:raise SystemExit('Usage: CheckMissionActionArithmetic.py [--cargo-byte-pairs | --cargo-completion-byte-pairs]')

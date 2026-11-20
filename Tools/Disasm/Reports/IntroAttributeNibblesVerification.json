@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "profiles": 259,
+  "all_destination_initial_E_values": true,
+  "all_attribute_output_values_observed": true,
+  "all_joint_input_bytes_exhausted": false,
+  "original_shared_seed_profiles": 2,
+  "source_pointer_page_crossing_checked": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "all_flat_RAM_compared": true,
+  "destination_write_order_checked": true,
+  "temporary_stack_write_multiplicities_checked": true,
+  "hardware_stack_bus_order_checked": false,
+  "M1_per_call": 739,
+  "stepped_instructions_per_call": 586,
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

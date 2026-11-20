@@ -1,5 +1,5 @@
                 module InterfaceItems
-; исходная таблица #F0FD, шаг FInterfaceItem равен #10
+                ; исходная таблица #F0FD, шаг FInterfaceItem равен #10
 Item00:         FInterfaceItem {
                     #00,                                                        ; FInterfaceItem.X
                     #00,                                                        ; FInterfaceItem.Y
@@ -12,7 +12,7 @@ Item00:         FInterfaceItem {
                     #17,                                                        ; FInterfaceItem.SavedY
                     #1B,                                                        ; FInterfaceItem.SavedWidth
                     #01,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem00.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawPlayerStatus.Entry,                            ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item01:         FInterfaceItem {
@@ -27,7 +27,7 @@ Item01:         FInterfaceItem {
                     #17,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #01,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem01.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawStationCounter.Entry,                          ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item02:         FInterfaceItem {
@@ -42,7 +42,7 @@ Item02:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem02.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawGalaxyNewsButton.Entry,                        ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item03:         FInterfaceItem {
@@ -57,7 +57,7 @@ Item03:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #04,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem03.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawGalaxyMapButton.Entry,                         ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item04:         FInterfaceItem {
@@ -72,7 +72,7 @@ Item04:         FInterfaceItem {
                     #15,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem04.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawContractPanelsButton.Entry,                    ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item05:         FInterfaceItem {
@@ -87,7 +87,7 @@ Item05:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #04,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem05.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawTradePanelsButton.Entry,                       ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item06:         FInterfaceItem {
@@ -102,7 +102,7 @@ Item06:         FInterfaceItem {
                     #14,                                                        ; FInterfaceItem.SavedY
                     #06,                                                        ; FInterfaceItem.SavedWidth
                     #03,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem06.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawEquipmentPanelsButton.Entry,                   ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item07:         FInterfaceItem {
@@ -127,12 +127,12 @@ Item08:         FInterfaceItem {
                     #00,                                                        ; FInterfaceItem.Height
                     #40,                                                        ; FInterfaceItem.Flags
                     #09,                                                        ; FInterfaceItem.TextIndex
-                    @Station.HandleItem08.Entry,                                ; FInterfaceItem.EventHandler
+                    @Station.PrepareFlightTransition.Entry,                     ; FInterfaceItem.EventHandler
                     #01,                                                        ; FInterfaceItem.SavedX
                     #15,                                                        ; FInterfaceItem.SavedY
                     #04,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem08.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawLaunchButton.Entry,                            ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item09:         FInterfaceItem {
@@ -147,7 +147,7 @@ Item09:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #02,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem09.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawHelpButton.Entry,                              ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item10:         FInterfaceItem {
@@ -222,7 +222,7 @@ Item14:         FInterfaceItem {
                     #11,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem14.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawClearRouteButton.Entry,                        ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item15:         FInterfaceItem {
@@ -237,7 +237,7 @@ Item15:         FInterfaceItem {
                     #11,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem15.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawStoredPointCycleButton.Entry,                  ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item16:         FInterfaceItem {
@@ -252,7 +252,7 @@ Item16:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem16.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawRoutePositionButton.Entry,                     ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item17:         FInterfaceItem {
@@ -267,7 +267,7 @@ Item17:         FInterfaceItem {
                     #13,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem17.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawCurrentMapCenterButton.Entry,                  ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item18:         FInterfaceItem {
@@ -462,7 +462,7 @@ Item30:         FInterfaceItem {
                     #0E,                                                        ; FInterfaceItem.SavedY
                     #05,                                                        ; FInterfaceItem.SavedWidth
                     #02,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem30.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawShipTradeConfirmButton.Entry,                  ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item31:         FInterfaceItem {
@@ -472,12 +472,12 @@ Item31:         FInterfaceItem {
                     #00,                                                        ; FInterfaceItem.Height
                     #01,                                                        ; FInterfaceItem.Flags
                     #04,                                                        ; FInterfaceItem.TextIndex
-                    @Station.HandleItem31.Entry,                                ; FInterfaceItem.EventHandler
+                    @Station.HandleMissionHover.Entry,                          ; FInterfaceItem.EventHandler
                     #06,                                                        ; FInterfaceItem.SavedX
                     #0A,                                                        ; FInterfaceItem.SavedY
                     #0B,                                                        ; FInterfaceItem.SavedWidth
                     #04,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem31.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawMissionOfferName.Entry,                        ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item32:         FInterfaceItem {
@@ -492,7 +492,7 @@ Item32:         FInterfaceItem {
                     #0F,                                                        ; FInterfaceItem.SavedY
                     #11,                                                        ; FInterfaceItem.SavedWidth
                     #08,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem32.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawMissionConditions.Entry,                       ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item33:         FInterfaceItem {
@@ -507,7 +507,7 @@ Item33:         FInterfaceItem {
                     #14,                                                        ; FInterfaceItem.SavedY
                     #06,                                                        ; FInterfaceItem.SavedWidth
                     #03,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem33.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawNewMissionOfferButton.Entry,                   ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item34:         FInterfaceItem {
@@ -607,12 +607,12 @@ Item40:         FInterfaceItem {
                     #00,                                                        ; FInterfaceItem.Height
                     #26,                                                        ; FInterfaceItem.Flags
                     #00,                                                        ; FInterfaceItem.TextIndex
-                    @Station.HandleItem40.Entry,                                ; FInterfaceItem.EventHandler
+                    @Station.HandleContextMenuHover.Entry,                      ; FInterfaceItem.EventHandler
                     #08,                                                        ; FInterfaceItem.SavedX
                     #02,                                                        ; FInterfaceItem.SavedY
                     #09,                                                        ; FInterfaceItem.SavedWidth
                     #09,                                                        ; FInterfaceItem.SavedHeight
-                    @Station.DrawItem40.Entry,                                  ; FInterfaceItem.DrawHandler
+                    @Station.DrawContextMenu.Entry,                             ; FInterfaceItem.DrawHandler
                     #0000                                                       ; FInterfaceItem.Reserved
                 }
 Item41:         FInterfaceItem {

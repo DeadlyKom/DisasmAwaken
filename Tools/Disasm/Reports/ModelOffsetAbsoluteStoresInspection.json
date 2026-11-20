@@ -1,0 +1,370 @@
+{
+  "passed": true,
+  "checked_registered_instructions": 50957,
+  "targets": [
+    {
+      "address": 39822,
+      "name": "ActionRenderHeader.Value.ModelByteOffset"
+    },
+    {
+      "address": 41222,
+      "name": "ActionObjectRecords.Record00.ModelOffset"
+    },
+    {
+      "address": 41286,
+      "name": "ActionObjectRecords.Record01.ModelOffset"
+    },
+    {
+      "address": 41350,
+      "name": "ActionObjectRecords.Record02.ModelOffset"
+    },
+    {
+      "address": 41414,
+      "name": "ActionObjectRecords.Record03.ModelOffset"
+    },
+    {
+      "address": 41478,
+      "name": "ActionObjectRecords.Record04.ModelOffset"
+    },
+    {
+      "address": 41542,
+      "name": "ActionObjectRecords.Record05.ModelOffset"
+    },
+    {
+      "address": 41606,
+      "name": "ActionObjectRecords.Record06.ModelOffset"
+    },
+    {
+      "address": 41670,
+      "name": "ActionObjectRecords.Record07.ModelOffset"
+    },
+    {
+      "address": 41734,
+      "name": "ActionObjectRecords.Record08.ModelOffset"
+    },
+    {
+      "address": 41798,
+      "name": "ActionObjectRecords.Record09.ModelOffset"
+    },
+    {
+      "address": 41862,
+      "name": "ActionObjectRecords.Record0A.ModelOffset"
+    },
+    {
+      "address": 41926,
+      "name": "ActionObjectRecords.Record0B.ModelOffset"
+    },
+    {
+      "address": 41990,
+      "name": "ActionObjectRecords.Record0C.ModelOffset"
+    },
+    {
+      "address": 42054,
+      "name": "ActionObjectRecords.Record0D.ModelOffset"
+    },
+    {
+      "address": 42118,
+      "name": "ActionObjectRecords.Record0E.ModelOffset"
+    },
+    {
+      "address": 42182,
+      "name": "ActionObjectRecords.Record0F.ModelOffset"
+    },
+    {
+      "address": 42246,
+      "name": "ActionObjectRecords.Record10.ModelOffset"
+    },
+    {
+      "address": 42310,
+      "name": "ActionObjectRecords.Record11.ModelOffset"
+    },
+    {
+      "address": 42374,
+      "name": "ActionObjectRecords.Record12.ModelOffset"
+    },
+    {
+      "address": 42438,
+      "name": "ActionObjectRecords.Record13.ModelOffset"
+    },
+    {
+      "address": 42502,
+      "name": "ActionObjectRecords.Record14.ModelOffset"
+    },
+    {
+      "address": 42566,
+      "name": "ActionObjectRecords.Record15.ModelOffset"
+    },
+    {
+      "address": 42630,
+      "name": "ActionObjectRecords.Record16.ModelOffset"
+    },
+    {
+      "address": 42694,
+      "name": "ActionObjectRecords.Record17.ModelOffset"
+    },
+    {
+      "address": 42758,
+      "name": "ActionObjectRecords.Record18.ModelOffset"
+    },
+    {
+      "address": 42822,
+      "name": "ActionObjectRecords.EndMarker.ModelOffset"
+    },
+    {
+      "address": 42886,
+      "name": "ActionSpecialRecord.Value.ModelOffset"
+    }
+  ],
+  "absolute_LD_hits": [
+    {
+      "region": "Station",
+      "address": 39889,
+      "operation": "LD (#A106),HL",
+      "slot": 4,
+      "file_offset": 15313,
+      "disk_offset": 100817,
+      "original_hex": "2206a1",
+      "target": 41222,
+      "target_name": "ActionObjectRecords.Record00.ModelOffset",
+      "byte_in_store": 0,
+      "fixed_bank_2_address": true,
+      "registered_region_uses_ACTION_layout": false
+    },
+    {
+      "region": "Station",
+      "address": 42004,
+      "operation": "LD (#A446),A",
+      "slot": 4,
+      "file_offset": 17428,
+      "disk_offset": 102932,
+      "original_hex": "3246a4",
+      "target": 42054,
+      "target_name": "ActionObjectRecords.Record0D.ModelOffset",
+      "byte_in_store": 0,
+      "fixed_bank_2_address": true,
+      "registered_region_uses_ACTION_layout": false
+    },
+    {
+      "region": "Action",
+      "address": 57642,
+      "operation": "LD (#9B8E),A",
+      "slot": 17,
+      "file_offset": 33066,
+      "disk_offset": 269354,
+      "original_hex": "328e9b",
+      "target": 39822,
+      "target_name": "ActionRenderHeader.Value.ModelByteOffset",
+      "byte_in_store": 0,
+      "fixed_bank_2_address": true,
+      "registered_region_uses_ACTION_layout": true
+    },
+    {
+      "region": "Action",
+      "address": 57775,
+      "operation": "LD (#9B8E),A",
+      "slot": 17,
+      "file_offset": 33199,
+      "disk_offset": 269487,
+      "original_hex": "328e9b",
+      "target": 39822,
+      "target_name": "ActionRenderHeader.Value.ModelByteOffset",
+      "byte_in_store": 0,
+      "fixed_bank_2_address": true,
+      "registered_region_uses_ACTION_layout": true
+    },
+    {
+      "region": "Action",
+      "address": 58555,
+      "operation": "LD (#9B8D),HL",
+      "slot": 17,
+      "file_offset": 33979,
+      "disk_offset": 270267,
+      "original_hex": "228d9b",
+      "target": 39822,
+      "target_name": "ActionRenderHeader.Value.ModelByteOffset",
+      "byte_in_store": 1,
+      "fixed_bank_2_address": true,
+      "registered_region_uses_ACTION_layout": true
+    }
+  ],
+  "word_overlap_positive_controls": 28,
+  "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "fe94b04be4579c5d9e51cfe1d6f21a902b3d438c689ca39fbd64741066ec6444",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "station_target_roles": [
+    {
+      "writer": 39889,
+      "target": 41222,
+      "field": "WindowFillChain.State.Row2",
+      "field_offset": 4,
+      "value": 41128,
+      "value_symbol": "Station.FillWindowBody.Scan2",
+      "source": "Source/Station/Interrupt.asm"
+    },
+    {
+      "writer": 42004,
+      "target": 42054,
+      "field": "TextWindow.SavedYHigh",
+      "target_instruction": 42053,
+      "target_operation": "LD A,#00",
+      "source": "Source/Station/SaveTextWindow.asm",
+      "target_source": "Source/Station/RestoreTextWindow.asm"
+    }
+  ],
+  "transition_static_boundaries": {
+    "preparation_instruction_addresses": [
+      32402,
+      32403,
+      32405,
+      32407
+    ],
+    "preparation_operations": [
+      "DI",
+      "IM 1",
+      "LD A,#3F",
+      "LD I,A"
+    ],
+    "AfterLoad_instruction_addresses": [
+      16950,
+      16951,
+      16954,
+      16957,
+      16960,
+      16962,
+      16965
+    ],
+    "restored_context_start": 39869,
+    "restored_context_end_exclusive": 40381,
+    "restored_context_hits_targets": false,
+    "successful_full_ACTION_load_range": [
+      24576,
+      65536
+    ],
+    "initial_target_bytes_after_full_file_load": [
+      {
+        "address": 39822,
+        "value": 0
+      },
+      {
+        "address": 41222,
+        "value": 0
+      },
+      {
+        "address": 41286,
+        "value": 0
+      },
+      {
+        "address": 41350,
+        "value": 0
+      },
+      {
+        "address": 41414,
+        "value": 0
+      },
+      {
+        "address": 41478,
+        "value": 0
+      },
+      {
+        "address": 41542,
+        "value": 0
+      },
+      {
+        "address": 41606,
+        "value": 0
+      },
+      {
+        "address": 41670,
+        "value": 0
+      },
+      {
+        "address": 41734,
+        "value": 0
+      },
+      {
+        "address": 41798,
+        "value": 0
+      },
+      {
+        "address": 41862,
+        "value": 0
+      },
+      {
+        "address": 41926,
+        "value": 0
+      },
+      {
+        "address": 41990,
+        "value": 0
+      },
+      {
+        "address": 42054,
+        "value": 0
+      },
+      {
+        "address": 42118,
+        "value": 0
+      },
+      {
+        "address": 42182,
+        "value": 0
+      },
+      {
+        "address": 42246,
+        "value": 0
+      },
+      {
+        "address": 42310,
+        "value": 0
+      },
+      {
+        "address": 42374,
+        "value": 0
+      },
+      {
+        "address": 42438,
+        "value": 0
+      },
+      {
+        "address": 42502,
+        "value": 0
+      },
+      {
+        "address": 42566,
+        "value": 0
+      },
+      {
+        "address": 42630,
+        "value": 0
+      },
+      {
+        "address": 42694,
+        "value": 0
+      },
+      {
+        "address": 42758,
+        "value": 0
+      },
+      {
+        "address": 42822,
+        "value": 0
+      },
+      {
+        "address": 42886,
+        "value": 0
+      }
+    ],
+    "all_initial_target_bytes_even": true,
+    "successful_full_file_load_is_precondition": true,
+    "TRDOS_internal_IM_IFF_history_proved": false,
+    "subsequent_runtime_writers_exhausted": false
+  },
+  "station_and_ACTION_execution_contexts_distinguished": true,
+  "complete_station_to_ACTION_load_and_IRQ_order_proved": false,
+  "indirect_indexed_block_stack_and_generated_writers_exhausted": false,
+  "global_even_ModelOffset_invariant_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

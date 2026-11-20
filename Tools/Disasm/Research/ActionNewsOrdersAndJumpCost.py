@@ -3,11 +3,11 @@ from PreviewSceneTables import parse as parse_records, render as render_records
 
 
 NEWS_FIELDS = (
-    ('State', 1, 'исходное состояние NEWS по авторской заметке, игровые коды не проверены'),
-    ('Byte01', 1, 'второй исходный байт строки 1, 0, назначение неизвестно'),
-    ('Word02', 2, 'первое слово нулевой пары, назначение неизвестно'),
-    ('Word04', 2, 'второе слово нулевой пары, назначение неизвестно'),
-    ('Byte06', 1, 'последний исходный ноль NEWS, назначение неизвестно'),
+    ('MessageIndex', 1, 'сохраняемый селектор расшифровки, копируется из MissionOffer.MessageIndex и возвращается станции'),
+    ('EndHour', 1, 'копия FStationNewsTransfer.EndHour, полётное применение неизвестно'),
+    ('SystemWord0', 2, 'копия FStationNewsTransfer.SystemWord0, полётное применение неизвестно'),
+    ('SystemWord1', 2, 'копия FStationNewsTransfer.SystemWord1, полётное применение неизвестно'),
+    ('PlanetIndex', 1, 'копия FStationNewsTransfer.PlanetIndex, полётное применение неизвестно'),
 )
 ORDER_FIELDS = (('Marker', 1, 'исходное значение FF из записи ORDER, проверка маркера не найдена'),) + tuple(
     (f'Byte{offset:02d}', 1, f'байт тела по смещению {offset}, игровое назначение не доказано')
@@ -57,7 +57,17 @@ def render(source, origin, table):
     text = text.replace('assert $ == #9C41\n', 'assert $ == #9C41\n'
                         '                ; При вылете первый байт получает MissionOffer.MessageIndex, шесть следующих приходят из #98C0..#98C5.\n')
     text = text.replace('исходная физическая запись Order3\n', 'исходная физическая запись Order3\n'
-                        '                ; При вылете этот интервал заполняют количества вторичного оснащения и два соседних байта станции.\n')
+                        '                ; При вылете этот интервал заполняют количества вторичного оснащения и два соседних байта станции.\n'
+                        '                ; Соответствие [полей при обратном переносе](../../../Docs/StationOrderCompatibleSlots.md#четвёртая-запись-и-обратный-перенос).\n')
+    if table[0]=='ActionDeliveryOrders':
+        before,separator,tail=text.partition('Order3:')
+        assert separator
+        for index,(_,_,meaning) in enumerate(ORDER_FIELDS):
+            replacement=(f'дисковое значение, после переноса StationSecondaryQuantities.Item{index:02X}.Code'
+                         if index<14 else f'дисковый ноль, после переноса байт #{0x98F6+index:04X} станции, назначение не установлено')
+            assert meaning in tail
+            tail=tail.replace(meaning,replacement,1)
+        text=before+separator+tail
     return text, labels
 
 
@@ -78,3 +88,66 @@ def structures():
             offset += width
         lines.extend(('                ends', f'                assert {name} == {offset}', *assertions, ''))
     return '\n'.join(lines) + '\n'
+
+
+def inspect_runtime_overlays():
+    """Совпадающие CPU-адреса NEWS/ORDER и станционного кода, без смешения загрузок."""
+    from hashlib import sha256
+    import json
+    import re
+    from CheckIntro import ROOT
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    references=[];checked=0
+    for region in flow:
+        for row in region['instructions']:
+            raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw;checked+=1
+            values=[int(value,16) for value in re.findall(r'#([0-9A-F]{4})',row['operation'])]
+            if not any(0x9C40<=value<0x9C88 for value in values):continue
+            assert region['name']=='Station' and row['slot']==4
+            stack=row['operation']=='LD SP,#9C43'
+            assert stack or re.fullmatch(r'(?:CALL|JP) (?:(?:Z|NZ),)?#9C(?:43|59|68|77)',row['operation'])
+            references.append(dict(region=region['name'],pc=row['address'],slot=row['slot'],
+                offset=row['offset'],operation=row['operation'],
+                role='station_ISR_stack_top' if stack else 'station_control_transfer'))
+    assert len(references)==14
+    assert sum(row['role']=='station_ISR_stack_top' for row in references)==1
+    layout=json.loads((reports/'SourceMap.json').read_bytes());overlays=[]
+    covered=set()
+    for row in layout:
+        origin=row.get('origin')
+        if row['slot']!=4 or origin is None:continue
+        begin=max(origin,0x9C41);end=min(origin+row['length'],0x9C88)
+        if begin>=end:continue
+        raw=disk[entries[4]['offset']+row['offset']:entries[4]['offset']+row['offset']+row['length']]
+        assert sha256(raw).hexdigest()==row['sha256']
+        overlap=set(range(begin,end));assert not covered&overlap;covered.update(overlap)
+        overlays.append(dict(source=row['path'],origin=origin,bytes=row['length'],
+            overlapped_start=begin,overlapped_end_exclusive=end,overlapped_bytes=len(overlap)))
+    assert covered==set(range(0x9C41,0x9C88))
+    assert {row['source'] for row in overlays}=={
+        'Source/Station/Data/InterruptStack.asm','Source/Station/MergeActionInputs.asm',
+        'Source/Station/DisableDrawList.asm','Source/Station/EnableDrawList.asm',
+        'Source/Station/RebuildInterface.asm'}
+    stack=next(row for row in overlays if row['source'].endswith('/InterruptStack.asm'))
+    assert stack['origin']==0x9C13 and stack['bytes']==48
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],original_instructions_checked=checked,
+        target_start=0x9C41,target_end_exclusive=0x9C88,numeric_references=references,
+        station_physical_owners=overlays,station_overlay_bytes=71,
+        direct_numeric_reference_in_other_registered_regions_found=False,
+        station_stack_top=0x9C43,station_stack_last_word_at_Action_NEWS_start=True,
+        CPU_address_does_not_imply_same_loaded_owner=True,
+        indirect_accesses_block_copies_and_IRQ_routes_exhausted=False,
+        full_action_NEWS_or_ORDER_usage_proved=False,CPU_executed=False,
+        assembly_executed=False,native_execution=False)
+    (reports/'NewsOrderRuntimeOverlaysInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('NEWS/ORDER: 71 адрес перекрыт станционными владельцами, 14 числовых ссылок относятся к станции.')
+
+
+if __name__=='__main__':inspect_runtime_overlays()

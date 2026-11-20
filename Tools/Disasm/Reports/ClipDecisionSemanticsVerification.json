@@ -58,5 +58,59 @@
   "game_reachability_of_all_direct_entries_proved": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "block_zero_registers": {
+    "cases": 89306,
+    "semantic_paths_checked": 241,
+    "outcomes": {
+      "normal": 78465,
+      "special": 10841
+    },
+    "exact_AF_DE_AF_prime_checked": true,
+    "exact_HL_BC_IX_checked": true,
+    "all_registers_except_R_T_checked": true,
+    "output_size_seen_flags_and_exit_checked": true,
+    "original_call_graph_with_independent_primitive_arithmetic": true,
+    "direct_input_AF_DE_AF_prime_used": true,
+    "dispatch_inside_swap_performed": false,
+    "full_register_context_proved": true,
+    "all_input_register_values_proved": false,
+    "all_registers_except_T_checked": true,
+    "all_initial_R_values_per_block": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "observed_M1_range": [
+      6,
+      1010
+    ],
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "independent_whole_path_M1_formula": false
+  },
+  "block_one_registers": {
+    "cases": 89306,
+    "semantic_paths_checked": 241,
+    "outcomes": {
+      "normal": 78465,
+      "special": 10841
+    },
+    "exact_AF_DE_AF_prime_checked": true,
+    "exact_HL_BC_IX_checked": true,
+    "all_registers_except_R_T_checked": true,
+    "output_size_seen_flags_and_exit_checked": true,
+    "original_call_graph_with_independent_primitive_arithmetic": true,
+    "direct_input_AF_DE_AF_prime_used": true,
+    "dispatch_inside_swap_performed": false,
+    "full_register_context_proved": true,
+    "all_input_register_values_proved": false,
+    "all_registers_except_T_checked": true,
+    "all_initial_R_values_per_block": true,
+    "every_instruction_R_and_original_opcode_checked": true,
+    "mutable_immediate_operands_checked_each_step": false,
+    "observed_M1_range": [
+      6,
+      993
+    ],
+    "R_bit7_and_varied_I_IM_IFF_preserved": true,
+    "independent_whole_path_M1_formula": false
+  }
 }

@@ -1,4 +1,4 @@
-"""Полный DrawItem32, выдача награды и единственная вложенная перерисовка без IRQ."""
+"""Полный DrawMissionConditions, выдача награды и единственная вложенная перерисовка без IRQ."""
 from pathlib import Path
 import hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[3]
@@ -75,7 +75,7 @@ def main():
   results.append(dict(branch=name,status_width=width,credits=credits,reward=reward,final_credits=int.from_bytes(bytes(memory[0x984E:0x9850]),'little'),quantity=quantity,halt_wakeups=halts))
  report=dict(passed=True,disabled_entry=check_disabled(banks,initial),final_ix_matches_real_finish_script=True,cases=cases,completed=completed,branches=branches,max_instructions=max_steps,
   halt_fixture_wakeups=wakeups,recursive_draw_count_on_completion=2,results=results,
-  method='complete_original_DrawItem32_caption_printing_system_name_script_reward_offer_and_recursive_redraw',
+  method='complete_original_DrawMissionConditions_caption_printing_system_name_script_reward_offer_and_recursive_redraw',
   model_rom_sha256=hashlib.sha256(bytes(memory.roms[1])).hexdigest(),emulator_rom_match_verified=False,
   calls_stubbed=False,irq_executed=False,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/MissionCompletionVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')

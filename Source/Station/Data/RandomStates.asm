@@ -1,5 +1,5 @@
                 module RandomStates
-; Документация [формула и независимые потоки](../../../Docs/RandomState.md)
+                ; Документация [формула и независимые потоки](../../../Docs/RandomState.md)
                 assert $ == #A8AC
 Seed0:          FRandomState { #0807, #00 }                                     ; LowWord, HighByte, исходное состояние независимого потока
 Seed1:          FRandomState { #0065, #00 }                                     ; LowWord, HighByte, исходное состояние независимого потока

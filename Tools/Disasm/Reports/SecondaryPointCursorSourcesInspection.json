@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "method": "original_absolute_cursor_store_inventory_and_end_copy_values",
+  "source_script_sha256": "aaa7328bdd46ed46416fb2f0f6c6c8668641a24d263c57b0e60e287fd72838a2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "edit_bounds_report_sha256": "51056496e20aecf6cf326dc88cbec652dc1841cb128da30ae434a3928a8607d9",
+  "original_instructions_checked": 50957,
+  "cursor_word_address": 25353,
+  "absolute_writers": [
+    {
+      "region": "StationBoot",
+      "PC": 17068,
+      "operation": "LD (#6309),HL",
+      "slot": 4,
+      "file_offset": 1477,
+      "path": "Source/StationBoot/StartStation.asm",
+      "source_sha256": "2ae6eae15268c017649343ecadaf1ed42b101cb4f05751a0ae5ca72107f8ac27",
+      "role": "constant_993D",
+      "preceding_operations": [
+        "LD A,(#99B3)",
+        "LD (#9B62),A",
+        "LD HL,#993D"
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 31751,
+      "operation": "LD (#6309),HL",
+      "slot": 4,
+      "file_offset": 7859,
+      "path": "Source/Station/ToggleSecondaryMapPoint.asm",
+      "source_sha256": "754ee5766c252ed71962f2b080f53f3ef26fc045f47ccaccbaae65ab647901ea",
+      "role": "insertion_address_HL",
+      "preceding_operations": [
+        "LDDR",
+        "INC HL",
+        "LD DE,(#9844)"
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 31852,
+      "operation": "LD (#6309),HL",
+      "slot": 4,
+      "file_offset": 7960,
+      "path": "Source/Station/ClearSecondaryMapPoints.asm",
+      "source_sha256": "4f894a6fc16398384a321de3cd926e99e5f9c416f43793ac28f622365f26edfb",
+      "role": "constant_993D",
+      "preceding_operations": [
+        "LD A,#01",
+        "LD (#78D7),A",
+        "LD HL,#993D"
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 32076,
+      "operation": "LD (#6309),DE",
+      "slot": 4,
+      "file_offset": 8184,
+      "path": "Source/Station/SelectSecondaryListCursor.asm",
+      "source_sha256": "0057ccf4d86f6a543a44d9428e756a336f530ec2c99ffeb38d7624cb96b3f1cf",
+      "role": "found_DE_minus_three",
+      "preceding_operations": [
+        "DEC DE",
+        "DEC DE",
+        "DEC DE"
+      ]
+    },
+    {
+      "region": "Map",
+      "PC": 51736,
+      "operation": "LD (#6309),HL",
+      "slot": 7,
+      "file_offset": 2584,
+      "path": "Source/Map/RefreshSecondaryPointOrder.asm",
+      "source_sha256": "af4903a3f8ae048ed864319b9079cc24f4206125438063f85043e6eb69ecd253",
+      "role": "backward_search_and_lower_clamp_only",
+      "preceding_operations": [
+        "EX DE,HL",
+        "JR #CA18",
+        "ADD HL,DE"
+      ]
+    }
+  ],
+  "original_end_copies": [
+    {
+      "slot": 4,
+      "file_offset": 14703,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 11,
+      "file_offset": 308,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 12,
+      "file_offset": 308,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 13,
+      "file_offset": 308,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 14,
+      "file_offset": 308,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 15,
+      "file_offset": 308,
+      "value": 0,
+      "expected_end_80": false
+    },
+    {
+      "slot": 16,
+      "file_offset": 308,
+      "value": 128,
+      "expected_end_80": true
+    },
+    {
+      "slot": 17,
+      "file_offset": 15601,
+      "value": 128,
+      "expected_end_80": true
+    }
+  ],
+  "original_SAVE5_does_not_satisfy_end_80_precondition": true,
+  "reverse_cursor_bound_requires_no_16bit_wrap": true,
+  "reverse_search_upper_bound_not_present": true,
+  "search_and_insertion_roles_require_valid_list_and_aligned_cursor": true,
+  "indirect_block_stack_and_other_loaded_context_writers_exhausted": false,
+  "global_cursor_or_list_capacity_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

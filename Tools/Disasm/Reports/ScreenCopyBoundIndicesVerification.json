@@ -1,0 +1,477 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "source_script_sha256": "8feefe6d3e8644fd94854126347dd256c78b20039bf168cd4478e7343dae9e43",
+  "original_allocation_sha256": {
+    "4": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+    "7": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0"
+  },
+  "helper_source_sha256": {
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a"
+  },
+  "boot_binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+  "fixed_block_report_sha256": "5c367e7be8976000d0ec7b87c612ffc742d7b0d0119573719e6b72524107e514",
+  "cases": [
+    {
+      "upper_bank": 0,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 0,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 0,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 0,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 0,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 0,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 1,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 2,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 3,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 4,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 5,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 6,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 0,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 0,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 1,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 1,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 2,
+      "initial_F": 0,
+      "blocks": 27,
+      "byte_writes": 6912
+    },
+    {
+      "upper_bank": 7,
+      "pattern": 2,
+      "initial_F": 255,
+      "blocks": 27,
+      "byte_writes": 6912
+    }
+  ],
+  "copy_CPU_cases": 48,
+  "original_binding_executed": true,
+  "actual_256_LDI_sites": 256,
+  "repeated_blocks": 27,
+  "fixed_copy_bytes": 6912,
+  "suffix_M1": 13854,
+  "full_eight_bank_RAM_and_ordered_writes_checked": true,
+  "bound_indices_preserved_in_all_8_upper_bank_profiles": true,
+  "raw_suffix_entry": 42156,
+  "stop_before_SuspendPointer_call": 42680,
+  "full_BeginScreenUpdate_page_selection_and_pointer_restore_executed": false,
+  "fixed_and_screen_copy_sites_accounted_for": 279,
+  "remaining_block_sites": [
+    {
+      "region": "Station",
+      "PC": 25822,
+      "operation": "LDI",
+      "function": "DrawPointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25824,
+      "operation": "LDI",
+      "function": "DrawPointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25947,
+      "operation": "LDI",
+      "function": "RestorePointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25949,
+      "operation": "LDI",
+      "function": "RestorePointer"
+    },
+    {
+      "region": "Station",
+      "PC": 31744,
+      "operation": "LDDR",
+      "function": "ToggleSecondaryMapPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 31810,
+      "operation": "LDIR",
+      "function": "RemoveFoundSecondaryPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 40175,
+      "operation": "LDDR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40194,
+      "operation": "LDIR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40728,
+      "operation": "LDDR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40860,
+      "operation": "LDIR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40885,
+      "operation": "LDI",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 41019,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41021,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41023,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41025,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 48734,
+      "operation": "LDIR",
+      "function": "MoveItemToTail"
+    },
+    {
+      "region": "Station",
+      "PC": 52040,
+      "operation": "LDIR",
+      "function": "RemoveItemDraw"
+    }
+  ],
+  "other_block_or_nonblock_writers_exhausted": false,
+  "whole_station_list_invariant_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "method": "abstract_pointer_and_marker_branch_walk_of_original_searches",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 59,
+  "profiles": [
+    {
+      "root": 50191,
+      "pointer_register": "IX",
+      "base": 39178,
+      "states": 26952,
+      "read_addresses": [
+        38980,
+        38981,
+        38982,
+        38983,
+        39178,
+        39179,
+        39180,
+        39181,
+        39182,
+        39183,
+        39184,
+        39185,
+        39186,
+        39187,
+        39188,
+        39189,
+        39190,
+        39191,
+        39192,
+        39193,
+        39194,
+        39195,
+        39196,
+        39197,
+        39198,
+        39199,
+        39200,
+        39201,
+        39202,
+        39203,
+        39204,
+        39205,
+        39206,
+        39207,
+        39208,
+        39209,
+        39210,
+        39211,
+        39212,
+        39213,
+        39214,
+        39215,
+        39216,
+        39217,
+        39218,
+        39219,
+        39220,
+        39221,
+        39222,
+        39223,
+        39224,
+        39225,
+        39226,
+        39227,
+        39228
+      ],
+      "write_addresses": [
+        38984
+      ],
+      "exit_instructions": [
+        50249
+      ],
+      "list_read_bytes": 51
+    },
+    {
+      "root": 51348,
+      "pointer_register": "DE",
+      "base": 39178,
+      "states": 14386,
+      "read_addresses": [
+        38980,
+        38981,
+        38982,
+        38983,
+        39178,
+        39179,
+        39180,
+        39181,
+        39183,
+        39184,
+        39185,
+        39186,
+        39188,
+        39189,
+        39190,
+        39191,
+        39193,
+        39194,
+        39195,
+        39196,
+        39198,
+        39199,
+        39200,
+        39201,
+        39203,
+        39204,
+        39205,
+        39206,
+        39208,
+        39209,
+        39210,
+        39211,
+        39213,
+        39214,
+        39215,
+        39216,
+        39218,
+        39219,
+        39220,
+        39221,
+        39223,
+        39224,
+        39225,
+        39226,
+        39228
+      ],
+      "write_addresses": [],
+      "exit_instructions": [
+        51356,
+        51386
+      ],
+      "list_read_bytes": 41
+    },
+    {
+      "root": 51343,
+      "pointer_register": "DE",
+      "base": 39229,
+      "states": 14387,
+      "read_addresses": [
+        38980,
+        38981,
+        38982,
+        38983,
+        39229,
+        39230,
+        39231,
+        39232,
+        39234,
+        39235,
+        39236,
+        39237,
+        39239,
+        39240,
+        39241,
+        39242,
+        39244,
+        39245,
+        39246,
+        39247,
+        39249,
+        39250,
+        39251,
+        39252,
+        39254,
+        39255,
+        39256,
+        39257,
+        39259,
+        39260,
+        39261,
+        39262,
+        39264,
+        39265,
+        39266,
+        39267,
+        39269,
+        39270,
+        39271,
+        39272,
+        39274,
+        39275,
+        39276,
+        39277,
+        39279
+      ],
+      "write_addresses": [],
+      "exit_instructions": [
+        51356,
+        51386
+      ],
+      "list_read_bytes": 41
+    }
+  ],
+  "record_size": 5,
+  "records_before_terminator": 10,
+  "arbitrary_record_payloads_and_keys": true,
+  "end_marker_80_required": true,
+  "original_terminator_observations": [
+    {
+      "slot": 4,
+      "file_offsets": [
+        14652,
+        14703
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    },
+    {
+      "slot": 11,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    },
+    {
+      "slot": 12,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    },
+    {
+      "slot": 13,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    },
+    {
+      "slot": 14,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    },
+    {
+      "slot": 15,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        0,
+        0
+      ],
+      "terminator_precondition_met": false
+    },
+    {
+      "slot": 16,
+      "file_offsets": [
+        257,
+        308
+      ],
+      "values": [
+        128,
+        128
+      ],
+      "terminator_precondition_met": true
+    }
+  ],
+  "SAVE5_zero_terminators_outside_this_proof": true,
+  "before_first_list_addresses": [
+    39172,
+    39173,
+    39174,
+    39175,
+    39176,
+    39177
+  ],
+  "before_first_list_not_accessed": true,
+  "external_return_stack_must_not_alias_data": true,
+  "irq_excluded": true,
+  "full_game_end_marker_preservation_proved": false,
+  "initial_unknown_pair_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

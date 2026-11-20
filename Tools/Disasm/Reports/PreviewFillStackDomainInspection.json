@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_sha256": "fa842dc5142eaa9635f7d2e200172bdb6953f9ef372d5476f2d9fdbcd6e5a28b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "1445d7260287410f8a68e57f7e8010a547cc24d3885db3e925088d3aeeb907d2",
+  "original_instructions_checked": 4086,
+  "entry": 54492,
+  "stop_before": 53885,
+  "result": {
+    "states": 560,
+    "unique_executed_pcs": 436,
+    "stack_values": [
+      65498,
+      65500,
+      65502,
+      65504
+    ],
+    "write_addresses": [
+      65498,
+      65499,
+      65500,
+      65501,
+      65502,
+      65503
+    ],
+    "normal_restore_boundaries": 1,
+    "write_sites": [
+      {
+        "pc": 53901,
+        "operation": "PUSH AF",
+        "addresses": [
+          65502,
+          65503
+        ]
+      },
+      {
+        "pc": 53902,
+        "operation": "PUSH HL",
+        "addresses": [
+          65500,
+          65501
+        ]
+      },
+      {
+        "pc": 53948,
+        "operation": "CALL #D4DF",
+        "addresses": [
+          65498,
+          65499
+        ]
+      },
+      {
+        "pc": 54041,
+        "operation": "CALL #D4DF",
+        "addresses": [
+          65498,
+          65499
+        ]
+      },
+      {
+        "pc": 54097,
+        "operation": "PUSH HL",
+        "addresses": [
+          65502,
+          65503
+        ]
+      },
+      {
+        "pc": 54150,
+        "operation": "CALL #D4DF",
+        "addresses": [
+          65500,
+          65501
+        ]
+      },
+      {
+        "pc": 54240,
+        "operation": "CALL #D4DF",
+        "addresses": [
+          65500,
+          65501
+        ]
+      }
+    ]
+  },
+  "indirect_jump_pc": 53865,
+  "allowed_span_targets": [
+    53696,
+    53698,
+    53700,
+    53702,
+    53704,
+    53706,
+    53708,
+    53710,
+    53712,
+    53714,
+    53716,
+    53718,
+    53720,
+    53722,
+    53724,
+    53726,
+    53728,
+    53730,
+    53732,
+    53734,
+    53736,
+    53738,
+    53740,
+    53742,
+    53744,
+    53746,
+    53748,
+    53750,
+    53752,
+    53754,
+    53756,
+    53758
+  ],
+  "indirect_target_domain_assumed_not_derived": true,
+  "original_model_streams": [
+    {
+      "index": 0,
+      "start": 61842,
+      "end_exclusive": 61942
+    },
+    {
+      "index": 2,
+      "start": 61842,
+      "end_exclusive": 61942
+    },
+    {
+      "index": 4,
+      "start": 62179,
+      "end_exclusive": 62271
+    },
+    {
+      "index": 6,
+      "start": 62179,
+      "end_exclusive": 62271
+    },
+    {
+      "index": 8,
+      "start": 61705,
+      "end_exclusive": 61795
+    },
+    {
+      "index": 10,
+      "start": 61705,
+      "end_exclusive": 61795
+    },
+    {
+      "index": 12,
+      "start": 62092,
+      "end_exclusive": 62144
+    },
+    {
+      "index": 14,
+      "start": 62092,
+      "end_exclusive": 62144
+    },
+    {
+      "index": 16,
+      "start": 61549,
+      "end_exclusive": 61686
+    },
+    {
+      "index": 18,
+      "start": 61549,
+      "end_exclusive": 61686
+    },
+    {
+      "index": 20,
+      "start": 61965,
+      "end_exclusive": 62065
+    },
+    {
+      "index": 22,
+      "start": 61965,
+      "end_exclusive": 62065
+    },
+    {
+      "index": 24,
+      "start": 61842,
+      "end_exclusive": 61942
+    },
+    {
+      "index": 26,
+      "start": 61842,
+      "end_exclusive": 61942
+    },
+    {
+      "index": 28,
+      "start": 62704,
+      "end_exclusive": 62849
+    },
+    {
+      "index": 30,
+      "start": 62704,
+      "end_exclusive": 62849
+    },
+    {
+      "index": 32,
+      "start": 62294,
+      "end_exclusive": 62379
+    },
+    {
+      "index": 34,
+      "start": 62294,
+      "end_exclusive": 62379
+    },
+    {
+      "index": 36,
+      "start": 62586,
+      "end_exclusive": 62673
+    },
+    {
+      "index": 38,
+      "start": 62586,
+      "end_exclusive": 62673
+    },
+    {
+      "index": 40,
+      "start": 62410,
+      "end_exclusive": 62567
+    },
+    {
+      "index": 42,
+      "start": 62410,
+      "end_exclusive": 62567
+    }
+  ],
+  "original_primitive_headers": 223,
+  "no_stack_overlap_with_masks_or_original_streams": true,
+  "negative_controls_rejected": 2,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "prerequisites": [
+    "Исходные opcode и прямые цели переходов сохранены",
+    "Косвенный переход выбирает один из 32 допустимых входов строки",
+    "IRQ, NMI и повторный вход не вмешиваются в стек",
+    "Прочие записи не повреждают код и сохранённые слова временного стека"
+  ],
+  "excluded": [
+    "Доказательство геометрии и допустимости вычисленного JP (HL)",
+    "Пиксельные и иные нестековые записи",
+    "Обычный стек до подмены и после восстановления",
+    "Полный игровой граф и назначение дополнительных масок"
+  ]
+}

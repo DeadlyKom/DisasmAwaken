@@ -17,5 +17,25 @@
   "whole_frame_bitmap_independent_oracle": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "gate_all_registers_except_T_checked": true,
+  "gate_all_initial_R_values": true,
+  "gate_varied_I_IM_IFF_preserved": true,
+  "gate_original_instruction_bytes_and_each_R_checked": true,
+  "gate_M1": [
+    8,
+    14,
+    17,
+    18
+  ],
+  "own_panel_M1": [
+    10,
+    16,
+    20,
+    1048
+  ],
+  "own_copy_LDIR_512_repetitions_checked": true,
+  "own_panel_instruction_R_and_prepared_Index24_bytes_checked": true,
+  "whole_helper_chain_R_proved": false,
+  "HALT_is_skipped_in_whole_panel_model": true
 }

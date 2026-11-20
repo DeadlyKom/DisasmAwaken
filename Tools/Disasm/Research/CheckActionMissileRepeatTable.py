@@ -56,7 +56,7 @@ def main():
                   class_notes=class_notes, values=values, matched_bytes=len(table),
                   current_address=0xF280, archived_sp_file_offset=0x9289,
                   archived_sp_address=sp_origin + 0x9289, rco_record_offset=20,
-                  current_field='FActionRecord.MissileRepeatDelay', current_reload_operations=operations,
+                  current_field='FActionRecord.MissileDelay', current_reload_operations=operations,
                   reload_occurs_after_failed_allocation_too=True,
                   counter_unit='eligible_counter_updates_in_state02',
                   constant_frame_or_seconds_duration_proved=False,

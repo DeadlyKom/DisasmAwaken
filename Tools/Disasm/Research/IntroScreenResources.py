@@ -6,6 +6,7 @@ PREFIX = 'Source/Intro/Data/'
 BITMAP = PREFIX + 'InitialScreenBitmap.bin'
 ATTRIBUTES = PREFIX + 'InitialScreenAttributes.asm'
 PACKED = PREFIX + 'StationScreenPacked.bin'
+DETACHED_TAIL = PREFIX + 'DetachedScreenTail.bin'
 TAIL = 'Source/Resources/03_AWAKEN/UnknownAfterStationScreen.bin'
 
 

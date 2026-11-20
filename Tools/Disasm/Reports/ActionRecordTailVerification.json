@@ -1,12 +1,38 @@
 {
   "passed": true,
   "complete_flight_frames": 64,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "observer_controls": {
+    "original_instruction_controls": [
+      {
+        "operation": "read",
+        "PC": 25204,
+        "slot": 17,
+        "file_offset": 628,
+        "opcode": 126,
+        "addresses_checked": 650
+      },
+      {
+        "operation": "write",
+        "PC": 25048,
+        "slot": 17,
+        "file_offset": 472,
+        "opcode": 119,
+        "addresses_checked": 650
+      }
+    ],
+    "same_value_write_control": true,
+    "slice_read_all_pool_bytes": 1664,
+    "slice_read_tail_bytes": 650,
+    "outside_pool_slice_endpoints_excluded": true,
+    "registers_restored_and_controls_cleared": true
+  },
   "instruction_counts_by_region": {
     "ActionBoot": 260,
-    "Action": 12039,
+    "Action": 12040,
     "ThreeD": 4319,
     "Voxel": 3451,
-    "Controls": 5630
+    "Controls": 5632
   },
   "physical_records": 26,
   "bytes_per_record": 64,

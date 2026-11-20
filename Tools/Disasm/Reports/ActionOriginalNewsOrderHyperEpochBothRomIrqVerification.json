@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "original_NEWS_ORDER_hex": "01000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000",
+  "original_BASIC_intro_station_and_departure_executed": true,
+  "disk_calls_substituted": false,
+  "interrupts_during_DOS_transfer": true,
+  "all_other_entry_paths_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "flight_cycle": {
+    "epochs": [
+      {
+        "original_bytes_written": 71,
+        "context_bytes_restored": 71,
+        "read_between_original_write_and_context_restore": [],
+        "other_writes_in_that_epoch": [],
+        "original_loader_write_pc": 16364,
+        "context_restore_pc": 16960,
+        "replaced_with_different_value_byte_count": 16,
+        "restored_context_hex": "01000000000001ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ffffffffffffffffffffffffffff50ff",
+        "observer_CPU_read_and_same_value_write_controls_passed": true,
+        "irq_mask_observation": {
+          "instruction_boundaries": 417345,
+          "IFF1_enabled_boundaries": 260444,
+          "first_enabled_PCs": [
+            16179,
+            16181,
+            57,
+            16181,
+            16182,
+            16184,
+            7822,
+            7823,
+            7826,
+            7827,
+            7830,
+            7831,
+            7832,
+            7834,
+            7837,
+            7838
+          ],
+          "enabled_contexts": [
+            {
+              "IM": 1,
+              "IY": 23610,
+              "vector_0038_hex": "fbc9b7ed52192330",
+              "boundaries": 259245,
+              "first_PC": 16179,
+              "last_PC": 520,
+              "min_SP": 24539,
+              "max_SP": 24573
+            },
+            {
+              "IM": 1,
+              "IY": 23610,
+              "vector_0038_hex": "f5e52a785c232278",
+              "boundaries": 1199,
+              "first_PC": 23746,
+              "last_PC": 16950,
+              "min_SP": 24541,
+              "max_SP": 24575
+            }
+          ],
+          "injected_IRQ_contexts": {
+            "1:fbc9b7ed52192330:23610": {
+              "return_PC": 16181,
+              "return_SP": 24557,
+              "handler_entry": 56,
+              "handler_hex": "fbc9b7ed52192330",
+              "handler_instructions": 2,
+              "returned_to_original_PC_and_SP": true
+            },
+            "1:f5e52a785c232278:23610": {
+              "return_PC": 8020,
+              "return_SP": 24545,
+              "handler_entry": 56,
+              "handler_hex": "f5e52a785c232278",
+              "handler_instructions": 107,
+              "returned_to_original_PC_and_SP": true
+            }
+          },
+          "IRQ_request_attempts": [
+            {
+              "PC": 16179,
+              "previous_PC": 16178,
+              "accepted": false
+            },
+            {
+              "PC": 16181,
+              "previous_PC": 16179,
+              "accepted": true
+            },
+            {
+              "PC": 8020,
+              "previous_PC": 23746,
+              "accepted": true
+            }
+          ]
+        },
+        "cycle_stop_PC": 39513
+      },
+      {
+        "original_bytes_written": 71,
+        "context_bytes_restored": 71,
+        "read_between_original_write_and_context_restore": [],
+        "other_writes_in_that_epoch": [],
+        "original_loader_write_pc": 16364,
+        "context_restore_pc": 16958,
+        "replaced_with_different_value_byte_count": 16,
+        "restored_context_hex": "01000000000001ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ffffffffffffffffffffffffffff50ff",
+        "observer_CPU_read_and_same_value_write_controls_passed": true,
+        "irq_mask_observation": {
+          "instruction_boundaries": 418575,
+          "IFF1_enabled_boundaries": 261674,
+          "first_enabled_PCs": [
+            16179,
+            16181,
+            57,
+            16181,
+            16182,
+            16184,
+            7822,
+            7823,
+            7826,
+            7827,
+            7830,
+            7831,
+            7832,
+            7834,
+            7837,
+            7838
+          ],
+          "enabled_contexts": [
+            {
+              "IM": 1,
+              "IY": 23610,
+              "vector_0038_hex": "fbc9b7ed52192330",
+              "boundaries": 261265,
+              "first_PC": 16179,
+              "last_PC": 520,
+              "min_SP": 20444,
+              "max_SP": 20478
+            },
+            {
+              "IM": 1,
+              "IY": 23610,
+              "vector_0038_hex": "f5e52a785c232278",
+              "boundaries": 409,
+              "first_PC": 23746,
+              "last_PC": 16948,
+              "min_SP": 20446,
+              "max_SP": 20480
+            }
+          ],
+          "injected_IRQ_contexts": {
+            "1:fbc9b7ed52192330:23610": {
+              "return_PC": 16181,
+              "return_SP": 20462,
+              "handler_entry": 56,
+              "handler_hex": "fbc9b7ed52192330",
+              "handler_instructions": 2,
+              "returned_to_original_PC_and_SP": true
+            },
+            "1:f5e52a785c232278:23610": {
+              "return_PC": 23747,
+              "return_SP": 20450,
+              "handler_entry": 56,
+              "handler_hex": "f5e52a785c232278",
+              "handler_instructions": 107,
+              "returned_to_original_PC_and_SP": true
+            }
+          },
+          "IRQ_request_attempts": [
+            {
+              "PC": 16179,
+              "previous_PC": 16178,
+              "accepted": false
+            },
+            {
+              "PC": 16181,
+              "previous_PC": 16179,
+              "accepted": true
+            },
+            {
+              "PC": 23747,
+              "previous_PC": 23746,
+              "accepted": true
+            }
+          ]
+        },
+        "cycle_stop_PC": 39513
+      }
+    ],
+    "existing_full_flight_cycle_checker_completed": true
+  },
+  "action_bootstrap_and_flight_frames_executed": true,
+  "observer_slice_read_control_passed": true,
+  "IFF1_observed_at_instruction_boundaries_with_original_bytes_live": true,
+  "IRQ_or_NMI_injection_added": true,
+  "irq_mask_scope": "\u041d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u0435 \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e IFF1 \u0432 \u044d\u0442\u043e\u043c \u043f\u0440\u043e\u0444\u0438\u043b\u0435 CPU. \u041d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 \u0430\u043f\u043f\u0430\u0440\u0430\u0442\u043d\u044b\u0439 INT, NMI \u0438 \u0432\u0441\u0435 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 TR-DOS.",
+  "enabled_IRQ_contexts_grouped_by_IM_IY_and_current_vector": true,
+  "context_scope": "\u0422\u0435\u043a\u0443\u0449\u0438\u0439 \u043f\u0440\u043e\u0444\u0438\u043b\u044c \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a, \u0442\u043e\u043b\u044c\u043a\u043e \u0433\u0440\u0430\u043d\u0438\u0446\u044b \u0441 IFF1=1. \u0413\u0440\u0443\u043f\u043f\u044b \u0432\u0435\u043a\u0442\u043e\u0440\u043e\u0432 \u0438 \u0434\u0438\u0430\u043f\u0430\u0437\u043e\u043d\u044b SP \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 \u043f\u0440\u0438\u043d\u044f\u0442\u0438\u0435 IRQ, \u0432\u0441\u0435 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0435\u0433\u043e \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f ROM \u0438\u043b\u0438 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u043e\u0432.",
+  "injection_scope": "\u041f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u043f\u0440\u0438\u043d\u044f\u0442\u043e\u043c\u0443 IRQ \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0439 \u043f\u0430\u0440\u044b \u0442\u0435\u043a\u0443\u0449\u0438\u0445 IM/IY/\u0432\u0435\u043a\u0442\u043e\u0440\u0430 \u0432 \u0434\u0432\u0443\u0445 ROM \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u0430. \u0417\u0430\u043f\u0440\u043e\u0441\u044b \u043d\u0435 \u043f\u043e\u0434\u0430\u044e\u0442\u0441\u044f \u0432\u043d\u0443\u0442\u0440\u0438 \u0443\u0436\u0435 \u0438\u0441\u043f\u043e\u043b\u043d\u044f\u0435\u043c\u043e\u0433\u043e \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0430. \u0412\u0441\u0435 \u0444\u0430\u0437\u044b, \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f ROM, NMI \u0438 \u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0439 INT \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b.",
+  "basic_ROM_IRQ_waits_until_previous_instruction_is_in_RAM": true
+}

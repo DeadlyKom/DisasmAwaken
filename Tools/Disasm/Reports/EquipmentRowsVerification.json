@@ -71,5 +71,17 @@
   },
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_cases": 1794,
+  "every_instruction_opcode_prefix_and_R_checked": true,
+  "own_original_physical_bytes_checked": true,
+  "mutable_immediate_operands_checked_per_instruction": false,
+  "all_initial_R_across_fixtures": true,
+  "R_bit7_preserved": true,
+  "full_M1_range": [
+    190,
+    134301
+  ],
+  "all_input_register_values_proved": false,
+  "caption_or_gameplay_proved": false
 }

@@ -8,7 +8,7 @@
                 ; In:
                 ;   HL - запасная обёртка, DE - выбранный индекс, BC - контекст по RepaintAndFlag
                 ;   AF - A исходный селектор, действуют договоры RepaintAndFlag, callback и интерактивной геометрии
-                ;   для собственного действия выполнены договоры DrawItem31, DrawItem32, DrawItem00 и экранного обновления
+                ;   для собственного действия выполнены договоры DrawMissionOfferName, DrawMissionConditions, DrawPlayerStatus и экранного обновления
                 ;   Row хранится в исходном операнде 6F54, текущий ключ и MissionOffer доступны
                 ;   для предупреждения и отмены GenerateMissionOffer завершает поиск ненулевого ROM-тоннажа, LANG доступен в банке 6
                 ;   стек вне экранов и банкового окна, HALT пробуждается с сохранением контекста
@@ -25,19 +25,19 @@
                 ;   AF - A=#FF, F от CP TextWindow.OriginYLow SHR 3 и PointerY SHR 3 при разных строках, иначе от DropItemDraw
                 ;   HL', DE', BC', AF' не восстанавливаются общим кадром и соответствуют вложенным игровым и графическим вызовам
                 ;   IX и IY восстановлены из FMissionActionFrame перед CloseMenuOnRow
-                ;   общий хвост вызывает BeginScreenUpdate, DrawItem31, DrawItem32, DrawItem00 и EndScreenUpdate
+                ;   общий хвост вызывает BeginScreenUpdate, DrawMissionOfferName, DrawMissionConditions, DrawPlayerStatus и EndScreenUpdate
                 ;   MissionHoverState.Row=#FF, при совпадении строк CloseMenuOnRow удаляет выбранный элемент через DropItemDraw, иначе список не меняется этим вызовом
                 ;   конечная страница 10, блокировка указателя снята EndScreenUpdate, I и IFF собственным кодом не меняются
                 ;   SP обычного возврата равен входному SP+2 при выполнении договоров вызываемых обработчиков
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, IY по RepaintAndFlag, R, собственный кадр сохраняет шесть пар
-                ;   MissionHoverState.Row, временные слова CPU-стека и побочные записи RepaintAndFlag, BeginScreenUpdate, DrawItem31, DrawItem32, DrawItem00, EndScreenUpdate и CloseMenuOnRow
+                ;   MissionHoverState.Row, временные слова CPU-стека и побочные записи RepaintAndFlag, BeginScreenUpdate, DrawMissionOfferName, DrawMissionConditions, DrawPlayerStatus, EndScreenUpdate и CloseMenuOnRow
                 ;   на собственных ветвях изменяются MissionState, Row00.QuantityAndMark, Row00.Price, UsedTonnage, при генерации и отмене действуют договоры GenerateMissionOffer и LANG
                 ; Note:
                 ;   собственный FinishAction требует кадр от SaveContext, обычный CALL к этому хвосту недопустим
                 ;   на ветви принятия сравнивается обёрнутая байтовая сумма, перенос выше 255 не вызывает отдельного отказа
-                ;   пропуск собственного изменения не запрещает завершение миссии в DrawItem32 при уже достигнутой цели
-                ;   результаты дочернего DrawItem32 могут включать деньги, новое предложение и сценарий, это часть общего хвоста
+                ;   пропуск собственного изменения не запрещает завершение миссии в DrawMissionConditions при уже достигнутой цели
+                ;   результаты дочернего DrawMissionConditions могут включать деньги, новое предложение и сценарий, это часть общего хвоста
                 ;   полная модель включает RepaintAndFlag при последнем обработчике списка и без интерактивного действия
                 ;   модель не исполняет IRQ и не подтверждает аппаратный ввод, ROM Unreal или нативное прохождение
                 ; -----------------------------------------
@@ -121,9 +121,9 @@ TestActive:     LD A, (@MissionState.ActiveCode)
                 LD (@OwnedCargoRows.Row00 + FOwnedCargoRow.Price), A
                 ; общий экранный проход, стек обязан содержать FMissionActionFrame
 FinishAction:   CALL @Station.BeginScreenUpdate.Entry
-                CALL @Station.DrawItem31.Entry
-                CALL @Station.DrawItem32.Entry
-                CALL @Station.DrawItem00.Entry
+                CALL @Station.DrawMissionOfferName.Entry
+                CALL @Station.DrawMissionConditions.Entry
+                CALL @Station.DrawPlayerStatus.Entry
                 CALL @Station.EndScreenUpdate.Entry
                 ; восстановление IY, IX, AF, BC, HL и DE из исходного кадра после вложенных рисователей
                 POP IY

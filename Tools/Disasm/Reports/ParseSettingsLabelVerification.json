@@ -1,5 +1,12 @@
 {
   "passed": true,
+  "each_original_instruction_R_checked": true,
+  "independent_per_record_M1_formula": true,
+  "M1_min": 6,
+  "M1_max": 1505,
+  "initial_R_values": 256,
+  "whole_64K_RAM_including_exact_stack_compared": true,
+  "synthetic_buffers_never_executed": true,
   "cases": 65537,
   "all_nonzero_characters_and_old_discriminators": 65280,
   "matrix_word_writes": 36456,

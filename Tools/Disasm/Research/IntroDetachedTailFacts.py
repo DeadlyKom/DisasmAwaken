@@ -72,3 +72,9 @@ def prepare(pending, symbols, root):
              + '                endmodule\n\n')
     assert text.count(anchor) == 1
     pending[path] = text.replace(anchor, block + anchor).encode('utf-8')
+
+
+# Принятый статус не заменяет условный договор и не изменяет исходные инструкции.
+CONTRACTS['IntroUnpack', 0x74CD][3].append('неиспользуемый вход отсоединённого хвоста текущей версии, условный контракт и исходные байты сохранены')
+CONTRACTS['IntroUnpack', 0x74D8][3].append('неиспользуемый вход отсоединённого хвоста текущей версии, условный контракт и исходные байты сохранены')
+CONTRACTS['IntroUnpack', 0x74E4][3].append('неиспользуемый вход отсоединённого хвоста текущей версии, условный контракт и исходные байты сохранены')

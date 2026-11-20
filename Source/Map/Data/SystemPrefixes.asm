@@ -1,5 +1,5 @@
                 module SystemPrefixes
-; Документация [имя системы](../../../Docs/SystemName.md)
+                ; Документация [имя системы](../../../Docs/SystemName.md)
                 assert $ == #E721
 Entry:          db #0A                                                          ; начальный LF, SkipLfRecords пропускает индекс плюс один ограничитель
                 ; исходный префикс CP866 и LF, текст не нормализуется

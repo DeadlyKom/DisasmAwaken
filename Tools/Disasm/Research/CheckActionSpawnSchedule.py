@@ -47,6 +47,64 @@ def check_model_table_rows():
                 original_reader_executed=True, detached_game_selection_proved=False)
 
 
+def inspect_copy_index_domain():
+    """Область индексов копии из исходных классов 0..8 и условного класса 9."""
+    from hashlib import sha256
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flat=flat_action()
+    # Проверка инструкций выборки и физического источника всех читаемых пар.
+    checked=0;near_operations=[]
+    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    for region in flow:
+        if region['name']!='Action':continue
+        for row in region['instructions']:
+            selector=0x7BDB<=row['address']<0x7BFE
+            near_prefix=0xE1A0<=row['address']<0xE1B2
+            if not (selector or near_prefix):continue
+            raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+            assert bytes(flat[row['address']:row['address']+len(raw)])==raw==disk[start:start+len(raw)]
+            checked+=int(selector)
+            if near_prefix:near_operations.append(row['operation'])
+    assert checked==22
+    assert near_operations==['LD A,D','AND A','JP M,#E0E2','CP #1F','LD A,(#9B8E)',
+                             'JP P,#E1B2','ADD A,#02','LD (#9B8E),A']
+    # Ядро перенесено из файлового смещения #023D в #6000, оба источника ниже внутри ядра.
+    def verify_transferred(address,length):
+        assert 0x6000<=address and address+length<=0x7F8F
+        offset=address-0x6000+0x23D
+        assert bytes(flat[address:address+length])==disk[entries[17]['offset']+offset:entries[17]['offset']+offset+length]
+    verify_transferred(0x7AC6,20)
+    result=check_model_table_rows()
+    profiles=[row for row in result['profiles'] if not row['pointer_substituted']]
+    for row in profiles:
+        pointer=row['pointer']
+        verify_transferred(pointer,16)
+    ordinary={model for row in profiles if row['class_code']<9 for model,_ in row['pairs']}
+    class9={model for model,_ in profiles[9]['pairs']}
+    odd=sorted(value for value in class9 if value&1)
+    near=sorted((value+2)&255 for value in odd)
+    assert odd==[0x11,0xA1,0xDD] and near==[0x13,0xA3,0xDF]
+    assert all(not value&1 for value in ordinary)
+    assert 0x3D not in ordinary|class9|{(value+2)&255 for value in ordinary|class9}
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],instruction_sites_checked=checked,
+        real_reader_profiles=len(profiles)*8,substituted_pointer_control_profiles=8,
+        near_prefix_instruction_sites_checked=len(near_operations),ordinary_classes=list(range(9)),
+        ordinary_ModelOffset_values=sorted(ordinary),forced_class9_pair_pointer=profiles[9]['pointer'],
+        forced_class9_ModelOffset_values=sorted(class9),forced_class9_odd_values=odd,
+        odd_values_after_near_model_addition=near,index_3D_in_this_source_domain=False,
+        near_addition_rule_source='ObjectCopyIndexPreparationVerification.json',
+        unchanged_original_pointer_words_and_pairs_checked=True,
+        unrelated_writers_or_natural_class9_entry_excluded=False,
+        assembly_executed=False,native_execution=False)
+    (reports/'ActionSpawnCopyIndexDomainInspection.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report,indent=2))
+    return report
+
+
 def main():
     memory = Memory(flat_action())
     memory[0xBFFE:0xC000] = [255, 63]

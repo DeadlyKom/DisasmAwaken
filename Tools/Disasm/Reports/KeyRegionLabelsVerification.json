@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "cases": 65536,
+  "names_by_code": {
+    "0": "Федерация Галактики",
+    "1": "Конфедерация Первых",
+    "2": "Содружество Миров",
+    "3": "Свободные Земли"
+  },
+  "counts_by_region": {
+    "3": 65499,
+    "1": 12,
+    "2": 9,
+    "0": 16
+  },
+  "M1_values_by_region": {
+    "3": [
+      10,
+      18,
+      21,
+      23,
+      24,
+      32
+    ],
+    "1": [
+      14
+    ],
+    "2": [
+      30
+    ],
+    "0": [
+      11
+    ]
+  },
+  "source_labels_match_original_STATION": true,
+  "source_encoding": "cp866",
+  "both_panel_call_chains_checked_in_original_bytes": true,
+  "labels_are_numeric_codes_not_flags": true,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "every_instruction_R_and_original_bytes_checked": true,
+  "independent_M1_boundary_formula_checked": true,
+  "no_RAM_or_stack_writes": true,
+  "R_bit7_and_varied_I_IM_IFF_preserved": true,
+  "panel_paging_or_printing_executed": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

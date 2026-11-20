@@ -13,13 +13,13 @@
     "Source/Action/ConfigureClass9Link.asm": "d12aa407f4df7f37ccb68108587f30b4c78c467a3a53198926163a34aff66833",
     "Source/Action/CopyRecordLinkOverride.asm": "38e0080a759bd3f6e607a46fda5981c9367869cdbb436f132bba09a5f62c9ec3",
     "Source/Action/CreateCargoAndUpdateList.asm": "d80fb5a201fd25e4ac53decee2ea69717b5aeae0cd6e758d1cca96979eba06fd",
-    "Source/Action/CreateLinkedMissileRecord.asm": "15e129d206f7b037bc7f96e9049bf6950ba64ef9cef64b984b7eef4c0d038add",
-    "Source/Action/FinishSpawnRecord.asm": "998fdd3a04c8b80e6dee73387bac665807648dc1df97111bab13f5bd830b0897",
-    "Source/Action/HandleLinkedPhaseState.asm": "af8321b2078fe35870d6e158c4ff23f4d062145f4386588179e4690ff95b165c",
-    "Source/Action/HandleLinkedTargetState.asm": "2526dfdcefc9c5e885380972ba353b371c990dfb47b4faf2b5df676f87af7c30",
-    "Source/Action/SpawnAlternate.asm": "9783f1605d1c577b93608b6e1f0681dc391caaf2e95b195a18c769c111ea839e",
-    "Source/Action/SpawnLinkedClass9Records.asm": "90d9daf0d128ba8369140bf951e3b326813c61dfda72365a08db8835b1e8c634",
-    "Source/Action/SpawnPeriodicClass3Record.asm": "6add798d9eb276e2fc9e4e04d6aa8a7f9b78750e7b6a3906b576f32c9a970b77"
+    "Source/Action/CreateLinkedMissileRecord.asm": "287033fe9eb4aa59f3eabf9b15b26529069a021c9eece79ca9b9a97a871177ae",
+    "Source/Action/FinishSpawnRecord.asm": "7e1a694632bfc0c1b28bd8fe51e87aebc3f3c7214e63cd0587cdd568614c3744",
+    "Source/Action/HandleLinkedPhaseState.asm": "bd9b0ead0eed3b08c57cc481bb6d7098af29058eb8098f7dd2d15353470bb292",
+    "Source/Action/HandleLinkedTargetState.asm": "d5a052a8a0d3bd0517d3c74cd6bca0eb409f1317d8bf44c7a853f0797812f95a",
+    "Source/Action/SpawnAlternate.asm": "a66b1901f7500ff572003e6b4d744141ff8b94b5332cc9a44453986700a091ec",
+    "Source/Action/SpawnLinkedClass9Records.asm": "ec51167e0e597e5b65c7a71f706053e0fc8008325215ee761cd4b596879e809d",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "1311acc938be43f0f25794272d52373f7eb7fa48a5ce6d9b02dee73be73ba80c"
   },
   "direct_writers": [
     {
@@ -144,61 +144,61 @@
     },
     {
       "path": "Source/Action/FinishSpawnRecord.asm",
-      "line": 38,
+      "line": 41,
       "field": "LinkOverride",
       "instruction": "LD (IX + @FActionRecord.LinkOverride), #FF"
     },
     {
       "path": "Source/Action/FinishSpawnRecord.asm",
-      "line": 39,
+      "line": 42,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), #FF"
     },
     {
       "path": "Source/Action/HandleLinkedPhaseState.asm",
-      "line": 52,
+      "line": 88,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), A"
     },
     {
       "path": "Source/Action/HandleLinkedPhaseState.asm",
-      "line": 135,
+      "line": 171,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), @ActionLinkedPhaseConst.NoLink"
     },
     {
       "path": "Source/Action/HandleLinkedTargetState.asm",
-      "line": 57,
+      "line": 93,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), A"
     },
     {
       "path": "Source/Action/HandleLinkedTargetState.asm",
-      "line": 145,
+      "line": 181,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), #FF"
     },
     {
       "path": "Source/Action/SpawnAlternate.asm",
-      "line": 126,
+      "line": 147,
       "field": "LinkedIndex",
       "instruction": "LD (IY + @FActionRecord.LinkedIndex), A"
     },
     {
       "path": "Source/Action/SpawnAlternate.asm",
-      "line": 136,
+      "line": 158,
       "field": "LinkOverride",
       "instruction": "LD (IY + @FActionRecord.LinkOverride), #FF"
     },
     {
       "path": "Source/Action/SpawnAlternate.asm",
-      "line": 337,
+      "line": 392,
       "field": "LinkOverride",
       "instruction": "LD (IX + @FActionRecord.LinkOverride), #FF"
     },
     {
       "path": "Source/Action/SpawnAlternate.asm",
-      "line": 338,
+      "line": 393,
       "field": "LinkedIndex",
       "instruction": "LD (IX + @FActionRecord.LinkedIndex), #FF"
     },
@@ -230,12 +230,12 @@
   "direct_callers": [
     {
       "path": "Source/Action/HandleLinkedPhaseState.asm",
-      "line": 145,
+      "line": 181,
       "instruction": "JP Z, @Action.CreateMissileAndContinueOffsets.Entry"
     },
     {
       "path": "Source/Action/HandleLinkedTargetState.asm",
-      "line": 159,
+      "line": 195,
       "instruction": "JP Z, @Action.CreateMissileAndContinueOffsets.Entry"
     }
   ],
@@ -253,11 +253,11 @@
     "State02": [
       "context Component0.High not 80",
       "vector-context Carry clear",
-      "MissileRepeatDelay originally 1"
+      "MissileDelay originally 1"
     ],
     "State05": [
       "context Component0.High not 80",
-      "MissileRepeatDelay originally 1"
+      "MissileDelay originally 1"
     ]
   },
   "State05_does_not_reload_vector_context_here": true,

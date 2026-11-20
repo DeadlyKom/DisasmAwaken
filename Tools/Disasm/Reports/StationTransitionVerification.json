@@ -1,5 +1,25 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_by_path": {
+    "Station_0x4200": [
+      4642,
+      4645
+    ],
+    "Station_0x3fff": [
+      4
+    ],
+    "Text_0x4200": [
+      3
+    ],
+    "Text_0x3fff": [
+      3
+    ]
+  },
+  "initial_R_values": 256,
+  "no_selection_full_context_except_time_and_all_RAM": 256,
+  "all_LDIR_iterations_R_checked": true,
+  "all_eight_banks_compared": true,
   "cases": 1024,
   "guarded_returns": 4,
   "method": "original_W_and_fixed_transition_until_relocated_4200",

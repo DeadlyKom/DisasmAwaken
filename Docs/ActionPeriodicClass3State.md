@@ -32,7 +32,7 @@
 | SavedStateCode | 0C |
 | LinkFlags | 0 |
 | ClassCode | 3 |
-| MissileRepeatDelay | 0 |
+| MissileDelay | 0 |
 | LinkOverride | FF |
 | LinkedIndex | Phase0OrLink родителя |
 | EffectReserve | 64, десятичное 100 |

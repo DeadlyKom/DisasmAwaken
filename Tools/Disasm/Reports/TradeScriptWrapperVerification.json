@@ -17,5 +17,12 @@
   "independent_whole_screen_oracle_in_this_model": false,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_original_physical_and_runtime_bytes_checked": true,
+  "own_instruction_R_increment_checked": true,
+  "own_M1": 11,
+  "own_instructions_per_call": 11,
+  "own_runtime_instructions_checked": 352,
+  "full_script_and_graphics_chain_R_proved": false,
+  "HALT_is_skipped_in_model": true
 }

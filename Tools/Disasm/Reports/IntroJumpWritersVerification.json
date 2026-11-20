@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "cases_by_entry": {
+    "69FE": 65539,
+    "6A05": 65538
+  },
+  "total_cases": 131077,
+  "all_DE_values_for_direct_jump": true,
+  "all_IX_values_preserved_for_index_jump": true,
+  "full_joint_register_inputs_exhausted": false,
+  "all_initial_A_F_R_values_separately": true,
+  "pointer_result_is_last_written_byte": true,
+  "page_crossing_and_FFFF_end_checked": true,
+  "exact_CPU_write_order_address_and_value_checked": true,
+  "all_flat_RAM_compared_after_each_series": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "M1_by_entry": {
+    "69FE": 6,
+    "6A05": 4
+  },
+  "generated_jump_executed": false,
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

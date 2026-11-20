@@ -1,5 +1,22 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_by_address": {
+    "0x7d87": [
+      6
+    ],
+    "0x7da9": [
+      4
+    ],
+    "0x7dc5": [
+      10
+    ]
+  },
+  "initial_R_values": 256,
+  "stock_F3DE_list_used": true,
+  "original_B400_code_preserved": true,
+  "whole_physical_512_byte_tail_compared": true,
+  "whole_helper_R_not_checked": true,
   "cases": 6144,
   "all_saved_height_bytes": true,
   "empty_reversed_aliased_and_duplicate_lists": true,
@@ -10,5 +27,21 @@
   "equipment_info_text_index_reset_to_zero": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "scratch_code_isolation": {
+    "instances": 6144,
+    "guarded_opcode_dispatches": 2983424,
+    "nearby_instructions_decoded": 0,
+    "instruction_byte_overlaps": 0,
+    "protected_ranges": [
+      {
+        "start": "F3DD",
+        "end_exclusive": "F5DF"
+      }
+    ],
+    "irq_supported": false,
+    "native_execution": false,
+    "isolated_scenario_only": true,
+    "full_game_proved": false
+  }
 }

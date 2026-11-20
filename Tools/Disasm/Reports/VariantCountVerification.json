@@ -1,5 +1,13 @@
 {
   "passed": true,
+  "each_original_instruction_and_full_R_checked": true,
+  "full_M1": [
+    10,
+    12
+  ],
+  "initial_R_values": 256,
+  "no_RAM_or_stack_writes": true,
+  "all_preserved_registers_checked": true,
   "cases": 131072,
   "counts_by_result": [
     32960,

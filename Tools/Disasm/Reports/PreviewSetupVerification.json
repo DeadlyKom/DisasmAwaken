@@ -9,5 +9,16 @@
   "byte_index_overflow_preserved": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_registers_except_T_checked": true,
+  "all_initial_R_values": true,
+  "each_instruction_R_and_original_code_checked": true,
+  "input_row_and_base_operands_checked_independently": true,
+  "R_bit7_and_I_IM_IFF_preserved": true,
+  "M1_clip_callee": 50,
+  "M1_table_callee": 3724,
+  "M1_own_selector_one": 14,
+  "M1_own_other_selectors": 13,
+  "M1_selector_one": 3788,
+  "M1_other_selectors": 3787
 }

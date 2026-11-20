@@ -80,7 +80,7 @@ Entry:          LD HL, @ControlsParameterTablesState.Parameters
                 LD A, (HL)
                 LD (@ActionApplyParametersState.SpawnValueCap), A
                 INC HL
-                ; применение поля 0E к маске SpawnField11, это же значение остаётся в A
+                ; Установка значения SpawnField11 для новых записей, это же значение остаётся в A.
                 LD A, (HL)
                 LD (@ActionApplyParametersState.SpawnField11), A
                 RET

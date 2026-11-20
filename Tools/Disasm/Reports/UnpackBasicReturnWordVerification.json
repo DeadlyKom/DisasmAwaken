@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "region": "IntroUnpack",
+      "tail_pc": 28285,
+      "hl_alternate_after_return": 10072,
+      "calculator_literal": 56,
+      "calculator_pointer_after_fetch": 10073
+    },
+    {
+      "region": "Station",
+      "tail_pc": 40941,
+      "hl_alternate_after_return": 10072,
+      "calculator_literal": 56,
+      "calculator_pointer_after_fetch": 10073
+    },
+    {
+      "region": "Action",
+      "tail_pc": 44049,
+      "hl_alternate_after_return": 10072,
+      "calculator_literal": 56,
+      "calculator_pointer_after_fetch": 10073
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "rom_path": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/48.rom",
+  "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+  "rom_USR_contract_source": "https://skoolkid.github.io/rom/asm/34B3.html",
+  "rom_calculator_source": "https://skoolkid.github.io/rom/asm/335B.html",
+  "full_USR_or_BASIC_return_executed": false,
+  "game_callers_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

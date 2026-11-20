@@ -1,0 +1,769 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_checked": 14,
+  "record_stride": 64,
+  "canonical_slots": 25,
+  "original_marker": 42816,
+  "PLAYER": 42880,
+  "abstract_record_positions": [
+    {
+      "index": 0,
+      "IY": 41216,
+      "continue_if_occupied_or_skip_FF_to": 1,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 1,
+      "IY": 41280,
+      "continue_if_occupied_or_skip_FF_to": 2,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 2,
+      "IY": 41344,
+      "continue_if_occupied_or_skip_FF_to": 3,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 3,
+      "IY": 41408,
+      "continue_if_occupied_or_skip_FF_to": 4,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 4,
+      "IY": 41472,
+      "continue_if_occupied_or_skip_FF_to": 5,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 5,
+      "IY": 41536,
+      "continue_if_occupied_or_skip_FF_to": 6,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 6,
+      "IY": 41600,
+      "continue_if_occupied_or_skip_FF_to": 7,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 7,
+      "IY": 41664,
+      "continue_if_occupied_or_skip_FF_to": 8,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 8,
+      "IY": 41728,
+      "continue_if_occupied_or_skip_FF_to": 9,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 9,
+      "IY": 41792,
+      "continue_if_occupied_or_skip_FF_to": 10,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 10,
+      "IY": 41856,
+      "continue_if_occupied_or_skip_FF_to": 11,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 11,
+      "IY": 41920,
+      "continue_if_occupied_or_skip_FF_to": 12,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 12,
+      "IY": 41984,
+      "continue_if_occupied_or_skip_FF_to": 13,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 13,
+      "IY": 42048,
+      "continue_if_occupied_or_skip_FF_to": 14,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 14,
+      "IY": 42112,
+      "continue_if_occupied_or_skip_FF_to": 15,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 15,
+      "IY": 42176,
+      "continue_if_occupied_or_skip_FF_to": 16,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 16,
+      "IY": 42240,
+      "continue_if_occupied_or_skip_FF_to": 17,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 17,
+      "IY": 42304,
+      "continue_if_occupied_or_skip_FF_to": 18,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 18,
+      "IY": 42368,
+      "continue_if_occupied_or_skip_FF_to": 19,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 19,
+      "IY": 42432,
+      "continue_if_occupied_or_skip_FF_to": 20,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 20,
+      "IY": 42496,
+      "continue_if_occupied_or_skip_FF_to": 21,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 21,
+      "IY": 42560,
+      "continue_if_occupied_or_skip_FF_to": 22,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 22,
+      "IY": 42624,
+      "continue_if_occupied_or_skip_FF_to": 23,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 23,
+      "IY": 42688,
+      "continue_if_occupied_or_skip_FF_to": 24,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 24,
+      "IY": 42752,
+      "continue_if_occupied_or_skip_FF_to": 25,
+      "accepted_if_free_and_tag_not_FF": true,
+      "early_marker_can_return_Z": true
+    },
+    {
+      "index": 25,
+      "IY": 42816,
+      "fixed_original_marker_returns_Z": true,
+      "continuation_possible": false
+    }
+  ],
+  "CPU_cases": [
+    {
+      "chosen_slot": 0,
+      "returned_IY": 41216,
+      "Z": false,
+      "visited_record_bases": [
+        41216
+      ]
+    },
+    {
+      "chosen_slot": 1,
+      "returned_IY": 41280,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280
+      ]
+    },
+    {
+      "chosen_slot": 2,
+      "returned_IY": 41344,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344
+      ]
+    },
+    {
+      "chosen_slot": 3,
+      "returned_IY": 41408,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408
+      ]
+    },
+    {
+      "chosen_slot": 4,
+      "returned_IY": 41472,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472
+      ]
+    },
+    {
+      "chosen_slot": 5,
+      "returned_IY": 41536,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536
+      ]
+    },
+    {
+      "chosen_slot": 6,
+      "returned_IY": 41600,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600
+      ]
+    },
+    {
+      "chosen_slot": 7,
+      "returned_IY": 41664,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664
+      ]
+    },
+    {
+      "chosen_slot": 8,
+      "returned_IY": 41728,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728
+      ]
+    },
+    {
+      "chosen_slot": 9,
+      "returned_IY": 41792,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792
+      ]
+    },
+    {
+      "chosen_slot": 10,
+      "returned_IY": 41856,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856
+      ]
+    },
+    {
+      "chosen_slot": 11,
+      "returned_IY": 41920,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920
+      ]
+    },
+    {
+      "chosen_slot": 12,
+      "returned_IY": 41984,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984
+      ]
+    },
+    {
+      "chosen_slot": 13,
+      "returned_IY": 42048,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048
+      ]
+    },
+    {
+      "chosen_slot": 14,
+      "returned_IY": 42112,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112
+      ]
+    },
+    {
+      "chosen_slot": 15,
+      "returned_IY": 42176,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176
+      ]
+    },
+    {
+      "chosen_slot": 16,
+      "returned_IY": 42240,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240
+      ]
+    },
+    {
+      "chosen_slot": 17,
+      "returned_IY": 42304,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304
+      ]
+    },
+    {
+      "chosen_slot": 18,
+      "returned_IY": 42368,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368
+      ]
+    },
+    {
+      "chosen_slot": 19,
+      "returned_IY": 42432,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432
+      ]
+    },
+    {
+      "chosen_slot": 20,
+      "returned_IY": 42496,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496
+      ]
+    },
+    {
+      "chosen_slot": 21,
+      "returned_IY": 42560,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560
+      ]
+    },
+    {
+      "chosen_slot": 22,
+      "returned_IY": 42624,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624
+      ]
+    },
+    {
+      "chosen_slot": 23,
+      "returned_IY": 42688,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688
+      ]
+    },
+    {
+      "chosen_slot": 24,
+      "returned_IY": 42752,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688,
+        42752
+      ]
+    },
+    {
+      "chosen_slot": null,
+      "returned_IY": 42816,
+      "Z": true,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688,
+        42752,
+        42816
+      ]
+    },
+    {
+      "chosen_slot": "damaged_marker",
+      "returned_IY": 42880,
+      "Z": false,
+      "visited_record_bases": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688,
+        42752,
+        42816,
+        42880
+      ]
+    }
+  ],
+  "original_marker_excludes_PLAYER": true,
+  "damaged_marker_fixture_allows_PLAYER": true,
+  "CPU_joint_header_and_tag_product_exhausted": false,
+  "marker_integrity_in_every_game_state_proved": false,
+  "all_PLAYER_writers_excluded": false,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

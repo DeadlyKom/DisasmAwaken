@@ -1,6 +1,7 @@
 """Условное исполнение замкнутых последовательностей из хвоста AWAKEN.B."""
 import json
 import re
+from hashlib import sha256
 
 from CheckIntro import A, PC, ROOT, SP, Simulator, execute, original_memory
 from skoolkit.pagingtracer import Memory
@@ -14,6 +15,50 @@ KEY_BYTE = 0x5C08
 COPY_TO_BANK = 0x74D8
 COPY_FROM_BANK = 0x74E4
 RETURN = 0x3FFF
+
+
+def tail_reference_evidence():
+    """Внешние входы всей отсоединённой группы, внутренние переходы не считаются вызывающими путями игры."""
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries = {row['slot']:row for row in manifest['entries']}
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    selected = [region for region in flow if region['name'] in ('Basic','Intro','IntroUnpack')]
+    assert len(selected)==3
+    inside = lambda address: 0x7494<=address<0x7500 or 0x8F94<=address<0x9000
+    branch = re.compile(r'^(?:CALL|JR|JP|DJNZ) (?:[A-Z]+,\s*)?#([0-9A-F]{4})$')
+    internal, external, returns = [], [], []
+    checked = 0
+    for region in selected:
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset']+row['offset']
+            assert disk[start:start+len(raw)]==raw
+            checked += 1
+            match = branch.fullmatch(row['operation'])
+            if match and inside(int(match[1],16)):
+                target = internal if inside(row['address']) else external
+                target.append(dict(region=region['name'],**row))
+            if row['operation'].startswith(('CALL ','RST ')) and not inside(row['address']):
+                if inside((row['address']+len(raw))&65535):
+                    returns.append(dict(region=region['name'],**row))
+    assert not external and not returns
+    assert [row['address'] for row in internal]==[0x74B5,0x74BD,0x74C2,0x74D5,0x74EA]
+    functions = json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes())
+    group = [row for row in functions if row['region']=='IntroUnpack' and 0x7494<=row['address']<0x7500]
+    assert [row['address'] for row in group]==[0x7494,0x7497,0x74CD,0x74D8,0x74E4,0x74EC]
+    source = disk[entries[3]['offset']+0x2C94:entries[3]['offset']+0x2D00]
+    assert len(source)==108
+    return dict(passed=True,original_disk_sha256=manifest['sha256'],
+        regions_checked=[region['name'] for region in selected],instructions_checked=checked,
+        relocated_range=[0x7494,0x7500],original_source_range=[0x8F94,0x9000],
+        original_group_bytes=len(source),original_group_sha256=sha256(source).hexdigest(),
+        function_entries=[dict(address=row['address'],path=row['path']) for row in group],
+        external_direct_transfers=external,external_CALL_or_RST_return_addresses=returns,
+        internal_direct_transfers=internal,indirect_entries_excluded=False,
+        preceding_unclassified_bytes_semantically_classified=False,
+        current_native_use_proved=False,global_unreachability_proved=False)
 
 
 def check_wait(image):
@@ -165,6 +210,7 @@ def main():
                  original_relocation_executed=True, direct_entry_from_registered_intro_code=False,
                  byte_injected_in_exhaustive_255_value_profiles=True, original_keyboard_irq_profiles=rom_cases,
                  game_callers_proved=False, assembly_executed=False,
+                 group_reference_evidence=tail_reference_evidence(),
                  native_execution=False)
     path = ROOT / 'Tools/Disasm/Reports/IntroDetachedTailVerification.json'
     path.write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')

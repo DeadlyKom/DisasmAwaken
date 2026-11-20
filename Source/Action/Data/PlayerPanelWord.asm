@@ -4,7 +4,7 @@
                 ; -----------------------------------------
                 ; исходная физическая запись Initial
 Initial:        FArchivedPlayerPanelWord {
-                    #0000                                                       ; Value, исходное слово после ACTION, текущий потребитель неизвестен
+                    #0000                                                       ; Value, слово PLAYER по A78D после ActionPanelEvents.Value.Flags, текущий потребитель неизвестен
                 }
                 assert $ == #A78F
                 endmodule

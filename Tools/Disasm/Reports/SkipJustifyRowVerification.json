@@ -1,0 +1,32 @@
+{
+  "method": "original_justification_against_word_selection_and_gap_model",
+  "passed": true,
+  "dry_own_M1_range": [
+    3,
+    1194
+  ],
+  "dry_own_M1_distinct": 697,
+  "dry_full_M1_range": [
+    3,
+    6960
+  ],
+  "dry_each_step_R_checked_without_IRQ": true,
+  "dry_initial_R_values": 256,
+  "dry_writes_limited_to_cursor_prefix_width_and_stack": true,
+  "dry_all_preserved_registers_checked": true,
+  "dry_early_3_M1_cases": 459,
+  "mutable_width_operand_checked_separately": true,
+  "cases": 6084,
+  "by_kind": {
+    "width_and_words": 1792,
+    "height": 1536,
+    "mixed_layout": 2500,
+    "early_context": 256
+  },
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "full_renderer_pixels_disabled_in_fixture": true,
+  "dry_pass_restores_glyph_prefix": true,
+  "irq_enabled": false,
+  "native_execution_verified": false,
+  "assembly_executed": false
+}

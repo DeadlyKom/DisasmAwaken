@@ -33,7 +33,7 @@
       "bytes": 78,
       "lf_count": 5,
       "cr_count": 0,
-      "consumer": "Source/Station/DrawItem00.asm",
+      "consumer": "Source/Station/DrawPlayerStatus.asm",
       "text_escaped": "\\x0AЧистый\\x0AПодозреваемый\\x0AРозыскиваемый\\x0AПриговоренный\\x0AЭто есть прототип интерфейса"
     },
     {
@@ -44,7 +44,7 @@
       "bytes": 18,
       "lf_count": 4,
       "cr_count": 0,
-      "consumer": "Source/Station/DrawItem00.asm",
+      "consumer": "Source/Station/DrawPlayerStatus.asm",
       "text_escaped": "\\x0AST: \\x0A KR: \\x0A TN: \\x0A"
     },
     {

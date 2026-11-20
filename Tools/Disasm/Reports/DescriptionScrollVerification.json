@@ -7,8 +7,15 @@
   "top_row_word_saved": true,
   "shadow_bitmap_and_attributes_checked": true,
   "input_mutated_at_poll_boundaries": true,
+  "fixture_list_uses_F3DE": true,
+  "glyph_code_B400_preserved_before_execution": true,
   "explicit_halt_wakeups": 132,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "own_M1_per_return": 16,
+  "every_own_instruction_and_R_step_checked": true,
+  "distinct_initial_R_values": 132,
+  "count_independently_calculated": true,
+  "full_callee_M1_proved": false
 }

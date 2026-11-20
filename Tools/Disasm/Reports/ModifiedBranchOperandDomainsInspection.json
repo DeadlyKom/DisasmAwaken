@@ -1,0 +1,6076 @@
+{
+  "passed": true,
+  "source_script_sha256": "1907b639cf05ae4b891fec41ed1d7652d66608286766fd2043c1b5c4c5ee0a8f",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_instructions_checked": 50957,
+  "registered_mutations_scanned": 1624,
+  "writer_instruction_intersections": 95,
+  "unique_initial_branch_instructions": 59,
+  "writer_intersections_by_kind": {
+    "JR": 49,
+    "JP": 7,
+    "CALL": 39
+  },
+  "sites": [
+    {
+      "region": "Action",
+      "writer": 44816,
+      "writer_path": "Source/Action/DivideScaledLogarithmic.asm",
+      "target_region": "Action",
+      "instruction": 44819,
+      "original_hex": "20fe",
+      "original_operation": "JR NZ,#AF13",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        44820
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 44693,
+      "all_byte_offset_target_max": 44948,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 44843,
+      "writer_path": "Source/Action/DivideScaledLogarithmic.asm",
+      "target_region": "Action",
+      "instruction": 44846,
+      "original_hex": "20fe",
+      "original_operation": "JR NZ,#AF2E",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        44847
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 44720,
+      "all_byte_offset_target_max": 44975,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 53817,
+      "writer_path": "Source/Action/PolygonFillRows.asm",
+      "target_region": "Action",
+      "instruction": 53827,
+      "original_hex": "c300d1",
+      "original_operation": "JP #D100",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        53828
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "byte_only_destination_domain": [
+        53504,
+        53506,
+        53508,
+        53510,
+        53512,
+        53514,
+        53516,
+        53518,
+        53520,
+        53522,
+        53524,
+        53526,
+        53528,
+        53530,
+        53532,
+        53534,
+        53536,
+        53538,
+        53540,
+        53542,
+        53544,
+        53546,
+        53548,
+        53550,
+        53552,
+        53554,
+        53556,
+        53558,
+        53560,
+        53562,
+        53564,
+        53566,
+        53568,
+        53570,
+        53572,
+        53574,
+        53576,
+        53578,
+        53580,
+        53582,
+        53584,
+        53586,
+        53588,
+        53590,
+        53592,
+        53594,
+        53596,
+        53598,
+        53600,
+        53602,
+        53604,
+        53606,
+        53608,
+        53610,
+        53612,
+        53614,
+        53616,
+        53618,
+        53620,
+        53622,
+        53624,
+        53626,
+        53628,
+        53630,
+        53632,
+        53634,
+        53636,
+        53638,
+        53640,
+        53642,
+        53644,
+        53646,
+        53648,
+        53650,
+        53652,
+        53654,
+        53656,
+        53658,
+        53660,
+        53662,
+        53664,
+        53666,
+        53668,
+        53670,
+        53672,
+        53674,
+        53676,
+        53678,
+        53680,
+        53682,
+        53684,
+        53686,
+        53688,
+        53690,
+        53692,
+        53694,
+        53696,
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "geometry_conditioned_destination_domain": [
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "original_JP_opcode_and_high_byte_0xD1_required": true,
+      "byte_only_domain_not_all_valid_raster_entries": true,
+      "geometry_requires_ordered_byte_columns_0_to_31": true
+    },
+    {
+      "region": "Action",
+      "writer": 54162,
+      "writer_path": "Source/Action/UpdatePolygonLeftEdge.asm",
+      "target_region": "Action",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54485,
+      "writer_path": "Source/Action/SelectPolygonRowLimit.asm",
+      "target_region": "Action",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54500,
+      "writer_path": "Source/Action/SelectPolygonRowLimit.asm",
+      "target_region": "Action",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54511,
+      "writer_path": "Source/Action/SelectPolygonRowLimit.asm",
+      "target_region": "Action",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54719,
+      "writer_path": "Source/Action/PreparePolygonFill.asm",
+      "target_region": "Action",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54747,
+      "writer_path": "Source/Action/TransformObjectVertices.asm",
+      "target_region": "Action",
+      "instruction": 55211,
+      "original_hex": "18fe",
+      "original_operation": "JR #D7AB",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55212
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55085,
+      "all_byte_offset_target_max": 55340,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54750,
+      "writer_path": "Source/Action/TransformObjectVertices.asm",
+      "target_region": "Action",
+      "instruction": 55238,
+      "original_hex": "18fe",
+      "original_operation": "JR #D7C6",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55239
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55112,
+      "all_byte_offset_target_max": 55367,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 54753,
+      "writer_path": "Source/Action/TransformObjectVertices.asm",
+      "target_region": "Action",
+      "instruction": 55736,
+      "original_hex": "18fe",
+      "original_operation": "JR #D9B8",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55737
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55610,
+      "all_byte_offset_target_max": 55865,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 57788,
+      "writer_path": "Source/Action/PrepareProjectionScale.asm",
+      "target_region": "Action",
+      "instruction": 57799,
+      "original_hex": "18fe",
+      "original_operation": "JR #E1C7",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        57800
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57673,
+      "all_byte_offset_target_max": 57928,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 57791,
+      "writer_path": "Source/Action/PrepareProjectionScale.asm",
+      "target_region": "Action",
+      "instruction": 57905,
+      "original_hex": "18fe",
+      "original_operation": "JR #E231",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        57906
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57779,
+      "all_byte_offset_target_max": 58034,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 57794,
+      "writer_path": "Source/Action/PrepareProjectionScale.asm",
+      "target_region": "Action",
+      "instruction": 57962,
+      "original_hex": "18fe",
+      "original_operation": "JR #E26A",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        57963
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57836,
+      "all_byte_offset_target_max": 58091,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Action",
+      "writer": 58778,
+      "writer_path": "Source/Action/PrepareRecordScale.asm",
+      "target_region": "Action",
+      "instruction": 58781,
+      "original_hex": "18fe",
+      "original_operation": "JR #E59D",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        58782
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 58655,
+      "all_byte_offset_target_max": 58910,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Controls",
+      "writer": 52335,
+      "writer_path": "Source/Controls/UpdateBufferPoints.asm",
+      "target_region": "Controls",
+      "instruction": 52528,
+      "original_hex": "cd16ce",
+      "original_operation": "CALL #CE16",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        52529,
+        52530
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        52758,
+        52829
+      ],
+      "physical_bank_required": 1,
+      "entry_through_SUB_0x40_and_HL_selection_required": true
+    },
+    {
+      "region": "Controls",
+      "writer": 52338,
+      "writer_path": "Source/Controls/UpdateBufferPoints.asm",
+      "target_region": "Controls",
+      "instruction": 52731,
+      "original_hex": "cd16ce",
+      "original_operation": "CALL #CE16",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        52732,
+        52733
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        52758,
+        52829
+      ],
+      "physical_bank_required": 1,
+      "entry_through_SUB_0x40_and_HL_selection_required": true
+    },
+    {
+      "region": "Controls",
+      "writer": 52910,
+      "writer_path": "Source/Controls/FillEvenSpan.asm",
+      "target_region": "Controls",
+      "instruction": 52915,
+      "original_hex": "18fe",
+      "original_operation": "JR #CEB3",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        52916
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 52789,
+      "all_byte_offset_target_max": 53044,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Controls",
+      "writer": 55050,
+      "writer_path": "Source/Controls/CircleRasterCore.asm",
+      "target_region": "Controls",
+      "instruction": 55061,
+      "original_hex": "1810",
+      "original_operation": "JR #D727",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55062
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 54935,
+      "all_byte_offset_target_max": 55190,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Controls",
+      "writer": 55298,
+      "writer_path": "Source/Controls/LeftClippedCircleCore.asm",
+      "target_region": "Controls",
+      "instruction": 55309,
+      "original_hex": "18fe",
+      "original_operation": "JR #D80D",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55310
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55183,
+      "all_byte_offset_target_max": 55438,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Controls",
+      "writer": 55540,
+      "writer_path": "Source/Controls/RightClippedCircleCore.asm",
+      "target_region": "Controls",
+      "instruction": 55551,
+      "original_hex": "18fe",
+      "original_operation": "JR #D8FF",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55552
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55425,
+      "all_byte_offset_target_max": 55680,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 56287,
+      "writer_path": "Source/D3D/ConfigurePreviewProjectionScale.asm",
+      "target_region": "D3D",
+      "instruction": 55839,
+      "original_hex": "18fe",
+      "original_operation": "JR #DA1F",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55840
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55713,
+      "all_byte_offset_target_max": 55968,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 56290,
+      "writer_path": "Source/D3D/ConfigurePreviewProjectionScale.asm",
+      "target_region": "D3D",
+      "instruction": 55866,
+      "original_hex": "18fe",
+      "original_operation": "JR #DA3A",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55867
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55740,
+      "all_byte_offset_target_max": 55995,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 56293,
+      "writer_path": "Source/D3D/ConfigurePreviewProjectionScale.asm",
+      "target_region": "D3D",
+      "instruction": 56056,
+      "original_hex": "18fe",
+      "original_operation": "JR #DAF8",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        56057
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55930,
+      "all_byte_offset_target_max": 56185,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 60176,
+      "writer_path": "Source/D3D/MultiplyPreviewCoordinate.asm",
+      "target_region": "D3D",
+      "instruction": 60283,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        60284,
+        60285
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        60299,
+        60313,
+        60332,
+        60354,
+        60369,
+        60389,
+        60411,
+        60426,
+        60446
+      ],
+      "only_registered_prepared_direct_callers_assumed": true,
+      "physical_bank_required": 4,
+      "input_DE_unrestricted_outside_registered_callers": true,
+      "CPU_stack_return_not_consumed": true
+    },
+    {
+      "region": "D3D",
+      "writer": 60751,
+      "writer_path": "Source/D3D/BuildPreviewQueue.asm",
+      "target_region": "D3D",
+      "instruction": 60763,
+      "original_hex": "18fe",
+      "original_operation": "JR #ED5B",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        60764
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 60637,
+      "all_byte_offset_target_max": 60892,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 60754,
+      "writer_path": "Source/D3D/BuildPreviewQueue.asm",
+      "target_region": "D3D",
+      "instruction": 60867,
+      "original_hex": "18fe",
+      "original_operation": "JR #EDC3",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        60868
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 60741,
+      "all_byte_offset_target_max": 60996,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "D3D",
+      "writer": 60757,
+      "writer_path": "Source/D3D/BuildPreviewQueue.asm",
+      "target_region": "D3D",
+      "instruction": 60924,
+      "original_hex": "18fe",
+      "original_operation": "JR #EDFC",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        60925
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 60798,
+      "all_byte_offset_target_max": 61053,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Intro",
+      "writer": 27211,
+      "writer_path": "Source/Intro/RunTimedEffect.asm",
+      "target_region": "Intro",
+      "instruction": 27229,
+      "original_hex": "cdcdcd",
+      "original_operation": "CALL #CDCD",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        27230,
+        27231
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 26142,
+      "conditional_destination_symbol": "Intro.DrawFinalTextureFrame.Entry",
+      "only_original_Intro_context_and_prepared_caller_0x65AD_assumed": true,
+      "same_numeric_Station_target_is_different_code": true,
+      "input_HL_unrestricted_outside_prepared_Intro_caller": true
+    },
+    {
+      "region": "Map",
+      "writer": 51469,
+      "writer_path": "Source/Map/XorSelectionBand.asm",
+      "target_region": "Map",
+      "instruction": 51484,
+      "original_hex": "1800",
+      "original_operation": "JR #C91E",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        51485
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 51358,
+      "all_byte_offset_target_max": 51613,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Music",
+      "writer": 56969,
+      "writer_path": "Source/Music/TickDispatch.asm",
+      "target_region": "Music",
+      "instruction": 57518,
+      "original_hex": "181d",
+      "original_operation": "JR #E0CD",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        57519
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57392,
+      "all_byte_offset_target_max": 57647,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Music",
+      "writer": 57111,
+      "writer_path": "Source/Music/StageChannelBRow.asm",
+      "target_region": "Music",
+      "instruction": 57774,
+      "original_hex": "181d",
+      "original_operation": "JR #E1CD",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        57775
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57648,
+      "all_byte_offset_target_max": 57903,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Music",
+      "writer": 59073,
+      "writer_path": "Source/Music/SetToneSlideC.asm",
+      "target_region": "Music",
+      "instruction": 58028,
+      "original_hex": "181d",
+      "original_operation": "JR #E2CB",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        58029
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57902,
+      "all_byte_offset_target_max": 58157,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Music",
+      "writer": 59105,
+      "writer_path": "Source/Music/SetTonePortamentoC.asm",
+      "target_region": "Music",
+      "instruction": 58028,
+      "original_hex": "181d",
+      "original_operation": "JR #E2CB",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        58029
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 57902,
+      "all_byte_offset_target_max": 58157,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 25743,
+      "writer_path": "Source/Station/DrawPointer.asm",
+      "target_region": "Station",
+      "instruction": 39567,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39568,
+        39569
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "pointer_source_index_register": "IX",
+      "pointer_source_field_offsets": [
+        6,
+        7
+      ],
+      "full_interface_record_pointer_domain_proved": false,
+      "conditional_destination_domain": [
+        26481,
+        26679,
+        26899,
+        27000,
+        27101,
+        27267,
+        27369,
+        27658,
+        28098,
+        28287,
+        28313,
+        28654,
+        29042,
+        29726,
+        29863,
+        30009,
+        30105,
+        30326,
+        30776,
+        31048,
+        31165,
+        31259,
+        31323,
+        31368,
+        31396,
+        31418,
+        31505,
+        31531,
+        31558,
+        31575,
+        31670,
+        31834,
+        31876,
+        31932,
+        31998,
+        32042,
+        32089,
+        32125,
+        32159,
+        32187,
+        32231,
+        32339,
+        32535,
+        42730,
+        43571,
+        43605
+      ],
+      "original_flags_eligible_destination_domain": [
+        26481,
+        26679,
+        26899,
+        27000,
+        27101,
+        27267,
+        27369,
+        27658,
+        28098,
+        28287,
+        28313,
+        28654,
+        29042,
+        29726,
+        29863,
+        30009,
+        30105,
+        30326,
+        30776,
+        31048,
+        43605
+      ],
+      "IX_is_valid_FInterfaceItem_record_required": true,
+      "original_EventHandler_words_required": true,
+      "matching_last_DrawHandler_and_Flags_C0_clear_required": true,
+      "all_runtime_table_field_writers_and_indirect_aliases_exhausted": false,
+      "original_flags_allow_does_not_prove_actual_callback_execution": true
+    },
+    {
+      "region": "Station",
+      "writer": 26018,
+      "writer_path": "Source/Station/ConfigureMouseButtons.asm",
+      "target_region": "Station",
+      "instruction": 26055,
+      "original_hex": "18c5",
+      "original_operation": "JR #658E",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        26056
+      ],
+      "same_write_overwrites_original_opcode": true,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 25929,
+      "all_byte_offset_target_max": 26184,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 26499,
+      "writer_path": "Source/Station/DropShipDetailPanels.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 26697,
+      "writer_path": "Source/Station/HandleModelPreviewClick.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 26769,
+      "writer_path": "Source/Station/DrawShipPreview.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512,
+        26858
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 26919,
+      "writer_path": "Source/Station/HandleModelDescriptionClick.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 26962,
+      "conditional_destination_symbol": "Station.PrintModelDescription.Entry",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 27025,
+      "writer_path": "Source/Station/HandleHelpTextAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 27087,
+      "conditional_destination_symbol": "Station.PrintHelpLine.Entry",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 27145,
+      "writer_path": "Source/Station/HandleHelpContentsAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 27244,
+      "conditional_destination_symbol": "Station.DrawHelpContents.RenderTitles",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 27288,
+      "writer_path": "Source/Station/HandleEquipmentInfoAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 27358,
+      "conditional_destination_symbol": "Station.PrintEquipmentInfo.Entry",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 27415,
+      "writer_path": "Source/Station/HandleEnvironmentAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 27574,
+      "conditional_destination_symbol": "Station.DrawEnvironmentPanel.RenderRows",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 27754,
+      "writer_path": "Source/Station/HandleMapPanelEvent.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 28698,
+      "writer_path": "Source/Station/HandleTradePanelClick.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 28814,
+      "conditional_destination_symbol": "Station.DrawTradePanel.DrawColumns",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 29101,
+      "writer_path": "Source/Station/HandleEquipmentListAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 29252,
+      "conditional_destination_symbol": "Station.DrawEquipmentList.RenderRows",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 29553,
+      "writer_path": "Source/Station/ScrollSecondaryRows.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 29691,
+      "conditional_destination_symbol": "Station.DrawSecondaryList.RenderRows",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 30151,
+      "writer_path": "Source/Station/HandleGameSettingsAction.asm",
+      "target_region": "Station",
+      "instruction": 41572,
+      "original_hex": "cd0000",
+      "original_operation": "CALL #0000",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        41573,
+        41574
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 30280,
+      "conditional_destination_symbol": "Station.DrawGameSettings.RenderRows",
+      "entry_through_immediate_HL_load_required": true,
+      "other_writers_and_external_changes_excluded_by_precondition": true
+    },
+    {
+      "region": "Station",
+      "writer": 30795,
+      "writer_path": "Source/Station/HandleSystemMapAction.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 30886,
+      "writer_path": "Source/Station/DrawVariantPanel.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512,
+        30934
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 39573,
+      "writer_path": "Source/Station/MainLoop.asm",
+      "target_region": "Station",
+      "instruction": 39567,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39568,
+        39569
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 39512,
+      "entry_through_hover_reset_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 39876,
+      "writer_path": "Source/Station/Interrupt.asm",
+      "target_region": "Station",
+      "instruction": 39952,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        39953,
+        39954
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": false,
+      "ROM_destination_excluded_here": false,
+      "hardware_PC_restoration_proved_for_preserved_context": true,
+      "destination_source": "little_endian_word_at_hardware_interrupt_stack_pointer",
+      "captured_SP_operand": 39949,
+      "restored_SP_delta": 2,
+      "exit_sequence": "LD SP,saved_SP_plus_2; EI; JP saved_PC",
+      "finite_runtime_target_set_proved": false,
+      "hardware_PC_must_survive_child_calls_and_stack_repair": true,
+      "source_is_interrupt_resume_PC_not_new_callback_selection": true
+    },
+    {
+      "region": "Station",
+      "writer": 40592,
+      "writer_path": "Source/Station/CloseActiveItem.asm",
+      "target_region": "Station",
+      "instruction": 40586,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        40587,
+        40588
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 39512,
+      "entry_through_immediate_HL_load_required": true,
+      "close_callback_disable_or_post_return_reset": true
+    },
+    {
+      "region": "Station",
+      "writer": 42867,
+      "writer_path": "Source/Station/HideAllItems.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 42884,
+      "writer_path": "Source/Station/CloseAllItems.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 43625,
+      "writer_path": "Source/Station/HandleMissionGroupAction.asm",
+      "target_region": "Station",
+      "instruction": 39560,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        39561,
+        39562
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        39512
+      ],
+      "entry_through_periodic_callback_preparation_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 44804,
+      "writer_path": "Source/Station/DrawGlyph.asm",
+      "target_region": "Station",
+      "instruction": 44809,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        44810,
+        44811
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "geometry_conditioned_destination_domain": [
+        44812,
+        44817,
+        44822,
+        44827,
+        44832,
+        44837,
+        44842,
+        44847,
+        44854,
+        44859,
+        44864,
+        44869,
+        44874,
+        44879,
+        44884,
+        44903,
+        44918,
+        44933,
+        44948,
+        44963,
+        44978,
+        44993,
+        45008,
+        45024,
+        45039,
+        45054,
+        45069,
+        45084,
+        45099,
+        45114,
+        45143,
+        45149,
+        45155,
+        45161,
+        45167,
+        45173,
+        45179,
+        45185,
+        45193,
+        45199,
+        45205,
+        45211,
+        45217,
+        45223,
+        45229,
+        45249,
+        45267,
+        45285,
+        45303,
+        45321,
+        45339,
+        45357,
+        45375,
+        45394,
+        45412,
+        45430,
+        45448,
+        45466,
+        45484,
+        45502,
+        45534,
+        45542,
+        45550,
+        45558,
+        45566,
+        45574,
+        45582,
+        45590,
+        45600,
+        45608,
+        45616,
+        45624,
+        45632,
+        45640,
+        45648,
+        45670,
+        45691,
+        45712,
+        45733,
+        45754,
+        45775,
+        45796,
+        45817,
+        45839,
+        45860,
+        45881,
+        45902,
+        45923,
+        45944,
+        45965,
+        46000,
+        46010,
+        46020,
+        46030,
+        46040,
+        46050,
+        46060,
+        46070,
+        46082,
+        46092,
+        46102,
+        46112,
+        46122,
+        46132,
+        46142,
+        46166,
+        46190,
+        46214,
+        46238,
+        46262,
+        46286,
+        46310,
+        46334,
+        46369,
+        46393,
+        46417,
+        46441,
+        46465,
+        46489,
+        46513,
+        46551,
+        46562,
+        46573,
+        46584,
+        46595,
+        46606,
+        46617,
+        46628,
+        46641,
+        46652,
+        46663,
+        46674,
+        46685,
+        46696,
+        46707,
+        46732,
+        46753,
+        46774,
+        46795,
+        46816,
+        46837,
+        46858,
+        46879,
+        46901,
+        46922,
+        46943,
+        46964,
+        46985,
+        47006,
+        47027,
+        47062,
+        47072,
+        47082,
+        47092,
+        47102,
+        47112,
+        47122,
+        47132,
+        47144,
+        47154,
+        47164,
+        47174,
+        47184,
+        47194,
+        47204,
+        47228,
+        47246,
+        47264,
+        47282,
+        47300,
+        47318,
+        47336,
+        47354,
+        47373,
+        47391,
+        47409,
+        47427,
+        47445,
+        47463,
+        47481,
+        47513,
+        47522,
+        47531,
+        47540,
+        47549,
+        47558,
+        47567,
+        47576,
+        47587,
+        47596,
+        47605,
+        47614,
+        47623,
+        47632,
+        47641,
+        47664,
+        47679,
+        47694,
+        47709,
+        47724,
+        47739,
+        47754,
+        47769,
+        47785,
+        47800,
+        47815,
+        47830,
+        47845,
+        47860,
+        47875,
+        47904,
+        47912,
+        47920,
+        47928,
+        47936,
+        47944,
+        47952,
+        47960,
+        47970,
+        47978,
+        47986,
+        47994,
+        48002,
+        48010,
+        48018
+      ],
+      "original_routes_valid_setup_and_FGlyphFrame_required": true,
+      "zero_AfterWrap_excluded_only_by_phase_and_kernel_protocol": true
+    },
+    {
+      "region": "Station",
+      "writer": 48896,
+      "writer_path": "Source/Station/RegisterItemCells.asm",
+      "target_region": "Station",
+      "instruction": 48903,
+      "original_hex": "1800",
+      "original_operation": "JR #BF09",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        48904
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 48777,
+      "all_byte_offset_target_max": 49032,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 49308,
+      "writer_path": "Source/Station/DrawBandFrame.asm",
+      "target_region": "Station",
+      "instruction": 49353,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49354,
+        49355
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        49600,
+        49615
+      ],
+      "valid_BandDefault_mode_required": true,
+      "source_operand_registered_writers": [
+        52431,
+        52447
+      ]
+    },
+    {
+      "region": "Station",
+      "writer": 49323,
+      "writer_path": "Source/Station/DrawBandFrame.asm",
+      "target_region": "Station",
+      "instruction": 49534,
+      "original_hex": "1800",
+      "original_operation": "JR #C180",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        49535
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 49408,
+      "all_byte_offset_target_max": 49663,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 49871,
+      "writer_path": "Source/Station/DrawCenteredWithoutOwner.asm",
+      "target_region": "Station",
+      "instruction": 49912,
+      "original_hex": "cdaebe",
+      "original_operation": "CALL #BEAE",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49913,
+        49914
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49886,
+      "entry_through_immediate_HL_load_required": true,
+      "bank0_required": true,
+      "temporary_call_to_real_RET": true
+    },
+    {
+      "region": "Station",
+      "writer": 49882,
+      "writer_path": "Source/Station/DrawCenteredWithoutOwner.asm",
+      "target_region": "Station",
+      "instruction": 49912,
+      "original_hex": "cdaebe",
+      "original_operation": "CALL #BEAE",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49913,
+        49914
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 48814,
+      "entry_through_immediate_HL_load_required": true,
+      "bank0_required": true,
+      "temporary_call_to_real_RET": false
+    },
+    {
+      "region": "Station",
+      "writer": 50098,
+      "writer_path": "Source/Station/DrawFrameType.asm",
+      "target_region": "Station",
+      "instruction": 49534,
+      "original_hex": "1800",
+      "original_operation": "JR #C180",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        49535
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 49408,
+      "all_byte_offset_target_max": 49663,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50240,
+      "writer_path": "Source/Station/DrawInsetFrame.asm",
+      "target_region": "Station",
+      "instruction": 49534,
+      "original_hex": "1800",
+      "original_operation": "JR #C180",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        49535
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 49408,
+      "all_byte_offset_target_max": 49663,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50540,
+      "writer_path": "Source/Station/XorOutlineRow.asm",
+      "target_region": "Station",
+      "instruction": 50543,
+      "original_hex": "1800",
+      "original_operation": "JR #C571",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        50544
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 50417,
+      "all_byte_offset_target_max": 50672,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50755,
+      "writer_path": "Source/Station/FillRectangle.asm",
+      "target_region": "Station",
+      "instruction": 50775,
+      "original_hex": "1800",
+      "original_operation": "JR #C659",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        50776
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 50649,
+      "all_byte_offset_target_max": 50904,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50993,
+      "writer_path": "Source/Station/ClearScrollWindowBody.asm",
+      "target_region": "Station",
+      "instruction": 51027,
+      "original_hex": "1800",
+      "original_operation": "JR #C755",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        51028
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 50901,
+      "all_byte_offset_target_max": 51156,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50996,
+      "writer_path": "Source/Station/ClearScrollWindowBody.asm",
+      "target_region": "Station",
+      "instruction": 51117,
+      "original_hex": "1800",
+      "original_operation": "JR #C7AF",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        51118
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 50991,
+      "all_byte_offset_target_max": 51246,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 50999,
+      "writer_path": "Source/Station/ClearScrollWindowBody.asm",
+      "target_region": "Station",
+      "instruction": 51210,
+      "original_hex": "1800",
+      "original_operation": "JR #C80C",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        51211
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 51084,
+      "all_byte_offset_target_max": 51339,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Station",
+      "writer": 52364,
+      "writer_path": "Source/Station/ActivateItem.asm",
+      "target_region": "Station",
+      "instruction": 40586,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        40587,
+        40588
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 39512,
+      "entry_through_immediate_HL_load_required": true,
+      "close_callback_disable_or_post_return_reset": true
+    },
+    {
+      "region": "Station",
+      "writer": 52390,
+      "writer_path": "Source/Station/ActivateItem.asm",
+      "target_region": "Station",
+      "instruction": 40586,
+      "original_hex": "cd589a",
+      "original_operation": "CALL #9A58",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        40587,
+        40588
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "source_operand": 52388,
+      "source_operand_writer": 52257,
+      "source_operand_receives_external_HL": true,
+      "full_NextCallback_domain_proved": false,
+      "conditional_destination_domain": [
+        31175,
+        31268,
+        31332,
+        31378,
+        31406,
+        31428,
+        31514,
+        31540,
+        31568,
+        31585,
+        31680,
+        31844,
+        31886,
+        31942,
+        32008,
+        32052,
+        32099,
+        32135,
+        32169,
+        32197,
+        32241,
+        32342,
+        43581
+      ],
+      "registered_Station_callers_and_dispatch_origin_for_7E56_required": true,
+      "initial_zero_NextCallback_not_accepted_as_prepared": true,
+      "all_indirect_entries_and_runtime_pointer_writers_exhausted": false
+    },
+    {
+      "region": "Station",
+      "writer": 52408,
+      "writer_path": "Source/Station/SetBandFillMode.asm",
+      "target_region": "Station",
+      "instruction": 49393,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49394,
+        49395
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49600,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52415,
+      "writer_path": "Source/Station/SetBandFillMode.asm",
+      "target_region": "Station",
+      "instruction": 49469,
+      "original_hex": "cdedc1",
+      "original_operation": "CALL #C1ED",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49470,
+        49471
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49615,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52419,
+      "writer_path": "Source/Station/SetBandFillMode.asm",
+      "target_region": "Station",
+      "instruction": 49399,
+      "original_hex": "cdedc1",
+      "original_operation": "CALL #C1ED",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49400,
+        49401
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49615,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52423,
+      "writer_path": "Source/Station/SetBandFillMode.asm",
+      "target_region": "Station",
+      "instruction": 49406,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49407,
+        49408
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49615,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52427,
+      "writer_path": "Source/Station/SetBandFillMode.asm",
+      "target_region": "Station",
+      "instruction": 49475,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49476,
+        49477
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49615,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52439,
+      "writer_path": "Source/Station/ResetBandMode.asm",
+      "target_region": "Station",
+      "instruction": 49406,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49407,
+        49408
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49600,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52443,
+      "writer_path": "Source/Station/ResetBandMode.asm",
+      "target_region": "Station",
+      "instruction": 49475,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49476,
+        49477
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49600,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52451,
+      "writer_path": "Source/Station/ResetBandMode.asm",
+      "target_region": "Station",
+      "instruction": 49393,
+      "original_hex": "cdc0c1",
+      "original_operation": "CALL #C1C0",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49394,
+        49395
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49600,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52458,
+      "writer_path": "Source/Station/ResetBandMode.asm",
+      "target_region": "Station",
+      "instruction": 49469,
+      "original_hex": "cdedc1",
+      "original_operation": "CALL #C1ED",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49470,
+        49471
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49645,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Station",
+      "writer": 52462,
+      "writer_path": "Source/Station/ResetBandMode.asm",
+      "target_region": "Station",
+      "instruction": 49399,
+      "original_hex": "cdedc1",
+      "original_operation": "CALL #C1ED",
+      "kind": "CALL",
+      "operand_bytes_overwritten": [
+        49400,
+        49401
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination": 49645,
+      "entry_through_band_mode_constant_load_required": true
+    },
+    {
+      "region": "Text",
+      "writer": 51182,
+      "writer_path": "Source/Text/ParseFieldSuffix.asm",
+      "target_region": "Text",
+      "instruction": 51203,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        51204,
+        51205
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "conditional_destination_domain": [
+        49624,
+        49660,
+        49690,
+        49722,
+        49789,
+        49823,
+        49867,
+        49894,
+        49920,
+        49946,
+        50066,
+        50088,
+        50110,
+        50132
+      ],
+      "only_registered_prepared_direct_callers_assumed": true,
+      "input_HL_unrestricted_outside_registered_callers": true,
+      "suffix_dispatch_path_is_separate": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 53817,
+      "writer_path": "Source/ThreeD/PolygonFillRows.asm",
+      "target_region": "ThreeD",
+      "instruction": 53827,
+      "original_hex": "c300d1",
+      "original_operation": "JP #D100",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        53828
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "byte_only_destination_domain": [
+        53504,
+        53506,
+        53508,
+        53510,
+        53512,
+        53514,
+        53516,
+        53518,
+        53520,
+        53522,
+        53524,
+        53526,
+        53528,
+        53530,
+        53532,
+        53534,
+        53536,
+        53538,
+        53540,
+        53542,
+        53544,
+        53546,
+        53548,
+        53550,
+        53552,
+        53554,
+        53556,
+        53558,
+        53560,
+        53562,
+        53564,
+        53566,
+        53568,
+        53570,
+        53572,
+        53574,
+        53576,
+        53578,
+        53580,
+        53582,
+        53584,
+        53586,
+        53588,
+        53590,
+        53592,
+        53594,
+        53596,
+        53598,
+        53600,
+        53602,
+        53604,
+        53606,
+        53608,
+        53610,
+        53612,
+        53614,
+        53616,
+        53618,
+        53620,
+        53622,
+        53624,
+        53626,
+        53628,
+        53630,
+        53632,
+        53634,
+        53636,
+        53638,
+        53640,
+        53642,
+        53644,
+        53646,
+        53648,
+        53650,
+        53652,
+        53654,
+        53656,
+        53658,
+        53660,
+        53662,
+        53664,
+        53666,
+        53668,
+        53670,
+        53672,
+        53674,
+        53676,
+        53678,
+        53680,
+        53682,
+        53684,
+        53686,
+        53688,
+        53690,
+        53692,
+        53694,
+        53696,
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "geometry_conditioned_destination_domain": [
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "original_JP_opcode_and_high_byte_0xD1_required": true,
+      "byte_only_domain_not_all_valid_raster_entries": true,
+      "geometry_requires_ordered_byte_columns_0_to_31": true
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54162,
+      "writer_path": "Source/ThreeD/UpdatePolygonLeftEdge.asm",
+      "target_region": "ThreeD",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54485,
+      "writer_path": "Source/ThreeD/SelectPolygonRowLimit.asm",
+      "target_region": "ThreeD",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54500,
+      "writer_path": "Source/ThreeD/SelectPolygonRowLimit.asm",
+      "target_region": "ThreeD",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54511,
+      "writer_path": "Source/ThreeD/SelectPolygonRowLimit.asm",
+      "target_region": "ThreeD",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54719,
+      "writer_path": "Source/ThreeD/PreparePolygonFill.asm",
+      "target_region": "ThreeD",
+      "instruction": 53803,
+      "original_hex": "3036",
+      "original_operation": "JR NC,#D263",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        53804
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 53677,
+      "all_byte_offset_target_max": 53932,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54747,
+      "writer_path": "Source/ThreeD/TransformObjectVertices.asm",
+      "target_region": "ThreeD",
+      "instruction": 55211,
+      "original_hex": "18fe",
+      "original_operation": "JR #D7AB",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55212
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55085,
+      "all_byte_offset_target_max": 55340,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54750,
+      "writer_path": "Source/ThreeD/TransformObjectVertices.asm",
+      "target_region": "ThreeD",
+      "instruction": 55238,
+      "original_hex": "18fe",
+      "original_operation": "JR #D7C6",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55239
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55112,
+      "all_byte_offset_target_max": 55367,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "ThreeD",
+      "writer": 54753,
+      "writer_path": "Source/ThreeD/TransformObjectVertices.asm",
+      "target_region": "ThreeD",
+      "instruction": 55736,
+      "original_hex": "18fe",
+      "original_operation": "JR #D9B8",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        55737
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 55610,
+      "all_byte_offset_target_max": 55865,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Voxel",
+      "writer": 61011,
+      "writer_path": "Source/Voxel/ClipSprite.asm",
+      "target_region": "Voxel",
+      "instruction": 61047,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        61048,
+        61049
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": true,
+      "ROM_destination_excluded_here": true,
+      "geometry_conditioned_destination_domain": [
+        61050,
+        61053,
+        61134,
+        61137,
+        61218,
+        61221,
+        61302,
+        61305,
+        61386,
+        61389,
+        61470,
+        61473,
+        61554,
+        61557,
+        61638,
+        61641,
+        61722,
+        61725,
+        61806,
+        61809,
+        61890,
+        61893,
+        61974,
+        61977,
+        62058,
+        62061,
+        62142,
+        62145,
+        62226,
+        62229,
+        62310,
+        62313,
+        62394,
+        62397,
+        62478,
+        62481,
+        62562,
+        62565,
+        62646,
+        62649,
+        62730,
+        62733,
+        62814,
+        62817,
+        62898,
+        62901,
+        62982,
+        62985,
+        63066,
+        63069,
+        63150,
+        63153,
+        63234,
+        63237,
+        63318,
+        63321,
+        63402,
+        63405,
+        63486,
+        63489,
+        63570,
+        63573,
+        63654,
+        63657
+      ],
+      "physical_bank_required": 3,
+      "requires_valid_visible_bounds_and_original_preparation": true,
+      "full_raster_or_arbitrary_SMC_proved": false
+    },
+    {
+      "region": "Voxel",
+      "writer": 64062,
+      "writer_path": "Source/Voxel/DrawProjectedEffect.asm",
+      "target_region": "Voxel",
+      "instruction": 63993,
+      "original_hex": "18fe",
+      "original_operation": "JR #F9F9",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        63994
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 63867,
+      "all_byte_offset_target_max": 64122,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    },
+    {
+      "region": "Voxel",
+      "writer": 64065,
+      "writer_path": "Source/Voxel/DrawProjectedEffect.asm",
+      "target_region": "Voxel",
+      "instruction": 64028,
+      "original_hex": "18fe",
+      "original_operation": "JR #FA1C",
+      "kind": "JR",
+      "operand_bytes_overwritten": [
+        64029
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "all_byte_offset_target_min": 63902,
+      "all_byte_offset_target_max": 64157,
+      "all_byte_offset_target_count": 256,
+      "direct_ROM_target_possible_under_original_JR": false
+    }
+  ],
+  "Station_RenderCall_constant_writer_count": 9,
+  "Station_RenderCall_registered_operand_writers_exhausted": true,
+  "Station_RenderCall_initial_unprepared_zero_target_safe_proved": false,
+  "Station_band_pattern_writer_count": 11,
+  "Station_BandDefault_domain": [
+    49600,
+    49615
+  ],
+  "Station_centered_owner_writer_count": 2,
+  "Station_centered_owner_target_domain": [
+    49886,
+    48814
+  ],
+  "Station_periodic_preparation_writer_count": 9,
+  "Station_hover_reset_writer_count": 1,
+  "Station_periodic_destination_domain": [
+    39512,
+    26858,
+    30934
+  ],
+  "Station_hover_dynamic_pointer_domain_proved": false,
+  "Station_hover_original_table_items": [
+    {
+      "index": 0,
+      "record": 61693,
+      "original_flags": 128,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32535,
+      "function": "HandleStatusPanelAction",
+      "path": "Source/Station/HandleStatusPanelAction.asm"
+    },
+    {
+      "index": 1,
+      "record": 61709,
+      "original_flags": 128,
+      "original_flags_allow_callback": false,
+      "EventHandler": 42730,
+      "function": "IgnoreCounterEvent",
+      "path": "Source/Station/IgnoreCounterEvent.asm"
+    },
+    {
+      "index": 2,
+      "record": 61725,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31396,
+      "function": "InstallGalaxyNewsCallback",
+      "path": "Source/Station/InstallGalaxyNewsCallback.asm"
+    },
+    {
+      "index": 3,
+      "record": 61741,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31418,
+      "function": "InstallMapPanelsCallback",
+      "path": "Source/Station/InstallMapPanelsCallback.asm"
+    },
+    {
+      "index": 4,
+      "record": 61757,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32125,
+      "function": "HandleContractsControl",
+      "path": "Source/Station/HandleContractsControl.asm"
+    },
+    {
+      "index": 5,
+      "record": 61773,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32159,
+      "function": "HandleTradeControl",
+      "path": "Source/Station/HandleTradeControl.asm"
+    },
+    {
+      "index": 6,
+      "record": 61789,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32187,
+      "function": "HandleEquipmentControl",
+      "path": "Source/Station/HandleEquipmentControl.asm"
+    },
+    {
+      "index": 7,
+      "record": 61805,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32231,
+      "function": "HandleShipControl",
+      "path": "Source/Station/HandleShipControl.asm"
+    },
+    {
+      "index": 8,
+      "record": 61821,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32339,
+      "function": "PrepareFlightTransition",
+      "path": "Source/Station/PrepareFlightTransition.asm"
+    },
+    {
+      "index": 9,
+      "record": 61837,
+      "original_flags": 64,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31368,
+      "function": "InstallHelpPanelsCallback",
+      "path": "Source/Station/InstallHelpPanelsCallback.asm"
+    },
+    {
+      "index": 10,
+      "record": 61853,
+      "original_flags": 33,
+      "original_flags_allow_callback": true,
+      "EventHandler": 28287,
+      "function": "HandleQueuedMessageHover",
+      "path": "Source/Station/HandleQueuedMessageHover.asm"
+    },
+    {
+      "index": 11,
+      "record": 61869,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 27658,
+      "function": "HandleGalaxyMapHover",
+      "path": "Source/Station/HandleGalaxyMapHover.asm"
+    },
+    {
+      "index": 12,
+      "record": 61885,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31575,
+      "function": "HandleStoredPointToggle",
+      "path": "Source/Station/HandleStoredPointToggle.asm"
+    },
+    {
+      "index": 13,
+      "record": 61901,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31670,
+      "function": "HandleSecondaryPointToggle",
+      "path": "Source/Station/HandleSecondaryPointToggle.asm"
+    },
+    {
+      "index": 14,
+      "record": 61917,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31834,
+      "function": "HandleSecondaryClear",
+      "path": "Source/Station/HandleSecondaryClear.asm"
+    },
+    {
+      "index": 15,
+      "record": 61933,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31876,
+      "function": "HandleStoredPointCycle",
+      "path": "Source/Station/HandleStoredPointCycle.asm"
+    },
+    {
+      "index": 16,
+      "record": 61949,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32042,
+      "function": "HandleSecondaryCursor",
+      "path": "Source/Station/HandleSecondaryCursor.asm"
+    },
+    {
+      "index": 17,
+      "record": 61965,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31998,
+      "function": "HandleCurrentMapCenter",
+      "path": "Source/Station/HandleCurrentMapCenter.asm"
+    },
+    {
+      "index": 18,
+      "record": 61981,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31932,
+      "function": "InstallContractMapCallback",
+      "path": "Source/Station/InstallContractMapCallback.asm"
+    },
+    {
+      "index": 19,
+      "record": 61997,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 30326,
+      "function": "HandleSystemInfoHover",
+      "path": "Source/Station/HandleSystemInfoHover.asm"
+    },
+    {
+      "index": 20,
+      "record": 62013,
+      "original_flags": 2,
+      "original_flags_allow_callback": true,
+      "EventHandler": 30776,
+      "function": "HandleSystemMapHover",
+      "path": "Source/Station/HandleSystemMapHover.asm"
+    },
+    {
+      "index": 21,
+      "record": 62029,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31558,
+      "function": "InstallFlightButtonCallback",
+      "path": "Source/Station/InstallFlightButtonCallback.asm"
+    },
+    {
+      "index": 22,
+      "record": 62045,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 27101,
+      "function": "HandleHelpIndexHover",
+      "path": "Source/Station/HandleHelpIndexHover.asm"
+    },
+    {
+      "index": 23,
+      "record": 62061,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 27000,
+      "function": "HandleHelpTextHover",
+      "path": "Source/Station/HandleHelpTextHover.asm"
+    },
+    {
+      "index": 24,
+      "record": 62077,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 28098,
+      "function": "HandleDecodedMessageHover",
+      "path": "Source/Station/HandleDecodedMessageHover.asm"
+    },
+    {
+      "index": 25,
+      "record": 62093,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 26481,
+      "function": "HandleShipListHover",
+      "path": "Source/Station/HandleShipListHover.asm"
+    },
+    {
+      "index": 26,
+      "record": 62109,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 26679,
+      "function": "IgnoreModelPreviewHover",
+      "path": "Source/Station/IgnoreModelPreviewHover.asm"
+    },
+    {
+      "index": 27,
+      "record": 62125,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 26899,
+      "function": "HandleModelDescriptionHover",
+      "path": "Source/Station/HandleModelDescriptionHover.asm"
+    },
+    {
+      "index": 28,
+      "record": 62141,
+      "original_flags": 112,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31259,
+      "function": "HandleShipSaleButton",
+      "path": "Source/Station/HandleShipSaleButton.asm"
+    },
+    {
+      "index": 29,
+      "record": 62157,
+      "original_flags": 113,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31323,
+      "function": "HandleShipPurchaseButton",
+      "path": "Source/Station/HandleShipPurchaseButton.asm"
+    },
+    {
+      "index": 30,
+      "record": 62173,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31165,
+      "function": "InstallShipTradeCallback",
+      "path": "Source/Station/InstallShipTradeCallback.asm"
+    },
+    {
+      "index": 31,
+      "record": 62189,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 28313,
+      "function": "HandleMissionHover",
+      "path": "Source/Station/HandleMissionHover.asm"
+    },
+    {
+      "index": 32,
+      "record": 62205,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 43605,
+      "function": "HandleContractHover",
+      "path": "Source/Station/HandleContractHover.asm"
+    },
+    {
+      "index": 33,
+      "record": 62221,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 43571,
+      "function": "InstallMissionOfferCallback",
+      "path": "Source/Station/InstallMissionOfferCallback.asm"
+    },
+    {
+      "index": 34,
+      "record": 62237,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 28654,
+      "function": "HandleTradePanelHover",
+      "path": "Source/Station/HandleTradePanelHover.asm"
+    },
+    {
+      "index": 35,
+      "record": 62253,
+      "original_flags": 96,
+      "original_flags_allow_callback": false,
+      "EventHandler": 32089,
+      "function": "HandleSellControl",
+      "path": "Source/Station/HandleSellControl.asm"
+    },
+    {
+      "index": 36,
+      "record": 62269,
+      "original_flags": 112,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31531,
+      "function": "HandleEquipmentSaleButton",
+      "path": "Source/Station/HandleEquipmentSaleButton.asm"
+    },
+    {
+      "index": 37,
+      "record": 62285,
+      "original_flags": 113,
+      "original_flags_allow_callback": false,
+      "EventHandler": 31505,
+      "function": "HandleEquipmentPurchaseButton",
+      "path": "Source/Station/HandleEquipmentPurchaseButton.asm"
+    },
+    {
+      "index": 38,
+      "record": 62301,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 29042,
+      "function": "HandleEquipmentListHover",
+      "path": "Source/Station/HandleEquipmentListHover.asm"
+    },
+    {
+      "index": 39,
+      "record": 62317,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 27267,
+      "function": "HandleEquipmentInfoHover",
+      "path": "Source/Station/HandleEquipmentInfoHover.asm"
+    },
+    {
+      "index": 40,
+      "record": 62333,
+      "original_flags": 38,
+      "original_flags_allow_callback": true,
+      "EventHandler": 30009,
+      "function": "HandleContextMenuHover",
+      "path": "Source/Station/HandleContextMenuHover.asm"
+    },
+    {
+      "index": 41,
+      "record": 62349,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 27369,
+      "function": "HandleEnvironmentHover",
+      "path": "Source/Station/HandleEnvironmentHover.asm"
+    },
+    {
+      "index": 42,
+      "record": 62365,
+      "original_flags": 1,
+      "original_flags_allow_callback": true,
+      "EventHandler": 30105,
+      "function": "HandleGameSettingsHover",
+      "path": "Source/Station/HandleGameSettingsHover.asm"
+    },
+    {
+      "index": 43,
+      "record": 62381,
+      "original_flags": 38,
+      "original_flags_allow_callback": true,
+      "EventHandler": 29726,
+      "function": "HandleSaveSlotHover",
+      "path": "Source/Station/HandleSaveSlotHover.asm"
+    },
+    {
+      "index": 44,
+      "record": 62397,
+      "original_flags": 38,
+      "original_flags_allow_callback": true,
+      "EventHandler": 29863,
+      "function": "HandleLoadSlotHover",
+      "path": "Source/Station/HandleLoadSlotHover.asm"
+    },
+    {
+      "index": 45,
+      "record": 62413,
+      "original_flags": 3,
+      "original_flags_allow_callback": true,
+      "EventHandler": 31048,
+      "function": "HandleWelcomeHover",
+      "path": "Source/Station/HandleWelcomeHover.asm"
+    }
+  ],
+  "Station_hover_original_table_destination_domain": [
+    26481,
+    26679,
+    26899,
+    27000,
+    27101,
+    27267,
+    27369,
+    27658,
+    28098,
+    28287,
+    28313,
+    28654,
+    29042,
+    29726,
+    29863,
+    30009,
+    30105,
+    30326,
+    30776,
+    31048,
+    31165,
+    31259,
+    31323,
+    31368,
+    31396,
+    31418,
+    31505,
+    31531,
+    31558,
+    31575,
+    31670,
+    31834,
+    31876,
+    31932,
+    31998,
+    32042,
+    32089,
+    32125,
+    32159,
+    32187,
+    32231,
+    32339,
+    32535,
+    42730,
+    43571,
+    43605
+  ],
+  "Station_hover_original_flags_eligible_destination_domain": [
+    26481,
+    26679,
+    26899,
+    27000,
+    27101,
+    27267,
+    27369,
+    27658,
+    28098,
+    28287,
+    28313,
+    28654,
+    29042,
+    29726,
+    29863,
+    30009,
+    30105,
+    30326,
+    30776,
+    31048,
+    43605
+  ],
+  "Station_hover_functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "Controls_point_respawn_writer_count": 2,
+  "Controls_point_respawn_selector_cases": [
+    {
+      "input_L": 0,
+      "result": 192,
+      "destination": 52829
+    },
+    {
+      "input_L": 1,
+      "result": 193,
+      "destination": 52829
+    },
+    {
+      "input_L": 2,
+      "result": 194,
+      "destination": 52829
+    },
+    {
+      "input_L": 3,
+      "result": 195,
+      "destination": 52829
+    },
+    {
+      "input_L": 4,
+      "result": 196,
+      "destination": 52829
+    },
+    {
+      "input_L": 5,
+      "result": 197,
+      "destination": 52829
+    },
+    {
+      "input_L": 6,
+      "result": 198,
+      "destination": 52829
+    },
+    {
+      "input_L": 7,
+      "result": 199,
+      "destination": 52829
+    },
+    {
+      "input_L": 8,
+      "result": 200,
+      "destination": 52829
+    },
+    {
+      "input_L": 9,
+      "result": 201,
+      "destination": 52829
+    },
+    {
+      "input_L": 10,
+      "result": 202,
+      "destination": 52829
+    },
+    {
+      "input_L": 11,
+      "result": 203,
+      "destination": 52829
+    },
+    {
+      "input_L": 12,
+      "result": 204,
+      "destination": 52829
+    },
+    {
+      "input_L": 13,
+      "result": 205,
+      "destination": 52829
+    },
+    {
+      "input_L": 14,
+      "result": 206,
+      "destination": 52829
+    },
+    {
+      "input_L": 15,
+      "result": 207,
+      "destination": 52829
+    },
+    {
+      "input_L": 16,
+      "result": 208,
+      "destination": 52829
+    },
+    {
+      "input_L": 17,
+      "result": 209,
+      "destination": 52829
+    },
+    {
+      "input_L": 18,
+      "result": 210,
+      "destination": 52829
+    },
+    {
+      "input_L": 19,
+      "result": 211,
+      "destination": 52829
+    },
+    {
+      "input_L": 20,
+      "result": 212,
+      "destination": 52829
+    },
+    {
+      "input_L": 21,
+      "result": 213,
+      "destination": 52829
+    },
+    {
+      "input_L": 22,
+      "result": 214,
+      "destination": 52829
+    },
+    {
+      "input_L": 23,
+      "result": 215,
+      "destination": 52829
+    },
+    {
+      "input_L": 24,
+      "result": 216,
+      "destination": 52829
+    },
+    {
+      "input_L": 25,
+      "result": 217,
+      "destination": 52829
+    },
+    {
+      "input_L": 26,
+      "result": 218,
+      "destination": 52829
+    },
+    {
+      "input_L": 27,
+      "result": 219,
+      "destination": 52829
+    },
+    {
+      "input_L": 28,
+      "result": 220,
+      "destination": 52829
+    },
+    {
+      "input_L": 29,
+      "result": 221,
+      "destination": 52829
+    },
+    {
+      "input_L": 30,
+      "result": 222,
+      "destination": 52829
+    },
+    {
+      "input_L": 31,
+      "result": 223,
+      "destination": 52829
+    },
+    {
+      "input_L": 32,
+      "result": 224,
+      "destination": 52829
+    },
+    {
+      "input_L": 33,
+      "result": 225,
+      "destination": 52829
+    },
+    {
+      "input_L": 34,
+      "result": 226,
+      "destination": 52829
+    },
+    {
+      "input_L": 35,
+      "result": 227,
+      "destination": 52829
+    },
+    {
+      "input_L": 36,
+      "result": 228,
+      "destination": 52829
+    },
+    {
+      "input_L": 37,
+      "result": 229,
+      "destination": 52829
+    },
+    {
+      "input_L": 38,
+      "result": 230,
+      "destination": 52829
+    },
+    {
+      "input_L": 39,
+      "result": 231,
+      "destination": 52829
+    },
+    {
+      "input_L": 40,
+      "result": 232,
+      "destination": 52829
+    },
+    {
+      "input_L": 41,
+      "result": 233,
+      "destination": 52829
+    },
+    {
+      "input_L": 42,
+      "result": 234,
+      "destination": 52829
+    },
+    {
+      "input_L": 43,
+      "result": 235,
+      "destination": 52829
+    },
+    {
+      "input_L": 44,
+      "result": 236,
+      "destination": 52829
+    },
+    {
+      "input_L": 45,
+      "result": 237,
+      "destination": 52829
+    },
+    {
+      "input_L": 46,
+      "result": 238,
+      "destination": 52829
+    },
+    {
+      "input_L": 47,
+      "result": 239,
+      "destination": 52829
+    },
+    {
+      "input_L": 48,
+      "result": 240,
+      "destination": 52829
+    },
+    {
+      "input_L": 49,
+      "result": 241,
+      "destination": 52829
+    },
+    {
+      "input_L": 50,
+      "result": 242,
+      "destination": 52829
+    },
+    {
+      "input_L": 51,
+      "result": 243,
+      "destination": 52829
+    },
+    {
+      "input_L": 52,
+      "result": 244,
+      "destination": 52829
+    },
+    {
+      "input_L": 53,
+      "result": 245,
+      "destination": 52829
+    },
+    {
+      "input_L": 54,
+      "result": 246,
+      "destination": 52829
+    },
+    {
+      "input_L": 55,
+      "result": 247,
+      "destination": 52829
+    },
+    {
+      "input_L": 56,
+      "result": 248,
+      "destination": 52829
+    },
+    {
+      "input_L": 57,
+      "result": 249,
+      "destination": 52829
+    },
+    {
+      "input_L": 58,
+      "result": 250,
+      "destination": 52829
+    },
+    {
+      "input_L": 59,
+      "result": 251,
+      "destination": 52829
+    },
+    {
+      "input_L": 60,
+      "result": 252,
+      "destination": 52829
+    },
+    {
+      "input_L": 61,
+      "result": 253,
+      "destination": 52829
+    },
+    {
+      "input_L": 62,
+      "result": 254,
+      "destination": 52829
+    },
+    {
+      "input_L": 63,
+      "result": 255,
+      "destination": 52829
+    },
+    {
+      "input_L": 64,
+      "result": 0,
+      "destination": 52758
+    },
+    {
+      "input_L": 65,
+      "result": 1,
+      "destination": 52758
+    },
+    {
+      "input_L": 66,
+      "result": 2,
+      "destination": 52758
+    },
+    {
+      "input_L": 67,
+      "result": 3,
+      "destination": 52758
+    },
+    {
+      "input_L": 68,
+      "result": 4,
+      "destination": 52758
+    },
+    {
+      "input_L": 69,
+      "result": 5,
+      "destination": 52758
+    },
+    {
+      "input_L": 70,
+      "result": 6,
+      "destination": 52758
+    },
+    {
+      "input_L": 71,
+      "result": 7,
+      "destination": 52758
+    },
+    {
+      "input_L": 72,
+      "result": 8,
+      "destination": 52758
+    },
+    {
+      "input_L": 73,
+      "result": 9,
+      "destination": 52758
+    },
+    {
+      "input_L": 74,
+      "result": 10,
+      "destination": 52758
+    },
+    {
+      "input_L": 75,
+      "result": 11,
+      "destination": 52758
+    },
+    {
+      "input_L": 76,
+      "result": 12,
+      "destination": 52758
+    },
+    {
+      "input_L": 77,
+      "result": 13,
+      "destination": 52758
+    },
+    {
+      "input_L": 78,
+      "result": 14,
+      "destination": 52758
+    },
+    {
+      "input_L": 79,
+      "result": 15,
+      "destination": 52758
+    },
+    {
+      "input_L": 80,
+      "result": 16,
+      "destination": 52758
+    },
+    {
+      "input_L": 81,
+      "result": 17,
+      "destination": 52758
+    },
+    {
+      "input_L": 82,
+      "result": 18,
+      "destination": 52758
+    },
+    {
+      "input_L": 83,
+      "result": 19,
+      "destination": 52758
+    },
+    {
+      "input_L": 84,
+      "result": 20,
+      "destination": 52758
+    },
+    {
+      "input_L": 85,
+      "result": 21,
+      "destination": 52758
+    },
+    {
+      "input_L": 86,
+      "result": 22,
+      "destination": 52758
+    },
+    {
+      "input_L": 87,
+      "result": 23,
+      "destination": 52758
+    },
+    {
+      "input_L": 88,
+      "result": 24,
+      "destination": 52758
+    },
+    {
+      "input_L": 89,
+      "result": 25,
+      "destination": 52758
+    },
+    {
+      "input_L": 90,
+      "result": 26,
+      "destination": 52758
+    },
+    {
+      "input_L": 91,
+      "result": 27,
+      "destination": 52758
+    },
+    {
+      "input_L": 92,
+      "result": 28,
+      "destination": 52758
+    },
+    {
+      "input_L": 93,
+      "result": 29,
+      "destination": 52758
+    },
+    {
+      "input_L": 94,
+      "result": 30,
+      "destination": 52758
+    },
+    {
+      "input_L": 95,
+      "result": 31,
+      "destination": 52758
+    },
+    {
+      "input_L": 96,
+      "result": 32,
+      "destination": 52758
+    },
+    {
+      "input_L": 97,
+      "result": 33,
+      "destination": 52758
+    },
+    {
+      "input_L": 98,
+      "result": 34,
+      "destination": 52758
+    },
+    {
+      "input_L": 99,
+      "result": 35,
+      "destination": 52758
+    },
+    {
+      "input_L": 100,
+      "result": 36,
+      "destination": 52758
+    },
+    {
+      "input_L": 101,
+      "result": 37,
+      "destination": 52758
+    },
+    {
+      "input_L": 102,
+      "result": 38,
+      "destination": 52758
+    },
+    {
+      "input_L": 103,
+      "result": 39,
+      "destination": 52758
+    },
+    {
+      "input_L": 104,
+      "result": 40,
+      "destination": 52758
+    },
+    {
+      "input_L": 105,
+      "result": 41,
+      "destination": 52758
+    },
+    {
+      "input_L": 106,
+      "result": 42,
+      "destination": 52758
+    },
+    {
+      "input_L": 107,
+      "result": 43,
+      "destination": 52758
+    },
+    {
+      "input_L": 108,
+      "result": 44,
+      "destination": 52758
+    },
+    {
+      "input_L": 109,
+      "result": 45,
+      "destination": 52758
+    },
+    {
+      "input_L": 110,
+      "result": 46,
+      "destination": 52758
+    },
+    {
+      "input_L": 111,
+      "result": 47,
+      "destination": 52758
+    },
+    {
+      "input_L": 112,
+      "result": 48,
+      "destination": 52758
+    },
+    {
+      "input_L": 113,
+      "result": 49,
+      "destination": 52758
+    },
+    {
+      "input_L": 114,
+      "result": 50,
+      "destination": 52758
+    },
+    {
+      "input_L": 115,
+      "result": 51,
+      "destination": 52758
+    },
+    {
+      "input_L": 116,
+      "result": 52,
+      "destination": 52758
+    },
+    {
+      "input_L": 117,
+      "result": 53,
+      "destination": 52758
+    },
+    {
+      "input_L": 118,
+      "result": 54,
+      "destination": 52758
+    },
+    {
+      "input_L": 119,
+      "result": 55,
+      "destination": 52758
+    },
+    {
+      "input_L": 120,
+      "result": 56,
+      "destination": 52758
+    },
+    {
+      "input_L": 121,
+      "result": 57,
+      "destination": 52758
+    },
+    {
+      "input_L": 122,
+      "result": 58,
+      "destination": 52758
+    },
+    {
+      "input_L": 123,
+      "result": 59,
+      "destination": 52758
+    },
+    {
+      "input_L": 124,
+      "result": 60,
+      "destination": 52758
+    },
+    {
+      "input_L": 125,
+      "result": 61,
+      "destination": 52758
+    },
+    {
+      "input_L": 126,
+      "result": 62,
+      "destination": 52758
+    },
+    {
+      "input_L": 127,
+      "result": 63,
+      "destination": 52758
+    },
+    {
+      "input_L": 128,
+      "result": 64,
+      "destination": 52758
+    },
+    {
+      "input_L": 129,
+      "result": 65,
+      "destination": 52758
+    },
+    {
+      "input_L": 130,
+      "result": 66,
+      "destination": 52758
+    },
+    {
+      "input_L": 131,
+      "result": 67,
+      "destination": 52758
+    },
+    {
+      "input_L": 132,
+      "result": 68,
+      "destination": 52758
+    },
+    {
+      "input_L": 133,
+      "result": 69,
+      "destination": 52758
+    },
+    {
+      "input_L": 134,
+      "result": 70,
+      "destination": 52758
+    },
+    {
+      "input_L": 135,
+      "result": 71,
+      "destination": 52758
+    },
+    {
+      "input_L": 136,
+      "result": 72,
+      "destination": 52758
+    },
+    {
+      "input_L": 137,
+      "result": 73,
+      "destination": 52758
+    },
+    {
+      "input_L": 138,
+      "result": 74,
+      "destination": 52758
+    },
+    {
+      "input_L": 139,
+      "result": 75,
+      "destination": 52758
+    },
+    {
+      "input_L": 140,
+      "result": 76,
+      "destination": 52758
+    },
+    {
+      "input_L": 141,
+      "result": 77,
+      "destination": 52758
+    },
+    {
+      "input_L": 142,
+      "result": 78,
+      "destination": 52758
+    },
+    {
+      "input_L": 143,
+      "result": 79,
+      "destination": 52758
+    },
+    {
+      "input_L": 144,
+      "result": 80,
+      "destination": 52758
+    },
+    {
+      "input_L": 145,
+      "result": 81,
+      "destination": 52758
+    },
+    {
+      "input_L": 146,
+      "result": 82,
+      "destination": 52758
+    },
+    {
+      "input_L": 147,
+      "result": 83,
+      "destination": 52758
+    },
+    {
+      "input_L": 148,
+      "result": 84,
+      "destination": 52758
+    },
+    {
+      "input_L": 149,
+      "result": 85,
+      "destination": 52758
+    },
+    {
+      "input_L": 150,
+      "result": 86,
+      "destination": 52758
+    },
+    {
+      "input_L": 151,
+      "result": 87,
+      "destination": 52758
+    },
+    {
+      "input_L": 152,
+      "result": 88,
+      "destination": 52758
+    },
+    {
+      "input_L": 153,
+      "result": 89,
+      "destination": 52758
+    },
+    {
+      "input_L": 154,
+      "result": 90,
+      "destination": 52758
+    },
+    {
+      "input_L": 155,
+      "result": 91,
+      "destination": 52758
+    },
+    {
+      "input_L": 156,
+      "result": 92,
+      "destination": 52758
+    },
+    {
+      "input_L": 157,
+      "result": 93,
+      "destination": 52758
+    },
+    {
+      "input_L": 158,
+      "result": 94,
+      "destination": 52758
+    },
+    {
+      "input_L": 159,
+      "result": 95,
+      "destination": 52758
+    },
+    {
+      "input_L": 160,
+      "result": 96,
+      "destination": 52758
+    },
+    {
+      "input_L": 161,
+      "result": 97,
+      "destination": 52758
+    },
+    {
+      "input_L": 162,
+      "result": 98,
+      "destination": 52758
+    },
+    {
+      "input_L": 163,
+      "result": 99,
+      "destination": 52758
+    },
+    {
+      "input_L": 164,
+      "result": 100,
+      "destination": 52758
+    },
+    {
+      "input_L": 165,
+      "result": 101,
+      "destination": 52758
+    },
+    {
+      "input_L": 166,
+      "result": 102,
+      "destination": 52758
+    },
+    {
+      "input_L": 167,
+      "result": 103,
+      "destination": 52758
+    },
+    {
+      "input_L": 168,
+      "result": 104,
+      "destination": 52758
+    },
+    {
+      "input_L": 169,
+      "result": 105,
+      "destination": 52758
+    },
+    {
+      "input_L": 170,
+      "result": 106,
+      "destination": 52758
+    },
+    {
+      "input_L": 171,
+      "result": 107,
+      "destination": 52758
+    },
+    {
+      "input_L": 172,
+      "result": 108,
+      "destination": 52758
+    },
+    {
+      "input_L": 173,
+      "result": 109,
+      "destination": 52758
+    },
+    {
+      "input_L": 174,
+      "result": 110,
+      "destination": 52758
+    },
+    {
+      "input_L": 175,
+      "result": 111,
+      "destination": 52758
+    },
+    {
+      "input_L": 176,
+      "result": 112,
+      "destination": 52758
+    },
+    {
+      "input_L": 177,
+      "result": 113,
+      "destination": 52758
+    },
+    {
+      "input_L": 178,
+      "result": 114,
+      "destination": 52758
+    },
+    {
+      "input_L": 179,
+      "result": 115,
+      "destination": 52758
+    },
+    {
+      "input_L": 180,
+      "result": 116,
+      "destination": 52758
+    },
+    {
+      "input_L": 181,
+      "result": 117,
+      "destination": 52758
+    },
+    {
+      "input_L": 182,
+      "result": 118,
+      "destination": 52758
+    },
+    {
+      "input_L": 183,
+      "result": 119,
+      "destination": 52758
+    },
+    {
+      "input_L": 184,
+      "result": 120,
+      "destination": 52758
+    },
+    {
+      "input_L": 185,
+      "result": 121,
+      "destination": 52758
+    },
+    {
+      "input_L": 186,
+      "result": 122,
+      "destination": 52758
+    },
+    {
+      "input_L": 187,
+      "result": 123,
+      "destination": 52758
+    },
+    {
+      "input_L": 188,
+      "result": 124,
+      "destination": 52758
+    },
+    {
+      "input_L": 189,
+      "result": 125,
+      "destination": 52758
+    },
+    {
+      "input_L": 190,
+      "result": 126,
+      "destination": 52758
+    },
+    {
+      "input_L": 191,
+      "result": 127,
+      "destination": 52758
+    },
+    {
+      "input_L": 192,
+      "result": 128,
+      "destination": 52829
+    },
+    {
+      "input_L": 193,
+      "result": 129,
+      "destination": 52829
+    },
+    {
+      "input_L": 194,
+      "result": 130,
+      "destination": 52829
+    },
+    {
+      "input_L": 195,
+      "result": 131,
+      "destination": 52829
+    },
+    {
+      "input_L": 196,
+      "result": 132,
+      "destination": 52829
+    },
+    {
+      "input_L": 197,
+      "result": 133,
+      "destination": 52829
+    },
+    {
+      "input_L": 198,
+      "result": 134,
+      "destination": 52829
+    },
+    {
+      "input_L": 199,
+      "result": 135,
+      "destination": 52829
+    },
+    {
+      "input_L": 200,
+      "result": 136,
+      "destination": 52829
+    },
+    {
+      "input_L": 201,
+      "result": 137,
+      "destination": 52829
+    },
+    {
+      "input_L": 202,
+      "result": 138,
+      "destination": 52829
+    },
+    {
+      "input_L": 203,
+      "result": 139,
+      "destination": 52829
+    },
+    {
+      "input_L": 204,
+      "result": 140,
+      "destination": 52829
+    },
+    {
+      "input_L": 205,
+      "result": 141,
+      "destination": 52829
+    },
+    {
+      "input_L": 206,
+      "result": 142,
+      "destination": 52829
+    },
+    {
+      "input_L": 207,
+      "result": 143,
+      "destination": 52829
+    },
+    {
+      "input_L": 208,
+      "result": 144,
+      "destination": 52829
+    },
+    {
+      "input_L": 209,
+      "result": 145,
+      "destination": 52829
+    },
+    {
+      "input_L": 210,
+      "result": 146,
+      "destination": 52829
+    },
+    {
+      "input_L": 211,
+      "result": 147,
+      "destination": 52829
+    },
+    {
+      "input_L": 212,
+      "result": 148,
+      "destination": 52829
+    },
+    {
+      "input_L": 213,
+      "result": 149,
+      "destination": 52829
+    },
+    {
+      "input_L": 214,
+      "result": 150,
+      "destination": 52829
+    },
+    {
+      "input_L": 215,
+      "result": 151,
+      "destination": 52829
+    },
+    {
+      "input_L": 216,
+      "result": 152,
+      "destination": 52829
+    },
+    {
+      "input_L": 217,
+      "result": 153,
+      "destination": 52829
+    },
+    {
+      "input_L": 218,
+      "result": 154,
+      "destination": 52829
+    },
+    {
+      "input_L": 219,
+      "result": 155,
+      "destination": 52829
+    },
+    {
+      "input_L": 220,
+      "result": 156,
+      "destination": 52829
+    },
+    {
+      "input_L": 221,
+      "result": 157,
+      "destination": 52829
+    },
+    {
+      "input_L": 222,
+      "result": 158,
+      "destination": 52829
+    },
+    {
+      "input_L": 223,
+      "result": 159,
+      "destination": 52829
+    },
+    {
+      "input_L": 224,
+      "result": 160,
+      "destination": 52829
+    },
+    {
+      "input_L": 225,
+      "result": 161,
+      "destination": 52829
+    },
+    {
+      "input_L": 226,
+      "result": 162,
+      "destination": 52829
+    },
+    {
+      "input_L": 227,
+      "result": 163,
+      "destination": 52829
+    },
+    {
+      "input_L": 228,
+      "result": 164,
+      "destination": 52829
+    },
+    {
+      "input_L": 229,
+      "result": 165,
+      "destination": 52829
+    },
+    {
+      "input_L": 230,
+      "result": 166,
+      "destination": 52829
+    },
+    {
+      "input_L": 231,
+      "result": 167,
+      "destination": 52829
+    },
+    {
+      "input_L": 232,
+      "result": 168,
+      "destination": 52829
+    },
+    {
+      "input_L": 233,
+      "result": 169,
+      "destination": 52829
+    },
+    {
+      "input_L": 234,
+      "result": 170,
+      "destination": 52829
+    },
+    {
+      "input_L": 235,
+      "result": 171,
+      "destination": 52829
+    },
+    {
+      "input_L": 236,
+      "result": 172,
+      "destination": 52829
+    },
+    {
+      "input_L": 237,
+      "result": 173,
+      "destination": 52829
+    },
+    {
+      "input_L": 238,
+      "result": 174,
+      "destination": 52829
+    },
+    {
+      "input_L": 239,
+      "result": 175,
+      "destination": 52829
+    },
+    {
+      "input_L": 240,
+      "result": 176,
+      "destination": 52829
+    },
+    {
+      "input_L": 241,
+      "result": 177,
+      "destination": 52829
+    },
+    {
+      "input_L": 242,
+      "result": 178,
+      "destination": 52829
+    },
+    {
+      "input_L": 243,
+      "result": 179,
+      "destination": 52829
+    },
+    {
+      "input_L": 244,
+      "result": 180,
+      "destination": 52829
+    },
+    {
+      "input_L": 245,
+      "result": 181,
+      "destination": 52829
+    },
+    {
+      "input_L": 246,
+      "result": 182,
+      "destination": 52829
+    },
+    {
+      "input_L": 247,
+      "result": 183,
+      "destination": 52829
+    },
+    {
+      "input_L": 248,
+      "result": 184,
+      "destination": 52829
+    },
+    {
+      "input_L": 249,
+      "result": 185,
+      "destination": 52829
+    },
+    {
+      "input_L": 250,
+      "result": 186,
+      "destination": 52829
+    },
+    {
+      "input_L": 251,
+      "result": 187,
+      "destination": 52829
+    },
+    {
+      "input_L": 252,
+      "result": 188,
+      "destination": 52829
+    },
+    {
+      "input_L": 253,
+      "result": 189,
+      "destination": 52829
+    },
+    {
+      "input_L": 254,
+      "result": 190,
+      "destination": 52829
+    },
+    {
+      "input_L": 255,
+      "result": 191,
+      "destination": 52829
+    }
+  ],
+  "polygon_low_byte_JP_writer_count": 2,
+  "polygon_low_byte_JP_domains": [
+    {
+      "region": "Action",
+      "all_byte_targets": [
+        53504,
+        53506,
+        53508,
+        53510,
+        53512,
+        53514,
+        53516,
+        53518,
+        53520,
+        53522,
+        53524,
+        53526,
+        53528,
+        53530,
+        53532,
+        53534,
+        53536,
+        53538,
+        53540,
+        53542,
+        53544,
+        53546,
+        53548,
+        53550,
+        53552,
+        53554,
+        53556,
+        53558,
+        53560,
+        53562,
+        53564,
+        53566,
+        53568,
+        53570,
+        53572,
+        53574,
+        53576,
+        53578,
+        53580,
+        53582,
+        53584,
+        53586,
+        53588,
+        53590,
+        53592,
+        53594,
+        53596,
+        53598,
+        53600,
+        53602,
+        53604,
+        53606,
+        53608,
+        53610,
+        53612,
+        53614,
+        53616,
+        53618,
+        53620,
+        53622,
+        53624,
+        53626,
+        53628,
+        53630,
+        53632,
+        53634,
+        53636,
+        53638,
+        53640,
+        53642,
+        53644,
+        53646,
+        53648,
+        53650,
+        53652,
+        53654,
+        53656,
+        53658,
+        53660,
+        53662,
+        53664,
+        53666,
+        53668,
+        53670,
+        53672,
+        53674,
+        53676,
+        53678,
+        53680,
+        53682,
+        53684,
+        53686,
+        53688,
+        53690,
+        53692,
+        53694,
+        53696,
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "geometry_targets": [
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ]
+    },
+    {
+      "region": "ThreeD",
+      "all_byte_targets": [
+        53504,
+        53506,
+        53508,
+        53510,
+        53512,
+        53514,
+        53516,
+        53518,
+        53520,
+        53522,
+        53524,
+        53526,
+        53528,
+        53530,
+        53532,
+        53534,
+        53536,
+        53538,
+        53540,
+        53542,
+        53544,
+        53546,
+        53548,
+        53550,
+        53552,
+        53554,
+        53556,
+        53558,
+        53560,
+        53562,
+        53564,
+        53566,
+        53568,
+        53570,
+        53572,
+        53574,
+        53576,
+        53578,
+        53580,
+        53582,
+        53584,
+        53586,
+        53588,
+        53590,
+        53592,
+        53594,
+        53596,
+        53598,
+        53600,
+        53602,
+        53604,
+        53606,
+        53608,
+        53610,
+        53612,
+        53614,
+        53616,
+        53618,
+        53620,
+        53622,
+        53624,
+        53626,
+        53628,
+        53630,
+        53632,
+        53634,
+        53636,
+        53638,
+        53640,
+        53642,
+        53644,
+        53646,
+        53648,
+        53650,
+        53652,
+        53654,
+        53656,
+        53658,
+        53660,
+        53662,
+        53664,
+        53666,
+        53668,
+        53670,
+        53672,
+        53674,
+        53676,
+        53678,
+        53680,
+        53682,
+        53684,
+        53686,
+        53688,
+        53690,
+        53692,
+        53694,
+        53696,
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ],
+      "geometry_targets": [
+        53698,
+        53700,
+        53702,
+        53704,
+        53706,
+        53708,
+        53710,
+        53712,
+        53714,
+        53716,
+        53718,
+        53720,
+        53722,
+        53724,
+        53726,
+        53728,
+        53730,
+        53732,
+        53734,
+        53736,
+        53738,
+        53740,
+        53742,
+        53744,
+        53746,
+        53748,
+        53750,
+        53752,
+        53754,
+        53756,
+        53758
+      ]
+    }
+  ],
+  "Voxel_sprite_row_entry_writer_count": 1,
+  "Voxel_sprite_row_entry_target_count": 64,
+  "Voxel_sprite_row_entry_visible_intervals": 2080,
+  "Voxel_sprite_row_entry_static_helper_reexecuted": true,
+  "Voxel_sprite_row_entry_helper_sha256": "420c33e0b1f2ba5b9d3ac34a9da11f6b731ff94ef6b46110d8750d881a424d47",
+  "Voxel_sprite_row_entry_report_sha256": "6b521a822679856f7559ba8f7781877845d9ff75b83e281ed66d6e6bca64f177",
+  "D3D_multiplier_continuation_writer_count": 1,
+  "D3D_multiplier_prepared_continuation_sites": [
+    {
+      "JP_site": 60296,
+      "DE_constant_load": 60293,
+      "destination": 60299
+    },
+    {
+      "JP_site": 60310,
+      "DE_constant_load": 60307,
+      "destination": 60313
+    },
+    {
+      "JP_site": 60329,
+      "DE_constant_load": 60326,
+      "destination": 60332
+    },
+    {
+      "JP_site": 60351,
+      "DE_constant_load": 60348,
+      "destination": 60354
+    },
+    {
+      "JP_site": 60366,
+      "DE_constant_load": 60363,
+      "destination": 60369
+    },
+    {
+      "JP_site": 60386,
+      "DE_constant_load": 60383,
+      "destination": 60389
+    },
+    {
+      "JP_site": 60408,
+      "DE_constant_load": 60405,
+      "destination": 60411
+    },
+    {
+      "JP_site": 60423,
+      "DE_constant_load": 60420,
+      "destination": 60426
+    },
+    {
+      "JP_site": 60443,
+      "DE_constant_load": 60440,
+      "destination": 60446
+    }
+  ],
+  "context_return_classified_without_finite_target_domain_count": 1,
+  "context_return_sites": [
+    {
+      "region": "Station",
+      "writer": 39876,
+      "writer_path": "Source/Station/Interrupt.asm",
+      "target_region": "Station",
+      "instruction": 39952,
+      "original_hex": "c30000",
+      "original_operation": "JP #0000",
+      "kind": "JP",
+      "operand_bytes_overwritten": [
+        39953,
+        39954
+      ],
+      "same_write_overwrites_original_opcode": false,
+      "original_opcode_and_instruction_entry_required_for_domain": true,
+      "actual_absolute_destination_domain_proved_here": false,
+      "ROM_destination_excluded_here": false,
+      "hardware_PC_restoration_proved_for_preserved_context": true,
+      "destination_source": "little_endian_word_at_hardware_interrupt_stack_pointer",
+      "captured_SP_operand": 39949,
+      "restored_SP_delta": 2,
+      "exit_sequence": "LD SP,saved_SP_plus_2; EI; JP saved_PC",
+      "finite_runtime_target_set_proved": false,
+      "hardware_PC_must_survive_child_calls_and_stack_repair": true,
+      "source_is_interrupt_resume_PC_not_new_callback_selection": true
+    }
+  ],
+  "Text_field_suffix_default_writer_count": 1,
+  "Text_field_suffix_prepared_continuations": [
+    {
+      "JP_site": 49621,
+      "HL_constant_load": 49618,
+      "destination": 49624
+    },
+    {
+      "JP_site": 49657,
+      "HL_constant_load": 49654,
+      "destination": 49660
+    },
+    {
+      "JP_site": 49687,
+      "HL_constant_load": 49684,
+      "destination": 49690
+    },
+    {
+      "JP_site": 49719,
+      "HL_constant_load": 49716,
+      "destination": 49722
+    },
+    {
+      "JP_site": 49786,
+      "HL_constant_load": 49783,
+      "destination": 49789
+    },
+    {
+      "JP_site": 49820,
+      "HL_constant_load": 49817,
+      "destination": 49823
+    },
+    {
+      "JP_site": 49864,
+      "HL_constant_load": 49861,
+      "destination": 49867
+    },
+    {
+      "JP_site": 49891,
+      "HL_constant_load": 49888,
+      "destination": 49894
+    },
+    {
+      "JP_site": 49917,
+      "HL_constant_load": 49914,
+      "destination": 49920
+    },
+    {
+      "JP_site": 49943,
+      "HL_constant_load": 49940,
+      "destination": 49946
+    },
+    {
+      "JP_site": 50063,
+      "HL_constant_load": 50060,
+      "destination": 50066
+    },
+    {
+      "JP_site": 50085,
+      "HL_constant_load": 50082,
+      "destination": 50088
+    },
+    {
+      "JP_site": 50107,
+      "HL_constant_load": 50104,
+      "destination": 50110
+    },
+    {
+      "JP_site": 50129,
+      "HL_constant_load": 50126,
+      "destination": 50132
+    }
+  ],
+  "Station_glyph_route_writer_count": 1,
+  "Station_glyph_physical_routes": [
+    {
+      "index": 0,
+      "phase": 0,
+      "first": 44812,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 1,
+      "phase": 1,
+      "first": 44854,
+      "after_wrap": 44847,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 2,
+      "phase": 2,
+      "first": 44859,
+      "after_wrap": 44842,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 3,
+      "phase": 3,
+      "first": 44864,
+      "after_wrap": 44837,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 4,
+      "phase": 4,
+      "first": 44869,
+      "after_wrap": 44832,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 5,
+      "phase": 5,
+      "first": 44874,
+      "after_wrap": 44827,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 6,
+      "phase": 6,
+      "first": 44879,
+      "after_wrap": 44822,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 7,
+      "phase": 7,
+      "first": 44884,
+      "after_wrap": 44817,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 8,
+      "phase": 0,
+      "first": 44812,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 9,
+      "phase": 1,
+      "first": 44854,
+      "after_wrap": 44847,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 10,
+      "phase": 2,
+      "first": 44859,
+      "after_wrap": 44842,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 11,
+      "phase": 3,
+      "first": 44864,
+      "after_wrap": 44837,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 12,
+      "phase": 4,
+      "first": 44869,
+      "after_wrap": 44832,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 13,
+      "phase": 5,
+      "first": 44874,
+      "after_wrap": 44827,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 14,
+      "phase": 6,
+      "first": 44879,
+      "after_wrap": 44822,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 15,
+      "phase": 7,
+      "first": 44884,
+      "after_wrap": 44817,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 16,
+      "phase": 0,
+      "first": 44903,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 17,
+      "phase": 1,
+      "first": 45024,
+      "after_wrap": 45008,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 18,
+      "phase": 2,
+      "first": 45039,
+      "after_wrap": 44993,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 19,
+      "phase": 3,
+      "first": 45054,
+      "after_wrap": 44978,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 20,
+      "phase": 4,
+      "first": 45069,
+      "after_wrap": 44963,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 21,
+      "phase": 5,
+      "first": 45084,
+      "after_wrap": 44948,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 22,
+      "phase": 6,
+      "first": 45099,
+      "after_wrap": 44933,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 23,
+      "phase": 7,
+      "first": 45114,
+      "after_wrap": 44918,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 24,
+      "phase": 0,
+      "first": 45143,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 25,
+      "phase": 1,
+      "first": 45193,
+      "after_wrap": 45185,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 26,
+      "phase": 2,
+      "first": 45199,
+      "after_wrap": 45179,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 27,
+      "phase": 3,
+      "first": 45205,
+      "after_wrap": 45173,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 28,
+      "phase": 4,
+      "first": 45211,
+      "after_wrap": 45167,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 29,
+      "phase": 5,
+      "first": 45217,
+      "after_wrap": 45161,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 30,
+      "phase": 6,
+      "first": 45223,
+      "after_wrap": 45155,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 31,
+      "phase": 7,
+      "first": 45229,
+      "after_wrap": 45149,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 32,
+      "phase": 0,
+      "first": 45249,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 33,
+      "phase": 1,
+      "first": 45394,
+      "after_wrap": 45375,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 34,
+      "phase": 2,
+      "first": 45412,
+      "after_wrap": 45357,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 35,
+      "phase": 3,
+      "first": 45430,
+      "after_wrap": 45339,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 36,
+      "phase": 4,
+      "first": 45448,
+      "after_wrap": 45321,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 37,
+      "phase": 5,
+      "first": 45466,
+      "after_wrap": 45303,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 38,
+      "phase": 6,
+      "first": 45484,
+      "after_wrap": 45285,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 39,
+      "phase": 7,
+      "first": 45502,
+      "after_wrap": 45267,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 40,
+      "phase": 0,
+      "first": 45534,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 41,
+      "phase": 1,
+      "first": 45600,
+      "after_wrap": 45590,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 42,
+      "phase": 2,
+      "first": 45608,
+      "after_wrap": 45582,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 43,
+      "phase": 3,
+      "first": 45616,
+      "after_wrap": 45574,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 44,
+      "phase": 4,
+      "first": 45624,
+      "after_wrap": 45566,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 45,
+      "phase": 5,
+      "first": 45632,
+      "after_wrap": 45558,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 46,
+      "phase": 6,
+      "first": 45640,
+      "after_wrap": 45550,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 47,
+      "phase": 7,
+      "first": 45648,
+      "after_wrap": 45542,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 48,
+      "phase": 0,
+      "first": 45670,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 49,
+      "phase": 1,
+      "first": 45839,
+      "after_wrap": 45817,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 50,
+      "phase": 2,
+      "first": 45860,
+      "after_wrap": 45796,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 51,
+      "phase": 3,
+      "first": 45881,
+      "after_wrap": 45775,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 52,
+      "phase": 4,
+      "first": 45902,
+      "after_wrap": 45754,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 53,
+      "phase": 5,
+      "first": 45923,
+      "after_wrap": 45733,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 54,
+      "phase": 6,
+      "first": 45944,
+      "after_wrap": 45712,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 55,
+      "phase": 7,
+      "first": 45965,
+      "after_wrap": 45691,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 56,
+      "phase": 0,
+      "first": 46000,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 57,
+      "phase": 1,
+      "first": 46082,
+      "after_wrap": 46070,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 58,
+      "phase": 2,
+      "first": 46092,
+      "after_wrap": 46060,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 59,
+      "phase": 3,
+      "first": 46102,
+      "after_wrap": 46050,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 60,
+      "phase": 4,
+      "first": 46112,
+      "after_wrap": 46040,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 61,
+      "phase": 5,
+      "first": 46122,
+      "after_wrap": 46030,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 62,
+      "phase": 6,
+      "first": 46132,
+      "after_wrap": 46020,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 63,
+      "phase": 7,
+      "first": 46142,
+      "after_wrap": 46010,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 64,
+      "phase": 0,
+      "first": 46166,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 65,
+      "phase": 1,
+      "first": 46369,
+      "after_wrap": 46334,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 66,
+      "phase": 2,
+      "first": 46393,
+      "after_wrap": 46310,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 67,
+      "phase": 3,
+      "first": 46417,
+      "after_wrap": 46286,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 68,
+      "phase": 4,
+      "first": 46441,
+      "after_wrap": 46262,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 69,
+      "phase": 5,
+      "first": 46465,
+      "after_wrap": 46238,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 70,
+      "phase": 6,
+      "first": 46489,
+      "after_wrap": 46214,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 71,
+      "phase": 7,
+      "first": 46513,
+      "after_wrap": 46190,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 72,
+      "phase": 0,
+      "first": 46551,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 73,
+      "phase": 1,
+      "first": 46641,
+      "after_wrap": 46628,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 74,
+      "phase": 2,
+      "first": 46652,
+      "after_wrap": 46617,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 75,
+      "phase": 3,
+      "first": 46663,
+      "after_wrap": 46606,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 76,
+      "phase": 4,
+      "first": 46674,
+      "after_wrap": 46595,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 77,
+      "phase": 5,
+      "first": 46685,
+      "after_wrap": 46584,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 78,
+      "phase": 6,
+      "first": 46696,
+      "after_wrap": 46573,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 79,
+      "phase": 7,
+      "first": 46707,
+      "after_wrap": 46562,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 80,
+      "phase": 0,
+      "first": 46732,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 81,
+      "phase": 1,
+      "first": 46901,
+      "after_wrap": 46879,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 82,
+      "phase": 2,
+      "first": 46922,
+      "after_wrap": 46858,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 83,
+      "phase": 3,
+      "first": 46943,
+      "after_wrap": 46837,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 84,
+      "phase": 4,
+      "first": 46964,
+      "after_wrap": 46816,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 85,
+      "phase": 5,
+      "first": 46985,
+      "after_wrap": 46795,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 86,
+      "phase": 6,
+      "first": 47006,
+      "after_wrap": 46774,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 87,
+      "phase": 7,
+      "first": 47027,
+      "after_wrap": 46753,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 88,
+      "phase": 0,
+      "first": 47062,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 89,
+      "phase": 1,
+      "first": 47144,
+      "after_wrap": 47132,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 90,
+      "phase": 2,
+      "first": 47154,
+      "after_wrap": 47122,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 91,
+      "phase": 3,
+      "first": 47164,
+      "after_wrap": 47112,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 92,
+      "phase": 4,
+      "first": 47174,
+      "after_wrap": 47102,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 93,
+      "phase": 5,
+      "first": 47184,
+      "after_wrap": 47092,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 94,
+      "phase": 6,
+      "first": 47194,
+      "after_wrap": 47082,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 95,
+      "phase": 7,
+      "first": 47204,
+      "after_wrap": 47072,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 96,
+      "phase": 0,
+      "first": 47228,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 97,
+      "phase": 1,
+      "first": 47373,
+      "after_wrap": 47354,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 98,
+      "phase": 2,
+      "first": 47391,
+      "after_wrap": 47336,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 99,
+      "phase": 3,
+      "first": 47409,
+      "after_wrap": 47318,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 100,
+      "phase": 4,
+      "first": 47427,
+      "after_wrap": 47300,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 101,
+      "phase": 5,
+      "first": 47445,
+      "after_wrap": 47282,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 102,
+      "phase": 6,
+      "first": 47463,
+      "after_wrap": 47264,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 103,
+      "phase": 7,
+      "first": 47481,
+      "after_wrap": 47246,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 104,
+      "phase": 0,
+      "first": 47513,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 105,
+      "phase": 1,
+      "first": 47587,
+      "after_wrap": 47576,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 106,
+      "phase": 2,
+      "first": 47596,
+      "after_wrap": 47567,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 107,
+      "phase": 3,
+      "first": 47605,
+      "after_wrap": 47558,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 108,
+      "phase": 4,
+      "first": 47614,
+      "after_wrap": 47549,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 109,
+      "phase": 5,
+      "first": 47623,
+      "after_wrap": 47540,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 110,
+      "phase": 6,
+      "first": 47632,
+      "after_wrap": 47531,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 111,
+      "phase": 7,
+      "first": 47641,
+      "after_wrap": 47522,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 112,
+      "phase": 0,
+      "first": 47664,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 113,
+      "phase": 1,
+      "first": 47785,
+      "after_wrap": 47769,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 114,
+      "phase": 2,
+      "first": 47800,
+      "after_wrap": 47754,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 115,
+      "phase": 3,
+      "first": 47815,
+      "after_wrap": 47739,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 116,
+      "phase": 4,
+      "first": 47830,
+      "after_wrap": 47724,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 117,
+      "phase": 5,
+      "first": 47845,
+      "after_wrap": 47709,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 118,
+      "phase": 6,
+      "first": 47860,
+      "after_wrap": 47694,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 119,
+      "phase": 7,
+      "first": 47875,
+      "after_wrap": 47679,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 120,
+      "phase": 0,
+      "first": 47904,
+      "after_wrap": 0,
+      "after_wrap_executed": false
+    },
+    {
+      "index": 121,
+      "phase": 1,
+      "first": 47970,
+      "after_wrap": 47960,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 122,
+      "phase": 2,
+      "first": 47978,
+      "after_wrap": 47952,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 123,
+      "phase": 3,
+      "first": 47986,
+      "after_wrap": 47944,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 124,
+      "phase": 4,
+      "first": 47994,
+      "after_wrap": 47936,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 125,
+      "phase": 5,
+      "first": 48002,
+      "after_wrap": 47928,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 126,
+      "phase": 6,
+      "first": 48010,
+      "after_wrap": 47920,
+      "after_wrap_executed": true
+    },
+    {
+      "index": 127,
+      "phase": 7,
+      "first": 48018,
+      "after_wrap": 47912,
+      "after_wrap_executed": true
+    }
+  ],
+  "Station_glyph_nonzero_target_count": 225,
+  "Station_glyph_address_helper_reexecuted": true,
+  "Station_glyph_address_helper_sha256": "c4230846c1802e35ab5ebd3721aed3aa0422d98ee4b17415203c4cd6eab65abc",
+  "Station_glyph_address_report_sha256": "e3b5748d04a68cb9c5aee8ab0e7b363f88823f8138c64a083c265c98b597e7fa",
+  "Intro_timed_effect_writer_count": 1,
+  "Intro_timed_effect_prepared_target": 26142,
+  "Intro_timed_effect_same_numeric_target_contexts": [
+    [
+      "Intro",
+      26029
+    ],
+    [
+      "Station",
+      27101
+    ]
+  ],
+  "Station_close_callback_constant_reset_writer_count": 2,
+  "Station_close_callback_NextCallback_domain_proved": false,
+  "Station_close_callback_prepared_callers": [
+    {
+      "call": 31171,
+      "HL_load": 31168,
+      "destination": 31175
+    },
+    {
+      "call": 31265,
+      "HL_load": 31262,
+      "destination": 31268
+    },
+    {
+      "call": 31329,
+      "HL_load": 31326,
+      "destination": 31332
+    },
+    {
+      "call": 31374,
+      "HL_load": 31371,
+      "destination": 31378
+    },
+    {
+      "call": 31402,
+      "HL_load": 31399,
+      "destination": 31406
+    },
+    {
+      "call": 31424,
+      "HL_load": 31421,
+      "destination": 31428
+    },
+    {
+      "call": 31511,
+      "HL_load": 31508,
+      "destination": 31514
+    },
+    {
+      "call": 31537,
+      "HL_load": 31534,
+      "destination": 31540
+    },
+    {
+      "call": 31564,
+      "HL_load": 31561,
+      "destination": 31568
+    },
+    {
+      "call": 31581,
+      "HL_load": 31578,
+      "destination": 31585
+    },
+    {
+      "call": 31676,
+      "HL_load": 31673,
+      "destination": 31680
+    },
+    {
+      "call": 31840,
+      "HL_load": 31837,
+      "destination": 31844
+    },
+    {
+      "call": 31882,
+      "HL_load": 31879,
+      "destination": 31886
+    },
+    {
+      "call": 31938,
+      "HL_load": 31935,
+      "destination": 31942
+    },
+    {
+      "call": 32004,
+      "HL_load": 32001,
+      "destination": 32008
+    },
+    {
+      "call": 32048,
+      "HL_load": 32045,
+      "destination": 32052
+    },
+    {
+      "call": 32095,
+      "HL_load": 32092,
+      "destination": 32099
+    },
+    {
+      "call": 32131,
+      "HL_load": 32128,
+      "destination": 32135
+    },
+    {
+      "call": 32165,
+      "HL_load": 32162,
+      "destination": 32169
+    },
+    {
+      "call": 32193,
+      "HL_load": 32190,
+      "destination": 32197
+    },
+    {
+      "call": 32237,
+      "HL_load": 32234,
+      "destination": 32241
+    },
+    {
+      "call": 43577,
+      "HL_load": 43574,
+      "destination": 43581
+    },
+    {
+      "call": 32342,
+      "destination": 32342,
+      "required_entry": "DispatchInterfaceEvent.JP_HL",
+      "dispatch": 40457,
+      "original_item_index": 8,
+      "original_EventHandler": 32339,
+      "EventHandler_action_offset": 3
+    }
+  ],
+  "Station_close_callback_prepared_destination_domain": [
+    31175,
+    31268,
+    31332,
+    31378,
+    31406,
+    31428,
+    31514,
+    31540,
+    31568,
+    31585,
+    31680,
+    31844,
+    31886,
+    31942,
+    32008,
+    32052,
+    32099,
+    32135,
+    32169,
+    32197,
+    32241,
+    32342,
+    43581
+  ],
+  "Station_close_callback_original_Item08_checked": true,
+  "Station_close_callback_source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "Station_close_callback_same_numeric_other_contexts": [
+    {
+      "region": "Action",
+      "address": 52248,
+      "operation": "JP PO,#CC21"
+    },
+    {
+      "region": "Action",
+      "address": 52253,
+      "operation": "JP PO,#CC21"
+    },
+    {
+      "region": "ThreeD",
+      "address": 52248,
+      "operation": "JP PO,#CC21"
+    },
+    {
+      "region": "ThreeD",
+      "address": 52253,
+      "operation": "JP PO,#CC21"
+    }
+  ],
+  "remaining_absolute_writer_intersections": [],
+  "remaining_absolute_writer_intersection_count": 0,
+  "all_mutation_bytes_scanned_including_cross_instruction_writes": true,
+  "all_relative_JR_destinations_in_RAM_under_original_opcode": true,
+  "instruction_entry_opcode_preservation_and_runtime_phase_assumed": true,
+  "global_indirect_control_flow_or_BANK_unreachability_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

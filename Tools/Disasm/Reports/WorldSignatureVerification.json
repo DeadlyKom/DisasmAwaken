@@ -7,7 +7,24 @@
   "banked_wrapper_cases": 2496,
   "all_variants": true,
   "variant255_means256_steps": true,
-  "region_names_or_game_roles_proved": false,
+  "region_names_or_game_roles_proved": true,
+  "government_and_economy_labels_verified": true,
+  "names_by_government_code": {
+    "0": "Демократия",
+    "1": "Диктатура",
+    "2": "Анархия",
+    "3": "Необитаемая",
+    "4": "Неизвестный"
+  },
+  "names_by_economy_code": {
+    "0": "агрокультурная",
+    "1": "культурная",
+    "2": "технологическая",
+    "3": "общая"
+  },
+  "planet_count_consumer_verified_in_original_bytes": true,
+  "numeric_level_units_proved": false,
+  "all_gameplay_meanings_proved": false,
   "random_quality_or_period_proved": false,
   "irq_executed": false,
   "native_execution": false,

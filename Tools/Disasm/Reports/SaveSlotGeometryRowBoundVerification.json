@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "method": "original_GetPointerRow_all_ItemY_and_PointerY_with_SAVE_height_40",
+  "source_script_sha256": "8ce94ae57f6495a9a79d3bf1b2107312dc428a1df4e2ca8ab82887dcb04f7698",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "wrapper_height_instructions": [
+    {
+      "address": 29826,
+      "operation": "LD DE,#2803",
+      "hex": "110328",
+      "slot": 4,
+      "offset": 5934
+    },
+    {
+      "address": 29963,
+      "operation": "LD DE,#2803",
+      "hex": "110328",
+      "slot": 4,
+      "offset": 6071
+    }
+  ],
+  "pixel_height": 40,
+  "pixel_offset": 3,
+  "CPU_cases": 65536,
+  "outcomes": {
+    "above": 32512,
+    "hit": 9480,
+    "below": 23544
+  },
+  "accepted_rows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "all_input_ItemY_and_PointerY": true,
+  "data_read_addresses": [
+    25352,
+    62398
+  ],
+  "ItemX_Width_Height_not_read": true,
+  "exact_register_flags_and_two_stack_writes_checked": true,
+  "full_hover_wrappers_XOR_pointer_and_event_dispatch_executed": false,
+  "dynamic_IRQ_between_wrapper_checks_executed": false,
+  "arbitrary_row_operand_writers_exhausted": false,
+  "global_SAVE5_unreachable_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

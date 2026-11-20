@@ -1,7 +1,7 @@
-; -----------------------------------------
-; запись 4, STATIONF.C
-; логическая длина 40960, полный секторный размер 40960
-; -----------------------------------------
+                ; -----------------------------------------
+                ; запись 4, STATIONF.C
+                ; логическая длина 40960, полный секторный размер 40960
+                ; -----------------------------------------
                 assert $ == #0000
                 disp #6000
                 include "../Station/Data/PointerSprites.asm"
@@ -453,10 +453,10 @@
                 ent
                 assert $ == #1145
                 disp #6E99
-                include "../Station/HandleItem31.asm"
+                include "../Station/HandleMissionHover.asm"
                 ent
                 assert $ == #1148
-                ; исходное тело нажатия миссии, семантический разбор продолжается
+                ; вход ProcessMissionAction по EventHandler+3, три байта HandleMissionHover должны предшествовать ему
                 disp #6E9C
                 include "../Station/ProcessMissionAction.asm"
                 ent
@@ -479,7 +479,7 @@
                 ent
                 assert $ == #1271
                 disp #6FC5
-                include "../Station/DrawItem31.asm"
+                include "../Station/DrawMissionOfferName.asm"
                 ent
                 assert $ == #129A
                 disp #6FEE
@@ -556,11 +556,11 @@
                 ent
                 assert $ == #1683
                 disp #73D7
-                include "../Station/TryDrawSecondaryList.asm" ; (0) жёсткий порядок, последовательное исполнение
+                include "../Station/TryDrawSecondaryList.asm"                   ; (0) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #168A
                 disp #73DE
-                include "../Station/DrawSecondaryList.asm" ; (1) жёсткий порядок, последовательное исполнение
+                include "../Station/DrawSecondaryList.asm"                      ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #16AF
                 disp #7403
@@ -608,7 +608,7 @@
                 ent
                 assert $ == #17E5
                 disp #7539
-                include "../Station/HandleItem40.asm"
+                include "../Station/HandleContextMenuHover.asm"
                 ent
                 assert $ == #17E8
                 disp #753C
@@ -620,7 +620,7 @@
                 ent
                 assert $ == #182F
                 disp #7583
-                include "../Station/DrawItem40.asm"
+                include "../Station/DrawContextMenu.asm"
                 ent
                 assert $ == #1845
                 disp #7599
@@ -736,7 +736,7 @@
                 ent
                 assert $ == #1CC1
                 disp #7A15
-                include "../Station/DrawItem30.asm"
+                include "../Station/DrawShipTradeConfirmButton.asm"
                 ent
                 assert $ == #1CC7
                 disp #7A1B
@@ -772,7 +772,7 @@
                 ent
                 assert $ == #1D4A
                 disp #7A9E
-                include "../Station/DrawItem09.asm"
+                include "../Station/DrawHelpButton.asm"
                 ent
                 assert $ == #1D50
                 disp #7AA4
@@ -784,7 +784,7 @@
                 ent
                 assert $ == #1D60
                 disp #7AB4
-                include "../Station/DrawItem02.asm"
+                include "../Station/DrawGalaxyNewsButton.asm"
                 ent
                 assert $ == #1D66
                 disp #7ABA
@@ -796,7 +796,7 @@
                 ent
                 assert $ == #1DB7
                 disp #7B0B
-                include "../Station/DrawItem03.asm"
+                include "../Station/DrawGalaxyMapButton.asm"
                 ent
                 assert $ == #1DBD
                 disp #7B11
@@ -887,7 +887,7 @@
                 ent
                 assert $ == #1F2A
                 disp #7C7E
-                include "../Station/DrawItem14.asm"
+                include "../Station/DrawClearRouteButton.asm"
                 ent
                 assert $ == #1F30
                 disp #7C84
@@ -899,7 +899,7 @@
                 ent
                 assert $ == #1F62
                 disp #7CB6
-                include "../Station/DrawItem15.asm"
+                include "../Station/DrawStoredPointCycleButton.asm"
                 ent
                 assert $ == #1F68
                 disp #7CBC
@@ -928,7 +928,7 @@
                 assert $ == #1FD0
                 assert $ == #1FD0
                 disp #7D24
-                include "../Station/DrawItem17.asm"
+                include "../Station/DrawCurrentMapCenterButton.asm"
                 ent
                 assert $ == #1FD6
                 disp #7D2A
@@ -940,7 +940,7 @@
                 ent
                 assert $ == #1FFF
                 disp #7D53
-                include "../Station/DrawItem16.asm"
+                include "../Station/DrawRoutePositionButton.asm"
                 ent
                 assert $ == #2005
                 disp #7D59
@@ -964,7 +964,7 @@
                 ent
                 assert $ == #2045
                 disp #7D99
-                include "../Station/DrawItem04.asm"
+                include "../Station/DrawContractPanelsButton.asm"
                 ent
                 assert $ == #204B
                 disp #7D9F
@@ -976,7 +976,7 @@
                 ent
                 assert $ == #2061
                 disp #7DB5
-                include "../Station/DrawItem05.asm"
+                include "../Station/DrawTradePanelsButton.asm"
                 ent
                 assert $ == #2067
                 disp #7DBB
@@ -988,7 +988,7 @@
                 ent
                 assert $ == #208D
                 disp #7DE1
-                include "../Station/DrawItem06.asm"
+                include "../Station/DrawEquipmentPanelsButton.asm"
                 ent
                 assert $ == #2093
                 disp #7DE7
@@ -1008,7 +1008,7 @@
                 ent
                 assert $ == #20FF
                 disp #7E53
-                include "../Station/HandleItem08.asm"
+                include "../Station/PrepareFlightTransition.asm"
                 ent
                 assert $ == #216C
                 ; исходный переход исполняется после переноса 7EC0 в 4200
@@ -1021,7 +1021,7 @@
                 ent
                 assert $ == #21BD
                 disp #7F11
-                include "../Station/DrawItem08.asm"
+                include "../Station/DrawLaunchButton.asm"
                 ent
                 assert $ == #21C3
                 disp #7F17
@@ -1037,7 +1037,7 @@
                 ent
                 assert $ == #21E1
                 disp #7F35
-                include "../Station/DrawItem00.asm"
+                include "../Station/DrawPlayerStatus.asm"
                 ent
                 assert $ == #2238
                 ; Unknown, исходные байты вне подтверждённого прямого потока управления
@@ -1225,7 +1225,8 @@
                 ent
                 assert $ == #3907
                 ; Второй печататель читает #9907 при продолжении списка за 14 строками
-                ; Исходное назначение байта открыто
+                ; При переносе в ACTION это #9C89, архивно второй байт пары SPEED, современное назначение открыто
+                ; Соседство с TransitionCounter не доказывает современное двухбайтовое поле [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
                 incbin "../Resources/04_STATIONF/Unclassified3907_3908.bin"
                 assert $ == #3908
                 disp #9908
@@ -1233,7 +1234,8 @@
                 ent
                 assert $ == #3909
                 ; Второй печататель читает #9909 при продолжении списка за 14 строками
-                ; Исходное назначение байта открыто
+                ; При переносе в ACTION это #9C8B, архивно старший байт DALNO, текущий измеритель пишет только #9908
+                ; Штатная игровая роль этого байта не установлена [сравнение](../../Docs/ActionArchivedBodyContext.md#пара-speed-и-слово-dalno)
                 incbin "../Resources/04_STATIONF/Unclassified3909_390A.bin"
                 assert $ == #390A
                 disp #990A
@@ -1510,7 +1512,7 @@
                 ent
                 assert $ == #46EE
                 disp #A6EE
-                include "../Station/DrawItem01.asm"
+                include "../Station/DrawStationCounter.asm"
                 ent
                 assert $ == #4770
                 disp #A770
@@ -1626,7 +1628,7 @@
                 ent
                 assert $ == #4A4F
                 disp #AA4F
-                include "../Station/DrawItem33.asm"
+                include "../Station/DrawNewMissionOfferButton.asm"
                 ent
                 assert $ == #4A55
                 disp #AA55
@@ -1647,7 +1649,7 @@
                 ent
                 assert $ == #4A85
                 disp #AA85
-                include "../Station/DrawItem32.asm"
+                include "../Station/DrawMissionConditions.asm"
                 ent
                 assert $ == #4B66
                 ; семь исходных потоков условий и результата миссии

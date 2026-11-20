@@ -13,9 +13,9 @@ First:          FArchiveEngineFighter {
                     #00,                                                        ; Request, запрошенное действие
                     #FF,                                                        ; LoadedAction, FF требует первичной загрузки
                     #00,                                                        ; PreviousWidth, ширина прежнего кадра
-                    #00,                                                        ; Unknown08, назначение не установлено
+                    #00,                                                        ; Unknown08, байт после PreviousWidth, старшим байтом ширины не объявляется
                     #00,                                                        ; PreviousHeight, высота прежнего кадра
-                    #00,                                                        ; Unknown0A, назначение не установлено
+                    #00,                                                        ; Unknown0A, байт после PreviousHeight, старшим байтом высоты не объявляется
                     {                                                           ; PreviousAddress, прежний адрес рисования
                         #00,                                                    ; Low
                         #00                                                     ; High
@@ -127,9 +127,9 @@ Second:         FArchiveEngineFighter {
                     #00,                                                        ; Request, запрошенное действие
                     #FF,                                                        ; LoadedAction, FF требует первичной загрузки
                     #00,                                                        ; PreviousWidth, ширина прежнего кадра
-                    #00,                                                        ; Unknown08, назначение не установлено
+                    #00,                                                        ; Unknown08, байт после PreviousWidth, старшим байтом ширины не объявляется
                     #00,                                                        ; PreviousHeight, высота прежнего кадра
-                    #00,                                                        ; Unknown0A, назначение не установлено
+                    #00,                                                        ; Unknown0A, байт после PreviousHeight, старшим байтом высоты не объявляется
                     {                                                           ; PreviousAddress, прежний адрес рисования
                         #00,                                                    ; Low
                         #00                                                     ; High

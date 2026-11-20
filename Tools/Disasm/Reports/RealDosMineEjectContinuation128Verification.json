@@ -1,0 +1,827 @@
+{
+  "passed": true,
+  "checkpoint_complete_frames": 64,
+  "final_complete_frames": 128,
+  "additional_complete_frames": 64,
+  "continuation_instructions": 1801248,
+  "checkpoint_RAM_sha256": "acfe357f59d2eeea875f6f4ae183a2745f56d5ce0e18ea9fbe072d0a39424ab8",
+  "checkpoint_registers": [
+    16,
+    66,
+    227,
+    255,
+    0,
+    64,
+    231,
+    100,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    123,
+    81,
+    16,
+    237,
+    152,
+    0,
+    6,
+    231,
+    82,
+    43102,
+    87236109,
+    0,
+    1,
+    0,
+    0
+  ],
+  "final_registers": [
+    16,
+    66,
+    31,
+    255,
+    0,
+    64,
+    231,
+    82,
+    167,
+    64,
+    255,
+    255,
+    49148,
+    0,
+    63,
+    98,
+    85,
+    20,
+    251,
+    161,
+    0,
+    0,
+    231,
+    82,
+    43102,
+    101669949,
+    0,
+    1,
+    0,
+    0
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "d3c572be8600deb8d2a0dd822c432041dffc34e76cef42031d9537bf3b3952e3",
+  "checkpoint_model_path": "Tools/Disasm/Research/CheckMinePurchaseFlight.py",
+  "checkpoint_report_path": "Tools/Disasm/Reports/MinePurchaseFlightVerification.json",
+  "checkpoint_model_sha256": "8db78663c158a813b56e78b95103b4e18bd61cd9fe46656bf176067bdbe2ab75",
+  "checkpoint_report_sha256": "1e82e97e76380424ab16103163e66cff86ba19eafba171457d09727aff5b2e4c",
+  "events": [
+    {
+      "kind": "read",
+      "field_offset": 12,
+      "pc": 63321,
+      "code_bank": 0,
+      "count": 217,
+      "values": {
+        "0": 217
+      },
+      "records": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 25726,
+      "code_bank": 5,
+      "count": 1,
+      "values": {
+        "0": 1
+      },
+      "records": [
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 32232,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "0": 2
+      },
+      "records": [
+        3,
+        4
+      ],
+      "class_and_state_contexts": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 12,
+      "pc": 63555,
+      "code_bank": 0,
+      "count": 217,
+      "values": {
+        "0": 217
+      },
+      "records": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "class_and_state_contexts": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 17,
+      "pc": 25766,
+      "code_bank": 5,
+      "count": 1,
+      "values": {
+        "1": 1
+      },
+      "records": [
+        2
+      ],
+      "class_and_state_contexts": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "write",
+      "field_offset": 17,
+      "pc": 32229,
+      "code_bank": 5,
+      "count": 2,
+      "values": {
+        "68": 2
+      },
+      "records": [
+        3,
+        4
+      ],
+      "class_and_state_contexts": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "final_target_bytes_match_initial_and_observed_writes": true,
+  "model_write_values": {
+    "12": 26,
+    "32": 1,
+    "60": 64,
+    "152": 64,
+    "154": 11,
+    "204": 64
+  },
+  "odd_model_writes": 0,
+  "accepted_interrupts": 0,
+  "timed_interrupts_requested": true,
+  "input_profile": "eject_mine",
+  "key_bindings": {
+    "target_request": {
+      "index": 10,
+      "row": 191,
+      "mask": 16,
+      "handler": 29410
+    },
+    "laser": {
+      "index": 6,
+      "row": 253,
+      "mask": 1,
+      "handler": 29463
+    },
+    "eject_mine": {
+      "index": 22,
+      "row": 251,
+      "mask": 4,
+      "handler": 30159
+    }
+  },
+  "input_schedule": [
+    {
+      "first_frame": 65,
+      "last_frame": 65,
+      "command": "eject_mine"
+    }
+  ],
+  "watched_entry_visits": {
+    "Action.ToggleTargetRequest.Entry": 0,
+    "Action.RequestAimOrCollectTarget.Entry": 0,
+    "Action.RequestPairedAimLines.Entry": 0,
+    "Action.DrawLinearLine.DrawPacked": 0,
+    "Action.ToggleTargetRequest.ToggleRequest": 0,
+    "Action.RequestPairedAimLines.SetX": 0,
+    "Action.RequestPairedAimLines.SetY": 0,
+    "Action.HandleLinkedTargetState.Entry": 26,
+    "Action.HandleLinkedTargetState.CheckListGate": 26,
+    "Action.HandleLinkedTargetState.CheckLinked": 0,
+    "Action.HandleLinkedTargetState.RefreshClass": 26,
+    "Action.CheckCandidateListReady.Entry": 16,
+    "Action.FindNearestListedRecord.Entry": 13,
+    "Action.EjectMine.Entry": 1,
+    "Action.CreateCargoAndUpdateList.SpawnPrepared": 1
+  },
+  "target_request_values": [
+    {
+      "frame": 64,
+      "value": 0
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 128,
+      "value": 0
+    }
+  ],
+  "mine_stock_values": [
+    {
+      "frame": 64,
+      "value": 1
+    },
+    {
+      "frame": 65,
+      "value": 0
+    },
+    {
+      "frame": 66,
+      "value": 0
+    },
+    {
+      "frame": 96,
+      "value": 0
+    },
+    {
+      "frame": 128,
+      "value": 0
+    }
+  ],
+  "keyboard_condition_and_pointer_tables_unchanged": true,
+  "candidate_list": {
+    "initial_hex": "fffffffffffffffffffffe",
+    "final_hex": "36fffffffffffffffffffe",
+    "final_bytes_replayed_from_observed_writes": true,
+    "events": [
+      {
+        "kind": "read",
+        "pc": 25801,
+        "code_bank": 5,
+        "count": 1,
+        "values": {
+          "255": 1
+        },
+        "addresses": {
+          "40988": 1
+        },
+        "record_contexts": [
+          [
+            42880,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      },
+      {
+        "kind": "read",
+        "pc": 59851,
+        "code_bank": 0,
+        "count": 143,
+        "values": {
+          "54": 13,
+          "254": 13,
+          "255": 117
+        },
+        "addresses": {
+          "40988": 13,
+          "40989": 13,
+          "40990": 13,
+          "40991": 13,
+          "40992": 13,
+          "40993": 13,
+          "40994": 13,
+          "40995": 13,
+          "40996": 13,
+          "40997": 13,
+          "40998": 13
+        },
+        "record_contexts": [
+          [
+            41280,
+            1,
+            1,
+            54
+          ],
+          [
+            41280,
+            1,
+            1,
+            255
+          ]
+        ]
+      },
+      {
+        "kind": "read",
+        "pc": 59886,
+        "code_bank": 0,
+        "count": 13,
+        "values": {
+          "54": 13
+        },
+        "addresses": {
+          "40988": 13
+        },
+        "record_contexts": [
+          [
+            41280,
+            1,
+            1,
+            54
+          ],
+          [
+            41280,
+            1,
+            1,
+            255
+          ]
+        ]
+      },
+      {
+        "kind": "read",
+        "pc": 59936,
+        "code_bank": 0,
+        "count": 13,
+        "values": {
+          "54": 13
+        },
+        "addresses": {
+          "40988": 13
+        },
+        "record_contexts": [
+          [
+            41280,
+            1,
+            1,
+            54
+          ],
+          [
+            41280,
+            1,
+            1,
+            255
+          ]
+        ]
+      },
+      {
+        "kind": "write",
+        "pc": 25807,
+        "code_bank": 5,
+        "count": 1,
+        "values": {
+          "54": 1
+        },
+        "addresses": {
+          "40988": 1
+        },
+        "record_contexts": [
+          [
+            42880,
+            -1,
+            -1,
+            -1
+          ]
+        ]
+      }
+    ]
+  },
+  "state02_entry_contexts": [
+    {
+      "IX": 41408,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 25
+    }
+  ],
+  "state02_gate_contexts": [
+    {
+      "IX": 41408,
+      "ClassCode": 2,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 90,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 3,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 8,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 10,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 14,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 18,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 22,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 31,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 33,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 45,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 46,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 47,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 48,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 54,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 55,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 85,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 86,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 87,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 90,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 92,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 93,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 95,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 101,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 111,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 115,
+      "Carry": true,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "A": 124,
+      "Carry": false,
+      "preceding_instruction_F140_CP": true,
+      "compare_operand": 120,
+      "count": 1
+    }
+  ],
+  "candidate_query_contexts": [
+    {
+      "IX": 41280,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 54,
+      "count": 12
+    },
+    {
+      "IX": 41280,
+      "ClassCode": 1,
+      "StateCode": 1,
+      "LinkedIndex": 255,
+      "count": 1
+    },
+    {
+      "IX": 41472,
+      "ClassCode": 3,
+      "StateCode": 2,
+      "LinkedIndex": 255,
+      "count": 3
+    }
+  ],
+  "checkpoint_controller_state_restored": true,
+  "same_checkpoint_port_model_and_state_restored": false,
+  "new_disk_reads": 0,
+  "game_fields_prepared_after_checkpoint": false,
+  "observation_scope": "opcode_body_memory_accesses",
+  "hardware_interrupt_entry_writes_not_claimed": true,
+  "all_game_paths_and_field_roles_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

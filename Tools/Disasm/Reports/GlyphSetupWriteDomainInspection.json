@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "method": "original_nonpixel_bodies_and_CPU_setup_bridge_to_pixel_domain",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_nonpixel_instructions_checked": 120,
+  "direct_nonpixel_stores": [
+    {
+      "pc": 44727,
+      "target": 25376,
+      "size": 1,
+      "operation": "LD (#6320),A"
+    },
+    {
+      "pc": 44804,
+      "target": 44810,
+      "size": 2,
+      "operation": "LD (#AF0A),BC"
+    }
+  ],
+  "nonpixel_written_addresses": [
+    25376,
+    44810,
+    44811
+  ],
+  "own_push_words": 7,
+  "own_stack_bytes_below_entry_SP": 14,
+  "setup_cases": 47360,
+  "setup_entry": 44757,
+  "setup_stop_before_dispatch": 44809,
+  "screen_address_and_route_formula_verified": true,
+  "setup_writes_only_dispatch_operand": true,
+  "reused_pixel_proof_sha256": "e3b5748d04a68cb9c5aee8ab0e7b363f88823f8138c64a083c265c98b597e7fa",
+  "pixel_write_domain_inclusive": [
+    16384,
+    22527
+  ],
+  "initial_flag_values_exhausted": false,
+  "initial_flags_cannot_affect_setup_address_or_route": true,
+  "full_DrawGlyph_CPU_execution": false,
+  "prefix_CPU_executed": true,
+  "kernel_CPU_executed": false,
+  "CPU_executed": true,
+  "assumptions": [
+    "Подготовка получает физические X=0..255 и Y=0..184 после проверок DrawGlyph",
+    "Префикс исходный, таблицы ULA и маршруты исходные и сохранны",
+    "Код, стек и DispatchTarget не меняются IRQ, NMI, повторным входом или внешними писателями",
+    "FGlyphFrame и обычный адрес возврата доступны и не перекрывают код, таблицы или защищённые данные"
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

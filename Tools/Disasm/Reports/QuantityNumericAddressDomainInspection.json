@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "profiles": [
+    {
+      "base": 39054,
+      "numeric_values": 65536,
+      "distinct_CPU_addresses": 65536,
+      "zero_number_target": 39053,
+      "inverse_formula": "number = (target - base + 1) AND FFFF"
+    },
+    {
+      "base": 39158,
+      "numeric_values": 65536,
+      "distinct_CPU_addresses": 65536,
+      "zero_number_target": 39157,
+      "inverse_formula": "number = (target - base + 1) AND FFFF"
+    }
+  ],
+  "verified_original_instructions": 10,
+  "reused_parser_report": "Tools/Disasm/Reports/FieldSuffixVerification.json",
+  "reused_parser_report_sha256": "38418f176bf81a582f80781dd57114cad8ff3e58e3aed3795d87d86b6a4fa613",
+  "all_numeric_values_can_be_written_as_five_ASCII_digits": true,
+  "physical_owner_depends_on_paging_and_resident_load_context": true,
+  "unrestricted_native_script_inputs_or_reachability_proved": false,
+  "original_target_byte_preservation_before_read_proved": false,
+  "CPU_executed_by_this_inspection": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -16,6 +16,54 @@
 
 Модель останавливается до DispatchToken либо до указанного продолжения. Поиск суффикса, последующие обработчики, прерывания, сборка и нативный запуск этим исследованием не проверены.
 
+## Продолжения установленных вызывающих процедур
+
+Статический просмотр 1325 зарегистрированных инструкций LANG
+нашёл 14 прямых передач управления в ParseFieldSuffix. Все они
+являются JP, непосредственно перед каждым стоит LD HL с адресом
+следующей за JP инструкции. Значения проверены по физическим байтам
+TRD, текущим символизованным исходникам и именам в контексте Text.
+
+| Хвостовой JP | Продолжение без точки | Именованный вход |
+| --- | --- | --- |
+| #C1D5 | #C1D8 | [ReadEquipmentQuantity.ReadDirect](../Source/Text/ReadEquipmentQuantity.asm) |
+| #C1F9 | #C1FC | [ReadSecondQuantity.ReadDirect](../Source/Text/ReadSecondQuantity.asm) |
+| #C217 | #C21A | [ReadSelectedPrimaryFields.NoSuffix](../Source/Text/ReadSelectedPrimaryFields.asm) |
+| #C237 | #C23A | [ReadSelectedSecondaryFields.NoSuffix](../Source/Text/ReadSelectedSecondaryFields.asm) |
+| #C27A | #C27D | [ReadMarketField.ReadStock](../Source/Text/ReadMarketField.asm) |
+| #C29C | #C29F | [CheckEquipmentThreshold.ReadDirect](../Source/Text/CheckEquipmentThreshold.asm) |
+| #C2C8 | #C2CB | [CheckSecondEntryThreshold.ReadDirect](../Source/Text/CheckSecondEntryThreshold.asm) |
+| #C2E3 | #C2E6 | [ReadBank4PrimaryFields.NoSuffix](../Source/Text/ReadBank4PrimaryFields.asm) |
+| #C2FD | #C300 | [ReadBank4SecondaryFields.NoSuffix](../Source/Text/ReadBank4SecondaryFields.asm) |
+| #C317 | #C31A | [ReadCargoField.ReadFirstByte](../Source/Text/ReadCargoField.asm) |
+| #C38F | #C392 | [ReadCurrentKeyParams.NoSuffix](../Source/Text/ReadCurrentKeyParams.asm) |
+| #C3A5 | #C3A8 | [ReadOtherKeyParams.NoSuffix](../Source/Text/ReadOtherKeyParams.asm) |
+| #C3BB | #C3BE | [ReadCurrentKeyCodes.NoSuffix](../Source/Text/ReadCurrentKeyCodes.asm) |
+| #C3D1 | #C3D4 | [ReadOtherKeyCodes.NoSuffix](../Source/Text/ReadOtherKeyCodes.asm) |
+
+Режим `inspect_default_continuations()` существующей
+[проверки](../Tools/Disasm/Research/CheckFieldSuffix.py) начинает
+исполнение с реальной LD HL каждого входа, выполняет его JP и
+исходный парсер с ReadDecimal5. Для каждой из 14 пар проверены
+три подготовленные строки, всего 42 случая. Строка `;` передаёт
+в локальное продолжение индекс по умолчанию C=2, строка `2;`
+передаёт туда вычисленный индекс 1. Строка `2.c` останавливается
+перед DispatchToken с индексом 1 на вершине стека.
+
+Во всех случаях DefaultTarget содержит именно продолжение из
+таблицы, даже когда выбирается ветвь DispatchToken. Первоначальное
+слово возврата #BEEF не меняется. Без точки SP остаётся #7FFE,
+с точкой становится #7FFC. Все записи ограничены операндом
+#C804..#C805 и временными кадрами ниже исходного SP.
+[Отчёт связанных фрагментов](../Tools/Disasm/Reports/FieldSuffixContinuationsVerification.json).
+
+Контекст BC, DE, IX и стек заданы стендом, префиксы вызывающих
+процедур до загрузки HL не исполняются. Проверка останавливается
+до тела продолжения либо DispatchToken, поэтому не заменяет
+разбор получателя. Просмотр прямых входов текущего LANG не
+исчерпывает косвенные и генерируемые входы или другие состояния
+памяти. IRQ, сборка и нативный запуск этой серией не проверены.
+
 ## Собственные записи и временный стек
 
 Все пути пишут входной HL в два байта FieldSuffixState.DefaultTarget. Путь без цифр и без точки не пишет CPU-стек. При явном числе PUSH BC, PUSH DE и CALL ReadDecimal5 используют шесть байтов ниже входного SP. При двух и более цифрах сам считыватель использует ещё два байта, максимум восемь ниже входного SP. POP восстанавливает регистры и SP, но не очищает оставшиеся значения RAM.

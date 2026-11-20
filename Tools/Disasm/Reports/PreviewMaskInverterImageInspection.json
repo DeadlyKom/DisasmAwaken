@@ -1,0 +1,358 @@
+{
+  "passed": true,
+  "method": "complete_byte_pair_transform_image_enumeration",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "inverter_source_sha256": "02f38916e786e275a92867f8e0666fb448a4935777d689d1d18435c07cfc1333",
+  "inverter_source": {
+    "member": "awk4.trd",
+    "slot": 45,
+    "lines": [
+      "ORG #8000",
+      "LD HL,#9000",
+      "LD B,#80",
+      "M1",
+      "LD A,(HL):CPL:LD C,A:INC L",
+      "LD A,(HL):CPL:AND C:LD (HL),A",
+      "DEC L:INC H",
+      "LD A,(HL):CPL:LD C,A:INC L",
+      "LD A,(HL):CPL:AND C:LD (HL),A",
+      "INC L:DEC H",
+      "DJNZ M1",
+      "RET",
+      "ORG #9000",
+      "INCB \"D9000+\""
+    ]
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "current_masks_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
+  "source_path": "Source/D3D/Data/PreviewEdgeMasks.asm",
+  "source_sha256": "c87471fac16c3dc3a973977cedf6e90f72f1763c621b8eb9631afed3bb1b016c",
+  "input_pairs_enumerated": 65536,
+  "output_pairs_classified": 65536,
+  "transform": "(K, O) -> (K, (O XOR FF) AND (K XOR FF))",
+  "output_criterion": "K AND OrNew == 0",
+  "preimage_count": "0 if K AND OrNew != 0 else 2**popcount(K)",
+  "physical_current_pairs_checked": 256,
+  "regular_pairs_compatible": 160,
+  "additional_pairs_compatible": 65,
+  "additional_pairs_incompatible": 31,
+  "incompatible_pairs": [
+    {
+      "offset": 10,
+      "address": 49162,
+      "and_field": "PreviewEdgeMasks.Even0.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even0.LeftOr5",
+      "And": 144,
+      "Or": 115,
+      "overlap_mask": 16,
+      "fill_mode": 5
+    },
+    {
+      "offset": 26,
+      "address": 49178,
+      "and_field": "PreviewEdgeMasks.Even0.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even0.RightOr5",
+      "And": 20,
+      "Or": 119,
+      "overlap_mask": 20,
+      "fill_mode": 5
+    },
+    {
+      "offset": 30,
+      "address": 49182,
+      "and_field": "PreviewEdgeMasks.Even0.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even0.RightOr7",
+      "And": 176,
+      "Or": 100,
+      "overlap_mask": 32,
+      "fill_mode": 7
+    },
+    {
+      "offset": 42,
+      "address": 49194,
+      "and_field": "PreviewEdgeMasks.Even1.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even1.LeftOr5",
+      "And": 152,
+      "Or": 122,
+      "overlap_mask": 24,
+      "fill_mode": 5
+    },
+    {
+      "offset": 46,
+      "address": 49198,
+      "and_field": "PreviewEdgeMasks.Even1.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even1.LeftOr7",
+      "And": 180,
+      "Or": 100,
+      "overlap_mask": 36,
+      "fill_mode": 7
+    },
+    {
+      "offset": 58,
+      "address": 49210,
+      "and_field": "PreviewEdgeMasks.Even1.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even1.RightOr5",
+      "And": 234,
+      "Or": 115,
+      "overlap_mask": 98,
+      "fill_mode": 5
+    },
+    {
+      "offset": 62,
+      "address": 49214,
+      "and_field": "PreviewEdgeMasks.Even1.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even1.RightOr7",
+      "And": 168,
+      "Or": 156,
+      "overlap_mask": 136,
+      "fill_mode": 7
+    },
+    {
+      "offset": 74,
+      "address": 49226,
+      "and_field": "PreviewEdgeMasks.Even2.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even2.LeftOr5",
+      "And": 172,
+      "Or": 117,
+      "overlap_mask": 36,
+      "fill_mode": 5
+    },
+    {
+      "offset": 78,
+      "address": 49230,
+      "and_field": "PreviewEdgeMasks.Even2.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even2.LeftOr7",
+      "And": 172,
+      "Or": 156,
+      "overlap_mask": 140,
+      "fill_mode": 7
+    },
+    {
+      "offset": 90,
+      "address": 49242,
+      "and_field": "PreviewEdgeMasks.Even2.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even2.RightOr5",
+      "And": 110,
+      "Or": 119,
+      "overlap_mask": 102,
+      "fill_mode": 5
+    },
+    {
+      "offset": 94,
+      "address": 49246,
+      "and_field": "PreviewEdgeMasks.Even2.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even2.RightOr7",
+      "And": 180,
+      "Or": 156,
+      "overlap_mask": 148,
+      "fill_mode": 7
+    },
+    {
+      "offset": 106,
+      "address": 49258,
+      "and_field": "PreviewEdgeMasks.Even3.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even3.LeftOr5",
+      "And": 214,
+      "Or": 120,
+      "overlap_mask": 80,
+      "fill_mode": 5
+    },
+    {
+      "offset": 110,
+      "address": 49262,
+      "and_field": "PreviewEdgeMasks.Even3.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even3.LeftOr7",
+      "And": 168,
+      "Or": 156,
+      "overlap_mask": 136,
+      "fill_mode": 7
+    },
+    {
+      "offset": 122,
+      "address": 49274,
+      "and_field": "PreviewEdgeMasks.Even3.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even3.RightOr5",
+      "And": 228,
+      "Or": 121,
+      "overlap_mask": 96,
+      "fill_mode": 5
+    },
+    {
+      "offset": 126,
+      "address": 49278,
+      "and_field": "PreviewEdgeMasks.Even3.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even3.RightOr7",
+      "And": 172,
+      "Or": 156,
+      "overlap_mask": 140,
+      "fill_mode": 7
+    },
+    {
+      "offset": 138,
+      "address": 49290,
+      "and_field": "PreviewEdgeMasks.Even4.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even4.LeftOr5",
+      "And": 166,
+      "Or": 123,
+      "overlap_mask": 34,
+      "fill_mode": 5
+    },
+    {
+      "offset": 142,
+      "address": 49294,
+      "and_field": "PreviewEdgeMasks.Even4.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even4.LeftOr7",
+      "And": 180,
+      "Or": 156,
+      "overlap_mask": 148,
+      "fill_mode": 7
+    },
+    {
+      "offset": 154,
+      "address": 49306,
+      "and_field": "PreviewEdgeMasks.Even4.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even4.RightOr5",
+      "And": 35,
+      "Or": 122,
+      "overlap_mask": 34,
+      "fill_mode": 5
+    },
+    {
+      "offset": 158,
+      "address": 49310,
+      "and_field": "PreviewEdgeMasks.Even4.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even4.RightOr7",
+      "And": 188,
+      "Or": 196,
+      "overlap_mask": 132,
+      "fill_mode": 7
+    },
+    {
+      "offset": 170,
+      "address": 49322,
+      "and_field": "PreviewEdgeMasks.Even5.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even5.LeftOr5",
+      "And": 139,
+      "Or": 114,
+      "overlap_mask": 2,
+      "fill_mode": 5
+    },
+    {
+      "offset": 174,
+      "address": 49326,
+      "and_field": "PreviewEdgeMasks.Even5.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even5.LeftOr7",
+      "And": 184,
+      "Or": 60,
+      "overlap_mask": 56,
+      "fill_mode": 7
+    },
+    {
+      "offset": 186,
+      "address": 49338,
+      "and_field": "PreviewEdgeMasks.Even5.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even5.RightOr5",
+      "And": 24,
+      "Or": 127,
+      "overlap_mask": 24,
+      "fill_mode": 5
+    },
+    {
+      "offset": 190,
+      "address": 49342,
+      "and_field": "PreviewEdgeMasks.Even5.RightAnd7",
+      "or_field": "PreviewEdgeMasks.Even5.RightOr7",
+      "And": 188,
+      "Or": 196,
+      "overlap_mask": 132,
+      "fill_mode": 7
+    },
+    {
+      "offset": 202,
+      "address": 49354,
+      "and_field": "PreviewEdgeMasks.Even6.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Even6.LeftOr5",
+      "And": 17,
+      "Or": 122,
+      "overlap_mask": 16,
+      "fill_mode": 5
+    },
+    {
+      "offset": 206,
+      "address": 49358,
+      "and_field": "PreviewEdgeMasks.Even6.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Even6.LeftOr7",
+      "And": 184,
+      "Or": 196,
+      "overlap_mask": 128,
+      "fill_mode": 7
+    },
+    {
+      "offset": 218,
+      "address": 49370,
+      "and_field": "PreviewEdgeMasks.Even6.RightAnd5",
+      "or_field": "PreviewEdgeMasks.Even6.RightOr5",
+      "And": 255,
+      "Or": 255,
+      "overlap_mask": 255,
+      "fill_mode": 5
+    },
+    {
+      "offset": 362,
+      "address": 49514,
+      "and_field": "PreviewEdgeMasks.Odd3.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Odd3.LeftOr5",
+      "And": 240,
+      "Or": 216,
+      "overlap_mask": 208,
+      "fill_mode": 5
+    },
+    {
+      "offset": 364,
+      "address": 49516,
+      "and_field": "PreviewEdgeMasks.Odd3.LeftAnd6",
+      "or_field": "PreviewEdgeMasks.Odd3.LeftOr6",
+      "And": 232,
+      "Or": 240,
+      "overlap_mask": 224,
+      "fill_mode": 6
+    },
+    {
+      "offset": 366,
+      "address": 49518,
+      "and_field": "PreviewEdgeMasks.Odd3.LeftAnd7",
+      "or_field": "PreviewEdgeMasks.Odd3.LeftOr7",
+      "And": 242,
+      "Or": 242,
+      "overlap_mask": 242,
+      "fill_mode": 7
+    },
+    {
+      "offset": 426,
+      "address": 49578,
+      "and_field": "PreviewEdgeMasks.Odd5.LeftAnd5",
+      "or_field": "PreviewEdgeMasks.Odd5.LeftOr5",
+      "And": 255,
+      "Or": 100,
+      "overlap_mask": 100,
+      "fill_mode": 5
+    },
+    {
+      "offset": 460,
+      "address": 49612,
+      "and_field": "PreviewEdgeMasks.Odd6.LeftAnd6",
+      "or_field": "PreviewEdgeMasks.Odd6.LeftOr6",
+      "And": 252,
+      "Or": 234,
+      "overlap_mask": 232,
+      "fill_mode": 6
+    }
+  ],
+  "current_full_block_cannot_be_unmodified_complete_utility_output": true,
+  "arbitrary_later_writes_excluded": false,
+  "true_original_generator_identified": false,
+  "intended_game_use_of_additional_fields_proved": false,
+  "compiled_utility_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

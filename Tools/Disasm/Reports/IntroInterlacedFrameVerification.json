@@ -32,9 +32,29 @@
     69880
   ],
   "frame_period": 69888,
-  "all_registers_except_R": true,
+  "all_registers_except_time_checked": true,
   "all_physical_ram_bytes_proved": true,
   "write_multiplicity_proved": true,
+  "all_initial_R_values": true,
+  "own_instruction_path_and_R_steps_checked": true,
+  "own_M1_by_initial_phase": {
+    "00": 13,
+    "80": 15
+  },
+  "uninterrupted_suffix_from_6805_R_checked": true,
+  "suffix_M1_by_initial_phase": {
+    "00": 8143,
+    "80": 8144
+  },
+  "suffix_commands_by_initial_phase": {
+    "00": 5632,
+    "80": 5633
+  },
+  "whole_call_R_including_IRQ_and_HALT_proved": true,
+  "every_instruction_and_IRQ_acknowledge_R_step_checked": true,
+  "exact_ROM_address_path_checked": true,
+  "total_M1_formula": "8153 + 2 * initial_phase_is_80 + HALT_fetches + 120 * accepted_IRQs + 2 * low_word_FRAMES_overflows",
+  "HALT_fetch_count_for_arbitrary_input_time_proved": false,
   "independent_numeric_oracle": true,
   "rom_name": "48.rom",
   "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",

@@ -69,7 +69,7 @@
   "popup_sequence": {
     "steps": [
       {
-        "entry": "DrawItem01",
+        "entry": "DrawStationCounter",
         "entries": 39,
         "added": [],
         "removed": [],

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_map_sha256": "cb0af48287831ffdd4b2e7b5d0c43633fafc831b7c64c47a4be04d612f2e5fc7",
+  "previous_source_map_sha256": "bcd710dc4cfe475648917d5a21eb1e299c2457c979fea86eed91b731db7b99f2",
+  "full_static_range_recalculation": true,
+  "range_content_changed": false,
+  "ranges": 63,
+  "bytes": 4749,
+  "document_changes_limited_to_single_fingerprint_line": true,
+  "previous_document_sha256": "b5f7c93f120543ee000dac95e7f95020484d668f206cc6c55c65c172ce67546e",
+  "document_sha256": "ffdbebdca57efd2c07a03ebc9071b0dc3a983f0ec1e921245a99609a6b89db2e",
+  "reverting_fingerprint_line_reproduces_previous_document_byte_for_byte": true,
+  "preserved_historical_fingerprint_occurrences": 1,
+  "generated_prefix_check_supports_current_manual_insertions": false,
+  "CPU_models_rerun": false,
+  "assembly_executed": false
+}

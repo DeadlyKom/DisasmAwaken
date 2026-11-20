@@ -11,7 +11,7 @@
     "symbols": 5027
   },
   "structured_unit_word_occurrences": [],
-  "whole_word_units_pattern": "\\b(?:КИЛОМЕТР\\w*|КМ|KM|МЕТРОВ|МЕТРАХ|МЕТРЫ|СЕКУНД\\w*|ЕДИНИЦ\\w*)\\b",
+  "whole_word_units_pattern": "\\b(?:КИЛОМЕТР\\w*|КМ|KM|МЕТР\\w*|СЕКУНД\\w*|ЕДИНИЦ\\w*|MET(?:ER|RE)\\w*|KILOMET\\w*|MILES?|MPH|UNIT\\w*|МИЛ[ЯЬИ]\\w*)\\b|\\b(?:КМ|KM|М|M)\\s*/\\s*(?:С|Ч|S|H)\\b",
   "unit_word_occurrences": [
     {
       "member": "awk1.trd",

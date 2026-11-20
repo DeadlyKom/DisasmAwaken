@@ -6,6 +6,8 @@
   "instructions": 1325,
   "structured_bytes": 653,
   "verified_disk_layout_bytes": 655360,
+  "instruction_mnemonics_compared_before_whitespace_removal": true,
+  "legacy_compact_instruction_output_preserved": true,
   "engine_physical_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
   "assembly_executed": false
 }

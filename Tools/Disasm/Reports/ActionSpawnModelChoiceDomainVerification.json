@@ -1,0 +1,1405 @@
+{
+  "passed": true,
+  "method": "original_model_selector_after_proved_class_prefix",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "source_script_sha256": "e92868fbb650d141e491b174b8d939551f6974e006bf4235a82fb3188d09fe5d",
+  "class_domain_report_sha256": "e6f987017871e687325238f1f573462d0b2642223a16bbfc050598ffd8c9e8e0",
+  "original_instruction_positions_checked": 22,
+  "model_table_bytes_checked": 130,
+  "M1_through_R_sample": 13,
+  "total_M1": 27,
+  "total_cases": 2304,
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "initial_R_values": 256,
+  "physical_blocks": [
+    31448,
+    31464,
+    31480,
+    31496,
+    31512,
+    31528,
+    31544
+  ],
+  "class_to_block": [
+    31448,
+    31464,
+    31480,
+    31496,
+    31512,
+    31448,
+    31528,
+    31528,
+    31544
+  ],
+  "logical_class_variant_choices": [
+    {
+      "ClassCode": 0,
+      "variant": 0,
+      "pair_address": 31448,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 1,
+      "pair_address": 31450,
+      "ModelOffset": 68,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 2,
+      "pair_address": 31452,
+      "ModelOffset": 72,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 3,
+      "pair_address": 31454,
+      "ModelOffset": 76,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 4,
+      "pair_address": 31456,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 5,
+      "pair_address": 31458,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 6,
+      "pair_address": 31460,
+      "ModelOffset": 44,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 0,
+      "variant": 7,
+      "pair_address": 31462,
+      "ModelOffset": 48,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 0,
+      "pair_address": 31464,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 1,
+      "pair_address": 31466,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 2,
+      "pair_address": 31468,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 3,
+      "pair_address": 31470,
+      "ModelOffset": 44,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 4,
+      "pair_address": 31472,
+      "ModelOffset": 48,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 5,
+      "pair_address": 31474,
+      "ModelOffset": 52,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 6,
+      "pair_address": 31476,
+      "ModelOffset": 56,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 1,
+      "variant": 7,
+      "pair_address": 31478,
+      "ModelOffset": 60,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 0,
+      "pair_address": 31480,
+      "ModelOffset": 28,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 1,
+      "pair_address": 31482,
+      "ModelOffset": 28,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 2,
+      "pair_address": 31484,
+      "ModelOffset": 32,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 3,
+      "pair_address": 31486,
+      "ModelOffset": 32,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 4,
+      "pair_address": 31488,
+      "ModelOffset": 36,
+      "Phase2OrTarget": 130,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 5,
+      "pair_address": 31490,
+      "ModelOffset": 36,
+      "Phase2OrTarget": 133,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 6,
+      "pair_address": 31492,
+      "ModelOffset": 40,
+      "Phase2OrTarget": 133,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 2,
+      "variant": 7,
+      "pair_address": 31494,
+      "ModelOffset": 40,
+      "Phase2OrTarget": 135,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 0,
+      "pair_address": 31496,
+      "ModelOffset": 0,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 1,
+      "pair_address": 31498,
+      "ModelOffset": 4,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 2,
+      "pair_address": 31500,
+      "ModelOffset": 8,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 3,
+      "pair_address": 31502,
+      "ModelOffset": 12,
+      "Phase2OrTarget": 90,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 4,
+      "pair_address": 31504,
+      "ModelOffset": 0,
+      "Phase2OrTarget": 90,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 5,
+      "pair_address": 31506,
+      "ModelOffset": 4,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 6,
+      "pair_address": 31508,
+      "ModelOffset": 8,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 3,
+      "variant": 7,
+      "pair_address": 31510,
+      "ModelOffset": 12,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 0,
+      "pair_address": 31512,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 1,
+      "pair_address": 31514,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 2,
+      "pair_address": 31516,
+      "ModelOffset": 76,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 3,
+      "pair_address": 31518,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 4,
+      "pair_address": 31520,
+      "ModelOffset": 68,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 5,
+      "pair_address": 31522,
+      "ModelOffset": 72,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 6,
+      "pair_address": 31524,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 4,
+      "variant": 7,
+      "pair_address": 31526,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 0,
+      "pair_address": 31448,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 1,
+      "pair_address": 31450,
+      "ModelOffset": 68,
+      "Phase2OrTarget": 120,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 2,
+      "pair_address": 31452,
+      "ModelOffset": 72,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 3,
+      "pair_address": 31454,
+      "ModelOffset": 76,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 4,
+      "pair_address": 31456,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 5,
+      "pair_address": 31458,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 6,
+      "pair_address": 31460,
+      "ModelOffset": 44,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 5,
+      "variant": 7,
+      "pair_address": 31462,
+      "ModelOffset": 48,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 0,
+      "pair_address": 31528,
+      "ModelOffset": 88,
+      "Phase2OrTarget": 140,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 1,
+      "pair_address": 31530,
+      "ModelOffset": 92,
+      "Phase2OrTarget": 130,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 2,
+      "pair_address": 31532,
+      "ModelOffset": 96,
+      "Phase2OrTarget": 50,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 3,
+      "pair_address": 31534,
+      "ModelOffset": 100,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 4,
+      "pair_address": 31536,
+      "ModelOffset": 104,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 5,
+      "pair_address": 31538,
+      "ModelOffset": 108,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 6,
+      "pair_address": 31540,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 130,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 6,
+      "variant": 7,
+      "pair_address": 31542,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 150,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 0,
+      "pair_address": 31528,
+      "ModelOffset": 88,
+      "Phase2OrTarget": 140,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 1,
+      "pair_address": 31530,
+      "ModelOffset": 92,
+      "Phase2OrTarget": 130,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 2,
+      "pair_address": 31532,
+      "ModelOffset": 96,
+      "Phase2OrTarget": 50,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 3,
+      "pair_address": 31534,
+      "ModelOffset": 100,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 4,
+      "pair_address": 31536,
+      "ModelOffset": 104,
+      "Phase2OrTarget": 100,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 5,
+      "pair_address": 31538,
+      "ModelOffset": 108,
+      "Phase2OrTarget": 110,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 6,
+      "pair_address": 31540,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 130,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 7,
+      "variant": 7,
+      "pair_address": 31542,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 150,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 0,
+      "pair_address": 31544,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 1,
+      "pair_address": 31546,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 80,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 2,
+      "pair_address": 31548,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 3,
+      "pair_address": 31550,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 50,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 4,
+      "pair_address": 31552,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 40,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 5,
+      "pair_address": 31554,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 60,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 6,
+      "pair_address": 31556,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 90,
+      "occurrences": 32
+    },
+    {
+      "ClassCode": 8,
+      "variant": 7,
+      "pair_address": 31558,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 70,
+      "occurrences": 32
+    }
+  ],
+  "physical_pairs": [
+    {
+      "pair_address": 31448,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 0
+        },
+        {
+          "ClassCode": 5,
+          "variant": 0
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31450,
+      "ModelOffset": 68,
+      "Phase2OrTarget": 120,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 1
+        },
+        {
+          "ClassCode": 5,
+          "variant": 1
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31452,
+      "ModelOffset": 72,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 2
+        },
+        {
+          "ClassCode": 5,
+          "variant": 2
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31454,
+      "ModelOffset": 76,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 3
+        },
+        {
+          "ClassCode": 5,
+          "variant": 3
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31456,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 4
+        },
+        {
+          "ClassCode": 5,
+          "variant": 4
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31458,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 5
+        },
+        {
+          "ClassCode": 5,
+          "variant": 5
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31460,
+      "ModelOffset": 44,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 6
+        },
+        {
+          "ClassCode": 5,
+          "variant": 6
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31462,
+      "ModelOffset": 48,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 0,
+          "variant": 7
+        },
+        {
+          "ClassCode": 5,
+          "variant": 7
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31464,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 0
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31466,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 1
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31468,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 2
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31470,
+      "ModelOffset": 44,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 3
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31472,
+      "ModelOffset": 48,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 4
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31474,
+      "ModelOffset": 52,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 5
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31476,
+      "ModelOffset": 56,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 6
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31478,
+      "ModelOffset": 60,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 1,
+          "variant": 7
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31480,
+      "ModelOffset": 28,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 0
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31482,
+      "ModelOffset": 28,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 1
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31484,
+      "ModelOffset": 32,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 2
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31486,
+      "ModelOffset": 32,
+      "Phase2OrTarget": 120,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 3
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31488,
+      "ModelOffset": 36,
+      "Phase2OrTarget": 130,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 4
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31490,
+      "ModelOffset": 36,
+      "Phase2OrTarget": 133,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 5
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31492,
+      "ModelOffset": 40,
+      "Phase2OrTarget": 133,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 6
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31494,
+      "ModelOffset": 40,
+      "Phase2OrTarget": 135,
+      "class_variants": [
+        {
+          "ClassCode": 2,
+          "variant": 7
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31496,
+      "ModelOffset": 0,
+      "Phase2OrTarget": 120,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 0
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31498,
+      "ModelOffset": 4,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 1
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31500,
+      "ModelOffset": 8,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 2
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31502,
+      "ModelOffset": 12,
+      "Phase2OrTarget": 90,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 3
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31504,
+      "ModelOffset": 0,
+      "Phase2OrTarget": 90,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 4
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31506,
+      "ModelOffset": 4,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 5
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31508,
+      "ModelOffset": 8,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 6
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31510,
+      "ModelOffset": 12,
+      "Phase2OrTarget": 120,
+      "class_variants": [
+        {
+          "ClassCode": 3,
+          "variant": 7
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31512,
+      "ModelOffset": 64,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 0
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31514,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 1
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31516,
+      "ModelOffset": 76,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 2
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31518,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 3
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31520,
+      "ModelOffset": 68,
+      "Phase2OrTarget": 120,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 4
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31522,
+      "ModelOffset": 72,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 5
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31524,
+      "ModelOffset": 84,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 6
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31526,
+      "ModelOffset": 80,
+      "Phase2OrTarget": 95,
+      "class_variants": [
+        {
+          "ClassCode": 4,
+          "variant": 7
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31528,
+      "ModelOffset": 88,
+      "Phase2OrTarget": 140,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 0
+        },
+        {
+          "ClassCode": 7,
+          "variant": 0
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31530,
+      "ModelOffset": 92,
+      "Phase2OrTarget": 130,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 1
+        },
+        {
+          "ClassCode": 7,
+          "variant": 1
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31532,
+      "ModelOffset": 96,
+      "Phase2OrTarget": 50,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 2
+        },
+        {
+          "ClassCode": 7,
+          "variant": 2
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31534,
+      "ModelOffset": 100,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 3
+        },
+        {
+          "ClassCode": 7,
+          "variant": 3
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31536,
+      "ModelOffset": 104,
+      "Phase2OrTarget": 100,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 4
+        },
+        {
+          "ClassCode": 7,
+          "variant": 4
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31538,
+      "ModelOffset": 108,
+      "Phase2OrTarget": 110,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 5
+        },
+        {
+          "ClassCode": 7,
+          "variant": 5
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31540,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 130,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 6
+        },
+        {
+          "ClassCode": 7,
+          "variant": 6
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31542,
+      "ModelOffset": 112,
+      "Phase2OrTarget": 150,
+      "class_variants": [
+        {
+          "ClassCode": 6,
+          "variant": 7
+        },
+        {
+          "ClassCode": 7,
+          "variant": 7
+        }
+      ],
+      "occurrences": 64
+    },
+    {
+      "pair_address": 31544,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 0
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31546,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 80,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 1
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31548,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 2
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31550,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 50,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 3
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31552,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 40,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 4
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31554,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 60,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 5
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31556,
+      "ModelOffset": 172,
+      "Phase2OrTarget": 90,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 6
+        }
+      ],
+      "occurrences": 32
+    },
+    {
+      "pair_address": 31558,
+      "ModelOffset": 176,
+      "Phase2OrTarget": 70,
+      "class_variants": [
+        {
+          "ClassCode": 8,
+          "variant": 7
+        }
+      ],
+      "occurrences": 32
+    }
+  ],
+  "ModelOffset_values": [
+    0,
+    4,
+    8,
+    12,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    172,
+    176
+  ],
+  "all_ModelOffset_values_divisible_by_four": true,
+  "exact_three_record_write_sequence": true,
+  "complete_model_selector_executed": true,
+  "actual_pointer_table_pair_and_variant_addresses_checked": true,
+  "actual_R_sample_checked": true,
+  "stopped_at_PC": 31742,
+  "complete_spawn_or_external_return_executed": false,
+  "all_input_classes_conditioned_on_intact_prefix": true,
+  "original_pointer_and_pair_data_required": true,
+  "later_ModelOffset_writers_not_exhausted": true,
+  "global_ModelOffset_evenness_proved": false,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

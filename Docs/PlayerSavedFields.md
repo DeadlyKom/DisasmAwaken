@@ -16,8 +16,8 @@ FPlayerSaveHeader имеет девять байтов. ShipIndex и SkimmerInde
 UsedTonnage и Capacity по байту. Исходные значения равны #06, #FF, #00,
 5, 2000, 13 и 50. Это сохранённые значения, их сброс не добавлялся.
 Ранг читает [PrintPlayerRank](../Source/Station/PrintPlayerRank.asm),
-деньги и тоннаж печатает [DrawItem00](../Source/Station/DrawItem00.asm).
-Денежное слово обновляют [награда миссии](../Source/Station/DrawItem32.asm)
+деньги и тоннаж печатает [DrawPlayerStatus](../Source/Station/DrawPlayerStatus.asm).
+Денежное слово обновляют [награда миссии](../Source/Station/DrawMissionConditions.asm)
 и [штраф за расторжение](../Source/Station/CancelMission.asm). Награда
 заменяет сумму на 65000 только при переносе из 16-разрядного сложения,
 штраф вычитает 1000 с насыщением до нуля. В LANG это же слово читает

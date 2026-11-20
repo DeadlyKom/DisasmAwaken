@@ -1,0 +1,6277 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "slot": 0,
+      "record": 41216,
+      "captured_pointer": 41216,
+      "visited_records": [
+        41216
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799305,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 18558,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41216,
+      "captured_slot": 0,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "dd8cc27b43a16e8a41d6c2a3061f5477e858827acde7bce58d29cd092efec2e3"
+    },
+    {
+      "slot": 1,
+      "record": 41280,
+      "captured_pointer": 41280,
+      "visited_records": [
+        41216,
+        41280
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799360,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17999,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41280,
+      "captured_slot": 1,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "dd8cc27b43a16e8a41d6c2a3061f5477e858827acde7bce58d29cd092efec2e3"
+    },
+    {
+      "slot": 2,
+      "record": 41344,
+      "captured_pointer": 41344,
+      "visited_records": [
+        41216,
+        41280,
+        41344
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800144,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17485,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41344,
+      "captured_slot": 2,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 3,
+      "record": 41408,
+      "captured_pointer": 41408,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799911,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17452,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41408,
+      "captured_slot": 3,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 4,
+      "record": 41472,
+      "captured_pointer": 41472,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799934,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17436,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41472,
+      "captured_slot": 4,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 5,
+      "record": 41536,
+      "captured_pointer": 41536,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800221,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17438,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41536,
+      "captured_slot": 5,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 6,
+      "record": 41600,
+      "captured_pointer": 41600,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799988,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17404,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41600,
+      "captured_slot": 6,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 7,
+      "record": 41664,
+      "captured_pointer": 41664,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 799991,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17388,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41664,
+      "captured_slot": 7,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 8,
+      "record": 41728,
+      "captured_pointer": 41728,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800296,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17390,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41728,
+      "captured_slot": 8,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 9,
+      "record": 41792,
+      "captured_pointer": 41792,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800050,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17356,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41792,
+      "captured_slot": 9,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 10,
+      "record": 41856,
+      "captured_pointer": 41856,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800322,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17358,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41856,
+      "captured_slot": 10,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 11,
+      "record": 41920,
+      "captured_pointer": 41920,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800095,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17324,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41920,
+      "captured_slot": 11,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 12,
+      "record": 41984,
+      "captured_pointer": 41984,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800118,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17308,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 41984,
+      "captured_slot": 12,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 13,
+      "record": 42048,
+      "captured_pointer": 42048,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800401,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17309,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42048,
+      "captured_slot": 13,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 14,
+      "record": 42112,
+      "captured_pointer": 42112,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800154,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17275,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42112,
+      "captured_slot": 14,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 15,
+      "record": 42176,
+      "captured_pointer": 42176,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800443,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17277,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42176,
+      "captured_slot": 15,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 16,
+      "record": 42240,
+      "captured_pointer": 42240,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800212,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17244,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42240,
+      "captured_slot": 16,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 17,
+      "record": 42304,
+      "captured_pointer": 42304,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800495,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17246,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42304,
+      "captured_slot": 17,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 18,
+      "record": 42368,
+      "captured_pointer": 42368,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800520,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17230,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42368,
+      "captured_slot": 18,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 19,
+      "record": 42432,
+      "captured_pointer": 42432,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800269,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17196,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42432,
+      "captured_slot": 19,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 20,
+      "record": 42496,
+      "captured_pointer": 42496,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800290,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17180,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42496,
+      "captured_slot": 20,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 21,
+      "record": 42560,
+      "captured_pointer": 42560,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800323,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17164,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42560,
+      "captured_slot": 21,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 22,
+      "record": 42624,
+      "captured_pointer": 42624,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800609,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17166,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42624,
+      "captured_slot": 22,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 23,
+      "record": 42688,
+      "captured_pointer": 42688,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800627,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17150,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42688,
+      "captured_slot": 23,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    },
+    {
+      "slot": 24,
+      "record": 42752,
+      "captured_pointer": 42752,
+      "visited_records": [
+        41216,
+        41280,
+        41344,
+        41408,
+        41472,
+        41536,
+        41600,
+        41664,
+        41728,
+        41792,
+        41856,
+        41920,
+        41984,
+        42048,
+        42112,
+        42176,
+        42240,
+        42304,
+        42368,
+        42432,
+        42496,
+        42560,
+        42624,
+        42688,
+        42752
+      ],
+      "preparation_boundaries": [
+        44867,
+        57676,
+        44867,
+        57676,
+        44867,
+        57676,
+        57785,
+        57875,
+        58009,
+        58127
+      ],
+      "CPU_steps": 800401,
+      "consumer": {
+        "natural_call_site": 43240,
+        "natural_return": 43243,
+        "consumer_return_SP": 49148,
+        "interval_CPU_steps": 17116,
+        "interval_call_sites": [
+          43136,
+          43208,
+          43215,
+          43218,
+          43221,
+          43224,
+          43232,
+          43240
+        ],
+        "captured_pointer_retained_until_consumer": true,
+        "PendingRecord_after": 0,
+        "LinkedIndex_after": 26,
+        "LinkFlags_after": 1,
+        "CursorA_after": 61243,
+        "AY_read_count": 55,
+        "pool_preserved_except_expected_consumer_fields": true
+      },
+      "render_calls": 27,
+      "budget_before_scan": [
+        {
+          "frame": 1,
+          "ThirdValue": 0,
+          "Phase": 0,
+          "regeneration_phase": 20,
+          "active_records": 1
+        },
+        {
+          "frame": 2,
+          "ThirdValue": 0,
+          "Phase": 50,
+          "regeneration_phase": 40,
+          "active_records": 1
+        },
+        {
+          "frame": 3,
+          "ThirdValue": 0,
+          "Phase": 100,
+          "regeneration_phase": 60,
+          "active_records": 1
+        },
+        {
+          "frame": 4,
+          "ThirdValue": 0,
+          "Phase": 150,
+          "regeneration_phase": 80,
+          "active_records": 1
+        },
+        {
+          "frame": 5,
+          "ThirdValue": 0,
+          "Phase": 200,
+          "regeneration_phase": 100,
+          "active_records": 1
+        },
+        {
+          "frame": 6,
+          "ThirdValue": 0,
+          "Phase": 250,
+          "regeneration_phase": 120,
+          "active_records": 1
+        },
+        {
+          "frame": 7,
+          "ThirdValue": 0,
+          "Phase": 44,
+          "regeneration_phase": 140,
+          "active_records": 1
+        },
+        {
+          "frame": 8,
+          "ThirdValue": 0,
+          "Phase": 94,
+          "regeneration_phase": 160,
+          "active_records": 2
+        },
+        {
+          "frame": 9,
+          "ThirdValue": 0,
+          "Phase": 144,
+          "regeneration_phase": 180,
+          "active_records": 2
+        },
+        {
+          "frame": 10,
+          "ThirdValue": 0,
+          "Phase": 194,
+          "regeneration_phase": 200,
+          "active_records": 2
+        },
+        {
+          "frame": 11,
+          "ThirdValue": 0,
+          "Phase": 244,
+          "regeneration_phase": 220,
+          "active_records": 2
+        },
+        {
+          "frame": 12,
+          "ThirdValue": 0,
+          "Phase": 38,
+          "regeneration_phase": 240,
+          "active_records": 2
+        },
+        {
+          "frame": 13,
+          "ThirdValue": 1,
+          "Phase": 88,
+          "regeneration_phase": 4,
+          "active_records": 2
+        },
+        {
+          "frame": 14,
+          "ThirdValue": 1,
+          "Phase": 138,
+          "regeneration_phase": 24,
+          "active_records": 3
+        },
+        {
+          "frame": 15,
+          "ThirdValue": 1,
+          "Phase": 188,
+          "regeneration_phase": 44,
+          "active_records": 3
+        },
+        {
+          "frame": 16,
+          "ThirdValue": 1,
+          "Phase": 238,
+          "regeneration_phase": 64,
+          "active_records": 3
+        },
+        {
+          "frame": 17,
+          "ThirdValue": 1,
+          "Phase": 32,
+          "regeneration_phase": 84,
+          "active_records": 3
+        },
+        {
+          "frame": 18,
+          "ThirdValue": 1,
+          "Phase": 82,
+          "regeneration_phase": 104,
+          "active_records": 3
+        },
+        {
+          "frame": 19,
+          "ThirdValue": 1,
+          "Phase": 132,
+          "regeneration_phase": 124,
+          "active_records": 3
+        },
+        {
+          "frame": 20,
+          "ThirdValue": 1,
+          "Phase": 182,
+          "regeneration_phase": 144,
+          "active_records": 3
+        },
+        {
+          "frame": 21,
+          "ThirdValue": 1,
+          "Phase": 232,
+          "regeneration_phase": 164,
+          "active_records": 3
+        },
+        {
+          "frame": 22,
+          "ThirdValue": 1,
+          "Phase": 26,
+          "regeneration_phase": 184,
+          "active_records": 3
+        },
+        {
+          "frame": 23,
+          "ThirdValue": 1,
+          "Phase": 76,
+          "regeneration_phase": 204,
+          "active_records": 3
+        },
+        {
+          "frame": 24,
+          "ThirdValue": 1,
+          "Phase": 126,
+          "regeneration_phase": 224,
+          "active_records": 3
+        },
+        {
+          "frame": 25,
+          "ThirdValue": 1,
+          "Phase": 176,
+          "regeneration_phase": 244,
+          "active_records": 3
+        },
+        {
+          "frame": 26,
+          "ThirdValue": 2,
+          "Phase": 226,
+          "regeneration_phase": 8,
+          "active_records": 3
+        }
+      ],
+      "initial_fixture_record": 42752,
+      "captured_slot": 24,
+      "gate_enable_frame": 26,
+      "capture_frame": 27,
+      "keyboard_read_count": 729,
+      "keyboard_trace_sha256": "67bae245f20ffbdd3857e507d48313a7bfd71e6647bef043a8592a75811e6ae3",
+      "paging_write_count": 530,
+      "paging_writes_sha256": "71a69458932d7f1a99ac7fb31a785b317474211c077a9a2ce9138b065feac05c"
+    }
+  ],
+  "working_slot_count": 25,
+  "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+  "start": 43097,
+  "all_preparatory_children_executed": true,
+  "fixture_reference_xy": [
+    119,
+    43
+  ],
+  "fixture_vector": [
+    0,
+    0,
+    4096
+  ],
+  "fixture_model_offset": 0,
+  "fixture_angles": [
+    0,
+    0,
+    0
+  ],
+  "fixture_record_other_fields_zero": true,
+  "fixture_scene_basis_diagonal": 127,
+  "original_end_marker_8080_retained": true,
+  "ApplyPendingRecordLink_executed": true,
+  "full_frame_after_capture_executed": false,
+  "all_geometries_and_matrices_exhausted": false,
+  "natural_enable_event_proved": true,
+  "CPU_execution": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "stop": 43243,
+  "capture_write_at": 58214,
+  "original_initial_Gate": 1,
+  "original_initial_ThirdValue": 0,
+  "original_initial_Phase": 0,
+  "original_initial_regeneration_phase": 0,
+  "original_PhaseStep": 50,
+  "original_regeneration_step": 20,
+  "keyboard_port": 65022,
+  "keyboard_value": 254,
+  "keyboard_released_after_Gate_write": true,
+  "actual_key_handler_and_line_rasterizers_executed": true,
+  "completed_frames_before_capture": 26,
+  "capture_frame": 27,
+  "original_spawn_planner_executed": true,
+  "spawned_records_not_suppressed": true,
+  "captured_pointer_matches_actual_current_record": true,
+  "captured_record_not_required_to_equal_initial_fixture_record": true,
+  "all_original_fixture_records_captured": true,
+  "PC_SP_Gate_budget_and_phases_not_replaced_after_start": true,
+  "original_CONTROL_bank1_loaded": true,
+  "initial_budget_regeneration_executed": true,
+  "initial_boot_and_full_game_reachability_proved": false
+}

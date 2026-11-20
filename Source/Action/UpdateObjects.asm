@@ -89,11 +89,11 @@ CheckLinks:     LD A, (IX + @FActionRecord.LinkFlags)
                 AND #01
                 ADD A, #02
                 LD (IX + @FActionRecord.SavedStateCode), A
-                ; Применение прямой поправки 8 при сохранённом индексе #1A.
+                ; Применение прямой поправки 8 при сохранённой связи с PLAYER.
                 LD A, (IX + @FActionRecord.Phase0OrLink)
-                CP #1A
+                CP @ActionRecordIndexConst.PlayerIndex
                 LD C, #08
-                CALL Z, @Action.ApplyIndexedDelta.AdjustMode                    ; вызов, если сохранённый индекс равен #1A, применить поправку
+                CALL Z, @Action.ApplyIndexedDelta.AdjustMode                    ; вызов, если сохранённый индекс равен PlayerIndex, применить поправку
 
                 JP @Action.DispatchObjectState.CallHandler
 

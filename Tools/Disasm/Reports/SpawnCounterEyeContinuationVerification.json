@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "source_script_sha256": "9807f3a7eb3603ee3e6b6dedd8406fc90cb615d7cc933463610db93c2946b5b9",
+  "parent_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
+  "parent_report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+  "parent_report": "SpawnGateOpcodeVerification.json",
+  "continuation": {
+    "instruction_steps": 18524,
+    "unique_instruction_positions": 1112,
+    "milestones": [
+      {
+        "region": "Action",
+        "pc": 31144
+      },
+      {
+        "region": "Action",
+        "pc": 31183
+      },
+      {
+        "region": "Action",
+        "pc": 43114
+      },
+      {
+        "region": "Action",
+        "pc": 57376
+      },
+      {
+        "region": "Action",
+        "pc": 27414
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      },
+      {
+        "region": "Action",
+        "pc": 27200
+      }
+    ],
+    "first_EYE_reads": [
+      {
+        "pc": 27200,
+        "address": 39834,
+        "value": 0,
+        "bank": 2
+      }
+    ],
+    "EYE_reads": [
+      {
+        "pc": 27200,
+        "address": 39834,
+        "value": 0,
+        "bank": 2
+      }
+    ],
+    "EYE_writes": [],
+    "final_PC": 27203,
+    "final_SP": 49142,
+    "final_page": 16,
+    "counter_preserved_at_128_at_every_step": true,
+    "EYE_STP_bytes_before": "000000000000000000",
+    "EYE_STP_bytes_after": "000000000000000000",
+    "EYE_STP_bytes_unchanged": true,
+    "frame_device_model_enabled": false,
+    "port_reads_recorded_by_frame_model": null,
+    "port_writes_recorded_by_frame_model": null,
+    "final_AY_registers": null,
+    "write_events": 6403,
+    "write_events_sha256": "63d38f4ccf9a462ab2cd266819a9b1c27cde1053e4dcd381fcce7d0df2aa7a1b",
+    "executed_modified_byte_positions": [
+      {
+        "region": "Action",
+        "address": 27310
+      },
+      {
+        "region": "Action",
+        "address": 27311
+      },
+      {
+        "region": "Action",
+        "address": 27713
+      },
+      {
+        "region": "Action",
+        "address": 27714
+      },
+      {
+        "region": "Action",
+        "address": 44872
+      },
+      {
+        "region": "Action",
+        "address": 44873
+      },
+      {
+        "region": "Action",
+        "address": 44886
+      },
+      {
+        "region": "Action",
+        "address": 44887
+      },
+      {
+        "region": "Action",
+        "address": 44905
+      },
+      {
+        "region": "Action",
+        "address": 44906
+      },
+      {
+        "region": "Action",
+        "address": 45041
+      },
+      {
+        "region": "Action",
+        "address": 45042
+      },
+      {
+        "region": "Action",
+        "address": 53545
+      },
+      {
+        "region": "Action",
+        "address": 53546
+      },
+      {
+        "region": "Controls",
+        "address": 52916
+      },
+      {
+        "region": "Controls",
+        "address": 53824
+      },
+      {
+        "region": "Controls",
+        "address": 53825
+      },
+      {
+        "region": "Controls",
+        "address": 54898
+      }
+    ],
+    "original_instructions_checked_before_execution": true,
+    "modified_byte_differences_require_existing_registration": true,
+    "registers_memory_and_page_not_reassigned_after_counter_write": true
+  },
+  "radar_phase": 0,
+  "prepared_opcode": 2,
+  "prepared_matrix_and_upstream_fixtures_remain_required": true,
+  "basis_obtained_by_original_rotation_sequence": false,
+  "upstream_angles_vector_opcode_and_call_fixtures_remain_required": true,
+  "upstream_joint_native_reachability_proved": false,
+  "full_frame_return_proved": false,
+  "first_EYE_write_proved": false,
+  "all_keys_released_and_joystick_neutral": false,
+  "initial_AY_registers_zero_fixture": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_run": false
+}

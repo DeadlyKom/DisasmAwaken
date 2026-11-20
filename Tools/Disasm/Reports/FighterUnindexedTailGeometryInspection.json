@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "BAR_logical_bytes": 3076,
+  "BAR_allocated_bytes": 3328,
+  "checked_pose_groups": 37,
+  "checked_unique_frames": 56,
+  "BD2_tail_file_offset": 15528,
+  "BD2_tail_bytes": 720,
+  "BD2_tail_sha256": "4d841eda99631435719dc4f6e0d6af3e719c6f906c0a4d0a97e428cc2df16889",
+  "target_descriptor_address": 64680,
+  "descriptor_matches_in_BAR_and_sector_tail": [],
+  "positive_descriptor_control_address": 63624,
+  "positive_descriptor_control_offsets": [
+    3053,
+    3071
+  ],
+  "exact_tail_matches_in_logical_BD_files": [
+    {
+      "bank": 2,
+      "file_offset": 15528
+    }
+  ],
+  "single_frame_extent_candidates": [
+    {
+      "width_bytes": 2,
+      "height_rows": 180
+    },
+    {
+      "width_bytes": 3,
+      "height_rows": 120
+    },
+    {
+      "width_bytes": 4,
+      "height_rows": 90
+    },
+    {
+      "width_bytes": 5,
+      "height_rows": 72
+    },
+    {
+      "width_bytes": 6,
+      "height_rows": 60
+    },
+    {
+      "width_bytes": 8,
+      "height_rows": 45
+    },
+    {
+      "width_bytes": 9,
+      "height_rows": 40
+    },
+    {
+      "width_bytes": 10,
+      "height_rows": 36
+    },
+    {
+      "width_bytes": 12,
+      "height_rows": 30
+    },
+    {
+      "width_bytes": 15,
+      "height_rows": 24
+    },
+    {
+      "width_bytes": 18,
+      "height_rows": 20
+    },
+    {
+      "width_bytes": 20,
+      "height_rows": 18
+    },
+    {
+      "width_bytes": 24,
+      "height_rows": 15
+    },
+    {
+      "width_bytes": 30,
+      "height_rows": 12
+    },
+    {
+      "width_bytes": 36,
+      "height_rows": 10
+    },
+    {
+      "width_bytes": 40,
+      "height_rows": 9
+    },
+    {
+      "width_bytes": 45,
+      "height_rows": 8
+    },
+    {
+      "width_bytes": 60,
+      "height_rows": 6
+    },
+    {
+      "width_bytes": 72,
+      "height_rows": 5
+    },
+    {
+      "width_bytes": 90,
+      "height_rows": 4
+    },
+    {
+      "width_bytes": 120,
+      "height_rows": 3
+    },
+    {
+      "width_bytes": 180,
+      "height_rows": 2
+    }
+  ],
+  "equal_size_indexed_frames": [
+    {
+      "bank": 0,
+      "file_offset": 12154,
+      "width_bytes": 6,
+      "height_rows": 60,
+      "exact_bytes_equal": false
+    }
+  ],
+  "candidate_dimensions_are_only_extent_factorizations": true,
+  "alternate_archives_or_compressed_relocated_matches_excluded": false,
+  "dimensions_or_game_consumer_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

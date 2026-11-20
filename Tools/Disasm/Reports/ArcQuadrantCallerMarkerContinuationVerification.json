@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "method": "original_caller_dispatcher_and_marker_suffix_high_bit_equivalence",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 1536,
+  "comparisons": 1512,
+  "profiles": {
+    "8:0x30": 256,
+    "8:0x38": 256,
+    "40:0x30": 256,
+    "40:0x38": 256,
+    "80:0x30": 256,
+    "80:0x38": 256
+  },
+  "all_256_quadrant_bytes": true,
+  "window": [
+    16,
+    24
+  ],
+  "geometry_profiles": [
+    [
+      8,
+      0,
+      0
+    ],
+    [
+      40,
+      0,
+      0
+    ],
+    [
+      80,
+      48,
+      48
+    ]
+  ],
+  "modes": [
+    48,
+    56
+  ],
+  "entry": 49313,
+  "stop_before_HALT": 49483,
+  "max_instruction_steps": 725,
+  "full_65536_byte_memory_compared_except_input_QuadrantCode": true,
+  "every_CPU_register_including_R_and_time_compared": true,
+  "exact_instruction_paths_equal": true,
+  "additional_marker_lists_empty": true,
+  "point_chain_executed": false,
+  "prior_DrawMapScene_geometry_prefix_executed": false,
+  "full_DrawMapScene_return_executed": false,
+  "sector_pixel_layer_executed": false,
+  "global_high_bit_purpose_proved": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

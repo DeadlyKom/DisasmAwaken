@@ -1,0 +1,1582 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 512,
+  "filter_and_coordinate_code_executed": true,
+  "original_instructions_checked": 215,
+  "original_resource_bytes_checked": 672,
+  "nonzero_pointer_controls": 32,
+  "nonzero_control_pointer": 42330,
+  "total_CPU_profiles_including_controls": 544,
+  "all_ClassCode_bytes_and_both_target_identity_states": true,
+  "clear_mask_pointer_aliases": [
+    {
+      "ClassCode": 24,
+      "phase": 0,
+      "phase_offset": 0,
+      "pointer_address": 59021,
+      "pointer_value": 65311,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59021,
+          "value": 31
+        },
+        {
+          "pc": 58888,
+          "address": 59022,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 25,
+      "phase": 0,
+      "phase_offset": 2,
+      "pointer_address": 59023,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59023,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59024,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 26,
+      "phase": 0,
+      "phase_offset": 4,
+      "pointer_address": 59025,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59025,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59026,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 27,
+      "phase": 1,
+      "phase_offset": 0,
+      "pointer_address": 59027,
+      "pointer_value": 65423,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59027,
+          "value": 143
+        },
+        {
+          "pc": 58888,
+          "address": 59028,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 28,
+      "phase": 1,
+      "phase_offset": 2,
+      "pointer_address": 59029,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59029,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59030,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 29,
+      "phase": 1,
+      "phase_offset": 4,
+      "pointer_address": 59031,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59031,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59032,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 30,
+      "phase": 2,
+      "phase_offset": 0,
+      "pointer_address": 59033,
+      "pointer_value": 65479,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59033,
+          "value": 199
+        },
+        {
+          "pc": 58888,
+          "address": 59034,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 31,
+      "phase": 2,
+      "phase_offset": 2,
+      "pointer_address": 59035,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59035,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59036,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 32,
+      "phase": 2,
+      "phase_offset": 4,
+      "pointer_address": 59037,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59037,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59038,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 33,
+      "phase": 3,
+      "phase_offset": 0,
+      "pointer_address": 59039,
+      "pointer_value": 65507,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59039,
+          "value": 227
+        },
+        {
+          "pc": 58888,
+          "address": 59040,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 34,
+      "phase": 3,
+      "phase_offset": 2,
+      "pointer_address": 59041,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59041,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59042,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 35,
+      "phase": 3,
+      "phase_offset": 4,
+      "pointer_address": 59043,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59043,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59044,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 36,
+      "phase": 4,
+      "phase_offset": 0,
+      "pointer_address": 59045,
+      "pointer_value": 65521,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59045,
+          "value": 241
+        },
+        {
+          "pc": 58888,
+          "address": 59046,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 37,
+      "phase": 4,
+      "phase_offset": 2,
+      "pointer_address": 59047,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59047,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59048,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 38,
+      "phase": 4,
+      "phase_offset": 4,
+      "pointer_address": 59049,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59049,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59050,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 39,
+      "phase": 5,
+      "phase_offset": 0,
+      "pointer_address": 59051,
+      "pointer_value": 65528,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59051,
+          "value": 248
+        },
+        {
+          "pc": 58888,
+          "address": 59052,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 40,
+      "phase": 5,
+      "phase_offset": 2,
+      "pointer_address": 59053,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59053,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59054,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 41,
+      "phase": 5,
+      "phase_offset": 4,
+      "pointer_address": 59055,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59055,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59056,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 42,
+      "phase": 6,
+      "phase_offset": 0,
+      "pointer_address": 59057,
+      "pointer_value": 32764,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59057,
+          "value": 252
+        },
+        {
+          "pc": 58888,
+          "address": 59058,
+          "value": 127
+        }
+      ]
+    },
+    {
+      "ClassCode": 43,
+      "phase": 6,
+      "phase_offset": 2,
+      "pointer_address": 59059,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59059,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59060,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 44,
+      "phase": 6,
+      "phase_offset": 4,
+      "pointer_address": 59061,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59061,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59062,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 45,
+      "phase": 7,
+      "phase_offset": 0,
+      "pointer_address": 59063,
+      "pointer_value": 16382,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59063,
+          "value": 254
+        },
+        {
+          "pc": 58888,
+          "address": 59064,
+          "value": 63
+        }
+      ]
+    },
+    {
+      "ClassCode": 46,
+      "phase": 7,
+      "phase_offset": 2,
+      "pointer_address": 59065,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59065,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59066,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 47,
+      "phase": 7,
+      "phase_offset": 4,
+      "pointer_address": 59067,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59067,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59068,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 152,
+      "phase": 0,
+      "phase_offset": 0,
+      "pointer_address": 59021,
+      "pointer_value": 65311,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59021,
+          "value": 31
+        },
+        {
+          "pc": 58888,
+          "address": 59022,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 153,
+      "phase": 0,
+      "phase_offset": 2,
+      "pointer_address": 59023,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59023,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59024,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 154,
+      "phase": 0,
+      "phase_offset": 4,
+      "pointer_address": 59025,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59025,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59026,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 155,
+      "phase": 1,
+      "phase_offset": 0,
+      "pointer_address": 59027,
+      "pointer_value": 65423,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59027,
+          "value": 143
+        },
+        {
+          "pc": 58888,
+          "address": 59028,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 156,
+      "phase": 1,
+      "phase_offset": 2,
+      "pointer_address": 59029,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59029,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59030,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 157,
+      "phase": 1,
+      "phase_offset": 4,
+      "pointer_address": 59031,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59031,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59032,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 158,
+      "phase": 2,
+      "phase_offset": 0,
+      "pointer_address": 59033,
+      "pointer_value": 65479,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59033,
+          "value": 199
+        },
+        {
+          "pc": 58888,
+          "address": 59034,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 159,
+      "phase": 2,
+      "phase_offset": 2,
+      "pointer_address": 59035,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59035,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59036,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 160,
+      "phase": 2,
+      "phase_offset": 4,
+      "pointer_address": 59037,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59037,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59038,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 161,
+      "phase": 3,
+      "phase_offset": 0,
+      "pointer_address": 59039,
+      "pointer_value": 65507,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59039,
+          "value": 227
+        },
+        {
+          "pc": 58888,
+          "address": 59040,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 162,
+      "phase": 3,
+      "phase_offset": 2,
+      "pointer_address": 59041,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59041,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59042,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 163,
+      "phase": 3,
+      "phase_offset": 4,
+      "pointer_address": 59043,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59043,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59044,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 164,
+      "phase": 4,
+      "phase_offset": 0,
+      "pointer_address": 59045,
+      "pointer_value": 65521,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59045,
+          "value": 241
+        },
+        {
+          "pc": 58888,
+          "address": 59046,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 165,
+      "phase": 4,
+      "phase_offset": 2,
+      "pointer_address": 59047,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59047,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59048,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 166,
+      "phase": 4,
+      "phase_offset": 4,
+      "pointer_address": 59049,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59049,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59050,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 167,
+      "phase": 5,
+      "phase_offset": 0,
+      "pointer_address": 59051,
+      "pointer_value": 65528,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59051,
+          "value": 248
+        },
+        {
+          "pc": 58888,
+          "address": 59052,
+          "value": 255
+        }
+      ]
+    },
+    {
+      "ClassCode": 168,
+      "phase": 5,
+      "phase_offset": 2,
+      "pointer_address": 59053,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59053,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59054,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 169,
+      "phase": 5,
+      "phase_offset": 4,
+      "pointer_address": 59055,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59055,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59056,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 170,
+      "phase": 6,
+      "phase_offset": 0,
+      "pointer_address": 59057,
+      "pointer_value": 32764,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59057,
+          "value": 252
+        },
+        {
+          "pc": 58888,
+          "address": 59058,
+          "value": 127
+        }
+      ]
+    },
+    {
+      "ClassCode": 171,
+      "phase": 6,
+      "phase_offset": 2,
+      "pointer_address": 59059,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59059,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59060,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 172,
+      "phase": 6,
+      "phase_offset": 4,
+      "pointer_address": 59061,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59061,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59062,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 173,
+      "phase": 7,
+      "phase_offset": 0,
+      "pointer_address": 59063,
+      "pointer_value": 16382,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59063,
+          "value": 254
+        },
+        {
+          "pc": 58888,
+          "address": 59064,
+          "value": 63
+        }
+      ]
+    },
+    {
+      "ClassCode": 174,
+      "phase": 7,
+      "phase_offset": 2,
+      "pointer_address": 59065,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59065,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59066,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 175,
+      "phase": 7,
+      "phase_offset": 4,
+      "pointer_address": 59067,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59067,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59068,
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "unknown_tail_pointer_aliases": [
+    {
+      "ClassCode": 25,
+      "phase": 0,
+      "phase_offset": 2,
+      "pointer_address": 59023,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59023,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59024,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 26,
+      "phase": 0,
+      "phase_offset": 4,
+      "pointer_address": 59025,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59025,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59026,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 28,
+      "phase": 1,
+      "phase_offset": 2,
+      "pointer_address": 59029,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59029,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59030,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 29,
+      "phase": 1,
+      "phase_offset": 4,
+      "pointer_address": 59031,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59031,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59032,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 31,
+      "phase": 2,
+      "phase_offset": 2,
+      "pointer_address": 59035,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59035,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59036,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 32,
+      "phase": 2,
+      "phase_offset": 4,
+      "pointer_address": 59037,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59037,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59038,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 34,
+      "phase": 3,
+      "phase_offset": 2,
+      "pointer_address": 59041,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59041,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59042,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 35,
+      "phase": 3,
+      "phase_offset": 4,
+      "pointer_address": 59043,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59043,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59044,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 37,
+      "phase": 4,
+      "phase_offset": 2,
+      "pointer_address": 59047,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59047,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59048,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 38,
+      "phase": 4,
+      "phase_offset": 4,
+      "pointer_address": 59049,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59049,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59050,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 40,
+      "phase": 5,
+      "phase_offset": 2,
+      "pointer_address": 59053,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59053,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59054,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 41,
+      "phase": 5,
+      "phase_offset": 4,
+      "pointer_address": 59055,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59055,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59056,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 43,
+      "phase": 6,
+      "phase_offset": 2,
+      "pointer_address": 59059,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59059,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59060,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 44,
+      "phase": 6,
+      "phase_offset": 4,
+      "pointer_address": 59061,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59061,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59062,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 46,
+      "phase": 7,
+      "phase_offset": 2,
+      "pointer_address": 59065,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59065,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59066,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 47,
+      "phase": 7,
+      "phase_offset": 4,
+      "pointer_address": 59067,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59067,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59068,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 153,
+      "phase": 0,
+      "phase_offset": 2,
+      "pointer_address": 59023,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59023,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59024,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 154,
+      "phase": 0,
+      "phase_offset": 4,
+      "pointer_address": 59025,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59025,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59026,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 156,
+      "phase": 1,
+      "phase_offset": 2,
+      "pointer_address": 59029,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59029,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59030,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 157,
+      "phase": 1,
+      "phase_offset": 4,
+      "pointer_address": 59031,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59031,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59032,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 159,
+      "phase": 2,
+      "phase_offset": 2,
+      "pointer_address": 59035,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59035,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59036,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 160,
+      "phase": 2,
+      "phase_offset": 4,
+      "pointer_address": 59037,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59037,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59038,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 162,
+      "phase": 3,
+      "phase_offset": 2,
+      "pointer_address": 59041,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59041,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59042,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 163,
+      "phase": 3,
+      "phase_offset": 4,
+      "pointer_address": 59043,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59043,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59044,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 165,
+      "phase": 4,
+      "phase_offset": 2,
+      "pointer_address": 59047,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59047,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59048,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 166,
+      "phase": 4,
+      "phase_offset": 4,
+      "pointer_address": 59049,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59049,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59050,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 168,
+      "phase": 5,
+      "phase_offset": 2,
+      "pointer_address": 59053,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59053,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59054,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 169,
+      "phase": 5,
+      "phase_offset": 4,
+      "pointer_address": 59055,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59055,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59056,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 171,
+      "phase": 6,
+      "phase_offset": 2,
+      "pointer_address": 59059,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59059,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59060,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 172,
+      "phase": 6,
+      "phase_offset": 4,
+      "pointer_address": 59061,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59061,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59062,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 174,
+      "phase": 7,
+      "phase_offset": 2,
+      "pointer_address": 59065,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59065,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59066,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "ClassCode": 175,
+      "phase": 7,
+      "phase_offset": 4,
+      "pointer_address": 59067,
+      "pointer_value": 0,
+      "reads": [
+        {
+          "pc": 58886,
+          "address": 59067,
+          "value": 0
+        },
+        {
+          "pc": 58888,
+          "address": 59068,
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "tail_alias_classes": [
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    37,
+    38,
+    40,
+    41,
+    43,
+    44,
+    46,
+    47,
+    153,
+    154,
+    156,
+    157,
+    159,
+    160,
+    162,
+    163,
+    165,
+    166,
+    168,
+    169,
+    171,
+    172,
+    174,
+    175
+  ],
+  "all_32_unknown_physical_bytes_read_as_pointer_parts": true,
+  "forced_icon1_has_no_clear_mask_pointer_aliases": true,
+  "stop_before_regular_clear_mask_load_and_icon_raster": true,
+  "fixture_coordinates": {
+    "component1B": 0,
+    "component1D": 0,
+    "component1F": 0
+  },
+  "natural_generation_of_alias_classes_proved": false,
+  "arbitrary_coordinates_and_all_registers_compared": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

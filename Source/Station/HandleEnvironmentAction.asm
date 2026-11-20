@@ -61,7 +61,7 @@ ScrollRows:     CALL @Station.SetupEnvironmentText.Entry
                 LD (@PanelHoverState.EnvironmentRow), A
                 ; обновление callback прокрутки, рамка и настройка повторно не вызываются
                 LD HL, @Station.DrawEnvironmentPanel.RenderRows
-                LD (#A265), HL
+                LD (@ScrollState.RenderCall), HL
                 ; подготовка последнего индекса двенадцать и верхнего отступа 8
                 LD HL, @SettingsEditConst.EnvLastRow
                 LD (#A235), HL

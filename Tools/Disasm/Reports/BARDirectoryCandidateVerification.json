@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "candidate_paths": [
+    "Tools/Disasm/Research/BARDirectoryCandidate/Structs.inc",
+    "Tools/Disasm/Research/BARDirectoryCandidate/CatalogueTail.asm"
+  ],
+  "candidate_sha256": {
+    "Tools/Disasm/Research/BARDirectoryCandidate/Structs.inc": "1e75d1c7773914c6bdb707c367b0acf1fc4e291bf0641aaeded01d96fadd5368",
+    "Tools/Disasm/Research/BARDirectoryCandidate/CatalogueTail.asm": "2f5284ea0862612672f62ffdfd706ef89469c6bac811ab15f073eadd36349bfa"
+  },
+  "physical_instances": 16,
+  "serialized_bytes": 252,
+  "original_tail_sha256": "7cb03d7318dc2d73f4b0a266714a4dc881e69a8a3473b61854909acca33e8d6a",
+  "exact_original_bytes_matched": true,
+  "active_source_and_build_include_changed": false,
+  "candidate_structure_layout_checked_by_shared_parser": true,
+  "shared_directory_parser_symbols": 128,
+  "active_partial_entry_declared": true,
+  "existing_full_entry_Name_proposed_as_TEXT8": true,
+  "partial_entry_bytes": 12,
+  "assembly_executed": false,
+  "compiled_candidate_proved": false
+}

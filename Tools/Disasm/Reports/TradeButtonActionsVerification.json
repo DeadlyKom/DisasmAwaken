@@ -11,8 +11,25 @@
   "actual_activation_and_mode_helpers": true,
   "immediate_physical_continuations": true,
   "independent_mode_and_callback_oracle": true,
-  "full_register_and_nonstack_memory_equivalence": true,
-  "fixture_stack_bytes_excluded": 256,
+  "full_register_except_R_and_time_and_nonstack_memory_equivalence": true,
+  "own_original_bytes_and_each_R_checked": true,
+  "own_M1": {
+    "wrapper": [
+      3
+    ],
+    "bind": [
+      2
+    ]
+  },
+  "relative_R_to_direct_composition": [
+    3,
+    2,
+    0
+  ],
+  "initial_R_values": 256,
+  "fixture_stack_bytes_excluded_max": 34,
+  "exact_observed_stack_only_excluded": true,
+  "original_code_7F00_7F8B_compared": true,
   "independent_bitmap": false,
   "irq_executed": false,
   "native_execution": false,

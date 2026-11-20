@@ -14,5 +14,29 @@
   "whole_physical_model_walk_not_executed": true,
   "irq_executed": false,
   "native_execution": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "all_initial_R_values_for_each_entry": true,
+  "every_instruction_R_step_checked": true,
+  "immutable_opcode_and_prefix_bytes_checked": true,
+  "final_mutable_operands_checked_by_existing_oracles": true,
+  "own_commands_by_entry": {
+    "D85E": 22,
+    "D8BE": 28
+  },
+  "own_M1_by_entry": {
+    "D85E": 23,
+    "D8BE": 28
+  },
+  "full_M1_by_entry": {
+    "D8BE": {
+      "min": 256,
+      "max": 2940,
+      "distinct": 543
+    },
+    "D85E": {
+      "min": 188,
+      "max": 2870,
+      "distinct": 566
+    }
+  }
 }

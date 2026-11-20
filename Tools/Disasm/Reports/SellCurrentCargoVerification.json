@@ -1,5 +1,12 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_active": 9,
+  "own_M1_no_selection": 5,
+  "no_selection_all_R_full_context_except_time": true,
+  "active_initial_R_values": 28,
+  "halt_opcode_wait_and_IRQ_excluded": true,
+  "whole_script_and_renderer_R_not_checked": true,
   "active_cases": 28,
   "no_selection_cases": 256,
   "paths": {

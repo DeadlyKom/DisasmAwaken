@@ -1,0 +1,140 @@
+{
+  "passed": true,
+  "method": "Layout_original_absolute_stores_initial_copies_and_OR_counter_boundary",
+  "source_script_sha256": "f70409e7621146a6609963ab7448fc2597968566824c32ec123d32be6179ab2b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 50957,
+  "absolute_store_writers": [
+    {
+      "region": "Map",
+      "PC": 51764,
+      "slot": 7,
+      "file_offset": 2612,
+      "operation": "LD (#9970),A"
+    }
+  ],
+  "initial_values": [
+    {
+      "slot": 4,
+      "file_offset": 14704,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 11,
+      "file_offset": 309,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 12,
+      "file_offset": 309,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 13,
+      "file_offset": 309,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 14,
+      "file_offset": 309,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 15,
+      "file_offset": 309,
+      "Layout": 0,
+      "high_bits": 0
+    },
+    {
+      "slot": 16,
+      "file_offset": 309,
+      "Layout": 34,
+      "high_bits": 0
+    },
+    {
+      "slot": 17,
+      "file_offset": 15602,
+      "Layout": 34,
+      "high_bits": 0
+    }
+  ],
+  "initial_bits_7_6_are_zero": true,
+  "CPU_cases": 2304,
+  "tested_counts": [
+    0,
+    10,
+    15,
+    16,
+    63,
+    64,
+    127,
+    128,
+    255
+  ],
+  "zero_Layout_examples": [
+    {
+      "initial_Layout": 0,
+      "count": 0,
+      "final_Layout": 0
+    },
+    {
+      "initial_Layout": 0,
+      "count": 10,
+      "final_Layout": 10
+    },
+    {
+      "initial_Layout": 0,
+      "count": 15,
+      "final_Layout": 15
+    },
+    {
+      "initial_Layout": 0,
+      "count": 16,
+      "final_Layout": 16
+    },
+    {
+      "initial_Layout": 0,
+      "count": 63,
+      "final_Layout": 63
+    },
+    {
+      "initial_Layout": 0,
+      "count": 64,
+      "final_Layout": 64
+    },
+    {
+      "initial_Layout": 0,
+      "count": 127,
+      "final_Layout": 127
+    },
+    {
+      "initial_Layout": 0,
+      "count": 128,
+      "final_Layout": 128
+    },
+    {
+      "initial_Layout": 0,
+      "count": 255,
+      "final_Layout": 255
+    }
+  ],
+  "all_Layout_and_count_arithmetic_pairs": 65536,
+  "original_store_instructions": 4,
+  "exact_single_RAM_write_and_registers_except_T_checked": true,
+  "original_count_not_masked_to_nibble": true,
+  "normal_capacity": 10,
+  "high_nibble_preserved_if_count_below_16": true,
+  "high_bits_cannot_be_cleared_by_this_store": true,
+  "full_count_loop_and_native_origin_of_large_counts_executed": false,
+  "indirect_block_and_stack_writers_exhausted": false,
+  "global_high_bit_purpose_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

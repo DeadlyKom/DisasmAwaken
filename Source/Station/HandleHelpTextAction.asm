@@ -40,7 +40,7 @@ Entry:          CALL @Station.RepaintAndFlag.Entry
 
                 ; обновление callback прокрутки, используется межбанковая печать текста без рамки
 ScrollRows:     LD HL, @Station.PrintHelpLine.Entry
-                LD (#A265), HL
+                LD (@ScrollState.RenderCall), HL
                 ; чтение полного числа индексированных строк как предела прокрутки
                 LD HL, #0000
                 LD (#A235), HL

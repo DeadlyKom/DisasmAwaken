@@ -1,0 +1,465 @@
+{
+  "passed": true,
+  "method": "original_boot_snapshot_creation_and_first_State02",
+  "total_cases": 15,
+  "profiles": [
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 0,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 1,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 127,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 128,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "zero",
+      "inherited_OffsetScaleHigh": 255,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "FF",
+      "inherited_OffsetScaleHigh": 0,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "FF",
+      "inherited_OffsetScaleHigh": 1,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "FF",
+      "inherited_OffsetScaleHigh": 127,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "FF",
+      "inherited_OffsetScaleHigh": 128,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "FF",
+      "inherited_OffsetScaleHigh": 255,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "address_pattern",
+      "inherited_OffsetScaleHigh": 0,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "address_pattern",
+      "inherited_OffsetScaleHigh": 1,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "address_pattern",
+      "inherited_OffsetScaleHigh": 127,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "address_pattern",
+      "inherited_OffsetScaleHigh": 128,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    },
+    {
+      "tail_pattern": "address_pattern",
+      "inherited_OffsetScaleHigh": 255,
+      "child": 41280,
+      "creation_CPU_steps": 100,
+      "State02_CPU_steps": 496,
+      "inherited_reads": [
+        {
+          "offset": 36,
+          "PC": 61746,
+          "count": 1
+        }
+      ],
+      "threshold_observation": {
+        "stream_word": 52405,
+        "threshold": 70,
+        "StateCode_at_threshold": 17,
+        "selected_branch": 61986,
+        "comparison_Carry": 0
+      },
+      "final_StateCode": 17,
+      "TimedResumeCode": 2,
+      "final_OffsetScaleHigh": 0,
+      "complete_external_returns": 2,
+      "CPU_tail_reads": 0,
+      "CPU_tail_writes": 0
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_ACTION_bytes_checked": 40960,
+  "source_script_sha256": "813ff341133e053f54cc68d5876b5b0fe394758fa619e1d9d34294d3d7f40499",
+  "original_instruction_positions_checked": 525,
+  "boot_complete_frames": 8,
+  "parent": 41216,
+  "child": 41280,
+  "parent_StateCode_prepared": 11,
+  "link_prepared": 26,
+  "parent_counter_prepared": 2,
+  "SpawnPhase_prepared": 15,
+  "observer_controls": {
+    "original_instruction_controls": [
+      {
+        "operation": "read",
+        "PC": 25204,
+        "slot": 17,
+        "file_offset": 628,
+        "opcode": 126,
+        "addresses_checked": 650
+      },
+      {
+        "operation": "write",
+        "PC": 25048,
+        "slot": 17,
+        "file_offset": 472,
+        "opcode": 119,
+        "addresses_checked": 650
+      }
+    ],
+    "same_value_write_control": true,
+    "slice_read_all_pool_bytes": 1664,
+    "slice_read_tail_bytes": 650,
+    "outside_pool_slice_endpoints_excluded": true,
+    "registers_restored_and_controls_cleared": true
+  },
+  "watched_bytes": 650,
+  "State02_reached_EnterTimedPhaseFromMotion": true,
+  "State02_reached_common_F0F8": true,
+  "State02_reached_threshold_F211": true,
+  "inherited_OffsetScaleHigh_read_then_cleared": true,
+  "all_650_tail_bytes_preserved": true,
+  "geometry_not_replaced_between_two_handler_calls": true,
+  "child_first_state_invoked_directly": true,
+  "full_next_flight_frame_executed": false,
+  "restored_State02_invoked_by_frame_dispatcher": false,
+  "trdos_substituted_during_boot": true,
+  "hardware_boot_verified": false,
+  "IRQ_during_two_handler_calls": false,
+  "native_reachability_proved": false,
+  "all_State02_paths_exhausted": false,
+  "global_tail_unused_proved": false,
+  "assembly_executed": false
+}

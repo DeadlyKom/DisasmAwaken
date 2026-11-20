@@ -153,7 +153,7 @@ ClipRow:        LD A, H
 
                 ; сохранение адреса назначения перед разворачиванием симметричной маски
 ExpandMask:     PUSH HL
-                LD A, (IX+#00)
+                LD A, (IX + @SmallBodyConst.MaskByte)
                 LD B, @SmallBodyConst.BytePixels
                 ; вычисление зеркального порядка восьми битов маски в H
 ReverseBits:    RLCA

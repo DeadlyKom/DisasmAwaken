@@ -1,0 +1,4078 @@
+{
+  "passed": true,
+  "method": "original_indexed_store_inventory_and_producer_value_domains",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "f1c079157986c803f0e21fcf9560e72fe5c0caa9cb0aeb1f8dc68aada6c63d21",
+  "original_Action_instructions_checked": 12040,
+  "indexed_offset_6_write_sites": [
+    24838,
+    25050,
+    25714,
+    26904,
+    30956,
+    31199,
+    31734,
+    59601,
+    62539
+  ],
+  "named_ModelOffset_writer_domains": [
+    {
+      "pc": 24838,
+      "operation": "LD (IY+#06),#90",
+      "values": [
+        144
+      ]
+    },
+    {
+      "pc": 25050,
+      "operation": "LD (IY+#06),#C0",
+      "values": [
+        192
+      ]
+    },
+    {
+      "pc": 25714,
+      "operation": "LD (IY+#06),#98",
+      "values": [
+        152
+      ]
+    },
+    {
+      "pc": 30956,
+      "operation": "LD (IY+#06),A",
+      "values": [
+        0,
+        196,
+        200,
+        204,
+        208,
+        212,
+        216,
+        220,
+        224,
+        228,
+        232,
+        236,
+        240,
+        244,
+        248,
+        252
+      ]
+    },
+    {
+      "pc": 31199,
+      "operation": "LD (IX+#06),A",
+      "values": [
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124
+      ]
+    },
+    {
+      "pc": 31734,
+      "operation": "LD (IX+#06),A",
+      "values": [
+        0,
+        4,
+        8,
+        12,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        172,
+        176
+      ]
+    },
+    {
+      "pc": 59601,
+      "operation": "LD (IY+#06),C",
+      "values": [
+        136,
+        140
+      ]
+    },
+    {
+      "pc": 62539,
+      "operation": "LD (IY+#06),A",
+      "values": [
+        16,
+        20,
+        24,
+        28
+      ]
+    }
+  ],
+  "scheduled_original_pairs": [
+    {
+      "class_code": 0,
+      "choice": 0,
+      "address": 31448,
+      "model": 64
+    },
+    {
+      "class_code": 0,
+      "choice": 1,
+      "address": 31450,
+      "model": 68
+    },
+    {
+      "class_code": 0,
+      "choice": 2,
+      "address": 31452,
+      "model": 72
+    },
+    {
+      "class_code": 0,
+      "choice": 3,
+      "address": 31454,
+      "model": 76
+    },
+    {
+      "class_code": 0,
+      "choice": 4,
+      "address": 31456,
+      "model": 80
+    },
+    {
+      "class_code": 0,
+      "choice": 5,
+      "address": 31458,
+      "model": 84
+    },
+    {
+      "class_code": 0,
+      "choice": 6,
+      "address": 31460,
+      "model": 44
+    },
+    {
+      "class_code": 0,
+      "choice": 7,
+      "address": 31462,
+      "model": 48
+    },
+    {
+      "class_code": 1,
+      "choice": 0,
+      "address": 31464,
+      "model": 64
+    },
+    {
+      "class_code": 1,
+      "choice": 1,
+      "address": 31466,
+      "model": 80
+    },
+    {
+      "class_code": 1,
+      "choice": 2,
+      "address": 31468,
+      "model": 84
+    },
+    {
+      "class_code": 1,
+      "choice": 3,
+      "address": 31470,
+      "model": 44
+    },
+    {
+      "class_code": 1,
+      "choice": 4,
+      "address": 31472,
+      "model": 48
+    },
+    {
+      "class_code": 1,
+      "choice": 5,
+      "address": 31474,
+      "model": 52
+    },
+    {
+      "class_code": 1,
+      "choice": 6,
+      "address": 31476,
+      "model": 56
+    },
+    {
+      "class_code": 1,
+      "choice": 7,
+      "address": 31478,
+      "model": 60
+    },
+    {
+      "class_code": 2,
+      "choice": 0,
+      "address": 31480,
+      "model": 28
+    },
+    {
+      "class_code": 2,
+      "choice": 1,
+      "address": 31482,
+      "model": 28
+    },
+    {
+      "class_code": 2,
+      "choice": 2,
+      "address": 31484,
+      "model": 32
+    },
+    {
+      "class_code": 2,
+      "choice": 3,
+      "address": 31486,
+      "model": 32
+    },
+    {
+      "class_code": 2,
+      "choice": 4,
+      "address": 31488,
+      "model": 36
+    },
+    {
+      "class_code": 2,
+      "choice": 5,
+      "address": 31490,
+      "model": 36
+    },
+    {
+      "class_code": 2,
+      "choice": 6,
+      "address": 31492,
+      "model": 40
+    },
+    {
+      "class_code": 2,
+      "choice": 7,
+      "address": 31494,
+      "model": 40
+    },
+    {
+      "class_code": 3,
+      "choice": 0,
+      "address": 31496,
+      "model": 0
+    },
+    {
+      "class_code": 3,
+      "choice": 1,
+      "address": 31498,
+      "model": 4
+    },
+    {
+      "class_code": 3,
+      "choice": 2,
+      "address": 31500,
+      "model": 8
+    },
+    {
+      "class_code": 3,
+      "choice": 3,
+      "address": 31502,
+      "model": 12
+    },
+    {
+      "class_code": 3,
+      "choice": 4,
+      "address": 31504,
+      "model": 0
+    },
+    {
+      "class_code": 3,
+      "choice": 5,
+      "address": 31506,
+      "model": 4
+    },
+    {
+      "class_code": 3,
+      "choice": 6,
+      "address": 31508,
+      "model": 8
+    },
+    {
+      "class_code": 3,
+      "choice": 7,
+      "address": 31510,
+      "model": 12
+    },
+    {
+      "class_code": 4,
+      "choice": 0,
+      "address": 31512,
+      "model": 64
+    },
+    {
+      "class_code": 4,
+      "choice": 1,
+      "address": 31514,
+      "model": 84
+    },
+    {
+      "class_code": 4,
+      "choice": 2,
+      "address": 31516,
+      "model": 76
+    },
+    {
+      "class_code": 4,
+      "choice": 3,
+      "address": 31518,
+      "model": 80
+    },
+    {
+      "class_code": 4,
+      "choice": 4,
+      "address": 31520,
+      "model": 68
+    },
+    {
+      "class_code": 4,
+      "choice": 5,
+      "address": 31522,
+      "model": 72
+    },
+    {
+      "class_code": 4,
+      "choice": 6,
+      "address": 31524,
+      "model": 84
+    },
+    {
+      "class_code": 4,
+      "choice": 7,
+      "address": 31526,
+      "model": 80
+    },
+    {
+      "class_code": 5,
+      "choice": 0,
+      "address": 31448,
+      "model": 64
+    },
+    {
+      "class_code": 5,
+      "choice": 1,
+      "address": 31450,
+      "model": 68
+    },
+    {
+      "class_code": 5,
+      "choice": 2,
+      "address": 31452,
+      "model": 72
+    },
+    {
+      "class_code": 5,
+      "choice": 3,
+      "address": 31454,
+      "model": 76
+    },
+    {
+      "class_code": 5,
+      "choice": 4,
+      "address": 31456,
+      "model": 80
+    },
+    {
+      "class_code": 5,
+      "choice": 5,
+      "address": 31458,
+      "model": 84
+    },
+    {
+      "class_code": 5,
+      "choice": 6,
+      "address": 31460,
+      "model": 44
+    },
+    {
+      "class_code": 5,
+      "choice": 7,
+      "address": 31462,
+      "model": 48
+    },
+    {
+      "class_code": 6,
+      "choice": 0,
+      "address": 31528,
+      "model": 88
+    },
+    {
+      "class_code": 6,
+      "choice": 1,
+      "address": 31530,
+      "model": 92
+    },
+    {
+      "class_code": 6,
+      "choice": 2,
+      "address": 31532,
+      "model": 96
+    },
+    {
+      "class_code": 6,
+      "choice": 3,
+      "address": 31534,
+      "model": 100
+    },
+    {
+      "class_code": 6,
+      "choice": 4,
+      "address": 31536,
+      "model": 104
+    },
+    {
+      "class_code": 6,
+      "choice": 5,
+      "address": 31538,
+      "model": 108
+    },
+    {
+      "class_code": 6,
+      "choice": 6,
+      "address": 31540,
+      "model": 112
+    },
+    {
+      "class_code": 6,
+      "choice": 7,
+      "address": 31542,
+      "model": 112
+    },
+    {
+      "class_code": 7,
+      "choice": 0,
+      "address": 31528,
+      "model": 88
+    },
+    {
+      "class_code": 7,
+      "choice": 1,
+      "address": 31530,
+      "model": 92
+    },
+    {
+      "class_code": 7,
+      "choice": 2,
+      "address": 31532,
+      "model": 96
+    },
+    {
+      "class_code": 7,
+      "choice": 3,
+      "address": 31534,
+      "model": 100
+    },
+    {
+      "class_code": 7,
+      "choice": 4,
+      "address": 31536,
+      "model": 104
+    },
+    {
+      "class_code": 7,
+      "choice": 5,
+      "address": 31538,
+      "model": 108
+    },
+    {
+      "class_code": 7,
+      "choice": 6,
+      "address": 31540,
+      "model": 112
+    },
+    {
+      "class_code": 7,
+      "choice": 7,
+      "address": 31542,
+      "model": 112
+    },
+    {
+      "class_code": 8,
+      "choice": 0,
+      "address": 31544,
+      "model": 172
+    },
+    {
+      "class_code": 8,
+      "choice": 1,
+      "address": 31546,
+      "model": 176
+    },
+    {
+      "class_code": 8,
+      "choice": 2,
+      "address": 31548,
+      "model": 172
+    },
+    {
+      "class_code": 8,
+      "choice": 3,
+      "address": 31550,
+      "model": 176
+    },
+    {
+      "class_code": 8,
+      "choice": 4,
+      "address": 31552,
+      "model": 172
+    },
+    {
+      "class_code": 8,
+      "choice": 5,
+      "address": 31554,
+      "model": 176
+    },
+    {
+      "class_code": 8,
+      "choice": 6,
+      "address": 31556,
+      "model": 172
+    },
+    {
+      "class_code": 8,
+      "choice": 7,
+      "address": 31558,
+      "model": 176
+    }
+  ],
+  "original_template_first_rows": [
+    {
+      "selector": 0,
+      "row": 30729,
+      "model": 228
+    },
+    {
+      "selector": 1,
+      "row": 30779,
+      "model": 248
+    },
+    {
+      "selector": 2,
+      "row": 30769,
+      "model": 244
+    },
+    {
+      "selector": 3,
+      "row": 30679,
+      "model": 208
+    },
+    {
+      "selector": 4,
+      "row": 30659,
+      "model": 200
+    },
+    {
+      "selector": 5,
+      "row": 30649,
+      "model": 196
+    },
+    {
+      "selector": 6,
+      "row": 30699,
+      "model": 216
+    },
+    {
+      "selector": 7,
+      "row": 30689,
+      "model": 212
+    },
+    {
+      "selector": 8,
+      "row": 30749,
+      "model": 236
+    },
+    {
+      "selector": 9,
+      "row": 30709,
+      "model": 220
+    },
+    {
+      "selector": 10,
+      "row": 30719,
+      "model": 224
+    },
+    {
+      "selector": 11,
+      "row": 30799,
+      "model": 0
+    },
+    {
+      "selector": 12,
+      "row": 30759,
+      "model": 240
+    },
+    {
+      "selector": 13,
+      "row": 30669,
+      "model": 204
+    },
+    {
+      "selector": 14,
+      "row": 30789,
+      "model": 252
+    },
+    {
+      "selector": 15,
+      "row": 30739,
+      "model": 232
+    }
+  ],
+  "all_covered_writer_values_divisible_by_four": true,
+  "covered_writer_can_create_odd_ModelOffset": false,
+  "source_template_rows_and_model_tables_assumed_unchanged": true,
+  "scheduled_class_domain_assumed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "random_bias_domain": [
+    0,
+    32
+  ],
+  "classifier_cached_report": "Tools/Disasm/Reports/ActionRegionTypeVerification.json",
+  "classifier_cached_report_sha256": "6fecfcdd03cf059ac37353800a57a914e760794e8cc7947d139997cb38c4bf17",
+  "classifier_model_rerun": false,
+  "vector_store_6918_has_odd_addresses_and_cannot_hit_even_ModelOffset": true,
+  "all_vector_byte_writers": [
+    {
+      "offset": 0,
+      "PC": 26850
+    },
+    {
+      "offset": 1,
+      "PC": 26853
+    },
+    {
+      "offset": 2,
+      "PC": 26864
+    },
+    {
+      "offset": 3,
+      "PC": 26867
+    },
+    {
+      "offset": 4,
+      "PC": 26890
+    },
+    {
+      "offset": 5,
+      "PC": 26893
+    },
+    {
+      "offset": 6,
+      "PC": 26904
+    },
+    {
+      "offset": 7,
+      "PC": 26907
+    },
+    {
+      "offset": 8,
+      "PC": 26930
+    },
+    {
+      "offset": 9,
+      "PC": 26933
+    },
+    {
+      "offset": 10,
+      "PC": 26944
+    },
+    {
+      "offset": 11,
+      "PC": 26947
+    }
+  ],
+  "conditional_wide_vector_ModelOffset_aliases": [
+    {
+      "record_index": 0,
+      "address": 41222,
+      "iteration": 125,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 126,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 130
+    },
+    {
+      "record_index": 1,
+      "address": 41286,
+      "iteration": 130,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 131,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 125
+    },
+    {
+      "record_index": 2,
+      "address": 41350,
+      "iteration": 135,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 136,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 120
+    },
+    {
+      "record_index": 3,
+      "address": 41414,
+      "iteration": 141,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 142,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 114
+    },
+    {
+      "record_index": 4,
+      "address": 41478,
+      "iteration": 146,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 147,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 109
+    },
+    {
+      "record_index": 5,
+      "address": 41542,
+      "iteration": 151,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 152,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 104
+    },
+    {
+      "record_index": 6,
+      "address": 41606,
+      "iteration": 157,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 158,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 98
+    },
+    {
+      "record_index": 7,
+      "address": 41670,
+      "iteration": 162,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 163,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 93
+    },
+    {
+      "record_index": 8,
+      "address": 41734,
+      "iteration": 167,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 168,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 88
+    },
+    {
+      "record_index": 9,
+      "address": 41798,
+      "iteration": 173,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 174,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 82
+    },
+    {
+      "record_index": 10,
+      "address": 41862,
+      "iteration": 178,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 179,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 77
+    },
+    {
+      "record_index": 11,
+      "address": 41926,
+      "iteration": 183,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 184,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 72
+    },
+    {
+      "record_index": 12,
+      "address": 41990,
+      "iteration": 189,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 190,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 66
+    },
+    {
+      "record_index": 13,
+      "address": 42054,
+      "iteration": 194,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 195,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 61
+    },
+    {
+      "record_index": 14,
+      "address": 42118,
+      "iteration": 199,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 200,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 56
+    },
+    {
+      "record_index": 15,
+      "address": 42182,
+      "iteration": 205,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 206,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 50
+    },
+    {
+      "record_index": 16,
+      "address": 42246,
+      "iteration": 210,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 211,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 45
+    },
+    {
+      "record_index": 17,
+      "address": 42310,
+      "iteration": 215,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 216,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 40
+    },
+    {
+      "record_index": 18,
+      "address": 42374,
+      "iteration": 221,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 222,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 34
+    },
+    {
+      "record_index": 19,
+      "address": 42438,
+      "iteration": 226,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 227,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 29
+    },
+    {
+      "record_index": 20,
+      "address": 42502,
+      "iteration": 231,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 232,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 24
+    },
+    {
+      "record_index": 21,
+      "address": 42566,
+      "iteration": 237,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 238,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 18
+    },
+    {
+      "record_index": 22,
+      "address": 42630,
+      "iteration": 242,
+      "vector_byte_offset": 7,
+      "writer_PC": 26907,
+      "first_nonzero_count": 243,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 13
+    },
+    {
+      "record_index": 23,
+      "address": 42694,
+      "iteration": 247,
+      "vector_byte_offset": 11,
+      "writer_PC": 26947,
+      "first_nonzero_count": 248,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 8
+    },
+    {
+      "record_index": 24,
+      "address": 42758,
+      "iteration": 253,
+      "vector_byte_offset": 3,
+      "writer_PC": 26867,
+      "first_nonzero_count": 254,
+      "raw_count_zero_writes": false,
+      "raw_count_values_that_write": 2
+    }
+  ],
+  "raw_count_zero_returns_before_loop": true,
+  "wide_vector_entry_execution_cases": [
+    {
+      "count": 0,
+      "steps": 3,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 1,
+      "steps": 86,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 2,
+      "steps": 138,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 3,
+      "steps": 190,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 4,
+      "steps": 242,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 5,
+      "steps": 294,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 6,
+      "steps": 346,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 7,
+      "steps": 398,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 8,
+      "steps": 450,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 9,
+      "steps": 502,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 10,
+      "steps": 554,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 11,
+      "steps": 606,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 12,
+      "steps": 658,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 13,
+      "steps": 710,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 14,
+      "steps": 762,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 15,
+      "steps": 814,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 16,
+      "steps": 866,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 17,
+      "steps": 918,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 18,
+      "steps": 970,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 19,
+      "steps": 1022,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 20,
+      "steps": 1074,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 21,
+      "steps": 1126,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 22,
+      "steps": 1178,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 23,
+      "steps": 1230,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 24,
+      "steps": 1282,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 25,
+      "steps": 1334,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 26,
+      "steps": 1386,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 27,
+      "steps": 1438,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 28,
+      "steps": 1490,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 29,
+      "steps": 1542,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 30,
+      "steps": 1594,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 31,
+      "steps": 1646,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 32,
+      "steps": 1698,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 33,
+      "steps": 1750,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 34,
+      "steps": 1802,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 35,
+      "steps": 1854,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 36,
+      "steps": 1906,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 37,
+      "steps": 1958,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 38,
+      "steps": 2010,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 39,
+      "steps": 2062,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 40,
+      "steps": 2114,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 41,
+      "steps": 2166,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 42,
+      "steps": 2218,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 43,
+      "steps": 2270,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 44,
+      "steps": 2322,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 45,
+      "steps": 2374,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 46,
+      "steps": 2426,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 47,
+      "steps": 2478,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 48,
+      "steps": 2530,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 49,
+      "steps": 2582,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 50,
+      "steps": 2634,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 51,
+      "steps": 2686,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 52,
+      "steps": 2738,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 53,
+      "steps": 2790,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 54,
+      "steps": 2842,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 55,
+      "steps": 2894,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 56,
+      "steps": 2946,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 57,
+      "steps": 2998,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 58,
+      "steps": 3050,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 59,
+      "steps": 3102,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 60,
+      "steps": 3154,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 61,
+      "steps": 3206,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 62,
+      "steps": 3258,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 63,
+      "steps": 3310,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 64,
+      "steps": 3362,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 65,
+      "steps": 3414,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 66,
+      "steps": 3466,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 67,
+      "steps": 3518,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 68,
+      "steps": 3570,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 69,
+      "steps": 3622,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 70,
+      "steps": 3674,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 71,
+      "steps": 3726,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 72,
+      "steps": 3778,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 73,
+      "steps": 3830,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 74,
+      "steps": 3882,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 75,
+      "steps": 3934,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 76,
+      "steps": 3986,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 77,
+      "steps": 4038,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 78,
+      "steps": 4090,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 79,
+      "steps": 4142,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 80,
+      "steps": 4194,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 81,
+      "steps": 4246,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 82,
+      "steps": 4298,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 83,
+      "steps": 4350,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 84,
+      "steps": 4402,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 85,
+      "steps": 4454,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 86,
+      "steps": 4506,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 87,
+      "steps": 4558,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 88,
+      "steps": 4610,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 89,
+      "steps": 4662,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 90,
+      "steps": 4714,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 91,
+      "steps": 4766,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 92,
+      "steps": 4818,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 93,
+      "steps": 4870,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 94,
+      "steps": 4922,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 95,
+      "steps": 4974,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 96,
+      "steps": 5026,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 97,
+      "steps": 5078,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 98,
+      "steps": 5130,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 99,
+      "steps": 5182,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 100,
+      "steps": 5234,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 101,
+      "steps": 5286,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 102,
+      "steps": 5338,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 103,
+      "steps": 5390,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 104,
+      "steps": 5442,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 105,
+      "steps": 5494,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 106,
+      "steps": 5546,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 107,
+      "steps": 5598,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 108,
+      "steps": 5650,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 109,
+      "steps": 5702,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 110,
+      "steps": 5754,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 111,
+      "steps": 5806,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 112,
+      "steps": 5858,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 113,
+      "steps": 5910,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 114,
+      "steps": 5962,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 115,
+      "steps": 6014,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 116,
+      "steps": 6066,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 117,
+      "steps": 6118,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 118,
+      "steps": 6170,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 119,
+      "steps": 6222,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 120,
+      "steps": 6274,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 121,
+      "steps": 6326,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 122,
+      "steps": 6378,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 123,
+      "steps": 6430,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 124,
+      "steps": 6482,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 125,
+      "steps": 6534,
+      "ModelOffset_writes": []
+    },
+    {
+      "count": 126,
+      "steps": 6586,
+      "ModelOffset_writes": [
+        41222
+      ]
+    },
+    {
+      "count": 127,
+      "steps": 6638,
+      "ModelOffset_writes": [
+        41222
+      ]
+    },
+    {
+      "count": 128,
+      "steps": 6690,
+      "ModelOffset_writes": [
+        41222
+      ]
+    },
+    {
+      "count": 129,
+      "steps": 6742,
+      "ModelOffset_writes": [
+        41222
+      ]
+    },
+    {
+      "count": 130,
+      "steps": 6794,
+      "ModelOffset_writes": [
+        41222
+      ]
+    },
+    {
+      "count": 131,
+      "steps": 6846,
+      "ModelOffset_writes": [
+        41222,
+        41286
+      ]
+    },
+    {
+      "count": 132,
+      "steps": 6898,
+      "ModelOffset_writes": [
+        41222,
+        41286
+      ]
+    },
+    {
+      "count": 133,
+      "steps": 6950,
+      "ModelOffset_writes": [
+        41222,
+        41286
+      ]
+    },
+    {
+      "count": 134,
+      "steps": 7002,
+      "ModelOffset_writes": [
+        41222,
+        41286
+      ]
+    },
+    {
+      "count": 135,
+      "steps": 7054,
+      "ModelOffset_writes": [
+        41222,
+        41286
+      ]
+    },
+    {
+      "count": 136,
+      "steps": 7106,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 137,
+      "steps": 7158,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 138,
+      "steps": 7210,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 139,
+      "steps": 7262,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 140,
+      "steps": 7314,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 141,
+      "steps": 7366,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350
+      ]
+    },
+    {
+      "count": 142,
+      "steps": 7418,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414
+      ]
+    },
+    {
+      "count": 143,
+      "steps": 7470,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414
+      ]
+    },
+    {
+      "count": 144,
+      "steps": 7522,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414
+      ]
+    },
+    {
+      "count": 145,
+      "steps": 7574,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414
+      ]
+    },
+    {
+      "count": 146,
+      "steps": 7626,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414
+      ]
+    },
+    {
+      "count": 147,
+      "steps": 7678,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478
+      ]
+    },
+    {
+      "count": 148,
+      "steps": 7730,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478
+      ]
+    },
+    {
+      "count": 149,
+      "steps": 7782,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478
+      ]
+    },
+    {
+      "count": 150,
+      "steps": 7834,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478
+      ]
+    },
+    {
+      "count": 151,
+      "steps": 7886,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478
+      ]
+    },
+    {
+      "count": 152,
+      "steps": 7938,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 153,
+      "steps": 7990,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 154,
+      "steps": 8042,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 155,
+      "steps": 8094,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 156,
+      "steps": 8146,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 157,
+      "steps": 8198,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542
+      ]
+    },
+    {
+      "count": 158,
+      "steps": 8250,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606
+      ]
+    },
+    {
+      "count": 159,
+      "steps": 8302,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606
+      ]
+    },
+    {
+      "count": 160,
+      "steps": 8354,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606
+      ]
+    },
+    {
+      "count": 161,
+      "steps": 8406,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606
+      ]
+    },
+    {
+      "count": 162,
+      "steps": 8458,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606
+      ]
+    },
+    {
+      "count": 163,
+      "steps": 8510,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670
+      ]
+    },
+    {
+      "count": 164,
+      "steps": 8562,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670
+      ]
+    },
+    {
+      "count": 165,
+      "steps": 8614,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670
+      ]
+    },
+    {
+      "count": 166,
+      "steps": 8666,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670
+      ]
+    },
+    {
+      "count": 167,
+      "steps": 8718,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670
+      ]
+    },
+    {
+      "count": 168,
+      "steps": 8770,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 169,
+      "steps": 8822,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 170,
+      "steps": 8874,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 171,
+      "steps": 8926,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 172,
+      "steps": 8978,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 173,
+      "steps": 9030,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734
+      ]
+    },
+    {
+      "count": 174,
+      "steps": 9082,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798
+      ]
+    },
+    {
+      "count": 175,
+      "steps": 9134,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798
+      ]
+    },
+    {
+      "count": 176,
+      "steps": 9186,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798
+      ]
+    },
+    {
+      "count": 177,
+      "steps": 9238,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798
+      ]
+    },
+    {
+      "count": 178,
+      "steps": 9290,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798
+      ]
+    },
+    {
+      "count": 179,
+      "steps": 9342,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862
+      ]
+    },
+    {
+      "count": 180,
+      "steps": 9394,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862
+      ]
+    },
+    {
+      "count": 181,
+      "steps": 9446,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862
+      ]
+    },
+    {
+      "count": 182,
+      "steps": 9498,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862
+      ]
+    },
+    {
+      "count": 183,
+      "steps": 9550,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862
+      ]
+    },
+    {
+      "count": 184,
+      "steps": 9602,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 185,
+      "steps": 9654,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 186,
+      "steps": 9706,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 187,
+      "steps": 9758,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 188,
+      "steps": 9810,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 189,
+      "steps": 9862,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926
+      ]
+    },
+    {
+      "count": 190,
+      "steps": 9914,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990
+      ]
+    },
+    {
+      "count": 191,
+      "steps": 9966,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990
+      ]
+    },
+    {
+      "count": 192,
+      "steps": 10018,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990
+      ]
+    },
+    {
+      "count": 193,
+      "steps": 10070,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990
+      ]
+    },
+    {
+      "count": 194,
+      "steps": 10122,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990
+      ]
+    },
+    {
+      "count": 195,
+      "steps": 10174,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054
+      ]
+    },
+    {
+      "count": 196,
+      "steps": 10226,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054
+      ]
+    },
+    {
+      "count": 197,
+      "steps": 10278,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054
+      ]
+    },
+    {
+      "count": 198,
+      "steps": 10330,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054
+      ]
+    },
+    {
+      "count": 199,
+      "steps": 10382,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054
+      ]
+    },
+    {
+      "count": 200,
+      "steps": 10434,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 201,
+      "steps": 10486,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 202,
+      "steps": 10538,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 203,
+      "steps": 10590,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 204,
+      "steps": 10642,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 205,
+      "steps": 10694,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118
+      ]
+    },
+    {
+      "count": 206,
+      "steps": 10746,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182
+      ]
+    },
+    {
+      "count": 207,
+      "steps": 10798,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182
+      ]
+    },
+    {
+      "count": 208,
+      "steps": 10850,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182
+      ]
+    },
+    {
+      "count": 209,
+      "steps": 10902,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182
+      ]
+    },
+    {
+      "count": 210,
+      "steps": 10954,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182
+      ]
+    },
+    {
+      "count": 211,
+      "steps": 11006,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246
+      ]
+    },
+    {
+      "count": 212,
+      "steps": 11058,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246
+      ]
+    },
+    {
+      "count": 213,
+      "steps": 11110,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246
+      ]
+    },
+    {
+      "count": 214,
+      "steps": 11162,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246
+      ]
+    },
+    {
+      "count": 215,
+      "steps": 11214,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246
+      ]
+    },
+    {
+      "count": 216,
+      "steps": 11266,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 217,
+      "steps": 11318,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 218,
+      "steps": 11370,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 219,
+      "steps": 11422,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 220,
+      "steps": 11474,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 221,
+      "steps": 11526,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310
+      ]
+    },
+    {
+      "count": 222,
+      "steps": 11578,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374
+      ]
+    },
+    {
+      "count": 223,
+      "steps": 11630,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374
+      ]
+    },
+    {
+      "count": 224,
+      "steps": 11682,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374
+      ]
+    },
+    {
+      "count": 225,
+      "steps": 11734,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374
+      ]
+    },
+    {
+      "count": 226,
+      "steps": 11786,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374
+      ]
+    },
+    {
+      "count": 227,
+      "steps": 11838,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438
+      ]
+    },
+    {
+      "count": 228,
+      "steps": 11890,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438
+      ]
+    },
+    {
+      "count": 229,
+      "steps": 11942,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438
+      ]
+    },
+    {
+      "count": 230,
+      "steps": 11994,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438
+      ]
+    },
+    {
+      "count": 231,
+      "steps": 12046,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438
+      ]
+    },
+    {
+      "count": 232,
+      "steps": 12098,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 233,
+      "steps": 12150,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 234,
+      "steps": 12202,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 235,
+      "steps": 12254,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 236,
+      "steps": 12306,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 237,
+      "steps": 12358,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502
+      ]
+    },
+    {
+      "count": 238,
+      "steps": 12410,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566
+      ]
+    },
+    {
+      "count": 239,
+      "steps": 12462,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566
+      ]
+    },
+    {
+      "count": 240,
+      "steps": 12514,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566
+      ]
+    },
+    {
+      "count": 241,
+      "steps": 12566,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566
+      ]
+    },
+    {
+      "count": 242,
+      "steps": 12618,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566
+      ]
+    },
+    {
+      "count": 243,
+      "steps": 12670,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630
+      ]
+    },
+    {
+      "count": 244,
+      "steps": 12722,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630
+      ]
+    },
+    {
+      "count": 245,
+      "steps": 12774,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630
+      ]
+    },
+    {
+      "count": 246,
+      "steps": 12826,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630
+      ]
+    },
+    {
+      "count": 247,
+      "steps": 12878,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630
+      ]
+    },
+    {
+      "count": 248,
+      "steps": 12930,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 249,
+      "steps": 12982,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 250,
+      "steps": 13034,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 251,
+      "steps": 13086,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 252,
+      "steps": 13138,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 253,
+      "steps": 13190,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694
+      ]
+    },
+    {
+      "count": 254,
+      "steps": 13242,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694,
+        42758
+      ]
+    },
+    {
+      "count": 255,
+      "steps": 13294,
+      "ModelOffset_writes": [
+        41222,
+        41286,
+        41350,
+        41414,
+        41478,
+        41542,
+        41606,
+        41670,
+        41734,
+        41798,
+        41862,
+        41926,
+        41990,
+        42054,
+        42118,
+        42182,
+        42246,
+        42310,
+        42374,
+        42438,
+        42502,
+        42566,
+        42630,
+        42694,
+        42758
+      ]
+    }
+  ],
+  "wide_vector_execution_scope": "688A_to_before_6950_or_zero_count_return",
+  "wide_vector_full_memory_compared": true,
+  "direct_count_writer_report": "Tools/Disasm/Reports/WideCountDirectWriterInspection.json",
+  "direct_count_writer_report_sha256": "9d4bcd329ddb300c613971d13aa7019c85304270d7be677706d4caed724927e8",
+  "direct_count_writer_domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "original_count_or_repeated_direct_writer_cannot_reach_ModelOffset": true,
+  "direct_count_writer_assumptions": [
+    "исходные команды не изменены, кроме зарегистрированных операндов",
+    "стек не перекрывает код и данные вызванной цепочки",
+    "IRQ не вмешиваются",
+    "вызовы детей возвращаются обычным путём"
+  ],
+  "natural_large_count_reachability_proved": false,
+  "indirect_block_stack_generated_or_modified_address_writers_exhausted": false,
+  "other_index_displacements_with_other_bases_exhausted": false,
+  "natural_game_reachability_of_all_producer_inputs_proved": false,
+  "all_current_game_ModelOffset_values_divisible_by_four_proved": false,
+  "complete_consumer_graph_of_record_tails_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -4,9 +4,14 @@ import json
 from CheckIntro import ROOT,original_memory,execute
 from CheckActionParameterActivation import RecordedBanks
 from CheckMusic import Simulator,get_registers,PC,SP
+from PackedRefreshTrace import PackedRefreshTrace
+from skoolkit.simutils import I,R,IFF,IM,T
 
 
 def main():
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_text('utf-8'))
+    rows=[row for region in flow if region['name']=='Intro' for row in region['instructions']
+          if 0x6827<=row['address']<0x68A4]
     base_memory=original_memory();patches=[]
     for phase in (0,128):
         memory=original_memory();memory[0x67F2]=phase
@@ -39,7 +44,7 @@ def main():
                     'DE':0x2468,'BC':(flags*257)&65535,'IX':0xABCD,'IY':0x5C3A,
                     '^HL':0xFEDC,'^DE':0xBA98,'^BC':0x7654,'^AF':0x3210,
                     'SP':stack,'PC':0x6827},None,False)
-                initial[14],initial[26],initial[27]=flags,flags&1,flags%3
+                initial[I],initial[R],initial[IFF],initial[IM]=flags,flags,flags&1,flags%3
                 expected=[bytearray(b) for b in memory.banks];writes=[]
 
                 def put(address,value):
@@ -61,19 +66,36 @@ def main():
                 final_de=0x94C0+shift
                 wanted[2:8]=[final_bc>>8,final_bc&255,final_de>>8,final_de&255,0x84,0xA1]
                 wanted[SP],wanted[PC]=stack+2,0x3FFF
+                wanted[R]=(initial[R]&128)|((initial[R]+4034)&127)
                 simulator.registers[:]=initial;memory.writes=[];memory.recording=True
-                simulator.run(start=0x6827,stop=0x3FFF);memory.recording=False
+                trace=PackedRefreshTrace(rows,initial[R]);r=simulator.registers;record=0
+                trace.instructions[0x683A]=bytes((patch[1],))
+                trace.instructions[0x68A0]=bytes((0x31,stack&255,stack>>8))
+                for _ in range(2780):
+                    if r[PC]==0x3FFF:break
+                    # Проверка изменяемого курсора по номеру строки независимого расчёта.
+                    if r[PC]==0x6830:
+                        cursor=0x7100+4*record;record+=1
+                        trace.instructions[0x6830]=bytes((0x31,cursor&255,cursor>>8))
+                    trace.before(memory,r[PC],r[R]);simulator.run();trace.after(r[R])
+                else:raise AssertionError(('нет возврата',patch,flags,stack))
+                memory.recording=False;trace.finish(r[R])
+                assert record==38 and trace.m1==4034 and trace.steps==2779
                 # Проверка всех физических записей, включая операнды, при сохранении исходного кода вставки.
-                compared=(*range(15),*range(16,25),26,27)
+                compared=tuple(i for i in range(len(r)) if i!=T)
                 assert all(wanted[i]==simulator.registers[i] for i in compared),(patch,flags,
                     [(i,wanted[i],simulator.registers[i]) for i in compared if wanted[i]!=simulator.registers[i]])
                 assert all(a==b for a,b in zip(expected,memory.banks)),(patch,flags,'RAM')
                 assert Counter(writes)==Counter(memory.writes),(patch,flags,'writes')
+                assert writes==memory.writes and len(writes)==1296,(patch,flags,'write order')
                 cases+=1
     report=dict(passed=True,total_cases=cases,patches_from_actual_phase_code=[list(p) for p in patches],
         correction_register='D',source_pointer_unchanged_by_patch=True,destination_page_increment=1,
         transferred_bytes_per_case=1216,table_records=38,all_initial_flags_values=True,
-        cpu_stack_locations=3,all_registers_except_R=True,all_physical_ram_bytes_proved=True,
+        cpu_stack_locations=3,all_registers_except_time_checked=True,all_physical_ram_bytes_proved=True,
+        all_initial_R_values=True,every_instruction_and_R_step_checked=True,
+        M1_per_call=4034,stepped_instructions_per_call=2779,CPU_writes_per_call=1296,
+        exact_CPU_write_order_address_and_value_checked=True,
         write_multiplicity_proved=True,independent_numeric_oracle=True,
         arbitrary_source_destination_aliases_proved=False,irq_executed=False,native_execution=False,
         timing_proved=False,assembly_executed=False)

@@ -1,6 +1,7 @@
 """Полный исходный цикл перемещения и размера, входные кадры задаются явно без исполнения ISR."""
 from pathlib import Path
 from itertools import product
+from collections import Counter
 import hashlib
 import json
 import random
@@ -12,6 +13,22 @@ from InspectZ80 import decoder
 from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers, A, F, H, L, D, E, PC, SP
 from CheckGlyphRenderer import and_flags
+
+
+class RecordWriteMemory(list):
+    """Наблюдение за записями CPU, подготовка сценария не считается работой процедуры."""
+    watching=False
+    record=0
+    writer_pc=0
+
+    def __setitem__(self,index,value):
+        super().__setitem__(index,value)
+        if not self.watching:
+            return
+        addresses=range(*index.indices(len(self))) if isinstance(index,slice) else (index,)
+        for address in addresses:
+            if self.record<=address<self.record+16:
+                self.record_writes.add((self.writer_pc,address-self.record))
 
 
 def signed(value):
@@ -45,11 +62,14 @@ def resize_axis(position,size,delta,screen,minimum):
     return max(1-position,min(screen-position,value))
 
 
-def main():
+def main(trade_panel_only=False):
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     entry = next(e for e in manifest["entries"] if e["slot"] == 4)
     source = (ROOT / (entry["path"]+".sectors.bin")).read_bytes()
-    memory = [0]*65536
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+    assert disk[entry['offset']:entry['offset']+len(source)]==source
+    memory = RecordWriteMemory([0]*65536)
     memory[0x6000:] = source
     memory[0x6322:0x7F8C] = source[0x5CE:0x2238]
     flow = json.loads((ROOT / "Tools/Disasm/Reports/ControlFlow.json").read_text(encoding="utf-8"))
@@ -70,6 +90,8 @@ def main():
     observed = {}
     counts = {"move":0,"resize":0,"none":0}
     wakeups = spins = multi = 0
+    field_writers=Counter()
+    field_offsets={action:set() for action in counts}
     motion = (0x6586,0x6587,0x6588,0x6589,0x66E8,0x66E9,0x66EA,0x66EB)
     mutable = {0xC9B0,0xC9B3,0xC9BE,0xCA1F,0xCA76,0xCA7B,0xCAAB,0xCAB0,0xCADE}
 
@@ -82,6 +104,7 @@ def main():
                 observed[f"{pc:04X}"] = raw.hex()
             elif pc not in mutable:
                 raise ValueError(f"Непредусмотренная подмена инструкции #{pc:04X}")
+        memory.writer_pc=pc
         simulator.run()
 
     def execute(geometry,pixel,flags,zero,frames,key=0,spin=False,owner=1,invalid_index=False):
@@ -129,6 +152,9 @@ def main():
         original_a = (flags*73+key+17)&255
         simulator.registers[A],simulator.registers[F] = original_a,0x40 if zero else 1
         simulator.registers[PC] = 0xC87C
+        memory.record=record
+        memory.record_writes=set()
+        memory.watching=True
         hold = 1 if zero else 2
         iteration = 0
         spun = False
@@ -167,6 +193,13 @@ def main():
                 trace_step()
         else:
             raise ValueError("Цикл изменения геометрии не завершился")
+        memory.watching=False
+        # Проверка всех промежуточных записей, последующее восстановление байта не скрывает его изменение.
+        allowed_offsets={'move':{0,1},'resize':{2,3},'none':set()}[action]
+        actual_offsets={offset for _,offset in memory.record_writes}
+        assert actual_offsets==allowed_offsets,(action,memory.record_writes)
+        field_offsets[action].update(actual_offsets)
+        field_writers.update(memory.record_writes)
         expected_record = [value&255 for value in current]+original[4:] if action != "none" else original
         expected_f = and_flags(original_a)
         if action != "none":
@@ -186,6 +219,36 @@ def main():
         counts[action] += 1
         wakeups += local_wakes
         multi += int(action != "none" and len(frames)>1)
+        return dict(initial_geometry=list(geometry),initial_pointer=list(pixel),flags=flags,
+                    input_frames=[list(frame) for frame in frames],action=action,
+                    minimum=minimum,final_geometry=memory[record:record+4],
+                    final_pointer=memory[0x6307:0x6309],modeled_wakeups=local_wakes)
+
+    if trade_panel_only:
+        disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+        assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+        assert source==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+        # Сверка исходных Flags и сохранённых размеров торгового Item34.
+        physical_record=source[0x931D:0x932D]
+        assert physical_record[4]==1 and list(physical_record[10:12])==[25,19]
+        # Проверка исходного разрешения размера и отдельного контроля запрещающего бита.
+        profiles=[execute((6,2,25,19),(48,160),flags,True,[(100,80)],key=34)
+                  for flags in (1,3)]
+        assert profiles[0]['final_geometry']==[6,2,11,11]
+        assert profiles[1]['final_geometry']==[6,2,25,19]
+        report=dict(passed=True,cases=len(profiles),profiles=profiles,
+                    original_disk_sha256=manifest['sha256'],
+                    source_sha256=hashlib.sha256(source).hexdigest(),
+                    item34_original_flags=physical_record[4],
+                    item34_original_saved_size=list(physical_record[10:12]),
+                    original_visited=observed,full_tracker_executed=True,
+                    initial_position_and_owner_prepared=True,input_frames_prepared=True,
+                    interrupt_handler_executed=False,input_hardware_executed=False,
+                    native_execution_verified=False,assembly_executed=False)
+        destination=ROOT/'Tools/Disasm/Reports/TradePanelResizeGeometryVerification.json'
+        destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(dict(passed=True,cases=len(profiles),report=destination.relative_to(ROOT).as_posix())))
+        return report
 
     geometries = ((0,0,1,1),(3,4,8,6),(24,18,8,6),(30,22,2,2),(-3,-2,8,6),(-5,4,8,4),(6,-2,4,8),(0,0,32,24))
     samples = ((128,96),(255,191),(0,0),(130,98),(64,40))
@@ -213,6 +276,14 @@ def main():
     report = dict(passed=True,method="original_geometry_tracker_against_clipped_move_resize_and_explicit_input_frames",
                   cases=sum(counts.values()),by_action=counts,modeled_wakeups=wakeups,wait_spins=spins,multi_iteration_cases=multi,
                   source_sha256=hashlib.sha256(source).hexdigest(),original_visited=observed,
+                  source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  original_disk_sha256=manifest['sha256'],
+                  selected_record_every_intermediate_store_checked=True,
+                  selected_record_store_offsets_by_action={k:sorted(v) for k,v in field_offsets.items()},
+                  selected_record_writer_cases=[dict(pc=pc,offset=offset,cases=n)
+                      for (pc,offset),n in sorted(field_writers.items())],
+                  selected_record_EventHandler_never_written_in_checked_profiles=True,
+                  all_possible_native_inputs_and_aliases_exhausted=False,
                   interrupt_handler_executed=False,input_hardware_executed=False,native_execution_verified=False,assembly_executed=False)
     (ROOT / "Tools/Disasm/Reports/TrackGeometryVerification.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k != "original_visited"},ensure_ascii=False,indent=2))

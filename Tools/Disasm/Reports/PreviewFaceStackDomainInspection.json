@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "30812f8891bc2137c8447f33a33032efae844671b728bb83ba118f93560b978b",
+  "original_instructions_checked": 4086,
+  "entry": 57254,
+  "result": {
+    "states": 583,
+    "unique_executed_pcs": 337,
+    "write_offsets_from_entry_SP": [
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "exit_SP_offsets": [
+      2
+    ],
+    "write_sites": [
+      {
+        "pc": 57254,
+        "operation": "PUSH BC",
+        "offsets": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "pc": 57255,
+        "operation": "PUSH HL",
+        "offsets": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "pc": 57309,
+        "operation": "PUSH DE",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57331,
+        "operation": "PUSH HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57338,
+        "operation": "EX (SP),HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57341,
+        "operation": "CALL #E869",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57344,
+        "operation": "PUSH HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57345,
+        "operation": "PUSH DE",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "pc": 57347,
+        "operation": "CALL #E869",
+        "offsets": [
+          -10,
+          -9
+        ]
+      },
+      {
+        "pc": 59499,
+        "operation": "PUSH AF",
+        "offsets": [
+          -12,
+          -11,
+          -8,
+          -7
+        ]
+      }
+    ],
+    "EX_SP_HL_offsets": [
+      -6,
+      -5
+    ]
+  },
+  "sufficient_fixed_RAM_entry_SP_interval": [
+    16396,
+    49150
+  ],
+  "sufficient_interval_values_checked": 32755,
+  "sufficient_interval_prevents_stack_writes_in_bank_window": true,
+  "negative_controls_rejected": 2,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "prerequisites": [
+    "Исходные команды и цели переходов сохранены",
+    "Стек не перекрывает код, заголовок грани и читаемые координаты",
+    "IRQ, NMI и другие писатели не повреждают слова стека"
+  ],
+  "scope": "Смещения стековых записей от входного S, оба вызова MultiplyPreviewSignedWords",
+  "excluded": [
+    "Доказательство фактического S во всех вызывающих путях",
+    "Значения результатов арифметики и стековых данных",
+    "Глобальная недостижимость дополнительных режимов масок"
+  ]
+}

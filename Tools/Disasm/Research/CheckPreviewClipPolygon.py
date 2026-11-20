@@ -10,6 +10,7 @@ from CheckClipGeometry import classify
 from CheckPreviewClipCaseSemantics import expected
 from CheckGlyphRenderer import compare_flags
 from PreviewEdgeRasterOracle import column_context
+from CheckPreviewFrame import FrameRefreshTrace
 
 
 def main():
@@ -18,6 +19,13 @@ def main():
  cases={(c['first'],c['second']):c for c in json.loads((ROOT/'Tools/Disasm/Reports/PreviewClipDecisionPaths.json').read_text('utf-8'))['cases']}
  rng=random.Random(0xE171);counts=collections.Counter();cases_run=edges=wraps=0;lengths=(1,2,3,4,7,15,31,127,128,255,256)
  profiles=((15,23,16,24),(63,63,64,64),(127,95,128,96),(207,111,208,112),(239,175,240,176),(255,255,256,256))
+ flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes());opcode_rows=[]
+ for region in flow:
+  if region['name']!='D3D':continue
+  for row in region['instructions']:
+   code=bytes.fromhex(row['hex']);size=4 if code[:2] in (b'\xdd\xcb',b'\xfd\xcb') else 2 if code[0] in (0xCB,0xDD,0xED,0xFD) else 1
+   opcode_rows.append(dict(address=row['address'],hex=code[:size].hex()))
+ trace=FrameRefreshTrace(opcode_rows,0);seeds=set();full_costs=[];own_costs=[]
  for profile in profiles:
   max_col,max_row,_,_=profile;m[0x7FFE:0x8000]=bytes((255,63));s.registers[:]=initial;r=s.registers;r[6]=max_row;r[7]=max_col;r[4]=r[5]=0
   # Настройка исходных операндов, модель не заменяет дисковые команды константами рабочего окна.
@@ -40,8 +48,20 @@ def main():
     start=0x8CF0+(number&1)*15;m[start:start+length]=bytes(i*5 for i in indices);m[0xC7FF:0xC901]=bytes([0xA7])*258
     m[0xC24F]=0xFF;m[0xC250]=0xFF;m[0xC22B]=0xFF;m[0x7FFE:0x8000]=bytes((255,63));s.registers[:]=initial;r=s.registers
     r[6]=start>>8;r[7]=start&255;r[2]=length&255;r[3]=number*37&255
+    seed=cases_run&255;r[15]=seed;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;system=(r[14],r[26],r[27]);seeds.add(seed)
+    trace.initial_r=seed;trace.m1=trace.steps=0;trace.prefix_counts.clear();r[24]=0xE171;own=0
     # Проверка реального обхода и всех помощников, включая его собственный кадр E1E2 и общую инструкцию RET E1EB.
-    s.run(start=0xE171,stop=0x3FFF);r=s.registers;remaining=length-processed
+    for _ in range(250000):
+     pc=r[24]
+     if pc==0x3FFF:break
+     # Общий RET E1EB принадлежит внешнему обходу только при восстановленном входном CPU-SP.
+     if 0xE171<=pc<0xE1EB or pc==0xE1EB and r[12]==0x7FFE:
+      own+=2 if trace.instructions[pc][0] in (0xCB,0xDD,0xED,0xFD) else 1
+     trace.before(m,pc,r[15]);s.run();trace.after(r[15])
+    else:raise AssertionError(('instruction_limit',profile,length,number))
+    trace.finish(r[15]);assert own==(26+45*processed if special else 32+45*length)
+    assert (r[14],r[26],r[27])==system;full_costs.append(trace.m1);own_costs.append(own)
+    remaining=length-processed
     assert bytes(m[0xC800:0xC900])==page and m[0xC7FF]==m[0xC900]==0xA7,(profile,length,number,special)
     assert m[0xC22B]==cursor and m[0xC24F]==seen and m[0xC250]==0
     assert r[6]*256+r[7]==start+length and r[12]==0x8000 and r[10:12]==initial[10:12] and r[18:24]==initial[18:24]
@@ -57,6 +77,12 @@ def main():
   all_output_page_and_guard_bytes_checked=True,exact_final_hl_bc_af_sp=True,seen_and_block_cleared_from_ff=True,real_all_d3d_arithmetic=True,
   original_input_indices_cross_page_boundary=True,independent_geometry_proof=False,nonzero_minima_checked=False,all_final_de_afprime_ix_proved=False,
   irq_executed=False,native_execution=False,assembly_executed=False)
+ assert seeds==set(range(256))
+ report.update(all_initial_R_values=True,every_instruction_R_checked=True,immutable_opcode_and_prefix_bytes_checked=True,
+  mutable_immediate_operands_not_checked_each_step=True,common_RET_counted_by_outer_CPU_SP=True,
+  own_M1_normal='32+45*n',own_M1_special='26+45*processed_edges',
+  own_M1_observed=dict(min=min(own_costs),max=max(own_costs)),full_M1_observed=dict(min=min(full_costs),max=max(full_costs)),
+  R_bit7_and_varied_I_IM_IFF_preserved=True,independent_full_clipper_M1_oracle=False)
  (ROOT/'Tools/Disasm/Reports/PreviewClipPolygonVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

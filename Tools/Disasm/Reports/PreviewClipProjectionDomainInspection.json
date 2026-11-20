@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dependency_depth_report_sha256": "b0e6fb5efa774d0717347aa1fa2431ed34c78acbb9d65b6167739afe991f6185",
+  "depth_report_recomputed_and_compared": true,
+  "order_certificate_recomputed": true,
+  "centres_by_physical_operand": [
+    {
+      "address": 56039,
+      "word": 36
+    },
+    {
+      "address": 56229,
+      "word": 56
+    }
+  ],
+  "configure_entry": 57361,
+  "configure_HL": 18287,
+  "configure_CPU_instructions": 46,
+  "projection_displacement_bound": 4228,
+  "coordinate_absolute_bound": 4284,
+  "coordinate_difference_absolute_bound": 8456,
+  "distance_from_window_side_absolute_bound": 4395,
+  "signed_product_absolute_bound": 37164120,
+  "signed_product_difference_absolute_bound": 74328240,
+  "unsigned_division_magnitude_bound": 4395,
+  "restored_signed_quotient_absolute_bound": 4396,
+  "coordinate_addition_absolute_bound": 8680,
+  "zero_denominator_excluded_by_geometric_order_certificate": true,
+  "multiplier_8000_excluded_by_bounds": true,
+  "perspective_centre_signed_overflow_excluded_by_bound": true,
+  "assumptions": [
+    "Запись начинается исходными First=Second=0, Third=1500",
+    "Третье слово меняется только через E0B5 с шагами +32 и -32",
+    "Матрица сцены diag(127,127,127), исходная геометрия моделей сохранена",
+    "Обе точки каждой оси используют общие слова центров, настроенные E011",
+    "Старшие байты центров DAE8 и DBA6 сохраняют исходные нули",
+    "Окно настроено как 111 на 71, коды точек соответствуют координатам",
+    "Таблица путей, рабочие кэши и арифметический код не изменены сторонними записями",
+    "Соблюдаются контракты арифметических помощников и исключено вмешательство IRQ"
+  ],
+  "conclusion": "При условном контексте исходной проекции выполнены арифметические предпосылки сертификата клиппинга",
+  "limitations": [
+    "Совместный нативный кадр не исполняется, доказательства компонуются по контрактам",
+    "Повторены CPU-проверки изменения глубины и преобразования, новая CPU-серия исполняет только настройщик границ",
+    "Все внешние писатели, стек, выпуклый порядок и счётчик выходного контура не доказаны",
+    "Сборка и нативная игра не выполнялись"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cases": 752,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_engine_matches_disk": true,
+  "registered_engine_instructions_checked": 1325,
+  "own_original_instruction_bytes_checked": 75,
+  "all_byte_row_counts": true,
+  "zero_row_count_executes_256": true,
+  "full_memory_exact_write_values_and_multiplicity_checked": true,
+  "HL_DE_BC_AF_SP_R_and_base_T_checked": true,
+  "preserved_registers_checked": true,
+  "IFF0_and_IFF1_without_interrupt_requests_checked": true,
+  "max_observed_byte_writes": 6656,
+  "M1_formula": "71*N+1",
+  "base_T_formula": "574*N+5",
+  "scope": "Неизменённая процедура 4A00..4A4A, изменяется только штатный операнд шага 4A44. Подготовленная память, стек 7F40, DE=D780/D7E0, назначения не пересекают код и стек. Записи в 0000..3FFF игнорируются моделью ROM. Все счётчики, выбранные источники и шаги, без IRQ/NMI. Не доказывает все совместные входы, временные задержки реальной памяти или полный кадр.",
+  "assembly_executed": false,
+  "native_execution": false
+}

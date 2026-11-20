@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "original_instructions_checked": 1325,
+  "registered_instruction_bytes": 2570,
+  "profiles": [
+    {
+      "side": 0,
+      "executed_instructions": 305081,
+      "pixel_writes": 25857,
+      "field_accesses": [
+        {
+          "kind": "read",
+          "pc": 18400,
+          "address": 18506,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18400,
+          "address": 18508,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18398,
+          "address": 18589,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18398,
+          "address": 18591,
+          "value": 0
+        }
+      ],
+      "first_code_change": {
+        "writer_pc": 18402,
+        "address": 16432,
+        "instruction_pc": 16432,
+        "old_value": 205,
+        "new_value": 0,
+        "pixel_write_number": 25857
+      },
+      "stop_PC": 18403,
+      "stop_SP": 49150,
+      "changed_instruction_executed_after_write": false
+    },
+    {
+      "side": 1,
+      "executed_instructions": 246270,
+      "pixel_writes": 15352,
+      "field_accesses": [
+        {
+          "kind": "read",
+          "pc": 18329,
+          "address": 18506,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18329,
+          "address": 18508,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18324,
+          "address": 18589,
+          "value": 0
+        },
+        {
+          "kind": "read",
+          "pc": 18324,
+          "address": 18591,
+          "value": 0
+        }
+      ],
+      "first_code_change": {
+        "writer_pc": 18334,
+        "address": 20541,
+        "instruction_pc": 20541,
+        "old_value": 201,
+        "new_value": 0,
+        "pixel_write_number": 15352
+      },
+      "stop_PC": 18335,
+      "stop_SP": 49150,
+      "changed_instruction_executed_after_write": false
+    }
+  ],
+  "fixture_FrameDest": 30464,
+  "fixture_FrameSource": 255,
+  "fixture_BD_index": 0,
+  "fixture_FrameWidth": 0,
+  "fixture_FrameHeight": 0,
+  "fixture_stack_return_at": 49150,
+  "unassigned_flat_memory_initially_zero": true,
+  "flat_64K_memory": true,
+  "physical_bank_switching_and_ROM_write_protection_emulated": false,
+  "real_selector_instructions_executed_with_model_preset_Pentagon_dispatch": true,
+  "observer_enabled_only_during_CPU_run": true,
+  "all_four_unknown_bytes_read_as_mask_or_pixels_before_first_instruction_change": true,
+  "normal_field_semantics_established": false,
+  "arbitrary_initial_memory_profiles_exhausted": false,
+  "actual_boundary_snapshots_rendered": false,
+  "full_game_boot_proved": false,
+  "DOS_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

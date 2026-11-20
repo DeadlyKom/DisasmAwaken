@@ -1,17 +1,21 @@
                 module Text
                 module CallExpression
                 ; Документация [Text](../../Docs/FunctionDetails/Text.md)
-                ; Подробный разбор [ScriptLanguage.md](../../Docs/ScriptLanguage.md)
+                ; Подробный разбор [создание Handler и проверка рамки перед переходом](../../Docs/ExpressionControl.md#происхождение-handler-перед-callexpression)
                 ; -----------------------------------------
                 ; Извлечение левого операнда, обработчика и правого операнда из стека выражений с возвратом результата через PushExpressionWord
                 ; исходная запись 5, файловые смещения #0825..#0848
                 ; In:
                 ;   HL' - адрес за шестью байтами записи FExpressionCall, на CPU-стеке адрес возврата
                 ; Out:
-                ;   перед входом обработчика DE - Left, HL - Handler, BC - Right, HL' уменьшен на шесть
+                ;   перед входом обработчика HL - Handler, DE - Left, BC - Right, HL' - начало записи, входной указатель уменьшен на шесть
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', R, временный CPU-стек и результат в стеке выражений, дополнительные эффекты определяются выбранным обработчиком
                 ; Note:
+                ;   FExpressionCall содержит Left по смещению 0, Handler по 2 и Right по 4, все три поля являются словами
+                ;   на проверенном пути EmitOperator записывает Handler из таблицы одиннадцати операторов до вызова этого диспетчера
+                ;   сам диспетчер не проверяет Handler, передача произвольной рамки не ограничивает адрес обработчика таблицей
+                ;   модель проследила 1670 переходов из 1642 числовых сценариев, переполнение буфера и другие источники Handler этим не исчерпаны
                 ;   до входа обработчика SP меньше исходного на два, сверху адрес PushExpressionWord, исходное слово возврата не меняется
                 ;   собственные PUSH до обработчика используют четыре байта ниже входного SP, два младших повторно принимают Left, Handler и Right
                 ;   до обработчика запись FExpressionCall только читается, её изменение происходит после возврата результата через PushExpressionWord
@@ -31,6 +35,7 @@ Entry:          LD HL, @Text.PushExpressionWord.Entry
                 LD DE, -FExpressionCall
                 ; расчёт начала записи, из указателя вершины вычитается размер FExpressionCall
                 ADD HL, DE
+                ; чтение FExpressionCall.Left для передачи исходного левого значения оператору
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
@@ -40,6 +45,7 @@ Entry:          LD HL, @Text.PushExpressionWord.Entry
                 EXX
                 POP DE
                 EXX
+                ; чтение FExpressionCall.Handler, записанного при подготовке текущего вызова
                 LD E, (HL)
                 INC HL
                 LD D, (HL)
@@ -49,6 +55,7 @@ Entry:          LD HL, @Text.PushExpressionWord.Entry
                 EXX
                 POP HL
                 EXX
+                ; чтение FExpressionCall.Right для передачи правого значения через основной BC
                 LD E, (HL)
                 INC HL
                 LD D, (HL)

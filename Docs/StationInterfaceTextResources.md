@@ -6,8 +6,8 @@
 |---|---|---|
 | E39A..E4A9 | [CaptionLabels.bin](../Source/Station/Resources/CaptionLabels.bin) | [DrawCaptionItem](../Source/Station/DrawCaptionItem.asm) |
 | E4AA..EA3A | [CenteredItemTexts.bin](../Source/Station/Resources/CenteredItemTexts.bin) | [DrawCenteredItem](../Source/Station/DrawCenteredItem.asm) |
-| EA3B..EA88 | [LegalStatusLabels.bin](../Source/Station/Resources/LegalStatusLabels.bin) | [DrawItem00](../Source/Station/DrawItem00.asm) |
-| EA89..EA9A | [StatusFieldLabels.bin](../Source/Station/Resources/StatusFieldLabels.bin) | [DrawItem00](../Source/Station/DrawItem00.asm) |
+| EA3B..EA88 | [LegalStatusLabels.bin](../Source/Station/Resources/LegalStatusLabels.bin) | [DrawPlayerStatus](../Source/Station/DrawPlayerStatus.asm) |
+| EA89..EA9A | [StatusFieldLabels.bin](../Source/Station/Resources/StatusFieldLabels.bin) | [DrawPlayerStatus](../Source/Station/DrawPlayerStatus.asm) |
 | EA9B..EB81 | [SystemInfoTemplate.bin](../Source/Station/Resources/SystemInfoTemplate.bin) | [DrawSystemInfoPanel](../Source/Station/DrawSystemInfoPanel.asm) |
 | EB82..EB8C | [NoPlanetsText.bin](../Source/Station/Resources/NoPlanetsText.bin) | [DrawSystemInfoPanel](../Source/Station/DrawSystemInfoPanel.asm) |
 | EB8D..EBC1 | [GovernmentLabels.bin](../Source/Station/Resources/GovernmentLabels.bin) | [PrintSystemTraits](../Source/Station/PrintSystemTraits.asm) |

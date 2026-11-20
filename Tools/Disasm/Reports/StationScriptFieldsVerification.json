@@ -25,6 +25,125 @@
       39506
     ]
   ],
+  "original_market_script": {
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "active_script_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+    "active_script_bytes": 1161,
+    "symbol_addresses": {
+      "e": [],
+      "m": [
+        51921,
+        52037,
+        52154,
+        52379,
+        52732,
+        52935
+      ],
+      "p": [],
+      "t": [
+        52261,
+        52295
+      ]
+    },
+    "classified_occurrences": [
+      {
+        "address": 51921,
+        "context": "G.m>J",
+        "lexical_role": "market_projected_load_suffix"
+      },
+      {
+        "address": 52037,
+        "context": ":m11",
+        "lexical_role": "queue_text_command"
+      },
+      {
+        "address": 52154,
+        "context": ":m11",
+        "lexical_role": "queue_text_command"
+      },
+      {
+        "address": 52379,
+        "context": ":m11",
+        "lexical_role": "queue_text_command"
+      },
+      {
+        "address": 52732,
+        "context": ":m11",
+        "lexical_role": "queue_text_command"
+      },
+      {
+        "address": 52935,
+        "context": "\rm15",
+        "lexical_role": "queue_text_command"
+      },
+      {
+        "address": 52261,
+        "context": "K.t<j",
+        "lexical_role": "ship_capacity_suffix"
+      },
+      {
+        "address": 52295,
+        "context": "K.t,T",
+        "lexical_role": "ship_capacity_suffix"
+      }
+    ],
+    "explicit_e_m_mode_and_p_t_resource_queries_found": false,
+    "scope": "literal_active_market_script_before_first_NUL_only",
+    "execution_or_global_consumer_graph_proved": false,
+    "suffix_m_is_not_ReadFieldLowerm": true,
+    "command_m_is_not_ReadFieldLowerm": true
+  },
+  "mode_address_domains": {
+    "original_LANG_sha256": "dccd2a9c1800630a76da5bbac2ddd0ae3958d4f09bc1dfdd256d5b04dc6d6d99",
+    "handlers": [
+      {
+        "operation": "read_m",
+        "entry": 49997,
+        "base": 39475,
+        "original_entry_bytes": "cdeac611339a18f3",
+        "common_tail": 49992,
+        "computed_virtual_addresses": 65536,
+        "inverse_index_formula": "(virtual_address - base) AND 65535"
+      },
+      {
+        "operation": "read_e",
+        "entry": 49986,
+        "base": 39490,
+        "original_entry_bytes": "cdeac611429a197ec344c2",
+        "common_tail": 49992,
+        "computed_virtual_addresses": 65536,
+        "inverse_index_formula": "(virtual_address - base) AND 65535"
+      },
+      {
+        "operation": "write_m",
+        "entry": 49545,
+        "base": 39474,
+        "original_entry_bytes": "cdeac611329a18ec",
+        "common_tail": 49533,
+        "computed_virtual_addresses": 65536,
+        "inverse_index_formula": "(virtual_address - base) AND 65535"
+      },
+      {
+        "operation": "write_e",
+        "entry": 49553,
+        "base": 39489,
+        "original_entry_bytes": "cdeac611419a18e4",
+        "common_tail": 49533,
+        "computed_virtual_addresses": 65536,
+        "inverse_index_formula": "(virtual_address - base) AND 65535"
+      }
+    ],
+    "numeric_parser_entry": 50922,
+    "numeric_parser_contract": "five decimal digits, result modulo 65536",
+    "address_formula": "(base + parsed_index) AND 65535",
+    "parser_subtracts_one": false,
+    "intrinsic_array_bounds_check": false,
+    "proof_kind": "original_instruction_sequences_and_modular_address_bijections",
+    "CPU_execution_in_this_inspection": false,
+    "original_script_reachability_proved": false,
+    "ROM_write_effect_or_post_self_modification_return_proved": false,
+    "bank_selected_by_this_arithmetic": false
+  },
   "physical_bytes": 29,
   "mode_and_record_game_meanings_proved": false,
   "assembly_executed": false,

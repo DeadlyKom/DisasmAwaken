@@ -9,16 +9,33 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers,A,PC,SP
 
 
+class TransportSpeedMemory(LangWorkspaceMemory):
+ watched_speed=frozenset(0x9805+5*index for index in range(11))
+ watch_speed=False
+ def __init__(self,**kwargs):
+  super().__init__(**kwargs);self.speed_reads=[];self.speed_writes=[]
+ def __getitem__(self,address):
+  value=super().__getitem__(address)
+  if self.watch_speed and isinstance(address,int) and address in self.watched_speed:
+   self.speed_reads.append((self.speed_registers[PC],address,value))
+  return value
+ def __setitem__(self,address,value):
+  if self.watch_speed and isinstance(address,int) and address in self.watched_speed:
+   self.speed_writes.append((self.speed_registers[PC],address,value))
+  super().__setitem__(address,value)
+
+
 def main():
  _,_,base=make_context()
  for bank,slot in ((4,6),(6,5)):
   raw=payload(slot);base[bank][:len(raw)]=list(raw)
  script=bytes(base[6][0xA8F:0xF18]);counts=collections.Counter();messages=collections.Counter()
- unmatched=set()
+ unmatched=set();speed_profiles=0
  initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,
   '^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  def execute(event,index,owned,credits,capacity=255,cargo=0,blocked=False):
-  page=0x16 if (sum(counts.values())+len(unmatched))&1 else 0x1E;m=LangWorkspaceMemory(banks=[b.copy() for b in base],out7ffd=page)
+  nonlocal speed_profiles
+  page=0x16 if (sum(counts.values())+len(unmatched))&1 else 0x1E;m=TransportSpeedMemory(banks=[b.copy() for b in base],out7ffd=page)
   s=Simulator(m);trace=PortTrace(s);s.set_tracer(trace);m[0x6306]=page;m[0x983A]=event
   m.banks[4][0x2146]=index;m.banks[4][0x2148]=0;m[0x9849]=owned;m[0x984A]=255;m[0x9851]=capacity
   put(m,0x9852,bytes(60));put(m,0x988E,bytes(52));put(m,0x98F6,bytes(14));m[0x9852]=cargo
@@ -44,11 +61,16 @@ def main():
     if min(65535,credits+selected_price)>65000:expected_messages.append(10)
     expected_credits=min(65535,credits+price(owned));expected_owned=255;expected_capacity=0;expected_messages.append(11)
   put(m,0x7FFE,(255,63));s.registers[:]=initial;s.registers[PC]=0xC000;observed=[]
+  # Наблюдение только исполнения CPU, подготовка и независимый эталон не считаются читателями.
+  m.speed_registers=s.registers;m.watch_speed=True
   for _ in range(240000):
    if s.registers[PC]==0x3FFF:break
    if s.registers[PC]==0xA85F:observed.append(s.registers[A])
    s.run()
   else:raise AssertionError(('instruction_limit',event,index,owned,hex(s.registers[PC])))
+  m.watch_speed=False
+  assert not m.speed_reads and not m.speed_writes,(event,index,owned,m.speed_reads,m.speed_writes)
+  speed_profiles+=1
   actual=(m[0x9849],m[0x984E]+256*m[0x984F],m[0x9851],observed)
   wanted=(expected_owned,expected_credits,expected_capacity,expected_messages)
   assert actual==wanted,(event,index,owned,credits,capacity,cargo,blocked,weight,actual,wanted)
@@ -73,11 +95,25 @@ def main():
  for event in sorted(set(range(256))-set(SECTIONS)-unmatched):
   execute(event,0,0,3210,cargo=17)
  assert unmatched==set(range(256))-set(SECTIONS)
+ # Контроль наблюдателя по всем одиннадцати адресам, включая записи прежнего значения.
+ probe=TransportSpeedMemory(banks=[b.copy() for b in base],out7ffd=0x16)
+ probe.speed_registers=list(initial);probe.watch_speed=True
+ for address in sorted(probe.watched_speed):
+  value=probe[address];probe[address]=value
+ probe.watch_speed=False
+ assert [row[1] for row in probe.speed_reads]==sorted(probe.watched_speed)
+ assert [row[1] for row in probe.speed_writes]==sorted(probe.watched_speed)
+ assert speed_profiles==sum(counts.values())+len(unmatched-{3,4})==1644
  report=dict(passed=True,per_event=dict(counts),queued_messages=dict(messages),original_script_bytes_unchanged=True,
   actual_interpreter_and_original_script=True,independent_ship_price_capacity_and_selection_oracle=True,
   unmatched_event_codes=len(unmatched),unmatched_context_changes_only_used_tonnage=True,
   lang_prefix_reads=0,lang_prefix_writes=0,
   events_3_and_4_have_no_matching_block=True,real_bank_switching=True,station_display_not_executed=True,
+  transport_speed_field_observation=dict(profiles=speed_profiles,addresses=sorted(probe.watched_speed),
+    CPU_reads=0,CPU_writes=0,observer_positive_control_reads=11,observer_positive_control_same_value_writes=11,
+    setup_or_oracle_reads_not_counted=True,all_original_event_blocks_not_exhausted=True,
+    display_load_save_flight_and_arbitrary_LANG_expressions_not_executed=True,
+    globally_unused_proved=False),
   irq_executed=False,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/OriginalShipTradeVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
  print(json.dumps(report,ensure_ascii=False,indent=2))

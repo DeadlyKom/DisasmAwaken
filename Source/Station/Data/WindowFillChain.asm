@@ -1,5 +1,5 @@
                 module WindowFillChain
-; Документация [WindowGraphics](../../../Docs/WindowGraphics.md)
+                ; Документация [WindowGraphics](../../../Docs/WindowGraphics.md)
                 assert $ == #A102
 State:          FWindowReturnChain {
                     #0000,                                                      ; FWindowReturnChain.InterruptPC

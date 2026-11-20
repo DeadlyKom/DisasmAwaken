@@ -9,24 +9,24 @@
                 ;   HL - H старший байт разности слов ключей, DE - D старший байт слова предлагаемого ключа
                 ;   OwnedCargoRows.Row00.QuantityAndMark содержит сырое количество, RequiredTonnage байтовое требование, их запись заменит только L и E
                 ;   SP у SavedIY готового FMissionActionFrame, ниже сохранены IX, AF, BC, HL, DE и исходный возврат
-                ;   действуют договоры LANG, GenerateMissionOffer, DrawItem00 и общего FinishAction родительской процедуры
+                ;   действуют договоры LANG, GenerateMissionOffer, DrawPlayerStatus и общего FinishAction родительской процедуры
                 ; Out:
                 ;   ActiveCode=0, Row00.QuantityAndMark обнулено при полном займе изменённых HL-DE, иначе получает младший байт разности
                 ;   выполнен исходный LANG с событием 11, оба T пересчитали PlayerSaveHeader.Entry.UsedTonnage
                 ;   PlayerSaveHeader.Entry.Money получает max(прежние деньги-1000,0)
-                ;   выведено сообщение отмены, выполнены два HALT, новое предложение и дополнительный DrawItem00
+                ;   выведено сообщение отмены, выполнены два HALT, новое предложение и дополнительный DrawPlayerStatus
                 ;   HL и DE восстановлены из FMissionActionFrame, BC - B восстановлен из кадра, C=PointerY SHR 3
                 ;   AF - A=#FF, F от CP TextWindow.OriginYLow SHR 3 и PointerY SHR 3 при разных строках, иначе от DropItemDraw
                 ;   HL', DE', BC', AF' не восстанавливаются общим кадром и соответствуют вложенным игровым и графическим вызовам
                 ;   IX и IY восстановлены из FMissionActionFrame перед CloseMenuOnRow
-                ;   общий хвост вызывает BeginScreenUpdate, DrawItem31, DrawItem32, DrawItem00 и EndScreenUpdate
+                ;   общий хвост вызывает BeginScreenUpdate, DrawMissionOfferName, DrawMissionConditions, DrawPlayerStatus и EndScreenUpdate
                 ;   MissionHoverState.Row=#FF, при совпадении строк CloseMenuOnRow удаляет выбранный элемент через DropItemDraw, иначе список не меняется этим вызовом
                 ;   конечная страница 10, блокировка указателя снята EndScreenUpdate, I и IFF собственным кодом не меняются
                 ;   SP после исходного возврата равен входному SP+14, двенадцать байтов сохранений и два байта PC сняты
                 ; Corrupt:
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX, IY до восстановления из FMissionActionFrame, R
                 ;   MissionState.ActiveCode, Row00.QuantityAndMark, PlayerSaveHeader.Entry.Money и UsedTonnage, MissionHoverState.Row, временные слова CPU-стека
-                ;   побочные записи LANG, GenerateMissionOffer, DrawItem00 и общего хвоста BeginScreenUpdate, DrawItem31, DrawItem32, EndScreenUpdate и CloseMenuOnRow
+                ;   побочные записи LANG, GenerateMissionOffer, DrawPlayerStatus и общего хвоста BeginScreenUpdate, DrawMissionOfferName, DrawMissionConditions, EndScreenUpdate и CloseMenuOnRow
                 ; Note:
                 ;   это продолжение через JP, собственного кадра CALL и собственных POP до FinishAction нет
                 ;   снятие количества не является насыщенным байтовым вычитанием, H и D участвуют в проверке полного займа
@@ -75,7 +75,7 @@ PrintCancelled: LD HL, @MissionCancelMessage.Entry
                 HALT
                 ; генерация нового предложения после расторжения и обновление общего статусного элемента
                 CALL @Station.GenerateMissionOffer.Entry
-                CALL @Station.DrawItem00.Entry
+                CALL @Station.DrawPlayerStatus.Entry
                 JP @Station.ProcessMissionAction.FinishAction
 
                 ; обнуление количества при полном заёме исходного вычитания

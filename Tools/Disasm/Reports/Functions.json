@@ -6325,7 +6325,7 @@
     "address": 27134,
     "slot": 3,
     "offset": 1790,
-    "description": "Создание инструкции JP DE по адресу HL, HL увеличивается на три",
+    "description": "Создание JP nn с адресом из DE, HL указывает старший байт операнда",
     "semantic_status": "described",
     "end_offset": 1797,
     "path": "Source/Intro/WriteJump.asm"
@@ -6545,7 +6545,7 @@
     "address": 28010,
     "slot": 3,
     "offset": 2666,
-    "description": "Запись 256 выборок исходной таблицы со сдвигом вправо на два бита и шагом C по индексу",
+    "description": "Выборки исходной страницы с шагом C и делением на четыре до конца страницы приёмника",
     "semantic_status": "described",
     "end_offset": 2680,
     "path": "Source/Intro/BuildPhaseTable.asm"
@@ -9288,14 +9288,14 @@
   },
   {
     "region": "Station",
-    "name": "HandleItem31",
+    "name": "HandleMissionHover",
     "address": 28313,
     "slot": 4,
     "offset": 4421,
-    "description": "Вход наведения элемента 31, хвостовое обновление подсветки миссии",
+    "description": "Вход наведения области миссии, хвостовое обновление подсветки двух строк",
     "semantic_status": "described",
     "end_offset": 4424,
-    "path": "Source/Station/HandleItem31.asm"
+    "path": "Source/Station/HandleMissionHover.asm"
   },
   {
     "region": "Station",
@@ -9332,14 +9332,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem31",
+    "name": "DrawMissionOfferName",
     "address": 28613,
     "slot": 4,
     "offset": 4721,
     "description": "Рамка элемента цели миссии, сброс строки наведения и печать сформированного имени",
     "semantic_status": "described",
     "end_offset": 4762,
-    "path": "Source/Station/DrawItem31.asm"
+    "path": "Source/Station/DrawMissionOfferName.asm"
   },
   {
     "region": "Station",
@@ -9642,14 +9642,14 @@
   },
   {
     "region": "Station",
-    "name": "HandleItem40",
+    "name": "HandleContextMenuHover",
     "address": 30009,
     "slot": 4,
     "offset": 6117,
     "description": "Вход наведения контекстного меню с хвостовым переходом в HoverContextMenu",
     "semantic_status": "described",
     "end_offset": 6120,
-    "path": "Source/Station/HandleItem40.asm"
+    "path": "Source/Station/HandleContextMenuHover.asm"
   },
   {
     "region": "Station",
@@ -9675,14 +9675,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem40",
+    "name": "DrawContextMenu",
     "address": 30083,
     "slot": 4,
     "offset": 6191,
     "description": "Регистрация и рамка контекстного меню, сброс выделения и печать восьми команд",
     "semantic_status": "described",
     "end_offset": 6213,
-    "path": "Source/Station/DrawItem40.asm"
+    "path": "Source/Station/DrawContextMenu.asm"
   },
   {
     "region": "Station",
@@ -9963,14 +9963,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem30",
+    "name": "DrawShipTradeConfirmButton",
     "address": 31253,
     "slot": 4,
     "offset": 7361,
-    "description": "Обёртка рисования элемента 30 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки подтверждения сделки с моделью через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 7367,
-    "path": "Source/Station/DrawItem30.asm"
+    "path": "Source/Station/DrawShipTradeConfirmButton.asm"
   },
   {
     "region": "Station",
@@ -10066,14 +10066,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem09",
+    "name": "DrawHelpButton",
     "address": 31390,
     "slot": 4,
     "offset": 7498,
-    "description": "Обёртка рисования элемента 9 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки интерактивной помощи через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 7504,
-    "path": "Source/Station/DrawItem09.asm"
+    "path": "Source/Station/DrawHelpButton.asm"
   },
   {
     "region": "Station",
@@ -10099,14 +10099,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem02",
+    "name": "DrawGalaxyNewsButton",
     "address": 31412,
     "slot": 4,
     "offset": 7520,
-    "description": "Обёртка рисования элемента 2 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки галактических новостей через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 7526,
-    "path": "Source/Station/DrawItem02.asm"
+    "path": "Source/Station/DrawGalaxyNewsButton.asm"
   },
   {
     "region": "Station",
@@ -10132,14 +10132,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem03",
+    "name": "DrawGalaxyMapButton",
     "address": 31499,
     "slot": 4,
     "offset": 7607,
-    "description": "Обёртка рисования элемента 3 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки галактической карты через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 7613,
-    "path": "Source/Station/DrawItem03.asm"
+    "path": "Source/Station/DrawGalaxyMapButton.asm"
   },
   {
     "region": "Station",
@@ -10378,14 +10378,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem14",
+    "name": "DrawClearRouteButton",
     "address": 31870,
     "slot": 4,
     "offset": 7978,
-    "description": "Обёртка рисования элемента 14 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки стирания маршрута через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 7984,
-    "path": "Source/Station/DrawItem14.asm"
+    "path": "Source/Station/DrawClearRouteButton.asm"
   },
   {
     "region": "Station",
@@ -10411,14 +10411,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem15",
+    "name": "DrawStoredPointCycleButton",
     "address": 31926,
     "slot": 4,
     "offset": 8034,
-    "description": "Обёртка рисования элемента 15 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки перебора звёзд памяти через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8040,
-    "path": "Source/Station/DrawItem15.asm"
+    "path": "Source/Station/DrawStoredPointCycleButton.asm"
   },
   {
     "region": "Station",
@@ -10488,14 +10488,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem17",
+    "name": "DrawCurrentMapCenterButton",
     "address": 32036,
     "slot": 4,
     "offset": 8144,
-    "description": "Обёртка рисования элемента 17 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки центрирования карты по текущей звезде через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8150,
-    "path": "Source/Station/DrawItem17.asm"
+    "path": "Source/Station/DrawCurrentMapCenterButton.asm"
   },
   {
     "region": "Station",
@@ -10521,14 +10521,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem16",
+    "name": "DrawRoutePositionButton",
     "address": 32083,
     "slot": 4,
     "offset": 8191,
-    "description": "Обёртка рисования элемента 16 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки позиции маршрута через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8197,
-    "path": "Source/Station/DrawItem16.asm"
+    "path": "Source/Station/DrawRoutePositionButton.asm"
   },
   {
     "region": "Station",
@@ -10587,14 +10587,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem04",
+    "name": "DrawContractPanelsButton",
     "address": 32153,
     "slot": 4,
     "offset": 8261,
-    "description": "Обёртка рисования элемента 4 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки открытия панелей контракта через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8267,
-    "path": "Source/Station/DrawItem04.asm"
+    "path": "Source/Station/DrawContractPanelsButton.asm"
   },
   {
     "region": "Station",
@@ -10620,14 +10620,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem05",
+    "name": "DrawTradePanelsButton",
     "address": 32181,
     "slot": 4,
     "offset": 8289,
-    "description": "Обёртка рисования элемента 5 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки открытия товарных панелей через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8295,
-    "path": "Source/Station/DrawItem05.asm"
+    "path": "Source/Station/DrawTradePanelsButton.asm"
   },
   {
     "region": "Station",
@@ -10653,14 +10653,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem06",
+    "name": "DrawEquipmentPanelsButton",
     "address": 32225,
     "slot": 4,
     "offset": 8333,
-    "description": "Обёртка рисования элемента 6 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки оснащения корабля через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8339,
-    "path": "Source/Station/DrawItem06.asm"
+    "path": "Source/Station/DrawEquipmentPanelsButton.asm"
   },
   {
     "region": "Station",
@@ -10708,25 +10708,25 @@
   },
   {
     "region": "Station",
-    "name": "HandleItem08",
+    "name": "PrepareFlightTransition",
     "address": 32339,
     "slot": 4,
     "offset": 8447,
-    "description": "Активация элемента 8 и подготовка перенесённого перехода из станции",
+    "description": "Подготовка перехода со станции к полёту через активацию элемента или прямой вход",
     "semantic_status": "described",
     "end_offset": 8556,
-    "path": "Source/Station/HandleItem08.asm"
+    "path": "Source/Station/PrepareFlightTransition.asm"
   },
   {
     "region": "Station",
-    "name": "DrawItem08",
+    "name": "DrawLaunchButton",
     "address": 32529,
     "slot": 4,
     "offset": 8637,
-    "description": "Обёртка рисования элемента 8 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки вылета через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 8643,
-    "path": "Source/Station/DrawItem08.asm"
+    "path": "Source/Station/DrawLaunchButton.asm"
   },
   {
     "region": "Station",
@@ -10765,14 +10765,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem00",
+    "name": "DrawPlayerStatus",
     "address": 32565,
     "slot": 4,
     "offset": 8673,
     "description": "Заливка статусного элемента и вывод полицейского статуса, денег, тоннажа и ранга",
     "semantic_status": "described",
     "end_offset": 8760,
-    "path": "Source/Station/DrawItem00.asm"
+    "path": "Source/Station/DrawPlayerStatus.asm"
   },
   {
     "region": "Station",
@@ -11381,14 +11381,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem01",
+    "name": "DrawStationCounter",
     "address": 42734,
     "slot": 4,
     "offset": 18158,
-    "description": "Заполнение элемента 1 и вывод восьми разрядов станционного BCD-счётчика",
+    "description": "Заполнение окна и вывод восьми разрядов станционного BCD-счётчика",
     "semantic_status": "described",
     "end_offset": 18288,
-    "path": "Source/Station/DrawItem01.asm"
+    "path": "Source/Station/DrawStationCounter.asm"
   },
   {
     "region": "Station",
@@ -11689,14 +11689,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem33",
+    "name": "DrawNewMissionOfferButton",
     "address": 43599,
     "slot": 4,
     "offset": 19023,
-    "description": "Обёртка рисования элемента 33 через изменяемый индекс и DrawCenteredItem",
+    "description": "Рисование кнопки нового предложения миссии через изменяемый индекс и DrawCenteredItem",
     "semantic_status": "described",
     "end_offset": 19029,
-    "path": "Source/Station/DrawItem33.asm"
+    "path": "Source/Station/DrawNewMissionOfferButton.asm"
   },
   {
     "region": "Station",
@@ -11733,14 +11733,14 @@
   },
   {
     "region": "Station",
-    "name": "DrawItem32",
+    "name": "DrawMissionConditions",
     "address": 43653,
     "slot": 4,
     "offset": 19077,
     "description": "Вывод условий миссии и однократное завершение с наградой при достижении цели",
     "semantic_status": "described",
     "end_offset": 19302,
-    "path": "Source/Station/DrawItem32.asm"
+    "path": "Source/Station/DrawMissionConditions.asm"
   },
   {
     "region": "Station",
@@ -13130,14 +13130,14 @@
   },
   {
     "region": "Text",
-    "name": "Command2C",
+    "name": "ContinueAfterComma",
     "address": 49293,
     "slot": 5,
     "offset": 141,
     "description": "Разделитель команд, хвостовое продолжение интерпретатора",
     "semantic_status": "described",
     "end_offset": 144,
-    "path": "Source/Text/Command2C.asm"
+    "path": "Source/Text/ContinueAfterComma.asm"
   },
   {
     "region": "Text",
@@ -13240,25 +13240,25 @@
   },
   {
     "region": "Text",
-    "name": "Command57",
+    "name": "RequestFlightTransition",
     "address": 49411,
     "slot": 5,
     "offset": 259,
     "description": "Команда W, установка байта события и вход в станционный переход",
     "semantic_status": "described",
     "end_offset": 267,
-    "path": "Source/Text/Command57.asm"
+    "path": "Source/Text/RequestFlightTransition.asm"
   },
   {
     "region": "Text",
-    "name": "Command23",
+    "name": "ContinueAfterHash",
     "address": 49419,
     "slot": 5,
     "offset": 267,
     "description": "Команда решётки, хвостовое продолжение интерпретатора",
     "semantic_status": "described",
     "end_offset": 270,
-    "path": "Source/Text/Command23.asm"
+    "path": "Source/Text/ContinueAfterHash.asm"
   },
   {
     "region": "Text",

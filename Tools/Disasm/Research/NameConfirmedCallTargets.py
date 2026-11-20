@@ -27,7 +27,7 @@ CALLS = {
                                     'CALL #C873': 'CALL @Station.DropItemDraw.Entry',
                                     'JP #CBA9': 'JP @Station.RestoreItemBounds.Entry'},
     'Station/TryDrawVariantPanel': {'CALL #CB64': 'CALL @Station.TestDrawPointer.Entry'},
-    'Station/HandleItem08': {'JP #4200': 'JP @StationExit.LoadAction.Entry'},
+    'Station/PrepareFlightTransition': {'JP #4200': 'JP @StationExit.LoadAction.Entry'},
     'Station/RemoveOtherPopups': {'CALL #C873': 'CALL @Station.DropItemDraw.Entry'},
     'Station/CloseAllItems': {'CALL #C873': 'CALL @Station.DropItemDraw.Entry'},
     'Station/ArrangeAllItems': {'JP #CB7F': 'JP @Station.RestoreAllBounds.Entry'},

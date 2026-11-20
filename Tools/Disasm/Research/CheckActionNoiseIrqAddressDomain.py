@@ -213,5 +213,347 @@ def main():
     print('Сверены графы, стеки и адреса доступа ROM 48K и ROM 128K при шумовом IRQ.')
 
 
+def qualify_rom128_irq_output_ports():
+    """Значения BC перед OUT, ../../../Docs/ActionNoiseExit.md#статические-адреса-пяти-out-обработчика."""
+    rom=Path(ROM128[1]).read_bytes()
+    assert sha256(rom).hexdigest()=='8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3'
+    instructions,_,_=walk_irq(rom)
+    assert not BLOCK_MEMORY.intersection(row.operation for row in instructions.values())
+    positions={name:index for index,name in enumerate('BCDE')}
+    pending=[(0x0038,(None,)*4,(('return',NOISE_DI),))]
+    visited=set();ports={};exits=0
+    # Обход с константами BC/DE и сохранёнными значениями слов на CPU-стеке.
+    while pending:
+        pc,values,stack=state=pending.pop()
+        if state in visited:continue
+        visited.add(state);assert len(visited)<100000
+        if pc==NOISE_DI:
+            assert not stack;exits+=1;continue
+        assert pc in instructions
+        row=instructions[pc];op=row.operation;next_pc=pc+len(row.bytes)
+        registers=list(values)
+        if op.startswith('OUT '):
+            assert op in ('OUT (C),A','OUT (C),L')
+            assert registers[0] in (0xFF,0xBF) and registers[1]==0xFD,(hex(pc),op,registers)
+            port=registers[0]*256+registers[1]
+            ports.setdefault(pc,set()).add(port)
+        if op.startswith('PUSH '):
+            pair=op[5:]
+            saved=tuple(registers[positions[reg]] for reg in pair) if pair in ('BC','DE') else ()
+            pending.append((next_pc,tuple(registers),stack+((pair,saved),)))
+            continue
+        if op.startswith('POP '):
+            pair=op[4:];assert stack and stack[-1][0]==pair
+            if pair in ('BC','DE'):
+                for reg,value in zip(pair,stack[-1][1]):registers[positions[reg]]=value
+            pending.append((next_pc,tuple(registers),stack[:-1]))
+            continue
+        if op=='RET' or op.startswith('RET '):
+            assert stack and stack[-1][0]=='return'
+            pending.append((stack[-1][1],tuple(registers),stack[:-1]))
+            if op!='RET':pending.append((next_pc,tuple(registers),stack))
+            continue
+        # Неизвестный результат операции консервативно снимает константу регистра.
+        single=re.fullmatch(r'LD ([BCDE]),(.+)',op)
+        pair=re.fullmatch(r'LD (BC|DE),(.+)',op)
+        if single:
+            destination,source=single.groups()
+            if source in positions:value=registers[positions[source]]
+            elif re.fullmatch(r'#[0-9A-F]{2}',source):value=int(source[1:],16)
+            else:value=None
+            registers[positions[destination]]=value
+        elif pair:
+            destination,source=pair.groups()
+            value=int(source[1:],16) if re.fullmatch(r'#[0-9A-F]{4}',source) else None
+            registers[positions[destination[0]]]=None if value is None else value>>8
+            registers[positions[destination[1]]]=None if value is None else value&255
+        elif op in ('EX DE,HL','EXX'):
+            for reg in ('BCDE' if op=='EXX' else 'DE'):registers[positions[reg]]=None
+        elif op.startswith('DJNZ '):registers[0]=None
+        elif change:=re.fullmatch(r'(?:INC|DEC|RLC|RRC|RL|RR|SLA|SRA|SLL|SRL|IN) ([BCDE])(?:,.*)?',op):
+            registers[positions[change[1]]]=None
+        elif change:=re.fullmatch(r'(?:SET|RES) [0-7],([BCDE])',op):
+            registers[positions[change[1]]]=None
+        elif op in ('INC BC','DEC BC','INC DE','DEC DE'):
+            for reg in op[-2:]:registers[positions[reg]]=None
+        values=tuple(registers)
+        branch=DIRECT_BRANCH.fullmatch(op)
+        if branch:
+            mnemonic,condition,address=branch.groups()
+            pending.append((int(address,16),values,stack+(('return',next_pc),) if mnemonic=='CALL' else stack))
+            if not condition and mnemonic!='DJNZ':continue
+        pending.append((next_pc,values,stack))
+    assert set(ports)=={0x3888,0x388E,0x3899,0x389C,0x38A2} and exits
+    assert ports[0x389C]=={0xBFFD}
+    assert all(addresses=={0xFFFD} for pc,addresses in ports.items() if pc!=0x389C)
+    assert all(port&0x8002 for addresses in ports.values() for port in addresses)
+    selectors={0x3888:7,0x388E:14,0x3899:14,0x38A2:14}
+    # Непосредственная загрузка A предшествует каждому выбору регистра AY без обходящего входа.
+    for pc,value in selectors.items():
+        assert instructions[pc-2].operation==f'LD A,#{value:02X}'
+        for row in instructions.values():
+            branch=DIRECT_BRANCH.fullmatch(row.operation)
+            assert not branch or int(branch[3],16)!=pc
+            assert not row.operation.startswith('CALL ') or row.address+len(row.bytes)!=pc
+    report=dict(passed=True,rom=Path(ROM128[1]).name,rom_sha256=sha256(rom).hexdigest(),
+        original_irq_graph_instructions=len(instructions),abstract_states=len(visited),
+        initial_BC_DE_unknown=True,all_conditions_both_followed=True,
+        push_pop_BC_DE_values_preserved=True,
+        ports=[dict(pc=pc,operation=instructions[pc].operation,possible_ports=sorted(addresses),
+                    output_value=selectors.get(pc),value_register='L' if pc==0x389C else 'A')
+               for pc,addresses in sorted(ports.items())],
+        no_output_to_7FFD=True,no_output_matching_7FFD_decode_mask_8002=True,
+        scope='Граф IRQ неизменной ROM 128-1 со штатной неперекрывающейся рамкой стека. Неизвестные результаты снимают константы BC/DE, флаги не ограничивают ветви. Адреса OUT доказаны, значения входа AY, достижимость ветвей и нативная периферия не проверены.',
+        CPU_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report,ensure_ascii=False,indent=2));return report
+
+
+def inspect_model_offset_aliases():
+    """ModelOffset не адресуется шумовым IRQ, ../../../Docs/ActionObjectStreamStorage.md#modeloffset-и-шумовой-irq."""
+    action=flat_action()
+    profiles=[]
+    qualification=qualify_rom128_irq_output_ports()
+    for path,extended in ((ROM48,False),(ROM128[1],True)):
+        profile=check_rom(path,action,extended=extended)
+        if extended:assert qualification['rom_sha256']==profile['sha256']
+        # Проверка всех обычных записей и физической записи-маркера.
+        targets=[target_accesses(profile,0xA100+64*record+6) for record in range(26)]
+        assert all(not row['access_possible'] for row in targets)
+        # Положительные контроли фактического индексного адреса и нижней границы рамки.
+        indexed_control=profile['iy_accesses'][0]['effective_addresses'][0]
+        assert target_accesses(profile,indexed_control)['access_possible']
+        assert target_accesses(profile,profile['stack_bottom'])['stack_access_possible']
+        profiles.append(dict(rom=profile['rom'],rom_sha256=profile['sha256'],
+            original_irq_graph_instructions=profile['instructions'],
+            stack_bottom=profile['stack_bottom'],stack_top_exclusive=HALT_SP,
+            model_offset_accesses=targets,all_256_noise_IY_values_and_initial_system_IY=True,
+            indexed_and_stack_positive_controls_passed=True))
+    report=dict(passed=True,profiles=profiles,physical_record_count=26,field_offset=6,
+        same_field_in_EndMarker_included=True,ROM128_output_ports_qualified=True,
+        output_port_report='Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json',
+        scope='Исходные ROM 48K/128-1, графы и адресные границы CheckActionNoiseIrqAddressDomain, штатная рамка шумового HALT. Исключены обращения к ModelOffset из этих обработчиков, не другие игровые писатели, иные рамки, изменённые ROM или код игры.',
+        natural_odd_ModelOffset_globally_excluded=False,
+        CPU_executed=False,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionNoiseIrqModelOffsetAliasesInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('В обеих ROM шумовой IRQ не адресует 26 физических ModelOffset при проверенной рамке.')
+    return report
+
+
+def inspect_queue_skipped_bytes():
+    """Байты 01/02 очереди, ../../../Docs/ActionRenderQueueInsert.md#шумовой-rom-irq-и-байты-очереди."""
+    action = flat_action()
+    reports = ROOT / 'Tools/Disasm/Reports'
+    port_path = reports / 'ActionNoiseRom128IrqOutputPortsInspection.json'
+    old_path = reports / 'ActionNoiseIrqModelOffsetAliasesInspection.json'
+    prior = {path: path.read_bytes() for path in (port_path, old_path)}
+    ports = json.loads(prior[port_path])
+    assert ports['passed'] and ports['no_output_matching_7FFD_decode_mask_8002']
+    # Оба виртуальных окна проверяются независимо от текущего верхнего номера страницы.
+    canonical = sorted(0x8F00 + 14 * node + field for node in range(18) for field in (1, 2))
+    targets = sorted(canonical + [address + 0x4000 for address in canonical])
+    profiles = []
+    for path, extended in ((ROM48, False), (ROM128[1], True)):
+        profile = check_rom(path, action, extended=extended)
+        if extended:
+            assert ports['rom_sha256'] == profile['sha256']
+        possible = [row for address in targets if (row := target_accesses(profile, address))['access_possible']]
+        assert not possible
+        # Контроли индексного, другого косвенного, абсолютного словного и стекового адресов.
+        indexed = profile['iy_accesses'][0]['effective_addresses'][0]
+        indirect = profile['other_indirect_accesses'][0]['addresses_inclusive'][0]
+        absolute = (profile['absolute_accesses'][0]['address'] + 1) & 65535
+        for address in (indexed, indirect, absolute, profile['stack_bottom']):
+            assert target_accesses(profile, address)['access_possible']
+        profiles.append(dict(rom=profile['rom'], rom_sha256=profile['sha256'],
+            original_irq_graph_instructions=profile['instructions'],
+            control_states=profile['control_states'],
+            stack_bottom=profile['stack_bottom'], stack_top_exclusive=HALT_SP,
+            queue_byte_access_candidates=possible,
+            all_256_noise_IY_values_and_initial_system_IY=True,
+            positive_controls=[indexed, indirect, absolute, profile['stack_bottom']]))
+    assert all(path.read_bytes() == content for path, content in prior.items())
+    result = dict(passed=True, canonical_queue_bytes=canonical, both_window_addresses=targets,
+        profiles=profiles, physical_node_count=18, skipped_offsets=[1, 2],
+        indexed_other_indirect_absolute_word_and_stack_domains_checked=True,
+        ROM128_port_report_reused='Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json',
+        reused_port_report_sha256=sha256(prior[port_path]).hexdigest(),
+        prior_reports_preserved=True, requires_original_ROM_and_valid_noise_HALT_stack=True,
+        nested_or_other_IRQ_frames_exhausted=False, other_game_consumers_exhausted=False,
+        global_unusedness_proved=False, CPU_executed=False, assembly_executed=False,
+        native_execution=False)
+    (reports / 'ActionNoiseIrqQueueSkippedBytesInspection.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
+def inspect_bank2_access_domain():
+    """Полный консервативный домен банка 2 в исходном шумовом ROM IRQ.
+
+    Документация: ../../../Docs/ActionNoiseExit.md#полный-адресный-домен-irq-в-фиксированном-банке-2
+    """
+    action=flat_action()
+    port_path=ROOT/'Tools/Disasm/Reports/ActionNoiseRom128IrqOutputPortsInspection.json'
+    port_bytes=port_path.read_bytes()
+    ports=json.loads(port_bytes)
+    assert ports['passed'] and ports['no_output_matching_7FFD_decode_mask_8002']
+    profiles=[]
+    common_nonstack=None
+    for path,extended in ((ROM48,False),(ROM128[1],True)):
+        profile=check_rom(path,action,extended=extended)
+        if extended:
+            assert profile['sha256']==ports['rom_sha256']
+        indexed=set()
+        sites=[]
+        for row in profile['iy_accesses']:
+            addresses=sorted(address for address in row['effective_addresses']
+                             if 0x8000<=address<0xC000)
+            indexed.update(addresses)
+            sites.append(dict(pc=row['pc'],offset=row['offset'],writes=row['writes'],
+                              possible_fixed_bank2_addresses=addresses))
+        # Построение объединения по формам адресации независимо от проверки отдельного адреса.
+        others={address for row in profile['other_indirect_accesses']
+                for address in range(row['addresses_inclusive'][0],row['addresses_inclusive'][1]+1)
+                if 0x8000<=address<0xC000}
+        absolute={address for row in profile['absolute_accesses']
+                  for address in (row['address'],(row['address']+1)&65535)
+                  if 0x8000<=address<0xC000}
+        stack=set(range(profile['stack_bottom'],HALT_SP))
+        union=indexed|others|absolute|stack
+        # Проверка каждого из 16384 адресов фиксированного банка 2 вторым способом.
+        per_byte={address for address in range(0x8000,0xC000)
+                  if target_accesses(profile,address)['access_possible']}
+        assert union==per_byte and not others and not absolute
+        assert indexed.isdisjoint(stack) and len(indexed)==76
+        if common_nonstack is None:
+            common_nonstack=indexed
+        else:
+            assert indexed==common_nonstack
+        assert {0xA72C,0xA732,0xA75B,0xA76B}<=indexed
+        assert indexed.isdisjoint(range(0x9D25,0x9D30))
+        profiles.append(dict(rom=profile['rom'],rom_sha256=profile['sha256'],
+                             instructions=profile['instructions'],control_states=profile['control_states'],
+                             conservative_CPU_address_count=len(union),nonstack_address_count=len(indexed),
+                             conservative_stack_range=[profile['stack_bottom'],HALT_SP],
+                             indexed_sites=sites))
+    assert port_path.read_bytes()==port_bytes
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    digest=sha256(disk).hexdigest()
+    assert digest=='55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    return dict(passed=True,original_disk_sha256=digest,fixed_bank=2,
+                checked_CPU_range=[0x8000,0xC000],checked_addresses_per_ROM=16384,
+                common_nonstack_addresses=sorted(common_nonstack),profiles=profiles,
+                reused_port_report=port_path.relative_to(ROOT).as_posix(),
+                reused_port_report_sha256=sha256(port_bytes).hexdigest(),
+                all_256_noise_IY_values_and_initial_system_IY=True,
+                requires_original_ROM_and_valid_noise_HALT_stack=True,
+                candidates_are_not_proof_of_native_branch_execution=True,
+                other_game_writers_or_IRQ_profiles_exhausted=False,
+                CPU_executed=False,assembly_executed=False,native_execution=False)
+
+
+def inspect_fixed_ram_targets(addresses,bank):
+    """Исключение заданных байтов фиксированного банка 2 либо 5 из домена шумового ROM IRQ.
+
+    Документация: ../../../Docs/AuxiliaryMapPoints.md#перенесённые-коды-карты-и-шумовой-rom-irq
+    Документация: ../../../Docs/ActionInputContextData.md#шумовой-rom-irq-и-счётчик-широких-векторов
+    """
+    fixed=list(addresses)
+    assert fixed and len(set(fixed))==len(fixed)
+    assert bank in (2,5)
+    first,last=(0x8000,0xC000) if bank==2 else (0x4000,0x8000)
+    assert all(isinstance(address,int) and first<=address<last for address in fixed)
+    action=flat_action()
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    disk_hash=sha256(disk).hexdigest()
+    assert disk_hash=='55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
+    port_path=reports/'ActionNoiseRom128IrqOutputPortsInspection.json'
+    port_bytes=port_path.read_bytes()
+    ports=json.loads(port_bytes)
+    assert ports['passed'] and ports['no_output_matching_7FFD_decode_mask_8002']
+    profiles=[]
+    for path,extended in ((ROM48,False),(ROM128[1],True)):
+        profile=check_rom(path,action,extended=extended)
+        if extended:
+            assert profile['sha256']==ports['rom_sha256']
+        # Проверка всех форм адресации и всей консервативной рамки стека.
+        hits=[row for address in fixed
+              if (row:=target_accesses(profile,address))['access_possible']]
+        assert not hits, hits
+        # Положительные контроли для индексного, регистрового, абсолютного и стекового обращения.
+        controls=[profile['iy_accesses'][0]['effective_addresses'][0],
+                  profile['other_indirect_accesses'][0]['addresses_inclusive'][0],
+                  (profile['absolute_accesses'][0]['address']+1)&65535,
+                  profile['stack_bottom']]
+        assert all(target_accesses(profile,address)['access_possible'] for address in controls)
+        profiles.append(dict(rom=profile['rom'],rom_sha256=profile['sha256'],
+                             instructions=profile['instructions'],control_states=profile['control_states'],
+                             access_candidates=hits,positive_controls=controls))
+    assert port_path.read_bytes()==port_bytes
+    return dict(passed=True,original_disk_sha256=disk_hash,fixed_bank=bank,
+                fixed_addresses=fixed,profiles=profiles,
+                indexed_register_absolute_word_and_stack_domains_checked=True,
+                all_256_noise_IY_values_and_initial_system_IY=True,
+                reused_port_report=port_path.relative_to(ROOT).as_posix(),
+                reused_port_report_sha256=sha256(port_bytes).hexdigest(),
+                requires_original_ROM_and_valid_noise_HALT_stack=True,
+                other_game_consumers_exhausted=False,other_IRQ_frames_exhausted=False,
+                global_unusedness_proved=False,CPU_executed=False,
+                assembly_executed=False,native_execution=False)
+
+
+def inspect_fixed_bank2_targets(addresses):
+    """Сохранённый интерфейс проверки фиксированного банка 2."""
+    return inspect_fixed_ram_targets(addresses,2)
+
+
+def inspect_eye_state_bytes():
+    """EYE/STP в фиксированном банке 2 и верхнем псевдониме, без глобальной классификации.
+
+    Документация ../../../Docs/ActionInputContextData.md#eye-и-stp-в-шумовом-rom-irq
+    """
+    action = flat_action()
+    reports = ROOT / 'Tools/Disasm/Reports'
+    port_path = reports / 'ActionNoiseRom128IrqOutputPortsInspection.json'
+    prior_ports = port_path.read_bytes()
+    ports = json.loads(prior_ports)
+    assert ports['passed'] and ports['no_output_matching_7FFD_decode_mask_8002']
+    fixed = list(range(0x9B98, 0x9BA1))
+    aliases = [address + 0x4000 for address in fixed]
+    profiles = []
+    for path, extended in ((ROM48, False), (ROM128[1], True)):
+        profile = check_rom(path, action, extended=extended)
+        if extended:
+            assert ports['rom_sha256'] == profile['sha256']
+        possible = [row for address in fixed + aliases
+                    if (row := target_accesses(profile, address))['access_possible']]
+        assert not possible
+        controls = [profile['iy_accesses'][0]['effective_addresses'][0],
+                    profile['other_indirect_accesses'][0]['addresses_inclusive'][0],
+                    (profile['absolute_accesses'][0]['address'] + 1) & 65535,
+                    profile['stack_bottom']]
+        assert all(target_accesses(profile, address)['access_possible'] for address in controls)
+        profiles.append(dict(rom=profile['rom'], rom_sha256=profile['sha256'],
+            instructions=profile['instructions'], control_states=profile['control_states'],
+            access_candidates=possible, positive_control_addresses=controls,
+            all_256_noise_IY_values_and_initial_system_IY=True))
+    assert port_path.read_bytes() == prior_ports
+    result = dict(passed=True, fixed_bank=2, fixed_addresses=fixed,
+        upper_window_alias_addresses=aliases, physical_bytes=9, CPU_addresses_checked_per_ROM=18,
+        profiles=profiles, indexed_other_indirect_absolute_word_and_stack_domains_checked=True,
+        reused_port_report=port_path.relative_to(ROOT).as_posix(),
+        reused_port_report_sha256=sha256(prior_ports).hexdigest(),
+        requires_original_ROM_and_valid_noise_HALT_stack=True,
+        nested_and_other_IRQ_frames_exhausted=False, other_game_consumers_exhausted=False,
+        global_unusedness_proved=False, CPU_executed=False,
+        assembly_executed=False, native_execution=False)
+    (reports / 'ActionNoiseIrqEyeAddressesInspection.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return result
+
+
 if __name__ == '__main__':
     main()

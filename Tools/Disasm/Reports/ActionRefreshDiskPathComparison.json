@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "common_sector_prefix": 1495,
+  "only_differing_sector_region": "final_station_backdrop_read",
+  "chunks": [
+    {
+      "initial_R_bit7": 0,
+      "selection": {
+        "pc": 16700,
+        "R_result_in_A": 51,
+        "selected_low_nibble": 3,
+        "attempts_before": 1495
+      },
+      "backdrop_index": 3,
+      "sectors": 12,
+      "first_LBA": 678,
+      "call_DE": 10758,
+      "read_sequence": [
+        [
+          42,
+          7
+        ],
+        [
+          42,
+          8
+        ],
+        [
+          42,
+          9
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          42,
+          11
+        ],
+        [
+          42,
+          12
+        ],
+        [
+          42,
+          13
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          42,
+          15
+        ],
+        [
+          42,
+          16
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          43,
+          2
+        ]
+      ],
+      "source_report": "ActionRefreshDiskPathVerification.json",
+      "source_report_sha256": "506bbd25b9eed3d506ba33fb5ce3a18e82cf2bd867533eac6a622b179ed04848"
+    },
+    {
+      "initial_R_bit7": 1,
+      "selection": {
+        "pc": 16700,
+        "R_result_in_A": 240,
+        "selected_low_nibble": 0,
+        "attempts_before": 1495
+      },
+      "backdrop_index": 0,
+      "sectors": 13,
+      "first_LBA": 643,
+      "call_DE": 10243,
+      "read_sequence": [
+        [
+          40,
+          4
+        ],
+        [
+          40,
+          5
+        ],
+        [
+          40,
+          6
+        ],
+        [
+          40,
+          7
+        ],
+        [
+          40,
+          8
+        ],
+        [
+          40,
+          9
+        ],
+        [
+          40,
+          10
+        ],
+        [
+          40,
+          11
+        ],
+        [
+          40,
+          12
+        ],
+        [
+          40,
+          13
+        ],
+        [
+          40,
+          14
+        ],
+        [
+          40,
+          15
+        ],
+        [
+          40,
+          16
+        ]
+      ],
+      "source_report": "ActionRefreshHighBitDiskPathVerification.json",
+      "source_report_sha256": "10fd6e3d29c3cc27c29fde8ac11f732def28228af0f47112878c247cfde31df0"
+    }
+  ],
+  "backdrop_pack_slot": 9,
+  "selector_masks_R_with": 15,
+  "backdrop_size_table_sha256": "cd62b349c8b236efa2457d8a1d08ea773c3245cfad3234766ba09497e6aac0bf",
+  "additional_sector_explained_by_variant_length": true,
+  "earlier_cause_of_R_low_nibble_difference_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

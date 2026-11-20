@@ -54,7 +54,7 @@ CheckLower:     CP #D8
 
 
                 SUB A
-StoreColumn:    LD (IX + #00), A
+StoreColumn:    LD (IX + @IntroConst.ColumnByte), A
                 INC IXL
                 ADD HL, DE
                 DJNZ @Intro.InitializeColumnEffect.CheckUpper

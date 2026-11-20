@@ -7,6 +7,9 @@ from zipfile import ZipFile
 from CheckStationFlightCycle import ROOT, payload
 from CheckControlsArchivedHyperEffect import read_entry
 from CheckActionArchivedPlayerPanel import compare_player
+from CheckActionParameterActivation import flat_action
+from CheckMusic import Simulator, PC
+from skoolkit.simutils import A, F
 
 
 ROLES = {
@@ -27,11 +30,152 @@ ROLES = {
 }
 
 
+def incompatible_class_tests(flow):
+    """Недостижимость четырёх записей при последовательном входе в исходные проверки."""
+    memory=list(flat_action());simulator=Simulator(memory);r=simulator.registers
+    first=second=0
+    before=list(memory)
+    for value in range(256):
+        for flags in range(256):
+            r[A]=value;r[F]=flags;r[PC]=0x7E45
+            visited=[]
+            for step in range(5):
+                if r[PC]==0x7E5D:break
+                assert r[PC] in (0x7E45,0x7E47,0x7E49,0x7E4B)
+                visited.append(r[PC]);simulator.opcodes[memory[r[PC]]]()
+            else:raise AssertionError('Не достигнут StoreState')
+            if value==6:
+                assert visited==[0x7E45,0x7E47,0x7E49,0x7E4B];second+=1
+            else:
+                assert visited==[0x7E45,0x7E47];first+=1
+            assert r[A]==value
+    assert memory==before and (first,second)==(65280,256)
+    # Одинаковый CPU-адрес других загруженных программ не доказывает вход в ACTION.
+    flight={'Action','ActionBoot','Controls','ThreeD','Voxel'}
+    incoming=[];other_overlays=[]
+    for region in flow:
+        for row in region['instructions']:
+            match=re.fullmatch(r'(?:CALL|JP|JR|DJNZ) (?:(?:[A-Z]+),)?#([0-9A-F]{4})',row['operation'])
+            if match and 0x7E45<=int(match[1],16)<0x7E5D:
+                item=dict(region=region['name'],pc=row['address'],operation=row['operation'])
+                (incoming if region['name'] in flight else other_overlays).append(item)
+    assert not incoming
+    registry_bytes=(ROOT/'Tools/Disasm/Reports/ModifiedCode.json').read_bytes()
+    modifications=[row for row in json.loads(registry_bytes)
+        if row.get('target_region',row['region'])=='Action'
+        and row['target']<0x7E5D and row['target']+row['size']>0x7E42]
+    assert not modifications
+    return dict(profiles=65536,first_comparison_exits=first,second_comparison_exits=second,
+        start=0x7E45,stop=0x7E5D,unreached_writer_addresses=[0x7E4D,0x7E51,0x7E55,0x7E59],
+        A_preserved_and_RAM_unchanged=True,registered_direct_incoming_in_flight_regions=incoming,
+        same_numeric_targets_in_other_overlays=other_overlays,
+        modified_code_registry_sha256=sha256(registry_bytes).hexdigest(),registered_modifications=modifications,
+        initial_CP_flags_overwrite_verified=True,original_code_and_no_IRQ_required=True,
+        computed_entries_returns_and_unregistered_code_writers_not_excluded=True,
+        globally_unreachable_in_all_contexts_proved=False)
+
+
+def check_companion_regions(flow, functions):
+    """Все зарегистрированные индексные операнды #11 в совместимых кодовых областях."""
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    regions = {'Action', 'ActionBoot', 'Controls', 'Voxel', 'ThreeD'}
+    counts, accesses = {}, []
+    for region in flow:
+        if region['name'] not in regions:
+            continue
+        counts[region['name']] = len(region['instructions'])
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset'] + row['offset']
+            assert disk[start:start + len(raw)] == raw
+            if not re.search(r'\((?:IX|IY)\s*\+\s*#11\)', row['operation']):
+                continue
+            function = next(item for item in functions if item['slot'] == row['slot']
+                            and item['offset'] <= row['offset'] < item['end_offset'])
+            visual = (region['name'], row['address']) in {('Action', 0x6DF4), ('Voxel', 0xEC7A)}
+            source = (ROOT / function['path']).read_text(encoding='utf-8')
+            assert ('FVisualEffect.FrameHeight' if visual else 'FActionRecord.Unknown11') in source
+            accesses.append(dict(region=region['name'], pc=row['address'], operation=row['operation'],
+                                 path=function['path'], structure='FVisualEffect' if visual else 'FActionRecord'))
+    assert set(counts) == regions
+    assert {(row['region'], row['pc']) for row in accesses} == (
+        {('Action', pc) for pc in ROLES} | {('Action', 0x6DF4), ('Voxel', 0xEC7A)})
+    voxel = next(row for row in accesses if row['region'] == 'Voxel')
+    assert voxel['operation'] == 'LD (IY+#11),#00'
+    return dict(original_disk_sha256=manifest['sha256'], instructions_checked=sum(counts.values()),
+                regions=counts, indexed_accesses=accesses, object_accesses=len(ROLES),
+                distinct_visual_effect_accesses=2, unregistered_indirect_accesses_excluded=False)
+
+
+def inspect_literal_record11_aliases():
+    """Абсолютные байтовые/словные операнды и непосредственные указатели к #11 всех исходных слотов."""
+    reports = ROOT / 'Tools/Disasm/Reports'
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entries = {row['slot']: row for row in manifest['entries']}
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    flow = json.loads(flow_bytes)
+    canonical = [0xA100 + 0x40 * index + 0x11 for index in range(26)]
+    player_alias = 0xA780 + 0x11
+    watched = set(canonical) | {player_alias}
+    pointer_starts = watched | {address - 1 for address in watched}
+    regions = {'Action', 'ActionBoot', 'Controls', 'ThreeD', 'Voxel'}
+    counts, accesses, pointers = {}, [], []
+    pair = r'(?:HL|DE|BC|SP|IX|IY)'
+    for region in flow:
+        if region['name'] not in regions:
+            continue
+        counts[region['name']] = len(region['instructions'])
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            start = entries[row['slot']]['offset'] + row['offset']
+            assert disk[start:start + len(raw)] == raw
+            operation = row['operation']
+            if operation.startswith(('IN ', 'OUT ')):
+                continue
+            for match in re.finditer(r'\(#([0-9A-F]{4})\)', operation):
+                target = int(match[1], 16)
+                word = re.fullmatch(r'LD ' + pair + r',\(#[0-9A-F]{4}\)|LD \(#[0-9A-F]{4}\),' + pair, operation)
+                width = 2 if word else 1
+                touched = watched.intersection(range(target, target + width))
+                if touched:
+                    accesses.append(dict(region=region['name'], pc=row['address'], operation=operation,
+                                         width=width, addresses=sorted(touched)))
+            match = re.fullmatch(r'LD ' + pair + r',#([0-9A-F]{4})', operation)
+            if match and int(match[1], 16) in pointer_starts:
+                pointers.append(dict(region=region['name'], pc=row['address'], operation=operation))
+    assert set(counts) == regions and sum(counts.values()) == 25702
+    assert len(canonical) == 26 and len(watched) == 27
+    assert not accesses and not pointers
+    result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        control_flow_sha256=sha256(flow_bytes).hexdigest(), original_instruction_counts=counts,
+        original_instructions_checked=sum(counts.values()), canonical_Record_Unknown11_addresses=canonical,
+        separate_PLAYER_alias_address=player_alias, PLAYER_alias_role_not_assigned_from_record_type=True,
+        absolute_byte_and_overlapping_word_accesses=accesses,
+        immediate_register_pair_pointers_to_fields_or_previous_byte=pointers,
+        word_access_starting_one_byte_before_field_included=True,
+        indexed_and_computed_pointer_accesses_not_excluded=True,
+        block_stack_and_ROM_accesses_not_excluded=True,
+        other_loaded_overlays_not_interpreted_as_flight_owners=True,
+        complete_consumer_graph_proved=False, code_executed=False, assembly_executed=False, native_execution=False)
+    (reports / 'ActionRecordByte11LiteralAliasesInspection.json').write_text(
+        json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print('25702 инструкции, 26 байтов #11 и отдельный PLAYER-псевдоним, абсолютных перекрытий нет.')
+    return result
+
+
 def main():
     reports = ROOT / 'Tools/Disasm/Reports'
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
-    action = next(region for region in json.loads(flow_bytes) if region['name'] == 'Action')
-    functions = [row for row in json.loads((reports / 'Functions.json').read_bytes()) if row['region'] == 'Action']
+    flow = json.loads(flow_bytes)
+    action = next(region for region in flow if region['name'] == 'Action')
+    all_functions = json.loads((reports / 'Functions.json').read_bytes())
+    companion_regions = check_companion_regions(flow, all_functions)
+    functions = [row for row in all_functions if row['region'] == 'Action']
     indexed = [row for row in action['instructions'] if re.search(r'\((?:IX|IY)\s*\+\s*#11\)', row['operation'])]
     assert {row['address'] for row in indexed} == set(ROLES) | {0x6DF4}
     rows = []
@@ -61,6 +205,7 @@ def main():
     tests = [row['operation'] for row in before_write[start:start + 4]]
     assert tests[0] == 'CP #06' and tests[2] == 'CP #07'
     assert tests[1] == tests[3] and tests[1].startswith('JR NZ,')
+    contradictory_tests=incompatible_class_tests(flow)
     # Сопоставление архивного LZS с параметром происхождения текущей ракеты.
     archive_path = ROOT / 'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSources.zip'
     archive_hash = sha256(archive_path.read_bytes()).hexdigest()
@@ -92,8 +237,10 @@ def main():
         assert original[row['offset']:row['offset'] + len(bytes.fromhex(encoded))] == bytes.fromhex(encoded)
         ownership_operations.append(dict(address=address, operation=operation, hex=encoded))
     report = dict(passed=True, control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                  cross_bank_indexed_operand_audit=companion_regions,
                   indexed_object_accesses=rows, excluded_visual_effect_access=0x6DF4,
                   indirect_pickup_reader=indirect + 8, indexed_contexts_audited=True,
+                  unused_sequential_class_6_and_7_block=contradictory_tests,
                   archived_lzs_ownership=dict(archive_sha256=archive_hash,
                       source='awk1.trd:EQUS.a', field_offset=17, note_cp866_hex=owner_note.hex(),
                       player_initializer_value=1, character_initializer_value=0,
@@ -112,7 +259,179 @@ def main():
         assert json.loads((reports / name).read_bytes())['passed']
     (reports / 'ActionRecordByte11RolesVerification.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('Сверены 14 индексированных обращений объекта, косвенный подбор и отдельная запись визуального эффекта.')
+    print('Сверены 25702 инструкции, 14 индексных обращений объекта, два обращения высоты эффекта и косвенный подбор.')
+
+
+def check_state0E_free_link_byte11():
+    """State0E класса 09 при освобождённой цели, все значения байта #11.
+
+    Исходные обработчики и общий арифметический хвост исполняются полностью.
+    Подготовлены запись, ссылка и CPU-контекст, создание ребёнка и IRQ не исполняются.
+    """
+    from CheckActionParameterActivation import initial_registers
+    from skoolkit.simutils import SP
+    flat=list(flat_action())
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    action_entry=entries[17]
+    assert payload(17)==disk[action_entry['offset']:action_entry['offset']+action_entry['length']]
+    flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    instructions=next(row['instructions'] for row in flow if row['name']=='Action')
+    by_pc={row['address']:row for row in instructions}
+    read_pc=next(row['address'] for row in instructions
+                 if 0xF009<=row['address']<0xF03D and row['operation']=='LD A,(HL)')
+    write_pc=next(row['address'] for row in instructions
+                  if row['address']>=0xC000 and row['operation']=='LD (HL),A')
+    watched=0xA711
+
+    class ByteMemory(list):
+        watching=False
+        cpu=None
+
+        def __init__(self,values):
+            super().__init__(values)
+            self.events=[]
+
+        def observe(self,operation,index,value):
+            if self.watching and index==watched:
+                self.events.append(dict(operation=operation,pc=self.cpu.registers[PC],value=value))
+
+        def __getitem__(self,index):
+            value=super().__getitem__(index)
+            if isinstance(index,int):
+                self.observe('read',index,value)
+            elif self.watching and watched in range(*index.indices(len(self))):
+                self.observe('read',watched,super().__getitem__(watched))
+            return value
+
+        def __setitem__(self,index,value):
+            if isinstance(index,int):
+                self.observe('write',index,value)
+            elif self.watching:
+                for address,byte in zip(range(*index.indices(len(self))),value):
+                    self.observe('write',address,byte)
+            super().__setitem__(index,value)
+
+    visited=set()
+    profiles=[]
+    for value in range(256):
+        memory=ByteMemory(flat)
+        memory[0xA700:0xA740]=[0]*64
+        memory[0xA701]=1
+        memory[0xA70A]=0x0E
+        memory[0xA70B]=1
+        memory[0xA711]=value
+        memory[0xA712]=9
+        memory[0xA140:0xA142]=[0,128]
+        memory[0xBFFE:0xC000]=[255,63]
+        cpu=Simulator(memory,config={'fast_ldir':False})
+        memory.cpu=cpu
+        # Положительный контроль наблюдателя выполняет настоящие LD A,(HL) и LD (HL),A.
+        cpu.registers[6],cpu.registers[7],cpu.registers[A]=watched>>8,watched&255,value
+        memory.watching=True
+        for pc in (read_pc,write_pc):
+            cpu.registers[PC]=pc
+            cpu.run()
+        memory.watching=False
+        assert [event['operation'] for event in memory.events]==['read','write']
+        assert all(event['value']==value for event in memory.events)
+        memory.events.clear()
+        cpu.registers[:]=initial_registers(0xF009,ix=0xA700)
+        memory.watching=True
+        for steps in range(50000):
+            pc=cpu.registers[PC]
+            if pc==0x3FFF:break
+            visited.add(pc)
+            cpu.run()
+        else:
+            raise AssertionError(('instruction_limit',value,hex(cpu.registers[PC])))
+        memory.watching=False
+        assert not memory.events,(value,memory.events)
+        assert memory[watched]==value and memory[0xA70A]==1 and memory[0xA70B]==255
+        assert cpu.registers[SP]==0xC000
+        profiles.append(dict(byte11=value,final_byte11=memory[watched],final_state=1,
+                             final_link=255,instructions=steps))
+    # Сверка исходных инструкций всех посещённых мест до допустимой самомодификации хвоста.
+    for pc in visited|{read_pc,write_pc}:
+        row=by_pc[pc]
+        raw=bytes.fromhex(row['hex'])
+        position=entries[row['slot']]['offset']+row['offset']
+        assert bytes(flat[pc:pc+len(raw)])==raw==disk[position:position+len(raw)]
+    report=dict(passed=True,cases=len(profiles),profiles=profiles,
+                original_disk_sha256=manifest['sha256'],
+                original_instruction_sites_checked=len(visited|{read_pc,write_pc}),
+                original_site_bytes_checked_before_runtime_operand_patches=True,
+                byte11_CPU_accesses=0,observer_read_and_write_controls_passed=True,
+                complete_handler_class_dispatch_and_transform_tail_executed=True,
+                prepared_class=9,prepared_saved_state=0,prepared_linked_header=0x8000,
+                initial_geometry_and_records_prepared=True,child_creation_executed=False,
+                other_State0E_paths_exhausted=False,IRQ_executed=False,
+                native_execution=False,assembly_executed=False)
+    destination=ROOT/'Tools/Disasm/Reports/ActionState0EFreeLinkByte11Verification.json'
+    destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,cases=len(profiles),instruction_sites=len(visited),
+                         report=destination.relative_to(ROOT).as_posix())))
+    return report
+
+
+def check_attack_threshold_domain():
+    """Все пары порога и L до попытки атаки либо создания ракеты, без исполнения детей.
+
+    Документация ../../../Docs/ActionObjectRecords.md#порог-выбора-связанной-атаки
+    """
+    from collections import Counter
+    from CheckMusic import get_registers
+    from CheckMusicGateTicks import Memory
+
+    memory = Memory(flat_action())
+    memory[0xA112], memory[0xA114] = 0, 0
+    cpu = Simulator(memory)
+    counts, matrices = {}, []
+    for state, entry, attack_call in ((2, 0xF211, 0xF217), (16, 0xF3E3, 0xF3EA)):
+        paths = Counter()
+        matrix = bytearray()
+        for threshold in range(256):
+            memory.recording = False
+            memory[0xA111] = threshold
+            for low in range(256):
+                cpu.registers[:] = get_registers({'PC': entry, 'SP': 0xBFFE,
+                    'IX': 0xA100, 'HL': 0x5F00 | low}, None, False)
+                memory.writes, memory.recording = [], True
+                for _ in range(24):
+                    pc = cpu.registers[PC]
+                    if pc in (attack_call, 0xF23C, 0xF0F8):
+                        break
+                    cpu.run()
+                else:
+                    raise AssertionError(('Не достигнута граница выбора', state, threshold, low))
+                memory.recording = False
+                expected = attack_call if low < threshold else 0xF23C if low == 0xF0 else 0xF0F8
+                assert cpu.registers[PC] == expected and not memory.writes, (state, threshold, low)
+                code = 0 if expected == attack_call else 1 if expected == 0xF23C else 2
+                matrix.append(code)
+                paths[('linked_attack_call', 'missile_create_call', 'common_tail')[code]] += 1
+        counts[f'{state:02X}'] = dict(paths)
+        matrices.append(matrix)
+    assert matrices[0] == matrices[1]
+    assert counts['02'] == counts['10'] == dict(linked_attack_call=32640,
+        missile_create_call=241, common_tail=32655)
+    result = dict(passed=True, total_cases=131072, all_threshold_and_low_byte_pairs=True,
+        entries=[0xF211, 0xF3E3], stop_before_linked_attack_call=[0xF217, 0xF3EA],
+        stop_before_missile_create_call=0xF23C, common_tail_stop=0xF0F8,
+        counts=counts, matrices_equal=True, selection_matrix_sha256=sha256(matrices[0]).hexdigest(),
+        matrix_order='threshold_0_to_255_then_L_0_to_255',
+        matrix_codes=dict(linked_attack_call=0, missile_create_call=1, common_tail=2),
+        fixture_H=0x5F, fixture_ClassCode=0, fixture_MissileDelay=0,
+        missile_create_possible_threshold_inclusive=[0, 0xF0],
+        missile_create_excluded_threshold_inclusive=[0xF1, 0xFF],
+        memory_writes_in_executed_prefixes=0, children_executed=False,
+        random_stream_distribution_proved=False, full_state_entry_executed=False,
+        IRQ_execution=False, assembly_executed=False, native_execution=False)
+    (ROOT / 'Tools/Disasm/Reports/ActionAttackThresholdDomainVerification.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return result
 
 
 if __name__ == '__main__':

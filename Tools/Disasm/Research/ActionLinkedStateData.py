@@ -6,13 +6,27 @@ TABLES=(
      (('Header',1,'B2, открытый XOR-сегмент из двух вершин'),('FirstIndex',1,'байтовое смещение первой FRenderProjectedPoint'),
       ('SecondIndex',1,'байтовое смещение второй FRenderProjectedPoint'),('Terminator',1,'полный нулевой конец потока')),('Line',)),
     ('ActionClassSpawnValues','Source/Action/Data/ClassSpawnValues.asm',0x9280,0x9289,'FMissileRepeatDelay',
-     (('Counter',1,'начальное значение MissileRepeatDelay после попытки пуска, авторский счётчик RCO'),),tuple('Class'+str(i) for i in range(9))))
+     (('Counter',1,'начальное значение MissileDelay после попытки пуска, авторский счётчик RCO'),),tuple('Class'+str(i) for i in range(9))))
+
+
+def counter_initial_note(value):
+    if value == 0:
+        return 'исходный ноль, сам по себе не блокирует окно пуска, DEC из нуля в State02 не запускает создатель'
+    if value <= 0x80:
+        return f'исходные {value} достигнутых шагов DEC в State02 до нуля, это не постоянное число кадров'
+    return 'исходный байт со знаковым результатом DEC в State02, прежнее значение сохраняется'
 
 
 def render(source,table):
     text,labels=render_records(source,table,0x6000)
     document='ActionOverlayPair' if table[0]=='ActionOverlayLineData' else 'ActionSpawnWindow'
     text=text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)','[физические данные связанного состояния](../../../Docs/'+document+'.md)')
+    if table[0]=='ActionClassSpawnValues':
+        # Описание каждого исходного значения без замены девяти физических байтов.
+        old='Counter, '+table[5][0][2]
+        for value in source[table[2]:table[3]]:
+            assert old in text
+            text=text.replace(old,'Counter, '+counter_initial_note(value),1)
     return text,labels
 
 

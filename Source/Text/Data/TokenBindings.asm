@@ -1,7 +1,7 @@
                 module ScriptTokens
-; Документация [торговый язык](../../../Docs/ScriptLanguage.md)
-; физические записи FScriptToken, исходный диапазон #C935..#CA66
-; имена экземпляров обозначают символы, смысл неизвестных свойств ещё разбирается
+                ; Документация [торговый язык](../../../Docs/ScriptLanguage.md)
+                ; физические записи FScriptToken, исходный диапазон #C935..#CA66
+                ; имена экземпляров обозначают символы, смысл неизвестных свойств ещё разбирается
                 assert $ == #C935
 
                 module Commands
@@ -39,7 +39,7 @@ Equal:          FScriptToken {
                 }
 Comma:          FScriptToken {
                     #2C,                                                        ; Symbol, исходный ASCII-код
-                    @Text.Command2C.Entry                                       ; Handler, адрес из исходной записи
+                    @Text.ContinueAfterComma.Entry                              ; Handler, адрес из исходной записи
                 }
 UpperT:         FScriptToken {
                     #54,                                                        ; Symbol, исходный ASCII-код
@@ -59,11 +59,11 @@ Caret:          FScriptToken {
                 }
 Hash:           FScriptToken {
                     #23,                                                        ; Symbol, исходный ASCII-код
-                    @Text.Command23.Entry                                       ; Handler, адрес из исходной записи
+                    @Text.ContinueAfterHash.Entry                               ; Handler, адрес из исходной записи
                 }
 UpperW:         FScriptToken {
                     #57,                                                        ; Symbol, исходный ASCII-код
-                    @Text.Command57.Entry                                       ; Handler, адрес из исходной записи
+                    @Text.RequestFlightTransition.Entry                         ; Handler, адрес из исходной записи
                 }
                 endmodule
 
@@ -384,11 +384,11 @@ UpperG:         FScriptToken {
                 }
 LowerO:         FScriptToken {
                     #6F,                                                        ; Symbol, исходный ASCII-код
-                    @Text.PushEquipmentQuantityWriter.Entry                       ; Handler, адрес из исходной записи
+                    @Text.PushEquipmentQuantityWriter.Entry                     ; Handler, адрес из исходной записи
                 }
 LowerI:         FScriptToken {
                     #69,                                                        ; Symbol, исходный ASCII-код
-                    @Text.PushSecondQuantityWriter.Entry                          ; Handler, адрес из исходной записи
+                    @Text.PushSecondQuantityWriter.Entry                        ; Handler, адрес из исходной записи
                 }
 UpperJ:         FScriptToken {
                     #4A,                                                        ; Symbol, исходный ASCII-код

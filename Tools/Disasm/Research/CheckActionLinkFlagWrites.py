@@ -1,6 +1,7 @@
 """Квалифицированные писатели LinkFlags, исходные байты и все значения флагового байта.
 
 Документация: ../../../Docs/ActionLinkFlagWrites.md
+Адресные псевдонимы: ../../../Docs/ActionLinkFlagWrites.md#абсолютные-адреса-и-отдельное-событие-player
 Документация: ../../../Docs/ActionObjectRecords.md
 """
 from collections import Counter
@@ -116,6 +117,109 @@ def collect(disk, entries):
     return writers, readers
 
 
+def inspect_indexed_operand_domain():
+    """Все индексные #0C пяти полётных областей, включая совпавшие смещения других структур."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    flow=json.loads(flow_bytes)
+    functions=json.loads((reports/'Functions.json').read_bytes())
+    regions={'Action','ActionBoot','Controls','ThreeD','Voxel'}
+    other_fields={0x6DA4:'FVisualEffect.',0x6DAC:'FVisualEffect.',0xEC67:'FVisualEffect.',
+                  0xE423:'FActionRenderNode.Components.Component2.Low',
+                  0xE43A:'FActionRenderNode.Components.Component2.Low'}
+    counts={};indexed=[];other=[];absolute_record=[];absolute_player=[];pointer_literals=[]
+    record_fields={0xA100+64*index+12 for index in range(26)}
+    player_field=0xA78C
+    for region in flow:
+        if region['name'] not in regions:continue
+        counts[region['name']]=len(region['instructions'])
+        for row in region['instructions']:
+            raw=bytes.fromhex(row['hex']);start=entries[row['slot']]['offset']+row['offset']
+            assert disk[start:start+len(raw)]==raw
+            operation=row['operation']
+            # Поиск абсолютных обращений и непосредственных баз, PLAYER учитывается отдельно.
+            if not operation.startswith(('IN ','OUT ')):
+                pair=r'(?:HL|DE|BC|SP|IX|IY)'
+                width=2 if re.fullmatch(r'LD '+pair+r',\(#[0-9A-F]{4}\)|LD \(#[0-9A-F]{4}\),'+pair,operation) else 1
+                for match in re.finditer(r'\(#([0-9A-F]{4})\)',operation):
+                    address=int(match[1],16);touched={(address+n)&65535 for n in range(width)}
+                    overlap=touched&record_fields
+                    if overlap:
+                        absolute_record.append(dict(region=region['name'],pc=row['address'],operation=operation,
+                            slot=row['slot'],offset=row['offset'],addresses=sorted(overlap),width=width))
+                    if player_field in touched:
+                        owner=next(f for f in functions if f['region']==region['name'] and f['slot']==row['slot']
+                                   and f['offset']<=row['offset']<f['end_offset'])
+                        assert 'ActionPanelEvents.Value.Flags' in (ROOT/owner['path']).read_text('utf-8')
+                        absolute_player.append(dict(region=region['name'],pc=row['address'],operation=operation,
+                            slot=row['slot'],offset=row['offset'],path=owner['path'],width=width,
+                            context='separate_PLAYER_panel_event_flags_not_canonical_record_array'))
+                immediate=re.fullmatch(r'LD '+pair+r',#([0-9A-F]{4})',operation)
+                if immediate:
+                    address=int(immediate[1],16)
+                    targets={address,(address+1)&65535}&(record_fields|{player_field})
+                    if targets:
+                        owner=next(f for f in functions if f['region']==region['name'] and f['slot']==row['slot']
+                                   and f['offset']<=row['offset']<f['end_offset'])
+                        pointer_literals.append(dict(region=region['name'],pc=row['address'],
+                            operation=operation,possible_addresses=sorted(targets),path=owner['path']))
+            if not re.search(r'\(I[XY]\s*\+\s*#0C\)',row['operation']):continue
+            owner=next(f for f in functions if f['region']==region['name'] and f['slot']==row['slot']
+                       and f['offset']<=row['offset']<f['end_offset'])
+            own_rows=[i for i in region['instructions'] if i['slot']==owner['slot']
+                      and owner['offset']<=i['offset']<owner['end_offset']]
+            own_operations=instructions((ROOT/owner['path']).read_text('utf-8-sig'))
+            assert len(own_rows)==len(own_operations)
+            source=own_operations[own_rows.index(row)]
+            item=dict(region=region['name'],pc=row['address'],operation=row['operation'],
+                      path=owner['path'],source_operation=source)
+            if row['address'] in other_fields:
+                assert other_fields[row['address']] in source
+                other.append(item)
+            else:
+                assert 'FActionRecord.LinkFlags' in source
+                indexed.append(item)
+    writers,readers=collect(disk,entries)
+    assert sum(counts.values())==25702 and len(indexed)==17 and len(other)==5
+    assert not absolute_record
+    assert len(pointer_literals)==1 and pointer_literals[0]['region']=='Action'
+    assert pointer_literals[0]['pc']==0x7409 and pointer_literals[0]['operation']=='LD HL,#A78C'
+    assert pointer_literals[0]['possible_addresses']==[player_field]
+    assert pointer_literals[0]['path']=='Source/Action/RequestAimOrCollectTarget.asm'
+    pointer_literals[0]['context']='PLAYER_fixed_cost_event_in_collector'
+    assert [(item['region'],item['pc'],item['operation'],item['slot']) for item in absolute_player]==[
+        ('Action',0xA8EB,'LD A,(#A78C)',17),('Action',0xA8F4,'LD (#A78C),A',17),
+        ('Action',0xA942,'LD (#A78C),A',17),('Action',0xA952,'LD (#A78C),A',17)]
+    assert {row['pc'] for row in other}==set(other_fields)
+    assert {row['pc'] for row in readers}=={0xF759,0xF79D}
+    action={row['address']:row for region in flow if region['name']=='Action' for row in region['instructions']}
+    prefix=[action[pc] for pc in (0xF759,0xF75C,0xF75D,0xF760,0xF762)]
+    assert [row['operation'] for row in prefix[:2]]==['LD A,(IX+#0C)','AND A']
+    assert prefix[2]['operation'].startswith('JP Z,') and prefix[3]['operation']=='BIT 1,A'
+    assert prefix[4]['operation'].startswith('JP NZ,')
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),original_instruction_counts=counts,
+        original_instructions_checked=sum(counts.values()),indexed_LinkFlags_sites=indexed,
+        other_structure_indexed_0C_sites=other,explicit_readers=readers,
+        qualified_writers_including_HL=len(writers),SET_read_modify_write_in_writer_set=True,
+        canonical_record_field_addresses=sorted(record_fields),separate_PLAYER_flags_address=player_field,
+        absolute_record_field_accesses=absolute_record,absolute_PLAYER_flags_accesses=absolute_player,
+        immediate_pair_pointer_candidates_to_fields_or_preceding_byte=pointer_literals,
+        absolute_scan_word_overlap_and_16_bit_wrap_checked=True,absolute_scan_excludes_port_operands=True,
+        full_byte_then_bit1_prefix=[dict(pc=row['address'],operation=row['operation']) for row in prefix],
+        computed_block_stack_and_ROM_accesses_exhausted=False,generated_code_exhausted=False,
+        high_bits_independent_game_roles_proved=False,CPU_executed=False,
+        assembly_executed=False,native_execution=False)
+    (reports/'ActionLinkFlagsIndexedOperandDomainInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('25702 инструкции, 22 индексных #0C, пять относятся к другим структурам, два явных читателя LinkFlags.')
+    return report
+
+
 def main():
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -185,6 +289,97 @@ def main():
     target = ROOT / 'Tools/Disasm/Reports/ActionLinkFlagWritesVerification.json'
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(passed=True, sites=17, cases=result['cases'], counts=dict(counts))))
+
+
+def inspect_high_nibble_reader_equivalence():
+    """Сравнение полного контекста известных читателей, без объявления всего графа доступа закрытым."""
+    domain = inspect_indexed_operand_domain()
+    flat = bytearray(flat_action())
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    code = {row['address']:row for region in flow if region['name'] == 'Action'
+            for row in region['instructions']}
+    required = {0xF759:'LD A,(IX+#0C)',0xF75C:'AND A',0xF75D:'JP Z,#F843',
+                0xF760:'BIT 1,A',0xF762:'JP NZ,#F7C6',0xF765:'LD A,(IX+#12)',
+                0xF768:'CP #12',0xF7C6:'LD A,(IX+#12)',0xF7C9:'CP #12',
+                0xF79D:'BIT 3,(IX+#0C)'}
+    for pc,operation in required.items():
+        assert code[pc]['operation'] == operation
+        data = bytes.fromhex(code[pc]['hex'])
+        assert flat[pc:pc+len(data)] == data
+    cpu = Simulator(flat)
+    initial = get_registers(dict(SP=0xBFFE,IX=0xA100,HL=0x369C,DE=0x247A,
+                                 BC=0x1357,AF=0x5ACF,IY=0x5C3A),None,False)
+    barriers = {0xF843,0xF76A,0xF7CB}
+
+    def prefix(flags,kind):
+        flat[0xA10C],flat[0xA112] = flags,kind
+        cpu.registers[:] = initial
+        r = cpu.registers
+        r[PC] = 0xF759
+        path = []
+        for _ in range(16):
+            if r[PC] in barriers:
+                return tuple(r),tuple(path)
+            path.append(r[PC]);cpu.run()
+        raise AssertionError('Префикс выбора связи не достиг границы сравнения')
+
+    # Создание опорных контекстов, старшая тетрада заменена одним признаком ненулевости.
+    reference = {(flags,kind):prefix(flags,kind) for flags in range(32) for kind in range(256)}
+    outcomes = Counter()
+    # Проверка всех флаговых байтов и классов до перезаписи зависимых A и F.
+    for flags in range(256):
+        folded = (flags & 15) | (16 if flags & 0xF0 else 0)
+        for kind in range(256):
+            actual = prefix(flags,kind)
+            assert actual == reference[folded,kind],(flags,kind,folded)
+            outcomes[hex(actual[0][PC])] += 1
+    # Проверка, что нулевая и ненулевая старшие тетрады действительно различают путь.
+    assert prefix(0,0)[0][PC] == 0xF843
+    assert prefix(16,0)[0][PC] == 0xF76A
+
+    bit_cases = 0
+    indices = list(range(25))+[26]
+    # Проверка отдельного BIT 3, включая сохранение Carry и индексные биты F от адреса.
+    for index in indices:
+        record = 0xA100+64*index
+        target = record+12
+        for flags in range(256):
+            for carry in (0,1):
+                flat[target] = flags
+                cpu.registers[:] = initial
+                r = cpu.registers
+                r[8],r[9] = record >> 8,record & 255
+                r[1] = (initial[1] & 254) | carry
+                r[PC] = 0xF79D
+                before = tuple(r)
+                cpu.run()
+                expected_f = ((target >> 8) & 0x28) | 0x10 | (0 if flags & 8 else 0x44) | carry
+                assert r[PC] == 0xF7A1 and r[1] == expected_f
+                assert all(r[i] == before[i] for i in (*range(0,1),*range(2,15),*range(16,24),26,27))
+                bit_cases += 1
+    result = dict(passed=True,original_disk_sha256=domain['original_disk_sha256'],
+                  source_instruction_certificate=[dict(pc=pc,operation=op) for pc,op in required.items()],
+                  original_instruction_domain_report='Tools/Disasm/Reports/ActionLinkFlagsIndexedOperandDomainInspection.json',
+                  explicit_reader_sites=[0xF759,0xF79D],prefix_reference_cases=len(reference),
+                  prefix_comparison_cases=65536,prefix_gate_outcomes=dict(outcomes),
+                  prefix_barriers=sorted(barriers),all_model_registers_and_executed_PC_paths_compared=True,
+                  high_nibble_fold='(flags & 0F) | (10 if flags & F0 else 00)',
+                  zero_and_nonzero_high_nibble_can_choose_different_paths=True,
+                  separate_BIT3_cases=bit_cases,separate_BIT3_address_indices=indices,
+                  separate_BIT3_exact_F_including_Carry_and_indexed_address_bits=True,
+                  assumptions=['Начало префикса F759 или отдельная команда F79D, исходные команды сохранены',
+                               'Код и входные байты не меняются внешним исполнителем, IRQ и NMI не вмешиваются'],
+                  conclusion='В известных индексных читателях старшая тетрада различается только по ненулевости, зависимые A и F уничтожены до указанных границ',
+                  limitations=['Эквивалентность префикса не означает равенства исходного байта в памяти или всей игры',
+                               'Косвенные, блоковые, стековые, ROM и создаваемые читатели не исчерпаны',
+                               'Индекс 26 отдельно проверяет физический адрес PLAYER, не доказывает вызов префикса на PLAYER',
+                               'Не установлены источник старших битов и отдельный игровой замысел',
+                               'После границ F76A, F7CB и F843 код в этой серии не исполняется',
+                               'R и T сравниваются между модельными профилями, независимое аппаратное время не проверяется',
+                               'Сборка и нативная игра не выполнялись'])
+    (ROOT/'Tools/Disasm/Reports/ActionLinkFlagsHighNibbleReadersVerification.json').write_text(
+        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return result
 
 
 if __name__ == '__main__':

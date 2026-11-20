@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "profiles": 516,
+  "all_repeat_B_values": true,
+  "all_nonzero_length_C_values": true,
+  "all_initial_A_F_R_values_separately": true,
+  "joint_inputs_exhausted": false,
+  "original_caller_pattern_profiles": 4,
+  "zero_B_256_repeat_profiles": 2,
+  "zero_C_excluded_by_contract": true,
+  "all_registers_except_time_checked": true,
+  "every_instruction_and_R_step_checked": true,
+  "all_flat_RAM_compared": true,
+  "destination_write_order_checked": true,
+  "temporary_stack_write_multiplicities_checked": true,
+  "hardware_stack_bus_order_checked": false,
+  "M1_formula": "4+n*(6+2*C), n=B if B!=0 else 256",
+  "physical_banking_checked": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

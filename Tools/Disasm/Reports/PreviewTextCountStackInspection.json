@@ -1,0 +1,577 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "da2efb2706ecb8f65557a634825fdcac049595037b6fe4dd582d11cf138daf68",
+  "stack_helper_sha256": "d76ae0545e9534c2f5d862a264ff9c0d2dbc617ec55a12a9438ee8fd850e8cc7",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "original_instructions_physically_checked": 236,
+  "result": {
+    "abstract_states": 364,
+    "visited": [
+      41872,
+      41873,
+      41874,
+      41875,
+      41876,
+      41878,
+      41880,
+      41882,
+      41883,
+      41886,
+      41887,
+      41888,
+      43053,
+      43056,
+      43057,
+      43060,
+      43062,
+      43065,
+      43066,
+      43069,
+      43070,
+      43071,
+      43074,
+      44341,
+      44344,
+      44346,
+      44347,
+      44349,
+      44352,
+      44355,
+      44359,
+      44362,
+      44365,
+      44367,
+      44369,
+      44371,
+      44372,
+      44373,
+      44374,
+      44377,
+      44379,
+      44380,
+      44381,
+      44382,
+      44384,
+      44385,
+      44387,
+      44389,
+      44390,
+      44392,
+      44393,
+      44395,
+      44396,
+      44397,
+      44398,
+      44399,
+      44401,
+      44404,
+      44406,
+      44407,
+      44408,
+      44409,
+      44410,
+      44412,
+      44414,
+      44415,
+      44416,
+      44419,
+      44420,
+      44423,
+      44425,
+      44428,
+      44430,
+      44431,
+      44434,
+      44435,
+      44438,
+      44441,
+      44442,
+      44444,
+      44447,
+      44450,
+      44454,
+      44455,
+      44456,
+      44457,
+      44459,
+      44461,
+      44463,
+      44464,
+      44465,
+      44467,
+      44469,
+      44472,
+      44474,
+      44475,
+      44477,
+      44479,
+      44481,
+      44482,
+      44485,
+      44486,
+      44487,
+      44488,
+      44489,
+      44490,
+      44491,
+      44492,
+      44629,
+      44632,
+      44634,
+      44635,
+      44638,
+      44639,
+      44640,
+      44641,
+      44642,
+      44643,
+      44646,
+      44647,
+      44650,
+      44651,
+      44652,
+      44654,
+      44657,
+      44658,
+      44660,
+      44663,
+      44664,
+      44667,
+      44668,
+      44671,
+      44672,
+      44675,
+      44676,
+      44677,
+      44680,
+      44682,
+      44685,
+      44686,
+      44687,
+      44688,
+      44689,
+      44690,
+      44691,
+      44692,
+      44693,
+      44694,
+      44695,
+      44696,
+      44697,
+      44699,
+      44701,
+      44702,
+      44703,
+      44704,
+      44707,
+      44708,
+      44709,
+      44713,
+      44714,
+      44716,
+      44718,
+      44719,
+      44720,
+      44722,
+      44724,
+      44727,
+      44730,
+      44732,
+      44733,
+      44734,
+      44736,
+      44738,
+      44740,
+      44741,
+      44742,
+      44744,
+      44745,
+      44746,
+      44748,
+      44750,
+      44752,
+      44753,
+      44755,
+      44757,
+      46356,
+      46357,
+      46358,
+      46359,
+      46360,
+      46361,
+      46362,
+      46363,
+      46364,
+      46365,
+      46366,
+      46367,
+      46368,
+      48550,
+      48551,
+      48552,
+      48554,
+      48556,
+      48557,
+      48559,
+      48561,
+      48563,
+      48565,
+      48566,
+      48568,
+      48569,
+      48570,
+      48571,
+      48573,
+      48575,
+      48576,
+      48577,
+      48580,
+      48582,
+      48583,
+      48584,
+      48585,
+      57636,
+      57639,
+      57640,
+      57642,
+      57645,
+      57648,
+      57649,
+      57652,
+      57653,
+      57656,
+      57659
+    ],
+    "write_offsets_from_entry_SP": [
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "exit_SP_offsets": [
+      2
+    ],
+    "write_sites": [
+      {
+        "PC": 41872,
+        "operation": "PUSH DE",
+        "offsets": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "PC": 41873,
+        "operation": "PUSH BC",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "PC": 43065,
+        "operation": "PUSH DE",
+        "offsets": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "PC": 43066,
+        "operation": "CALL #AD35",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "PC": 44371,
+        "operation": "PUSH HL",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "PC": 44374,
+        "operation": "CALL #BDA6",
+        "offsets": [
+          -10,
+          -9
+        ]
+      },
+      {
+        "PC": 44401,
+        "operation": "CALL #ADA7",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "PC": 44420,
+        "operation": "CALL #ADA7",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "PC": 44438,
+        "operation": "CALL #AE55",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "PC": 44469,
+        "operation": "CALL #AE8D",
+        "offsets": [
+          -10,
+          -9
+        ]
+      },
+      {
+        "PC": 44482,
+        "operation": "CALL #AE55",
+        "offsets": [
+          -10,
+          -9
+        ]
+      },
+      {
+        "PC": 44685,
+        "operation": "PUSH DE",
+        "offsets": [
+          -12,
+          -11
+        ]
+      },
+      {
+        "PC": 44686,
+        "operation": "PUSH BC",
+        "offsets": [
+          -14,
+          -13
+        ]
+      },
+      {
+        "PC": 44687,
+        "operation": "PUSH HL",
+        "offsets": [
+          -16,
+          -15
+        ]
+      },
+      {
+        "PC": 44689,
+        "operation": "PUSH DE",
+        "offsets": [
+          -18,
+          -17
+        ]
+      },
+      {
+        "PC": 44690,
+        "operation": "PUSH BC",
+        "offsets": [
+          -20,
+          -19
+        ]
+      },
+      {
+        "PC": 44691,
+        "operation": "PUSH HL",
+        "offsets": [
+          -22,
+          -21
+        ]
+      },
+      {
+        "PC": 44693,
+        "operation": "PUSH AF",
+        "offsets": [
+          -24,
+          -23
+        ]
+      },
+      {
+        "PC": 48550,
+        "operation": "PUSH DE",
+        "offsets": [
+          -12,
+          -11
+        ]
+      },
+      {
+        "PC": 48551,
+        "operation": "PUSH BC",
+        "offsets": [
+          -14,
+          -13
+        ]
+      },
+      {
+        "PC": 57653,
+        "operation": "CALL #A390",
+        "offsets": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "PC": 57656,
+        "operation": "CALL #A82D",
+        "offsets": [
+          -2,
+          -1
+        ]
+      }
+    ]
+  },
+  "dry_route": {
+    "abstract_states": 364,
+    "kernel_reached_only_with_dry_prefix": true,
+    "prefix_restored_on_all_returning_paths": true
+  },
+  "reached_functions": [
+    {
+      "name": "CountPreviewTextRows",
+      "entry": 57636,
+      "source": "Source/D3D/CountPreviewTextRows.asm"
+    },
+    {
+      "name": "SkipLfRecords",
+      "entry": 41872,
+      "source": "Source/Station/SkipLfRecords.asm"
+    },
+    {
+      "name": "CountTextRows",
+      "entry": 43053,
+      "source": "Source/Station/CountTextRows.asm"
+    },
+    {
+      "name": "SkipJustifyRow",
+      "entry": 44341,
+      "source": "Source/Station/SkipJustifyRow.asm"
+    },
+    {
+      "name": "PrintTextWord",
+      "entry": 44455,
+      "source": "Source/Station/PrintTextWord.asm"
+    },
+    {
+      "name": "AdvanceTextRow",
+      "entry": 44629,
+      "source": "Source/Station/AdvanceTextRow.asm"
+    },
+    {
+      "name": "GlyphHeightError",
+      "entry": 44651,
+      "source": "Source/Station/GlyphHeightError.asm"
+    },
+    {
+      "name": "GlyphWidthError",
+      "entry": 44657,
+      "source": "Source/Station/GlyphWidthError.asm"
+    },
+    {
+      "name": "GlyphOriginXError",
+      "entry": 44663,
+      "source": "Source/Station/GlyphOriginXError.asm"
+    },
+    {
+      "name": "GlyphOriginYError",
+      "entry": 44671,
+      "source": "Source/Station/GlyphOriginYError.asm"
+    },
+    {
+      "name": "GlyphBottomError",
+      "entry": 44680,
+      "source": "Source/Station/GlyphBottomError.asm"
+    },
+    {
+      "name": "DrawGlyph",
+      "entry": 44685,
+      "source": "Source/Station/DrawGlyph.asm"
+    },
+    {
+      "name": "ReturnGlyph",
+      "entry": 46356,
+      "source": "Source/Station/ReturnGlyph.asm"
+    },
+    {
+      "name": "MeasureTextRun",
+      "entry": 48550,
+      "source": "Source/Station/MeasureTextRun.asm"
+    }
+  ],
+  "runtime_prefix_address": 44757,
+  "runtime_prefix_hex": "c314b5",
+  "prefix_writer_sites": [
+    44349,
+    44355,
+    44444,
+    44450
+  ],
+  "sufficient_fixed_RAM_entry_SP_interval": [
+    16408,
+    49150
+  ],
+  "negative_controls_rejected": 2,
+  "parent_coverage_report_sha256": "fc087d4a63f9b21a75ae9636baa264a64e2cff796ef0ba63314aad363589469b",
+  "newly_covered_stack_sites": [
+    57653,
+    57656
+  ],
+  "newly_covered_stack_site_count": 2,
+  "covered_conditionally_in_combined_registry": 330,
+  "pending_stack_sites": [
+    57541,
+    57542,
+    57557,
+    57580,
+    57596,
+    57609,
+    57620,
+    57684,
+    57702,
+    57709
+  ],
+  "pending_local_domains": 10,
+  "assumptions": [
+    "Исходные команды сохранены кроме штатной замены трёх байтов префикса глифа",
+    "Косвенные и стековые записи не повреждают команды, активные слова стека и необходимые данные",
+    "IRQ/NMI и внешние писатели не вмешиваются, действуют договоры текстовых помощников"
+  ],
+  "termination_proved": false,
+  "text_progress_proved": false,
+  "input_SP_from_callers_proved": false,
+  "stack_paths_include_both_conditions": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

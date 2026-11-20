@@ -1,5 +1,7 @@
 """DD87, восстановление векторов и списков, изменяемый опкод и настоящая активация параметров."""
 from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 import json
 
 from CheckActionOverlappingKeyClipReturns import run_to
@@ -9,9 +11,20 @@ from CheckControlsTextQueue import base_memory
 from CheckIntro import ROOT
 from CheckMusic import PC, SP, Simulator, get_registers
 from CheckScreenUpdate import PortTrace, put
+from skoolkit.simutils import H,L,D,E,B,C,A,F,xD,xE
 
 
 def main():
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    for entry in manifest['entries']:
+        if entry['slot'] in (17,22,23):
+            sectors=(ROOT/(entry['path']+'.sectors.bin')).read_bytes()
+            assert sectors==disk[entry['offset']:entry['offset']+entry['allocated_length']]
+            assert sha256(sectors).hexdigest()==entry['sectors_sha256']
+            assert (ROOT/(entry['path']+'.bin')).read_bytes()==sectors[:entry['length']]
+    return_BC_profiles={}
     flat = flat_action()
     baseline = [bytearray([160 + page] * 16384) for page in range(8)]
     for page, start in ((5, 0x4000), (2, 0x8000), (0, 0xC000)):
@@ -92,10 +105,22 @@ def main():
             assert memory.banks == expected.banks and memory.writes == expected.writes
             assert ports.writes == child_ports.writes == [(0x7FFD, 0x10)]
             assert memory.o7ffd == 0x10 and memory[0x7B60] == opcode
+            # Проверка полного выхода, индекс C возвращает построитель таблиц, активация сохраняет DE и BC.
+            assert actual[H]*256+actual[L]==0
+            assert actual[D]*256+actual[E]==initial[xD]*256+initial[xE]
+            assert 0<=actual[B]*256+actual[C]<=15 and (actual[A],actual[F])==(0,0x44)
             counts[f'{opcode:02X}'] += 1
+            return_BC_profiles.setdefault(f'{opcode:02X}',Counter())[f'{actual[B]*256+actual[C]:04X}']+=1
 
     assert set(counts) == {'C9', *(f'{value:02X}' for value in range(1, 8))}
     result = dict(passed=True, total_cases=counts.total(), opcode_profiles=dict(counts),
+                  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  original_disk_sha256=manifest['sha256'],
+                  full_return_BC_profiles={k:dict(v) for k,v in return_BC_profiles.items()},
+                  original_source_sectors_and_logical_files_checked=[17,22,23],
+                  full_return_preserves_selected_opcode=True,
+                  full_return_HL_zero_DE_from_entry_alternative_DE_AF_0044_checked=True,
+                  full_return_BC_is_not_subsequent_MainLoop_input_proof=True,
                   all_equipment_bytes_and_fold_values=True, prefix_expected_registers_except_R_T=True,
                   all_eight_banks_and_ordered_writes_compared=True,
                   real_parameter_build_and_activation_executed=True, final_page=16,

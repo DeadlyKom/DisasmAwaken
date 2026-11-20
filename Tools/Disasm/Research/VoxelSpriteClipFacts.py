@@ -2,6 +2,22 @@
 
 Документация: ../../../Docs/VoxelSpriteClipBounds.md#r-до-подготовки-шагов
 """
+def name_operands(region, function_address, operation):
+    """Имена существующих операндов ClipSprite, физические адреса не меняются."""
+    if (region, function_address) != ('Voxel', 0xEC7F):
+        return operation
+    bindings = {
+        0xEC9D: 'InputX', 0xECD2: 'InputY', 0xED7E: 'LeftTrim',
+        0xEE17: 'VisibleLeft', 0xEE4A: 'FirstPairBranch',
+        0xEE78: 'RowEntry', 0xF8B5: 'RightMaskFull', 0xF8DB: 'RightMaskOnly',
+        0xF905: 'RowHalfOp', 0xF907: 'PalettePage', 0xF910: 'SourceStride',
+        0xF918: 'RowStepHigh', 0xF921: 'FirstPair', 0xF92A: 'SavedSP',
+    }
+    for address, name in bindings.items():
+        operation = operation.replace(f'(#{address:04X})', f'(@VoxelSpriteState.{name})')
+    return operation
+
+
 CONTRACTS = {('Voxel', 0xEC7F): (
     ['HL, DE задают знаковые начальные X и Y, BC задаёт высоту в B и ширину в C',
      "HL' задаёт высоту ресурса в H' и ширину в L', DE' указывает ресурс в банке 3",

@@ -2,6 +2,15 @@
 
 # Принятая классификация использования хранится отдельно от доказательства достижимости.
 FUNCTION_USAGE = {
+    ('Controls', 0xD227): {
+        'status': 'unused_in_current_version',
+        'basis': 'user_accepted_classification_after_reference_search',
+        'reason': 'в исследованном графе текущей версии вход не используется, алгоритм и исходные байты сохранены',
+        'reference_report': 'Tools/Disasm/Reports/BodyPrimaryReferencesInspection.json',
+        'contract_scope': 'standalone_entry_and_shared_large_circle_tail',
+        'global_unreachability_proved': False,
+        'native_execution_proved': False,
+    },
     ('Controls', 0xDADE): {
         'status': 'unused_in_current_version',
         'basis': 'user_classification',
@@ -15,14 +24,28 @@ FUNCTION_USAGE = {
         'current_temporary_payload_interface_proved': False,
     },
     ('Station', 0x63AA): {
-        'status': 'current_caller_unestablished',
-        'basis': 'original_reference_search_with_open_indirect_paths',
-        'reason': 'штатный вызывающий путь и происхождение HLWord не установлены, его перенос в выходной HL определён',
+        'status': 'unused_in_current_version',
+        'basis': 'user_accepted_classification_after_reference_search',
+        'reason': 'вход не используется в исследованном графе текущей станции, двухсловный контракт и исходные байты сохранены',
+        'reference_report': 'Tools/Disasm/Reports/StopMusicVerification.json',
+        'contract_scope': 'standalone_exit_with_explicit_two_word_input_frame',
         'global_unreachability_proved': False,
         'stack_word_origin_proved': False,
         'stack_word_output_role_proved': True,
     },
 }
+
+# Отсоединённая группа имеет внутренние переходы, но не имеет внешних входов в исследованном графе вступления.
+FUNCTION_USAGE.update({('IntroUnpack', address): {
+    'status': 'unused_in_current_version',
+    'basis': 'user_accepted_classification_after_reference_search',
+    'reason': 'отсоединённая группа не используется установленными путями вступления, внутренние переходы и алгоритмы сохранены',
+    'reference_report': 'Tools/Disasm/Reports/IntroDetachedTailVerification.json',
+    'usage_group': 'relocated_intro_screen_tail',
+    'contract_scope': 'conditional_standalone_entry_and_internal_group_transfers',
+    'global_unreachability_proved': False,
+    'current_native_use_proved': False,
+} for address in (0x7494,0x7497,0x74CD,0x74D8,0x74E4,0x74EC)})
 
 # Имя файла и описание задаются по исходному коду, неизвестное не переименовывается в гипотезу.
 FUNCTIONS = {
@@ -64,11 +87,11 @@ FUNCTIONS = {
         0x6C21: ("AdvanceTextureScale", "Начальное нарастание масштаба и последующий циклический выбор из таблицы #6C62"),
         0x6C53: ("SelectTexturePointerRow", "Выбор строки #F000 + 16*A для генерируемого переноса #A800"),
         0x6C9C: ("InitializeLookupEffect", "Создание трёх развёрнутых обработчиков, фазовых таблиц и строк значений выборки"),
-        0x6D6A: ("BuildPhaseTable", "Запись 256 выборок исходной таблицы со сдвигом вправо на два бита и шагом C по индексу"),
+        0x6D6A: ("BuildPhaseTable", "Выборки исходной страницы с шагом C и делением на четыре до конца страницы приёмника"),
         0x6500: ("InitializeIntro", "Перенос завершающего загрузчика, вывод экрана и создание таблиц вступления"),
         0x65B7: ("LoadStation", "Переносимая завершающая стадия, поиск STATIONF.C и чтение #C0 секторов"),
         0x69B6: ("BuildScreenTables", "Построение таблиц адресов экранных строк и зеркальной половины таблицы"),
-        0x69FE: ("WriteJump", "Создание инструкции JP DE по адресу HL, HL увеличивается на три"),
+        0x69FE: ("WriteJump", "Создание JP nn с адресом из DE, HL указывает старший байт операнда"),
         0x6A05: ("WriteIndexJump", "Создание инструкции JP (IX) в генерируемом коде"),
         0x6A0B: ("SelectIntroPage", "Выбор страницы 1 с записью #11 в порт #7FFD"),
         0x6A0D: ("SelectMemoryPage", "Запись A в порт #7FFD, BC получает номер порта"),

@@ -27,7 +27,20 @@ def render(data, table, prefix='', file_origin=0x6000, data_origin=0x6000):
         for index, (field, size) in enumerate(FIELDS[kind]):
             value = int.from_bytes(data[offset:offset + size], 'little')
             line = f'                    #{value:0{size * 2}X}' + (',' if index < len(FIELDS[kind]) - 1 else '')
-            lines.append(line.ljust(80) + '; ' + kind + '.' + field + ', исходное значение')
+            note = 'исходное значение'
+            if kind == 'FOwnedCargoRow' and field == 'QuantityAndMark' and value == 0:
+                note = 'исходный ноль, количество груза 0, бит 7 не выбирает код FE в рисователе'
+            if kind == 'FEquipmentQuantityCode':
+                if value == 0x80:
+                    note = 'код 80 завершает числовой цикл PrintEquipmentRows'
+                elif value in (0, 0xFF):
+                    note = 'в PrintEquipmentRows даёт нулевое количество и вывод дефиса'
+                else:
+                    quantity = value ^ 255 if value & 128 else value
+                    note = f'PrintEquipmentRows выводит количество {quantity}'
+                    if value & 128:
+                        note += ', перед выводом код инвертируется через CPL'
+            lines.append(line.ljust(80) + '; ' + kind + '.' + field + ', ' + note)
             offset += size
         lines.append('                }')
     lines.extend((f'                assert $ == #{offset + file_origin:04X}', '                endmodule', ''))

@@ -1,6 +1,7 @@
                 module Station
                 module MainLoop
                 ; Документация [изменяемые операнды и доказанные управляющие границы](../../Docs/MainLoopControl.md)
+                ; Составной путь [кадр отпускания кнопки "Контракт" и возврат callback](../../Docs/ContractMap.md#кадр-отпускания-и-выбор-закрытия-в-mainloop)
                 ; -----------------------------------------
                 ; Цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий
                 ; исходная запись 4, файловые смещения #3A59..#3AE9
@@ -105,11 +106,11 @@ CheckTransition:LD A, #00
 
                 ; сохранение уменьшенного кода только при неотрицательном результате
                 LD (@MainLoopState.TransitionCode), A
-                JP NZ, @Station.HandleItem08.BeginTransition                    ; переход, если уменьшенный код ненулевой, исходный код 2..128 запрашивает выход станции
+                JP NZ, @Station.PrepareFlightTransition.BeginTransition         ; переход, если уменьшенный код ненулевой, исходный код 2..128 запрашивает выход станции
 
                 ; сохранение текущего текстового окна перед обновлением статусного элемента 1
 PollActions:    CALL @Station.SaveTextWindow.Entry
-                CALL @Station.DrawItem01.Entry
+                CALL @Station.DrawStationCounter.Entry
                 ; восстановление окна после рисователя перед опросом объединённого ввода
                 CALL @Station.RestoreTextWindow.Entry
                 ; объединение четырёх текущих источников ввода по договору MergeActionInputs

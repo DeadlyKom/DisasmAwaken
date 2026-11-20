@@ -179,10 +179,10 @@ def check_periodic_removal_paths(memory, cpu, symbols, invoke):
                 original_panel_openers_and_close_handlers_executed=True)
 
 
-def check_popup_tail(memory, cpu, handlers, symbols, station):
+def check_popup_tail(memory, cpu, handlers, symbols, station, counts=(63, 64)):
     snapshot = [bank.copy() for bank in memory.banks]
     cases = []
-    for count in (63, 64):
+    for count in counts:
         for bank, saved in zip(memory.banks, snapshot):
             bank[:] = saved
         memory.out7ffd(0x10)
@@ -214,7 +214,8 @@ def check_popup_tail(memory, cpu, handlers, symbols, station):
                                  for address in range(0xF472, end - 2)]
         cases.append(dict(entries=count, popup_index=popup, end_marker_preserved=True,
                           read_end_exclusive=end, write_end_exclusive=end - 2))
-    assert cases[-1]['read_end_exclusive'] == 0xF4DE and cases[-1]['write_end_exclusive'] == 0xF4DC
+    assert cases[-1]['read_end_exclusive'] == DRAW_LIST + 2 * counts[-1] + 128
+    assert cases[-1]['write_end_exclusive'] == cases[-1]['read_end_exclusive'] - 2
     return dict(cases=cases, original_popup_filter_and_removal_executed=True,
                 repeated_original_pointers_supplied=True, normal_game_list_proved=False)
 
@@ -324,7 +325,7 @@ def check_rebuild_limit(memory, cpu, handlers, symbols, station):
                 actual_game_path_with_repeated_pointers_proved=False)
 
 
-def main():
+def main(popup_boundary_only=False):
     memory = DrawMemory()
     station = payload(4)
     put(memory, 0x6000, station)
@@ -337,6 +338,42 @@ def main():
     symbols = json.loads((ROOT / 'Tools/Disasm/Reports/Symbols.json').read_bytes())
     flow = json.loads((ROOT / 'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
     functions = json.loads((ROOT / 'Tools/Disasm/Reports/Functions.json').read_bytes())
+    if popup_boundary_only:
+        from hashlib import sha256
+        manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+        disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+        assert sha256(disk).hexdigest() == manifest['sha256']
+        entry = next(row for row in manifest['entries'] if row['slot'] == 4)
+        assert station == disk[entry['offset']:entry['offset'] + len(station)]
+        # Проверка физических инструкций фильтра и удаления до запуска пограничных списков.
+        checked = 0
+        for region in flow:
+            if region['name'] != 'Station':
+                continue
+            for row in region['instructions']:
+                if 0x9E2A <= row['address'] < 0x9E77 or 0xCB00 <= row['address'] < 0xCB52:
+                    raw = bytes.fromhex(row['hex'])
+                    assert station[row['offset']:row['offset'] + len(raw)] == raw
+                    assert bytes(memory[row['address']:row['address'] + len(raw)]) == raw
+                    checked += 1
+        handlers = [word(memory, 0xF0FD + 16 * index + 12) for index in range(46)]
+        assert len(set(handlers)) == 46
+        assert all(word(memory, handler + 1) == index for index, handler in enumerate(handlers))
+        result = check_popup_tail(memory, cpu, handlers, symbols, station, counts=(63, 64, 65))
+        assert [(row['read_end_exclusive'], row['write_end_exclusive']) for row in result['cases']] == [
+            (0xF4DC, 0xF4DA), (0xF4DE, 0xF4DC), (0xF4E0, 0xF4DE)]
+        result.update(passed=True, original_disk_sha256=manifest['sha256'],
+            original_filter_and_remove_instructions_checked=checked,
+            context_tail_read_at_65_entries=[0xF4DE, 0xF4DF], context_tail_writes_at_65_entries=[],
+            exact_128_byte_LDIR_read_and_write_sequences_checked=True,
+            all_46_original_wrappers_and_indices_checked=True, source_tail_bytes_original=True,
+            original_station_boot_to_8_frame_entries=True, disk_calls_substituted=True,
+            repeated_pointer_game_reachability_proved=False, full_RAM_all_registers_compared=False,
+            assembly_executed=False, native_execution=False)
+        (ROOT / 'Tools/Disasm/Reports/StationPopupTailBoundaryVerification.json').write_text(
+            json.dumps(result, indent=2) + '\n', encoding='utf-8')
+        print('Удаление окна: длины 63/64/65 проверены, при 65 читаются F4DE и F4DF, записей туда нет.')
+        return
 
     def invoke(name, hl=None, de=None):
         registers[PC], registers[SP] = symbols[f'Station.{name}.Entry'], 0x5FFD
@@ -421,4 +458,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--popup-boundary-only', action='store_true')
+    main(parser.parse_args().popup_boundary_only)

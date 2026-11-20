@@ -65,7 +65,11 @@
       "returned_f": 168,
       "byte_at_5aff": 7,
       "jr_displacement": 127,
-      "next_pc": 29953
+      "next_pc": 29953,
+      "M1_until_74EF": 283697,
+      "M1_until_after_JR": 283708,
+      "temporary_stack_bytes_from_gate_entry": 4,
+      "every_instruction_and_R_step_checked": true
     },
     {
       "byte_at_5b07": 67,
@@ -73,7 +77,11 @@
       "returned_f": 168,
       "byte_at_5aff": 7,
       "jr_displacement": 127,
-      "next_pc": 30080
+      "next_pc": 30080,
+      "M1_until_74EF": 283697,
+      "M1_until_after_JR": 283708,
+      "temporary_stack_bytes_from_gate_entry": 4,
+      "every_instruction_and_R_step_checked": true
     }
   ],
   "detached_attribute_jump": {
@@ -86,7 +94,11 @@
         "returned_hl": 23295,
         "written_words": 0,
         "stack_words_consumed": 0,
-        "restored_stack_operand": 12593
+        "restored_stack_operand": 12593,
+        "gate_own_M1_before_second_jump": 5,
+        "temporary_stack_bytes_from_gate_entry": 4,
+        "gate_full_M1_to_writer": 249453,
+        "every_gate_instruction_and_R_step_checked": true
       },
       {
         "generated_writer": true,
@@ -94,12 +106,18 @@
         "returned_hl": 23295,
         "written_words": 15,
         "stack_words_consumed": 14,
-        "restored_stack_operand": 49150
+        "restored_stack_operand": 49150,
+        "gate_own_M1_before_second_jump": 5,
+        "temporary_stack_bytes_from_gate_entry": 4,
+        "gate_full_M1_to_writer": 249453,
+        "every_gate_instruction_and_R_step_checked": true
       }
     ],
     "original_game_caller_proved": false
   },
   "detached_relative_target_cases": 768,
+  "detached_probe_and_JR_M1": 7,
+  "all_initial_R_values_in_probe_series": true,
   "detached_prefix_full_contract_proved": false,
   "initial_screen_sha256": "b52aa545ab365ec59832d681d593cdf861087bbcb7613162452f8ec323f45312",
   "decoded_screen_sha256": "3bb10a9f778e0da7f2529d5572ec5c0146f275746a6ac001670eb377ad01d58b",

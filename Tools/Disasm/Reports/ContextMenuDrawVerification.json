@@ -11,6 +11,19 @@
   "actual_menu_text_used": true,
   "loader_index_patch_fixture": 40,
   "irq_executed": false,
+  "own_original_and_prepared_entry_bytes_checked": true,
+  "own_M1": [
+    8
+  ],
+  "stepped_instruction_prefixes_and_R_checked": true,
+  "stepped_code_M1_range": [
+    2585,
+    42903
+  ],
+  "initial_R_values": 256,
+  "all_tail_registers_except_time_compared": true,
+  "HALT_opcode_and_wait_M1_excluded": true,
+  "full_native_frame_R_verified": false,
   "halt_wakeup_is_fixture": true,
   "native_execution": false,
   "assembly_executed": false

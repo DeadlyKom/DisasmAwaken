@@ -1,0 +1,1328 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "decimal_runs": 82,
+  "maximum_decimal_digits": 5,
+  "decimal_cursor_cases": 157,
+  "cases": [
+    {
+      "cursor": 51893,
+      "literal": "9",
+      "value": 9,
+      "after_number": 51894,
+      "minimum_read": 51893,
+      "maximum_read": 51894
+    },
+    {
+      "cursor": 51904,
+      "literal": "09",
+      "value": 9,
+      "after_number": 51906,
+      "minimum_read": 51904,
+      "maximum_read": 51906
+    },
+    {
+      "cursor": 51905,
+      "literal": "9",
+      "value": 9,
+      "after_number": 51906,
+      "minimum_read": 51905,
+      "maximum_read": 51906
+    },
+    {
+      "cursor": 51915,
+      "literal": "01",
+      "value": 1,
+      "after_number": 51917,
+      "minimum_read": 51915,
+      "maximum_read": 51917
+    },
+    {
+      "cursor": 51916,
+      "literal": "1",
+      "value": 1,
+      "after_number": 51917,
+      "minimum_read": 51916,
+      "maximum_read": 51917
+    },
+    {
+      "cursor": 51926,
+      "literal": "03",
+      "value": 3,
+      "after_number": 51928,
+      "minimum_read": 51926,
+      "maximum_read": 51928
+    },
+    {
+      "cursor": 51927,
+      "literal": "3",
+      "value": 3,
+      "after_number": 51928,
+      "minimum_read": 51927,
+      "maximum_read": 51928
+    },
+    {
+      "cursor": 51932,
+      "literal": "120",
+      "value": 120,
+      "after_number": 51935,
+      "minimum_read": 51932,
+      "maximum_read": 51935
+    },
+    {
+      "cursor": 51933,
+      "literal": "20",
+      "value": 20,
+      "after_number": 51935,
+      "minimum_read": 51933,
+      "maximum_read": 51935
+    },
+    {
+      "cursor": 51934,
+      "literal": "0",
+      "value": 0,
+      "after_number": 51935,
+      "minimum_read": 51934,
+      "maximum_read": 51935
+    },
+    {
+      "cursor": 51937,
+      "literal": "06",
+      "value": 6,
+      "after_number": 51939,
+      "minimum_read": 51937,
+      "maximum_read": 51939
+    },
+    {
+      "cursor": 51938,
+      "literal": "6",
+      "value": 6,
+      "after_number": 51939,
+      "minimum_read": 51938,
+      "maximum_read": 51939
+    },
+    {
+      "cursor": 51943,
+      "literal": "1",
+      "value": 1,
+      "after_number": 51944,
+      "minimum_read": 51943,
+      "maximum_read": 51944
+    },
+    {
+      "cursor": 51955,
+      "literal": "1",
+      "value": 1,
+      "after_number": 51956,
+      "minimum_read": 51955,
+      "maximum_read": 51956
+    },
+    {
+      "cursor": 51984,
+      "literal": "10",
+      "value": 10,
+      "after_number": 51986,
+      "minimum_read": 51984,
+      "maximum_read": 51986
+    },
+    {
+      "cursor": 51985,
+      "literal": "0",
+      "value": 0,
+      "after_number": 51986,
+      "minimum_read": 51985,
+      "maximum_read": 51986
+    },
+    {
+      "cursor": 51995,
+      "literal": "09",
+      "value": 9,
+      "after_number": 51997,
+      "minimum_read": 51995,
+      "maximum_read": 51997
+    },
+    {
+      "cursor": 51996,
+      "literal": "9",
+      "value": 9,
+      "after_number": 51997,
+      "minimum_read": 51996,
+      "maximum_read": 51997
+    },
+    {
+      "cursor": 52006,
+      "literal": "10",
+      "value": 10,
+      "after_number": 52008,
+      "minimum_read": 52006,
+      "maximum_read": 52008
+    },
+    {
+      "cursor": 52007,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52008,
+      "minimum_read": 52007,
+      "maximum_read": 52008
+    },
+    {
+      "cursor": 52012,
+      "literal": "1000",
+      "value": 1000,
+      "after_number": 52016,
+      "minimum_read": 52012,
+      "maximum_read": 52016
+    },
+    {
+      "cursor": 52013,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52016,
+      "minimum_read": 52013,
+      "maximum_read": 52016
+    },
+    {
+      "cursor": 52014,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52016,
+      "minimum_read": 52014,
+      "maximum_read": 52016
+    },
+    {
+      "cursor": 52015,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52016,
+      "minimum_read": 52015,
+      "maximum_read": 52016
+    },
+    {
+      "cursor": 52031,
+      "literal": "65000",
+      "value": 65000,
+      "after_number": 52036,
+      "minimum_read": 52031,
+      "maximum_read": 52035
+    },
+    {
+      "cursor": 52032,
+      "literal": "5000",
+      "value": 5000,
+      "after_number": 52036,
+      "minimum_read": 52032,
+      "maximum_read": 52036
+    },
+    {
+      "cursor": 52033,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52036,
+      "minimum_read": 52033,
+      "maximum_read": 52036
+    },
+    {
+      "cursor": 52034,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52036,
+      "minimum_read": 52034,
+      "maximum_read": 52036
+    },
+    {
+      "cursor": 52035,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52036,
+      "minimum_read": 52035,
+      "maximum_read": 52036
+    },
+    {
+      "cursor": 52038,
+      "literal": "11",
+      "value": 11,
+      "after_number": 52040,
+      "minimum_read": 52038,
+      "maximum_read": 52040
+    },
+    {
+      "cursor": 52039,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52040,
+      "minimum_read": 52039,
+      "maximum_read": 52040
+    },
+    {
+      "cursor": 52044,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52045,
+      "minimum_read": 52044,
+      "maximum_read": 52045
+    },
+    {
+      "cursor": 52056,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52057,
+      "minimum_read": 52056,
+      "maximum_read": 52057
+    },
+    {
+      "cursor": 52099,
+      "literal": "11",
+      "value": 11,
+      "after_number": 52101,
+      "minimum_read": 52099,
+      "maximum_read": 52101
+    },
+    {
+      "cursor": 52100,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52101,
+      "minimum_read": 52100,
+      "maximum_read": 52101
+    },
+    {
+      "cursor": 52110,
+      "literal": "09",
+      "value": 9,
+      "after_number": 52112,
+      "minimum_read": 52110,
+      "maximum_read": 52112
+    },
+    {
+      "cursor": 52111,
+      "literal": "9",
+      "value": 9,
+      "after_number": 52112,
+      "minimum_read": 52111,
+      "maximum_read": 52112
+    },
+    {
+      "cursor": 52121,
+      "literal": "10",
+      "value": 10,
+      "after_number": 52123,
+      "minimum_read": 52121,
+      "maximum_read": 52123
+    },
+    {
+      "cursor": 52122,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52123,
+      "minimum_read": 52122,
+      "maximum_read": 52123
+    },
+    {
+      "cursor": 52127,
+      "literal": "1000",
+      "value": 1000,
+      "after_number": 52131,
+      "minimum_read": 52127,
+      "maximum_read": 52131
+    },
+    {
+      "cursor": 52128,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52131,
+      "minimum_read": 52128,
+      "maximum_read": 52131
+    },
+    {
+      "cursor": 52129,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52131,
+      "minimum_read": 52129,
+      "maximum_read": 52131
+    },
+    {
+      "cursor": 52130,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52131,
+      "minimum_read": 52130,
+      "maximum_read": 52131
+    },
+    {
+      "cursor": 52148,
+      "literal": "65000",
+      "value": 65000,
+      "after_number": 52153,
+      "minimum_read": 52148,
+      "maximum_read": 52152
+    },
+    {
+      "cursor": 52149,
+      "literal": "5000",
+      "value": 5000,
+      "after_number": 52153,
+      "minimum_read": 52149,
+      "maximum_read": 52153
+    },
+    {
+      "cursor": 52150,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52153,
+      "minimum_read": 52150,
+      "maximum_read": 52153
+    },
+    {
+      "cursor": 52151,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52153,
+      "minimum_read": 52151,
+      "maximum_read": 52153
+    },
+    {
+      "cursor": 52152,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52153,
+      "minimum_read": 52152,
+      "maximum_read": 52153
+    },
+    {
+      "cursor": 52155,
+      "literal": "11",
+      "value": 11,
+      "after_number": 52157,
+      "minimum_read": 52155,
+      "maximum_read": 52157
+    },
+    {
+      "cursor": 52156,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52157,
+      "minimum_read": 52156,
+      "maximum_read": 52157
+    },
+    {
+      "cursor": 52205,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52206,
+      "minimum_read": 52205,
+      "maximum_read": 52206
+    },
+    {
+      "cursor": 52212,
+      "literal": "255",
+      "value": 255,
+      "after_number": 52215,
+      "minimum_read": 52212,
+      "maximum_read": 52215
+    },
+    {
+      "cursor": 52213,
+      "literal": "55",
+      "value": 55,
+      "after_number": 52215,
+      "minimum_read": 52213,
+      "maximum_read": 52215
+    },
+    {
+      "cursor": 52214,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52215,
+      "minimum_read": 52214,
+      "maximum_read": 52215
+    },
+    {
+      "cursor": 52219,
+      "literal": "02",
+      "value": 2,
+      "after_number": 52221,
+      "minimum_read": 52219,
+      "maximum_read": 52221
+    },
+    {
+      "cursor": 52220,
+      "literal": "2",
+      "value": 2,
+      "after_number": 52221,
+      "minimum_read": 52220,
+      "maximum_read": 52221
+    },
+    {
+      "cursor": 52255,
+      "literal": "01",
+      "value": 1,
+      "after_number": 52257,
+      "minimum_read": 52255,
+      "maximum_read": 52257
+    },
+    {
+      "cursor": 52256,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52257,
+      "minimum_read": 52256,
+      "maximum_read": 52257
+    },
+    {
+      "cursor": 52266,
+      "literal": "03",
+      "value": 3,
+      "after_number": 52268,
+      "minimum_read": 52266,
+      "maximum_read": 52268
+    },
+    {
+      "cursor": 52267,
+      "literal": "3",
+      "value": 3,
+      "after_number": 52268,
+      "minimum_read": 52267,
+      "maximum_read": 52268
+    },
+    {
+      "cursor": 52277,
+      "literal": "07",
+      "value": 7,
+      "after_number": 52279,
+      "minimum_read": 52277,
+      "maximum_read": 52279
+    },
+    {
+      "cursor": 52278,
+      "literal": "7",
+      "value": 7,
+      "after_number": 52279,
+      "minimum_read": 52278,
+      "maximum_read": 52279
+    },
+    {
+      "cursor": 52300,
+      "literal": "12",
+      "value": 12,
+      "after_number": 52302,
+      "minimum_read": 52300,
+      "maximum_read": 52302
+    },
+    {
+      "cursor": 52301,
+      "literal": "2",
+      "value": 2,
+      "after_number": 52302,
+      "minimum_read": 52301,
+      "maximum_read": 52302
+    },
+    {
+      "cursor": 52326,
+      "literal": "2",
+      "value": 2,
+      "after_number": 52327,
+      "minimum_read": 52326,
+      "maximum_read": 52327
+    },
+    {
+      "cursor": 52333,
+      "literal": "255",
+      "value": 255,
+      "after_number": 52336,
+      "minimum_read": 52333,
+      "maximum_read": 52336
+    },
+    {
+      "cursor": 52334,
+      "literal": "55",
+      "value": 55,
+      "after_number": 52336,
+      "minimum_read": 52334,
+      "maximum_read": 52336
+    },
+    {
+      "cursor": 52335,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52336,
+      "minimum_read": 52335,
+      "maximum_read": 52336
+    },
+    {
+      "cursor": 52340,
+      "literal": "09",
+      "value": 9,
+      "after_number": 52342,
+      "minimum_read": 52340,
+      "maximum_read": 52342
+    },
+    {
+      "cursor": 52341,
+      "literal": "9",
+      "value": 9,
+      "after_number": 52342,
+      "minimum_read": 52341,
+      "maximum_read": 52342
+    },
+    {
+      "cursor": 52351,
+      "literal": "04",
+      "value": 4,
+      "after_number": 52353,
+      "minimum_read": 52351,
+      "maximum_read": 52353
+    },
+    {
+      "cursor": 52352,
+      "literal": "4",
+      "value": 4,
+      "after_number": 52353,
+      "minimum_read": 52352,
+      "maximum_read": 52353
+    },
+    {
+      "cursor": 52373,
+      "literal": "65000",
+      "value": 65000,
+      "after_number": 52378,
+      "minimum_read": 52373,
+      "maximum_read": 52377
+    },
+    {
+      "cursor": 52374,
+      "literal": "5000",
+      "value": 5000,
+      "after_number": 52378,
+      "minimum_read": 52374,
+      "maximum_read": 52378
+    },
+    {
+      "cursor": 52375,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52378,
+      "minimum_read": 52375,
+      "maximum_read": 52378
+    },
+    {
+      "cursor": 52376,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52378,
+      "minimum_read": 52376,
+      "maximum_read": 52378
+    },
+    {
+      "cursor": 52377,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52378,
+      "minimum_read": 52377,
+      "maximum_read": 52378
+    },
+    {
+      "cursor": 52380,
+      "literal": "11",
+      "value": 11,
+      "after_number": 52382,
+      "minimum_read": 52380,
+      "maximum_read": 52382
+    },
+    {
+      "cursor": 52381,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52382,
+      "minimum_read": 52381,
+      "maximum_read": 52382
+    },
+    {
+      "cursor": 52396,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52397,
+      "minimum_read": 52396,
+      "maximum_read": 52397
+    },
+    {
+      "cursor": 52401,
+      "literal": "12",
+      "value": 12,
+      "after_number": 52403,
+      "minimum_read": 52401,
+      "maximum_read": 52403
+    },
+    {
+      "cursor": 52402,
+      "literal": "2",
+      "value": 2,
+      "after_number": 52403,
+      "minimum_read": 52402,
+      "maximum_read": 52403
+    },
+    {
+      "cursor": 52439,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52440,
+      "minimum_read": 52439,
+      "maximum_read": 52440
+    },
+    {
+      "cursor": 52449,
+      "literal": "08",
+      "value": 8,
+      "after_number": 52451,
+      "minimum_read": 52449,
+      "maximum_read": 52451
+    },
+    {
+      "cursor": 52450,
+      "literal": "8",
+      "value": 8,
+      "after_number": 52451,
+      "minimum_read": 52450,
+      "maximum_read": 52451
+    },
+    {
+      "cursor": 52479,
+      "literal": "255",
+      "value": 255,
+      "after_number": 52482,
+      "minimum_read": 52479,
+      "maximum_read": 52482
+    },
+    {
+      "cursor": 52480,
+      "literal": "55",
+      "value": 55,
+      "after_number": 52482,
+      "minimum_read": 52480,
+      "maximum_read": 52482
+    },
+    {
+      "cursor": 52481,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52482,
+      "minimum_read": 52481,
+      "maximum_read": 52482
+    },
+    {
+      "cursor": 52486,
+      "literal": "05",
+      "value": 5,
+      "after_number": 52488,
+      "minimum_read": 52486,
+      "maximum_read": 52488
+    },
+    {
+      "cursor": 52487,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52488,
+      "minimum_read": 52487,
+      "maximum_read": 52488
+    },
+    {
+      "cursor": 52513,
+      "literal": "07",
+      "value": 7,
+      "after_number": 52515,
+      "minimum_read": 52513,
+      "maximum_read": 52515
+    },
+    {
+      "cursor": 52514,
+      "literal": "7",
+      "value": 7,
+      "after_number": 52515,
+      "minimum_read": 52514,
+      "maximum_read": 52515
+    },
+    {
+      "cursor": 52553,
+      "literal": "13",
+      "value": 13,
+      "after_number": 52555,
+      "minimum_read": 52553,
+      "maximum_read": 52555
+    },
+    {
+      "cursor": 52554,
+      "literal": "3",
+      "value": 3,
+      "after_number": 52555,
+      "minimum_read": 52554,
+      "maximum_read": 52555
+    },
+    {
+      "cursor": 52582,
+      "literal": "06",
+      "value": 6,
+      "after_number": 52584,
+      "minimum_read": 52582,
+      "maximum_read": 52584
+    },
+    {
+      "cursor": 52583,
+      "literal": "6",
+      "value": 6,
+      "after_number": 52584,
+      "minimum_read": 52583,
+      "maximum_read": 52584
+    },
+    {
+      "cursor": 52616,
+      "literal": "01",
+      "value": 1,
+      "after_number": 52618,
+      "minimum_read": 52616,
+      "maximum_read": 52618
+    },
+    {
+      "cursor": 52617,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52618,
+      "minimum_read": 52617,
+      "maximum_read": 52618
+    },
+    {
+      "cursor": 52650,
+      "literal": "03",
+      "value": 3,
+      "after_number": 52652,
+      "minimum_read": 52650,
+      "maximum_read": 52652
+    },
+    {
+      "cursor": 52651,
+      "literal": "3",
+      "value": 3,
+      "after_number": 52652,
+      "minimum_read": 52651,
+      "maximum_read": 52652
+    },
+    {
+      "cursor": 52662,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52663,
+      "minimum_read": 52662,
+      "maximum_read": 52663
+    },
+    {
+      "cursor": 52706,
+      "literal": "6",
+      "value": 6,
+      "after_number": 52707,
+      "minimum_read": 52706,
+      "maximum_read": 52707
+    },
+    {
+      "cursor": 52716,
+      "literal": "09",
+      "value": 9,
+      "after_number": 52718,
+      "minimum_read": 52716,
+      "maximum_read": 52718
+    },
+    {
+      "cursor": 52717,
+      "literal": "9",
+      "value": 9,
+      "after_number": 52718,
+      "minimum_read": 52717,
+      "maximum_read": 52718
+    },
+    {
+      "cursor": 52726,
+      "literal": "65000",
+      "value": 65000,
+      "after_number": 52731,
+      "minimum_read": 52726,
+      "maximum_read": 52730
+    },
+    {
+      "cursor": 52727,
+      "literal": "5000",
+      "value": 5000,
+      "after_number": 52731,
+      "minimum_read": 52727,
+      "maximum_read": 52731
+    },
+    {
+      "cursor": 52728,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52731,
+      "minimum_read": 52728,
+      "maximum_read": 52731
+    },
+    {
+      "cursor": 52729,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52731,
+      "minimum_read": 52729,
+      "maximum_read": 52731
+    },
+    {
+      "cursor": 52730,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52731,
+      "minimum_read": 52730,
+      "maximum_read": 52731
+    },
+    {
+      "cursor": 52733,
+      "literal": "11",
+      "value": 11,
+      "after_number": 52735,
+      "minimum_read": 52733,
+      "maximum_read": 52735
+    },
+    {
+      "cursor": 52734,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52735,
+      "minimum_read": 52734,
+      "maximum_read": 52735
+    },
+    {
+      "cursor": 52739,
+      "literal": "1",
+      "value": 1,
+      "after_number": 52740,
+      "minimum_read": 52739,
+      "maximum_read": 52740
+    },
+    {
+      "cursor": 52786,
+      "literal": "16",
+      "value": 16,
+      "after_number": 52788,
+      "minimum_read": 52786,
+      "maximum_read": 52788
+    },
+    {
+      "cursor": 52787,
+      "literal": "6",
+      "value": 6,
+      "after_number": 52788,
+      "minimum_read": 52787,
+      "maximum_read": 52788
+    },
+    {
+      "cursor": 52798,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52799,
+      "minimum_read": 52798,
+      "maximum_read": 52799
+    },
+    {
+      "cursor": 52803,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52804,
+      "minimum_read": 52803,
+      "maximum_read": 52804
+    },
+    {
+      "cursor": 52806,
+      "literal": "14",
+      "value": 14,
+      "after_number": 52808,
+      "minimum_read": 52806,
+      "maximum_read": 52808
+    },
+    {
+      "cursor": 52807,
+      "literal": "4",
+      "value": 4,
+      "after_number": 52808,
+      "minimum_read": 52807,
+      "maximum_read": 52808
+    },
+    {
+      "cursor": 52830,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52831,
+      "minimum_read": 52830,
+      "maximum_read": 52831
+    },
+    {
+      "cursor": 52869,
+      "literal": "17",
+      "value": 17,
+      "after_number": 52871,
+      "minimum_read": 52869,
+      "maximum_read": 52871
+    },
+    {
+      "cursor": 52870,
+      "literal": "7",
+      "value": 7,
+      "after_number": 52871,
+      "minimum_read": 52870,
+      "maximum_read": 52871
+    },
+    {
+      "cursor": 52906,
+      "literal": "15",
+      "value": 15,
+      "after_number": 52908,
+      "minimum_read": 52906,
+      "maximum_read": 52908
+    },
+    {
+      "cursor": 52907,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52908,
+      "minimum_read": 52907,
+      "maximum_read": 52908
+    },
+    {
+      "cursor": 52914,
+      "literal": "48",
+      "value": 48,
+      "after_number": 52916,
+      "minimum_read": 52914,
+      "maximum_read": 52916
+    },
+    {
+      "cursor": 52915,
+      "literal": "8",
+      "value": 8,
+      "after_number": 52916,
+      "minimum_read": 52915,
+      "maximum_read": 52916
+    },
+    {
+      "cursor": 52922,
+      "literal": "64",
+      "value": 64,
+      "after_number": 52924,
+      "minimum_read": 52922,
+      "maximum_read": 52924
+    },
+    {
+      "cursor": 52923,
+      "literal": "4",
+      "value": 4,
+      "after_number": 52924,
+      "minimum_read": 52923,
+      "maximum_read": 52924
+    },
+    {
+      "cursor": 52926,
+      "literal": "16",
+      "value": 16,
+      "after_number": 52928,
+      "minimum_read": 52926,
+      "maximum_read": 52928
+    },
+    {
+      "cursor": 52927,
+      "literal": "6",
+      "value": 6,
+      "after_number": 52928,
+      "minimum_read": 52927,
+      "maximum_read": 52928
+    },
+    {
+      "cursor": 52932,
+      "literal": "50",
+      "value": 50,
+      "after_number": 52934,
+      "minimum_read": 52932,
+      "maximum_read": 52934
+    },
+    {
+      "cursor": 52933,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52934,
+      "minimum_read": 52933,
+      "maximum_read": 52934
+    },
+    {
+      "cursor": 52936,
+      "literal": "15",
+      "value": 15,
+      "after_number": 52938,
+      "minimum_read": 52936,
+      "maximum_read": 52938
+    },
+    {
+      "cursor": 52937,
+      "literal": "5",
+      "value": 5,
+      "after_number": 52938,
+      "minimum_read": 52937,
+      "maximum_read": 52938
+    },
+    {
+      "cursor": 52942,
+      "literal": "1000",
+      "value": 1000,
+      "after_number": 52946,
+      "minimum_read": 52942,
+      "maximum_read": 52946
+    },
+    {
+      "cursor": 52943,
+      "literal": "000",
+      "value": 0,
+      "after_number": 52946,
+      "minimum_read": 52943,
+      "maximum_read": 52946
+    },
+    {
+      "cursor": 52944,
+      "literal": "00",
+      "value": 0,
+      "after_number": 52946,
+      "minimum_read": 52944,
+      "maximum_read": 52946
+    },
+    {
+      "cursor": 52945,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52946,
+      "minimum_read": 52945,
+      "maximum_read": 52946
+    },
+    {
+      "cursor": 52950,
+      "literal": "48",
+      "value": 48,
+      "after_number": 52952,
+      "minimum_read": 52950,
+      "maximum_read": 52952
+    },
+    {
+      "cursor": 52951,
+      "literal": "8",
+      "value": 8,
+      "after_number": 52952,
+      "minimum_read": 52951,
+      "maximum_read": 52952
+    },
+    {
+      "cursor": 52955,
+      "literal": "6",
+      "value": 6,
+      "after_number": 52956,
+      "minimum_read": 52955,
+      "maximum_read": 52956
+    },
+    {
+      "cursor": 52957,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52958,
+      "minimum_read": 52957,
+      "maximum_read": 52958
+    },
+    {
+      "cursor": 52961,
+      "literal": "7",
+      "value": 7,
+      "after_number": 52962,
+      "minimum_read": 52961,
+      "maximum_read": 52962
+    },
+    {
+      "cursor": 52963,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52964,
+      "minimum_read": 52963,
+      "maximum_read": 52964
+    },
+    {
+      "cursor": 52967,
+      "literal": "8",
+      "value": 8,
+      "after_number": 52968,
+      "minimum_read": 52967,
+      "maximum_read": 52968
+    },
+    {
+      "cursor": 52969,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52970,
+      "minimum_read": 52969,
+      "maximum_read": 52970
+    },
+    {
+      "cursor": 52973,
+      "literal": "9",
+      "value": 9,
+      "after_number": 52974,
+      "minimum_read": 52973,
+      "maximum_read": 52974
+    },
+    {
+      "cursor": 52975,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52976,
+      "minimum_read": 52975,
+      "maximum_read": 52976
+    },
+    {
+      "cursor": 52979,
+      "literal": "10",
+      "value": 10,
+      "after_number": 52981,
+      "minimum_read": 52979,
+      "maximum_read": 52981
+    },
+    {
+      "cursor": 52980,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52981,
+      "minimum_read": 52980,
+      "maximum_read": 52981
+    },
+    {
+      "cursor": 52982,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52983,
+      "minimum_read": 52982,
+      "maximum_read": 52983
+    },
+    {
+      "cursor": 52986,
+      "literal": "3",
+      "value": 3,
+      "after_number": 52987,
+      "minimum_read": 52986,
+      "maximum_read": 52987
+    },
+    {
+      "cursor": 52988,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52989,
+      "minimum_read": 52988,
+      "maximum_read": 52989
+    },
+    {
+      "cursor": 52992,
+      "literal": "4",
+      "value": 4,
+      "after_number": 52993,
+      "minimum_read": 52992,
+      "maximum_read": 52993
+    },
+    {
+      "cursor": 52994,
+      "literal": "0",
+      "value": 0,
+      "after_number": 52995,
+      "minimum_read": 52994,
+      "maximum_read": 52995
+    },
+    {
+      "cursor": 52998,
+      "literal": "32",
+      "value": 32,
+      "after_number": 53000,
+      "minimum_read": 52998,
+      "maximum_read": 53000
+    },
+    {
+      "cursor": 52999,
+      "literal": "2",
+      "value": 2,
+      "after_number": 53000,
+      "minimum_read": 52999,
+      "maximum_read": 53000
+    },
+    {
+      "cursor": 53001,
+      "literal": "0",
+      "value": 0,
+      "after_number": 53002,
+      "minimum_read": 53001,
+      "maximum_read": 53002
+    }
+  ],
+  "brace_pairs": [
+    [
+      51895,
+      51961
+    ],
+    [
+      51987,
+      52062
+    ],
+    [
+      52102,
+      52183
+    ],
+    [
+      52207,
+      52305
+    ],
+    [
+      52328,
+      52406
+    ],
+    [
+      52441,
+      52675
+    ],
+    [
+      52708,
+      52752
+    ],
+    [
+      52789,
+      52835
+    ],
+    [
+      52872,
+      52878
+    ],
+    [
+      52909,
+      53007
+    ]
+  ],
+  "nested_curly_blocks_in_original_commands": false,
+  "round_pairs": [
+    [
+      52161,
+      52167
+    ],
+    [
+      52825,
+      52831
+    ]
+  ],
+  "round_expressions_end_before_CR": true,
+  "lower_p_in_command_lines": [],
+  "original_text_and_suffix_unchanged": true,
+  "decimal_scans_read_no_sector_suffix": true,
+  "full_expression_execution_proven": false,
+  "all_command_cursors_proven": false,
+  "global_suffix_unusedness_proven": false,
+  "irq_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -134,4 +134,266 @@ def main():
  (ROOT/'Tools/Disasm/Reports/ShipPreviewCallbacksVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
+def check_clip_limit_ff_gate():
+ """Полный поосевой допуск CheckItemRect и значение FF в вычисляемых пределах просмотра."""
+ from hashlib import sha256
+ from skoolkit.simulator import Simulator
+ from skoolkit.simutils import get_registers,H,L,B,C,D,E,F
+ from CheckTextWindow import original_scale
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ flow_raw=(reports/'ControlFlow.json').read_bytes()
+ flow=next(region['instructions'] for region in json.loads(flow_raw) if region['name']=='Station')
+ rows=[row for row in flow if (0xA6C4<=row['address']<0xA6EA or 0x9EED<=row['address']<0x9EFF
+       or 0xC233<=row['address']<0xC287 or 0x689F<=row['address']<0x68B1)]
+ _,_,banks=make_context()
+ memory=[0]*65536
+ memory[0x4000:0x8000]=banks[5];memory[0x8000:0xC000]=banks[2];memory[0xC000:]=banks[0]
+ for row in rows:
+  raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+  assert disk[offset:offset+len(raw)]==raw
+  assert bytes(memory[row['address']:row['address']+len(raw)])==raw
+ prefix=[row['operation'] for row in rows if 0x689F<=row['address']<0x68B1]
+ assert prefix==['LD DE,#0000','LD A,(#AEB3)','SUB #0D','LD L,A','LD A,(#AEAB)','SUB #0E','LD H,A','LD A,(#6906)']
+ cpu=Simulator(memory)
+ initial=get_registers({'SP':0xBFFE,'HL':0,'BC':0x0101,'DE':0x0404,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A},None,False)
+ axis_reports=[]
+ for axis,screen_limit in (('width',32),('height',24)):
+  limits={}
+  # Проверка всех размеров реальными SetupInsetTextWindow и префиксом подготовки D3D.
+  for size in range(256):
+   cpu.registers[:]=initial
+   cpu.registers[E if axis=='width' else D]=size
+   put(memory,0xBFFE,b'\xff\x3f')
+   cpu.run(start=0xC233,stop=0x3FFF)
+   assert memory[0xAEB3]==(original_scale(size if axis=='width' else 4)-4)&255
+   assert memory[0xAEAB]==(original_scale(size if axis=='height' else 4)-11)&255
+   cpu.run(start=0x689F,stop=0x68B1)
+   limit=cpu.registers[L if axis=='width' else H]
+   assert limit==(original_scale(size)-(17 if axis=='width' else 25))&255
+   assert cpu.registers[D]==cpu.registers[E]==0
+   limits[size]=limit
+  accepted=wrapped=0;accepted_sizes=set();accepted_limits=set();ff_accepted=[]
+  # Поосевые предикаты независимы, другая ось в каждом вызове имеет допустимые координату 1 и размер 4.
+  for coordinate in range(256):
+   for size in range(256):
+    geometry=(coordinate,1,size,4) if axis=='width' else (1,coordinate,4,size)
+    memory[0xF0FD:0xF101]=geometry
+    put(memory,0xBFFE,b'\xff\x3f')
+    cpu.registers[:]=initial
+    cpu.run(start=0xA6C4,stop=0x3FFF)
+    actual=bool(cpu.registers[F]&1)
+    expected=coordinate<128 and size>=4 and ((coordinate+size)&255)<=screen_limit
+    assert actual==expected,(axis,coordinate,size,actual,expected)
+    if actual:
+     accepted+=1;wrapped+=coordinate+size>=256
+     accepted_sizes.add(size);accepted_limits.add(limits[size])
+     if limits[size]==255:ff_accepted.append((coordinate,size))
+  assert not ff_accepted
+  ff_sizes=[size for size in range(256) if limits[size]==255]
+  assert ff_sizes==([2,34] if axis=='width' else [3,35])
+  axis_reports.append(dict(axis=axis,CPU_geometry_cases=65536,CPU_inset_and_limit_prefix_cases=256,
+   accepted_pairs=accepted,accepted_wrapped_pairs=wrapped,accepted_sizes=sorted(accepted_sizes),
+   accepted_upper_limits=sorted(accepted_limits),sizes_producing_FF_before_geometry_check=ff_sizes,
+   accepted_pairs_producing_FF=ff_accepted))
+ result=dict(passed=True,original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_raw).hexdigest(),
+  original_instructions_physically_checked=len(rows),axes=axis_reports,
+  CPU_geometry_cases=131072,CPU_inset_and_limit_prefix_cases=512,
+  bit_scale_formula='T(v)=8*(v AND 31)+4*(v SHR 7)+3*((v SHR 6) AND 1)',
+  width_limit_formula='(T(width)-17) AND 255',height_limit_formula='(T(height)-25) AND 255',
+  required_window_precondition='TextWindow dimensions retain SetupInsetTextWindow result for the same geometry',
+  both_axis_predicates_factor_joint_CheckItemRect_acceptance=True,
+  accepted_joint_rectangles_product=axis_reports[0]['accepted_pairs']*axis_reports[1]['accepted_pairs'],
+  all_joint_rectangles_CPU_executed=False,whole_DrawCaptionItem_and_DrawShipPreview_not_executed=True,
+  no_FF_upper_parameter_under_precondition=True,
+  no_FF_output_contour_coordinate_proved=False,IRQ_executed=False,assembly_executed=False,native_execution=False)
+ (reports/'ShipPreviewClipLimitFFGateVerification.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+ return result
+
+
+def check_origin_quantization():
+ """Полный байтовый X/Y, ../../../Docs/ShipPreviewCallbacks.md#квантование-начала-по-исходным-координатам."""
+ from hashlib import sha256
+ from skoolkit.simulator import Simulator
+ from skoolkit.simutils import get_registers
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ flow=next(region['instructions'] for region in json.loads((reports/'ControlFlow.json').read_bytes()) if region['name']=='Station')
+ code=[row for row in flow if 0x6894<=row['address']<0x689A]
+ assert [row['operation'] for row in code]==['EX DE,HL','ADD HL,HL','ADD HL,HL','ADD HL,HL','EX DE,HL','EXX']
+ memory=[0]*65536
+ for row in code:
+  raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+  assert disk[offset:offset+len(raw)]==raw
+  memory[row['address']:row['address']+len(raw)]=raw
+ before=memory.copy();sim=Simulator(memory)
+ initial=get_registers({'HL':0x1357,'DE':0,'BC':0x2468,'AF':0x5A5D,
+  '^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF,'IX':0xABCD,'IY':0x5C3A,'SP':0xBFFE},None,False)
+ phases=collections.Counter();cases=0;small_x_cases=0
+ # Расчёт ожидаемого переноса из X в Y и проверка всех 65536 исходных слов.
+ for y in range(256):
+  for x in range(256):
+   word=y*256+x;scaled=(word*8)&65535;seed=x^y
+   sim.registers[:]=initial;r=sim.registers;r[4]=y;r[5]=x;r[14]=(x+y)&255;r[15]=seed;r[26]=y&1;r[27]=x%3
+   sim.run(start=0x6894,stop=0x689A)
+   assert r[20]*256+r[21]==scaled
+   assert r[2:8]==[0x58,0xBE,0x47,0xAD,0x36,0x9C]
+   assert r[18:20]==[0x24,0x68] and r[22:24]==[0x13,0x57] and r[16:18]==[0x69,0xCF]
+   previous=(word*4)&65535
+   flags=(0x5D&0xC4)|((scaled>>8)&0x28)|(16 if (previous&4095)*2>4095 else 0)|(previous>>15)
+   assert r[:2]==[0x5A,flags] and r[8:13]==initial[8:13]
+   assert r[14]==(x+y)&255 and r[15]==refresh(seed,6) and (r[26],r[27])==(y&1,x%3)
+   wanted=initial.copy();wanted[:2]=[0x5A,flags];wanted[2:8]=[0x58,0xBE,0x47,0xAD,0x36,0x9C]
+   wanted[18:24]=[0x24,0x68,scaled>>8,scaled&255,0x13,0x57]
+   wanted[PC]=0x689A;wanted[14]=(x+y)&255;wanted[15]=refresh(seed,6);wanted[26]=y&1;wanted[27]=x%3
+   assert all(r[index]==wanted[index] for index in range(len(r)) if index!=25)
+   row_origin=((scaled>>8)+16)&255;column_origin=((scaled&255)+8)&255
+   assert row_origin==((8*y+(x>>5)+16)&255)
+   assert column_origin==((8*(x+1))&255) and column_origin&7==0
+   assert row_origin&7==x>>5
+   if x<32:
+    assert row_origin&7==0;small_x_cases+=1
+   phases[row_origin&7]+=1;cases+=1
+ assert memory==before and cases==65536 and small_x_cases==8192
+ assert dict(phases)=={phase:8192 for phase in range(8)}
+ # Чтение сохранённых координат всех исходных элементов, до возможных изменений во время игры.
+ entry=entries[4];station=disk[entry['offset']:entry['offset']+entry['length']]
+ items=[]
+ for index in range(46):
+  offset=0x90FD+16*index;saved=station[offset+8:offset+12]
+  assert len(saved)==4 and saved[0]<32
+  x,y,width,height=saved;row=(8*y+(x>>5)+16)&255;column=(8*(x+1))&255
+  items.append(dict(index=index,record_address=0xF0FD+16*index,
+   saved_rectangle=list(saved),row_origin=row,column_origin=column))
+ # Проверка контрпримера, Carry геометрии не гарантирует X<32 при байтовом переполнении размера.
+ _,_,banks=make_context();check_memory=[0]*65536
+ check_memory[0x4000:0x8000]=banks[5];check_memory[0x8000:0xC000]=banks[2];check_memory[0xC000:]=banks[0]
+ check_memory[0xF0FD:0xF101]=[32,0,224,4];check_memory[0x7FFE:0x8000]=[255,63]
+ checker=Simulator(check_memory);checker.registers[:]=get_registers({'HL':0,'SP':0x7FFE},None,False)
+ functions=json.loads((reports/'Functions.json').read_bytes());counterexample_code=0
+ for name in ('CheckItemRect','GetItemField'):
+  owner=next(row for row in functions if row['region']=='Station' and row['name']==name)
+  for row in flow:
+   if row['slot']!=owner['slot'] or not owner['offset']<=row['offset']<owner['end_offset']:continue
+   raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+   assert disk[offset:offset+len(raw)]==raw
+   assert bytes(check_memory[row['address']:row['address']+len(raw)])==raw
+   counterexample_code+=1
+ rect=next(row for row in functions if row['region']=='Station' and row['name']=='CheckItemRect')
+ checker.run(start=rect['address'],stop=0x3FFF)
+ assert checker.registers[1]&1 and checker.registers[4:6]==[0,32]
+ wrapped_example=dict(rectangle=[32,0,224,4],carry=True,byte_X_plus_Width=0,
+  row_origin=17,column_origin=8,row_phase=1,original_helper_instructions_checked=counterexample_code,
+  whole_DrawShipPreview_executed=False)
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],CPU_cases=cases,
+  original_fragment_start=0x6894,original_fragment_stop=0x689A,original_instructions=6,
+  full_register_context_of_fragment_compared=True,full_AF_and_R_checked=True,no_memory_changes=True,
+  all_byte_X_Y_pairs=True,row_origin_formula='(8*Y+(X>>5)+16)&255',
+  column_origin_formula='(8*(X+1))&255',row_phase_formula='X>>5',
+  column_always_multiple_of_eight=True,row_aligned_for_X_below_32=True,
+  all_eight_row_phase_counts=dict(sorted(phases.items())),X_below_32_profiles=small_x_cases,
+  original_saved_interface_rectangles=items,all_46_original_saved_X_below_32=True,
+  CheckItemRect_byte_wrap_counterexample=wrapped_example,whole_DrawShipPreview_executed=False,
+  all_runtime_geometry_writers_or_reachability_proved=False,IRQ_executed=False,
+  assembly_executed=False,native_execution=False)
+ (reports/'ShipPreviewOriginQuantizationVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,CPU_cases=cases,original_items=len(items),row_phases=dict(sorted(phases.items())))))
+ return report
+
+
+def check_initialized_callback_frames():
+ """Инициализированная матрица и bitmap каждого callback, ../../../Docs/ShipPreviewCallbacks.md#инициализированные-кадры-станционной-цепочки."""
+ from hashlib import sha256
+ from skoolkit.simulator import Simulator
+ from PreviewQueueBitmapOracle import frame
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ raw=payload(6);assert raw==disk[entries[6]['offset']:entries[6]['offset']+len(raw)]
+ # Подготовка входного образа банка 4 исходным кодом StartStation, без ручного заполнения матрицы.
+ initialized=[0]*65536;initialized[0xC000:0xC000+len(raw)]=raw
+ boot=next(region['instructions'] for region in json.loads((reports/'ControlFlow.json').read_bytes()) if region['name']=='StationBoot')
+ initialization=[row for row in boot if 0x40E0<=row['address']<0x4107]
+ next_address=0x40E0
+ for row in initialization:
+  code=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+  assert disk[offset:offset+len(code)]==code
+  assert row['address']==next_address;next_address+=len(code)
+  initialized[row['address']:row['address']+len(code)]=code
+ assert next_address==0x4107
+ Simulator(initialized).run(start=0x40E0,stop=0x4107)
+ assert [initialized[0xC20D+2*index] for index in range(9)]==[127,0,0,0,127,0,0,0,127]
+ _,_,base=make_context();base[4]=initialized[0xC000:0x10000]
+ decisions={(row['first'],row['second']):row for row in json.loads((reports/'PreviewClipDecisionPaths.json').read_bytes())['cases']}
+ rect=(1,1,16,12);origin=(24,16);profile=(111,71,112,72)
+ cases=[];frame_count=events=irq_wakes=0
+ for selector,count in ((0,7),(1,4)):
+  for model in range(count):
+   for page in (0x10,0x18):
+    fixture=Fixture(base,selector,model,rect,page,model&1)
+    m=fixture.memory;r=fixture.sim.registers;m[0x99B4]=model&1
+    pending=None;observations=[]
+    def observe(current,pc):
+     nonlocal pending,frame_count,events
+     memory=current.memory;registers=current.sim.registers
+     if pc==0xE07F:
+      assert pending is None and memory.o7ffd&7==4
+      assert registers[0]==selector
+      # Расчёт всего кадра из входной памяти до исполнения его первой команды.
+      expected=frame(bytes(memory),registers[0],profile,decisions,origin=origin)
+      assert expected['nodes'] and expected['events']
+      ret=memory[registers[SP]]+256*memory[registers[SP]+1]
+      pending=(ret,expected,registers[SP])
+     elif pending is not None and pc==pending[0]:
+      _,expected,entry_sp=pending
+      assert memory.o7ffd&7==4 and registers[SP]==entry_sp+2
+      assert bytes(memory[0x4000:0x6000])==expected['graphics_memory']
+      assert bytes(memory[0xC700:0xC800])==expected['queue']['pool']
+      assert (memory[0xCF02],memory[0xCF03])==(expected['queue']['head'],expected['queue']['free'])
+      assert bytes(memory[0xC5F0:0xC700])==expected['projected']
+      assert tuple(memory[0xCDC7:0xCDCA])==expected['angles'] and memory[0xC27B]==expected['face_flag']
+      assert all(memory[address]==value for address,value in expected['final_headers'].items())
+      observations.append(dict(return_pc=pc,entry_SP=entry_sp,
+       bitmap_sha256=sha256(expected['bitmap']).hexdigest(),events=len(expected['events']),
+       renderers=[row['renderer'] for row in expected['nodes']]))
+      frame_count+=1;events+=len(expected['events']);pending=None
+    for ordinal,start in enumerate((0x6877,0x68EA,0x68EA),1):
+     if ordinal>1:
+      r[:]=fixture.initial;put(m,0x7FFE,(255,63));fixture.wakes=0
+     before=len(observations);entry_page=m.o7ffd;result=fixture.run(start,observe)
+     assert pending is None and len(observations)==before+1
+     assert result['wakes']==(2 if ordinal==1 else 1)
+     expected_page=page if ordinal==1 else 0x10
+     assert m.o7ffd==expected_page and m[0x6306]==expected_page and r[SP]==0x8000
+     assert r[I]==0x80 and r[IM]==2 and r[IFF]==1
+     assert m[0x9A89]+256*m[0x9A8A]==0x68EA
+     irq_wakes+=result['wakes']
+     cases.append(dict(selector=selector,model=model,initial_page=page,entry_page=entry_page,
+      returned_page=m.o7ffd,frame=ordinal,
+      callback_start=start,IRQ_wakes=result['wakes'],**observations[-1]))
+ assert len(cases)==frame_count==66 and irq_wakes==88
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],cases=cases,
+  total_frames=frame_count,initial_draws=22,periodic_frames=44,IM2_wakes=irq_wakes,pixel_events=events,
+  original_matrix_initialization_executed=True,bootstrap_instruction_count=len(initialization),
+  initialized_bank_contents_supplied_as_fixture=True,whole_disk_boot_executed=False,
+  independent_E07F_expectation_computed_at_entry=True,entire_4000_5FFF_frame_memory_compared=True,
+  queue_projection_angles_face_flag_and_headers_compared=True,
+  real_station_draw_periodic_callbacks_bank_switches_and_IM2=True,music_disabled=True,
+  IRQ_only_at_explicit_HALTs=True,fixture_rectangle=list(rect),fixture_clip_profile=list(profile),
+  fixture_screen_origin=list(origin),all_11_original_models=True,initial_screen_pages_checked=[0x10,0x18],
+  whole_station_frame_bitmap_independently_proved=False,all_gameplay_or_asynchronous_IRQ_timing_proved=False,
+  native_execution=False,assembly_executed=False)
+ (reports/'ShipPreviewInitializedCallbackFramesVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,frames=frame_count,IM2_wakes=irq_wakes,pixel_events=events)))
+ return report
+
+
 if __name__=='__main__':main()

@@ -53,7 +53,18 @@
   },
   "first_duplicate_only": true,
   "full_tail_compared": true,
-  "irq_enabled": false,
+  "full_m1_total": 26801471,
+  "independent_m1_formula": true,
+  "RemoveItemDraw_found_m1": "300+21*first_match_zero_based",
+  "RemoveItemDraw_absent_m1": "19+21*list_length",
+  "DropItemDraw_extra_m1": {
+    "found": 5,
+    "absent": 2
+  },
+  "every_instruction_and_R_step_checked": true,
+  "all_initial_R_values_per_entry": true,
+  "I_IM_IFF_preserved": true,
+  "irq_executed": false,
   "native_execution_verified": false,
   "assembly_executed": false
 }

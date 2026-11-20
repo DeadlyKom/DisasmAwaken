@@ -1,0 +1,249 @@
+{
+  "rotations": 37,
+  "final_basis": [
+    32828,
+    61342,
+    60096,
+    60328,
+    32544,
+    729,
+    3053,
+    2615,
+    32983
+  ],
+  "final_rotation_IY": 29184,
+  "matrix": [
+    [
+      -127,
+      -21,
+      11
+    ],
+    [
+      -17,
+      127,
+      10
+    ],
+    [
+      -22,
+      2,
+      -127
+    ]
+  ],
+  "prepared_input_words": [
+    27827,
+    28441,
+    28525
+  ],
+  "CPU_record_words": [
+    35713,
+    26751,
+    32897
+  ],
+  "calls": [
+    {
+      "call": 1,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 2,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 3,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 4,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 5,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 6,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 7,
+      "stop_PC": 43114,
+      "BC": 26763,
+      "count": 0,
+      "page": 16
+    },
+    {
+      "call": 8,
+      "stop_PC": 31144,
+      "BC": 26763,
+      "count": 128,
+      "page": 16
+    }
+  ],
+  "original_or_registered_modified_instructions_checked": 69689,
+  "CPU_counter_value_changes": [
+    {
+      "pc": 31584,
+      "before": 0,
+      "after": 128,
+      "bank": 5
+    }
+  ],
+  "unique_instruction_positions": 1085,
+  "dynamic_counter_operand_NOP_executions": 1,
+  "executed_modified_byte_positions": [
+    {
+      "region": "Action",
+      "address": 31577
+    },
+    {
+      "region": "Action",
+      "address": 31584
+    },
+    {
+      "region": "Action",
+      "address": 44872
+    },
+    {
+      "region": "Action",
+      "address": 44873
+    },
+    {
+      "region": "Action",
+      "address": 44886
+    },
+    {
+      "region": "Action",
+      "address": 44887
+    },
+    {
+      "region": "Action",
+      "address": 44905
+    },
+    {
+      "region": "Action",
+      "address": 44906
+    },
+    {
+      "region": "Controls",
+      "address": 58511
+    },
+    {
+      "region": "Controls",
+      "address": 58512
+    },
+    {
+      "region": "Voxel",
+      "address": 59003
+    },
+    {
+      "region": "Voxel",
+      "address": 59004
+    },
+    {
+      "region": "Voxel",
+      "address": 59085
+    },
+    {
+      "region": "Voxel",
+      "address": 59086
+    },
+    {
+      "region": "Voxel",
+      "address": 59167
+    },
+    {
+      "region": "Voxel",
+      "address": 59168
+    },
+    {
+      "region": "Voxel",
+      "address": 59311
+    },
+    {
+      "region": "Voxel",
+      "address": 59312
+    },
+    {
+      "region": "Voxel",
+      "address": 59322
+    },
+    {
+      "region": "Voxel",
+      "address": 59323
+    },
+    {
+      "region": "Voxel",
+      "address": 59393
+    },
+    {
+      "region": "Voxel",
+      "address": 59394
+    },
+    {
+      "region": "Voxel",
+      "address": 59404
+    },
+    {
+      "region": "Voxel",
+      "address": 59405
+    },
+    {
+      "region": "Voxel",
+      "address": 59475
+    },
+    {
+      "region": "Voxel",
+      "address": 59476
+    },
+    {
+      "region": "Voxel",
+      "address": 59486
+    },
+    {
+      "region": "Voxel",
+      "address": 59487
+    },
+    {
+      "region": "Voxel",
+      "address": 59667
+    }
+  ],
+  "matrix_and_record_not_directly_prepared": true,
+  "BC_not_reassigned_between_radar_and_schedule": true,
+  "counter_zero_prepared_only_before_rotation_sequence": true,
+  "passed": true,
+  "candidate": "SpawnCounterRotationCandidate.json",
+  "candidate_sha256": "4144d3fd82d846ea01923e2afd4f184118516c8b0c20313dee659c68e7e715b7",
+  "source_script_sha256": "f03c175bc3081285582fbef23d55e714d8dd9a348e5dfffc80af7476c6863126",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "parent_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
+  "angles_inputs_opcode_and_call_frames_are_fixtures": true,
+  "small_angle_values_only": false,
+  "original_keyboard_sequence_not_executed": true,
+  "rotations_are_not_complete_game_frames": true,
+  "joint_native_game_reachability_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,7 +1,7 @@
-; -----------------------------------------
-; запись 17, ACTION.C
-; логическая длина 40960, полный секторный размер 40960
-; -----------------------------------------
+                ; -----------------------------------------
+                ; запись 17, ACTION.C
+                ; логическая длина 40960, полный секторный размер 40960
+                ; -----------------------------------------
                 assert $ == #0000
                 disp #6000
                 include "../ActionBoot/RelocateBootstrap.asm"
@@ -2035,7 +2035,7 @@
                 ent
                 assert $ == #865F
                 disp #E65F
-                include "../Action/ReleaseStationPartsOrRestoreOffsets.asm"                   ; (1) жёсткий порядок, последовательное исполнение
+                include "../Action/ReleaseStationPartsOrRestoreOffsets.asm"     ; (1) жёсткий порядок, последовательное исполнение
                 ent
                 assert $ == #8685
                 disp #E685
@@ -2854,6 +2854,8 @@
                 include "../Action/Data/PolygonScratch.asm"
                 ent
                 assert $ == #9FE0
-                ; Unknown, соседние байты не объявляются свободными
-                incbin "../Resources/17_ACTION/Unclassified9FE0_A000.bin"
+                ; Неиспользуемое содержимое FFE0..FFFF в проверенных сценариях текущей версии
+                ; SP=FFE0 в заливке задаёт поправку минус 32, временный PUSH использует PolygonScratch по FFDE..FFDF
+                ; [Границы проверки](../../Docs/ActionArchivedFileEnd.md#последние-32-байта-action), отсутствие любых возможных обращений не доказано
+                incbin "../Action/Data/UnusedFinalTail.bin"
                 assert $ == #A000

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "method": "paired_original_ROM_and_disk_controller_execution_to_station_frames",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "source": 36715,
+  "relocated": 29803,
+  "length": 41,
+  "original": "8000000000000000000000000000000000000000000000000000000000efbbbbb00000ffc1ff87feff",
+  "replacement": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748",
+  "profiles": [
+    {
+      "frames": 0,
+      "compared_ram_bytes": 131072,
+      "all_registers_including_simulator_T_equal": true,
+      "all_eight_banks_equal": true,
+      "disk_sector_sequence_equal": true,
+      "disk_command_sequence_equal": true,
+      "sectors_read": 446,
+      "station_frames": 7,
+      "final_page": 16,
+      "flight_transition_executed": false
+    },
+    {
+      "frames": 2,
+      "compared_ram_bytes": 131072,
+      "all_registers_including_simulator_T_equal": true,
+      "all_eight_banks_equal": true,
+      "disk_sector_sequence_equal": true,
+      "disk_command_sequence_equal": true,
+      "sectors_read": 445,
+      "station_frames": 7,
+      "final_page": 16,
+      "flight_transition_executed": false
+    }
+  ],
+  "original_station_payload_compared_at_load_entry": true,
+  "trdos_calls_substituted": false,
+  "original_game_bytes_changed_only_in_model": true,
+  "model_controller_used": true,
+  "all_peripheral_state_or_port_events_compared": false,
+  "all_intro_inputs_exhausted": false,
+  "global_unusedness_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

@@ -1,0 +1,2664 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "registered_unpack_external_control_entries": [
+    {
+      "region": "ActionBoot",
+      "pc": 16943,
+      "operation": "CALL #AB23",
+      "target": 43811,
+      "source_slot": 17,
+      "source_offset": 114
+    },
+    {
+      "region": "Controls",
+      "pc": 24110,
+      "operation": "CALL #AB23",
+      "target": 43811,
+      "source_slot": 23,
+      "source_offset": 142
+    },
+    {
+      "region": "Controls",
+      "pc": 56096,
+      "operation": "CALL #AB23",
+      "target": 43811,
+      "source_slot": 23,
+      "source_offset": 66
+    }
+  ],
+  "unpack_external_middle_entry_negative_control_rejected": true,
+  "unpack_external_direct_entry_scope": {
+    "regions": [
+      "Action",
+      "ActionBoot",
+      "Controls",
+      "ThreeD",
+      "Voxel"
+    ],
+    "instructions_checked": 25702,
+    "target_begin": 43811,
+    "target_end_exclusive": 44100,
+    "CALL_JP_JR_DJNZ_and_conditions_included": true,
+    "registered_direct_middle_entries": [],
+    "indirect_entries_exhausted": false,
+    "runtime_modified_control_operands_or_generated_code_exhausted": false
+  },
+  "instructions_checked": 25702,
+  "indexed_writers": [
+    {
+      "pc": 24871,
+      "operation": "LD (IY+#12),#11",
+      "possible_values": [
+        17
+      ]
+    },
+    {
+      "pc": 25054,
+      "operation": "LD (IY+#12),#14",
+      "possible_values": [
+        20
+      ]
+    },
+    {
+      "pc": 25769,
+      "operation": "LD (IY+#12),#13",
+      "possible_values": [
+        19
+      ]
+    },
+    {
+      "pc": 26024,
+      "operation": "LD (IX+#12),#00",
+      "possible_values": [
+        0
+      ]
+    },
+    {
+      "pc": 30997,
+      "operation": "LD (IY+#12),#12",
+      "possible_values": [
+        18
+      ]
+    },
+    {
+      "pc": 31335,
+      "operation": "LD (IX+#12),#00",
+      "possible_values": [
+        0,
+        6
+      ]
+    },
+    {
+      "pc": 31707,
+      "operation": "LD (IX+#12),C",
+      "possible_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pc": 59642,
+      "operation": "LD (IY+#12),#09",
+      "possible_values": [
+        9
+      ]
+    },
+    {
+      "pc": 62574,
+      "operation": "LD (IY+#12),#03",
+      "possible_values": [
+        3
+      ]
+    }
+  ],
+  "known_indexed_writer_value_union": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    17,
+    18,
+    19,
+    20
+  ],
+  "alternate_class_immediate": {
+    "instruction": 31335,
+    "operand": 31338,
+    "original_value": 0,
+    "registered_operand_writer": 31177,
+    "selector_entry": 31171,
+    "possible_values": [
+      0,
+      6
+    ],
+    "both_carry_outcomes_followed": true,
+    "shared_R_bit_also_selects_model_bias": true,
+    "original_code_and_registered_operand_writes_required": true,
+    "unregistered_writers_or_other_loaded_contexts_exhausted": false
+  },
+  "changed_alternate_class_immediate_rejected": true,
+  "indexed_immediate_operand_mutation_audit": [
+    {
+      "instruction": 24871,
+      "operand": 24874,
+      "target_bank": 5,
+      "registered_writers": []
+    },
+    {
+      "instruction": 25054,
+      "operand": 25057,
+      "target_bank": 5,
+      "registered_writers": []
+    },
+    {
+      "instruction": 25769,
+      "operand": 25772,
+      "target_bank": 5,
+      "registered_writers": []
+    },
+    {
+      "instruction": 26024,
+      "operand": 26027,
+      "target_bank": 5,
+      "registered_writers": []
+    },
+    {
+      "instruction": 30997,
+      "operand": 31000,
+      "target_bank": 5,
+      "registered_writers": []
+    },
+    {
+      "instruction": 31335,
+      "operand": 31338,
+      "target_bank": 5,
+      "registered_writers": [
+        31177
+      ]
+    },
+    {
+      "instruction": 59642,
+      "operand": 59645,
+      "target_bank": 0,
+      "registered_writers": []
+    },
+    {
+      "instruction": 62574,
+      "operand": 62577,
+      "target_bank": 0,
+      "registered_writers": []
+    }
+  ],
+  "unexpected_immediate_mutation_negative_control_rejected": true,
+  "qualified_DE_writer": {
+    "entry": 60055,
+    "stop": 60107,
+    "aligned_game_slots_checked": 25,
+    "copied_component_bytes": [
+      {
+        "pc": 60055,
+        "record_offset": 0
+      },
+      {
+        "pc": 60057,
+        "record_offset": 1
+      },
+      {
+        "pc": 60059,
+        "record_offset": 2
+      },
+      {
+        "pc": 60061,
+        "record_offset": 3
+      },
+      {
+        "pc": 60063,
+        "record_offset": 4
+      },
+      {
+        "pc": 60065,
+        "record_offset": 5
+      }
+    ],
+    "following_pointer_writes": [
+      {
+        "pc": 60069,
+        "record_offset": 6,
+        "constant_value": 184
+      },
+      {
+        "pc": 60076,
+        "record_offset": 10,
+        "constant_value": 4
+      },
+      {
+        "pc": 60080,
+        "record_offset": 12,
+        "constant_value": 0
+      },
+      {
+        "pc": 60088,
+        "record_offset": 13,
+        "constant_value": null
+      },
+      {
+        "pc": 60092,
+        "record_offset": 14,
+        "constant_value": null
+      },
+      {
+        "pc": 60101,
+        "record_offset": 16,
+        "constant_value": null
+      },
+      {
+        "pc": 60106,
+        "record_offset": 18,
+        "constant_value": 16
+      }
+    ],
+    "ClassCode_writer": 60106,
+    "ClassCode_value": 16,
+    "source_bytes_and_R_not_required_for_class_value": true,
+    "initial_DE_must_be_aligned_object_slot": true,
+    "unchanged_code_and_no_IRQ_required": true
+  },
+  "known_qualified_writer_value_union": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "existing_full_child_model": {
+    "report": "Tools/Disasm/Reports/ActionFullLargeEffectVerification.json",
+    "sha256": "19c39fcce82a679432f38d470b5fb1517d5fe872ba275e0e48ef5238da10ad2b",
+    "cases": 16384,
+    "rerun_in_this_inspection": false,
+    "synthetic_ROM_used": true
+  },
+  "registered_block_copy_sites": [
+    {
+      "region": "ActionBoot",
+      "pc": 24597,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24614,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24621,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24628,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24640,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16906,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16927,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16960,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16974,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 17034,
+      "operation": "LDIR"
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 17073,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 24696,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 27252,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27254,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27256,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27258,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27260,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27262,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27264,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27266,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27268,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27653,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27655,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27657,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27660,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27662,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27664,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27667,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27669,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 27671,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 29115,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 29126,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 16926,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 16937,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 16958,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43068,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43760,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43762,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43768,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43770,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43772,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43774,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43779,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43790,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43795,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43836,
+      "operation": "LDDR"
+    },
+    {
+      "region": "Action",
+      "pc": 43968,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43993,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60055,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60057,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60059,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60061,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60063,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 60065,
+      "operation": "LDI"
+    },
+    {
+      "region": "Controls",
+      "pc": 56053,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56072,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56083,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56091,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56123,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56152,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56484,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 16418,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56557,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56585,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56597,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 16916,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 16937,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56749,
+      "operation": "LDIR"
+    }
+  ],
+  "fixed_component_copy_domains": [
+    {
+      "entry": 27246,
+      "stop": 27270,
+      "source": "ActionTransformWorkVector",
+      "source_byte_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "writes": [
+        {
+          "pc": 27252,
+          "address": 39710
+        },
+        {
+          "pc": 27254,
+          "address": 39711
+        },
+        {
+          "pc": 27256,
+          "address": 39712
+        },
+        {
+          "pc": 27258,
+          "address": 39713
+        },
+        {
+          "pc": 27260,
+          "address": 39714
+        },
+        {
+          "pc": 27262,
+          "address": 39715
+        },
+        {
+          "pc": 27264,
+          "address": 39716
+        },
+        {
+          "pc": 27266,
+          "address": 39717
+        },
+        {
+          "pc": 27268,
+          "address": 39718
+        }
+      ],
+      "ClassCode_addresses_intersected": [],
+      "BC_input_not_required_for_LDI_count": true,
+      "entry_through_initializer_required": true,
+      "unchanged_code_and_no_IRQ_required": true
+    },
+    {
+      "entry": 27647,
+      "stop": 27673,
+      "source": "input_IY",
+      "source_byte_offsets": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "writes": [
+        {
+          "pc": 27653,
+          "address": 39710
+        },
+        {
+          "pc": 27655,
+          "address": 39711
+        },
+        {
+          "pc": 27657,
+          "address": 39712
+        },
+        {
+          "pc": 27660,
+          "address": 39713
+        },
+        {
+          "pc": 27662,
+          "address": 39714
+        },
+        {
+          "pc": 27664,
+          "address": 39715
+        },
+        {
+          "pc": 27667,
+          "address": 39716
+        },
+        {
+          "pc": 27669,
+          "address": 39717
+        },
+        {
+          "pc": 27671,
+          "address": 39718
+        }
+      ],
+      "ClassCode_addresses_intersected": [],
+      "BC_input_not_required_for_LDI_count": true,
+      "entry_through_initializer_required": true,
+      "unchanged_code_and_no_IRQ_required": true
+    }
+  ],
+  "fixed_LDIR_destination_domains": [
+    {
+      "region": "ActionBoot",
+      "pc": 24597,
+      "initializer": 24590,
+      "destination": 49153,
+      "bytes": 6911,
+      "end_exclusive": 56064,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24614,
+      "initializer": 24607,
+      "destination": 16385,
+      "bytes": 6144,
+      "end_exclusive": 22529,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24621,
+      "initializer": 24607,
+      "destination": 22529,
+      "bytes": 384,
+      "end_exclusive": 22913,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24628,
+      "initializer": 24607,
+      "destination": 22913,
+      "bytes": 383,
+      "end_exclusive": 23296,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 24640,
+      "initializer": 24633,
+      "destination": 16896,
+      "bytes": 506,
+      "end_exclusive": 17402,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16906,
+      "initializer": 16900,
+      "destination": 24576,
+      "bytes": 8079,
+      "end_exclusive": 32655,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16927,
+      "initializer": 16921,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16960,
+      "initializer": 16954,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 16974,
+      "initializer": 16968,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 17034,
+      "initializer": 17028,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "ActionBoot",
+      "pc": 17073,
+      "initializer": 17067,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 24696,
+      "initializer": 24685,
+      "destination": 32768,
+      "bytes": 3072,
+      "end_exclusive": 35840,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 29115,
+      "initializer": 29108,
+      "destination": 22529,
+      "bytes": 767,
+      "end_exclusive": 23296,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 29126,
+      "initializer": 29120,
+      "destination": 16896,
+      "bytes": 99,
+      "end_exclusive": 16995,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 16926,
+      "initializer": 16920,
+      "destination": 16384,
+      "bytes": 481,
+      "end_exclusive": 16865,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 16937,
+      "initializer": 16931,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 16958,
+      "initializer": 16952,
+      "destination": 39869,
+      "bytes": 481,
+      "end_exclusive": 40350,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Action",
+      "pc": 43068,
+      "initializer": 43062,
+      "destination": 16384,
+      "bytes": 6912,
+      "end_exclusive": 23296,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 56484,
+      "initializer": 56478,
+      "destination": 16384,
+      "bytes": 256,
+      "end_exclusive": 16640,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 16418,
+      "initializer": 16412,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 56557,
+      "initializer": 56550,
+      "destination": 22529,
+      "bytes": 767,
+      "end_exclusive": 23296,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 56585,
+      "initializer": 56579,
+      "destination": 16384,
+      "bytes": 512,
+      "end_exclusive": 16896,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 56597,
+      "initializer": 56590,
+      "destination": 16896,
+      "bytes": 256,
+      "end_exclusive": 17152,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 16916,
+      "initializer": 16910,
+      "destination": 23773,
+      "bytes": 9,
+      "end_exclusive": 23782,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 16937,
+      "initializer": 16931,
+      "destination": 38971,
+      "bytes": 481,
+      "end_exclusive": 39452,
+      "ClassCode_aliases_intersected": []
+    },
+    {
+      "region": "Controls",
+      "pc": 56749,
+      "initializer": 56743,
+      "destination": 39719,
+      "bytes": 72,
+      "end_exclusive": 39791,
+      "ClassCode_aliases_intersected": []
+    }
+  ],
+  "temporary_module_copy_domains": {
+    "fixed_non_ClassCode_copies": [
+      {
+        "region": "Controls",
+        "pc": 56053,
+        "destination": 49152,
+        "bytes": 13312,
+        "end_exclusive": 62464,
+        "upper_bank": 6,
+        "ClassCode_aliases_intersected": []
+      },
+      {
+        "region": "Controls",
+        "pc": 56083,
+        "destination": 57344,
+        "bytes": 8192,
+        "end_exclusive": 65536,
+        "upper_bank": 1,
+        "ClassCode_aliases_intersected": []
+      },
+      {
+        "region": "Controls",
+        "pc": 56152,
+        "destination": 24576,
+        "bytes": 8192,
+        "end_exclusive": 32768,
+        "upper_bank": null,
+        "ClassCode_aliases_intersected": []
+      }
+    ],
+    "restoration_pc": 56123,
+    "restoration": [
+      {
+        "ClassCode": 41234,
+        "backup_bank": 6,
+        "backup_address": 54546,
+        "restore_source": 54546,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41298,
+        "backup_bank": 6,
+        "backup_address": 54610,
+        "restore_source": 54610,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41362,
+        "backup_bank": 6,
+        "backup_address": 54674,
+        "restore_source": 54674,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41426,
+        "backup_bank": 6,
+        "backup_address": 54738,
+        "restore_source": 54738,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41490,
+        "backup_bank": 6,
+        "backup_address": 54802,
+        "restore_source": 54802,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41554,
+        "backup_bank": 6,
+        "backup_address": 54866,
+        "restore_source": 54866,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41618,
+        "backup_bank": 6,
+        "backup_address": 54930,
+        "restore_source": 54930,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41682,
+        "backup_bank": 6,
+        "backup_address": 54994,
+        "restore_source": 54994,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41746,
+        "backup_bank": 6,
+        "backup_address": 55058,
+        "restore_source": 55058,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41810,
+        "backup_bank": 6,
+        "backup_address": 55122,
+        "restore_source": 55122,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41874,
+        "backup_bank": 6,
+        "backup_address": 55186,
+        "restore_source": 55186,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 41938,
+        "backup_bank": 6,
+        "backup_address": 55250,
+        "restore_source": 55250,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42002,
+        "backup_bank": 6,
+        "backup_address": 55314,
+        "restore_source": 55314,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42066,
+        "backup_bank": 6,
+        "backup_address": 55378,
+        "restore_source": 55378,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42130,
+        "backup_bank": 6,
+        "backup_address": 55442,
+        "restore_source": 55442,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42194,
+        "backup_bank": 6,
+        "backup_address": 55506,
+        "restore_source": 55506,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42258,
+        "backup_bank": 6,
+        "backup_address": 55570,
+        "restore_source": 55570,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42322,
+        "backup_bank": 6,
+        "backup_address": 55634,
+        "restore_source": 55634,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42386,
+        "backup_bank": 6,
+        "backup_address": 55698,
+        "restore_source": 55698,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42450,
+        "backup_bank": 6,
+        "backup_address": 55762,
+        "restore_source": 55762,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42514,
+        "backup_bank": 6,
+        "backup_address": 55826,
+        "restore_source": 55826,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42578,
+        "backup_bank": 6,
+        "backup_address": 55890,
+        "restore_source": 55890,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42642,
+        "backup_bank": 6,
+        "backup_address": 55954,
+        "restore_source": 55954,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42706,
+        "backup_bank": 6,
+        "backup_address": 56018,
+        "restore_source": 56018,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42770,
+        "backup_bank": 6,
+        "backup_address": 56082,
+        "restore_source": 56082,
+        "identity_if_backup_preserved": true
+      },
+      {
+        "ClassCode": 42834,
+        "backup_bank": 6,
+        "backup_address": 56146,
+        "restore_source": 56146,
+        "identity_if_backup_preserved": true
+      }
+    ],
+    "variable_copies": [
+      {
+        "pc": 56072,
+        "destination": 32768,
+        "raw_BC_values_checked": 65536,
+        "ClassCode_conditions": [
+          {
+            "ClassCode": 41234,
+            "first_nonzero_BC_that_writes": 8467,
+            "BC_values_that_write": 57070,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41298,
+            "first_nonzero_BC_that_writes": 8531,
+            "BC_values_that_write": 57006,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41362,
+            "first_nonzero_BC_that_writes": 8595,
+            "BC_values_that_write": 56942,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41426,
+            "first_nonzero_BC_that_writes": 8659,
+            "BC_values_that_write": 56878,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41490,
+            "first_nonzero_BC_that_writes": 8723,
+            "BC_values_that_write": 56814,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41554,
+            "first_nonzero_BC_that_writes": 8787,
+            "BC_values_that_write": 56750,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41618,
+            "first_nonzero_BC_that_writes": 8851,
+            "BC_values_that_write": 56686,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41682,
+            "first_nonzero_BC_that_writes": 8915,
+            "BC_values_that_write": 56622,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41746,
+            "first_nonzero_BC_that_writes": 8979,
+            "BC_values_that_write": 56558,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41810,
+            "first_nonzero_BC_that_writes": 9043,
+            "BC_values_that_write": 56494,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41874,
+            "first_nonzero_BC_that_writes": 9107,
+            "BC_values_that_write": 56430,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41938,
+            "first_nonzero_BC_that_writes": 9171,
+            "BC_values_that_write": 56366,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42002,
+            "first_nonzero_BC_that_writes": 9235,
+            "BC_values_that_write": 56302,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42066,
+            "first_nonzero_BC_that_writes": 9299,
+            "BC_values_that_write": 56238,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42130,
+            "first_nonzero_BC_that_writes": 9363,
+            "BC_values_that_write": 56174,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42194,
+            "first_nonzero_BC_that_writes": 9427,
+            "BC_values_that_write": 56110,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42258,
+            "first_nonzero_BC_that_writes": 9491,
+            "BC_values_that_write": 56046,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42322,
+            "first_nonzero_BC_that_writes": 9555,
+            "BC_values_that_write": 55982,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42386,
+            "first_nonzero_BC_that_writes": 9619,
+            "BC_values_that_write": 55918,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42450,
+            "first_nonzero_BC_that_writes": 9683,
+            "BC_values_that_write": 55854,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42514,
+            "first_nonzero_BC_that_writes": 9747,
+            "BC_values_that_write": 55790,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42578,
+            "first_nonzero_BC_that_writes": 9811,
+            "BC_values_that_write": 55726,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42642,
+            "first_nonzero_BC_that_writes": 9875,
+            "BC_values_that_write": 55662,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42706,
+            "first_nonzero_BC_that_writes": 9939,
+            "BC_values_that_write": 55598,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42770,
+            "first_nonzero_BC_that_writes": 10003,
+            "BC_values_that_write": 55534,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42834,
+            "first_nonzero_BC_that_writes": 10067,
+            "BC_values_that_write": 55470,
+            "zero_BC_writes": true
+          }
+        ]
+      },
+      {
+        "pc": 56091,
+        "destination": 25600,
+        "raw_BC_values_checked": 65536,
+        "ClassCode_conditions": [
+          {
+            "ClassCode": 41234,
+            "first_nonzero_BC_that_writes": 15635,
+            "BC_values_that_write": 49902,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41298,
+            "first_nonzero_BC_that_writes": 15699,
+            "BC_values_that_write": 49838,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41362,
+            "first_nonzero_BC_that_writes": 15763,
+            "BC_values_that_write": 49774,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41426,
+            "first_nonzero_BC_that_writes": 15827,
+            "BC_values_that_write": 49710,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41490,
+            "first_nonzero_BC_that_writes": 15891,
+            "BC_values_that_write": 49646,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41554,
+            "first_nonzero_BC_that_writes": 15955,
+            "BC_values_that_write": 49582,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41618,
+            "first_nonzero_BC_that_writes": 16019,
+            "BC_values_that_write": 49518,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41682,
+            "first_nonzero_BC_that_writes": 16083,
+            "BC_values_that_write": 49454,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41746,
+            "first_nonzero_BC_that_writes": 16147,
+            "BC_values_that_write": 49390,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41810,
+            "first_nonzero_BC_that_writes": 16211,
+            "BC_values_that_write": 49326,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41874,
+            "first_nonzero_BC_that_writes": 16275,
+            "BC_values_that_write": 49262,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 41938,
+            "first_nonzero_BC_that_writes": 16339,
+            "BC_values_that_write": 49198,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42002,
+            "first_nonzero_BC_that_writes": 16403,
+            "BC_values_that_write": 49134,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42066,
+            "first_nonzero_BC_that_writes": 16467,
+            "BC_values_that_write": 49070,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42130,
+            "first_nonzero_BC_that_writes": 16531,
+            "BC_values_that_write": 49006,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42194,
+            "first_nonzero_BC_that_writes": 16595,
+            "BC_values_that_write": 48942,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42258,
+            "first_nonzero_BC_that_writes": 16659,
+            "BC_values_that_write": 48878,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42322,
+            "first_nonzero_BC_that_writes": 16723,
+            "BC_values_that_write": 48814,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42386,
+            "first_nonzero_BC_that_writes": 16787,
+            "BC_values_that_write": 48750,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42450,
+            "first_nonzero_BC_that_writes": 16851,
+            "BC_values_that_write": 48686,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42514,
+            "first_nonzero_BC_that_writes": 16915,
+            "BC_values_that_write": 48622,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42578,
+            "first_nonzero_BC_that_writes": 16979,
+            "BC_values_that_write": 48558,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42642,
+            "first_nonzero_BC_that_writes": 17043,
+            "BC_values_that_write": 48494,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42706,
+            "first_nonzero_BC_that_writes": 17107,
+            "BC_values_that_write": 48430,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42770,
+            "first_nonzero_BC_that_writes": 17171,
+            "BC_values_that_write": 48366,
+            "zero_BC_writes": true
+          },
+          {
+            "ClassCode": 42834,
+            "first_nonzero_BC_that_writes": 17235,
+            "BC_values_that_write": 48302,
+            "zero_BC_writes": true
+          }
+        ]
+      }
+    ],
+    "original_PackedLength": 0,
+    "zero_BC_copy_bytes": 65536,
+    "fixed_relocated_code_and_original_OUT_sequence_required": true,
+    "backup_preservation_required_for_restore_identity": true,
+    "copy_address_domains_only": true,
+    "CPU_execution": false,
+    "natural_invocation_or_successful_full_wrapper_proved": false
+  },
+  "original_even_pointer_CopyObjectData_domains": {
+    "entry": 43746,
+    "destination": 40732,
+    "profiles": [
+      {
+        "index": 0,
+        "pointer": 49152,
+        "bytes": 64,
+        "end_exclusive": 40796
+      },
+      {
+        "index": 2,
+        "pointer": 49216,
+        "bytes": 101,
+        "end_exclusive": 40833
+      },
+      {
+        "index": 4,
+        "pointer": 49745,
+        "bytes": 32,
+        "end_exclusive": 40764
+      },
+      {
+        "index": 6,
+        "pointer": 49777,
+        "bytes": 77,
+        "end_exclusive": 40809
+      },
+      {
+        "index": 8,
+        "pointer": 52459,
+        "bytes": 37,
+        "end_exclusive": 40769
+      },
+      {
+        "index": 10,
+        "pointer": 52496,
+        "bytes": 123,
+        "end_exclusive": 40855
+      },
+      {
+        "index": 12,
+        "pointer": 52204,
+        "bytes": 37,
+        "end_exclusive": 40769
+      },
+      {
+        "index": 14,
+        "pointer": 52241,
+        "bytes": 108,
+        "end_exclusive": 40840
+      },
+      {
+        "index": 16,
+        "pointer": 51671,
+        "bytes": 32,
+        "end_exclusive": 40764
+      },
+      {
+        "index": 18,
+        "pointer": 51703,
+        "bytes": 73,
+        "end_exclusive": 40805
+      },
+      {
+        "index": 20,
+        "pointer": 51950,
+        "bytes": 37,
+        "end_exclusive": 40769
+      },
+      {
+        "index": 22,
+        "pointer": 51987,
+        "bytes": 63,
+        "end_exclusive": 40795
+      },
+      {
+        "index": 24,
+        "pointer": 52349,
+        "bytes": 40,
+        "end_exclusive": 40772
+      },
+      {
+        "index": 26,
+        "pointer": 52389,
+        "bytes": 70,
+        "end_exclusive": 40802
+      },
+      {
+        "index": 28,
+        "pointer": 49317,
+        "bytes": 39,
+        "end_exclusive": 40771
+      },
+      {
+        "index": 30,
+        "pointer": 49356,
+        "bytes": 116,
+        "end_exclusive": 40848
+      },
+      {
+        "index": 32,
+        "pointer": 50260,
+        "bytes": 94,
+        "end_exclusive": 40826
+      },
+      {
+        "index": 34,
+        "pointer": 50354,
+        "bytes": 157,
+        "end_exclusive": 40889
+      },
+      {
+        "index": 36,
+        "pointer": 51269,
+        "bytes": 91,
+        "end_exclusive": 40823
+      },
+      {
+        "index": 38,
+        "pointer": 51360,
+        "bytes": 149,
+        "end_exclusive": 40881
+      },
+      {
+        "index": 40,
+        "pointer": 52050,
+        "bytes": 40,
+        "end_exclusive": 40772
+      },
+      {
+        "index": 42,
+        "pointer": 52090,
+        "bytes": 114,
+        "end_exclusive": 40846
+      },
+      {
+        "index": 44,
+        "pointer": 53507,
+        "bytes": 77,
+        "end_exclusive": 40809
+      },
+      {
+        "index": 46,
+        "pointer": 53584,
+        "bytes": 112,
+        "end_exclusive": 40844
+      },
+      {
+        "index": 48,
+        "pointer": 50094,
+        "bytes": 67,
+        "end_exclusive": 40799
+      },
+      {
+        "index": 50,
+        "pointer": 50161,
+        "bytes": 99,
+        "end_exclusive": 40831
+      },
+      {
+        "index": 52,
+        "pointer": 50690,
+        "bytes": 77,
+        "end_exclusive": 40809
+      },
+      {
+        "index": 54,
+        "pointer": 50767,
+        "bytes": 155,
+        "end_exclusive": 40887
+      },
+      {
+        "index": 56,
+        "pointer": 52619,
+        "bytes": 62,
+        "end_exclusive": 40794
+      },
+      {
+        "index": 58,
+        "pointer": 52681,
+        "bytes": 109,
+        "end_exclusive": 40841
+      },
+      {
+        "index": 60,
+        "pointer": 52790,
+        "bytes": 76,
+        "end_exclusive": 40808
+      },
+      {
+        "index": 62,
+        "pointer": 52866,
+        "bytes": 115,
+        "end_exclusive": 40847
+      },
+      {
+        "index": 64,
+        "pointer": 49472,
+        "bytes": 39,
+        "end_exclusive": 40771
+      },
+      {
+        "index": 66,
+        "pointer": 49511,
+        "bytes": 123,
+        "end_exclusive": 40855
+      },
+      {
+        "index": 68,
+        "pointer": 49634,
+        "bytes": 32,
+        "end_exclusive": 40764
+      },
+      {
+        "index": 70,
+        "pointer": 49666,
+        "bytes": 79,
+        "end_exclusive": 40811
+      },
+      {
+        "index": 72,
+        "pointer": 50511,
+        "bytes": 32,
+        "end_exclusive": 40764
+      },
+      {
+        "index": 74,
+        "pointer": 50543,
+        "bytes": 147,
+        "end_exclusive": 40879
+      },
+      {
+        "index": 76,
+        "pointer": 51085,
+        "bytes": 57,
+        "end_exclusive": 40789
+      },
+      {
+        "index": 78,
+        "pointer": 51142,
+        "bytes": 127,
+        "end_exclusive": 40859
+      },
+      {
+        "index": 80,
+        "pointer": 54915,
+        "bytes": 93,
+        "end_exclusive": 40825
+      },
+      {
+        "index": 82,
+        "pointer": 55008,
+        "bytes": 160,
+        "end_exclusive": 40892
+      },
+      {
+        "index": 84,
+        "pointer": 55168,
+        "bytes": 95,
+        "end_exclusive": 40827
+      },
+      {
+        "index": 86,
+        "pointer": 55263,
+        "bytes": 109,
+        "end_exclusive": 40841
+      },
+      {
+        "index": 88,
+        "pointer": 53696,
+        "bytes": 57,
+        "end_exclusive": 40789
+      },
+      {
+        "index": 90,
+        "pointer": 53753,
+        "bytes": 91,
+        "end_exclusive": 40823
+      },
+      {
+        "index": 92,
+        "pointer": 53844,
+        "bytes": 54,
+        "end_exclusive": 40786
+      },
+      {
+        "index": 94,
+        "pointer": 53898,
+        "bytes": 126,
+        "end_exclusive": 40858
+      },
+      {
+        "index": 96,
+        "pointer": 54168,
+        "bytes": 61,
+        "end_exclusive": 40793
+      },
+      {
+        "index": 98,
+        "pointer": 54229,
+        "bytes": 164,
+        "end_exclusive": 40896
+      },
+      {
+        "index": 100,
+        "pointer": 54393,
+        "bytes": 69,
+        "end_exclusive": 40801
+      },
+      {
+        "index": 102,
+        "pointer": 54462,
+        "bytes": 140,
+        "end_exclusive": 40872
+      },
+      {
+        "index": 104,
+        "pointer": 54754,
+        "bytes": 64,
+        "end_exclusive": 40796
+      },
+      {
+        "index": 106,
+        "pointer": 54818,
+        "bytes": 97,
+        "end_exclusive": 40829
+      },
+      {
+        "index": 108,
+        "pointer": 54602,
+        "bytes": 52,
+        "end_exclusive": 40784
+      },
+      {
+        "index": 110,
+        "pointer": 54654,
+        "bytes": 100,
+        "end_exclusive": 40832
+      },
+      {
+        "index": 112,
+        "pointer": 55838,
+        "bytes": 77,
+        "end_exclusive": 40809
+      },
+      {
+        "index": 114,
+        "pointer": 55915,
+        "bytes": 63,
+        "end_exclusive": 40795
+      },
+      {
+        "index": 116,
+        "pointer": 54024,
+        "bytes": 144,
+        "end_exclusive": 40876
+      },
+      {
+        "index": 118,
+        "pointer": 54024,
+        "bytes": 144,
+        "end_exclusive": 40876
+      },
+      {
+        "index": 120,
+        "pointer": 49854,
+        "bytes": 107,
+        "end_exclusive": 40839
+      },
+      {
+        "index": 122,
+        "pointer": 49961,
+        "bytes": 133,
+        "end_exclusive": 40865
+      },
+      {
+        "index": 124,
+        "pointer": 50922,
+        "bytes": 163,
+        "end_exclusive": 40895
+      },
+      {
+        "index": 126,
+        "pointer": 50922,
+        "bytes": 163,
+        "end_exclusive": 40895
+      },
+      {
+        "index": 128,
+        "pointer": 51509,
+        "bytes": 162,
+        "end_exclusive": 40894
+      },
+      {
+        "index": 130,
+        "pointer": 51509,
+        "bytes": 162,
+        "end_exclusive": 40894
+      },
+      {
+        "index": 132,
+        "pointer": 51776,
+        "bytes": 174,
+        "end_exclusive": 40906
+      },
+      {
+        "index": 134,
+        "pointer": 51776,
+        "bytes": 174,
+        "end_exclusive": 40906
+      },
+      {
+        "index": 136,
+        "pointer": 52981,
+        "bytes": 28,
+        "end_exclusive": 40760
+      },
+      {
+        "index": 138,
+        "pointer": 53009,
+        "bytes": 80,
+        "end_exclusive": 40812
+      },
+      {
+        "index": 140,
+        "pointer": 52981,
+        "bytes": 28,
+        "end_exclusive": 40760
+      },
+      {
+        "index": 142,
+        "pointer": 53089,
+        "bytes": 65,
+        "end_exclusive": 40797
+      },
+      {
+        "index": 144,
+        "pointer": 55396,
+        "bytes": 78,
+        "end_exclusive": 40810
+      },
+      {
+        "index": 146,
+        "pointer": 55396,
+        "bytes": 78,
+        "end_exclusive": 40810
+      },
+      {
+        "index": 148,
+        "pointer": 53385,
+        "bytes": 82,
+        "end_exclusive": 40814
+      },
+      {
+        "index": 150,
+        "pointer": 53385,
+        "bytes": 82,
+        "end_exclusive": 40814
+      },
+      {
+        "index": 152,
+        "pointer": 55506,
+        "bytes": 94,
+        "end_exclusive": 40826
+      },
+      {
+        "index": 154,
+        "pointer": 55506,
+        "bytes": 94,
+        "end_exclusive": 40826
+      },
+      {
+        "index": 156,
+        "pointer": 53237,
+        "bytes": 82,
+        "end_exclusive": 40814
+      },
+      {
+        "index": 158,
+        "pointer": 53237,
+        "bytes": 82,
+        "end_exclusive": 40814
+      },
+      {
+        "index": 160,
+        "pointer": 53467,
+        "bytes": 40,
+        "end_exclusive": 40772
+      },
+      {
+        "index": 162,
+        "pointer": 53467,
+        "bytes": 40,
+        "end_exclusive": 40772
+      },
+      {
+        "index": 164,
+        "pointer": 53319,
+        "bytes": 66,
+        "end_exclusive": 40798
+      },
+      {
+        "index": 166,
+        "pointer": 53319,
+        "bytes": 66,
+        "end_exclusive": 40798
+      },
+      {
+        "index": 168,
+        "pointer": 53154,
+        "bytes": 83,
+        "end_exclusive": 40815
+      },
+      {
+        "index": 170,
+        "pointer": 53154,
+        "bytes": 83,
+        "end_exclusive": 40815
+      },
+      {
+        "index": 172,
+        "pointer": 55600,
+        "bytes": 120,
+        "end_exclusive": 40852
+      },
+      {
+        "index": 174,
+        "pointer": 55600,
+        "bytes": 120,
+        "end_exclusive": 40852
+      },
+      {
+        "index": 176,
+        "pointer": 55720,
+        "bytes": 64,
+        "end_exclusive": 40796
+      },
+      {
+        "index": 178,
+        "pointer": 55720,
+        "bytes": 64,
+        "end_exclusive": 40796
+      },
+      {
+        "index": 180,
+        "pointer": 55784,
+        "bytes": 54,
+        "end_exclusive": 40786
+      },
+      {
+        "index": 182,
+        "pointer": 55784,
+        "bytes": 54,
+        "end_exclusive": 40786
+      },
+      {
+        "index": 184,
+        "pointer": 55372,
+        "bytes": 24,
+        "end_exclusive": 40756
+      },
+      {
+        "index": 186,
+        "pointer": 55372,
+        "bytes": 24,
+        "end_exclusive": 40756
+      },
+      {
+        "index": 188,
+        "pointer": 55474,
+        "bytes": 4,
+        "end_exclusive": 40736
+      },
+      {
+        "index": 190,
+        "pointer": 55474,
+        "bytes": 4,
+        "end_exclusive": 40736
+      },
+      {
+        "index": 192,
+        "pointer": 55482,
+        "bytes": 24,
+        "end_exclusive": 40756
+      },
+      {
+        "index": 194,
+        "pointer": 55482,
+        "bytes": 24,
+        "end_exclusive": 40756
+      },
+      {
+        "index": 196,
+        "pointer": 55978,
+        "bytes": 214,
+        "end_exclusive": 40946
+      },
+      {
+        "index": 198,
+        "pointer": 55978,
+        "bytes": 214,
+        "end_exclusive": 40946
+      },
+      {
+        "index": 200,
+        "pointer": 56192,
+        "bytes": 186,
+        "end_exclusive": 40918
+      },
+      {
+        "index": 202,
+        "pointer": 56192,
+        "bytes": 186,
+        "end_exclusive": 40918
+      },
+      {
+        "index": 204,
+        "pointer": 56378,
+        "bytes": 178,
+        "end_exclusive": 40910
+      },
+      {
+        "index": 206,
+        "pointer": 56378,
+        "bytes": 178,
+        "end_exclusive": 40910
+      },
+      {
+        "index": 208,
+        "pointer": 56556,
+        "bytes": 150,
+        "end_exclusive": 40882
+      },
+      {
+        "index": 210,
+        "pointer": 56556,
+        "bytes": 150,
+        "end_exclusive": 40882
+      },
+      {
+        "index": 212,
+        "pointer": 56706,
+        "bytes": 144,
+        "end_exclusive": 40876
+      },
+      {
+        "index": 214,
+        "pointer": 56706,
+        "bytes": 144,
+        "end_exclusive": 40876
+      },
+      {
+        "index": 216,
+        "pointer": 56850,
+        "bytes": 154,
+        "end_exclusive": 40886
+      },
+      {
+        "index": 218,
+        "pointer": 56850,
+        "bytes": 154,
+        "end_exclusive": 40886
+      },
+      {
+        "index": 220,
+        "pointer": 57004,
+        "bytes": 202,
+        "end_exclusive": 40934
+      },
+      {
+        "index": 222,
+        "pointer": 57004,
+        "bytes": 202,
+        "end_exclusive": 40934
+      },
+      {
+        "index": 224,
+        "pointer": 57206,
+        "bytes": 206,
+        "end_exclusive": 40938
+      },
+      {
+        "index": 226,
+        "pointer": 57206,
+        "bytes": 206,
+        "end_exclusive": 40938
+      },
+      {
+        "index": 228,
+        "pointer": 57412,
+        "bytes": 108,
+        "end_exclusive": 40840
+      },
+      {
+        "index": 230,
+        "pointer": 57412,
+        "bytes": 108,
+        "end_exclusive": 40840
+      },
+      {
+        "index": 232,
+        "pointer": 57520,
+        "bytes": 162,
+        "end_exclusive": 40894
+      },
+      {
+        "index": 234,
+        "pointer": 57520,
+        "bytes": 162,
+        "end_exclusive": 40894
+      },
+      {
+        "index": 236,
+        "pointer": 57682,
+        "bytes": 121,
+        "end_exclusive": 40853
+      },
+      {
+        "index": 238,
+        "pointer": 57682,
+        "bytes": 121,
+        "end_exclusive": 40853
+      },
+      {
+        "index": 240,
+        "pointer": 57803,
+        "bytes": 238,
+        "end_exclusive": 40970
+      },
+      {
+        "index": 242,
+        "pointer": 57803,
+        "bytes": 238,
+        "end_exclusive": 40970
+      },
+      {
+        "index": 244,
+        "pointer": 58041,
+        "bytes": 116,
+        "end_exclusive": 40848
+      },
+      {
+        "index": 246,
+        "pointer": 58041,
+        "bytes": 116,
+        "end_exclusive": 40848
+      },
+      {
+        "index": 248,
+        "pointer": 58157,
+        "bytes": 166,
+        "end_exclusive": 40898
+      },
+      {
+        "index": 250,
+        "pointer": 58157,
+        "bytes": 166,
+        "end_exclusive": 40898
+      },
+      {
+        "index": 252,
+        "pointer": 58323,
+        "bytes": 150,
+        "end_exclusive": 40882
+      },
+      {
+        "index": 254,
+        "pointer": 58323,
+        "bytes": 150,
+        "end_exclusive": 40882
+      }
+    ],
+    "pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+    "OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+    "selector_preserves_DE_HL_BC": true,
+    "sites": [
+      {
+        "pc": 43760,
+        "minimum_destination": 40732,
+        "maximum_destination": 40732,
+        "distinct_destinations": 1
+      },
+      {
+        "pc": 43762,
+        "minimum_destination": 40733,
+        "maximum_destination": 40733,
+        "distinct_destinations": 1
+      },
+      {
+        "pc": 43768,
+        "minimum_destination": 40734,
+        "maximum_destination": 40790,
+        "distinct_destinations": 15
+      },
+      {
+        "pc": 43770,
+        "minimum_destination": 40735,
+        "maximum_destination": 40791,
+        "distinct_destinations": 15
+      },
+      {
+        "pc": 43772,
+        "minimum_destination": 40736,
+        "maximum_destination": 40792,
+        "distinct_destinations": 15
+      },
+      {
+        "pc": 43774,
+        "minimum_destination": 40737,
+        "maximum_destination": 40793,
+        "distinct_destinations": 15
+      },
+      {
+        "pc": 43779,
+        "minimum_destination": 40734,
+        "maximum_destination": 40794,
+        "distinct_destinations": 12
+      },
+      {
+        "pc": 43790,
+        "minimum_destination": 40739,
+        "maximum_destination": 40968,
+        "distinct_destinations": 230
+      },
+      {
+        "pc": 43795,
+        "minimum_destination": 40735,
+        "maximum_destination": 40969,
+        "distinct_destinations": 68
+      }
+    ],
+    "original_even_pointer_table_and_bank4_required": true,
+    "unchanged_code_and_no_IRQ_required": true,
+    "buffer_does_not_overlap_original_source_or_executed_code": true,
+    "input_BC_does_not_limit_fixed_copies": true,
+    "variable_LDIR_count_between_2_and_16": true,
+    "ClassCode_aliases_intersected": [],
+    "arbitrary_indices_or_modified_streams_covered": false,
+    "arbitrary_long_stream_can_reach_ClassCode": true,
+    "global_caller_index_invariant_proved": false
+  },
+  "changed_CopyObjectData_destination_rejected": true,
+  "conditionally_qualified_block_copy_sites": 62,
+  "CopyObjectData_odd_indices_and_modified_streams_still_open": true,
+  "qualified_PANEL_unpack_call": {
+    "report": "Tools/Disasm/Reports/ActionPanelUnpackDomainVerification.json",
+    "sha256": "28a7a65e7cc085b4fb8bedc3434c0f233ec2bea57b0afa145ea57be3ddc937a8",
+    "caller": 16943,
+    "block_sites": [
+      43836,
+      43968,
+      43993
+    ],
+    "all_other_unpack_inputs_still_open": true,
+    "rerun_in_this_inspection": false
+  },
+  "conditional_legacy_CONTROL0_ClassCode_write": {
+    "report": "Tools/Disasm/Reports/ControlsLegacyLoadChainVerification.json",
+    "sha256": "52896f052fbd6e1b4b8f95c67c7e0796d0bdcba2adfac9884b78e52c32f43552",
+    "caller": 24110,
+    "writer": 43836,
+    "destination": 42194,
+    "value": 255,
+    "copy_step": 23,
+    "profiles": 2,
+    "extended_copy_steps": 983,
+    "records_overwritten": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "extended_value_union": [
+      0,
+      10,
+      22,
+      48,
+      55,
+      58,
+      75,
+      126,
+      130,
+      234,
+      255
+    ],
+    "MMASK_tail_alias_class_intersection": [],
+    "actual_game_entry_proved": false,
+    "remaining_LDDR_not_executed": true,
+    "not_included_in_active_indexed_and_child_writer_union": true
+  },
+  "completed_legacy_CONTROL0_packed_move": {
+    "report": "Tools/Disasm/Reports/ControlsLegacyCompletePackedMoveVerification.json",
+    "sha256": "0caf47cfdbee93c5f60dc8a89def9c95516e7e42ca8e8113bd2de1bfcf600777",
+    "copy_steps": 56542,
+    "profiles": 2,
+    "ClassCode_writes_equal_previously_verified_prefix": true,
+    "records_overwritten": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "decoder_executed": false,
+    "actual_game_entry_proved": false,
+    "MMASK_tail_alias_class_intersection": []
+  },
+  "observed_legacy_CONTROL0_decoder_writes": {
+    "report": "Tools/Disasm/Reports/ControlsLegacyControl0DecoderObservation.json",
+    "sha256": "0147dd490cce67eb7063b9983a048ba98a02da746d28b0a95d21e0c8e2856cbb",
+    "writers": [
+      43871,
+      43968
+    ],
+    "profiles": 2,
+    "LDIR_ClassCode_writes_per_profile": 24,
+    "literal_ClassCode_writes_per_profile": 2,
+    "ClassCode_writes_per_profile": 26,
+    "value_union": [
+      0,
+      68,
+      110,
+      136,
+      170,
+      201,
+      203,
+      230,
+      246
+    ],
+    "stopped_at_first_unpacker_code_change": true,
+    "changed_code_executed": false,
+    "independent_decoder_oracle": false,
+    "valid_HR_input_contract_satisfied": false,
+    "active_game_generation_proved": false,
+    "MMASK_tail_alias_class_intersection": []
+  },
+  "classified_block_copy_sites_without_ClassCode_writes": 53,
+  "remaining_block_copy_sites_for_ClassCode_audit": [
+    {
+      "region": "Action",
+      "pc": 43760,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43762,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43768,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43770,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43772,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43774,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43779,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43790,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43795,
+      "operation": "LDI"
+    },
+    {
+      "region": "Action",
+      "pc": 43836,
+      "operation": "LDDR"
+    },
+    {
+      "region": "Action",
+      "pc": 43968,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Action",
+      "pc": 43993,
+      "operation": "LDI"
+    },
+    {
+      "region": "Controls",
+      "pc": 56072,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56091,
+      "operation": "LDIR"
+    },
+    {
+      "region": "Controls",
+      "pc": 56123,
+      "operation": "LDIR"
+    }
+  ],
+  "upper_bank2_ClassCode_aliases_checked": true,
+  "zero_BC_full_65536_byte_copy_rejected": true,
+  "fixed_prefix_entry_and_unchanged_code_without_IRQ_required": true,
+  "non_block_and_CPU_stack_writes_not_covered_by_fixed_LDIR_domains": true,
+  "classified_non_ClassCode_LDI_sites": 24,
+  "initial_ClassCode_values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "selection": {
+    "entry": 31630,
+    "store": 31707,
+    "possible_C_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "abstract_states": 116,
+    "all_conditional_outcomes_followed": true,
+    "comparison_operand_values_unrestricted": true
+  },
+  "registered_threshold_operand_writers": 9,
+  "changed_class_immediate_rejected": true,
+  "external_registered_direct_entries_after_C_initialization": [],
+  "noise_IRQ_checks": [
+    {
+      "rom_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "ClassCode_addresses_checked": 26,
+      "conservative_noise_IRQ_access_candidates": 0
+    },
+    {
+      "rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "ClassCode_addresses_checked": 26,
+      "conservative_noise_IRQ_access_candidates": 0
+    }
+  ],
+  "MMASK_tail_alias_class_intersection": [],
+  "indirect_writes_and_bulk_copies_exhausted": false,
+  "global_ClassCode_invariant_proved": false,
+  "natural_alias_class_generation_proved": false,
+  "source_script_sha256": "5c1b1a72405bac9f27a0bd4f2c7e01429990e4f0025858bcd2854730e9e49cd9",
+  "assembly_executed": false,
+  "native_execution": false
+}

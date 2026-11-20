@@ -1,5 +1,28 @@
 {
   "passed": true,
+  "own_original_full_bytes_each_R_checked": true,
+  "own_M1_by_government": {
+    "0": [
+      26
+    ],
+    "1": [
+      26
+    ],
+    "2": [
+      26
+    ],
+    "3": [
+      22
+    ],
+    "4": [
+      21
+    ]
+  },
+  "whole_execution_each_R_checked_without_IRQ": true,
+  "whole_M1_min": 3219,
+  "whole_M1_max": 7012,
+  "whole_M1_distinct": 26,
+  "initial_R_values": 256,
   "cases": 960,
   "independently_composed_glyphs": 17148,
   "major_codes": [
