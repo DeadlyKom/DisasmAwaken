@@ -188,8 +188,240 @@
     }
   ],
   "word_overlap_positive_controls": 28,
+  "upper_window_alias_audit": {
+    "candidates": [
+      {
+        "region": "Station",
+        "pc": 26553,
+        "operation": "LD (#E146),A",
+        "virtual_target": 57670,
+        "bank2_target": 41286,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record01.ModelOffset",
+        "expected_upper_bank": 4,
+        "bank_selection_prefix": [
+          {
+            "pc": 26541,
+            "operation": "LD A,#14"
+          },
+          {
+            "pc": 26543,
+            "operation": "CALL #6396"
+          },
+          {
+            "pc": 26546,
+            "operation": "LD A,(#67D7)"
+          },
+          {
+            "pc": 26549,
+            "operation": "CP #FF"
+          },
+          {
+            "pc": 26551,
+            "operation": "JR Z,#67BC"
+          }
+        ],
+        "prefix_entry_and_successful_paging_without_IRQ_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Station",
+        "pc": 31188,
+        "operation": "LD (#E146),A",
+        "virtual_target": 57670,
+        "bank2_target": 41286,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record01.ModelOffset",
+        "expected_upper_bank": 4,
+        "bank_selection_prefix": [
+          {
+            "pc": 31180,
+            "operation": "LD A,#14"
+          },
+          {
+            "pc": 31182,
+            "operation": "CALL #6396"
+          },
+          {
+            "pc": 31185,
+            "operation": "LD A,(#67D7)"
+          }
+        ],
+        "prefix_entry_and_successful_paging_without_IRQ_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Station",
+        "pc": 31275,
+        "operation": "LD (#E146),A",
+        "virtual_target": 57670,
+        "bank2_target": 41286,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record01.ModelOffset",
+        "expected_upper_bank": 4,
+        "bank_selection_prefix": [
+          {
+            "pc": 31269,
+            "operation": "LD A,#14"
+          },
+          {
+            "pc": 31271,
+            "operation": "CALL #6396"
+          },
+          {
+            "pc": 31274,
+            "operation": "XOR A"
+          }
+        ],
+        "prefix_entry_and_successful_paging_without_IRQ_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Station",
+        "pc": 31339,
+        "operation": "LD (#E146),A",
+        "virtual_target": 57670,
+        "bank2_target": 41286,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record01.ModelOffset",
+        "expected_upper_bank": 4,
+        "bank_selection_prefix": [
+          {
+            "pc": 31333,
+            "operation": "LD A,#14"
+          },
+          {
+            "pc": 31335,
+            "operation": "CALL #6396"
+          },
+          {
+            "pc": 31338,
+            "operation": "XOR A"
+          }
+        ],
+        "prefix_entry_and_successful_paging_without_IRQ_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Station",
+        "pc": 32330,
+        "operation": "LD (#E146),A",
+        "virtual_target": 57670,
+        "bank2_target": 41286,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record01.ModelOffset",
+        "expected_upper_bank": 4,
+        "bank_selection_prefix": [
+          {
+            "pc": 32324,
+            "operation": "LD A,#14"
+          },
+          {
+            "pc": 32326,
+            "operation": "CALL #6396"
+          },
+          {
+            "pc": 32329,
+            "operation": "XOR A"
+          }
+        ],
+        "prefix_entry_and_successful_paging_without_IRQ_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Action",
+        "pc": 57806,
+        "operation": "LD (#E2C5),HL",
+        "virtual_target": 58054,
+        "bank2_target": 41670,
+        "byte_in_store": 1,
+        "target_name": "ActionObjectRecords.Record07.ModelOffset",
+        "expected_upper_bank": 0,
+        "original_code_fetch_bank_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "Action",
+        "pc": 58716,
+        "operation": "LD (#E605),SP",
+        "virtual_target": 58886,
+        "bank2_target": 42502,
+        "byte_in_store": 1,
+        "target_name": "ActionObjectRecords.Record14.ModelOffset",
+        "expected_upper_bank": 0,
+        "original_code_fetch_bank_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      },
+      {
+        "region": "D3D",
+        "pc": 57429,
+        "operation": "LD (#E646),A",
+        "virtual_target": 58950,
+        "bank2_target": 42566,
+        "byte_in_store": 0,
+        "target_name": "ActionObjectRecords.Record15.ModelOffset",
+        "expected_upper_bank": 4,
+        "original_code_fetch_bank_required": true,
+        "writes_bank2_ModelOffset_in_qualified_context": false
+      }
+    ],
+    "station_selector": [
+      [
+        25494,
+        "PUSH BC"
+      ],
+      [
+        25495,
+        "LD C,A"
+      ],
+      [
+        25496,
+        "LD A,(#6306)"
+      ],
+      [
+        25499,
+        "AND #F8"
+      ],
+      [
+        25501,
+        "OR C"
+      ],
+      [
+        25502,
+        "POP BC"
+      ],
+      [
+        25503,
+        "PUSH BC"
+      ],
+      [
+        25504,
+        "LD (#6306),A"
+      ],
+      [
+        25507,
+        "LD BC,#7FFD"
+      ],
+      [
+        25510,
+        "OUT (C),A"
+      ],
+      [
+        25512,
+        "POP BC"
+      ],
+      [
+        25513,
+        "RET"
+      ]
+    ],
+    "shadow_values_checked": 256,
+    "required_physical_upper_bank_for_alias": 2,
+    "paging_lock_IRQ_or_entry_into_prefix_middle_excluded": false,
+    "arbitrary_runtime_bank_contexts_exhausted": false
+  },
   "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "script_sha256": "fe94b04be4579c5d9e51cfe1d6f21a902b3d438c689ca39fbd64741066ec6444",
+  "script_sha256": "8c7f4505e6ceb8f3ff89640794492f5970a4bd5f5b3453bcfcf51e227c84ff2f",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
   "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
   "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",

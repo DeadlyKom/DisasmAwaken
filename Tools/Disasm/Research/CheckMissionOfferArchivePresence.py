@@ -3,10 +3,12 @@
 Документация: ../../../Docs/MissionOffer.md
 """
 from hashlib import sha256
+from pathlib import Path
 import json
 from zipfile import ZipFile
 
 from CheckStationFlightCycle import ROOT, payload
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
 
 
 def find_all(data, needle):
@@ -14,6 +16,64 @@ def find_all(data, needle):
     while (offset := data.find(needle, start)) >= 0:
         yield offset
         start = offset + 1
+
+
+def inspect_jlist_candidate():
+    """Старое описание JLIST, сходство размеров не доказывает общность полей."""
+    assert sha256(ARCHIVE.read_bytes()).hexdigest() == ARCHIVE_SHA256
+    sources, _, _ = load_sources(ARCHIVE)
+    data = next(row for row in sources if row['member'] == 'awk6.trd'
+                and row['name'] == 'DATA_M  a')
+    lines = data['content'].split(b'\r')
+    expected = ('JLIST', 'СПИСОК МИССИЙ', 'ДАННЫЕ КУДА ДОСТАВИТЬ(2W)',
+        'ДАННЫЕ ВРЕМЕНИ (2W) К СКОЛЬКИ ДОСТАВИТЬ',
+        'ДАННЫЕ ВРЕМ. (2W) ВО СКОЛЬКО СГЕНЕРИЛИ', 'ДЕНЬГИ (W)',
+        'ВЕС (B)', 'НОМЕР ПЛАНЕТЫ (B)')
+    assert tuple(line.decode('cp866') for line in lines[676:684]) == expected
+    assert lines[685] == b' \x05i160'
+    generator = ROOT/'Source/Station/GenerateMissionOffer.asm'
+    source = generator.read_text(encoding='utf-8')
+    assert 'LD (@MissionOffer.Entry.MessageIndex), A' in source
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    functions = json.loads((ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes())
+    instructions = next(region['instructions'] for region in flow if region['name'] == 'Station')
+    station = payload(4)
+    writes = []
+    # Проверка обоих текущих писателей отделяет описание старого последнего
+    # байта от фактической установки селектора 0/1 в оригинальном STATIONF.
+    for index, instruction in enumerate(instructions):
+        if instruction['operation'] != 'LD (#98BF),A':
+            continue
+        previous = instructions[index-1]
+        assert previous['address'] + len(bytes.fromhex(previous['hex'])) == instruction['address']
+        for row in (previous, instruction):
+            raw = bytes.fromhex(row['hex'])
+            assert row['slot'] == 4 and station[row['offset']:row['offset']+len(raw)] == raw
+        owner = next(row for row in functions if row['slot'] == instruction['slot']
+            and row['offset'] <= instruction['offset'] < row['end_offset'])
+        writes.append(dict(PC=instruction['address'], source=owner['path'],
+            previous=previous, write=instruction))
+    assert [(row['PC'], row['previous']['operation']) for row in writes] == [
+        (0x7CC8, 'LD A,#01'), (0xAC29, 'XOR A')]
+    rows = []
+    offset = 0
+    for description, width in zip(expected[2:], (4, 4, 4, 2, 1, 1)):
+        rows.append(dict(offset=offset, bytes=width, author_description=description))
+        offset += width
+    assert offset == 16
+    return dict(archive_sha256=ARCHIVE_SHA256, member=data['member'], source=data['name'],
+        source_sha256=sha256(data['content']).hexdigest(),
+        source_lines=[dict(line=677+index, raw_hex=raw.hex(), text=raw.decode('cp866'))
+            for index, raw in enumerate(lines[676:684])],
+        allocation_line=dict(line=686, raw_hex=lines[685].hex()),
+        archived_record_layout=rows, archived_table_bytes=160,
+        archived_last_byte_description=expected[-1],
+        current_last_byte_field='FMissionOfferState.MessageIndex',
+        current_last_byte_original_writers=writes,
+        current_generator_source_sha256=sha256(generator.read_bytes()).hexdigest(),
+        equal_record_size_does_not_prove_equal_semantics=True,
+        archived_time_names_transferred_to_current_unknown_words=False,
+        current_unknown_words_purpose_established=False)
 
 
 def main():
@@ -71,6 +131,8 @@ def main():
         ('STATIONFC', 0x38B0), ('SAVE1   s', 0x75), ('SAVE2   s', 0x75),
         ('SAVE3   s', 0x75), ('SAVE4   s', 0x75), ('SAVE0   s', 0x75)]
     report = dict(passed=True, original_record_hex=needle.hex(), record_bytes=16,
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        archived_JLIST_layout_candidate=inspect_jlist_candidate(),
         archives=archives, logical_files_checked=counts, matches=matches,
         compiled_or_plain_logical_files_only=True,
         compressed_or_runtime_generated_copies_excluded=False,

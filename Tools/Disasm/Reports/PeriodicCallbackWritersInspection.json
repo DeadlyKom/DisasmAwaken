@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "producer_sha256": "4122c6d3132429a071b48ffc32ba0caee06dfe151da0a42e15456a106e107fcd",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "original_instruction_positions_checked": 2529,
+  "all_direct_absolute_LD_store_positions_checked": 2514,
+  "target_bytes": [
+    39561,
+    39562
+  ],
+  "original_value": 39512,
+  "writers": [
+    {
+      "PC": 26499,
+      "path": "Source/Station/DropShipDetailPanels.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 26697,
+      "path": "Source/Station/HandleModelPreviewClick.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 26769,
+      "path": "Source/Station/DrawShipPreview.asm",
+      "values_under_checked_prefix": [
+        39512,
+        26858
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 27754,
+      "path": "Source/Station/HandleMapPanelEvent.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 30795,
+      "path": "Source/Station/HandleSystemMapAction.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 30886,
+      "path": "Source/Station/DrawVariantPanel.asm",
+      "values_under_checked_prefix": [
+        39512,
+        30934
+      ],
+      "writer_bank": 5,
+      "target_bank": 2
+    },
+    {
+      "PC": 42867,
+      "path": "Source/Station/HideAllItems.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 2,
+      "target_bank": 2
+    },
+    {
+      "PC": 42884,
+      "path": "Source/Station/CloseAllItems.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 2,
+      "target_bank": 2
+    },
+    {
+      "PC": 43625,
+      "path": "Source/Station/HandleMissionGroupAction.asm",
+      "values_under_checked_prefix": [
+        39512
+      ],
+      "writer_bank": 2,
+      "target_bank": 2
+    }
+  ],
+  "bank2_upper_alias_bytes": [
+    55945,
+    55946
+  ],
+  "upper_alias_direct_store_matches": [],
+  "all_registered_phases_scanned_for_upper_alias": true,
+  "writer_count": 9,
+  "fixed_empty_writer_count": 7,
+  "conditional_writer_count": 2,
+  "all_direct_writers_registered": true,
+  "other_phase_numeric_store_matches": [],
+  "values_under_original_prefixes": [
+    39512,
+    26858,
+    30934
+  ],
+  "only_direct_install_of_UpdateVariantPanel": 30886,
+  "no_byte_or_cross_boundary_direct_store_omitted": true,
+  "assumptions": [
+    "Рассматривается активный код программной фазы Station",
+    "Писатель достигнут через проверенный предшествующий LD HL либо условный префикс",
+    "Opcode и непосредственные адреса целей сохранны",
+    "IRQ/NMI и посторонние записи не вмешиваются между подготовкой HL и записью"
+  ],
+  "arbitrary_indirect_entries_into_store_positions_exhausted": false,
+  "indirect_block_stack_and_generated_writers_exhausted": false,
+  "global_PeriodicCall_value_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

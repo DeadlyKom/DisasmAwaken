@@ -53,7 +53,7 @@ Entry:          LD C, (IX + @FActionRecord.LinkedIndex)
                 CALL @Action.RecordIXToIndex.Entry
                 LD B, A
                 ; Проверка бита 3 ReuseByte перед выбором начального EffectReserve.
-                BIT 3, (IX + @FActionRecord.ReuseByte)
+                BIT @ActionMissileCreateConst.ParamSelectBit, (IX + @FActionRecord.ReuseByte)
                 LD A, @ActionMissileCreateConst.FallbackParam
                 JR Z, @Action.CreateMissileFromCurrentLink.CreateLinked         ; переход, если бит 3 ReuseByte сброшен, создать запись с параметром 0A
 

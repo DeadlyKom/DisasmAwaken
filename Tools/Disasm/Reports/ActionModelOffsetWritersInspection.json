@@ -3,7 +3,100 @@
   "method": "original_indexed_store_inventory_and_producer_value_domains",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_script_sha256": "f1c079157986c803f0e21fcf9560e72fe5c0caa9cb0aeb1f8dc68aada6c63d21",
+  "modified_code_registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "registered_producer_mutations": {
+    "checked_spans": [
+      {
+        "start": 24838,
+        "end_exclusive": 24842,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 25050,
+        "end_exclusive": 25054,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 25714,
+        "end_exclusive": 25718,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 26904,
+        "end_exclusive": 26907,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 30956,
+        "end_exclusive": 30959,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 31199,
+        "end_exclusive": 31202,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 31734,
+        "end_exclusive": 31737,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 59601,
+        "end_exclusive": 59604,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 62539,
+        "end_exclusive": 62542,
+        "purpose": "indexed_store",
+        "registered_writes": []
+      },
+      {
+        "start": 31159,
+        "end_exclusive": 31199,
+        "purpose": "alternate_model_preparation",
+        "registered_writes": [
+          {
+            "writer": 31168,
+            "target": 31198,
+            "size": 1,
+            "target_bank": 5
+          }
+        ]
+      },
+      {
+        "start": 31712,
+        "end_exclusive": 31734,
+        "purpose": "scheduled_model_preparation",
+        "registered_writes": []
+      },
+      {
+        "start": 59592,
+        "end_exclusive": 59601,
+        "purpose": "linked_model_preparation",
+        "registered_writes": []
+      },
+      {
+        "start": 62532,
+        "end_exclusive": 62539,
+        "purpose": "periodic_model_preparation",
+        "registered_writes": []
+      }
+    ],
+    "indexed_store_instructions_have_registered_mutations": false,
+    "only_preparation_mutation_is_known_even_bias": true,
+    "registry_is_not_complete_proof_against_indirect_or_block_writes": true
+  },
+  "source_script_sha256": "f6c710db58b03db5bc21c6c8473f247930b12779a2eb27b7746d4ed0831dc0dd",
   "original_Action_instructions_checked": 12040,
   "indexed_offset_6_write_sites": [
     24838,
@@ -4049,7 +4142,7 @@
   "wide_vector_execution_scope": "688A_to_before_6950_or_zero_count_return",
   "wide_vector_full_memory_compared": true,
   "direct_count_writer_report": "Tools/Disasm/Reports/WideCountDirectWriterInspection.json",
-  "direct_count_writer_report_sha256": "9d4bcd329ddb300c613971d13aa7019c85304270d7be677706d4caed724927e8",
+  "direct_count_writer_report_sha256": "43584a23bc662232b3531ed7cc5811c48a16a5863abc2cda3a82dd0b565b4e88",
   "direct_count_writer_domain": [
     0,
     1,

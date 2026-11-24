@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "98ff4d0859860a4aec1b4a6dff3aa776e65b70d30e9d70d0f2d8c8e60118e422",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "CPU_cases": 512,
+  "witnesses": [
+    {
+      "half": 0,
+      "input": 0,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 0
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 0
+        }
+      ],
+      "phase_operands": [
+        0,
+        128,
+        20
+      ]
+    },
+    {
+      "half": 0,
+      "input": 127,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 127
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 0
+        }
+      ],
+      "phase_operands": [
+        127,
+        128,
+        20
+      ]
+    },
+    {
+      "half": 0,
+      "input": 128,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 128
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 0
+        }
+      ],
+      "phase_operands": [
+        128,
+        128,
+        20
+      ]
+    },
+    {
+      "half": 0,
+      "input": 255,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 255
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 0
+        }
+      ],
+      "phase_operands": [
+        255,
+        128,
+        20
+      ]
+    },
+    {
+      "half": 1,
+      "input": 0,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 0
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 0
+        }
+      ],
+      "phase_operands": [
+        0,
+        128,
+        20
+      ]
+    },
+    {
+      "half": 1,
+      "input": 127,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 0
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 127
+        }
+      ],
+      "phase_operands": [
+        0,
+        255,
+        20
+      ]
+    },
+    {
+      "half": 1,
+      "input": 128,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 0
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 128
+        }
+      ],
+      "phase_operands": [
+        0,
+        0,
+        20
+      ]
+    },
+    {
+      "half": 1,
+      "input": 255,
+      "reads": [
+        {
+          "PC": 63184,
+          "address": 42893,
+          "value": 0
+        },
+        {
+          "PC": 63190,
+          "address": 42894,
+          "value": 255
+        }
+      ],
+      "phase_operands": [
+        0,
+        127,
+        20
+      ]
+    }
+  ],
+  "direct_IX_PLAYER_prepared": true,
+  "exact_full_64K_and_all_writes_checked": true,
+  "original_word_not_overwritten": true,
+  "entry": 63181,
+  "stop_before_calculator": 27910,
+  "normal_game_caller_with_IX_PLAYER_proved": false,
+  "original_independent_PLAYER_word_purpose_proved": false,
+  "full_calculator_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "direct_registered_tail_entries": [
+    [
+      63162,
+      "JP #F6CD"
+    ],
+    [
+      63168,
+      "JR Z,#F6CD"
+    ]
+  ],
+  "table_state_targets": {
+    "04": 63147,
+    "12": 63165
+  },
+  "loop_origin_profiles": [
+    {
+      "marker_damaged": false,
+      "final_IX": 42816,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "PLAYER_StateCode_prepared": 4
+    },
+    {
+      "marker_damaged": true,
+      "final_IX": 42880,
+      "final_PC": 63181,
+      "final_SP": 49146,
+      "PLAYER_StateCode_prepared": 4
+    }
+  ]
+}

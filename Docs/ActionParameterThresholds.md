@@ -26,7 +26,7 @@
 общий SelectLink. Исходное 70 является только начальным байтом CP.
 Другие обработчики со своим неизменяемым CP 70 этим не затрагиваются.
 
-[FindFilteredRecordOr26](../Source/Action/FindFilteredRecordOr26.asm)
+[FindFilteredRecordOrPlayer](../Source/Action/FindFilteredRecordOrPlayer.asm)
 обновляет Stream10. Если новый L не меньше текущего RandomLowLimit,
 возвращает специальный код 1A, иначе начинает поиск разрешённых классов.
 При пороге ноль код 1A выбирается для любого L. При пороге FF поиск

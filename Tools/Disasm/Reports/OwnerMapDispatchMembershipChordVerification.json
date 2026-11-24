@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "producer_sha256": "01451e38a38706a980bc5c4ae55497ae1237b953dc679e501e6a910173002289",
+  "scenario_producer_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "underlying_result_sha256": "2123be94e0df4a64e07e2b42e0a13e489c60ad5e515c83ec31418b4f768c722e",
+  "input_profile": "first_press_chord",
+  "dispatch_entries": [
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "EventEnabled": 1
+    },
+    {
+      "list_keys": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "EventEnabled": 1
+    }
+  ],
+  "selected_paths": [
+    {
+      "key": 3,
+      "owner": 7,
+      "cell": [
+        4,
+        20
+      ],
+      "list_before_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "present_before_cleanup": true,
+      "EventEnabled_before_cleanup": 1,
+      "handler_transfer": true,
+      "list_after_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0,
+        45
+      ],
+      "present_after_cleanup": true,
+      "EventEnabled_after_cleanup": 1,
+      "target": 31421
+    },
+    {
+      "key": 45,
+      "owner": 10,
+      "cell": [
+        16,
+        9
+      ],
+      "list_before_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "present_before_cleanup": true,
+      "EventEnabled_before_cleanup": 1,
+      "handler_transfer": true,
+      "list_after_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "present_after_cleanup": true,
+      "EventEnabled_after_cleanup": 1,
+      "target": 31051
+    },
+    {
+      "key": 45,
+      "owner": 10,
+      "cell": [
+        16,
+        9
+      ],
+      "list_before_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "present_before_cleanup": true,
+      "EventEnabled_before_cleanup": 1,
+      "handler_transfer": true,
+      "list_after_cleanup": [
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        2,
+        0,
+        45,
+        3
+      ],
+      "present_after_cleanup": true,
+      "EventEnabled_after_cleanup": 1,
+      "target": 31051
+    }
+  ],
+  "selected_paths_count": 3,
+  "handler_transfers": 3,
+  "selected_absent_before_cleanup": 0,
+  "selected_absent_after_cleanup": 0,
+  "observed_handler_keys": [
+    3,
+    45
+  ],
+  "observer_changed_RAM_registers_or_input": false,
+  "original_ISR_entries": 56,
+  "trdos_calls_substituted": false,
+  "all_UI_paths_or_IRQ_schedules_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

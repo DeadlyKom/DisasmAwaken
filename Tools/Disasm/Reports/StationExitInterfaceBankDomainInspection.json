@@ -1,0 +1,983 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "20b6a0d432d8a9a791793538cd516136b5fafbf1de620acbe016438f098d165c",
+  "bank_function_source_sha256": "4b0f348372f79d5942c40f8691159fb61fef4d9b4e7b8db07c0062a3c2a07480",
+  "port_output_function_source_sha256": "ee88ed6c485bf9cf0977230d6343bb30203d1c614a0eb97608f31ecb0c5070a2",
+  "paging_decoder_source_sha256": "11dc30083625214e6d40e6586f5a5ddbdac97339f128def7bb24a13709966d46",
+  "original_instruction_positions_checked": 98,
+  "loader_prefix_instructions": 21,
+  "predecessor_report": "Tools/Disasm/Reports/LanguageInterfaceBankDomainInspection.json",
+  "fixed_selector_instructions": 12,
+  "music_initialize_instructions": 65,
+  "music_absolute_writes": [
+    {
+      "PC": 56075,
+      "address": 56141,
+      "width": 2
+    },
+    {
+      "PC": 56079,
+      "address": 57262,
+      "width": 2
+    },
+    {
+      "PC": 56090,
+      "address": 57186,
+      "width": 1
+    },
+    {
+      "PC": 56095,
+      "address": 57240,
+      "width": 2
+    },
+    {
+      "PC": 56101,
+      "address": 57247,
+      "width": 2
+    },
+    {
+      "PC": 56106,
+      "address": 57255,
+      "width": 2
+    },
+    {
+      "PC": 56124,
+      "address": 56862,
+      "width": 2
+    },
+    {
+      "PC": 56127,
+      "address": 56334,
+      "width": 2
+    },
+    {
+      "PC": 56131,
+      "address": 57399,
+      "width": 1
+    },
+    {
+      "PC": 56134,
+      "address": 57654,
+      "width": 1
+    },
+    {
+      "PC": 56137,
+      "address": 57909,
+      "width": 1
+    },
+    {
+      "PC": 56146,
+      "address": 57464,
+      "width": 2
+    },
+    {
+      "PC": 56149,
+      "address": 57720,
+      "width": 2
+    },
+    {
+      "PC": 56152,
+      "address": 57974,
+      "width": 2
+    },
+    {
+      "PC": 56155,
+      "address": 56914,
+      "width": 2
+    },
+    {
+      "PC": 56158,
+      "address": 57056,
+      "width": 2
+    },
+    {
+      "PC": 56161,
+      "address": 57845,
+      "width": 2
+    },
+    {
+      "PC": 56164,
+      "address": 57225,
+      "width": 2
+    },
+    {
+      "PC": 56169,
+      "address": 56925,
+      "width": 1
+    },
+    {
+      "PC": 56172,
+      "address": 57067,
+      "width": 1
+    },
+    {
+      "PC": 56175,
+      "address": 57899,
+      "width": 1
+    },
+    {
+      "PC": 56179,
+      "address": 57327,
+      "width": 1
+    },
+    {
+      "PC": 56182,
+      "address": 57838,
+      "width": 1
+    },
+    {
+      "PC": 56185,
+      "address": 57582,
+      "width": 1
+    }
+  ],
+  "music_indirect_write_range_end_exclusive": [
+    56224,
+    56320
+  ],
+  "music_AY_ports": [
+    65533,
+    49149
+  ],
+  "music_paging_OUT_instructions": 0,
+  "music_selected_bank": 3,
+  "music_page_shadow_written": false,
+  "music_control_targets": [
+    56074,
+    56112,
+    56191
+  ],
+  "music_temporary_SP_in_module_allowed": true,
+  "music_SP_restore_operand": [
+    56141,
+    56142
+  ],
+  "shadow_profiles": [
+    {
+      "initial_shadow": 0,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 1,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 2,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 3,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 4,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 5,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 6,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 7,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 8,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 9,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 10,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 11,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 12,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 13,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 14,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 15,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 16,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 17,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 18,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 19,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 20,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 21,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 22,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 23,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 24,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 25,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 26,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 27,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 28,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 29,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 30,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 31,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 64,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 65,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 66,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 67,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 68,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 69,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 70,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 71,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 72,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 73,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 74,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 75,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 76,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 77,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 78,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 79,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 80,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 81,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 82,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 83,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 84,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 85,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 86,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 87,
+      "music_page": 83,
+      "shadow_before_DOS": 80,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 88,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 89,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 90,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 91,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 92,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 93,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 94,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 95,
+      "music_page": 91,
+      "shadow_before_DOS": 88,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 128,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 129,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 130,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 131,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 132,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 133,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 134,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 135,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 136,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 137,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 138,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 139,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 140,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 141,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 142,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 143,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 144,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 145,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 146,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 147,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 148,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 149,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 150,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 151,
+      "music_page": 147,
+      "shadow_before_DOS": 144,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 152,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 153,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 154,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 155,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 156,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 157,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 158,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 159,
+      "music_page": 155,
+      "shadow_before_DOS": 152,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 192,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 193,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 194,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 195,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 196,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 197,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 198,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 199,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 200,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 201,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 202,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 203,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 204,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 205,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 206,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 207,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 208,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 209,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 210,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 211,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 212,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 213,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 214,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 215,
+      "music_page": 211,
+      "shadow_before_DOS": 208,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 216,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 217,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 218,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 219,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 220,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 221,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 222,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 223,
+      "music_page": 219,
+      "shadow_before_DOS": 216,
+      "hardware_page_before_DOS": 24
+    }
+  ],
+  "shadow_examples": [
+    {
+      "initial_shadow": 22,
+      "music_page": 19,
+      "shadow_before_DOS": 16,
+      "hardware_page_before_DOS": 24
+    },
+    {
+      "initial_shadow": 30,
+      "music_page": 27,
+      "shadow_before_DOS": 24,
+      "hardware_page_before_DOS": 24
+    }
+  ],
+  "shadow_formula_before_DOS": "(entry CurrentPage AND F8) OR 10",
+  "hardware_page_before_DOS": 24,
+  "own_write_addresses_after_bank0": [
+    20480,
+    23773,
+    23774,
+    23775,
+    23776,
+    23777,
+    23778,
+    23779,
+    23780,
+    23781,
+    23801
+  ],
+  "ACTION_key_bytes": "414354494f4e202043",
+  "fixed_selector_shadow_address": 25350,
+  "interface_bank0_data_access_before_DOS": false,
+  "pending_handoff": {
+    "PC": 15635,
+    "function": 14,
+    "A": 0,
+    "BC": 14,
+    "HL": 16977,
+    "DE": 23782,
+    "IY": 23610,
+    "return_address": 16950,
+    "selected_page": 24,
+    "DOS_instruction_executed": false,
+    "requires_separate_ROM_disk_analysis": true
+  },
+  "assumptions": [
+    "original loader, fixed selector and music opcodes/control flow, MUZ1 with module E700 loaded in bank 3",
+    "hardware paging unlocked and bit 5 of entry shadow clear, stale shadow after W explicitly allowed",
+    "caller and selector frames in fixed RAM outside code, context, shadow and all listed data writes",
+    "valid music module reads and saved SP restore, music cannot modify its AY-port setup instructions",
+    "no IRQ NMI or external code/data/paging changes during this prefix"
+  ],
+  "AfterLoad_post_DOS_bootstrap_or_global_Flags_invariant_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

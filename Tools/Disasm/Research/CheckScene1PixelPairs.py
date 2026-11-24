@@ -1,5 +1,6 @@
 """Проверка каждого бита графического ресурса scene1po, без предположения о его игровом загрузчике."""
-import hashlib,json,os,tempfile
+import hashlib,json,os,tempfile,sys
+from pathlib import Path
 from PIL import Image,ImageDraw
 from CheckIntro import ROOT
 import Scene1PixelPairs as facts
@@ -50,4 +51,74 @@ def main():
     os.replace(temporary,target);print(json.dumps(result,indent=2))
 
 
-if __name__=='__main__':main()
+def inspect_engine_layout():
+    """Связь полезной ширины ENGINE, шага файла и исследовательских плоскостей."""
+    import struct
+    from CheckArchiveEngineSource import DISK_OFFSET, PHYSICAL_SIZE, ORIGIN, compare_source
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+    entry=next(row for row in manifest['entries'] if row['slot']==facts.SLOT)
+    data=disk[entry['offset']:entry['offset']+entry['length']]
+    assert data==(ROOT/facts.PATH).read_bytes()
+    engine=disk[DISK_OFFSET:DISK_OFFSET+PHYSICAL_SIZE]
+    assert compare_source(engine)==(1325,653)
+    fields=struct.unpack_from('<5H2BHBH',engine,0x4A4B-ORIGIN)
+    pitch,width,max_x,height,max_y=fields[:5]
+    assert (pitch,width,max_x,height,max_y)==(92,90,58,203,11)
+    assert len(data)==pitch*height and max_x+32==width and max_y+192==height
+    assert pitch==2*facts.ROW_BYTES and facts.WIDTH==368 and height==facts.HEIGHT
+    prior_bytes=(ROOT/'Tools/Disasm/Reports/Scene1ArchiveConsumerVerification.json').read_bytes()
+    prior=json.loads(prior_bytes)
+    assert prior['passed'] and prior['original_sha256']==manifest['sha256']
+    backgrounds=[profile['full_background'] for profile in prior['profiles'] if profile['full_background']]
+    assert len(backgrounds)==1
+    consumer=backgrounds[0]
+    assert consumer['profiles']==708 and consumer['written_bitmap_bytes_per_profile']==5844
+    # Объединение адресов всех окон учитывает десять строк с узким центральным проходом.
+    selected=set()
+    for view_y in range(max_y+1):
+        for view_x in range(max_x+1):
+            for screen_y in range(192):
+                source_y=view_y+191-screen_y
+                columns=range(15,17) if 15<=screen_y<=24 else range(32)
+                selected.update(pitch*source_y+view_x+column for column in columns)
+    assert selected=={pitch*y+column for y in range(height) for column in range(width)}
+    assert len(selected)==consumer['distinct_source_bytes']==18270
+    assert consumer['source_row_visible_bytes']==width and consumer['source_row_trailing_bytes_not_read']==pitch-width
+    planes=facts.unpack(data)
+    # Проверка всех используемых битов через независимое разложение на две плоскости.
+    for offset in selected:
+        y,column=divmod(offset,pitch)
+        plane=column&1
+        for bit in range(8):
+            plane_x=8*(column//2)+bit
+            assert planes[plane][y*facts.WIDTH+plane_x]==int(bool(data[offset]&(128>>bit)))
+    report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+        source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        plane_decoder_sha256=hashlib.sha256(Path(facts.__file__).read_bytes()).hexdigest(),
+        reused_consumer_report='Tools/Disasm/Reports/Scene1ArchiveConsumerVerification.json',
+        reused_consumer_report_sha256=hashlib.sha256(prior_bytes).hexdigest(),
+        original_ENGINE_source_comparison=[1325,653],scene_record_address=0x4A4B,
+        pitch_bytes=pitch,useful_width_bytes=width,source_rows=height,
+        linear_useful_width_bits=8*width,linear_pitch_bits=8*pitch,
+        study_plane_width=facts.WIDTH,study_plane_consumed_width=4*width,
+        camera_windows=(max_x+1)*(max_y+1),distinct_source_bytes=len(selected),
+        selected_pixel_bits_checked=8*len(selected),row_trailing_bytes=pitch-width,
+        trailing_bytes_not_read_by_ShowViewport=(pitch-width)*height,
+        screen_bit_formula='offset=92*(ViewY+191-y)+ViewX+(x//8), mask=0x80>>(x&7)',
+        plane_formula='p=(ViewX+(x//8))&1, plane_x=8*((ViewX+(x//8))//2)+(x&7)',
+        middle_screen_rows=[15,24],middle_screen_byte_columns=[15,16],
+        trailing_bytes_globally_unused_proved=False,SourceRows_all_consumers_proved=False,
+        CPU_consumer_reexecuted=False,runtime_palette_or_temporal_combination_proved=False,
+        assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/Scene1EngineBitLayoutInspection.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,pitch=pitch,width=width,height=height,
+        camera_windows=708,pixel_bits=8*len(selected))))
+    return report
+
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--engine-layout']:inspect_engine_layout()
+    else:main()

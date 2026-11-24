@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "source_script_sha256": "99535ac0b8d2f1edd60baf850e33deeb6eaa979e5aa9396bfcade81b2549a89d",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "cases": [
+    {
+      "ROM": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/48.rom",
+      "ROM_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "ROM_pointer": 53839,
+      "source_slot": 7,
+      "source_file_offset": 4687,
+      "source_word": 3370,
+      "selection_bytes": "05042a0d00",
+      "original_data_reads": [
+        {
+          "pc": 50155,
+          "address": 256,
+          "value": 79
+        },
+        {
+          "pc": 50157,
+          "address": 257,
+          "value": 210
+        },
+        {
+          "pc": 50159,
+          "address": 53839,
+          "value": 42
+        },
+        {
+          "pc": 50161,
+          "address": 53840,
+          "value": 13
+        }
+      ],
+      "CPU_steps": 3169
+    },
+    {
+      "ROM": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-0.rom",
+      "ROM_sha256": "3ba308f23b9471d13d9ba30c23030059a9ce5d4b317b85b86274b132651d1425",
+      "ROM_pointer": 44995,
+      "source_slot": 4,
+      "source_file_offset": 20419,
+      "source_word": 7962,
+      "selection_bytes": "05041a1f00",
+      "original_data_reads": [
+        {
+          "pc": 50155,
+          "address": 256,
+          "value": 195
+        },
+        {
+          "pc": 50157,
+          "address": 257,
+          "value": 175
+        },
+        {
+          "pc": 50159,
+          "address": 44995,
+          "value": 26
+        },
+        {
+          "pc": 50161,
+          "address": 44996,
+          "value": 31
+        }
+      ],
+      "CPU_steps": 3169
+    },
+    {
+      "ROM": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
+      "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "ROM_pointer": 53839,
+      "source_slot": 7,
+      "source_file_offset": 4687,
+      "source_word": 3370,
+      "selection_bytes": "05042a0d00",
+      "original_data_reads": [
+        {
+          "pc": 50155,
+          "address": 256,
+          "value": 79
+        },
+        {
+          "pc": 50157,
+          "address": 257,
+          "value": 210
+        },
+        {
+          "pc": 50159,
+          "address": 53839,
+          "value": 42
+        },
+        {
+          "pc": 50161,
+          "address": 53840,
+          "value": 13
+        }
+      ],
+      "CPU_steps": 3169
+    }
+  ],
+  "CPU_runs": 3,
+  "selection_history_domain": {
+    "method": "conditional_inductive_pointer_domain_from_original_filter_contract",
+    "original_instructions_checked": 238,
+    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "registered_SelectedPoint_writer": {
+      "region": "Map",
+      "writer": 50141,
+      "target": 50152,
+      "size": 2,
+      "writer_slot": 7,
+      "writer_offset": 989,
+      "target_slot": 7,
+      "target_offset": 1000,
+      "target_instruction": 50151,
+      "target_operation": "LD HL,#0000",
+      "path": "Source/Map/SelectNearestVisiblePoint.asm",
+      "target_path": "Source/Map/SelectNearestVisiblePoint.asm",
+      "target_region": "Map",
+      "writer_bank": 1,
+      "target_bank": 1
+    },
+    "initial_SelectedPoint": 0,
+    "source_pointer_values": 512,
+    "zero_high_pointer_values": 128,
+    "closed_pointer_values": 640,
+    "accepted_counts_checked": 513,
+    "visible_count_is_accepted_modulo_128": true,
+    "source_word_read_intervals": [
+      [
+        0,
+        255
+      ],
+      [
+        61952,
+        62975
+      ]
+    ],
+    "first_empty_call_ROM_reads": [
+      256,
+      257,
+      44995,
+      44996,
+      53839,
+      53840
+    ],
+    "marker_tail_overlaps": [],
+    "assumptions": [
+      "original BuildVisibleMapPoints contract and source-sector SP progression",
+      "SelectedPoint is initially zero and changes only through the original selector",
+      "after first selection its F7 slot changes only through original filter writes",
+      "original selector arithmetic and SumSquares8 contract",
+      "for virgin empty selection only the three explicitly checked ROMs",
+      "no external writes, IRQ, NMI or corruption of active code and CPU stacks"
+    ],
+    "complete_native_game_or_other_memory_readers_proved": false,
+    "CPU_execution": false
+  },
+  "original_filter_and_stored_variant_reader_executed": true,
+  "calls_stubbed": false,
+  "initial_selected_pointer": 0,
+  "sector_tables_are_prepared_empty_result_fixture": true,
+  "station_bank_layout_is_prepared": true,
+  "ROM_is_explicit_fixture_not_native_configuration_detection": true,
+  "HALT_wakeup_is_explicit_without_ISR": true,
+  "all_game_reachability_or_marker_tail_unused_proved": false,
+  "IRQ_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

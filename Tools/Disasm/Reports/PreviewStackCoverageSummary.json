@@ -1,0 +1,658 @@
+{
+  "passed": true,
+  "source_script_sha256": "6aa8a03e619ad6cca114212536a7c89fb7c60ddcae1f951cea2ec28b68547018",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "evidence_functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "registry_scope_validation": {
+    "full_registry_hash_unchanged": false,
+    "checked_regions": [
+      "D3D",
+      "Station"
+    ],
+    "relevant_entries_identical_to_hashed_index_snapshot": true,
+    "preserved_scope": "Tools/Disasm/Research/Evidence/PreviewStackFunctionScope.json",
+    "preserved_scope_sha256": "97e2d5501142cafc5cb6b890537b7e4a6ba233e87bd4492fb85a363d1a401aac",
+    "git_index_not_required": true
+  },
+  "detached_Station_RET_delta_validation": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "initial_inventory_sha256": "98d238eec0ad85a4f94fc3d4a3702a753d98592751caadb8d4438513539d05e6",
+  "original_stack_write_sites": 340,
+  "initial_conditionally_covered": 33,
+  "proof_increments": [
+    {
+      "report": "Tools/Disasm/Reports/PreviewClassifierStackDomainsInspection.json",
+      "sha256": "c8c31d0a31741128e8e7df04995a094f1fe8a2df9661028c6b2c3cb424c98d4d",
+      "script": "Tools/Disasm/Research/InspectPreviewClassifierStackDomains.py",
+      "added": [
+        56831,
+        57158
+      ],
+      "validated_declared_helpers": {
+        "stack_walker_source_sha256": "InspectPreviewClipArithmeticStackDomains.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewClipArithmeticStackDomainsInspection.json",
+      "sha256": "f2c8387604ecb76a95865b9bd3bd965a992d1329b0df387ebe9849450764d2e0",
+      "script": "Tools/Disasm/Research/InspectPreviewClipArithmeticStackDomains.py",
+      "added": [
+        58876,
+        58907,
+        58938,
+        58969,
+        58980,
+        59004,
+        59055,
+        59079,
+        59130,
+        59154,
+        59223,
+        59247
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewClipCaseStackDomainsInspection.json",
+      "sha256": "f8b77df7a94f5fd7d991ca854d137c161e416af018da7ed5c13422baaa367dfb",
+      "script": "Tools/Disasm/Research/InspectPreviewClipCaseStackDomains.py",
+      "added": [
+        57836,
+        57839,
+        57842,
+        57848,
+        57862,
+        57865,
+        57868,
+        57874,
+        57888,
+        57891,
+        57894,
+        57900,
+        57914,
+        57917,
+        57920,
+        57926,
+        57940,
+        57946,
+        57952,
+        57955,
+        57958,
+        57964,
+        57970,
+        57973,
+        57976,
+        57982,
+        57988,
+        57994,
+        57997,
+        58000,
+        58006,
+        58012,
+        58019,
+        58022,
+        58025,
+        58031,
+        58037,
+        58043,
+        58049,
+        58052,
+        58055,
+        58061,
+        58067,
+        58070,
+        58073,
+        58079,
+        58085,
+        58092,
+        58095,
+        58098,
+        58104,
+        58110,
+        58113,
+        58116,
+        58122,
+        58128,
+        58134,
+        58140,
+        58143,
+        58146,
+        58152,
+        58158,
+        58161,
+        58164,
+        58170,
+        58176,
+        58183,
+        58189,
+        58192,
+        58195,
+        58201,
+        58204,
+        58210,
+        58213,
+        58216,
+        58222,
+        58228,
+        58231,
+        58237,
+        58240,
+        58243,
+        58256,
+        58259,
+        58265,
+        58272,
+        58275,
+        58278,
+        58291,
+        58297,
+        58314,
+        58320,
+        58323,
+        58326,
+        58332,
+        58335,
+        58341,
+        58344,
+        58347,
+        58360,
+        58366,
+        58369,
+        58372,
+        58385,
+        58388,
+        58394,
+        58397,
+        58400,
+        58406,
+        58409,
+        58426,
+        58433,
+        58436,
+        58439,
+        58452,
+        58458,
+        58464,
+        58467,
+        58470,
+        58483,
+        58489,
+        58495,
+        58501,
+        58504,
+        58507,
+        58513,
+        58519,
+        58522,
+        58525,
+        58531,
+        58537,
+        58543,
+        58546,
+        58549,
+        58555,
+        58561,
+        58564,
+        58570,
+        58573,
+        58576,
+        58582,
+        58585,
+        58591,
+        58598,
+        58601,
+        58604,
+        58617,
+        58620,
+        58637,
+        58640,
+        58643,
+        58649,
+        58652,
+        58658,
+        58661,
+        58664,
+        58677,
+        58683,
+        58689,
+        58695,
+        58698,
+        58701,
+        58714,
+        58720,
+        58727,
+        58730,
+        58733,
+        58746,
+        58749,
+        58755,
+        58758,
+        58761,
+        58774,
+        58780,
+        58786,
+        58793,
+        58796,
+        58799,
+        58805,
+        58808,
+        58814,
+        58817,
+        58820,
+        58833,
+        58850
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewClipDispatcherStackInspection.json",
+      "sha256": "d5d72cc30d774c467696e87eb524f7b78eaae80856d75835bede34f574c7666e",
+      "script": "Tools/Disasm/Research/InspectPreviewClipDispatcherStack.py",
+      "added": [
+        60164,
+        60165,
+        60166
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": false
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewFaceTraversalStackInspection.json",
+      "sha256": "64a6e1dba05b9857c80fd9237ad7bee5a93297e09e78f85aca9e42f3d86eff20",
+      "script": "Tools/Disasm/Research/InspectPreviewFaceTraversalStack.py",
+      "added": [
+        54299,
+        56306,
+        56316,
+        56369,
+        56375,
+        56378,
+        56486,
+        56487,
+        56575,
+        56621,
+        56623,
+        56664,
+        56712,
+        56801,
+        56802,
+        56819
+      ],
+      "validated_declared_helpers": {
+        "raster_patch_source_sha256": "CheckPreviewEdgeRaster.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewFrameStackInspection.json",
+      "sha256": "351dd8665e244f85503d66335b1df4b48446c4a8bf3a658a7d05f3eed3362892",
+      "script": "Tools/Disasm/Research/InspectPreviewFrameStack.py",
+      "added": [
+        57517,
+        57521
+      ],
+      "validated_declared_helpers": {
+        "composition_helper_sha256": "InspectPreviewFaceTraversalStack.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewMatrixStackDomainsInspection.json",
+      "sha256": "141a8dd895c9c53f097c369b4b401c5e845750fec6249f33514ad9e767e47539",
+      "script": "Tools/Disasm/Research/InspectPreviewMatrixStackDomains.py",
+      "added": [
+        54632,
+        54645,
+        54663,
+        54682,
+        54695,
+        54713,
+        54732,
+        54745,
+        54763,
+        54789,
+        54803,
+        54822,
+        54842,
+        54856,
+        54875,
+        54895,
+        54909,
+        54928,
+        54961,
+        54969,
+        54988,
+        55008,
+        55016,
+        55035,
+        55055,
+        55063,
+        55082,
+        61377,
+        61387,
+        61395,
+        61402,
+        61405,
+        61424,
+        61432,
+        61439,
+        61442,
+        61461,
+        61468,
+        61471,
+        61490,
+        61498,
+        61505,
+        61508
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewModelGroupStackInspection.json",
+      "sha256": "49224829333a0d0877b456624cfd0985f1bb83b2bb9d8b2c26beb62314a16fa1",
+      "script": "Tools/Disasm/Research/InspectPreviewModelGroupStack.py",
+      "added": [
+        55366,
+        55382,
+        55383,
+        55462,
+        55478,
+        55479
+      ],
+      "validated_declared_helpers": {
+        "composition_helper_sha256": "InspectPreviewFaceTraversalStack.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewPolygonClipStackInspection.json",
+      "sha256": "52b1e3397fb485d280fb1cc779033fdd7fce331fb24816ee40f4bc619b9d1c81",
+      "script": "Tools/Disasm/Research/InspectPreviewPolygonClipStack.py",
+      "added": [
+        57723,
+        57776,
+        57777,
+        57824
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewPriceStackInspection.json",
+      "sha256": "337aba6e1bf59b96652d767b7d46a492580aae0b53b632b4890ab215ddeea7e5",
+      "script": "Tools/Disasm/Research/InspectPreviewPriceStack.py",
+      "added": [
+        57541,
+        57542,
+        57557,
+        57580,
+        57596,
+        57609,
+        57620
+      ],
+      "validated_declared_helpers": {
+        "stack_helper_sha256": "InspectPreviewTextPrintStack.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewQueueRenderStackInspection.json",
+      "sha256": "0d2c13c2cbdfa8305ef880e7de7ef696f62bdb46019eec9c1975ec71d13af70e",
+      "script": "Tools/Disasm/Research/InspectPreviewQueueRenderStack.py",
+      "added": [
+        61177,
+        61235,
+        61238,
+        61241,
+        61244,
+        61260,
+        61266
+      ],
+      "validated_declared_helpers": {
+        "composition_helper_sha256": "InspectPreviewFaceTraversalStack.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewSetupStackDomainsInspection.json",
+      "sha256": "1de2e9f3a93de5aa5ae95deae9170f3d64880351c69f57aa82f1fad05dde6f00",
+      "script": "Tools/Disasm/Research/InspectPreviewSetupStackDomains.py",
+      "added": [
+        57660,
+        57661,
+        57665
+      ],
+      "validated_declared_helpers": {
+        "stack_walker_source_sha256": "InspectPreviewClipArithmeticStackDomains.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewTextCountStackInspection.json",
+      "sha256": "8f20c6fe87b7470e22fdd8da13c71b3df83b551ff84d0d6a202afc1aa599dfe6",
+      "script": "Tools/Disasm/Research/InspectPreviewTextCountStack.py",
+      "added": [
+        57653,
+        57656
+      ],
+      "validated_declared_helpers": {
+        "stack_helper_sha256": "InspectPreviewClipArithmeticStackDomains.py"
+      },
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewTextPrintStackInspection.json",
+      "sha256": "a4c45ee568941ed2fd418f345f2a3e5d6547df75de30170b077df0b36a802afe",
+      "script": "Tools/Disasm/Research/InspectPreviewTextPrintStack.py",
+      "added": [
+        57684,
+        57702,
+        57709
+      ],
+      "validated_declared_helpers": {},
+      "functions_registry_hash_declared": true
+    },
+    {
+      "report": "Tools/Disasm/Reports/PreviewVertexProductStackDomainsInspection.json",
+      "sha256": "82ed829df50d5ba8f9f28889e95f5c67e474e23d5d070ce50c01b21751fc4442",
+      "script": "Tools/Disasm/Research/InspectPreviewVertexProductStackDomains.py",
+      "added": [
+        55394,
+        55402,
+        55412,
+        55420,
+        55490,
+        55498,
+        55506,
+        55514,
+        55522,
+        55530,
+        55538,
+        55546,
+        55554
+      ],
+      "validated_declared_helpers": {
+        "stack_walker_source_sha256": "InspectPreviewMatrixStackDomains.py"
+      },
+      "functions_registry_hash_declared": true
+    }
+  ],
+  "current_conditionally_covered": 340,
+  "current_pending_local_domains": 0,
+  "functions_with_stack_writes": 35,
+  "source_counts": [
+    {
+      "source": "Source/D3D/AppendPreviewClipBottomIntersection.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipLeftIntersection.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipRightIntersection.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/AppendPreviewClipTopIntersection.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipBottomProduct.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipLeftProduct.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipRightProduct.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewClipTopProduct.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "sites": 16
+    },
+    {
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "sites": 4
+    },
+    {
+      "source": "Source/D3D/ClassifyPreviewVertices.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/ClipPreviewPolygon.asm",
+      "sites": 4
+    },
+    {
+      "source": "Source/D3D/CollectPreviewFaceCodes.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "sites": 27
+    },
+    {
+      "source": "Source/D3D/ComputePreviewFaceOrientation.asm",
+      "sites": 9
+    },
+    {
+      "source": "Source/D3D/CountPreviewTextRows.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/DispatchPreviewClipSegment.asm",
+      "sites": 3
+    },
+    {
+      "source": "Source/D3D/DrawPreviewPrices.asm",
+      "sites": 7
+    },
+    {
+      "source": "Source/D3D/FillPreviewPolygon.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "sites": 7
+    },
+    {
+      "source": "Source/D3D/MultiplyPreviewSignedWords.asm",
+      "sites": 1
+    },
+    {
+      "source": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "sites": 9
+    },
+    {
+      "source": "Source/D3D/PreviewClipCases.asm",
+      "sites": 184
+    },
+    {
+      "source": "Source/D3D/PrintPreviewTextRows.asm",
+      "sites": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPlanarModelGroups.asm",
+      "sites": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "sites": 4
+    },
+    {
+      "source": "Source/D3D/ProjectPreviewModelGroups.asm",
+      "sites": 3
+    },
+    {
+      "source": "Source/D3D/ProjectPreviewVertex.asm",
+      "sites": 5
+    },
+    {
+      "source": "Source/D3D/RenderPreviewClippedFaces.asm",
+      "sites": 10
+    },
+    {
+      "source": "Source/D3D/RenderPreviewFrame.asm",
+      "sites": 2
+    },
+    {
+      "source": "Source/D3D/RenderPreviewInsideFaces.asm",
+      "sites": 5
+    },
+    {
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "sites": 7
+    },
+    {
+      "source": "Source/D3D/SetupPreviewModel.asm",
+      "sites": 3
+    },
+    {
+      "source": "Source/D3D/UpdatePreviewLeftEdge.asm",
+      "sites": 4
+    },
+    {
+      "source": "Source/D3D/UpdatePreviewRightEdge.asm",
+      "sites": 3
+    }
+  ],
+  "all_increment_producers_current_and_relevant_input_scopes_validated": true,
+  "stack_domains_are_conditional_on_individual_report_assumptions": true,
+  "all_actual_caller_SP_values_proved": false,
+  "global_stack_safety_proved": false,
+  "additional_fill_modes_globally_unused_proved": false,
+  "whole_project_semantics_complete": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "producer_sha256": "a2637f2be70d016dcb76eb80f3f8731d753edaf7abae24c36f3a1f7718535b69",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
+  "frame_report_sha256": "354d34b0a0f9c28d418f8c871a2ad8305c4a522906d9ede0eccc82400857551a",
+  "checked_original_instructions": 288,
+  "qualified_sites": [
+    {
+      "phase": "Action",
+      "PC": 29303,
+      "source": "Source/Action/ActivateAntimissileSystem.asm",
+      "original_hex": "ddcb0cc6",
+      "operation": "SET 0,(IX+#0C)",
+      "index_register": "IX",
+      "signed_displacement": 12,
+      "address_residue_if_base_aligned": 12,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 29307,
+      "source": "Source/Action/ActivateAntimissileSystem.asm",
+      "original_hex": "ddcb0cde",
+      "operation": "SET 3,(IX+#0C)",
+      "index_register": "IX",
+      "signed_displacement": 12,
+      "address_residue_if_base_aligned": 12,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 62025,
+      "source": "Source/Action/CheckMissileSpawnWindow.asm",
+      "original_hex": "dd7714",
+      "operation": "LD (IX+#14),A",
+      "index_register": "IX",
+      "signed_displacement": 20,
+      "address_residue_if_base_aligned": 20,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    }
+  ],
+  "count": 3,
+  "antimissile": {
+    "entry": 29230,
+    "boundary": 29311,
+    "abstract_states": 45,
+    "scanned_IX_alignment": 64,
+    "queue_call_IX_preservation_assumed": false,
+    "incoming_IX_selects_candidate": false,
+    "post_flag_projection_and_caller_IX_restore_covered": false
+  },
+  "spawn_window": {
+    "normal_StateCode": 16,
+    "table_address": 61296,
+    "entry": 62408,
+    "window_entry": 61986,
+    "reachable_positions": 32,
+    "helper_functions": [
+      "CreateLinkedMissileRecord",
+      "CreateMissileFromCurrentLink",
+      "FindReusableRecord",
+      "NextRandomWord0",
+      "PrepareLinkedRecordContext",
+      "RecordAddressToIndex",
+      "RecordIXToIndex",
+      "RecordIYToIndex",
+      "RecordIndexToAddress",
+      "StepFoldedRandom"
+    ],
+    "constructor_preserves_full_IX": true,
+    "overlay_boundary": 62442,
+    "other_callers_or_offset_compute_tail_covered": false
+  },
+  "assumptions": [
+    "Normal command entry and original State10 dispatcher-frame entry respectively",
+    "Original code/banks, normal calls and intact saved words, records do not overlap executing code or stack",
+    "The early text-queue call returns normally without corrupting its saved DE word",
+    "No IRQ/reentrant register corruption, pointer constants and original instruction layout intact"
+  ],
+  "branch_flags_overapproximated": true,
+  "record_pool_bounds_or_termination_proved": false,
+  "global_WideTargetIndex_domain_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

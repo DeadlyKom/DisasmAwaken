@@ -18,7 +18,7 @@
 | 05 | A8B5 | ThirdGaugeStep, шаг фазы повышения третьей шкалы, исходно 14 |
 | 06 | 7B6B и 6874 | SpawnLowLimit, начальный порог потока 0, и SpawnBiasBase, база пересчёта этого порога |
 | 07 | 6615 | Class0RLimit, изменяемый операнд CP аппаратного R в ConfigureClass0Link |
-| 08 | E6E7 | RandomLowLimit, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOr26 |
+| 08 | E6E7 | RandomLowLimit, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOrPlayer |
 | 09 | E823 | LinkedRLimit, операнд CP R по E822, запись обратной связи при R не меньше порога |
 | 0A | 65E5 | Class3RLimit, изменяемый операнд CP аппаратного R в ConfigureClass3Link |
 | 0B | 79A4 | SavedLowLimit, нижняя граница младшего байта сохранённого слова при верхнем байте 23 |

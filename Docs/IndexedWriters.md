@@ -1,5 +1,11 @@
 # Захватывающие писатели индексированных байтов
 
+[Передача управления от Invoke к оператору](Interface.md#пять-переходов-invoke-к-оператору-lang)
+проверена отдельно от захваченного адреса поля. Числовые patches HL/A
+не изменяют Operator в DE до EX DE,HL. Исключение обращения к Flags
+банка 0 требует сохранного адреса операции из исходной таблицы LANG,
+корректной рамки и перечисленных условий, произвольный оператор не проверен.
+
 [PushCargo7BitWriter](../Source/Text/PushCargo7BitWriter.asm) получает адрес и значение через ReadCargoField, [PushMarket7BitWriter](../Source/Text/PushMarket7BitWriter.asm) через ReadMarketField. Оба используют общий Capture/Invoke/Store первого модуля. [PushEquipmentQuantityWriter](../Source/Text/PushEquipmentQuantityWriter.asm) получает адрес и A через ReadEquipmentQuantity, [PushSecondQuantityWriter](../Source/Text/PushSecondQuantityWriter.asm) через ReadSecondQuantity, оба используют второй общий шаблон.
 
 Capture первого шаблона берёт E читателя, второго A. Адрес HL и байтовое левое значение записываются непосредственно в операнды LD HL и LD A. Entry добавляет один статический Invoke в стек выражений, не записывая поле. Пара писателей каждого шаблона разделяет одни операнды, поэтому последующее создание другого указателя того же вида меняет ранее созданный писатель. До исполнения захваченного указателя повторный захват запрещён входным договором.

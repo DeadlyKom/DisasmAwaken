@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "2a5ae06427e4e70f1d2c52fc1ce57a709af0f4d98534f7b319af60c93ab7e7f5",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "map_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "cases": 65536,
+  "fields": [
+    2,
+    3
+  ],
+  "values_per_field": 256,
+  "code10_values": [
+    1
+  ],
+  "full_joint_Unknown02_Unknown03_domain": true,
+  "stop_index_counts": {
+    "11": 16384,
+    "3": 16384,
+    "2": 32768
+  },
+  "compact_XOR_marker_calls": 32894,
+  "joint_XY_piecewise_bitmap_oracle_checked": true,
+  "alias_calls": 16384,
+  "original_reached_instructions_checked": 210,
+  "profiles": [
+    {
+      "field": "Unknown02_and_Unknown03",
+      "cases": 65536,
+      "positive_value_distinct_bitmaps": null,
+      "alias_coordinates_by_byte": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          127,
+          0,
+          127
+        ],
+        [
+          256,
+          1,
+          0
+        ],
+        [
+          257,
+          1,
+          1
+        ],
+        [
+          32512,
+          127,
+          0
+        ],
+        [
+          32639,
+          127,
+          127
+        ]
+      ]
+    }
+  ],
+  "actual_marker_without_stubs": true,
+  "exact_marker_arguments_and_stop_pointers": true,
+  "bitmap_attributes_and_input_region_checked": true,
+  "own_key_positive_values_equivalent_with_code10_zero": false,
+  "positive_values_not_globally_bitmap_equivalent_when_code10_positive": true,
+  "positive_code10_1_and_127_same_result_in_these_profiles": false,
+  "original_code10_positive_reachability_proved": false,
+  "global_field_roles_proved": false,
+  "full_joint_code_space_exhausted": false,
+  "viewport": [
+    128,
+    96
+  ],
+  "origin": [
+    65533,
+    65533
+  ],
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

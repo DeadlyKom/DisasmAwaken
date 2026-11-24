@@ -292,6 +292,7 @@ ModelPointer:   LD H, @PreviewQueueBuildConst.ModelPage
                 ; исключение флагового бита из числового показателя масштаба
                 RES @PreviewQueueConst.SecondKeyBit, B
                 ; расчёт пропуска части пяти удвоений, смещение равно 6-b
+                ; Диапазон 1..6 не проверяется, b=8 задаёт самопереходы, b=0 направляет первый JR внутрь операнда LD SP.
                 LD A, @PreviewQueueBuildConst.ScaleStart
                 SUB B
                 ; обновление трёх исходных JR, масштаб основного размера и обоих граничных размеров одинаков

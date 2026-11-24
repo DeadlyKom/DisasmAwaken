@@ -31,8 +31,14 @@ class RecordTailStorage(TrackedStorage):
     class_write=None
     observe_link=False
     link_write=None
+    observe_reuse=False
+    reuse_write=None
 
     def __setitem__(self,index,value):
+        if self.recording and self.observe_reuse and self.registers is not None and index==0xA118:
+            assert self.reuse_write is None
+            self.reuse_write=dict(pc=self.registers[PC],address=index,value=value,
+                source_address=self.registers[6]*256+self.registers[7],page_at_write=self.o7ffd)
         if self.recording and self.observe_link and self.registers is not None and index==0xA10C:
             assert self.link_write is None
             self.link_write=dict(pc=self.registers[PC],address=index,value=value,
@@ -194,9 +200,10 @@ def check_extended_original_copies(flat, objects, baseline):
                 bytes_compared_in_original_order=True)
 
 
-def check_odd_entries_after_flight_boot(stop_at_record_tail=False,observe_class=False,observe_link=False,observe_header=False):
+def check_odd_entries_after_flight_boot(stop_at_record_tail=False,observe_class=False,observe_link=False,observe_header=False,observe_reuse=False):
     assert not observe_class or stop_at_record_tail
     assert not observe_link or stop_at_record_tail
+    assert not observe_reuse or stop_at_record_tail
     buffer, candidate_list, first_record = 0x9F1C, 0xA01C, 0xA100
     boundary = first_record + (0x27 if stop_at_record_tail else 0)
     stack = 0x5FFE
@@ -226,6 +233,7 @@ def check_odd_entries_after_flight_boot(stop_at_record_tail=False,observe_class=
         if stop_at_record_tail:
             memory.registers=cpu.registers
             memory.observe_link=observe_link
+            memory.observe_reuse=observe_reuse
         ports = PortTrace(cpu)
         cpu.set_tracer(ports)
         observed_header=None
@@ -291,13 +299,62 @@ def check_odd_entries_after_flight_boot(stop_at_record_tail=False,observe_class=
                 if memory.link_write is not None:
                     assert memory.link_write['value']==expected
                     assert snapshot[memory.link_write['source_address']]==expected
+            if observe_reuse:
+                item['first_record_ReuseByte_write']=memory.reuse_write
+                expected=written[0xA118-buffer] if end>0xA118 else None
+                assert (memory.reuse_write is not None)==(expected is not None)
+                if memory.reuse_write is not None:
+                    assert memory.reuse_write['value']==expected
+                    assert snapshot[memory.reuse_write['source_address']]==expected
         cases.append(item)
     result=dict(cases=cases, snapshot_frame_entry=2, original_table_unchanged=True,
                 forced_odd_input_indices=True, game_use_proved=False, trdos_stub=True)
     if stop_at_record_tail:result['stop_boundary']=boundary
     if observe_class:result['snapshot_TargetIdentity']=snapshot[0x9C2B]
     if observe_link:result['snapshot_record00_LinkFlags']=snapshot[0xA10C]
+    if observe_reuse:result['snapshot_record00_ReuseByte']=snapshot[0xA118]
     return result
+
+
+def check_odd_copy_ReuseByte_writes():
+    """Условный блочный писатель ReuseByte, без предположения о штатном нечётном индексе.
+
+    Документация: ../../../Docs/ActionObjectRecords.md#reusebyte-при-выходе-копии-модели
+    """
+    from hashlib import sha256
+    from pathlib import Path
+    reports=ROOT/'Tools/Disasm/Reports'
+    previous=(reports/'ActionObjectStreamStorageVerification.json').read_bytes()
+    result=check_odd_entries_after_flight_boot(stop_at_record_tail=True,observe_reuse=True)
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    code={r['address']:r for g in json.loads(flow_bytes) if g['name']=='Action' for r in g['instructions']}
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={r['slot']:r for r in manifest['entries']}
+    writes=[r['first_record_ReuseByte_write'] for r in result['cases'] if r['first_record_ReuseByte_write'] is not None]
+    for w in writes:
+        row=code[w['pc']];raw=bytes.fromhex(row['hex'])
+        offset=entries[row['slot']]['offset']+row['offset']
+        assert disk[offset:offset+len(raw)]==raw and row['operation'] in ('LDI','LDIR')
+        assert w['page_at_write']==0x14
+    assert (reports/'ActionObjectStreamStorageVerification.json').read_bytes()==previous
+    report=dict(passed=True,**result,original_disk_sha256=manifest['sha256'],
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),cases_count=len(result['cases']),
+        ReuseByte_address=0xA118,ReuseByte_write_cases=len(writes),
+        written_values=sorted({w['value'] for w in writes}),
+        writer_PCs=sorted({w['pc'] for w in writes}),
+        source_addresses_and_all_copied_prefix_values_compared=True,
+        existing_storage_report_sha256=sha256(previous).hexdigest(),existing_storage_report_preserved=True,
+        copy_stopped_by_first_tail_write_or_full_return=True,
+        normal_odd_ModelOffset_provenance_established=False,
+        whole_game_and_all_record_ReuseByte_writers_exhausted=False,
+        IRQ_executed=False,assembly_executed=False,native_execution=False)
+    (reports/'ReuseByteModelCopyAliasesVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:report[k] for k in ('cases_count','ReuseByte_write_cases','written_values','writer_PCs')}))
+    return report
 
 
 def check_odd_copy_LinkFlags_writes():

@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "70cda28ae24d2746739ff356f47829c316b2dd49647d7dff9e117f9f4be7c607",
+  "geometry_model_sha256": "a43d61c9b44f9650fca919971f9e6af0b624dee2cbe272226f7988808d37ae78",
+  "helper_sha256": {
+    "CheckTradePanelHover.py": "c3c3c6a1ac245ed1348c1b93f31f625d7cea56d0ccaf45c7ac0ad0f668950dbb",
+    "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03",
+    "CheckTradeMapOrderAlias.py": "1fc12894cae75378fe0bf4611a4613ea367307561f8681d78cd6b75a56b172d8"
+  },
+  "profiles": [
+    {
+      "pointer_leaves": false,
+      "hover_rows": 18,
+      "cargo_base": 0,
+      "cargo_row": 0,
+      "default_index": 0,
+      "final_Order01": 5,
+      "trade_writes": [],
+      "IRQ_steps": 0,
+      "mouse_counter_after": null,
+      "stop_PC": 16383,
+      "stop_SP": 32768,
+      "post_trade_outer_steps": 0,
+      "post_trade_real_IRQ_wakeups": 0,
+      "final_CargoRow": 0,
+      "instructions_after_growth": 80920
+    },
+    {
+      "pointer_leaves": true,
+      "hover_rows": 18,
+      "cargo_base": 0,
+      "cargo_row": 144,
+      "default_index": 144,
+      "final_Order01": 4,
+      "trade_writes": [
+        {
+          "PC": 50868,
+          "address": 39282,
+          "value": 4
+        }
+      ],
+      "IRQ_steps": 0,
+      "mouse_counter_after": null,
+      "stop_PC": 16383,
+      "stop_SP": 32768,
+      "post_trade_outer_steps": 0,
+      "post_trade_real_IRQ_wakeups": 0,
+      "final_CargoRow": 144,
+      "instructions_after_growth": 83525
+    }
+  ],
+  "geometry_from_original_tracker_preserved": true,
+  "original_columns_and_hover_executed": true,
+  "banked_context_initialized_from_actual_growth_snapshot": true,
+  "no_CargoRow144_injected": true,
+  "hover_rows_obtained_from_original_draw": true,
+  "draw_list_owner_and_external_call_frames_prepared": true,
+  "late_pointer_change_injected": true,
+  "IRQ_executed": false,
+  "input_port_counters_prepared": false,
+  "IRQ_at_prepared_boundary": false,
+  "music_disabled_in_IRQ_profile": false,
+  "initial_order_and_market_fixture_prepared": true,
+  "original_trade_script_executed": true,
+  "trade_index_not_reinjected": true,
+  "event_dispatch_executed": false,
+  "stopped_after_LANG_before_post_trade_redraw": false,
+  "post_trade_redraw_and_full_dispatch_return_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

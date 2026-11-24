@@ -1,5 +1,8 @@
 # State06, малый эффект банка 3 и затухание родителя
 
+Сохранение IX на конкретном вызове EC00 и адреса двух последующих
+записей родителя проверены в [разборе баз эффектных путей](ActionWideVectorState.md#ix-локальных-записей-state06-и-state10).
+
 [StartSmallRecordEffect](../Source/Action/StartSmallRecordEffect.asm)
 занимает F6EC..F728 ACTION банка 0. ModelOffset передаётся
 [ReadObjectHeaderWord](ActionObjectHeader.md). Старший байт прочитанного

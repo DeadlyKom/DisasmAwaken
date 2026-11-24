@@ -1,0 +1,296 @@
+{
+  "passed": true,
+  "producer_sha256": "dd0fb3ee300b52970ac072b4ebf75e13819035211c696d5d9ed53cfa005dd2c7",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "proof_reports": [
+    {
+      "path": "Tools/Disasm/Reports/StationIrqOwnWritesInspection.json",
+      "sha256": "0827e368f0db635662d01b43db11c41255e44704c43718254d85d26734b87aaf"
+    },
+    {
+      "path": "Tools/Disasm/Reports/StationInputPortDomainInspection.json",
+      "sha256": "5958f39eb8343e8b482a68621a53b28ae5ef13f4a036ff7fee89c903dfd1aec4"
+    },
+    {
+      "path": "Tools/Disasm/Reports/MusicInputDependenciesVerification.json",
+      "sha256": "c120bfcc2cc942b5b501bbe4e0b8024ba921892c1b2620f68fde20ced369c386"
+    },
+    {
+      "path": "Tools/Disasm/Reports/PointerIrqWriteDomainsVerification.json",
+      "sha256": "8d30c12ff9859d67e59ba9a2504e7e2b7eb411981722be0892ab9fb2e4dddb5b"
+    }
+  ],
+  "registers": {
+    "saved_words": [
+      {
+        "PC": 39666,
+        "address": 40001,
+        "value": "IX"
+      },
+      {
+        "PC": 39668,
+        "address": 39999,
+        "value": "IY"
+      },
+      {
+        "PC": 39670,
+        "address": 39997,
+        "value": "AF"
+      },
+      {
+        "PC": 39671,
+        "address": 39995,
+        "value": "HL"
+      },
+      {
+        "PC": 39672,
+        "address": 39993,
+        "value": "DE"
+      },
+      {
+        "PC": 39673,
+        "address": 39991,
+        "value": "BC"
+      },
+      {
+        "PC": 39675,
+        "address": 39989,
+        "value": "AF'"
+      },
+      {
+        "PC": 39677,
+        "address": 39987,
+        "value": "HL'"
+      },
+      {
+        "PC": 39678,
+        "address": 39985,
+        "value": "DE'"
+      },
+      {
+        "PC": 39679,
+        "address": 39983,
+        "value": "BC'"
+      },
+      {
+        "PC": 39683,
+        "address": 39981,
+        "value": "saved_page"
+      }
+    ],
+    "restored_pairs": [
+      "HL",
+      "DE",
+      "BC",
+      "AF",
+      "HL'",
+      "DE'",
+      "BC'",
+      "AF'",
+      "IX",
+      "IY"
+    ],
+    "saved_register_bytes": 20,
+    "saved_page_bytes": 2,
+    "caller_hardware_PC_read_before_tail_repairs": true,
+    "restored_SP": "hardware_entry_SP+2",
+    "final_transfer": "EI followed by patched JP to hardware_PC",
+    "I_and_IM_not_modified_by_own_instructions": true,
+    "R_preservation_claimed": false
+  },
+  "own_ports": {
+    "states": 206,
+    "sites": [
+      {
+        "PC": 39731,
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "PC": 39741,
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "PC": 39746,
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "PC": 39751,
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "PC": 39757,
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "PC": 39762,
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "PC": 39768,
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "PC": 39773,
+        "ports": [
+          49149
+        ]
+      },
+      {
+        "PC": 39789,
+        "ports": [
+          65533
+        ]
+      },
+      {
+        "PC": 39795,
+        "ports": [
+          49149
+        ]
+      }
+    ],
+    "no_7FFD_decode_outside_explicit_selectors": true
+  },
+  "negative_controls_rejected": 2,
+  "matching_entry_actual_page_and_shadow_range": [
+    16,
+    31
+  ],
+  "page_profiles": [
+    {
+      "entry": 16,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 16
+    },
+    {
+      "entry": 17,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 17
+    },
+    {
+      "entry": 18,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 18
+    },
+    {
+      "entry": 19,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 19
+    },
+    {
+      "entry": 20,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 20
+    },
+    {
+      "entry": 21,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 21
+    },
+    {
+      "entry": 22,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 22
+    },
+    {
+      "entry": 23,
+      "input_page": 16,
+      "music_page": 19,
+      "restored_page": 23
+    },
+    {
+      "entry": 24,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 24
+    },
+    {
+      "entry": 25,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 25
+    },
+    {
+      "entry": 26,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 26
+    },
+    {
+      "entry": 27,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 27
+    },
+    {
+      "entry": 28,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 28
+    },
+    {
+      "entry": 29,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 29
+    },
+    {
+      "entry": 30,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 30
+    },
+    {
+      "entry": 31,
+      "input_page": 24,
+      "music_page": 27,
+      "restored_page": 31
+    }
+  ],
+  "music_page_optional": true,
+  "physical_LANG_bank6_preserved_by_whole_ISR_under_conditions": true,
+  "general_register_context_restored_under_conditions": true,
+  "hardware_PC_SP_restored_under_conditions": true,
+  "conditions": [
+    "Стандартное отображение Spectrum 128, #7FFD не заблокирован",
+    "Принятый IM2 IRQ, аппаратное слово PC целиком в общей RAM",
+    "Тень и фактическая страница на входе совпадают и принадлежат #10..#1F, переход страницы не прерван посередине",
+    "Аппаратное слово PC и CPU-рамки не пересекают записи ISR и детей до чтения PC",
+    "Исходные инструкции, исходные таблицы и только описанные штатные патчи",
+    "Допустимые координаты, владелец указателя и штатно сохранённый фон",
+    "Нулевые старшие биты разрешённого джойстика и штатный вход настройки мыши",
+    "Музыка исходной композиции после исходной инициализации, без внешних изменений",
+    "Нет вложенного IRQ, NMI, внешней записи или повторного входа"
+  ],
+  "excluded": [
+    "Переходный момент между записью тени и OUT #7FFD",
+    "Прочие начальные страницы, повреждённые фон, таблицы или стек",
+    "Иные композиции либо произвольные музыкальные состояния",
+    "Сохранение R, точного времени и отсутствие побочных записей в общей RAM",
+    "Полный игровой запуск и глобальная неиспользуемость данных LANG"
+  ],
+  "CPU_executed_by_this_inspector": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

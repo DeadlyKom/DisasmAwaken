@@ -1,5 +1,8 @@
 # State12, связь и дети перед обязательным расчётом локальных фаз
 
+Происхождение IX из диспетчера, запись связи и последовательное
+продолжение в #F6CD проверены в [разборе общих фазовых префиксов](ActionWideVectorState.md#ix-state0b-state12-и-общих-фазовых-префиксов).
+
 [AcquireLinkAndApplyOffsets](../Source/Action/AcquireLinkAndApplyOffsets.asm)
 занимает F6BD..F6CC ACTION банка 0. Сначала
 [CheckCandidateListReady](ActionCandidateGate.md) проверяет класс и список.

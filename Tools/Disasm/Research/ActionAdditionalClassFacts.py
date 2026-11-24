@@ -82,7 +82,7 @@ BEFORE={
     0x65FE:'Сохранение Gate и его флагов вокруг настоящего обновления Stream8.',
     0x6602:'Восстановление Gate после генератора и сравнение с младшим байтом нового слова.',
     0x6605:'Проверка старшего байта нового слова, допустимы только 00, 01 и 02.',
-    0x6609:'Запись отдельного кода 1A, это исходный специальный результат, а не доказанный найденный индекс.',
+    0x6609:'Запись индекса PLAYER напрямую, обычная запись списка здесь не ищется.',
 }
 SHARED='''
                 ; Пороги и исходный код состояния дополнительных обработчиков классов
@@ -204,5 +204,5 @@ def name_operands(region,function_address,operation):
     for value,constant in ((1,'@ActionClass9Const.DefaultCode'),(2,'@ActionClass0Const.RecordCode'),(18,'@ActionClassSetupConst.Class8State')):
         operation=operation.replace(f'(IX + @FActionRecord.StateCode), #{value:02X}',f'(IX + @FActionRecord.StateCode), {constant}')
     return (operation.replace('(IX + @FActionRecord.LinkedIndex), #FF','(IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex')
-            .replace('(IX + @FActionRecord.LinkedIndex), #1A','(IX + @FActionRecord.LinkedIndex), @ActionRandomRecordConst.DefaultCode')
+            .replace('(IX + @FActionRecord.LinkedIndex), #1A','(IX + @FActionRecord.LinkedIndex), @ActionRecordIndexConst.PlayerIndex')
             .replace('(IX + @FActionRecord.ClassCode), #00','(IX + @FActionRecord.ClassCode), @ActionRandomRecordConst.ClassZero'))

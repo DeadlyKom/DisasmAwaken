@@ -1,0 +1,227 @@
+{
+  "passed": true,
+  "producer_sha256": "f29f0da97978c5e970619dc7b5c1e587b0f78fbe86b96d5d399c8da2ac2cb70b",
+  "domain_producer_sha256": "4243d28c89cfb02070c4f09b7b41a07ace728ae5f93c4d0b3d4bc88417cdd6e4",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "memory_helper_sha256": "46419e95e9c63793b1728d4dec8c2855e6dd980a06ab8d6e3d0141234db51ff8",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "paging_model_sha256": "11dc30083625214e6d40e6586f5a5ddbdac97339f128def7bb24a13709966d46",
+  "ROM_path": "Tools/Disasm/Research/Runtime/Unreal/rom/128.rom",
+  "ROM_sha256": "c1ff621d7910105d4ee45c31e9fd8fd0d79a545c78b66c69a562ee1ffbae8d72",
+  "cases": 1024,
+  "actual_POP_byte_reads": 4096,
+  "actual_RAM_byte_writes": 512,
+  "only_RAM_writer": {
+    "PC": 60725,
+    "address": 52987,
+    "when": "alternate_pointer_branch"
+  },
+  "zero_pointer_headers": [
+    {
+      "ROM_page": 0,
+      "header": 499,
+      "cases": 422
+    },
+    {
+      "ROM_page": 1,
+      "header": 45043,
+      "cases": 422
+    }
+  ],
+  "all_headers": [
+    {
+      "ROM_page": 0,
+      "header": 66,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 499,
+      "cases": 422
+    },
+    {
+      "ROM_page": 0,
+      "header": 510,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 524,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 608,
+      "cases": 4
+    },
+    {
+      "ROM_page": 0,
+      "header": 621,
+      "cases": 32
+    },
+    {
+      "ROM_page": 0,
+      "header": 632,
+      "cases": 4
+    },
+    {
+      "ROM_page": 0,
+      "header": 877,
+      "cases": 4
+    },
+    {
+      "ROM_page": 0,
+      "header": 3074,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 11936,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 15938,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 16979,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 23130,
+      "cases": 4
+    },
+    {
+      "ROM_page": 0,
+      "header": 30209,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 38550,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 41185,
+      "cases": 2
+    },
+    {
+      "ROM_page": 0,
+      "header": 42405,
+      "cases": 18
+    },
+    {
+      "ROM_page": 0,
+      "header": 57774,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 0,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 510,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 524,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 608,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 621,
+      "cases": 32
+    },
+    {
+      "ROM_page": 1,
+      "header": 632,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 877,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 3074,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 11936,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 21076,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 23130,
+      "cases": 4
+    },
+    {
+      "ROM_page": 1,
+      "header": 30209,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 38550,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 41185,
+      "cases": 2
+    },
+    {
+      "ROM_page": 1,
+      "header": 42405,
+      "cases": 18
+    },
+    {
+      "ROM_page": 1,
+      "header": 45043,
+      "cases": 422
+    },
+    {
+      "ROM_page": 1,
+      "header": 57774,
+      "cases": 4
+    }
+  ],
+  "fixed_RAM_is_explicit_fixture": {
+    "bank5": 165,
+    "bank2": 90
+  },
+  "unloaded_upper_RAM_fixture": {
+    "start": 65280,
+    "end_inclusive": 65535,
+    "value": 150
+  },
+  "original_allocated_sector_bytes_loaded": 16128,
+  "allocated_bytes_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "selected_upper_bank": 4,
+  "entry_SP": 24575,
+  "stop_PC": 60738,
+  "header_scaling_rendering_IRQ_and_native_reachability_not_executed": true,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

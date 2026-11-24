@@ -1,0 +1,1108 @@
+{
+  "passed": true,
+  "producer_sha256": "8972a8db95dcc613670beb5674a2a28b765b829ad7784ae22d679a4edd94b4ae",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "checked_original_instructions": 308,
+  "computed_jump_sites": [
+    26322,
+    32559,
+    40224,
+    40457,
+    41125,
+    41127,
+    41129,
+    41131,
+    41133,
+    41135,
+    41137,
+    41139
+  ],
+  "pointer_jump": {
+    "PC": 26322,
+    "input_cases": [
+      {
+        "input": 0,
+        "offset": 0,
+        "target": 26466
+      },
+      {
+        "input": 1,
+        "offset": 2,
+        "target": 26455
+      },
+      {
+        "input": 2,
+        "offset": 4,
+        "target": 26448
+      },
+      {
+        "input": 3,
+        "offset": 6,
+        "target": 26466
+      },
+      {
+        "input": 4,
+        "offset": 8,
+        "target": 26474
+      },
+      {
+        "input": 5,
+        "offset": 10,
+        "target": 26429
+      },
+      {
+        "input": 6,
+        "offset": 12,
+        "target": 26396
+      },
+      {
+        "input": 7,
+        "offset": 14,
+        "target": 26466
+      },
+      {
+        "input": 8,
+        "offset": 16,
+        "target": 26467
+      },
+      {
+        "input": 9,
+        "offset": 18,
+        "target": 26410
+      },
+      {
+        "input": 10,
+        "offset": 20,
+        "target": 26382
+      },
+      {
+        "input": 11,
+        "offset": 22,
+        "target": 26466
+      },
+      {
+        "input": 12,
+        "offset": 24,
+        "target": 26466
+      },
+      {
+        "input": 13,
+        "offset": 26,
+        "target": 26466
+      },
+      {
+        "input": 14,
+        "offset": 28,
+        "target": 26466
+      },
+      {
+        "input": 15,
+        "offset": 30,
+        "target": 26466
+      },
+      {
+        "input": 16,
+        "offset": 0,
+        "target": 26466
+      },
+      {
+        "input": 17,
+        "offset": 2,
+        "target": 26455
+      },
+      {
+        "input": 18,
+        "offset": 4,
+        "target": 26448
+      },
+      {
+        "input": 19,
+        "offset": 6,
+        "target": 26466
+      },
+      {
+        "input": 20,
+        "offset": 8,
+        "target": 26474
+      },
+      {
+        "input": 21,
+        "offset": 10,
+        "target": 26429
+      },
+      {
+        "input": 22,
+        "offset": 12,
+        "target": 26396
+      },
+      {
+        "input": 23,
+        "offset": 14,
+        "target": 26466
+      },
+      {
+        "input": 24,
+        "offset": 16,
+        "target": 26467
+      },
+      {
+        "input": 25,
+        "offset": 18,
+        "target": 26410
+      },
+      {
+        "input": 26,
+        "offset": 20,
+        "target": 26382
+      },
+      {
+        "input": 27,
+        "offset": 22,
+        "target": 26466
+      },
+      {
+        "input": 28,
+        "offset": 24,
+        "target": 26466
+      },
+      {
+        "input": 29,
+        "offset": 26,
+        "target": 26466
+      },
+      {
+        "input": 30,
+        "offset": 28,
+        "target": 26466
+      },
+      {
+        "input": 31,
+        "offset": 30,
+        "target": 26466
+      },
+      {
+        "input": 32,
+        "offset": 0,
+        "target": 26466
+      },
+      {
+        "input": 33,
+        "offset": 2,
+        "target": 26455
+      },
+      {
+        "input": 34,
+        "offset": 4,
+        "target": 26448
+      },
+      {
+        "input": 35,
+        "offset": 6,
+        "target": 26466
+      },
+      {
+        "input": 36,
+        "offset": 8,
+        "target": 26474
+      },
+      {
+        "input": 37,
+        "offset": 10,
+        "target": 26429
+      },
+      {
+        "input": 38,
+        "offset": 12,
+        "target": 26396
+      },
+      {
+        "input": 39,
+        "offset": 14,
+        "target": 26466
+      },
+      {
+        "input": 40,
+        "offset": 16,
+        "target": 26467
+      },
+      {
+        "input": 41,
+        "offset": 18,
+        "target": 26410
+      },
+      {
+        "input": 42,
+        "offset": 20,
+        "target": 26382
+      },
+      {
+        "input": 43,
+        "offset": 22,
+        "target": 26466
+      },
+      {
+        "input": 44,
+        "offset": 24,
+        "target": 26466
+      },
+      {
+        "input": 45,
+        "offset": 26,
+        "target": 26466
+      },
+      {
+        "input": 46,
+        "offset": 28,
+        "target": 26466
+      },
+      {
+        "input": 47,
+        "offset": 30,
+        "target": 26466
+      },
+      {
+        "input": 48,
+        "offset": 0,
+        "target": 26466
+      },
+      {
+        "input": 49,
+        "offset": 2,
+        "target": 26455
+      },
+      {
+        "input": 50,
+        "offset": 4,
+        "target": 26448
+      },
+      {
+        "input": 51,
+        "offset": 6,
+        "target": 26466
+      },
+      {
+        "input": 52,
+        "offset": 8,
+        "target": 26474
+      },
+      {
+        "input": 53,
+        "offset": 10,
+        "target": 26429
+      },
+      {
+        "input": 54,
+        "offset": 12,
+        "target": 26396
+      },
+      {
+        "input": 55,
+        "offset": 14,
+        "target": 26466
+      },
+      {
+        "input": 56,
+        "offset": 16,
+        "target": 26467
+      },
+      {
+        "input": 57,
+        "offset": 18,
+        "target": 26410
+      },
+      {
+        "input": 58,
+        "offset": 20,
+        "target": 26382
+      },
+      {
+        "input": 59,
+        "offset": 22,
+        "target": 26466
+      },
+      {
+        "input": 60,
+        "offset": 24,
+        "target": 26466
+      },
+      {
+        "input": 61,
+        "offset": 26,
+        "target": 26466
+      },
+      {
+        "input": 62,
+        "offset": 28,
+        "target": 26466
+      },
+      {
+        "input": 63,
+        "offset": 30,
+        "target": 26466
+      }
+    ],
+    "original_direction_words": [
+      26466,
+      26455,
+      26448,
+      26466,
+      26474,
+      26429,
+      26396,
+      26466,
+      26467,
+      26410,
+      26382,
+      26466,
+      26466,
+      26466,
+      26466,
+      26466
+    ],
+    "input_high_two_bits_clear_required": true
+  },
+  "fill_jumps": {
+    "PCs": [
+      41125,
+      41127,
+      41129,
+      41131,
+      41133,
+      41135,
+      41137,
+      41139
+    ],
+    "valid_pixel_width_cases": 248,
+    "targets": [
+      41156,
+      41158,
+      41160,
+      41162,
+      41164,
+      41166,
+      41168,
+      41170,
+      41172,
+      41174,
+      41176,
+      41178,
+      41180,
+      41182,
+      41184,
+      41186,
+      41188,
+      41190,
+      41192,
+      41194,
+      41196,
+      41198,
+      41200,
+      41202,
+      41204,
+      41206,
+      41208,
+      41210,
+      41212,
+      41214,
+      41216
+    ],
+    "HL_preserved_by_each_original_kernel": true,
+    "width_0_to_7_target": 41218,
+    "width_0_to_7_excluded": true
+  },
+  "conditionally_excluded_sites": [
+    26322,
+    41125,
+    41127,
+    41129,
+    41131,
+    41133,
+    41135,
+    41137,
+    41139
+  ],
+  "remaining_handler_dependent_sites": [
+    32559,
+    40224,
+    40457
+  ],
+  "original_item_handlers": {
+    "table_source_sha256": "7e2bef48807b1585b98c5576d8a9a0204aaa25b69d95bc8796d7b1e423add448",
+    "symbol_registry_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+    "physical_words_checked": 92,
+    "fields": {
+      "EventHandler": [
+        {
+          "index": 0,
+          "CPU_address": 61699,
+          "source_name": "Station.HandleStatusPanelAction.Entry",
+          "stored_word": 32535,
+          "dispatch_target": 32538
+        },
+        {
+          "index": 1,
+          "CPU_address": 61715,
+          "source_name": "Station.IgnoreCounterEvent.Entry",
+          "stored_word": 42730,
+          "dispatch_target": 42733
+        },
+        {
+          "index": 2,
+          "CPU_address": 61731,
+          "source_name": "Station.InstallGalaxyNewsCallback.Entry",
+          "stored_word": 31396,
+          "dispatch_target": 31399
+        },
+        {
+          "index": 3,
+          "CPU_address": 61747,
+          "source_name": "Station.InstallMapPanelsCallback.Entry",
+          "stored_word": 31418,
+          "dispatch_target": 31421
+        },
+        {
+          "index": 4,
+          "CPU_address": 61763,
+          "source_name": "Station.HandleContractsControl.Entry",
+          "stored_word": 32125,
+          "dispatch_target": 32128
+        },
+        {
+          "index": 5,
+          "CPU_address": 61779,
+          "source_name": "Station.HandleTradeControl.Entry",
+          "stored_word": 32159,
+          "dispatch_target": 32162
+        },
+        {
+          "index": 6,
+          "CPU_address": 61795,
+          "source_name": "Station.HandleEquipmentControl.Entry",
+          "stored_word": 32187,
+          "dispatch_target": 32190
+        },
+        {
+          "index": 7,
+          "CPU_address": 61811,
+          "source_name": "Station.HandleShipControl.Entry",
+          "stored_word": 32231,
+          "dispatch_target": 32234
+        },
+        {
+          "index": 8,
+          "CPU_address": 61827,
+          "source_name": "Station.PrepareFlightTransition.Entry",
+          "stored_word": 32339,
+          "dispatch_target": 32342
+        },
+        {
+          "index": 9,
+          "CPU_address": 61843,
+          "source_name": "Station.InstallHelpPanelsCallback.Entry",
+          "stored_word": 31368,
+          "dispatch_target": 31371
+        },
+        {
+          "index": 10,
+          "CPU_address": 61859,
+          "source_name": "Station.HandleQueuedMessageHover.Entry",
+          "stored_word": 28287,
+          "dispatch_target": 28290
+        },
+        {
+          "index": 11,
+          "CPU_address": 61875,
+          "source_name": "Station.HandleGalaxyMapHover.Entry",
+          "stored_word": 27658,
+          "dispatch_target": 27661
+        },
+        {
+          "index": 12,
+          "CPU_address": 61891,
+          "source_name": "Station.HandleStoredPointToggle.Entry",
+          "stored_word": 31575,
+          "dispatch_target": 31578
+        },
+        {
+          "index": 13,
+          "CPU_address": 61907,
+          "source_name": "Station.HandleSecondaryPointToggle.Entry",
+          "stored_word": 31670,
+          "dispatch_target": 31673
+        },
+        {
+          "index": 14,
+          "CPU_address": 61923,
+          "source_name": "Station.HandleSecondaryClear.Entry",
+          "stored_word": 31834,
+          "dispatch_target": 31837
+        },
+        {
+          "index": 15,
+          "CPU_address": 61939,
+          "source_name": "Station.HandleStoredPointCycle.Entry",
+          "stored_word": 31876,
+          "dispatch_target": 31879
+        },
+        {
+          "index": 16,
+          "CPU_address": 61955,
+          "source_name": "Station.HandleSecondaryCursor.Entry",
+          "stored_word": 32042,
+          "dispatch_target": 32045
+        },
+        {
+          "index": 17,
+          "CPU_address": 61971,
+          "source_name": "Station.HandleCurrentMapCenter.Entry",
+          "stored_word": 31998,
+          "dispatch_target": 32001
+        },
+        {
+          "index": 18,
+          "CPU_address": 61987,
+          "source_name": "Station.InstallContractMapCallback.Entry",
+          "stored_word": 31932,
+          "dispatch_target": 31935
+        },
+        {
+          "index": 19,
+          "CPU_address": 62003,
+          "source_name": "Station.HandleSystemInfoHover.Entry",
+          "stored_word": 30326,
+          "dispatch_target": 30329
+        },
+        {
+          "index": 20,
+          "CPU_address": 62019,
+          "source_name": "Station.HandleSystemMapHover.Entry",
+          "stored_word": 30776,
+          "dispatch_target": 30779
+        },
+        {
+          "index": 21,
+          "CPU_address": 62035,
+          "source_name": "Station.InstallFlightButtonCallback.Entry",
+          "stored_word": 31558,
+          "dispatch_target": 31561
+        },
+        {
+          "index": 22,
+          "CPU_address": 62051,
+          "source_name": "Station.HandleHelpIndexHover.Entry",
+          "stored_word": 27101,
+          "dispatch_target": 27104
+        },
+        {
+          "index": 23,
+          "CPU_address": 62067,
+          "source_name": "Station.HandleHelpTextHover.Entry",
+          "stored_word": 27000,
+          "dispatch_target": 27003
+        },
+        {
+          "index": 24,
+          "CPU_address": 62083,
+          "source_name": "Station.HandleDecodedMessageHover.Entry",
+          "stored_word": 28098,
+          "dispatch_target": 28101
+        },
+        {
+          "index": 25,
+          "CPU_address": 62099,
+          "source_name": "Station.HandleShipListHover.Entry",
+          "stored_word": 26481,
+          "dispatch_target": 26484
+        },
+        {
+          "index": 26,
+          "CPU_address": 62115,
+          "source_name": "Station.IgnoreModelPreviewHover.Entry",
+          "stored_word": 26679,
+          "dispatch_target": 26682
+        },
+        {
+          "index": 27,
+          "CPU_address": 62131,
+          "source_name": "Station.HandleModelDescriptionHover.Entry",
+          "stored_word": 26899,
+          "dispatch_target": 26902
+        },
+        {
+          "index": 28,
+          "CPU_address": 62147,
+          "source_name": "Station.HandleShipSaleButton.Entry",
+          "stored_word": 31259,
+          "dispatch_target": 31262
+        },
+        {
+          "index": 29,
+          "CPU_address": 62163,
+          "source_name": "Station.HandleShipPurchaseButton.Entry",
+          "stored_word": 31323,
+          "dispatch_target": 31326
+        },
+        {
+          "index": 30,
+          "CPU_address": 62179,
+          "source_name": "Station.InstallShipTradeCallback.Entry",
+          "stored_word": 31165,
+          "dispatch_target": 31168
+        },
+        {
+          "index": 31,
+          "CPU_address": 62195,
+          "source_name": "Station.HandleMissionHover.Entry",
+          "stored_word": 28313,
+          "dispatch_target": 28316
+        },
+        {
+          "index": 32,
+          "CPU_address": 62211,
+          "source_name": "Station.HandleContractHover.Entry",
+          "stored_word": 43605,
+          "dispatch_target": 43608
+        },
+        {
+          "index": 33,
+          "CPU_address": 62227,
+          "source_name": "Station.InstallMissionOfferCallback.Entry",
+          "stored_word": 43571,
+          "dispatch_target": 43574
+        },
+        {
+          "index": 34,
+          "CPU_address": 62243,
+          "source_name": "Station.HandleTradePanelHover.Entry",
+          "stored_word": 28654,
+          "dispatch_target": 28657
+        },
+        {
+          "index": 35,
+          "CPU_address": 62259,
+          "source_name": "Station.HandleSellControl.Entry",
+          "stored_word": 32089,
+          "dispatch_target": 32092
+        },
+        {
+          "index": 36,
+          "CPU_address": 62275,
+          "source_name": "Station.HandleEquipmentSaleButton.Entry",
+          "stored_word": 31531,
+          "dispatch_target": 31534
+        },
+        {
+          "index": 37,
+          "CPU_address": 62291,
+          "source_name": "Station.HandleEquipmentPurchaseButton.Entry",
+          "stored_word": 31505,
+          "dispatch_target": 31508
+        },
+        {
+          "index": 38,
+          "CPU_address": 62307,
+          "source_name": "Station.HandleEquipmentListHover.Entry",
+          "stored_word": 29042,
+          "dispatch_target": 29045
+        },
+        {
+          "index": 39,
+          "CPU_address": 62323,
+          "source_name": "Station.HandleEquipmentInfoHover.Entry",
+          "stored_word": 27267,
+          "dispatch_target": 27270
+        },
+        {
+          "index": 40,
+          "CPU_address": 62339,
+          "source_name": "Station.HandleContextMenuHover.Entry",
+          "stored_word": 30009,
+          "dispatch_target": 30012
+        },
+        {
+          "index": 41,
+          "CPU_address": 62355,
+          "source_name": "Station.HandleEnvironmentHover.Entry",
+          "stored_word": 27369,
+          "dispatch_target": 27372
+        },
+        {
+          "index": 42,
+          "CPU_address": 62371,
+          "source_name": "Station.HandleGameSettingsHover.Entry",
+          "stored_word": 30105,
+          "dispatch_target": 30108
+        },
+        {
+          "index": 43,
+          "CPU_address": 62387,
+          "source_name": "Station.HandleSaveSlotHover.Entry",
+          "stored_word": 29726,
+          "dispatch_target": 29729
+        },
+        {
+          "index": 44,
+          "CPU_address": 62403,
+          "source_name": "Station.HandleLoadSlotHover.Entry",
+          "stored_word": 29863,
+          "dispatch_target": 29866
+        },
+        {
+          "index": 45,
+          "CPU_address": 62419,
+          "source_name": "Station.HandleWelcomeHover.Entry",
+          "stored_word": 31048,
+          "dispatch_target": 31051
+        }
+      ],
+      "DrawHandler": [
+        {
+          "index": 0,
+          "CPU_address": 61705,
+          "source_name": "Station.DrawPlayerStatus.Entry",
+          "stored_word": 32565,
+          "dispatch_target": 32565
+        },
+        {
+          "index": 1,
+          "CPU_address": 61721,
+          "source_name": "Station.DrawStationCounter.Entry",
+          "stored_word": 42734,
+          "dispatch_target": 42734
+        },
+        {
+          "index": 2,
+          "CPU_address": 61737,
+          "source_name": "Station.DrawGalaxyNewsButton.Entry",
+          "stored_word": 31412,
+          "dispatch_target": 31412
+        },
+        {
+          "index": 3,
+          "CPU_address": 61753,
+          "source_name": "Station.DrawGalaxyMapButton.Entry",
+          "stored_word": 31499,
+          "dispatch_target": 31499
+        },
+        {
+          "index": 4,
+          "CPU_address": 61769,
+          "source_name": "Station.DrawContractPanelsButton.Entry",
+          "stored_word": 32153,
+          "dispatch_target": 32153
+        },
+        {
+          "index": 5,
+          "CPU_address": 61785,
+          "source_name": "Station.DrawTradePanelsButton.Entry",
+          "stored_word": 32181,
+          "dispatch_target": 32181
+        },
+        {
+          "index": 6,
+          "CPU_address": 61801,
+          "source_name": "Station.DrawEquipmentPanelsButton.Entry",
+          "stored_word": 32225,
+          "dispatch_target": 32225
+        },
+        {
+          "index": 7,
+          "CPU_address": 61817,
+          "source_name": "Station.DrawShipControl.Entry",
+          "stored_word": 32281,
+          "dispatch_target": 32281
+        },
+        {
+          "index": 8,
+          "CPU_address": 61833,
+          "source_name": "Station.DrawLaunchButton.Entry",
+          "stored_word": 32529,
+          "dispatch_target": 32529
+        },
+        {
+          "index": 9,
+          "CPU_address": 61849,
+          "source_name": "Station.DrawHelpButton.Entry",
+          "stored_word": 31390,
+          "dispatch_target": 31390
+        },
+        {
+          "index": 10,
+          "CPU_address": 61865,
+          "source_name": "Station.DrawQueuedMessagePanel.Entry",
+          "stored_word": 28298,
+          "dispatch_target": 28298
+        },
+        {
+          "index": 11,
+          "CPU_address": 61881,
+          "source_name": "Station.DrawMapPanel.Entry",
+          "stored_word": 28072,
+          "dispatch_target": 28072
+        },
+        {
+          "index": 12,
+          "CPU_address": 61897,
+          "source_name": "Station.DrawStoredPointToggle.Entry",
+          "stored_word": 31656,
+          "dispatch_target": 31656
+        },
+        {
+          "index": 13,
+          "CPU_address": 61913,
+          "source_name": "Station.DrawSecondaryPointToggle.Entry",
+          "stored_word": 31774,
+          "dispatch_target": 31774
+        },
+        {
+          "index": 14,
+          "CPU_address": 61929,
+          "source_name": "Station.DrawClearRouteButton.Entry",
+          "stored_word": 31870,
+          "dispatch_target": 31870
+        },
+        {
+          "index": 15,
+          "CPU_address": 61945,
+          "source_name": "Station.DrawStoredPointCycleButton.Entry",
+          "stored_word": 31926,
+          "dispatch_target": 31926
+        },
+        {
+          "index": 16,
+          "CPU_address": 61961,
+          "source_name": "Station.DrawRoutePositionButton.Entry",
+          "stored_word": 32083,
+          "dispatch_target": 32083
+        },
+        {
+          "index": 17,
+          "CPU_address": 61977,
+          "source_name": "Station.DrawCurrentMapCenterButton.Entry",
+          "stored_word": 32036,
+          "dispatch_target": 32036
+        },
+        {
+          "index": 18,
+          "CPU_address": 61993,
+          "source_name": "Station.DrawContractButton.Entry",
+          "stored_word": 31992,
+          "dispatch_target": 31992
+        },
+        {
+          "index": 19,
+          "CPU_address": 62009,
+          "source_name": "Station.DrawSystemInfoPanel.Entry",
+          "stored_word": 30351,
+          "dispatch_target": 30351
+        },
+        {
+          "index": 20,
+          "CPU_address": 62025,
+          "source_name": "Station.DrawVariantPanel.Entry",
+          "stored_word": 30860,
+          "dispatch_target": 30860
+        },
+        {
+          "index": 21,
+          "CPU_address": 62041,
+          "source_name": "Station.DrawFlightButton.Entry",
+          "stored_word": 31569,
+          "dispatch_target": 31569
+        },
+        {
+          "index": 22,
+          "CPU_address": 62057,
+          "source_name": "Station.DrawHelpContents.Entry",
+          "stored_word": 27227,
+          "dispatch_target": 27227
+        },
+        {
+          "index": 23,
+          "CPU_address": 62073,
+          "source_name": "Station.DrawHelpText.Entry",
+          "stored_word": 27048,
+          "dispatch_target": 27048
+        },
+        {
+          "index": 24,
+          "CPU_address": 62089,
+          "source_name": "Station.DrawDecodedMessagePanel.Entry",
+          "stored_word": 28116,
+          "dispatch_target": 28116
+        },
+        {
+          "index": 25,
+          "CPU_address": 62105,
+          "source_name": "Station.DrawModelListPanel.Entry",
+          "stored_word": 26592,
+          "dispatch_target": 26592
+        },
+        {
+          "index": 26,
+          "CPU_address": 62121,
+          "source_name": "Station.DrawShipPreview.Entry",
+          "stored_word": 26743,
+          "dispatch_target": 26743
+        },
+        {
+          "index": 27,
+          "CPU_address": 62137,
+          "source_name": "Station.DrawModelDescriptionPanel.Entry",
+          "stored_word": 26949,
+          "dispatch_target": 26949
+        },
+        {
+          "index": 28,
+          "CPU_address": 62153,
+          "source_name": "Station.DrawSaleModeButton.Entry",
+          "stored_word": 31317,
+          "dispatch_target": 31317
+        },
+        {
+          "index": 29,
+          "CPU_address": 62169,
+          "source_name": "Station.DrawPurchaseModeButton.Entry",
+          "stored_word": 31362,
+          "dispatch_target": 31362
+        },
+        {
+          "index": 30,
+          "CPU_address": 62185,
+          "source_name": "Station.DrawShipTradeConfirmButton.Entry",
+          "stored_word": 31253,
+          "dispatch_target": 31253
+        },
+        {
+          "index": 31,
+          "CPU_address": 62201,
+          "source_name": "Station.DrawMissionOfferName.Entry",
+          "stored_word": 28613,
+          "dispatch_target": 28613
+        },
+        {
+          "index": 32,
+          "CPU_address": 62217,
+          "source_name": "Station.DrawMissionConditions.Entry",
+          "stored_word": 43653,
+          "dispatch_target": 43653
+        },
+        {
+          "index": 33,
+          "CPU_address": 62233,
+          "source_name": "Station.DrawNewMissionOfferButton.Entry",
+          "stored_word": 43599,
+          "dispatch_target": 43599
+        },
+        {
+          "index": 34,
+          "CPU_address": 62249,
+          "source_name": "Station.DrawTradePanel.Entry",
+          "stored_word": 28785,
+          "dispatch_target": 28785
+        },
+        {
+          "index": 35,
+          "CPU_address": 62265,
+          "source_name": "Station.DrawSellControl.Entry",
+          "stored_word": 32119,
+          "dispatch_target": 32119
+        },
+        {
+          "index": 36,
+          "CPU_address": 62281,
+          "source_name": "Station.DrawEquipmentSale.Entry",
+          "stored_word": 31552,
+          "dispatch_target": 31552
+        },
+        {
+          "index": 37,
+          "CPU_address": 62297,
+          "source_name": "Station.DrawEquipmentPurchase.Entry",
+          "stored_word": 31525,
+          "dispatch_target": 31525
+        },
+        {
+          "index": 38,
+          "CPU_address": 62313,
+          "source_name": "Station.DrawEquipmentList.Entry",
+          "stored_word": 29223,
+          "dispatch_target": 29223
+        },
+        {
+          "index": 39,
+          "CPU_address": 62329,
+          "source_name": "Station.DrawEquipmentInfo.Entry",
+          "stored_word": 27318,
+          "dispatch_target": 27318
+        },
+        {
+          "index": 40,
+          "CPU_address": 62345,
+          "source_name": "Station.DrawContextMenu.Entry",
+          "stored_word": 30083,
+          "dispatch_target": 30083
+        },
+        {
+          "index": 41,
+          "CPU_address": 62361,
+          "source_name": "Station.DrawEnvironmentPanel.Entry",
+          "stored_word": 27557,
+          "dispatch_target": 27557
+        },
+        {
+          "index": 42,
+          "CPU_address": 62377,
+          "source_name": "Station.DrawGameSettings.Entry",
+          "stored_word": 30263,
+          "dispatch_target": 30263
+        },
+        {
+          "index": 43,
+          "CPU_address": 62393,
+          "source_name": "Station.DrawSaveSlotPanel.Entry",
+          "stored_word": 29842,
+          "dispatch_target": 29842
+        },
+        {
+          "index": 44,
+          "CPU_address": 62409,
+          "source_name": "Station.DrawLoadSlotPanel.Entry",
+          "stored_word": 29979,
+          "dispatch_target": 29979
+        },
+        {
+          "index": 45,
+          "CPU_address": 62425,
+          "source_name": "Station.DrawWelcomePanel.Entry",
+          "stored_word": 31061,
+          "dispatch_target": 31061
+        }
+      ]
+    },
+    "all_original_dispatch_targets_outside_icon_body": true,
+    "runtime_pointer_invariance_proved": false,
+    "draw_list_containing_only_original_DrawHandler_words_proved": false,
+    "MoveItemToTail_append_argument_is_original_DrawHandler_proved": false
+  },
+  "excluded_from_CopyWindowIcon_body": [
+    40992,
+    41051
+  ],
+  "end_exclusive": true,
+  "assumptions": [
+    "Исходные opcode и таблица направлений не изменены",
+    "ApplyPointerInput получает A=0..63",
+    "В FillWindowBody TextWindow.Width=8..255 пикселей",
+    "Цепочка возвратов заливки и вызывающий стек исправны",
+    "Нет вмешательства IRQ/NMI или иных писателей во время выбранного пути"
+  ],
+  "remaining_handler_producers_exhausted": false,
+  "other_phase_entries_exhausted": false,
+  "CopyWindowIcon_globally_unused_proved": false,
+  "Flags_bit3_global_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

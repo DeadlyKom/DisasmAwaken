@@ -8,7 +8,7 @@
     "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
     "StationBootBoundItemIndicesVerification.json": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
     "WindowIconBoundIndicesVerification.json": "bfeeeb45e3ce9efd1227b35f4e8cf9ee071a283d4d099a005bf566c57d9c0263",
-    "StationCombinedDrawTailVerification.json": "a557a9c0dfe7021f33614c45e25946d92bc6e97de0de38483bb75ee6dcab4697"
+    "StationCombinedDrawTailVerification.json": "52677030dd5e2073f76de5079c4ff60061aa593148c112b1c94b505eb0bc9ced"
   },
   "checked_source_path": "Source/Station/RebuildInterface.asm",
   "checked_source_sha256": "aea15f062adaf41307039f1172882218034cf2929d8d552bf605c26c4b4bea05",

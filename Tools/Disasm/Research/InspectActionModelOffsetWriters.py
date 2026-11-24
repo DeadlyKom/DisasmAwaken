@@ -11,6 +11,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def registered_producer_mutations(code, stores, modified):
+    """Проверка известных записей в opcode, смещения и операнды исследуемых писателей."""
+    spans = [(pc, pc + len(bytes.fromhex(code[pc]['hex'])), 'indexed_store') for pc in stores]
+    spans += [(0x79B7, 0x79DF, 'alternate_model_preparation'),
+              (0x7BE0, 0x7BF6, 'scheduled_model_preparation'),
+              (0xE8C8, 0xE8D1, 'linked_model_preparation'),
+              (0xF444, 0xF44B, 'periodic_model_preparation')]
+    checked = []
+    for start, end, purpose in spans:
+        writers = [row for row in modified if row.get('target_region', row['region']) == 'Action'
+                   and row['target'] < end and row['target'] + row['size'] > start]
+        expected = [(0x79C0, 0x79DE, 1, 5)] if purpose == 'alternate_model_preparation' else []
+        actual = [(row['writer'], row['target'], row['size'], row['target_bank']) for row in writers]
+        assert actual == expected, ('Новый изменяемый участок писателя ModelOffset', start, actual)
+        checked.append(dict(start=start, end_exclusive=end, purpose=purpose,
+                            registered_writes=[dict(writer=w, target=t, size=n, target_bank=b)
+                                               for w, t, n, b in actual]))
+    return dict(checked_spans=checked, indexed_store_instructions_have_registered_mutations=False,
+                only_preparation_mutation_is_known_even_bias=True,
+                registry_is_not_complete_proof_against_indirect_or_block_writes=True)
+
+
 def check_wide_vector_aliases(baseline, model_targets):
     from CheckMusic import PC, SP, Simulator, get_registers
 
@@ -125,7 +147,9 @@ def inspect():
     # Полная область XOR двух байтов генератора, без предположения о распределении.
     random_values = sorted({(((left ^ right) & 0x1C) | 0x40) + bias
                             for left in range(256) for right in range(256) for bias in (0, 0x20)})
-    modified = json.loads((reports / 'ModifiedCode.json').read_bytes())
+    modified_bytes = (reports / 'ModifiedCode.json').read_bytes()
+    modified = json.loads(modified_bytes)
+    producer_mutations = registered_producer_mutations(code, stores, modified)
     bias_writers = [r for r in modified if r.get('target_region', r['region']) == 'Action'
                     and r['target'] <= 0x79DE < r['target'] + r['size']]
     assert len(bias_writers) == 1 and bias_writers[0]['writer'] == 0x79C0
@@ -183,6 +207,8 @@ def inspect():
     assert all(not execution_cases[n]['ModelOffset_writes'] for n in count_report['result_domain'])
     report = dict(passed=True, method='original_indexed_store_inventory_and_producer_value_domains',
         original_disk_sha256=manifest['sha256'], control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        modified_code_registry_sha256=sha256(modified_bytes).hexdigest(),
+        registered_producer_mutations=producer_mutations,
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_Action_instructions_checked=len(code), indexed_offset_6_write_sites=sorted(stores),
         named_ModelOffset_writer_domains=[dict(pc=pc, operation=code[pc]['operation'], values=values)

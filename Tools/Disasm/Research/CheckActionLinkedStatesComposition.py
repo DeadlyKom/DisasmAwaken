@@ -3,6 +3,8 @@
 Документация: ../../../Docs/ActionLinkedTargetState.md#общий-хвост-и-косвенный-выход
 """
 from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 import argparse,json,sys
 from CheckIntro import ROOT
 from CheckActionParameterActivation import RecordedBanks,flat_action
@@ -32,7 +34,25 @@ def profiles(state=2):
                 for a in (0,127,255):yield linked,code,carry,a,'external_F142_entry'
 
 
-def main(state=2,unrestricted=False,diagnostic_case=None,original_code_contract=False):
+def main(state=2,unrestricted=False,diagnostic_case=None,original_code_contract=False,record_links_only=False):
+    # Проверка дисковых байтов исключает незаметную подмену исходного ACTION
+    # перед отдельной серией для физических записей и специального PLAYER.
+    provenance = None
+    if record_links_only:
+        disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+        manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+        assert sha256(disk).hexdigest()==manifest['sha256']
+        entry=next(row for row in manifest['entries'] if row['slot']==17)
+        payload=(ROOT/'Tools/Disasm/Extracted/Active/17_ACTION.C.bin').read_bytes()
+        assert payload==disk[entry['offset']:entry['offset']+entry['length']]
+        provenance=dict(original_disk_sha256=manifest['sha256'],
+            action_payload_sha256=sha256(payload).hexdigest(),
+            source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+            supporting_scripts_sha256={name:sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                for name in ('ReferenceActionLinkedTargetState.py','ReferenceActionRecordFilters.py',
+                    'ReferenceActionObjectOffsetVector.py','CheckActionObjectOffsetTransfer.py',
+                    'CheckActionParameterActivation.py','CheckControlsTextQueue.py','ReferenceActionLogRatio.py') +
+                    (('ReferenceActionLinkedPhaseState.py',) if state==5 else ())})
     flat=flat_action();flat[0x9100:0x9200]=[v&255 for v in LOG];flat[0x9200:0x9300]=[v>>8 for v in LOG];flat[0x9300:0x9400]=EXP
     banks=[bytearray([0xA0+i]*0x4000) for i in range(8)]
     banks[5],banks[2],banks[0]=bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
@@ -49,6 +69,9 @@ def main(state=2,unrestricted=False,diagnostic_case=None,original_code_contract=
             diagnostic_model_trace.append(dict(pc=entry,registers=list(child.r),count=child.byte(0x9BA3),points=[child.word(a) for a in (0xCF0B,0xCF0D,0xCF1B,0xCF1D)]))
         Clipping.helper=traced_helper
     for serial,(linked,code,mode,saved,profile) in enumerate(profiles(state)):
+        # Выбор домена относится только к проверке, исходный код по-прежнему
+        # принимает полный байт без ограничения адреса создаваемой ссылки.
+        if record_links_only and linked not in (*range(27),255):continue
         if diagnostic_case is not None and serial!=diagnostic_case:continue
         memory.recording=False
         for page in range(8):memory.banks[page][:]=baseline[page]
@@ -164,9 +187,10 @@ def main(state=2,unrestricted=False,diagnostic_case=None,original_code_contract=
         inside_fixed_packet_R_proved=True,fixed_clipped_packet_R_supported=True,assembly_executed=False,native_execution=False)
         (ROOT/f'Tools/Disasm/Reports/ActionLinkedStatesSingleCaseVerification_State{state:02X}_Case{diagnostic_case}.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(result));return
-    assert counts.total()==(44656 if state==2 else 44032) and paths['saved_state_indirect'] and paths['tail_state12'] and paths['counter_expired_spawn']
-    result=dict(passed=True,total_cases=counts.total(),profiles=dict(counts),paths=dict(paths),boundaries=dict(boundaries),
-        all_256_link_indices_by_52_class_codes=True,all_256_saved_states_on_class9_paths=True,
+    expected_cases=(9088 if state==2 else 8464) if record_links_only else (44656 if state==2 else 44032)
+    assert counts.total()==expected_cases and paths['saved_state_indirect'] and paths['tail_state12'] and paths['counter_expired_spawn']
+    result=dict(passed=True,state=state,total_cases=counts.total(),profiles=dict(counts),paths=dict(paths),boundaries=dict(boundaries),
+        all_256_link_indices_by_52_class_codes=not record_links_only,all_256_saved_states_on_class9_paths=True,
         actual_class_dispatch_nearest_spawn_context_geometry_and_overlay_children_executed=True,
         overlay_calls_reached=paths['overlay_returned'],
         exact_registers_except_R_on_renderer=True,exact_R_cases_including_proved_inside_lines=r_cases,
@@ -176,16 +200,22 @@ def main(state=2,unrestricted=False,diagnostic_case=None,original_code_contract=
         maximum_observed_additional_stack_bytes=depth,saved_state_index_SLA_wrap_preserved=True,
         indirect_next_handler_executed=False,common_F0F8_executed=True,ordinary_common_paths_external_return_executed=True,
         original_code_contract=original_code_contract,modified_code_boundaries_are_not_external_returns=True,renderer_R_proved=(r_cases==counts.total()),
-        out_of_record_array_profiles_use_current_overlay_marker=not unrestricted,
+        out_of_record_array_profiles_use_current_overlay_marker=not unrestricted and not record_links_only,
         unrestricted_out_of_array_overlay_profile_proved=unrestricted,
         external_F142_uses_input_Carry_instead_of_reading_R=(state==2),
         complete_input_product_exhausted=False,assembly_executed=False,irq_executed=False,native_execution=False)
     if state==5:result['uses_prior_global_inputs_without_LoadLinkedRecordVectors']=True
-    path=ROOT/('Tools/Disasm/Reports/'+('ActionLinkedTargetState' if state==2 else 'ActionLinkedPhaseState')+('Unrestricted' if unrestricted else '')+('OriginalCodeContract' if original_code_contract else '')+'CompositionVerification.json')
+    if record_links_only:
+        result.update(record_link_domain=list(range(27))+[255],
+            record_index_26_and_special_255_share_PLAYER_address=0xA780,
+            caller_link_domain_invariant_proved=False, original_action_payload_verified=True,
+            provenance=provenance)
+    path=ROOT/('Tools/Disasm/Reports/'+('ActionLinkedTargetState' if state==2 else 'ActionLinkedPhaseState')+('RecordLinks' if record_links_only else '')+('Unrestricted' if unrestricted else '')+('OriginalCodeContract' if original_code_contract else '')+'CompositionVerification.json')
     temporary=path.with_suffix('.json.tmp');temporary.write_text(json.dumps(result,indent=2)+'\n','utf-8');temporary.replace(path)
     print(json.dumps(result,indent=2))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--unrestricted-out-of-array-overlay',action='store_true');parser.add_argument('--diagnostic-case',type=int);parser.add_argument('--state',type=int,choices=(2,5),default=2);parser.add_argument('--original-code-contract',action='store_true')
-    args=parser.parse_args();main(state=args.state,unrestricted=args.unrestricted_out_of_array_overlay,diagnostic_case=args.diagnostic_case,original_code_contract=args.original_code_contract)
+    parser.add_argument('--record-links-only',action='store_true')
+    args=parser.parse_args();main(state=args.state,unrestricted=args.unrestricted_out_of_array_overlay,diagnostic_case=args.diagnostic_case,original_code_contract=args.original_code_contract,record_links_only=args.record_links_only)

@@ -1,0 +1,497 @@
+{
+  "passed": true,
+  "cases": 4096,
+  "physical_ends": 16,
+  "byte_values_per_end": 256,
+  "original_FF_cases": 16,
+  "counter8_and_counter0A_produced_by_original_code": true,
+  "actual_read_PC": 31585,
+  "footer_write_count": 0,
+  "complete_external_returns_per_case": 9,
+  "final_prefix_stops_before_SetCountdown_or_NextRandomWord0": true,
+  "final_prefix_external_return_executed": false,
+  "producer_sha256": "349ca38ab11e440d81e3ac58940501653a586b346c953cd7b80f774b41506999",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ACTION_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+  "admitted_opcode_domain_report_sha256": "c3b130c3417076ac866f0b3177bd9bec20dcc2a16fe282729ac89a88e1be1436",
+  "dependency_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "ReferenceActionRecordFilters.py": "3b074ebcee2ee894a27b94ed3d88494a7241ee4990d0541316c88e6c4c215988"
+  },
+  "profiles": [
+    {
+      "end_index": 0,
+      "address": 30737,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "a8cd260b992b57764b9b6d1cfd52d6c42e0707e323aa4d9d180b92f868a06728",
+      "original_FF_witness": {
+        "end_index": 0,
+        "address": 30737,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 1,
+      "address": 30787,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "c6a00418ec9b064c2aa52e37c0a3e607d7ad842b20ddaa2bade591ddd478ec8c",
+      "original_FF_witness": {
+        "end_index": 1,
+        "address": 30787,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 2,
+      "address": 30777,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "3f0ffd4c500071fcbfc212ebd71dbc601d7de19240b028c82d1da5b09635926a",
+      "original_FF_witness": {
+        "end_index": 2,
+        "address": 30777,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 3,
+      "address": 30687,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "bb66b9a79b76ed3e428ac18061199f940b9b142589d684968b5e9f796073d1a9",
+      "original_FF_witness": {
+        "end_index": 3,
+        "address": 30687,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 4,
+      "address": 30667,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "85ee352aef7bd931c1797999e554cf0b2d0874782c0e82f89fcb75e616e6bca5",
+      "original_FF_witness": {
+        "end_index": 4,
+        "address": 30667,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 5,
+      "address": 30657,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "1953e04137dbf9d8fad0b561ccfa897eb29044ca073b158b97cc0764e5f80cb8",
+      "original_FF_witness": {
+        "end_index": 5,
+        "address": 30657,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 6,
+      "address": 30707,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "7651aadf134604ff14c4ff4164d77cf3e67f18a7906aaba78beb063fd8bfa8c3",
+      "original_FF_witness": {
+        "end_index": 6,
+        "address": 30707,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 7,
+      "address": 30697,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "5f5504a76a90fbb8e959255df77dd965ea0a948d24a7c1ade1eea664dfc08fa8",
+      "original_FF_witness": {
+        "end_index": 7,
+        "address": 30697,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 8,
+      "address": 30757,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "b42770c0ed7e612a56f02fcf528c9e5622e62a0fcfa5744910103a02f30ebc14",
+      "original_FF_witness": {
+        "end_index": 8,
+        "address": 30757,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 9,
+      "address": 30717,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "a0211d7f974a5de6524898a2caefb230972728bf494f582e940c30a7b7727bb2",
+      "original_FF_witness": {
+        "end_index": 9,
+        "address": 30717,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 10,
+      "address": 30727,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "43d304a183c58238d416a63db5b0217d90363d74b8fadab8818cda3362a668b9",
+      "original_FF_witness": {
+        "end_index": 10,
+        "address": 30727,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 11,
+      "address": 30807,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "da0b36954603afcf825e6aeae4d78f2f795fe54863a4437c6912c9275dbedb9c",
+      "original_FF_witness": {
+        "end_index": 11,
+        "address": 30807,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 12,
+      "address": 30767,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "2aa4f23ace9292e27f4d78d7f5f95f26026fe9fcc8f73f438d98578b2c5bb553",
+      "original_FF_witness": {
+        "end_index": 12,
+        "address": 30767,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 13,
+      "address": 30677,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "1df8c357036b4c69f076d4ab997385a27ed9cf05336dc22054b0d5f9c716bd6e",
+      "original_FF_witness": {
+        "end_index": 13,
+        "address": 30677,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 14,
+      "address": 30797,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "3b3d24d587bc06c585f7f210a776d4d88e5d9ad64020ff69dbc2b956eac78aa2",
+      "original_FF_witness": {
+        "end_index": 14,
+        "address": 30797,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "end_index": 15,
+      "address": 30747,
+      "cases": 256,
+      "SetCountdown_handoffs": 128,
+      "NextRandomWord0_handoffs": 128,
+      "trace_sha256": "a309b005c6298dfa61ee5218874e9be67c5a05bb86e3e876245b917a30583f71",
+      "original_FF_witness": {
+        "end_index": 15,
+        "address": 30747,
+        "read_value": 255,
+        "prefix_handoff_PC": 31590,
+        "handoff_A": 254,
+        "counter_writes": [
+          [
+            31144,
+            255
+          ],
+          [
+            31156,
+            8
+          ],
+          [
+            31144,
+            10
+          ]
+        ]
+      }
+    }
+  ],
+  "prepared_opcode": 3,
+  "prepared_initial_alternate_A": 11,
+  "initial_phase": 1,
+  "caller_BC_reset_to_target_minus_one_each_call": true,
+  "prepared_no_free_slots_camera_and_Stream0": true,
+  "full_frame_or_natural_opcode_register_and_position_origin_proved": false,
+  "global_field_role_or_unusedness_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,10 +1,92 @@
 {
-  "method": "actual_file_include_order_physical_offsets_and_disp_origins_against_source_map",
+  "method": "active_source_map_and_archived_original_bytes_include_order_offsets_and_origins",
   "passed": true,
-  "files": 41,
-  "ranges_checked": 2469,
-  "physical_assertions_checked": 2921,
+  "files": 45,
+  "ranges_checked": 2698,
+  "physical_assertions_checked": 3144,
+  "archives": [
+    {
+      "slot": 44,
+      "path": "Source/Files/44_BASIC.inc",
+      "origin": 0,
+      "disk_offset": 553728,
+      "physical_bytes": 256,
+      "instructions": 0,
+      "structured_bytes": 13,
+      "ranges": 3,
+      "physical_assertions": 4
+    },
+    {
+      "slot": 45,
+      "path": "Source/Files/45_RUN.inc",
+      "origin": 24576,
+      "disk_offset": 553984,
+      "physical_bytes": 15616,
+      "instructions": 491,
+      "structured_bytes": 47,
+      "ranges": 36,
+      "physical_assertions": 37
+    },
+    {
+      "slot": 46,
+      "path": "Source/Files/46_ENGINE.inc",
+      "origin": 16384,
+      "disk_offset": 569600,
+      "physical_bytes": 4352,
+      "instructions": 1325,
+      "structured_bytes": 653,
+      "ranges": 87,
+      "physical_assertions": 88
+    },
+    {
+      "slot": 47,
+      "path": "Source/Files/47_START.inc",
+      "origin": 24576,
+      "disk_offset": 573952,
+      "physical_bytes": 33024,
+      "instructions": 12077,
+      "structured_bytes": 1144,
+      "ranges": 76,
+      "physical_assertions": 77
+    }
+  ],
+  "archive_instructions_checked": 13893,
+  "archive_physical_bytes_checked": 53248,
   "errors": [],
   "assembly_executed": false,
-  "misplaced_code_probe_rejected": true
+  "misplaced_code_probe_rejected": true,
+  "archive_negative_probes": [
+    {
+      "file": "44_BASIC.inc",
+      "mutation": [
+        "#0004, #00E0",
+        "#0005, #00E0"
+      ],
+      "rejected": true
+    },
+    {
+      "file": "45_RUN.inc",
+      "mutation": [
+        "disp #6000",
+        "disp #6001"
+      ],
+      "rejected": true
+    },
+    {
+      "file": "46_ENGINE.inc",
+      "mutation": [
+        "disp #4000",
+        "disp #4001"
+      ],
+      "rejected": true
+    },
+    {
+      "file": "47_START.inc",
+      "mutation": [
+        "disp #C000",
+        "disp #C001"
+      ],
+      "rejected": true
+    }
+  ]
 }

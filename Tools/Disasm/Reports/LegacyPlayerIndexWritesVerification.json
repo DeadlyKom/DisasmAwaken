@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "producer_sha256": "47c0062bf10ec9d6fe5503984d21c369b0963985f9b38e81755271d5f07a8842",
+  "parent_sha256": "3c3c23bd35053e0da5414b66bf84881105fb2ffb3976f74116b33cd7163a0699",
+  "historical_parent_report_sha256": "1adc7e247d5020f5933fed0c3ca5a4b123f4068959afb76de190dd35b04c9140",
+  "historical_parent_report_and_result_unchanged": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "events": [
+    {
+      "profile": 4,
+      "PC": 43836,
+      "address": 39884,
+      "physical_bank": 2,
+      "source": 37825,
+      "source_physical_bank": 2,
+      "old_value": 0,
+      "value": 0,
+      "source_value": 0
+    },
+    {
+      "profile": 4,
+      "PC": 43836,
+      "address": 39883,
+      "physical_bank": 2,
+      "source": 37824,
+      "source_physical_bank": 2,
+      "old_value": 0,
+      "value": 0,
+      "source_value": 0
+    },
+    {
+      "profile": 5,
+      "PC": 43836,
+      "address": 39884,
+      "physical_bank": 2,
+      "source": 37825,
+      "source_physical_bank": 2,
+      "old_value": 0,
+      "value": 0,
+      "source_value": 0
+    },
+    {
+      "profile": 5,
+      "PC": 43836,
+      "address": 39883,
+      "physical_bank": 2,
+      "source": 37824,
+      "source_physical_bank": 2,
+      "old_value": 0,
+      "value": 0,
+      "source_value": 0
+    }
+  ],
+  "prepared_legacy_entry_frame_and_CONTROL0_sector_coordinates": true,
+  "PANEL_profiles_completed": 4,
+  "CONTROL0_profiles_stopped_inside_LDDR": 2,
+  "original_DOS_and_LDDR_executed": true,
+  "repair_of_overwritten_code_performed": false,
+  "later_wide_motion_not_executed": true,
+  "normal_game_reachability_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

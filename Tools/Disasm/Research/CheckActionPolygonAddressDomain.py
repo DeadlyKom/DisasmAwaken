@@ -4,6 +4,7 @@
 """
 from hashlib import sha256
 import json
+from pathlib import Path
 
 from CheckIntro import ROOT
 from CheckActionParameterActivation import flat_action, RecordedBanks, Simulator, get_registers, PC, SP
@@ -104,6 +105,15 @@ def inspect():
     # Исполнение исходного узкого треугольника, который даёт лишние переносы и неизменённые записи вне буфера.
     pixel_sites = {pc for pc,r in code.items() if pc < 0xD268 and r['operation'] == 'LD (BC),A'}
     assert len(pixel_sites) == 34
+    # Проверка целей развёрнутой середины при двух разных байтах колонки в пределах 0..31.
+    assert [code[pc]['operation'] for pc in (0xD234,0xD236,0xD238,0xD239,0xD243)] == [
+        'SUB IYH','JR NC,#D246','ADD A,A','LD (#D244),A','JP #D100']
+    span_targets = sorted({0xD100 | ((-2 * difference) & 255) for difference in range(1,32)})
+    assert span_targets == list(range(0xD1C2,0xD200,2)) and 0xD1C0 not in span_targets
+    ordinary_sites = pixel_sites - {0xD1C0}
+    assert ordinary_sites == set(range(0xD1C2,0xD1FE,2)) | {0xD208,0xD240,0xD255}
+    model_targets = [0x9B8E] + [0xA106 + 64 * index for index in range(27)]
+    assert all(not 0x8000 <= address < (high_byte_bound+1)*256 for address in model_targets)
     witness = []
     vertices = ((0,254),(0,255),(95,255))
     for mode in range(5):
@@ -139,6 +149,8 @@ def inspect():
         witness.append(dict(mode=mode,maximum_pixel_store_address=maximum,
             outside_buffer_unchanged_store_attempts=outside,CPU_instructions=count))
     report = dict(passed=True,original_disk_sha256=manifest['sha256'],
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        control_flow_sha256=sha256((reports/'ControlFlow.json').read_bytes()).hexdigest(),
         original_instruction_sites_checked=len(code),rounding_cases=rounding_cases,
         possible_excess_step_profiles=possible_excess_steps,packed_carry_cases=packed_cases,
         unchanged_pixel_cases=unchanged_cases,
@@ -147,6 +159,12 @@ def inspect():
         coordinate_limits=dict(First=[0,95],Second=[0,255]),
         high_byte_bound_cases=high_byte_cases,conservative_pixel_address_range=[0x8000,(high_byte_bound+1)*256],
         derived_changed_pixel_address_range=[0x8000,0x8C00],
+        ModelOffset_nonintersection=dict(qualified_pixel_sites=sorted(ordinary_sites),
+            internal_entry_not_covered_by_normal_dispatch=0xD1C0,
+            middle_dispatch_targets=span_targets, fixed_bank2_model_targets=model_targets,
+            destination_range_end_exclusive=(high_byte_bound+1)*256,
+            original_prepared_entry_convex_geometry_tables_and_no_IRQ_required=True,
+            all_game_contours_or_arbitrary_internal_entries_proved=False),
         derivation=['Целый шаг до коррекции равен следующей границе либо следующей границе плюс один',
                     'Лишний Carry возможен только перед фазой 7 при исправленной левой границе 255',
                     'При неубывающих наклонах левой цепочки после этого все её границы остаются 255',

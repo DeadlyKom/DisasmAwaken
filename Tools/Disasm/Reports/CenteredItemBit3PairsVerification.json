@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "producer_sha256": "d36eb24ec8f17da1e5ea9a1ceaca648555f8abd70da5b1ca58bb161f7de69944",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helper_sha256": "03bd56077b084c752ffe34a073a6777eb0cd6044f53627a4098f890506eea855",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "original_registered_instructions_checked": 11928,
+  "pairs": 512,
+  "independent_Flags_pairs_per_geometry_and_text": 128,
+  "geometries": [
+    [
+      0,
+      0,
+      8,
+      4
+    ],
+    [
+      16,
+      12,
+      16,
+      12
+    ]
+  ],
+  "texts": [
+    "410d420a",
+    "4f4e452054574f0d544852454520464f55520a"
+  ],
+  "instruction_count_range": [
+    2867,
+    10076
+  ],
+  "same_PC_path_at_every_step": true,
+  "all_final_registers_identical": true,
+  "final_RAM_differences_only_source_Flags_bit3": true,
+  "full_bitmap_attributes_owner_map_stack_and_modified_operands_compared": true,
+  "geometry_text_input_context_and_empty_owner_table_prepared": true,
+  "IRQ_executed": false,
+  "bank_switching_modelled": false,
+  "all_geometries_inputs_interrupt_schedules_or_global_nonuse_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

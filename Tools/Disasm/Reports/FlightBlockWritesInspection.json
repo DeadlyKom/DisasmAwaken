@@ -1,0 +1,3997 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "56e9c8a38c5d20180bcb12e6f079976cf38f377971405016315f935728aad5d4",
+  "decoder_crosscheck_source_sha256": "982e9a967f29a22f7e21a907df1713598121e8cd45f31b6230923ba1cd115b00",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "checked_instructions_by_phase": {
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632
+  },
+  "instruction_positions": 68,
+  "operation_counts": {
+    "LDIR": 34,
+    "LDI": 33,
+    "LDDR": 1
+  },
+  "sites_by_phase": {
+    "ActionBoot": 11,
+    "Action": 43,
+    "ThreeD": 0,
+    "Voxel": 0,
+    "Controls": 14
+  },
+  "block_input_port_sites": [],
+  "sites": [
+    {
+      "region": "ActionBoot",
+      "PC": 24597,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "file_offset": 21,
+      "disk_offset": 236309,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          49153,
+          56064
+        ],
+        "HL": 49152,
+        "DE": 49153,
+        "BC": 6911,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 1,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true,
+        "if_bank2_selected_fixed_RAM_alias_range_end_exclusive": [
+          32769,
+          39680
+        ],
+        "unlocked_7FFD_selects_bank7_otherwise_initial_locked_bank": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24614,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "file_offset": 38,
+      "disk_offset": 236326,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16385,
+          22529
+        ],
+        "HL": 16384,
+        "DE": 16385,
+        "BC": 6144,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24621,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "file_offset": 45,
+      "disk_offset": 236333,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          22529,
+          22913
+        ],
+        "HL": 22528,
+        "DE": 22529,
+        "BC": 384,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24628,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "file_offset": 52,
+      "disk_offset": 236340,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          22913,
+          23296
+        ],
+        "HL": 22912,
+        "DE": 22913,
+        "BC": 383,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24640,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "file_offset": 64,
+      "disk_offset": 236352,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16896,
+          17402
+        ],
+        "HL": 24643,
+        "DE": 16896,
+        "BC": 506,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16906,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/InitializeFlight.asm",
+      "file_offset": 77,
+      "disk_offset": 236365,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          24576,
+          32655
+        ],
+        "DE": 24576,
+        "BC": 8079,
+        "prefix_start": 16900,
+        "original_contiguous_prefix": [
+          [
+            16900,
+            "LD DE,#6000"
+          ],
+          [
+            16903,
+            "LD BC,#1F8F"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16927,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/InitializeFlight.asm",
+      "file_offset": 98,
+      "disk_offset": 236386,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16918,
+        "original_contiguous_prefix": [
+          [
+            16918,
+            "LD HL,#42F4"
+          ],
+          [
+            16921,
+            "LD DE,#5CDD"
+          ],
+          [
+            16924,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16960,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/InitializeFlight.asm",
+      "file_offset": 131,
+      "disk_offset": 236419,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16951,
+        "original_contiguous_prefix": [
+          [
+            16951,
+            "LD HL,#42D9"
+          ],
+          [
+            16954,
+            "LD DE,#5CDD"
+          ],
+          [
+            16957,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16974,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/InitializeFlight.asm",
+      "file_offset": 145,
+      "disk_offset": 236433,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16965,
+        "original_contiguous_prefix": [
+          [
+            16965,
+            "LD HL,#42D0"
+          ],
+          [
+            16968,
+            "LD DE,#5CDD"
+          ],
+          [
+            16971,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17034,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/InitializeFlight.asm",
+      "file_offset": 205,
+      "disk_offset": 236493,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 17025,
+        "original_contiguous_prefix": [
+          [
+            17025,
+            "LD HL,#42FD"
+          ],
+          [
+            17028,
+            "LD DE,#5CDD"
+          ],
+          [
+            17031,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17073,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/ActionBoot/GetFileLocation.asm",
+      "file_offset": 244,
+      "disk_offset": 236532,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 17067,
+        "original_contiguous_prefix": [
+          [
+            17067,
+            "LD DE,#5CDD"
+          ],
+          [
+            17070,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 24696,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/ShowNoiseBeforeReload.asm",
+      "file_offset": 693,
+      "disk_offset": 236981,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          32768,
+          35840
+        ],
+        "DE": 32768,
+        "BC": 3072,
+        "prefix_start": 24685,
+        "original_contiguous_prefix": [
+          [
+            24685,
+            "LD DE,#8000"
+          ],
+          [
+            24688,
+            "LD A,R"
+          ],
+          [
+            24690,
+            "LD L,A"
+          ],
+          [
+            24691,
+            "LD H,#05"
+          ],
+          [
+            24693,
+            "LD BC,#0C00"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27252,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3249,
+      "disk_offset": 239537,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39710,
+          39711
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 0,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 0,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27254,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3251,
+      "disk_offset": 239539,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39711,
+          39712
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 1,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 1,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27256,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3253,
+      "disk_offset": 239541,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39712,
+          39713
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 2,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 2,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27258,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3255,
+      "disk_offset": 239543,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39713,
+          39714
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 3,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 3,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27260,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3257,
+      "disk_offset": 239545,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39714,
+          39715
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 4,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 4,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27262,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3259,
+      "disk_offset": 239547,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39715,
+          39716
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 5,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 5,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27264,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3261,
+      "disk_offset": 239549,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39716,
+          39717
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 6,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 6,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27266,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3263,
+      "disk_offset": 239551,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39717,
+          39718
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 7,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 7,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27268,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/PrepareBodyTransform.asm",
+      "file_offset": 3265,
+      "disk_offset": 239553,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39718,
+          39719
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 8,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 8,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27653,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3650,
+      "disk_offset": 239938,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39710,
+          39711
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 0,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 0,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27655,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3652,
+      "disk_offset": 239940,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39711,
+          39712
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 1,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 1,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27657,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3654,
+      "disk_offset": 239942,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39712,
+          39713
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 2,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 2,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27660,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3657,
+      "disk_offset": 239945,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39713,
+          39714
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 3,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 4,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27662,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3659,
+      "disk_offset": 239947,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39714,
+          39715
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 4,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 5,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27664,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3661,
+      "disk_offset": 239949,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39715,
+          39716
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 5,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 6,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27667,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3664,
+      "disk_offset": 239952,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39716,
+          39717
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 6,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 8,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27669,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3666,
+      "disk_offset": 239954,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39717,
+          39718
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 7,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 9,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 27671,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyAndTransformComponents.asm",
+      "file_offset": 3668,
+      "disk_offset": 239956,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39718,
+          39719
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 8,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 10,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 29115,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/PrepareHyperJumpRelay.asm",
+      "file_offset": 5112,
+      "disk_offset": 241400,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "DE": 22529,
+        "BC": 767,
+        "prefix_start": 29105,
+        "original_contiguous_prefix": [
+          [
+            29105,
+            "LD HL,#5800"
+          ],
+          [
+            29108,
+            "LD DE,#5801"
+          ],
+          [
+            29111,
+            "LD BC,#02FF"
+          ],
+          [
+            29114,
+            "LD (HL),L"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 29126,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/PrepareHyperJumpRelay.asm",
+      "file_offset": 5123,
+      "disk_offset": 241411,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16896,
+          16995
+        ],
+        "DE": 16896,
+        "BC": 99,
+        "prefix_start": 29117,
+        "original_contiguous_prefix": [
+          [
+            29117,
+            "LD HL,#71CB"
+          ],
+          [
+            29120,
+            "LD DE,#4200"
+          ],
+          [
+            29123,
+            "LD BC,#0063"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 16926,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/ReloadActionAfterHyperJump.asm",
+      "file_offset": 5158,
+      "disk_offset": 241446,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16384,
+          16865
+        ],
+        "DE": 16384,
+        "BC": 481,
+        "prefix_start": 16917,
+        "original_contiguous_prefix": [
+          [
+            16917,
+            "LD HL,#9BBD"
+          ],
+          [
+            16920,
+            "LD DE,#4000"
+          ],
+          [
+            16923,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 16937,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/ReloadActionAfterHyperJump.asm",
+      "file_offset": 5169,
+      "disk_offset": 241457,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16928,
+        "original_contiguous_prefix": [
+          [
+            16928,
+            "LD HL,#425A"
+          ],
+          [
+            16931,
+            "LD DE,#5CDD"
+          ],
+          [
+            16934,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 16958,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/ReloadActionAfterHyperJump.asm",
+      "file_offset": 5190,
+      "disk_offset": 241478,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39869,
+          40350
+        ],
+        "DE": 39869,
+        "BC": 481,
+        "prefix_start": 16949,
+        "original_contiguous_prefix": [
+          [
+            16949,
+            "LD HL,#4000"
+          ],
+          [
+            16952,
+            "LD DE,#9BBD"
+          ],
+          [
+            16955,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43068,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/StartFlight.asm",
+      "file_offset": 18492,
+      "disk_offset": 254780,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16384,
+          23296
+        ],
+        "DE": 16384,
+        "BC": 6912,
+        "prefix_start": 43059,
+        "original_contiguous_prefix": [
+          [
+            43059,
+            "LD HL,#C000"
+          ],
+          [
+            43062,
+            "LD DE,#4000"
+          ],
+          [
+            43065,
+            "LD BC,#1B00"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43760,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19184,
+      "disk_offset": 255472,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40732,
+          40733
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 1,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43762,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19186,
+      "disk_offset": 255474,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40733,
+          40734
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 1,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43768,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19192,
+      "disk_offset": 255480,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40734,
+          40791
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43770,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19194,
+      "disk_offset": 255482,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40735,
+          40792
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43772,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19196,
+      "disk_offset": 255484,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40736,
+          40793
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false,
+      "existing_conditional_ReuseByte_alias_examples": [
+        {
+          "index": 1,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 17084,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 33,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 104,
+            "source_address": 46272,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 35,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 18368,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 61,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 170,
+            "source_address": 33994,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 63,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 85,
+            "source_address": 17098,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 79,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 34243,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 83,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 170,
+            "source_address": 33490,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 105,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 188,
+            "source_address": 9425,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 131,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 17093,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 133,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 213,
+            "source_address": 17094,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 147,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 85,
+            "source_address": 35796,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 149,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 85,
+            "source_address": 35788,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 175,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 205,
+            "source_address": 43733,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 177,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 205,
+            "source_address": 43733,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 187,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 83,
+            "source_address": 46292,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 189,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 83,
+            "source_address": 46292,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 191,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 78,
+            "source_address": 48340,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 193,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 78,
+            "source_address": 48340,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 199,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 170,
+            "source_address": 33494,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 201,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 170,
+            "source_address": 33495,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 211,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 170,
+            "source_address": 34008,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 213,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 171,
+            "source_address": 34009,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 215,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 111,
+            "source_address": 5337,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 227,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 18139,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 229,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 255,
+            "source_address": 18140,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 231,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 128,
+            "source_address": 45788,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 233,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 128,
+            "source_address": 45788,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 243,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 58,
+            "source_address": 48093,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 245,
+          "first_write": {
+            "pc": 43772,
+            "address": 41240,
+            "value": 13,
+            "source_address": 48094,
+            "page_at_write": 20
+          }
+        }
+      ],
+      "normal_odd_ModelOffset_provenance_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43774,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19198,
+      "disk_offset": 255486,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40737,
+          40794
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43779,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19203,
+      "disk_offset": 255491,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40734,
+          40795
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 12,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43790,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19214,
+      "disk_offset": 255502,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40739,
+          40969
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 230,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false,
+      "existing_conditional_ReuseByte_alias_examples": [
+        {
+          "index": 143,
+          "first_write": {
+            "pc": 43790,
+            "address": 41240,
+            "value": 33,
+            "source_address": 26315,
+            "page_at_write": 20
+          }
+        },
+        {
+          "index": 145,
+          "first_write": {
+            "pc": 43790,
+            "address": 41240,
+            "value": 155,
+            "source_address": 26324,
+            "page_at_write": 20
+          }
+        }
+      ],
+      "normal_odd_ModelOffset_provenance_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43795,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/CopyObjectData.asm",
+      "file_offset": 19219,
+      "disk_offset": 255507,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          40735,
+          40970
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 68,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43836,
+      "operation": "LDDR",
+      "slot": 17,
+      "source": "Source/Action/UnpackResource.asm",
+      "file_offset": 19260,
+      "disk_offset": 255548,
+      "original_hex": "edb8",
+      "direction": -1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 0,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 1,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 2,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 3,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 4,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 5,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 6,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 7,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43968,
+      "operation": "LDIR",
+      "slot": 17,
+      "source": "Source/Action/UnpackResource.asm",
+      "file_offset": 19392,
+      "disk_offset": 255680,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 0,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 1,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 2,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 3,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 4,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 5,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 6,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 7,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 43993,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/UnpackResource.asm",
+      "file_offset": 19417,
+      "disk_offset": 255705,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 0,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 1,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 2,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 3,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 4,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 5,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 6,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 7,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60055,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35479,
+      "disk_offset": 271767,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41216,
+          41280,
+          41344,
+          41408,
+          41472,
+          41536,
+          41600,
+          41664,
+          41728,
+          41792,
+          41856,
+          41920,
+          41984,
+          42048,
+          42112,
+          42176,
+          42240,
+          42304,
+          42368,
+          42432,
+          42496,
+          42560,
+          42624,
+          42688,
+          42752
+        ],
+        "record_offset": 0,
+        "field_path": "Components.Component0.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60057,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35481,
+      "disk_offset": 271769,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41217,
+          41281,
+          41345,
+          41409,
+          41473,
+          41537,
+          41601,
+          41665,
+          41729,
+          41793,
+          41857,
+          41921,
+          41985,
+          42049,
+          42113,
+          42177,
+          42241,
+          42305,
+          42369,
+          42433,
+          42497,
+          42561,
+          42625,
+          42689,
+          42753
+        ],
+        "record_offset": 1,
+        "field_path": "Components.Component0.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60059,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35483,
+      "disk_offset": 271771,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41218,
+          41282,
+          41346,
+          41410,
+          41474,
+          41538,
+          41602,
+          41666,
+          41730,
+          41794,
+          41858,
+          41922,
+          41986,
+          42050,
+          42114,
+          42178,
+          42242,
+          42306,
+          42370,
+          42434,
+          42498,
+          42562,
+          42626,
+          42690,
+          42754
+        ],
+        "record_offset": 2,
+        "field_path": "Components.Component1.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60061,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35485,
+      "disk_offset": 271773,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41219,
+          41283,
+          41347,
+          41411,
+          41475,
+          41539,
+          41603,
+          41667,
+          41731,
+          41795,
+          41859,
+          41923,
+          41987,
+          42051,
+          42115,
+          42179,
+          42243,
+          42307,
+          42371,
+          42435,
+          42499,
+          42563,
+          42627,
+          42691,
+          42755
+        ],
+        "record_offset": 3,
+        "field_path": "Components.Component1.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60063,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35487,
+      "disk_offset": 271775,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41220,
+          41284,
+          41348,
+          41412,
+          41476,
+          41540,
+          41604,
+          41668,
+          41732,
+          41796,
+          41860,
+          41924,
+          41988,
+          42052,
+          42116,
+          42180,
+          42244,
+          42308,
+          42372,
+          42436,
+          42500,
+          42564,
+          42628,
+          42692,
+          42756
+        ],
+        "record_offset": 4,
+        "field_path": "Components.Component2.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Action",
+      "PC": 60065,
+      "operation": "LDI",
+      "slot": 17,
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "file_offset": 35489,
+      "disk_offset": 271777,
+      "original_hex": "eda0",
+      "direction": 1,
+      "repeated": false,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "one byte, including initial BC=0",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "addresses": [
+          41221,
+          41285,
+          41349,
+          41413,
+          41477,
+          41541,
+          41605,
+          41669,
+          41733,
+          41797,
+          41861,
+          41925,
+          41989,
+          42053,
+          42117,
+          42181,
+          42245,
+          42309,
+          42373,
+          42437,
+          42501,
+          42565,
+          42629,
+          42693,
+          42757
+        ],
+        "record_offset": 5,
+        "field_path": "Components.Component2.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 56053,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 23,
+      "disk_offset": 315159,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "fixed_non_ReuseByte_destination",
+        "range_end_exclusive": [
+          49152,
+          62464
+        ],
+        "upper_bank": 6,
+        "fixed_relocated_wrapper_and_unlocked_original_paging_no_IRQ_required": true,
+        "direct_original_banked_Entry_covered": false,
+        "global_unused_status_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56072,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 42,
+      "disk_offset": 315178,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "variable_length_potential_ReuseByte_copy",
+        "initial_DE": 32768,
+        "raw_BC_domain": [
+          0,
+          65535
+        ],
+        "original_PackedLength": 0,
+        "count_rule": "BC if BC!=0 else 65536",
+        "fixed_field_conditions": [
+          {
+            "ReuseByte_address": 41240,
+            "iteration_index": 8472,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8473,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41304,
+            "iteration_index": 8536,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8537,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41368,
+            "iteration_index": 8600,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8601,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41432,
+            "iteration_index": 8664,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8665,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41496,
+            "iteration_index": 8728,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8729,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41560,
+            "iteration_index": 8792,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8793,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41624,
+            "iteration_index": 8856,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8857,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41688,
+            "iteration_index": 8920,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8921,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41752,
+            "iteration_index": 8984,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 8985,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41816,
+            "iteration_index": 9048,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9049,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41880,
+            "iteration_index": 9112,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9113,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41944,
+            "iteration_index": 9176,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9177,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42008,
+            "iteration_index": 9240,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9241,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42072,
+            "iteration_index": 9304,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9305,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42136,
+            "iteration_index": 9368,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9369,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42200,
+            "iteration_index": 9432,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9433,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42264,
+            "iteration_index": 9496,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9497,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42328,
+            "iteration_index": 9560,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9561,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42392,
+            "iteration_index": 9624,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9625,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42456,
+            "iteration_index": 9688,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9689,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42520,
+            "iteration_index": 9752,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9753,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42584,
+            "iteration_index": 9816,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9817,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42648,
+            "iteration_index": 9880,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9881,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42712,
+            "iteration_index": 9944,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 9945,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42776,
+            "iteration_index": 10008,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 10009,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42840,
+            "iteration_index": 10072,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 10073,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42904,
+            "iteration_index": 10136,
+            "separate_PLAYER_numeric_candidate": true,
+            "first_nonzero_BC_that_reaches_address": 10137,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          }
+        ],
+        "original_opcode_and_control_preserved_for_all_iterations_required": true,
+        "code_stack_or_saved_length_clobber_may_prevent_completion": true,
+        "actual_full_zero_count_copy_or_normal_invocation_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56083,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 53,
+      "disk_offset": 315189,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "fixed_non_ReuseByte_destination",
+        "range_end_exclusive": [
+          57344,
+          65536
+        ],
+        "upper_bank": 1,
+        "fixed_relocated_wrapper_and_unlocked_original_paging_no_IRQ_required": true,
+        "direct_original_banked_Entry_covered": false,
+        "global_unused_status_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56091,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 61,
+      "disk_offset": 315197,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "variable_length_potential_ReuseByte_copy",
+        "initial_DE": 25600,
+        "raw_BC_domain": [
+          0,
+          65535
+        ],
+        "original_PackedLength": 0,
+        "count_rule": "BC if BC!=0 else 65536",
+        "fixed_field_conditions": [
+          {
+            "ReuseByte_address": 41240,
+            "iteration_index": 15640,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15641,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41304,
+            "iteration_index": 15704,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15705,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41368,
+            "iteration_index": 15768,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15769,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41432,
+            "iteration_index": 15832,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15833,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41496,
+            "iteration_index": 15896,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15897,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41560,
+            "iteration_index": 15960,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 15961,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41624,
+            "iteration_index": 16024,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16025,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41688,
+            "iteration_index": 16088,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16089,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41752,
+            "iteration_index": 16152,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16153,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41816,
+            "iteration_index": 16216,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16217,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41880,
+            "iteration_index": 16280,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16281,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 41944,
+            "iteration_index": 16344,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16345,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42008,
+            "iteration_index": 16408,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16409,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42072,
+            "iteration_index": 16472,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16473,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42136,
+            "iteration_index": 16536,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16537,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42200,
+            "iteration_index": 16600,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16601,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42264,
+            "iteration_index": 16664,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16665,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42328,
+            "iteration_index": 16728,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16729,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42392,
+            "iteration_index": 16792,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16793,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42456,
+            "iteration_index": 16856,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16857,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42520,
+            "iteration_index": 16920,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16921,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42584,
+            "iteration_index": 16984,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 16985,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42648,
+            "iteration_index": 17048,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 17049,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42712,
+            "iteration_index": 17112,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 17113,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42776,
+            "iteration_index": 17176,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 17177,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42840,
+            "iteration_index": 17240,
+            "separate_PLAYER_numeric_candidate": false,
+            "first_nonzero_BC_that_reaches_address": 17241,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          },
+          {
+            "ReuseByte_address": 42904,
+            "iteration_index": 17304,
+            "separate_PLAYER_numeric_candidate": true,
+            "first_nonzero_BC_that_reaches_address": 17305,
+            "zero_BC_reaches_address_in_unmodified_loop": true
+          }
+        ],
+        "original_opcode_and_control_preserved_for_all_iterations_required": true,
+        "code_stack_or_saved_length_clobber_may_prevent_completion": true,
+        "actual_full_zero_count_copy_or_normal_invocation_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56123,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 93,
+      "disk_offset": 315229,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "ReuseByte_restore_from_bank6",
+        "range_end_exclusive": [
+          35840,
+          49152
+        ],
+        "source_range_end_exclusive": [
+          49152,
+          62464
+        ],
+        "source_bank": 6,
+        "restored_fields": [
+          {
+            "ReuseByte_address": 41240,
+            "source_bank": 6,
+            "source_address": 54552,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54552,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41304,
+            "source_bank": 6,
+            "source_address": 54616,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54616,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41368,
+            "source_bank": 6,
+            "source_address": 54680,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54680,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41432,
+            "source_bank": 6,
+            "source_address": 54744,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54744,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41496,
+            "source_bank": 6,
+            "source_address": 54808,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54808,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41560,
+            "source_bank": 6,
+            "source_address": 54872,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54872,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41624,
+            "source_bank": 6,
+            "source_address": 54936,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 54936,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41688,
+            "source_bank": 6,
+            "source_address": 55000,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55000,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41752,
+            "source_bank": 6,
+            "source_address": 55064,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55064,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41816,
+            "source_bank": 6,
+            "source_address": 55128,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55128,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41880,
+            "source_bank": 6,
+            "source_address": 55192,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55192,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 41944,
+            "source_bank": 6,
+            "source_address": 55256,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55256,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42008,
+            "source_bank": 6,
+            "source_address": 55320,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55320,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42072,
+            "source_bank": 6,
+            "source_address": 55384,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55384,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42136,
+            "source_bank": 6,
+            "source_address": 55448,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55448,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42200,
+            "source_bank": 6,
+            "source_address": 55512,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55512,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42264,
+            "source_bank": 6,
+            "source_address": 55576,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55576,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42328,
+            "source_bank": 6,
+            "source_address": 55640,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55640,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42392,
+            "source_bank": 6,
+            "source_address": 55704,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55704,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42456,
+            "source_bank": 6,
+            "source_address": 55768,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55768,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42520,
+            "source_bank": 6,
+            "source_address": 55832,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55832,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42584,
+            "source_bank": 6,
+            "source_address": 55896,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55896,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42648,
+            "source_bank": 6,
+            "source_address": 55960,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 55960,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42712,
+            "source_bank": 6,
+            "source_address": 56024,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 56024,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42776,
+            "source_bank": 6,
+            "source_address": 56088,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 56088,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42840,
+            "source_bank": 6,
+            "source_address": 56152,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 56152,
+            "separate_PLAYER_numeric_candidate": false,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          },
+          {
+            "ReuseByte_address": 42904,
+            "source_bank": 6,
+            "source_address": 56216,
+            "prior_backup_bank": 6,
+            "prior_backup_address": 56216,
+            "separate_PLAYER_numeric_candidate": true,
+            "identity_only_if_prior_backup_and_code_preserved": true
+          }
+        ],
+        "fixed_relocated_wrapper_original_paging_and_backup_preserved_required": true,
+        "ordinary_direct_entry_or_real_temporary_module_return_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56152,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RunTemporaryModule.asm",
+      "file_offset": 122,
+      "disk_offset": 315258,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": null,
+      "global_ReuseByte_exclusion_proved": false,
+      "conditional_relocated_copy_domain": {
+        "kind": "fixed_non_ReuseByte_destination",
+        "range_end_exclusive": [
+          24576,
+          32768
+        ],
+        "upper_bank": null,
+        "fixed_relocated_wrapper_and_unlocked_original_paging_no_IRQ_required": true,
+        "direct_original_banked_Entry_covered": false,
+        "global_unused_status_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56484,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/RelocateStationReload.asm",
+      "file_offset": 454,
+      "disk_offset": 315590,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16384,
+          16640
+        ],
+        "DE": 16384,
+        "BC": 256,
+        "prefix_start": 56475,
+        "original_contiguous_prefix": [
+          [
+            56475,
+            "LD HL,#DCA9"
+          ],
+          [
+            56478,
+            "LD DE,#4000"
+          ],
+          [
+            56481,
+            "LD BC,#0100"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 16418,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/LoadStationDirectRelay.asm",
+      "file_offset": 493,
+      "disk_offset": 315629,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16409,
+        "original_contiguous_prefix": [
+          [
+            16409,
+            "LD HL,#4031"
+          ],
+          [
+            16412,
+            "LD DE,#5CDD"
+          ],
+          [
+            16415,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 56557,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/PrepareStationReload.asm",
+      "file_offset": 527,
+      "disk_offset": 315663,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "DE": 22529,
+        "BC": 767,
+        "prefix_start": 56547,
+        "original_contiguous_prefix": [
+          [
+            56547,
+            "LD HL,#5800"
+          ],
+          [
+            56550,
+            "LD DE,#5801"
+          ],
+          [
+            56553,
+            "LD BC,#02FF"
+          ],
+          [
+            56556,
+            "LD (HL),L"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 56585,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/PrepareStationReload.asm",
+      "file_offset": 555,
+      "disk_offset": 315691,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16384,
+          16896
+        ],
+        "DE": 16384,
+        "BC": 512,
+        "prefix_start": 56576,
+        "original_contiguous_prefix": [
+          [
+            56576,
+            "LD HL,#9BBD"
+          ],
+          [
+            56579,
+            "LD DE,#4000"
+          ],
+          [
+            56582,
+            "LD BC,#0200"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 56597,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/PrepareStationReload.asm",
+      "file_offset": 567,
+      "disk_offset": 315703,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          16896,
+          17152
+        ],
+        "DE": 16896,
+        "BC": 256,
+        "prefix_start": 56587,
+        "original_contiguous_prefix": [
+          [
+            56587,
+            "LD HL,#DD23"
+          ],
+          [
+            56590,
+            "LD DE,#4200"
+          ],
+          [
+            56593,
+            "PUSH DE"
+          ],
+          [
+            56594,
+            "LD BC,#0100"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 16916,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/LoadStationStateRelay.asm",
+      "file_offset": 601,
+      "disk_offset": 315737,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16907,
+        "original_contiguous_prefix": [
+          [
+            16907,
+            "LD HL,#4231"
+          ],
+          [
+            16910,
+            "LD DE,#5CDD"
+          ],
+          [
+            16913,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 16937,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/LoadStationStateRelay.asm",
+      "file_offset": 622,
+      "disk_offset": 315758,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          38971,
+          39452
+        ],
+        "DE": 38971,
+        "BC": 481,
+        "prefix_start": 16928,
+        "original_contiguous_prefix": [
+          [
+            16928,
+            "LD HL,#4000"
+          ],
+          [
+            16931,
+            "LD DE,#983B"
+          ],
+          [
+            16934,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    },
+    {
+      "region": "Controls",
+      "PC": 56749,
+      "operation": "LDIR",
+      "slot": 23,
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "file_offset": 719,
+      "disk_offset": 315855,
+      "original_hex": "edb0",
+      "direction": 1,
+      "repeated": true,
+      "destination_register": "DE",
+      "source_register": "HL",
+      "count_rule": "BC if BC!=0 else 65536",
+      "per_iteration_destination": "(initial_DE+direction*i)&65535",
+      "original_opcode_preserved_no_IRQ_required": true,
+      "ordinary_entry_destination_certificate": {
+        "range_end_exclusive": [
+          39719,
+          39791
+        ],
+        "DE": 39719,
+        "BC": 72,
+        "prefix_start": 56743,
+        "original_contiguous_prefix": [
+          [
+            56743,
+            "LD DE,#9B27"
+          ],
+          [
+            56746,
+            "LD BC,#0048"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      },
+      "global_ReuseByte_exclusion_proved": false
+    }
+  ],
+  "conditional_destination_certificates": 62,
+  "sites_with_existing_alias_examples": 2,
+  "remaining_sites_without_new_certificate_or_alias_examples": 0,
+  "bootstrap_EXX_linear_copy_states": [
+    {
+      "PC": 24597,
+      "HL": 49152,
+      "DE": 49153,
+      "BC": 6911,
+      "active_register_set": 1
+    },
+    {
+      "PC": 24614,
+      "HL": 16384,
+      "DE": 16385,
+      "BC": 6144,
+      "active_register_set": 0
+    },
+    {
+      "PC": 24621,
+      "HL": 22528,
+      "DE": 22529,
+      "BC": 384,
+      "active_register_set": 0
+    },
+    {
+      "PC": 24628,
+      "HL": 22912,
+      "DE": 22913,
+      "BC": 383,
+      "active_register_set": 0
+    },
+    {
+      "PC": 24640,
+      "HL": 24643,
+      "DE": 16896,
+      "BC": 506,
+      "active_register_set": 0
+    }
+  ],
+  "all_11_ActionBoot_local_destination_domains_checked": true,
+  "component_copy_prefix_groups": [
+    {
+      "prefix_start": 27246,
+      "end_exclusive": 27270,
+      "store_PCs": [
+        27252,
+        27254,
+        27256,
+        27258,
+        27260,
+        27262,
+        27264,
+        27266,
+        27268
+      ],
+      "destination_range_end_exclusive": [
+        39710,
+        39719
+      ],
+      "source_kind": "fixed_9B6F",
+      "source_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "BC_after_rule": "(initial_BC-9)&65535"
+    },
+    {
+      "prefix_start": 27650,
+      "end_exclusive": 27673,
+      "store_PCs": [
+        27653,
+        27655,
+        27657,
+        27660,
+        27662,
+        27664,
+        27667,
+        27669,
+        27671
+      ],
+      "destination_range_end_exclusive": [
+        39710,
+        39719
+      ],
+      "source_kind": "HL_at_prefix_entry",
+      "source_offsets": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "BC_after_rule": "(initial_BC-9)&65535"
+    }
+  ],
+  "large_effect_child_component_copies": [
+    {
+      "PC": 60055,
+      "record_offset": 0,
+      "field_path": "Components.Component0.Low"
+    },
+    {
+      "PC": 60057,
+      "record_offset": 1,
+      "field_path": "Components.Component0.High"
+    },
+    {
+      "PC": 60059,
+      "record_offset": 2,
+      "field_path": "Components.Component1.Low"
+    },
+    {
+      "PC": 60061,
+      "record_offset": 3,
+      "field_path": "Components.Component1.High"
+    },
+    {
+      "PC": 60063,
+      "record_offset": 4,
+      "field_path": "Components.Component2.Low"
+    },
+    {
+      "PC": 60065,
+      "record_offset": 5,
+      "field_path": "Components.Component2.High"
+    }
+  ],
+  "child_copy_pointer_checker_sha256": "6adaa44043728e4adf1ca84c9bdd06807d958c8cc9bbbc45d78437bd00381079",
+  "conditional_relocated_wrapper_domains": 6,
+  "temporary_module_marked_unused_status_unchanged": true,
+  "temporary_module_normal_invocation_or_full_execution_proved": false,
+  "object_copy_original_even_profiles": 128,
+  "object_copy_distinct_original_streams": 95,
+  "object_copy_maximum_original_even_stream_bytes": 238,
+  "alias_example_sites_overlap_even_index_certificates_outside_conditions": true,
+  "PANEL_block_domain_checker_sha256": "c9a933082213f855b2a168e6d477710bd3ed18da55d9c1b9df5866bf239719b9",
+  "PANEL_block_CPU_profiles_count": 8,
+  "existing_alias_report_sha256": "0acda6e74fc3b58eb84ef8ad1961c6d75665773a7268cee8fd5beb9dd6426fa4",
+  "existing_alias_CPU_report_rerun": false,
+  "CPU_executed": true,
+  "CPU_execution_scope": "8_isolated_original_PANEL_profiles_all_upper_banks",
+  "all_block_writer_entry_contexts_proved": false,
+  "implicit_stack_generated_code_and_disk_DMA_included": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

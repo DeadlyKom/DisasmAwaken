@@ -1,0 +1,528 @@
+{
+  "passed": true,
+  "producer_sha256": "1b39626b90860d8ed1ce12ea0ad0daa332cb5b319ebf8452ab2d655a9b175b71",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "parent_report_sha256": "73f8b143498a3cc5208b940071f8a4f0fbe11a85728dd48f8cc871852a04dde6",
+  "parent_producer_sha256": "1d8a1c5bb29ff6af68a8e55fb1b96ea866caa7b87447e197b6c1bff3c944aad7",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "fixed_ranges": [
+    {
+      "region": "StationBoot",
+      "PC": 25354,
+      "destination": 22529,
+      "length": 767,
+      "intersections": [],
+      "fresh_original_source_required": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 25366,
+      "destination": 16384,
+      "length": 693,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16393,
+      "destination": 25378,
+      "length": 7274,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16417,
+      "destination": 49153,
+      "length": 6911,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16515,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16541,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16570,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16596,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16661,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16687,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16804,
+      "destination": 32769,
+      "length": 256,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 28172,
+      "destination": 16384,
+      "length": 512,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 29781,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 29918,
+      "destination": 23773,
+      "length": 9,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 32373,
+      "destination": 55297,
+      "length": 767,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 32400,
+      "destination": 22529,
+      "length": 767,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 32432,
+      "destination": 16384,
+      "length": 512,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 32443,
+      "destination": 16896,
+      "length": 256,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 40657,
+      "destination": 34305,
+      "length": 767,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 40677,
+      "destination": 34049,
+      "length": 127,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 41450,
+      "destination": 55296,
+      "length": 768,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 41557,
+      "destination": 49152,
+      "length": 6144,
+      "intersections": [],
+      "fresh_original_source_required": false
+    },
+    {
+      "region": "Station",
+      "PC": 43288,
+      "destination": 38230,
+      "length": 59,
+      "intersections": [],
+      "fresh_original_source_required": false
+    }
+  ],
+  "upper_RAM_bank_domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shadow_physical_bank": 5,
+  "shadow_physical_offset": 8966,
+  "block_inventory_sites": 296,
+  "excluded_fixed_LDIR_sites": 23,
+  "excluded_unrolled_LDI_sites": 256,
+  "excluded_bounded_draw_shift_LDIR_sites": 2,
+  "excluded_bounded_secondary_point_shift_sites": 2,
+  "excluded_bounded_rebuild_shift_sites": 2,
+  "excluded_valid_pointer_LDI_sites": 4,
+  "excluded_valid_icon_LDI_sites": 4,
+  "excluded_original_backdrop_block_sites": 3,
+  "original_backdrops": {
+    "current_CPU_report_sha256": "aa50d2b64a1120de0ea2cefe10a31dff9f9c3da17c59abb8235de0a36d381cb9",
+    "producer_and_dependency_hashes_checked": true,
+    "current_control_flow_hash_checked": true,
+    "original_stream_count": 16,
+    "source_and_output": 49152,
+    "CPU_page": 19,
+    "block_sites": [
+      40728,
+      40860,
+      40885
+    ],
+    "scalar_sites": [
+      40763,
+      40892,
+      40935,
+      40937,
+      40974
+    ],
+    "own_data_domains": [
+      {
+        "PC": 40728,
+        "first": 50908,
+        "last": 56063,
+        "writes": 59378
+      },
+      {
+        "PC": 40763,
+        "first": 49152,
+        "last": 55983,
+        "writes": 21961
+      },
+      {
+        "PC": 40860,
+        "first": 49153,
+        "last": 56057,
+        "writes": 78615
+      },
+      {
+        "PC": 40885,
+        "first": 49162,
+        "last": 55877,
+        "writes": 867
+      },
+      {
+        "PC": 40892,
+        "first": 49163,
+        "last": 55878,
+        "writes": 867
+      },
+      {
+        "PC": 40935,
+        "first": 56058,
+        "last": 56062,
+        "writes": 48
+      },
+      {
+        "PC": 40937,
+        "first": 56059,
+        "last": 56063,
+        "writes": 48
+      },
+      {
+        "PC": 40974,
+        "first": 49153,
+        "last": 55290,
+        "writes": 8186
+      }
+    ],
+    "scalar_writers_also_disjoint": 5,
+    "all_eight_upper_bank_aliases_checked": true,
+    "current_CPU_report_also_compares_shadow": true,
+    "full_boot_order_disk_read_or_IRQ_not_reproduced": true,
+    "arbitrary_streams_destinations_or_indirect_entries_not_proved": true
+  },
+  "conditional_block_inventory_complete": true,
+  "icon_bounds": {
+    "parent_report_sha256": "bfeeeb45e3ce9efd1227b35f4e8cf9ee071a283d4d099a005bf566c57d9c0263",
+    "historical_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "exact_two_RET_delta_checked": true,
+    "producer_hash_checked": true,
+    "all_original_body_instructions_rechecked": true,
+    "new_address_calculation_positions": 560,
+    "evaluated_LDI_assignments": 71680,
+    "destination_envelope": [
+      16417,
+      23327
+    ],
+    "all_20_historical_right_edge_sequences_match": true,
+    "low_byte_overflow_profiles": 9,
+    "beyond_attribute_profiles": 1,
+    "X_0_27_Y_0_19_and_original_screen_tables_and_inset_geometry_required": true,
+    "source_stack_IRQ_or_arbitrary_window_inputs_not_proved": true,
+    "historical_CPU_dependencies_not_recertified": true,
+    "new_CPU_execution": false
+  },
+  "pointer_domains": {
+    "parent_report_sha256": "8d30c12ff9859d67e59ba9a2504e7e2b7eb411981722be0892ab9fb2e4dddb5b",
+    "historical_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "current_flow_delta_producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "exact_two_RET_delta_checked": true,
+    "producer_sources_and_dependencies_unchanged": true,
+    "original_local_instruction_bytes_rechecked": true,
+    "historical_report_not_rewritten": true,
+    "coordinate_shape_cases": 147456,
+    "known_store_domains": [
+      {
+        "PC": 25822,
+        "first": 25973,
+        "last": 25987,
+        "writes": 1158144,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25824,
+        "first": 25974,
+        "last": 25988,
+        "writes": 1158144,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25872,
+        "first": 16415,
+        "last": 22527,
+        "writes": 36192,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25898,
+        "first": 16384,
+        "last": 22526,
+        "writes": 1121952,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25905,
+        "first": 16385,
+        "last": 22527,
+        "writes": 1121952,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25947,
+        "first": 16384,
+        "last": 22527,
+        "writes": 1158144,
+        "shadow_intersection": false
+      },
+      {
+        "PC": 25949,
+        "first": 16385,
+        "last": 22528,
+        "writes": 1158144,
+        "shadow_intersection": false
+      }
+    ],
+    "other_scalar_pointer_store_sites_also_disjoint": 3,
+    "original_tables_X_0_255_Y_0_191_valid_background_and_saved_rows_required": true,
+    "owner_callback_stack_and_full_IRQ_execution_not_proved": true,
+    "new_CPU_execution": false
+  },
+  "rebuild_shifts": {
+    "PCs": [
+      40175,
+      40194
+    ],
+    "required_head": 62430,
+    "maximum_pointer_count": 63,
+    "LDDR_destination": [
+      62432,
+      62559
+    ],
+    "LDIR_geometry_count": 1953,
+    "maximum_LDIR_written_address": 62681,
+    "unmodified_copy_setup_required": true,
+    "registered_body_mutations": [
+      {
+        "region": "Station",
+        "writer": 40467,
+        "target": 40106,
+        "target_instruction": 40105,
+        "size": 1,
+        "target_operation": "LD A,#00",
+        "path": "Source/Station/DispatchInterfaceEvent.asm",
+        "writer_slot": 4,
+        "writer_offset": 15891,
+        "target_slot": 4,
+        "target_offset": 15530,
+        "target_path": "Source/Station/RebuildInterface.asm",
+        "target_region": "Station",
+        "writer_bank": 2,
+        "target_bank": 2
+      },
+      {
+        "region": "Station",
+        "writer": 42872,
+        "target": 40106,
+        "target_instruction": 40105,
+        "size": 1,
+        "target_operation": "LD A,#00",
+        "path": "Source/Station/HideAllItems.asm",
+        "writer_slot": 4,
+        "writer_offset": 18296,
+        "target_slot": 4,
+        "target_offset": 15530,
+        "target_path": "Source/Station/RebuildInterface.asm",
+        "target_region": "Station",
+        "writer_bank": 2,
+        "target_bank": 2
+      }
+    ],
+    "other_index_bytes_not_proved_disjoint": true,
+    "caller_list_and_head_invariant_for_all_paths_proved": false,
+    "stack_wrapper_and_drawing_writes_not_included": true
+  },
+  "secondary_point_bounds": {
+    "parent_report_sha256": "51056496e20aecf6cf326dc88cbec652dc1841cb128da30ae434a3928a8607d9",
+    "historical_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "local_body_operations_and_source_hashes_rechecked": true,
+    "complete_geometric_profile_sets_rechecked": true,
+    "original_51_list_bytes_rechecked": true,
+    "historical_report_not_rewritten": true,
+    "PCs": [
+      31744,
+      31810
+    ],
+    "base": 39229,
+    "required_physical_end": 39279,
+    "maximum_slots": 10,
+    "insertion_profiles": 165,
+    "actual_LDDR_length_domain": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "deletion_profiles": 55,
+    "actual_LDIR_length_domain": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "zero_deletion_lengths_skip_LDIR": 10,
+    "original_preconditions": [
+      "Cursor and found record select one of ten aligned physical slots",
+      "selected Hole precedes first 7F..FE and is one of the aligned slots",
+      "physical byte 996F remains 80 before operation",
+      "stack and other writers do not alias the list or its end"
+    ],
+    "unmodified_edit_commands_required": true,
+    "caller_cursor_and_end_invariant_for_all_paths_proved": false
+  },
+  "draw_shift_bounds": {
+    "PCs": [
+      48734,
+      52040
+    ],
+    "required_list_base": 62430,
+    "required_maximum_pointer_count": 46,
+    "matched_zero_based_positions": [
+      0,
+      45
+    ],
+    "destination_formula": "F3DE+2*k",
+    "length": 128,
+    "maximum_last_written_address": 62647,
+    "maximum_last_read_address": 62649,
+    "registered_prefix_mutations": [],
+    "source_of_each_shift_is_destination_plus_two": true,
+    "original_scan_and_transfer_prefixes_checked": true,
+    "unmodified_prefixes_and_preserved_pointer_context_required": true,
+    "list_bound_or_base_invariant_for_all_callers_proved": false,
+    "other_own_pointer_or_stack_writes_not_included": true
+  },
+  "covered_block_sites": 296,
+  "other_block_sites": 0,
+  "remaining_block_inventory": [],
+  "BeginScreenUpdate_copy": {
+    "first_LDI": 42165,
+    "last_LDI": 42675,
+    "repeat_JP": 42677,
+    "initial_DE": 49152,
+    "initial_BC": 6912,
+    "blocks": 27,
+    "destination_end_exclusive": 56064,
+    "registered_setup_and_loop_mutations": [],
+    "own_LDI_only_not_stack_selector_or_SuspendPointer_writes": true,
+    "full_setup_entry_and_register_preservation_required": true
+  },
+  "bootstrap_shadow_byte_original_opcode": {
+    "PC": 25350,
+    "slot": 4,
+    "file_offset": 774,
+    "hex": "01ff02",
+    "operation": "LD BC,#02FF",
+    "later_role": "StationState.CurrentPage"
+  },
+  "verified_setup_must_execute_before_LDIR": true,
+  "inherited_immediate_operand_mutation_limits_preserved": true,
+  "all_other_indirect_or_stack_writes_excluded": false,
+  "full_station_ROM1_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

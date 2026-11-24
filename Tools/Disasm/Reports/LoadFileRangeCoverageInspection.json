@@ -1,0 +1,168 @@
+{
+  "passed": true,
+  "producer_sha256": "3aecb2bf4a3913b95258e8e903ac2b332d00ec24f34ed6cbbeeea477b4260e0e",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inventory_sha256": "1e51b4957cb689b3ddfab9a64d7d934876adfe1492c5df44dab7fc5b4eeede6e",
+  "ROM_report_sha256": {
+    "LoadFileMode0RangesVerification": "113d3855483e2fd128cfc3af98de2d9d88e2e89a19d7c5d5a3c35c1ad1aad747",
+    "LoadFileMode3RangesVerification": "8e0441d93830764f8fbcb652ae21c577793ef8362deb97594c3bf684dbd683cb"
+  },
+  "contexts": [
+    {
+      "phase": "Action",
+      "context_PC": 16945,
+      "slot": 17,
+      "mode": 0,
+      "disk_start": 236288,
+      "disk_end_exclusive": 277504,
+      "extra_sector_after_allocation": true
+    },
+    {
+      "phase": "Controls",
+      "context_PC": 16430,
+      "slot": 4,
+      "mode": 0,
+      "disk_start": 85504,
+      "disk_end_exclusive": 126720,
+      "extra_sector_after_allocation": true
+    },
+    {
+      "phase": "Controls",
+      "context_PC": 16924,
+      "slot": 4,
+      "mode": 0,
+      "disk_start": 85504,
+      "disk_end_exclusive": 126720,
+      "extra_sector_after_allocation": true
+    },
+    {
+      "phase": "StationExit",
+      "context_PC": 16947,
+      "slot": 17,
+      "mode": 0,
+      "disk_start": 236288,
+      "disk_end_exclusive": 277504,
+      "extra_sector_after_allocation": true
+    },
+    {
+      "phase": "StationFinalExit",
+      "context_PC": 16473,
+      "slot": 29,
+      "mode": 0,
+      "disk_start": 338944,
+      "disk_end_exclusive": 358144,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "StationBoot",
+      "context_PC": 16524,
+      "slot": 7,
+      "mode": 3,
+      "disk_start": 146688,
+      "disk_end_exclusive": 158464,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "StationBoot",
+      "context_PC": 16550,
+      "slot": 10,
+      "mode": 3,
+      "disk_start": 225792,
+      "disk_end_exclusive": 233216,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "StationBoot",
+      "context_PC": 16579,
+      "slot": 8,
+      "mode": 3,
+      "disk_start": 158464,
+      "disk_end_exclusive": 164608,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "StationBoot",
+      "context_PC": 16605,
+      "slot": 6,
+      "mode": 3,
+      "disk_start": 130560,
+      "disk_end_exclusive": 146688,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "StationBoot",
+      "context_PC": 16670,
+      "slot": 5,
+      "mode": 3,
+      "disk_start": 126464,
+      "disk_end_exclusive": 130560,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 16937,
+      "slot": 25,
+      "mode": 3,
+      "disk_start": 332544,
+      "disk_end_exclusive": 334080,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 16962,
+      "slot": 20,
+      "mode": 3,
+      "disk_start": 293120,
+      "disk_end_exclusive": 304384,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 16984,
+      "slot": 21,
+      "mode": 3,
+      "disk_start": 304384,
+      "disk_end_exclusive": 308224,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 17005,
+      "slot": 22,
+      "mode": 3,
+      "disk_start": 308224,
+      "disk_end_exclusive": 315136,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 17017,
+      "slot": 23,
+      "mode": 3,
+      "disk_start": 315136,
+      "disk_end_exclusive": 321792,
+      "extra_sector_after_allocation": false
+    },
+    {
+      "phase": "ActionBoot",
+      "context_PC": 17036,
+      "slot": 24,
+      "mode": 3,
+      "disk_start": 321792,
+      "disk_end_exclusive": 332544,
+      "extra_sector_after_allocation": false
+    }
+  ],
+  "registered_physical_LoadFile_entries": 13,
+  "registered_key_contexts": 16,
+  "retained_CPU_profiles": 32,
+  "missing_registered_contexts": [],
+  "registered_original_catalog_LoadFile_ranges_conditionally_bounded": true,
+  "all_recursive_import_dependencies_versioned": false,
+  "indirect_generated_calls_and_legacy_gateway_covered": false,
+  "altered_catalog_and_all_game_states_covered": false,
+  "global_archive_nonuse_proved": false,
+  "CPU_profiles_reexecuted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

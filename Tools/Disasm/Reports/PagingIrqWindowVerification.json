@@ -1,0 +1,238 @@
+{
+  "passed": true,
+  "producer_sha256": "2a4e91ec9fee5e2f682b3a433ab2768353b9e006364d41fcaf7b172e375b8285",
+  "dependencies_sha256": {
+    "Tools/Disasm/Research/CheckStationIrqD3DBank.py": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+    "Tools/Disasm/Research/CheckStationInterrupt.py": "21fedb30656ee3fa676de417ab7659a94f79c91b765a5b0067c1a0baac949b62",
+    "Tools/Disasm/Research/CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "Tools/Disasm/Research/CheckMusic.py": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462",
+    "Tools/Disasm/Research/CheckPointerInputs.py": "7fb562bfbcb57b7d18f8c369600929cf34e59045337f3aedd70e89cd3f806c25",
+    "Tools/Disasm/Research/CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "Tools/Disasm/Research/InspectStationLangIrqComposition.py": "dd0fb3ee300b52970ac072b4ebf75e13819035211c696d5d9ed53cfa005dd2c7",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/pagingtracer.py": "11dc30083625214e6d40e6586f5a5ddbdac97339f128def7bb24a13709966d46",
+    "Source/Station/Interrupt.asm": "bef0255c12c8b08dbf848038409ba4d11aab4baa4400e5928b3c6e92522ebfa3",
+    "Source/Station/SelectMemoryPage.asm": "2a5c3166b52b8ac1a14f7c8cdeadf8d12d4124c15e026c0f1e57047491fcfd00",
+    "Source/Station/SelectRamBank.asm": "47cbb79f89ace55b8f486f86696a099c70610494f87c56e6466ada613f5d754b"
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 1024,
+  "mismatching_page_cases": 960,
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "stable_IRQ_proof": "Tools/Disasm/Reports/StationLangIrqCompositionInspection.json",
+  "stable_IRQ_proof_sha256": "26a70fc154edbd499bae47ae0570a88a50282139f7cf951c78213b2b1501b182",
+  "LANG_allocated_sha256": "92f1f656d150b82844697329625d4fea9607f9a62181e8558091f6594e4a27b1",
+  "physical_bank6_fixture_sha256": "33c817f597c16a151466792cc62bf83e8e6ab1035f643c81a4cf3c486b70c212",
+  "original_music_calls": 512,
+  "IRQ_instructions": 757760,
+  "original_actual_pages": [
+    16,
+    31
+  ],
+  "requested_shadow_pages": [
+    16,
+    31
+  ],
+  "boundaries": [
+    25507,
+    25510
+  ],
+  "hardware_frame_SP": 24570,
+  "caller_SP": 24574,
+  "caller_return_PC": 20480,
+  "profiles": [
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 16,
+      "boundary": 25507,
+      "IRQ_paging": [
+        16,
+        16
+      ],
+      "final_foreground_OUT": 16
+    },
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 16,
+      "boundary": 25510,
+      "IRQ_paging": [
+        16,
+        16
+      ],
+      "final_foreground_OUT": 16
+    },
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 22,
+      "boundary": 25507,
+      "IRQ_paging": [
+        16,
+        22
+      ],
+      "final_foreground_OUT": 22
+    },
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 22,
+      "boundary": 25510,
+      "IRQ_paging": [
+        16,
+        22
+      ],
+      "final_foreground_OUT": 22
+    },
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 27,
+      "boundary": 25507,
+      "IRQ_paging": [
+        24,
+        27
+      ],
+      "final_foreground_OUT": 27
+    },
+    {
+      "mode": 0,
+      "old": 22,
+      "new": 27,
+      "boundary": 25510,
+      "IRQ_paging": [
+        24,
+        27
+      ],
+      "final_foreground_OUT": 27
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 16,
+      "boundary": 25507,
+      "IRQ_paging": [
+        16,
+        19,
+        16
+      ],
+      "final_foreground_OUT": 16
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 16,
+      "boundary": 25510,
+      "IRQ_paging": [
+        16,
+        19,
+        16
+      ],
+      "final_foreground_OUT": 16
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 22,
+      "boundary": 25507,
+      "IRQ_paging": [
+        16,
+        19,
+        22
+      ],
+      "final_foreground_OUT": 22
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 22,
+      "boundary": 25510,
+      "IRQ_paging": [
+        16,
+        19,
+        22
+      ],
+      "final_foreground_OUT": 22
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 27,
+      "boundary": 25507,
+      "IRQ_paging": [
+        24,
+        27,
+        27
+      ],
+      "final_foreground_OUT": 27
+    },
+    {
+      "mode": 129,
+      "old": 22,
+      "new": 27,
+      "boundary": 25510,
+      "IRQ_paging": [
+        24,
+        27,
+        27
+      ],
+      "final_foreground_OUT": 27
+    }
+  ],
+  "real_ISR_and_children_executed": true,
+  "real_music_initialize_and_first_tick_executed": true,
+  "whole_music_period_or_all_input_states_executed": false,
+  "positive_same_value_store_observer_control": true,
+  "physical_bank6_bytes_preserved_per_case": 16384,
+  "physical_bank6_store_events": 0,
+  "general_registers_I_and_IM_preserved": true,
+  "IM_fixture": 2,
+  "boundary_A_equals_requested_shadow": true,
+  "BC_is_7FFD_before_original_OUT": true,
+  "prefix_equivalence_to_matching_shadow_case": {
+    "instruction_addresses": [
+      39658,
+      39659,
+      39663,
+      39666,
+      39668,
+      39670,
+      39671,
+      39672,
+      39673,
+      39674,
+      39675,
+      39676,
+      39677,
+      39678,
+      39679,
+      39680,
+      39683,
+      39684,
+      39686,
+      25494,
+      25495,
+      25496,
+      25499,
+      25501,
+      25502,
+      25503,
+      25504,
+      25507,
+      25510
+    ],
+    "instruction_count": 29,
+    "first_OUT_PC": 25510,
+    "no_upper_window_instruction_fetch_or_data_access": true,
+    "stack_accesses_common_under_stable_IRQ_contract": true,
+    "page_after_first_OUT_depends_on_new_shadow_only": true
+  },
+  "conditional_window_extension_from_common_prefix_and_saved_register_proof": true,
+  "arbitrary_unrelated_shadow_mismatch_excluded": true,
+  "actual_hardware_IRQ_acceptance_and_timing_executed": false,
+  "hardware_frame_supplied": true,
+  "original_foreground_selector_resumed": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

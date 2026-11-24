@@ -1,6 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "20b878394ae72b258708b1b676cd90f3ba88f7f0fb506268445669736d928eae",
   "registered_regions_checked": 20,
   "original_instructions_checked": 50957,
   "registered_LD_R_A_writers": [],
@@ -41,6 +42,817 @@
     "stack_AF_word_explicitly_prepared": true,
     "whole_dos_entry_executed": false,
     "native_game_reaches_this_fragment_proved": false
+  },
+  "trdos_restore_context": {
+    "method": "static_original_ROM_restore_context",
+    "rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+    "instructions": [
+      {
+        "PC": 11843,
+        "operation": "LD SP,#40F0",
+        "hex": "31f040"
+      },
+      {
+        "PC": 11846,
+        "operation": "CALL #3E11",
+        "hex": "cd113e"
+      },
+      {
+        "PC": 11849,
+        "operation": "LD (#4010),A",
+        "hex": "321040"
+      },
+      {
+        "PC": 11852,
+        "operation": "LD A,(#5D16)",
+        "hex": "3a165d"
+      },
+      {
+        "PC": 11855,
+        "operation": "LD (#4011),A",
+        "hex": "321140"
+      },
+      {
+        "PC": 11858,
+        "operation": "LD HL,(#5CE6)",
+        "hex": "2ae65c"
+      },
+      {
+        "PC": 11861,
+        "operation": "PUSH HL",
+        "hex": "e5"
+      },
+      {
+        "PC": 11862,
+        "operation": "LD DE,(#5CEB)",
+        "hex": "ed5beb5c"
+      },
+      {
+        "PC": 11866,
+        "operation": "PUSH DE",
+        "hex": "d5"
+      },
+      {
+        "PC": 11867,
+        "operation": "INC E",
+        "hex": "1c"
+      },
+      {
+        "PC": 11868,
+        "operation": "LD A,E",
+        "hex": "7b"
+      },
+      {
+        "PC": 11869,
+        "operation": "CP #10",
+        "hex": "fe10"
+      },
+      {
+        "PC": 11871,
+        "operation": "JR NZ,#2E64",
+        "hex": "2003"
+      },
+      {
+        "PC": 11873,
+        "operation": "LD E,#00",
+        "hex": "1e00"
+      },
+      {
+        "PC": 11875,
+        "operation": "INC D",
+        "hex": "14"
+      },
+      {
+        "PC": 11876,
+        "operation": "LD C,D",
+        "hex": "4a"
+      },
+      {
+        "PC": 11877,
+        "operation": "CALL #2F07",
+        "hex": "cd072f"
+      },
+      {
+        "PC": 11880,
+        "operation": "LD A,(#4010)",
+        "hex": "3a1040"
+      },
+      {
+        "PC": 11883,
+        "operation": "AND #02",
+        "hex": "e602"
+      },
+      {
+        "PC": 11885,
+        "operation": "CALL NZ,#2F0F",
+        "hex": "c40f2f"
+      },
+      {
+        "PC": 11888,
+        "operation": "LD A,C",
+        "hex": "79"
+      },
+      {
+        "PC": 11889,
+        "operation": "CALL #2F50",
+        "hex": "cd502f"
+      },
+      {
+        "PC": 11892,
+        "operation": "LD HL,#4100",
+        "hex": "210041"
+      },
+      {
+        "PC": 11895,
+        "operation": "LD B,#BF",
+        "hex": "06bf"
+      },
+      {
+        "PC": 11897,
+        "operation": "PUSH BC",
+        "hex": "c5"
+      },
+      {
+        "PC": 11898,
+        "operation": "PUSH DE",
+        "hex": "d5"
+      },
+      {
+        "PC": 11899,
+        "operation": "CALL #2F1B",
+        "hex": "cd1b2f"
+      },
+      {
+        "PC": 11902,
+        "operation": "LD DE,#0100",
+        "hex": "110001"
+      },
+      {
+        "PC": 11905,
+        "operation": "ADD HL,DE",
+        "hex": "19"
+      },
+      {
+        "PC": 11906,
+        "operation": "POP DE",
+        "hex": "d1"
+      },
+      {
+        "PC": 11907,
+        "operation": "INC E",
+        "hex": "1c"
+      },
+      {
+        "PC": 11908,
+        "operation": "LD A,E",
+        "hex": "7b"
+      },
+      {
+        "PC": 11909,
+        "operation": "CP #10",
+        "hex": "fe10"
+      },
+      {
+        "PC": 11911,
+        "operation": "JR NZ,#2E9C",
+        "hex": "2013"
+      },
+      {
+        "PC": 11913,
+        "operation": "LD E,#00",
+        "hex": "1e00"
+      },
+      {
+        "PC": 11915,
+        "operation": "INC D",
+        "hex": "14"
+      },
+      {
+        "PC": 11916,
+        "operation": "LD C,D",
+        "hex": "4a"
+      },
+      {
+        "PC": 11917,
+        "operation": "CALL #2F07",
+        "hex": "cd072f"
+      },
+      {
+        "PC": 11920,
+        "operation": "LD A,(#4010)",
+        "hex": "3a1040"
+      },
+      {
+        "PC": 11923,
+        "operation": "AND #02",
+        "hex": "e602"
+      },
+      {
+        "PC": 11925,
+        "operation": "CALL NZ,#2F0F",
+        "hex": "c40f2f"
+      },
+      {
+        "PC": 11928,
+        "operation": "LD A,C",
+        "hex": "79"
+      },
+      {
+        "PC": 11929,
+        "operation": "CALL #2F50",
+        "hex": "cd502f"
+      },
+      {
+        "PC": 11932,
+        "operation": "POP BC",
+        "hex": "c1"
+      },
+      {
+        "PC": 11933,
+        "operation": "DJNZ #2E79",
+        "hex": "10da"
+      },
+      {
+        "PC": 11935,
+        "operation": "POP DE",
+        "hex": "d1"
+      },
+      {
+        "PC": 11936,
+        "operation": "POP HL",
+        "hex": "e1"
+      },
+      {
+        "PC": 11937,
+        "operation": "LD SP,HL",
+        "hex": "f9"
+      },
+      {
+        "PC": 11938,
+        "operation": "LD A,(#4011)",
+        "hex": "3a1140"
+      },
+      {
+        "PC": 11941,
+        "operation": "PUSH AF",
+        "hex": "f5"
+      },
+      {
+        "PC": 11942,
+        "operation": "LD C,D",
+        "hex": "4a"
+      },
+      {
+        "PC": 11943,
+        "operation": "CALL #2F07",
+        "hex": "cd072f"
+      },
+      {
+        "PC": 11946,
+        "operation": "LD A,(#4010)",
+        "hex": "3a1040"
+      },
+      {
+        "PC": 11949,
+        "operation": "AND #02",
+        "hex": "e602"
+      },
+      {
+        "PC": 11951,
+        "operation": "CALL NZ,#2F0F",
+        "hex": "c40f2f"
+      },
+      {
+        "PC": 11954,
+        "operation": "LD A,C",
+        "hex": "79"
+      },
+      {
+        "PC": 11955,
+        "operation": "CALL #2F50",
+        "hex": "cd502f"
+      },
+      {
+        "PC": 11958,
+        "operation": "LD HL,#4000",
+        "hex": "210040"
+      },
+      {
+        "PC": 11961,
+        "operation": "CALL #2F1B",
+        "hex": "cd1b2f"
+      },
+      {
+        "PC": 11964,
+        "operation": "POP AF",
+        "hex": "f1"
+      },
+      {
+        "PC": 11965,
+        "operation": "EX AF,AF'",
+        "hex": "08"
+      },
+      {
+        "PC": 11966,
+        "operation": "POP AF",
+        "hex": "f1"
+      },
+      {
+        "PC": 11967,
+        "operation": "LD R,A",
+        "hex": "ed4f"
+      },
+      {
+        "PC": 11969,
+        "operation": "POP AF",
+        "hex": "f1"
+      },
+      {
+        "PC": 11970,
+        "operation": "LD I,A",
+        "hex": "ed47"
+      }
+    ],
+    "setup_SP": 16624,
+    "saved_resume_SP_word_address": 23782,
+    "saved_resume_SP_stack_address": 16622,
+    "saved_disk_position_word_address": 23787,
+    "bulk_call": 11899,
+    "bulk_read_calls_on_completed_loop": 191,
+    "bulk_first_destination": 16640,
+    "bulk_last_destination": 65280,
+    "destination_step": 256,
+    "final_read_call": 11961,
+    "final_destination": 16384,
+    "RAM_4000_to_FFFF_covered_if_each_call_transfers_256_bytes": true,
+    "register_R_source_offset_from_restored_SP": 1,
+    "register_I_source_offset_from_restored_SP": 3,
+    "offsets_measured_after_temporary_AF_POP_at_2EBC": true,
+    "R_value_not_derived_from_current_R_by_this_fragment": true,
+    "balanced_returning_subcall_stacks_required": true,
+    "disk_transfers_or_error_paths_executed": false,
+    "callers_and_game_reachability_proved": false,
+    "numeric_layout_is_not_native_execution": true
+  },
+  "trdos_file_read_dispatch": {
+    "method": "original_ROM_prepared_dispatch_core",
+    "public_entry": 15635,
+    "public_JR_target": 15613,
+    "common_setup_entry": 10300,
+    "command_table": [
+      {
+        "address": 10380,
+        "command": 0,
+        "target": 15768
+      },
+      {
+        "address": 10383,
+        "command": 1,
+        "target": 15819
+      },
+      {
+        "address": 10386,
+        "command": 2,
+        "target": 15971
+      },
+      {
+        "address": 10389,
+        "command": 3,
+        "target": 16130
+      },
+      {
+        "address": 10392,
+        "command": 4,
+        "target": 16134
+      },
+      {
+        "address": 10395,
+        "command": 5,
+        "target": 7741
+      },
+      {
+        "address": 10398,
+        "command": 6,
+        "target": 7757
+      },
+      {
+        "address": 10401,
+        "command": 7,
+        "target": 10456
+      },
+      {
+        "address": 10404,
+        "command": 8,
+        "target": 5724
+      },
+      {
+        "address": 10407,
+        "command": 9,
+        "target": 5732
+      },
+      {
+        "address": 10410,
+        "command": 10,
+        "target": 7408
+      },
+      {
+        "address": 10413,
+        "command": 11,
+        "target": 10491
+      },
+      {
+        "address": 10416,
+        "command": 12,
+        "target": 10482
+      },
+      {
+        "address": 10419,
+        "command": 13,
+        "target": 467
+      },
+      {
+        "address": 10422,
+        "command": 14,
+        "target": 10511
+      },
+      {
+        "address": 10425,
+        "command": 15,
+        "target": 467
+      },
+      {
+        "address": 10428,
+        "command": 16,
+        "target": 467
+      },
+      {
+        "address": 10431,
+        "command": 17,
+        "target": 467
+      },
+      {
+        "address": 10434,
+        "command": 18,
+        "target": 10534
+      },
+      {
+        "address": 10437,
+        "command": 19,
+        "target": 10464
+      },
+      {
+        "address": 10440,
+        "command": 20,
+        "target": 10467
+      },
+      {
+        "address": 10443,
+        "command": 21,
+        "target": 10041
+      },
+      {
+        "address": 10446,
+        "command": 22,
+        "target": 8171
+      },
+      {
+        "address": 10449,
+        "command": 23,
+        "target": 8182
+      },
+      {
+        "address": 10452,
+        "command": 24,
+        "target": 1029
+      }
+    ],
+    "terminator_address": 10455,
+    "command": 14,
+    "prepared_core_entry": 10342,
+    "first_handler": 10511,
+    "expected_handler_return": 467,
+    "cases": 512,
+    "saved_A_values": [
+      165,
+      255
+    ],
+    "all_initial_R_and_preserved_bit7_checked": true,
+    "restored_AF_HL_DE_BC_stack_and_full_memory_checked": true,
+    "executed_PC_path": [
+      10342,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10367,
+      10369,
+      10375,
+      10376,
+      10377,
+      10378,
+      10345,
+      10346,
+      10347,
+      10349,
+      10350,
+      10351,
+      10352,
+      10353,
+      10354,
+      10357,
+      10358,
+      10359,
+      10362,
+      10366
+    ],
+    "M1": 142,
+    "first_handler_instructions": [
+      {
+        "PC": 10511,
+        "operation": "OR A",
+        "hex": "b7"
+      },
+      {
+        "PC": 10512,
+        "operation": "LD (#5CD6),A",
+        "hex": "32d65c"
+      },
+      {
+        "PC": 10515,
+        "operation": "LD (#5CD9),HL",
+        "hex": "22d95c"
+      },
+      {
+        "PC": 10518,
+        "operation": "LD (#5CDB),DE",
+        "hex": "ed53db5c"
+      },
+      {
+        "PC": 10522,
+        "operation": "CALL #1CB3",
+        "hex": "cdb31c"
+      },
+      {
+        "PC": 10525,
+        "operation": "CALL #18A4",
+        "hex": "cda418"
+      },
+      {
+        "PC": 10528,
+        "operation": "CALL #18AB",
+        "hex": "cdab18"
+      },
+      {
+        "PC": 10531,
+        "operation": "JP #1921",
+        "hex": "c32119"
+      }
+    ],
+    "common_setup_children_and_file_handler_executed": false,
+    "later_reachability_of_restore_routine_excluded": false,
+    "irq_executed": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "flight_interrupt_controls": {
+    "regions": [
+      "Action",
+      "ActionBoot",
+      "Controls",
+      "ThreeD",
+      "Voxel"
+    ],
+    "original_instructions_checked": 25702,
+    "explicit_interrupt_controls": [
+      {
+        "region": "Action",
+        "PC": 24698,
+        "operation": "EI",
+        "slot": 17,
+        "hex": "fb"
+      },
+      {
+        "region": "Action",
+        "PC": 24700,
+        "operation": "DI",
+        "slot": 17,
+        "hex": "f3"
+      },
+      {
+        "region": "Action",
+        "PC": 16896,
+        "operation": "DI",
+        "slot": 17,
+        "hex": "f3"
+      },
+      {
+        "region": "Action",
+        "PC": 16948,
+        "operation": "DI",
+        "slot": 17,
+        "hex": "f3"
+      },
+      {
+        "region": "Action",
+        "PC": 16982,
+        "operation": "DI",
+        "slot": 17,
+        "hex": "f3"
+      },
+      {
+        "region": "Action",
+        "PC": 43053,
+        "operation": "DI",
+        "slot": 17,
+        "hex": "f3"
+      },
+      {
+        "region": "Controls",
+        "PC": 56105,
+        "operation": "DI",
+        "slot": 23,
+        "hex": "f3"
+      },
+      {
+        "region": "Controls",
+        "PC": 24139,
+        "operation": "DI",
+        "slot": 23,
+        "hex": "f3"
+      },
+      {
+        "region": "Controls",
+        "PC": 16384,
+        "operation": "DI",
+        "slot": 23,
+        "hex": "f3"
+      },
+      {
+        "region": "Controls",
+        "PC": 56599,
+        "operation": "DI",
+        "slot": 23,
+        "hex": "f3"
+      },
+      {
+        "region": "Controls",
+        "PC": 16927,
+        "operation": "DI",
+        "slot": 23,
+        "hex": "f3"
+      }
+    ],
+    "StartFlight_DI": 43053,
+    "only_registered_flight_EI": 24698,
+    "noise_HALT": 24699,
+    "noise_DI": 24700,
+    "registered_RETN_RETI": [],
+    "node_continuation": [
+      {
+        "address": 57570,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32994
+      },
+      {
+        "address": 57571,
+        "operation": "ADD HL,BC",
+        "hex": "09",
+        "slot": 17,
+        "offset": 32995
+      },
+      {
+        "address": 57572,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 32996
+      }
+    ],
+    "node_plus_3_SP_replaced_without_stack_access": true,
+    "continuation_changes_IFF": false,
+    "zero_IFF_invariant_requires_no_external_code_or_modified_or_generated_opcodes": true,
+    "all_runtime_code_or_ROM_call_effects_exhausted": false,
+    "hardware_IRQ_frame_role_of_node_unknown_bytes_proved": false,
+    "CPU_execution": false,
+    "native_execution": false
   },
   "raw_disk_ED4F_offsets": [
     5356,

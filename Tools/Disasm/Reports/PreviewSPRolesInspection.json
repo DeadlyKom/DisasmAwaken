@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "producer_sha256": "80badd34346c5de3c3ac03fc043a4d70434c9ff363617d0c45691a007450b73a",
+  "parent_report_sha256": "8dcce1911a0a602fa1379ee51cda8fe749642aeaf4efe0e1b59e4f23891120c0",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_D3D_instructions_checked": 4086,
+  "source_sha256": {
+    "Source/D3D/TransformPreviewCoords.asm": "6f17cd01a3a17e5dcdbeff9a5ee2488b45167235f8aad956b8ad9fbb37ce5122",
+    "Source/D3D/MultiplyPreviewCoordinate.asm": "7f79135433e907f6dabe79fdb087c660219fa75d9997ab0ad9ee6ff361b2d484",
+    "Source/D3D/ProjectPreviewVertex.asm": "8cb0f28ac50194f7d7b5e44a5bb8d26764cedf1e1fcc3f98b2f95a1ffb7bbd37",
+    "Source/D3D/BuildPreviewQueue.asm": "6242431dfafa1c9b839a621b31ae7de6798e428537811ca72c8fb383a9d40b8c",
+    "Source/D3D/InsertPreviewQueue.asm": "8c655d2bc9a901bea76811b07579304118e2dc16937d2923df90b1c3329870a7"
+  },
+  "LD_SP_HL_sites": 13,
+  "arithmetic_sum_sites": [
+    60299,
+    60318,
+    60354,
+    60374,
+    60411,
+    60431
+  ],
+  "projected_output_advance_sites": [
+    56253,
+    56268,
+    56278
+  ],
+  "data_word_reader_sites": [
+    60592,
+    60734,
+    60736
+  ],
+  "queue_node_pack_sites": [
+    61139
+  ],
+  "multiply_continuations": [
+    60299,
+    60313,
+    60332,
+    60354,
+    60369,
+    60389,
+    60411,
+    60426,
+    60446
+  ],
+  "arithmetic_body_stack_memory_operations": 0,
+  "arithmetic_body_fixed_word_writes": [
+    {
+      "PC": 60176,
+      "address": 60284,
+      "size": 2
+    },
+    {
+      "PC": 60337,
+      "address": 56054,
+      "size": 2
+    },
+    {
+      "PC": 60394,
+      "address": 55864,
+      "size": 2
+    },
+    {
+      "PC": 60451,
+      "address": 55830,
+      "size": 2
+    }
+  ],
+  "arithmetic_SP_value_does_not_select_memory_until_external_continuation_under_no_IRQ": true,
+  "original_opcodes_valid_continuations_no_IRQ_NMI_and_no_reentry_required": true,
+  "readers_pointer_ranges_or_all_other_stack_domains_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

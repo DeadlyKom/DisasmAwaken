@@ -4188,11 +4188,21 @@
   {
     "slot": 4,
     "offset": 19074,
-    "length": 2,
-    "path": "Source/Station/Resources/LegacyMissionReturnPair.bin",
-    "sha256": "2b83fca8dcc615080d0630d4b7eb699c924b6911b1ade02d557f0dabcf70e9ed",
-    "kind": "binary_resource",
+    "length": 1,
+    "path": "Source/Station/ReturnLegacyMissionAction.asm",
+    "sha256": "4fb733bedb74fec8d65bedf056b935189a289e928b3302bec38a281814de523a",
+    "kind": "code",
     "origin": 43650,
+    "format": "STATION_LEGACY_MISSION_RETURN_PAIR"
+  },
+  {
+    "slot": 4,
+    "offset": 19075,
+    "length": 1,
+    "path": "Source/Station/ReturnLegacyMissionSelection.asm",
+    "sha256": "4fb733bedb74fec8d65bedf056b935189a289e928b3302bec38a281814de523a",
+    "kind": "code",
+    "origin": 43651,
     "format": "STATION_LEGACY_MISSION_RETURN_PAIR"
   },
   {
@@ -16221,7 +16231,7 @@
     "offset": 34530,
     "length": 43,
     "kind": "code",
-    "path": "Source/Action/FindFilteredRecordOr26.asm",
+    "path": "Source/Action/FindFilteredRecordOrPlayer.asm",
     "origin": 59106,
     "sha256": "9299a948bda8a57afe3f1144eece8ad277391a9bb27f45f812a00a86ced80ba3"
   },

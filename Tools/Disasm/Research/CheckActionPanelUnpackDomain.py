@@ -60,7 +60,8 @@ def main():
     def payload(slot):
         row=entries[slot]
         return disk[row['offset']:row['offset']+row['length']]
-    flow=json.loads((reports/'ControlFlow.json').read_bytes())
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    flow=json.loads(flow_bytes)
     checked=0;calls=[];prefix=[];page_selection=[];page_selector=[]
     for region in flow:
         if region['name'] not in {'ActionBoot','Action','Controls','ThreeD','Voxel'}:continue
@@ -100,11 +101,16 @@ def main():
         simulator=Simulator(memory,{'PC':0xAB23,'HL':0xC000,'DE':0xC000,'SP':0xBFFE},
                             config={'fast_ldir':False})
         direction_before=memory[0x8D4F];direction_writes=[]
+        pointer_sites={pc:[] for pc in (0xAB5F,0xABE0,0xAC0B,0xAC0D,0xAC32)}
         memory.writes=[];memory.recording=True
         for steps in range(600000):
             if simulator.registers[PC]==0x3FFF:break
             pc=simulator.registers[PC];before=len(memory.writes)
             simulator.opcodes[memory[pc]]()
+            if pc in pointer_sites:
+                own_writes=memory.writes[before:]
+                assert len(own_writes)==1
+                pointer_sites[pc].extend(own_writes)
             for bank,offset,value in memory.writes[before:]:
                 if bank==2 and offset==0x0D4F:
                     direction_writes.append(dict(PC=pc,value=value,step=steps+1))
@@ -114,6 +120,11 @@ def main():
         # Проверка всех записей, включая запись прежнего значения и верхний псевдоним банка 2.
         classes={0x2112+64*index for index in range(26)}
         assert not any(bank==2 and offset in classes for bank,offset,value in memory.writes)
+        # Проверка ModelOffset всех 27 записей и глобального ModelByteOffset, включая верхние псевдонимы.
+        models={0x2106+64*index for index in range(27)}|{0x1B8E}
+        assert not any(bank==2 and offset in models for bank,offset,value in memory.writes)
+        for events in pointer_sites.values():
+            assert all(bank==upper_bank and 0<=offset<size for bank,offset,value in events)
         # Проверка фиксированного счётчика #688B и его верхнего псевдонима #E88B при банке 5.
         assert not any(bank==5 and offset==0x288B for bank,offset,value in memory.writes)
         for bank,offset,value in memory.writes:
@@ -129,6 +140,12 @@ def main():
             assert not direction_writes and memory[0x8D4F]==direction_before
         profiles.append(dict(upper_bank=upper_bank,paging=memory.o7ffd,instructions=steps,
             writes_by_physical_bank=dict(counts),ClassCode_writes=0,wide_vector_count_writes=0,
+            ModelOffset_and_ModelByteOffset_writes=0,
+            pointer_store_sites=[dict(PC=pc,executed_stores=len(events),
+                physical_banks=sorted({bank for bank,offset,value in events}),
+                minimum_bank_offset=min((offset for bank,offset,value in events),default=None),
+                maximum_bank_offset=max((offset for bank,offset,value in events),default=None))
+                for pc,events in sorted(pointer_sites.items())],
             direction_opcode_before=direction_before,direction_opcode_after=memory[0x8D4F],
             direction_opcode_writes=direction_writes,
             full_eight_bank_RAM_compared=True))
@@ -148,6 +165,7 @@ def main():
     memory.recording=False
     assert memory.writes==[(5,0x288B,original)]
     report=dict(passed=True,original_disk_sha256=manifest['sha256'],instructions_physically_checked=checked,
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         registered_direct_callers=[dict(region=name,pc=pc) for name,pc in calls],
         PANEL_sha256=sha256(raw).hexdigest(),decoded_sha256=sha256(expected).hexdigest(),

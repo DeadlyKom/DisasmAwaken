@@ -1,0 +1,870 @@
+{
+  "passed": true,
+  "producer_sha256": "5a73250cc78c03a1d45f187f2919e989338bcbdc5c586e5d4fb43476dc97c28e",
+  "input_sha256": {
+    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Functions.json": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24"
+  },
+  "operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": {
+    "Source/D3D/BuildPreviewModelMatrix.asm": "803b80f5c36c9fa2069bc9f3f972863b3b47adf17805f24a2d62452b26817641",
+    "Source/D3D/BuildPreviewQueue.asm": "6242431dfafa1c9b839a621b31ae7de6798e428537811ca72c8fb383a9d40b8c",
+    "Source/D3D/ComposePreviewMatrix.asm": "29aac371304a6bdf53db81516b659700ed2209c09d49e110f6bacff58b23947e",
+    "Source/D3D/InsertPreviewQueue.asm": "8c655d2bc9a901bea76811b07579304118e2dc16937d2923df90b1c3329870a7",
+    "Source/D3D/LookupPreviewProductB.asm": "eee09afee26f27b61b1106e6a792de01e12b187c6ecb423e890533028cf1d317",
+    "Source/D3D/LookupPreviewProductC.asm": "0d47edfe5806a8e11f6c26147bfb4db24ef180e40696ea9a38750687fff1f254",
+    "Source/D3D/LookupPreviewProductD.asm": "159ec9fe6d4c01df98e80b9bab952894b1681fa74c129e8cee23e03128604ea4",
+    "Source/D3D/LookupPreviewProductE.asm": "fc115855aa8366935141bd29415292dff1428e0ffb398b50e89ceb3338d4fdbe",
+    "Source/D3D/RenderPreviewQueue.asm": "ac102e32ef89dcf9557cd8a664eb33102437f404b19711c88d2b79322bcc3a1b"
+  },
+  "physically_checked_instructions": 50957,
+  "checked_by_region": {
+    "Basic": 10,
+    "Intro": 1166,
+    "IntroTemplates": 52,
+    "IntroUnpack": 164,
+    "StationBoot": 304,
+    "Station": 11622,
+    "Text": 1325,
+    "Map": 4636,
+    "Help": 65,
+    "Music": 1381,
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632,
+    "Final": 317,
+    "FinalTemplates": 61,
+    "StationExit": 28,
+    "StationFinalExit": 38,
+    "D3D": 4086
+  },
+  "references": [
+    {
+      "region": "D3D",
+      "PC": 54606,
+      "slot": 6,
+      "file_offset": 5454,
+      "hex": "fd21face",
+      "mode": "immediate_word",
+      "source": "Source/D3D/ComposePreviewMatrix.asm",
+      "role": "compose_base"
+    },
+    {
+      "region": "D3D",
+      "PC": 60679,
+      "slot": 6,
+      "file_offset": 11527,
+      "hex": "32face",
+      "mode": "write",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "role": "orientation_seed"
+    },
+    {
+      "region": "D3D",
+      "PC": 60741,
+      "slot": 6,
+      "file_offset": 11589,
+      "hex": "21face",
+      "mode": "immediate_word",
+      "source": "Source/D3D/BuildPreviewQueue.asm",
+      "role": "join_model_bit7"
+    },
+    {
+      "region": "D3D",
+      "PC": 60984,
+      "slot": 6,
+      "file_offset": 11832,
+      "hex": "3aface",
+      "mode": "read",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "role": "compare_head_bit7"
+    },
+    {
+      "region": "D3D",
+      "PC": 61030,
+      "slot": 6,
+      "file_offset": 11878,
+      "hex": "3aface",
+      "mode": "read",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "role": "compare_next_bit7"
+    },
+    {
+      "region": "D3D",
+      "PC": 61159,
+      "slot": 6,
+      "file_offset": 12007,
+      "hex": "2aface",
+      "mode": "read",
+      "source": "Source/D3D/InsertPreviewQueue.asm",
+      "role": "pack_full_word"
+    },
+    {
+      "region": "D3D",
+      "PC": 61183,
+      "slot": 6,
+      "file_offset": 12031,
+      "hex": "ed53face",
+      "mode": "write",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "role": "unpack_full_word"
+    },
+    {
+      "region": "D3D",
+      "PC": 61232,
+      "slot": 6,
+      "file_offset": 12080,
+      "hex": "21face",
+      "mode": "immediate_word",
+      "source": "Source/D3D/RenderPreviewQueue.asm",
+      "role": "matrix_argument"
+    },
+    {
+      "region": "D3D",
+      "PC": 61278,
+      "slot": 6,
+      "file_offset": 12126,
+      "hex": "21face",
+      "mode": "immediate_word",
+      "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "role": "model_matrix_base"
+    }
+  ],
+  "reader_writer_prefixes": {
+    "seed": [
+      {
+        "PC": 60666,
+        "operation": "LD A,(#C220)",
+        "hex": "3a20c2"
+      },
+      {
+        "PC": 60669,
+        "operation": "LD B,A",
+        "hex": "47"
+      },
+      {
+        "PC": 60670,
+        "operation": "LD A,(#C21E)",
+        "hex": "3a1ec2"
+      },
+      {
+        "PC": 60673,
+        "operation": "OR B",
+        "hex": "b0"
+      },
+      {
+        "PC": 60674,
+        "operation": "LD A,#01",
+        "hex": "3e01"
+      },
+      {
+        "PC": 60676,
+        "operation": "JR Z,#ED07",
+        "hex": "2801"
+      },
+      {
+        "PC": 60678,
+        "operation": "XOR A",
+        "hex": "af"
+      },
+      {
+        "PC": 60679,
+        "operation": "LD (#CEFA),A",
+        "hex": "32face"
+      }
+    ],
+    "join": [
+      {
+        "PC": 60738,
+        "operation": "LD A,B",
+        "hex": "78"
+      },
+      {
+        "PC": 60739,
+        "operation": "AND #80",
+        "hex": "e680"
+      },
+      {
+        "PC": 60741,
+        "operation": "LD HL,#CEFA",
+        "hex": "21face"
+      },
+      {
+        "PC": 60744,
+        "operation": "OR (HL)",
+        "hex": "b6"
+      },
+      {
+        "PC": 60745,
+        "operation": "LD (HL),A",
+        "hex": "77"
+      }
+    ],
+    "head": [
+      {
+        "PC": 60984,
+        "operation": "LD A,(#CEFA)",
+        "hex": "3aface"
+      },
+      {
+        "PC": 60987,
+        "operation": "OR (IX+#01)",
+        "hex": "ddb601"
+      },
+      {
+        "PC": 60990,
+        "operation": "JP M,#EE4F",
+        "hex": "fa4fee"
+      }
+    ],
+    "following": [
+      {
+        "PC": 61030,
+        "operation": "LD A,(#CEFA)",
+        "hex": "3aface"
+      },
+      {
+        "PC": 61033,
+        "operation": "OR (IY+#01)",
+        "hex": "fdb601"
+      },
+      {
+        "PC": 61036,
+        "operation": "JP M,#EE81",
+        "hex": "fa81ee"
+      }
+    ],
+    "pack": [
+      {
+        "PC": 61159,
+        "operation": "LD HL,(#CEFA)",
+        "hex": "2aface"
+      },
+      {
+        "PC": 61162,
+        "operation": "PUSH HL",
+        "hex": "e5"
+      },
+      {
+        "PC": 61163,
+        "operation": "JP #ECAE",
+        "hex": "c3aeec"
+      }
+    ],
+    "unpack": [
+      {
+        "PC": 61177,
+        "operation": "PUSH HL",
+        "hex": "e5"
+      },
+      {
+        "PC": 61178,
+        "operation": "INC L",
+        "hex": "2c"
+      },
+      {
+        "PC": 61179,
+        "operation": "LD E,(HL)",
+        "hex": "5e"
+      },
+      {
+        "PC": 61180,
+        "operation": "INC L",
+        "hex": "2c"
+      },
+      {
+        "PC": 61181,
+        "operation": "LD D,(HL)",
+        "hex": "56"
+      },
+      {
+        "PC": 61182,
+        "operation": "INC L",
+        "hex": "2c"
+      },
+      {
+        "PC": 61183,
+        "operation": "LD (#CEFA),DE",
+        "hex": "ed53face"
+      }
+    ],
+    "argument": [
+      {
+        "PC": 61232,
+        "operation": "LD HL,#CEFA",
+        "hex": "21face"
+      },
+      {
+        "PC": 61235,
+        "operation": "CALL #EF5E",
+        "hex": "cd5eef"
+      },
+      {
+        "PC": 61238,
+        "operation": "CALL #D54C",
+        "hex": "cd4cd5"
+      }
+    ],
+    "matrix": [
+      {
+        "PC": 61278,
+        "operation": "LD HL,#CEFA",
+        "hex": "21face"
+      },
+      {
+        "PC": 61281,
+        "operation": "BIT 0,(HL)",
+        "hex": "cb46"
+      },
+      {
+        "PC": 61283,
+        "operation": "JR Z,#EF92",
+        "hex": "282d"
+      }
+    ],
+    "compose_base": [
+      {
+        "PC": 54606,
+        "operation": "LD IY,#CEFA",
+        "hex": "fd21face"
+      },
+      {
+        "PC": 54610,
+        "operation": "BIT 0,(IY+#00)",
+        "hex": "fdcb0046"
+      },
+      {
+        "PC": 54614,
+        "operation": "JR Z,#D560",
+        "hex": "2808"
+      }
+    ]
+  },
+  "compose_indexed_tests": [
+    {
+      "PC": 54610,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54637,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54687,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54737,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54794,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54847,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54900,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    },
+    {
+      "PC": 54945,
+      "hex": "fdcb0046",
+      "operation": "BIT 0,(IY+#00)"
+    }
+  ],
+  "matrix_indirect_pointer_domains": {
+    "method": "H_low_and_IY_abstract_domains_on_original_CFG",
+    "procedures": [
+      {
+        "source": "Source/D3D/BuildPreviewModelMatrix.asm",
+        "instructions": 114,
+        "abstract_states": 114,
+        "all_instruction_positions_reached": true,
+        "all_conditional_edges_included": true,
+        "indirect_reads": [
+          {
+            "PC": 54560,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54562,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54573,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54575,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54586,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54588,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54599,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54601,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 61281,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 61294,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61302,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61336,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61340,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61345,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61352,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61359,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          },
+          {
+            "PC": 61370,
+            "role": "sine_table",
+            "first": 50176,
+            "last": 50431
+          }
+        ],
+        "calls": [
+          {
+            "PC": 61377,
+            "target": 54552
+          },
+          {
+            "PC": 61387,
+            "target": 54552
+          },
+          {
+            "PC": 61395,
+            "target": 54565
+          },
+          {
+            "PC": 61402,
+            "target": 54578
+          },
+          {
+            "PC": 61405,
+            "target": 54591
+          },
+          {
+            "PC": 61424,
+            "target": 54578
+          },
+          {
+            "PC": 61432,
+            "target": 54565
+          },
+          {
+            "PC": 61439,
+            "target": 54578
+          },
+          {
+            "PC": 61442,
+            "target": 54591
+          },
+          {
+            "PC": 61461,
+            "target": 54578
+          },
+          {
+            "PC": 61468,
+            "target": 54565
+          },
+          {
+            "PC": 61471,
+            "target": 54591
+          },
+          {
+            "PC": 61490,
+            "target": 54565
+          },
+          {
+            "PC": 61498,
+            "target": 54578
+          },
+          {
+            "PC": 61505,
+            "target": 54565
+          },
+          {
+            "PC": 61508,
+            "target": 54591
+          }
+        ]
+      },
+      {
+        "source": "Source/D3D/ComposePreviewMatrix.asm",
+        "instructions": 284,
+        "abstract_states": 284,
+        "all_instruction_positions_reached": true,
+        "all_conditional_edges_included": true,
+        "indirect_reads": [
+          {
+            "PC": 54573,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54575,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54586,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54588,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54599,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54601,
+            "role": "product_table",
+            "first": 49920,
+            "last": 50175
+          },
+          {
+            "PC": 54610,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54637,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54687,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54737,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54794,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54847,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54900,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          },
+          {
+            "PC": 54945,
+            "role": "Flags_bit0",
+            "first": 52986,
+            "last": 52986
+          }
+        ],
+        "calls": [
+          {
+            "PC": 54632,
+            "target": 54565
+          },
+          {
+            "PC": 54645,
+            "target": 54578
+          },
+          {
+            "PC": 54663,
+            "target": 54591
+          },
+          {
+            "PC": 54682,
+            "target": 54565
+          },
+          {
+            "PC": 54695,
+            "target": 54578
+          },
+          {
+            "PC": 54713,
+            "target": 54591
+          },
+          {
+            "PC": 54732,
+            "target": 54565
+          },
+          {
+            "PC": 54745,
+            "target": 54578
+          },
+          {
+            "PC": 54763,
+            "target": 54591
+          },
+          {
+            "PC": 54789,
+            "target": 54565
+          },
+          {
+            "PC": 54803,
+            "target": 54578
+          },
+          {
+            "PC": 54822,
+            "target": 54591
+          },
+          {
+            "PC": 54842,
+            "target": 54565
+          },
+          {
+            "PC": 54856,
+            "target": 54578
+          },
+          {
+            "PC": 54875,
+            "target": 54591
+          },
+          {
+            "PC": 54895,
+            "target": 54565
+          },
+          {
+            "PC": 54909,
+            "target": 54578
+          },
+          {
+            "PC": 54928,
+            "target": 54591
+          },
+          {
+            "PC": 54961,
+            "target": 54565
+          },
+          {
+            "PC": 54969,
+            "target": 54578
+          },
+          {
+            "PC": 54988,
+            "target": 54591
+          },
+          {
+            "PC": 55008,
+            "target": 54565
+          },
+          {
+            "PC": 55016,
+            "target": 54578
+          },
+          {
+            "PC": 55035,
+            "target": 54591
+          },
+          {
+            "PC": 55055,
+            "target": 54565
+          },
+          {
+            "PC": 55063,
+            "target": 54578
+          },
+          {
+            "PC": 55082,
+            "target": 54591
+          }
+        ]
+      }
+    ],
+    "helper_summaries": {
+      "54552": {
+        "source": "Source/D3D/LookupPreviewProductE.asm",
+        "instructions": 11,
+        "reads": [
+          54560,
+          54562
+        ]
+      },
+      "54565": {
+        "source": "Source/D3D/LookupPreviewProductB.asm",
+        "instructions": 11,
+        "reads": [
+          54573,
+          54575
+        ]
+      },
+      "54578": {
+        "source": "Source/D3D/LookupPreviewProductC.asm",
+        "instructions": 11,
+        "reads": [
+          54586,
+          54588
+        ]
+      },
+      "54591": {
+        "source": "Source/D3D/LookupPreviewProductD.asm",
+        "instructions": 11,
+        "reads": [
+          54599,
+          54601
+        ]
+      }
+    },
+    "all_angles_and_coefficients_unrestricted": true,
+    "explicit_stack_and_absolute_operand_aliases_not_modelled": true,
+    "opcode_bytes_and_pointer_constants_unchanged_required": true,
+    "lookup_tables_and_instruction_stream_available_required": true,
+    "coefficient_immediates_may_vary_within_original_opcodes": true,
+    "separate_external_stack_required": true,
+    "full_register_or_undocumented_flag_equivalence_proved": false,
+    "physical_instructions_redecoded": 442,
+    "negative_control_skipping_sine_page_selection_rejected": true
+  },
+  "D3D_literal_word_matches": [
+    {
+      "file_offset": 5456,
+      "owner_PC": 54606
+    },
+    {
+      "file_offset": 11528,
+      "owner_PC": 60679
+    },
+    {
+      "file_offset": 11590,
+      "owner_PC": 60741
+    },
+    {
+      "file_offset": 11833,
+      "owner_PC": 60984
+    },
+    {
+      "file_offset": 11879,
+      "owner_PC": 61030
+    },
+    {
+      "file_offset": 12008,
+      "owner_PC": 61159
+    },
+    {
+      "file_offset": 12033,
+      "owner_PC": 61183
+    },
+    {
+      "file_offset": 12081,
+      "owner_PC": 61232
+    },
+    {
+      "file_offset": 12127,
+      "owner_PC": 61278
+    }
+  ],
+  "orientation_seed_then_header_join_domain": [
+    0,
+    1,
+    128,
+    129
+  ],
+  "unpacked_arbitrary_node_domain_restricted_to_81": false,
+  "comparison_depends_on_bit7": true,
+  "matrix_branch_depends_on_bit0": true,
+  "full_word_pack_and_unpack_preserve_all_bits": true,
+  "arbitrary_computed_addresses_and_block_transfers_exhausted": false,
+  "global_bits_6_to_1_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

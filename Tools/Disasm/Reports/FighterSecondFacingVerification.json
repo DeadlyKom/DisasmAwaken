@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "fighter": "Second",
+  "entry": 16602,
+  "state_address": 18581,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 327680,
+  "paths": {
+    "called_immediate": 3078,
+    "not_called": 196352,
+    "called_deferred": 127224,
+    "called_already_turning": 1026
+  },
+  "source_script_sha256": "fe95f60cb275dd8aa8ecc3e3a6dfb3a3da9e7c8ce7fd6c11d9731a6191c50570",
+  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "documented_source_sha256": {
+    "Source/ArchiveEngine/CheckSecondFacing.asm": "bfd62431b4ca3f966210f7b26eb20464719e1949b59164c501c61877ac782fa6",
+    "Source/ArchiveEngine/RequestFighterTurn.asm": "031b3ea0fe5b378de0df1cfdb7aaef86e14dcde6dc570719c337f7bf8b95dbb4"
+  },
+  "source_comparison": [
+    1325,
+    653
+  ],
+  "all_PositionX_pairs_for_Side_0_1": true,
+  "all_Side_Request_pairs_for_three_coordinate_relations": true,
+  "all_registers_including_T_R_I_IFF_IM_checked": true,
+  "exact_simulator_memory_write_sequence_checked": true,
+  "hardware_bus_write_order_verified": false,
+  "final_full_RAM_checked": true,
+  "external_return_preserved": true,
+  "full_input_cartesian_domain_exhausted": false,
+  "contention_IRQ_and_NMI_excluded": true,
+  "base_cost_formula_checked": true,
+  "own_stack_write_addresses": [
+    32765,
+    32764
+  ],
+  "assembly_executed": false,
+  "native_execution": false
+}

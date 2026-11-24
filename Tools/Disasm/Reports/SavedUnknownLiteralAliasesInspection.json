@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "producer_sha256": "fb52840c8bd54090e4242df40f83454e4c8770199a575f82f0ae54ee61939411",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "original_instructions_checked": 50959,
+  "canonical_addresses": [
+    39172,
+    39173,
+    39175,
+    39177,
+    40070,
+    40071,
+    40073,
+    40075
+  ],
+  "canonical_and_upper_numeric_addresses": [
+    39172,
+    39173,
+    39175,
+    39177,
+    40070,
+    40071,
+    40073,
+    40075,
+    55556,
+    55557,
+    55559,
+    55561,
+    56454,
+    56455,
+    56457,
+    56459
+  ],
+  "absolute_memory_sites": [],
+  "immediate_pointer_sites": [
+    {
+      "region": "Map",
+      "row": {
+        "address": 50191,
+        "operation": "LD IX,#9905",
+        "hex": "dd210599",
+        "slot": 7,
+        "offset": 1039
+      }
+    }
+  ],
+  "byte_accesses_to_adjacent_known_values": [
+    {
+      "region": "Station",
+      "row": {
+        "address": 32382,
+        "operation": "LD A,(#9906)",
+        "hex": "3a0699",
+        "slot": 4,
+        "offset": 8490
+      },
+      "width": 1,
+      "target": 39174
+    },
+    {
+      "region": "Station",
+      "row": {
+        "address": 32387,
+        "operation": "LD (#9906),A",
+        "hex": "320699",
+        "slot": 4,
+        "offset": 8495
+      },
+      "width": 1,
+      "target": 39174
+    },
+    {
+      "region": "Map",
+      "row": {
+        "address": 59440,
+        "operation": "LD (#9908),A",
+        "hex": "320899",
+        "slot": 7,
+        "offset": 10288
+      },
+      "width": 1,
+      "target": 39176
+    },
+    {
+      "region": "Action",
+      "row": {
+        "address": 28936,
+        "operation": "LD A,(#9C8A)",
+        "hex": "3a8a9c",
+        "slot": 17,
+        "offset": 4933
+      },
+      "width": 1,
+      "target": 40074
+    },
+    {
+      "region": "Action",
+      "row": {
+        "address": 28967,
+        "operation": "LD A,(#9C8A)",
+        "hex": "3a8a9c",
+        "slot": 17,
+        "offset": 4964
+      },
+      "width": 1,
+      "target": 40074
+    }
+  ],
+  "direct_control_targets_not_data_access": [
+    {
+      "region": "Map",
+      "row": {
+        "address": 56450,
+        "operation": "JR NC,#DC86",
+        "hex": "3002",
+        "slot": 7,
+        "offset": 7298
+      }
+    },
+    {
+      "region": "Action",
+      "row": {
+        "address": 55452,
+        "operation": "JR NC,#D909",
+        "hex": "306b",
+        "slot": 17,
+        "offset": 30876
+      }
+    },
+    {
+      "region": "ThreeD",
+      "row": {
+        "address": 55452,
+        "operation": "JR NC,#D909",
+        "hex": "306b",
+        "slot": 19,
+        "offset": 6300
+      }
+    }
+  ],
+  "Map_initial_pointer_prefix": [
+    {
+      "address": 50191,
+      "operation": "LD IX,#9905",
+      "hex": "dd210599",
+      "slot": 7,
+      "offset": 1039
+    },
+    {
+      "address": 50195,
+      "operation": "LD BC,#0005",
+      "hex": "010500",
+      "slot": 7,
+      "offset": 1043
+    },
+    {
+      "address": 50198,
+      "operation": "LD DE,(#9846)",
+      "hex": "ed5b4698",
+      "slot": 7,
+      "offset": 1046
+    },
+    {
+      "address": 50202,
+      "operation": "ADD IX,BC",
+      "hex": "dd09",
+      "slot": 7,
+      "offset": 1050
+    },
+    {
+      "address": 50204,
+      "operation": "LD A,(IX+#00)",
+      "hex": "dd7e00",
+      "slot": 7,
+      "offset": 1052
+    }
+  ],
+  "Map_first_indexed_read_address": 39178,
+  "Map_first_read_is_not_unknown_SAVE_byte": true,
+  "all_indirect_or_block_accesses_excluded": false,
+  "pointer_loop_wrap_or_arbitrary_indirect_entry_excluded": false,
+  "numeric_upper_aliases_do_not_prove_runtime_bank": true,
+  "unknown_byte_roles_or_global_nonuse_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

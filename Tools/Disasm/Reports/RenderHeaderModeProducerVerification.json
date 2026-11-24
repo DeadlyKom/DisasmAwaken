@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "cases": 328192,
+  "one_axis": 65793,
+  "three_axis": 262399,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "48f91c38f078f9d97d295df1a64fc1950a9abba5fb0f718386c686686ec9f614",
+  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "documented_source_sha256": {
+    "Source/Action/RenderSceneFrame.asm": "38d5d059e95a31feb2dbf80c565aaf6dad6c3fe51d6378302ab8a330e7417520"
+  },
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions": [
+    {
+      "PC": 57653,
+      "hex": "3a149b",
+      "operation": "LD A,(#9B14)"
+    },
+    {
+      "PC": 57656,
+      "hex": "47",
+      "operation": "LD B,A"
+    },
+    {
+      "PC": 57657,
+      "hex": "3a129b",
+      "operation": "LD A,(#9B12)"
+    },
+    {
+      "PC": 57660,
+      "hex": "b0",
+      "operation": "OR B"
+    },
+    {
+      "PC": 57661,
+      "hex": "3e01",
+      "operation": "LD A,#01"
+    },
+    {
+      "PC": 57663,
+      "hex": "2801",
+      "operation": "JR Z,#E142"
+    },
+    {
+      "PC": 57665,
+      "hex": "af",
+      "operation": "XOR A"
+    },
+    {
+      "PC": 57666,
+      "hex": "328d9b",
+      "operation": "LD (#9B8D),A"
+    }
+  ],
+  "all_Phase0_Phase2_pairs": true,
+  "all_AF_values_on_four_phase_profiles": true,
+  "all_previous_ModeBits_values_on_both_branches": true,
+  "all_registers_including_T_R_I_IFF_IM_checked": true,
+  "exact_single_byte_write_checked": true,
+  "final_full_RAM_checked": true,
+  "previous_ModeBits_preserved": false,
+  "full_joint_input_cartesian_domain_exhausted": false,
+  "following_projection_and_queue_executed": false,
+  "contention_IRQ_and_NMI_excluded": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

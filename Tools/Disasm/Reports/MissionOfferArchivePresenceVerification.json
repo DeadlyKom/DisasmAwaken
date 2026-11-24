@@ -2,6 +2,136 @@
   "passed": true,
   "original_record_hex": "394b06000000000000000000e8030f01",
   "record_bytes": 16,
+  "source_script_sha256": "9e6efa664fa9dc097ecadc29ecd06942fc3710aeb53a00f4f0d37e3d55f64285",
+  "archived_JLIST_layout_candidate": {
+    "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+    "member": "awk6.trd",
+    "source": "DATA_M  a",
+    "source_sha256": "3fa64e86ce68bf92757fff2e2384a3c681e9537ccb105c20f0a39cc4dc9fe3bf",
+    "source_lines": [
+      {
+        "line": 677,
+        "raw_hex": "4a4c495354",
+        "text": "JLIST"
+      },
+      {
+        "line": 678,
+        "raw_hex": "918f88918e8a208c8891918889",
+        "text": "СПИСОК МИССИЙ"
+      },
+      {
+        "line": 679,
+        "raw_hex": "84808d8d9b85208a93848020848e9192808288929c28325729",
+        "text": "ДАННЫЕ КУДА ДОСТАВИТЬ(2W)"
+      },
+      {
+        "line": 680,
+        "raw_hex": "84808d8d9b85208290858c858d882028325729208a20918a8e8b9c8a8820848e9192808288929c",
+        "text": "ДАННЫЕ ВРЕМЕНИ (2W) К СКОЛЬКИ ДОСТАВИТЬ"
+      },
+      {
+        "line": 681,
+        "raw_hex": "84808d8d9b85208290858c2e202832572920828e20918a8e8b9c8a8e209183858d8590888b88",
+        "text": "ДАННЫЕ ВРЕМ. (2W) ВО СКОЛЬКО СГЕНЕРИЛИ"
+      },
+      {
+        "line": 682,
+        "raw_hex": "84858d9c838820285729",
+        "text": "ДЕНЬГИ (W)"
+      },
+      {
+        "line": 683,
+        "raw_hex": "82859120284229",
+        "text": "ВЕС (B)"
+      },
+      {
+        "line": 684,
+        "raw_hex": "8d8e8c8590208f8b808d85929b20284229",
+        "text": "НОМЕР ПЛАНЕТЫ (B)"
+      }
+    ],
+    "allocation_line": {
+      "line": 686,
+      "raw_hex": "200569313630"
+    },
+    "archived_record_layout": [
+      {
+        "offset": 0,
+        "bytes": 4,
+        "author_description": "ДАННЫЕ КУДА ДОСТАВИТЬ(2W)"
+      },
+      {
+        "offset": 4,
+        "bytes": 4,
+        "author_description": "ДАННЫЕ ВРЕМЕНИ (2W) К СКОЛЬКИ ДОСТАВИТЬ"
+      },
+      {
+        "offset": 8,
+        "bytes": 4,
+        "author_description": "ДАННЫЕ ВРЕМ. (2W) ВО СКОЛЬКО СГЕНЕРИЛИ"
+      },
+      {
+        "offset": 12,
+        "bytes": 2,
+        "author_description": "ДЕНЬГИ (W)"
+      },
+      {
+        "offset": 14,
+        "bytes": 1,
+        "author_description": "ВЕС (B)"
+      },
+      {
+        "offset": 15,
+        "bytes": 1,
+        "author_description": "НОМЕР ПЛАНЕТЫ (B)"
+      }
+    ],
+    "archived_table_bytes": 160,
+    "archived_last_byte_description": "НОМЕР ПЛАНЕТЫ (B)",
+    "current_last_byte_field": "FMissionOfferState.MessageIndex",
+    "current_last_byte_original_writers": [
+      {
+        "PC": 31944,
+        "source": "Source/Station/CenterContractMap.asm",
+        "previous": {
+          "address": 31942,
+          "operation": "LD A,#01",
+          "hex": "3e01",
+          "slot": 4,
+          "offset": 8050
+        },
+        "write": {
+          "address": 31944,
+          "operation": "LD (#98BF),A",
+          "hex": "32bf98",
+          "slot": 4,
+          "offset": 8052
+        }
+      },
+      {
+        "PC": 44073,
+        "source": "Source/Station/GenerateMissionOffer.asm",
+        "previous": {
+          "address": 44072,
+          "operation": "XOR A",
+          "hex": "af",
+          "slot": 4,
+          "offset": 19496
+        },
+        "write": {
+          "address": 44073,
+          "operation": "LD (#98BF),A",
+          "hex": "32bf98",
+          "slot": 4,
+          "offset": 19497
+        }
+      }
+    ],
+    "current_generator_source_sha256": "e333cc49af3650352319ee867b8aec298755b2c7690f9a011a3bda84ca89fd0e",
+    "equal_record_size_does_not_prove_equal_semantics": true,
+    "archived_time_names_transferred_to_current_unknown_words": false,
+    "current_unknown_words_purpose_established": false
+  },
   "archives": [
     {
       "path": "Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenAuthor.zip",

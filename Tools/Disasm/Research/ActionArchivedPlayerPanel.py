@@ -9,11 +9,11 @@ DOCUMENT = 'ActionPanelPhysicalData'
 TAG = 'ActionArchivedPlayerPanel'
 REQUIRED_REPORTS = ('ActionArchivedPlayerPanelVerification', 'ActionPlayerEffectFieldsVerification')
 BINDINGS = ()
-WORD_FIELDS = (('Value', 2, 'слово PLAYER по A78D после ActionPanelEvents.Value.Flags, текущий потребитель неизвестен'),)
+WORD_FIELDS = (('Value', 2, 'при прямом IX=PLAYER байты задают фазу 0 и фазу 1 с поправкой 128, самостоятельное штатное назначение не установлено'),)
 SUFFIX_FIELDS = (
-    ('Byte0', 1, 'исходный ноль после скорости, назначение неизвестно'),
+    ('Byte0', 1, 'условная запись через BC либо параметр Unknown11 при обработке PLAYER как груза, штатное назначение неизвестно'),
     ('TypeCode', 1, 'полный класс игрока, большой эффект выбирает маску и допуск дочерних записей'),
-    ('Byte2', 1, 'исходный ноль перед SHILD, назначение неизвестно'),
+    ('Byte2', 1, 'при обработке PLAYER как груза получает EffectReserve=#14, штатное назначение неизвестно'),
 )
 TABLES = (
     (17, 0x6000, ('ActionPlayerPanelWord', 'Source/Action/Data/PlayerPanelWord.asm',
@@ -42,8 +42,14 @@ def validate_sources(sources):
 
 def render(source, origin, table):
     text, labels = render_records(source, table, origin)
-    return text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)',
-                        '[исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)'), labels
+    text = text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)',
+                        '[исходное объявление PLAYER](../../../Docs/ActionPanelPhysicalData.md#архивное-объявление-player)')
+    if table[4] == 'FArchivedPlayerPanelType':
+        anchor = '                assert $ == #A791'
+        text = text.replace(anchor,
+            '                ; Условные писатели [создание груза при повреждённом маркере]'
+            '(../../../Docs/ActionPanelPhysicalData.md#записи-при-повреждённом-маркере-массива)\n'+anchor, 1)
+    return text, labels
 
 
 def parse(text, origin, table):

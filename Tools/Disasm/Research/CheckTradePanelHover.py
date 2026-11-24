@@ -142,13 +142,13 @@ def prepare_late_hover_selection(memory,cpu,index,pointer_leaves=True,*,redraw_c
                 columns_redrawn=redraw_columns,redraw_instruction_steps=redraw_steps)
 
 
-def make_late_mouse_interrupt(fixture,leaves):
+def make_late_mouse_interrupt(fixture,leaves,moving_counter=238):
     """Настоящий станционный ISR на границе A337 с подготовленными показаниями мыши."""
     memory,cpu,trace=fixture.memory,fixture.sim,fixture.trace
     # Настройка разрешённого опроса с прежними аппаратными счётчиками X=43, Y=212.
     memory[0x65A8]=0
     put(memory,0x658C,[43,212])
-    trace.inputs.values.update({0xFADF:255,0xFBDF:43,0xFFDF:238 if leaves else 212})
+    trace.inputs.values.update({0xFADF:255,0xFBDF:43,0xFFDF:moving_counter if leaves else 212})
     observation=dict(steps=0)
     def interrupt(previous_pc):
         r=cpu.registers
@@ -167,7 +167,7 @@ def make_late_mouse_interrupt(fixture,leaves):
         assert r[SP]==before[SP] and r[I]==0x80 and r[IM]==2 and r[IFF]==1
         assert memory.o7ffd==memory[0x6306]==0x10
         assert screens==(bytes(memory.banks[5][:6912]),bytes(memory.banks[7][:6912]))
-        assert memory[0x658D]==(238 if leaves else 212)
+        assert memory[0x658D]==(moving_counter if leaves else 212)
     interrupt.observation=observation
     return interrupt
 

@@ -1,0 +1,351 @@
+{
+  "passed": true,
+  "source_script_sha256": "90009d6c0bbc713e2466702042642ca1d0c48c3452ad88cacc31e0780a64b8e7",
+  "initial_registers": [
+    94,
+    104,
+    0,
+    0,
+    95,
+    1,
+    70,
+    63,
+    76,
+    137,
+    92,
+    58,
+    24576,
+    0,
+    94,
+    34,
+    66,
+    162,
+    0,
+    170,
+    118,
+    0,
+    195,
+    240,
+    16432,
+    69068275,
+    1,
+    2,
+    0,
+    0
+  ],
+  "initial_bank_sha256": [
+    "bda5b03d3a554020267f7bbf0aee8ecfb79c0286657f7869cd08dfc6a13ea06a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "07e6edfbf4724cdcc55791cac0b7f7220a9fc40fd0b8c5d025e9290f69224323",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "f01c86e59273162787ead574d6719652ad8a0dd49eaa73fd7432a67327b5bf9a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "b3838d2f0cbeacc180f428e9e44432f029c3a5c759f5d8610f749396d3362e9d",
+    "bc507349ecd5dfc9cbc36ea65d76661e193512e095bb40a33b8552b50242942e",
+    "0dac62a9238486ee7c653f3719324f23e6d1d79fb28aba880e9a7a5a528cb668",
+    "fb76d71168d8464acc5c8697f7166c3444e52d8534673a167829007225262b84",
+    "d996d3d0e2f9a1867102c7a330e3ec874ce304dcc0321aa8ec5f51a0586f0e1f",
+    "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3",
+    "facd053d84f984eee7c5f9352ca251cd72ddaec7f8c68bc334b8ff58b5738462",
+    "b058cf6df4fa4eb343db55c37232b3864e37a92e20ba3bd9fc77cb6b7d5896d4",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "request": 0,
+      "loaded": 0,
+      "index": 0,
+      "count": 10,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 1,
+      "request": 3,
+      "loaded": 3,
+      "index": 0,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 2,
+      "request": 3,
+      "loaded": 3,
+      "index": 1,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 3,
+      "request": 3,
+      "loaded": 3,
+      "index": 2,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 4,
+      "request": 3,
+      "loaded": 3,
+      "index": 3,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 5,
+      "request": 3,
+      "loaded": 3,
+      "index": 4,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 6,
+      "request": 3,
+      "loaded": 3,
+      "index": 5,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 7,
+      "request": 3,
+      "loaded": 3,
+      "index": 6,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 8,
+      "request": 3,
+      "loaded": 3,
+      "index": 7,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 9,
+      "request": 3,
+      "loaded": 3,
+      "index": 8,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 10,
+      "request": 3,
+      "loaded": 3,
+      "index": 9,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 11,
+      "request": 3,
+      "loaded": 3,
+      "index": 10,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 12,
+      "request": 3,
+      "loaded": 3,
+      "index": 11,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 13,
+      "request": 3,
+      "loaded": 3,
+      "index": 12,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 14,
+      "request": 3,
+      "loaded": 3,
+      "index": 13,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 15,
+      "request": 3,
+      "loaded": 3,
+      "index": 14,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 16,
+      "request": 3,
+      "loaded": 3,
+      "index": 15,
+      "count": 17,
+      "ticks": 1,
+      "extra": false,
+      "key_port": 64510,
+      "key_mask": 2
+    },
+    {
+      "frame": 17,
+      "request": 3,
+      "loaded": 3,
+      "index": 16,
+      "count": 17,
+      "ticks": 1,
+      "extra": true,
+      "key_port": 65278,
+      "key_mask": 8
+    }
+  ],
+  "instruction_steps": 777902,
+  "extra_triggered": true,
+  "invalid_geometry_at_draw_entry": [
+    {
+      "frame": 17,
+      "PC": 18259,
+      "request": 28,
+      "loaded": 28,
+      "index": 16,
+      "count": 16,
+      "frame_source": 255,
+      "width": 0,
+      "height": 0,
+      "sprite_bank": 250
+    }
+  ],
+  "first_pixel_code_changes": [
+    {
+      "writer_PC": 18402,
+      "address": 16384,
+      "fixed_address": 16384,
+      "old_value": 49,
+      "new_value": 85,
+      "frame": 17
+    }
+  ],
+  "observed_field_reads": [
+    {
+      "PC": 18400,
+      "address": 18506,
+      "frame": 17,
+      "fixed_address": 18506,
+      "value": 0
+    },
+    {
+      "PC": 18400,
+      "address": 18508,
+      "frame": 17,
+      "fixed_address": 18508,
+      "value": 0
+    },
+    {
+      "PC": 18398,
+      "address": 18589,
+      "frame": 17,
+      "fixed_address": 18589,
+      "value": 0
+    },
+    {
+      "PC": 18398,
+      "address": 18591,
+      "frame": 17,
+      "fixed_address": 18591,
+      "value": 0
+    },
+    {
+      "PC": 18398,
+      "address": 19025,
+      "frame": 17,
+      "fixed_address": 19025,
+      "value": 203
+    },
+    {
+      "PC": 18400,
+      "address": 19026,
+      "frame": 17,
+      "fixed_address": 19026,
+      "value": 0
+    },
+    {
+      "PC": 18400,
+      "address": 19030,
+      "frame": 17,
+      "fixed_address": 19030,
+      "value": 0
+    }
+  ],
+  "all_seven_fields_read": true,
+  "stop_PC": 18403,
+  "stop_SP": 24572,
+  "keyboard_IN_count": 342,
+  "final_fighter_record": "00ff0076921c1c00000000769200c0100c000000250c41fa106cc7264100fefb02fefd02fefd04fefd01fefe10fefb02fefd02fefd01fefd04fefe10fefe08fefd08fe7f10fefd10000000de44000100000000",
+  "continuous_main_loop_after_boot_checkpoint": true,
+  "fighter_fields_and_return_stack_not_assigned": true,
+  "original_archive_instructions_compared": 1325,
+  "original_archive_data_bytes_compared": 653,
+  "stopped_before_execution_of_corrupted_instruction": true,
+  "IRQ_scheduled_only_at_frame_boundaries": true,
+  "cycle_accurate_interrupt_schedule": false,
+  "restored_catalogue_fixture": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "boot_report_sha256": "e69abfc7ebf472c790a15cf1f233e89cff5c96c55191f134345c5afc7824644c",
+  "boot_source_script_sha256": "56c46c7dd9bb80c963ab4fe5044d37da50393de20555e27d730e47e86b802375",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "DOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+}

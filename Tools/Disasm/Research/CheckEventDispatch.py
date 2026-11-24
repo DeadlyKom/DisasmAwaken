@@ -1,6 +1,7 @@
 """Диспетчер события с исходными поиском владельца, очисткой всплывающих элементов и подготовкой меню."""
 from pathlib import Path
 from itertools import product
+from hashlib import sha256
 import json
 import sys
 
@@ -11,6 +12,119 @@ from skoolkit.simulator import Simulator
 from skoolkit.simutils import get_registers,A,F,D,E,H,L,PC,SP
 from CheckRowHighlight import make_context
 from CheckScreenUpdate import put
+
+
+def inspect_flags_handoff():
+    """Парные состояния до Handler+3, тело обработчика и аппаратные прерывания исключены.
+
+    Документация: ../../../Docs/EventDispatch.md#бит-3-перед-входом-обработчика
+    """
+    reports = ROOT / 'Tools/Disasm/Reports'
+    manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest() == manifest['sha256']
+    entry = next(row for row in manifest['entries'] if row['slot'] == 4)
+    station, _, banks = make_context()
+    assert station == disk[entry['offset']:entry['offset'] + len(station)]
+    flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    code = {row['address']: row for region in json.loads(flow_bytes)
+            if region['name'] == 'Station' for row in region['instructions']}
+    for row in code.values():
+        raw = bytes.fromhex(row['hex'])
+        assert station[row['offset']:row['offset'] + len(raw)] == raw
+    modified_bytes = (reports / 'ModifiedCode.json').read_bytes()
+    mutable = {address for row in json.loads(modified_bytes)
+               if row.get('target_region', row['region']) == 'Station'
+               for address in range(row['target'], row['target'] + row['size'])}
+    initial = get_registers({'SP': 0x7FFE, 'HL': 0x1357, 'DE': 0x247A,
+                            'BC': 0x36C9, 'IX': 0x2468, 'IY': 0x5C3A,
+                            '^HL': 0x369C, '^DE': 0x47AD, '^BC': 0x58BE,
+                            '^AF': 0x69CF}, None, False)
+    base = [bytearray(bank) for bank in banks]
+    memory = SliceableMemory(banks=[bank.copy() for bank in base], out7ffd=0x10)
+    simulator = Simulator(memory)
+    visited = set()
+
+    def execute(index, flags, event, held):
+        memory.banks = [bank.copy() for bank in base]
+        memory.memory = [None, memory.banks[5], memory.banks[2], None]
+        memory.out7ffd(0x10)
+        simulator.registers[:] = initial
+        # Создание списка с выбранным элементом и одним сохраняемым соседом.
+        neighbor = (index + 1) % 46
+        for key, wrapper in ((index, 0x7000), (neighbor, 0x7010)):
+            put(memory, wrapper, [0x21, key, 0, 0xC9])
+        flag_address = 0xF101 + 16 * index
+        memory[flag_address] = flags
+        memory[0xF101 + 16 * neighbor] = 0x40
+        put(memory, 0xF103 + 16 * index, [0, 0x74])
+        put(memory, 0xE000, [0, 0x70, 0x10, 0x70, 1, 1])
+        put(memory, 0x9CA6, [0, 0xE0])
+        put(memory, 0x7FFE, [255, 63])
+        put(memory, 0x6307, [231, 183])
+        put(memory, 0x8500, [index, 0])
+        memory[0x8600 + 32 * (183 // 8) + 231 // 8] = 1
+        memory[0x9A82], memory[0xCA20] = 1, 0x5A
+        r = simulator.registers
+        r[A], r[F], r[PC] = event, 0x41 if held else 1, 0x9DBA
+        trace = []
+        for _ in range(2000):
+            pc = r[PC]
+            if pc == 0x7403:
+                break
+            row = code[pc]
+            raw = bytes.fromhex(row['hex'])
+            # Проверка исполняемых байтов, кроме зарегистрированных изменяемых операндов.
+            assert all(memory[pc + i] == value or pc + i in mutable
+                       for i, value in enumerate(raw)), hex(pc)
+            visited.add(pc)
+            trace.append(pc)
+            simulator.run()
+        else:
+            raise AssertionError('Не достигнут вход Handler+3')
+        encoded = event | 0x80 if held else event
+        assert r[H] * 256 + r[L] == 0x7403 and r[SP] == 0x7FFE
+        assert r[D] * 256 + r[E] == index and r[8] * 256 + r[9] == flag_address - 4
+        assert r[A] == (encoded - 1) & 255 and memory[0xCA20] == flags
+        # Нормализация только двух ожидаемых копий входного бита перед полным сравнением RAM.
+        memory[flag_address] &= 0xF7
+        memory[0xCA20] &= 0xF7
+        return tuple(r), tuple(trace), tuple(bytes(bank) for bank in memory.banks), memory.o7ffd
+
+    pairs = 0
+    # Проверка всех записей и Flags для нового и повторного события.
+    for index, low, held in product(range(46), range(256), (False, True)):
+        if low & 8:
+            continue
+        assert execute(index, low, 3, held) == execute(index, low | 8, 3, held)
+        pairs += 1
+    # Проверка всех кодов события на отдельной записи без расширения утверждения на все их комбинации.
+    for event, held in product(range(256), (False, True)):
+        assert execute(5, 0x43, event, held) == execute(5, 0x4B, event, held)
+        pairs += 1
+    # Проверка чувствительности сравнения к другому биту Flags, коду события и признаку повтора.
+    control = execute(5, 0x43, 3, False)
+    assert control != execute(5, 0x42, 3, False)
+    assert control != execute(5, 0x43, 2, False)
+    assert control != execute(5, 0x43, 3, True)
+    result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        modified_code_sha256=sha256(modified_bytes).hexdigest(), paired_cases=pairs,
+        full_flag_domain_item_indices=list(range(46)), full_flag_domain_event=3,
+        all_event_codes_item_index=5, all_event_codes_flags=[0x43, 0x4B],
+        new_and_held_events=True, stop_PC=0x7403,
+        comparison_sensitivity_controls=['Flags.bit0', 'event code', 'held event'],
+        executed_original_instruction_positions=sorted(visited),
+        all_registers_PC_trace_T_and_eight_RAM_banks_compared=True,
+        expected_bit3_copies_excluded_from_RAM_comparison=['selected FInterfaceItem.Flags', 'FlagsCache'],
+        handler_pointer_is_prepared_fixture=True, list_is_prepared_two_item_fixture=True,
+        selected_item_excluded_from_popup_removal=True, neighbor_flags=0x40,
+        handler_body_executed=False, global_bit3_unusedness_proved=False,
+        irq_executed=False, native_execution=False, assembly_executed=False)
+    (reports / 'EventDispatchFlagsHandoffVerification.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(dict(passed=True, paired_cases=pairs, stop_PC=0x7403)))
 
 
 def dec_flags(value,carry):
@@ -104,4 +218,9 @@ def main():
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if sys.argv[1:] == ['--flags-handoff']:
+        inspect_flags_handoff()
+    else:
+        assert not sys.argv[1:]
+        main()

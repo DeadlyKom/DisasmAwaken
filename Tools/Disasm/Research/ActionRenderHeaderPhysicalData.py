@@ -1,6 +1,6 @@
 """Двухбайтовый заголовок текущей модели, сохраняемый в очереди отрисовки."""
 from PreviewSceneTables import render as render_records,parse as parse_records
-FIELDS=(('ModeBits',1,'бит 0 задаёт одноосный расчёт, RenderSceneFrame пишет 00 либо 01'),
+FIELDS=(('ModeBits',1,'бит 0 задаёт одноосный расчёт, RenderSceneFrame пишет 00 либо 01, смысл битов 7..1 не установлен'),
         ('ModelByteOffset',1,'байтовое смещение слова указателя модели в таблице OBJECT3D'))
 TABLES=((17,0x6000,('ActionRenderHeader','Source/Action/Data/RenderHeader.asm',0x3B8D,0x3B8F,
                     'FRenderHeaderState',FIELDS,('Value',))),)

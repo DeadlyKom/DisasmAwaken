@@ -20746,9 +20746,9 @@
   "Action.FindRecordClass5Or14.Entry": 59205,
   "Action.FindRecordClass5Or14.ScanNext": 59212,
   "Action.FindRecordClass5Or14.IndexRecord": 59228,
-  "Action.FindFilteredRecordOr26.Entry": 59106,
-  "Action.FindFilteredRecordOr26.ScanNext": 59124,
-  "Action.FindFilteredRecordOr26.IndexRecord": 59144,
+  "Action.FindFilteredRecordOrPlayer.Entry": 59106,
+  "Action.FindFilteredRecordOrPlayer.ScanNext": 59124,
+  "Action.FindFilteredRecordOrPlayer.IndexRecord": 59144,
   "Action.ConfigureClass9Link.Entry": 26054,
   "Action.ConfigureClass9Link.ResetLink": 26065,
   "Action.ReturnIgnoredRecordClass.Entry": 25892,
@@ -38285,5 +38285,7 @@
   "BARCatalogueFragment.FileTimeC.Length": 3323,
   "BARCatalogueFragment.FileTimeC.SectorCount": 3325,
   "BARCatalogueFragment.FileTimeC.FirstSector": 3326,
-  "BARCatalogueFragment.FileTimeC.FirstTrack": 3327
+  "BARCatalogueFragment.FileTimeC.FirstTrack": 3327,
+  "Station.ReturnLegacyMissionAction.Entry": 43650,
+  "Station.ReturnLegacyMissionSelection.Entry": 43651
 }

@@ -1,4 +1,7 @@
-"""Сброс выбора корабельных панелей, полное сравнение банков и пересекающихся записей."""
+"""Сброс выбора корабельных панелей, полное сравнение банков и пересекающихся записей.
+
+Документация: ../../../Docs/ControlPanelGroups.md#источники-селектора-корабельных-панелей
+"""
 from pathlib import Path
 import json,sys
 ROOT=Path(__file__).resolve().parents[3]
@@ -52,4 +55,83 @@ def main():
  (ROOT/'Tools/Disasm/Reports/ShipPanelResetVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-if __name__=='__main__':main()
+def inspect_selector_origins():
+ """Прямые источники селектора и сохранённые полные адреса входа сброса."""
+ from hashlib import sha256
+ import re
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ allocations={row['slot']:row for row in manifest['entries']}
+ flow_bytes=(ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
+ functions_bytes=(ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes()
+ function=next(row for row in json.loads(functions_bytes)
+  if row['region']=='Station' and row['name']=='ResetShipPanelSelection')
+ entry=function['address'];end=entry+function['end_offset']-function['offset']
+ assert entry==0x7E1F
+ absolute_writes=[];entry_literals=[];incoming=[];count=0;station={}
+ for group in json.loads(flow_bytes):
+  for row in group['instructions']:
+   opcode=bytes.fromhex(row['hex']);offset=allocations[row['slot']]['offset']+row['offset']
+   assert disk[offset:offset+len(opcode)]==opcode
+   count+=1
+   if group['name']=='Station':station[row['address']]=row
+   operation=row['operation']
+   record=dict(region=group['name'],PC=row['address'],slot=row['slot'],offset=row['offset'],operation=operation,
+    hex=row['hex'])
+   if re.search(r'#7E1F\b',operation):entry_literals.append(record)
+   if match:=re.fullmatch(r'(?:CALL|JP|JR|DJNZ) (?:(?:[A-Z]+),)?#([0-9A-F]{4})',operation):
+    if entry<=int(match[1],16)<end:incoming.append(record)
+   if match:=re.fullmatch(r'LD \(#([0-9A-F]{4})\),(A|HL|DE|BC|SP|IX|IY)',operation):
+    address=int(match[1],16);width=1 if match[2]=='A' else 2
+    if any((address+i)&65535==0x6906 for i in range(width)):
+     absolute_writes.append(dict(**record,width=width))
+ assert count==50957
+ station_incoming=[row for row in incoming if row['region']=='Station']
+ other_phase_targets=[row for row in incoming if row['region']!='Station']
+ assert len(entry_literals)==len(station_incoming)==len(absolute_writes)==1
+ assert entry_literals[0]['region']=='Station' and entry_literals[0]['PC']==0x7DF2
+ assert station_incoming[0]==entry_literals[0] and station_incoming[0]['operation']=='CALL #7E1F'
+ assert [(row['region'],row['PC'],row['operation']) for row in other_phase_targets]==[
+  ('Action',0x7E26,'JR NZ,#7E42')]
+ action_byte=bytes.fromhex(other_phase_targets[0]['hex'])[0]
+ covering=next(row for pc,row in station.items() if pc<=0x7E26<pc+len(bytes.fromhex(row['hex'])))
+ station_byte=bytes.fromhex(covering['hex'])[0x7E26-covering['address']]
+ assert station_byte!=action_byte
+ assert absolute_writes[0]['region']=='Station' and absolute_writes[0]['PC']==entry
+ assert absolute_writes[0]['operation']=='LD (#6906),A'
+ assert station[0x7DF1]['operation']=='XOR A'
+ assert station[0x7DF1]['offset']+1==station[0x7DF2]['offset']
+ initial=station[0x6905]
+ assert initial['operation']=='LD A,#00' and bytes.fromhex(initial['hex'])==bytes.fromhex('3E 00')
+ allocation=allocations[4];raw=disk[allocation['offset']:allocation['offset']+allocation['length']]
+ words=[i for i in range(len(raw)-1) if raw[i:i+2]==entry.to_bytes(2,'little')]
+ assert words==[station[0x7DF2]['offset']+1]
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+  control_flow_sha256=sha256(flow_bytes).hexdigest(),functions_sha256=sha256(functions_bytes).hexdigest(),
+  original_instructions_checked=count,selector_address=0x6906,
+  initial_selector=dict(value=0,slot=4,file_offset=initial['offset']+1),
+  registered_absolute_byte_or_overlapping_word_writes=absolute_writes,
+  reset_entry_literal_references=entry_literals,reset_direct_incoming_same_region=station_incoming,
+  other_loaded_phase_numeric_target_candidates=other_phase_targets,
+  phase_opcode_byte_comparison=dict(address=0x7E26,action_byte=action_byte,station_byte=station_byte,
+   station_covering_instruction=dict(PC=covering['address'],operation=covering['operation'],
+    slot=covering['slot'],offset=covering['offset'],hex=covering['hex'])),
+  ordinary_opening_caller_A=0,ordinary_opening_sequence=['XOR A','CALL #7E1F'],
+  station_logical_bytes_checked=len(raw),reset_entry_full_words_in_station=words,
+  reset_API_accepts_arbitrary_A=True,selector_1_ordinary_opening_proved=False,
+  split_address_or_computed_indirect_calls_excluded=False,
+  indirect_block_stack_generated_and_modified_instruction_writes_excluded=False,
+  global_selector_constancy_or_skimmer_unusedness_proved=False,
+  CPU_execution=False,assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/ShipPanelSelectorOriginsInspection.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,instructions=count,absolute_writers=len(absolute_writes),
+  reset_entry_literals=len(entry_literals),ordinary_caller_A=0)))
+ return report
+
+
+if __name__=='__main__':
+ if sys.argv[1:]==['--inspect-selector-origins']:inspect_selector_origins()
+ else:main()

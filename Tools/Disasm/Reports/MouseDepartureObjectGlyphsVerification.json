@@ -1,0 +1,319 @@
+{
+  "passed": true,
+  "producer_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+  "loader_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "symbols_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "trdos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "baseline_result_sha256": "1fe2ca0897560b2be6b94a8db69297fff1d571dfcc4c73637a574b672aaa4353",
+  "station_baseline_frames": 7,
+  "mouse_ports": {
+    "X": 10,
+    "Y": 168
+  },
+  "mouse_frames": [
+    {
+      "stage": 1,
+      "button": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16
+    },
+    {
+      "stage": 2,
+      "button": 253,
+      "PC": 16896,
+      "SP": 24573,
+      "page": 31
+    }
+  ],
+  "flight": {
+    "frames": 256,
+    "PC": 43102,
+    "SP": 49148,
+    "page": 16,
+    "tail_bytes_before": "0000000000000000000000000000000000000000000000000000000000000000",
+    "tail_bytes_after": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "flight_instructions": 6627456,
+  "radar_entries": 256,
+  "observer_controls": {
+    "separate_memory": true,
+    "all_targets_tested": 58,
+    "upper_banks": [
+      0,
+      1,
+      2
+    ],
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "isolated_instruction_executions": 348
+  },
+  "initial_clear_tails_match_original_CONTROL": true,
+  "clear_tail_accesses": [],
+  "class_accesses": [
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 58563,
+      "value": 18,
+      "count": 249
+    },
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 58720,
+      "value": 18,
+      "count": 249
+    },
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 58869,
+      "value": 18,
+      "count": 249
+    },
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 59013,
+      "value": 18,
+      "count": 249
+    },
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 59800,
+      "value": 18,
+      "count": 1352
+    },
+    {
+      "mode": "read",
+      "address": 41234,
+      "PC": 63298,
+      "value": 18,
+      "count": 249
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 25823,
+      "value": 2,
+      "count": 15
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 31745,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 32289,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 32322,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 32363,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 58563,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 58720,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 58869,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 59013,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 59800,
+      "value": 2,
+      "count": 555
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 59904,
+      "value": 2,
+      "count": 3
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 61660,
+      "value": 2,
+      "count": 14
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 61728,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41298,
+      "PC": 63298,
+      "value": 2,
+      "count": 185
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 25823,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 31745,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 32289,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 32322,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 32363,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 58720,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 58975,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 59013,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 59800,
+      "value": 1,
+      "count": 3
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 61660,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 61728,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 41362,
+      "PC": 63298,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "mode": "write",
+      "address": 41234,
+      "PC": 30997,
+      "value": 18,
+      "count": 1
+    },
+    {
+      "mode": "write",
+      "address": 41298,
+      "PC": 31707,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "mode": "write",
+      "address": 41362,
+      "PC": 31707,
+      "value": 1,
+      "count": 1
+    }
+  ],
+  "watch_record_fields": false,
+  "record_field_bindings": [],
+  "record_field_accesses": [],
+  "record_field_totals": [],
+  "structure_source_sha256": "998a439df749adddef0c95f8f1eba8f94738afb7f6a5a83a56df58b79d47e197",
+  "class_values_read": [
+    1,
+    2,
+    18
+  ],
+  "ports_only_changed_after_station": true,
+  "scene_stack_and_PC_not_assigned": true,
+  "TRDOS_calls_substituted": false,
+  "all_class_writers_or_future_frames_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

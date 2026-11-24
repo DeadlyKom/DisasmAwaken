@@ -1,0 +1,455 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "d1d26a620d5788dbf5217d5d47c503fbdcf7a0e2a373d803b9670e3878abef3c",
+  "reference_source_sha256": "652d4e7ed5394050835434e804c23cd91113a6ee01fda63de4b7c27d31d29256",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "store_domains": {
+    "61625": {
+      "range_end_exclusive": [
+        32768,
+        40960
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61629": {
+      "range_end_exclusive": [
+        32800,
+        40992
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61633": {
+      "range_end_exclusive": [
+        32832,
+        41024
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61637": {
+      "range_end_exclusive": [
+        32864,
+        41056
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61644": {
+      "range_end_exclusive": [
+        32927,
+        41216
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61649": {
+      "range_end_exclusive": [
+        32928,
+        41120
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61654": {
+      "range_end_exclusive": [
+        32768,
+        41121
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61663": {
+      "range_end_exclusive": [
+        32992,
+        41184
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61667": {
+      "range_end_exclusive": [
+        33024,
+        41216
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": true,
+      "Position_high_byte_0_to_5F_required": false,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61671": {
+      "range_end_exclusive": [
+        33056,
+        36128
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": false,
+      "Position_high_byte_0_to_5F_required": true,
+      "all_Position_writers_satisfy_condition_proved": false
+    },
+    "61675": {
+      "range_end_exclusive": [
+        33088,
+        36160
+      ],
+      "proof_family": "marker_position_address_domain",
+      "original_Entry_opcodes_masks_bank1_and_no_IRQ_required": true,
+      "full_16bit_Position_covered": false,
+      "Position_high_byte_0_to_5F_required": true,
+      "all_Position_writers_satisfy_condition_proved": false
+    }
+  },
+  "Position_address_profiles": 65536,
+  "normal_Position_address_profiles": 24576,
+  "full_address_minimum": 32768,
+  "full_address_maximum": 41279,
+  "normal_address_minimum": 32768,
+  "normal_address_maximum": 36159,
+  "alias_positions_and_store_events": [
+    {
+      "Position": 65208,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 128
+    },
+    {
+      "Position": 65209,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 64
+    },
+    {
+      "Position": 65210,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 32
+    },
+    {
+      "Position": 65211,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 16
+    },
+    {
+      "Position": 65212,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 8
+    },
+    {
+      "Position": 65213,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 4
+    },
+    {
+      "Position": 65214,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 2
+    },
+    {
+      "Position": 65215,
+      "PC": 61675,
+      "address": 41240,
+      "xor_mask": 1
+    },
+    {
+      "Position": 65464,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 128
+    },
+    {
+      "Position": 65465,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 64
+    },
+    {
+      "Position": 65466,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 32
+    },
+    {
+      "Position": 65467,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 16
+    },
+    {
+      "Position": 65468,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 8
+    },
+    {
+      "Position": 65469,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 4
+    },
+    {
+      "Position": 65470,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 2
+    },
+    {
+      "Position": 65471,
+      "PC": 61671,
+      "address": 41240,
+      "xor_mask": 1
+    }
+  ],
+  "alias_positions_count": 16,
+  "store_sites_excluding_ReuseByte_for_all_positions": 9,
+  "store_sites_requiring_Position_condition": 2,
+  "CPU_profiles": [
+    {
+      "Position": 65208,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 128
+        }
+      ],
+      "final_ReuseByte": 128
+    },
+    {
+      "Position": 65209,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 64
+        }
+      ],
+      "final_ReuseByte": 64
+    },
+    {
+      "Position": 65210,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 32
+        }
+      ],
+      "final_ReuseByte": 32
+    },
+    {
+      "Position": 65211,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 16
+        }
+      ],
+      "final_ReuseByte": 16
+    },
+    {
+      "Position": 65212,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 8
+        }
+      ],
+      "final_ReuseByte": 8
+    },
+    {
+      "Position": 65213,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 4
+        }
+      ],
+      "final_ReuseByte": 4
+    },
+    {
+      "Position": 65214,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 2
+        }
+      ],
+      "final_ReuseByte": 2
+    },
+    {
+      "Position": 65215,
+      "ReuseByte_writes": [
+        {
+          "PC": 61675,
+          "address": 41240,
+          "value": 1
+        }
+      ],
+      "final_ReuseByte": 1
+    },
+    {
+      "Position": 65464,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 128
+        }
+      ],
+      "final_ReuseByte": 128
+    },
+    {
+      "Position": 65465,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 64
+        }
+      ],
+      "final_ReuseByte": 64
+    },
+    {
+      "Position": 65466,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 32
+        }
+      ],
+      "final_ReuseByte": 32
+    },
+    {
+      "Position": 65467,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 16
+        }
+      ],
+      "final_ReuseByte": 16
+    },
+    {
+      "Position": 65468,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 8
+        }
+      ],
+      "final_ReuseByte": 8
+    },
+    {
+      "Position": 65469,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 4
+        }
+      ],
+      "final_ReuseByte": 4
+    },
+    {
+      "Position": 65470,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 2
+        }
+      ],
+      "final_ReuseByte": 2
+    },
+    {
+      "Position": 65471,
+      "ReuseByte_writes": [
+        {
+          "PC": 61671,
+          "address": 41240,
+          "value": 1
+        }
+      ],
+      "final_ReuseByte": 1
+    },
+    {
+      "Position": 0,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    },
+    {
+      "Position": 1,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    },
+    {
+      "Position": 11127,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    },
+    {
+      "Position": 24575,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    },
+    {
+      "Position": 32767,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    },
+    {
+      "Position": 65535,
+      "ReuseByte_writes": [],
+      "final_ReuseByte": 0
+    }
+  ],
+  "CPU_executed": true,
+  "CPU_profiles_count": 22,
+  "original_full_position_CPU_report_sha256": "fc2999fb91d5983b5dd817af1535bf10c67b37fc21848a866a72e06e55e1c033",
+  "original_full_position_CPU_report_rerun": false,
+  "all_own_memory_and_store_PC_checked_in_new_CPU_profiles": true,
+  "normal_alias_Position_provenance_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

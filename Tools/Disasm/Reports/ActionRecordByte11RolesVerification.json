@@ -1,6 +1,24 @@
 {
   "passed": true,
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "producer_sha256": "efb79a36fec0b68d97e70926e234fc6b994ba3c96a9e7d633f68765d76e3f628",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "indexed_source_sha256": {
+    "Source/Action/ApproachTargetRecordAndResolve.asm": "139f42e21d33cb6a0ec5f68621a1d9941b3123c6da138bb924933f5f800505f9",
+    "Source/Action/CreateCargoAndUpdateList.asm": "03c8022336e5087911b9c5aa2edd6f5126af061f64aeb632ae31d4ddf60e3686",
+    "Source/Action/CreateLinkedMissileRecord.asm": "287033fe9eb4aa59f3eabf9b15b26529069a021c9eece79ca9b9a97a871177ae",
+    "Source/Action/FinishSpawnRecord.asm": "7e1a694632bfc0c1b28bd8fe51e87aebc3f3c7214e63cd0587cdd568614c3744",
+    "Source/Action/HandleLinkedTargetState.asm": "c6ef227ea58fa497d12397e5458ff2b9d2afcefb404fc471332e34e060e1fcd4",
+    "Source/Action/ResumeVisualEffect.asm": "b295080b4fa71e397dbf1e9db281e14655c64e8e9281aaf7b7fb5ee28bb617b5",
+    "Source/Action/SpawnAlternate.asm": "900f3e3be7ed9f38121fc73e4c691a489837e3691cefcf664feebf36eb89ab39",
+    "Source/Action/SpawnLinkedClass9Records.asm": "4881473926d6edd42324a12919b0f50381db727954e027df96d2acf4cedb3e82",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "1311acc938be43f0f25794272d52373f7eb7fa48a5ce6d9b02dee73be73ba80c",
+    "Source/Action/StartSmallRecordEffect.asm": "7347e1977e976e2e70548810c53ff8d0b998c6f263324a0c855dd3656cc25249",
+    "Source/Action/StepTimedLinkedOverlay.asm": "130cc462c5c95568b3232283a2f48d79f2c6a76efe2a886d2505ffc90b2f4840",
+    "Source/Action/StepTimedRecordDecay.asm": "e1903acf0faa6af3c3db3fa2672724951f89d5d1cde415fb97236959ee364990",
+    "Source/Voxel/AllocateEffect.asm": "c43cd2e6f14efe78976b7917c03b50106674a6816af280ad87fc37c144e2cccf"
+  },
   "cross_bank_indexed_operand_audit": {
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "instructions_checked": 25702,
@@ -249,7 +267,7 @@
         "operation": "JP #7E5A"
       }
     ],
-    "modified_code_registry_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "modified_code_registry_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
     "registered_modifications": [],
     "initial_CP_flags_overwrite_verified": true,
     "original_code_and_no_IRQ_required": true,
@@ -331,5 +349,14 @@
     "ActionChildInitialByte11Verification.json"
   ],
   "whole_program_indirect_accesses_excluded": false,
-  "assembly_executed": false
+  "assembly_executed": false,
+  "original_function_model_sha256": {
+    "ActionTimedDecayStateVerification.json": "89092a8ed84ac1ddbc63e41e619534ec9d09f22abcd8b4bc44950ab2f0595631",
+    "ActionLinkedTargetStateVerification.json": "e878f368f1cacf17987895b8f6a3d554181381e3c31703a842eb31c669bb75ed",
+    "ActionTimedLinkedStateVerification.json": "b46a69ac7291abf3ca23fabb27d928f5e21eb3a11cbf788f16319ad048ae9b01",
+    "ActionTractorCollectVerification.json": "a66caba7c3944cb98e76b00d569e873f2ffffa411350f6bf1c707c1f6112713f",
+    "ActionSpawnedClass3ThresholdVerification.json": "300bdeb086d90fffda84435a6fc42eafc252ba53f4ad562fd02d1dc210de4ca8",
+    "ActionChildInitialByte11Verification.json": "e984462e7ee1542e267d0b60094314d28b41de2f080d06f0908a5bd37fc5445b"
+  },
+  "retained_function_models_rerun_in_this_check": false
 }

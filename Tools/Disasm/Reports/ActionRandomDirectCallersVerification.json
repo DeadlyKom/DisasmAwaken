@@ -816,7 +816,7 @@
           "instruction": "CALL",
           "condition": null,
           "original_hex": "cdb1eb",
-          "source": "Source/Action/FindFilteredRecordOr26.asm",
+          "source": "Source/Action/FindFilteredRecordOrPlayer.asm",
           "caller_descriptions": [
             "Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18"
           ],

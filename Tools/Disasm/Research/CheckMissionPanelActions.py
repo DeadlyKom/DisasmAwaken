@@ -1,13 +1,17 @@
 """Создание предложения с настоящими рисователями и фильтр закрытия трёх панелей."""
 import collections,hashlib,json
+from pathlib import Path
 from ProbeShipPreviewCallbacks import Fixture,ROOT,make_context,put
+from skoolkit.pagingtracer import SliceableMemory
+from CheckEquipmentTradeMode import (ProtectedDrawMemory,draw_list_protection,
+ snapshot_draw_protection,prepare_original_draw_list)
 from CheckShipModelActions import remove
 from skoolkit.simutils import SP,PC
 from CheckPreviewFrame import FrameRefreshTrace
 
 
-def prepare(base,selector=0,page=0x10):
- f=Fixture(base,page=page);m=f.memory;r=f.sim.registers
+def prepare(base,selector=0,page=0x10,*,watch=False):
+ f=Fixture(base,page=page,memory_type=ProtectedDrawMemory if watch else SliceableMemory);m=f.memory;r=f.sim.registers
  for address,value in ((0x6FC6,31),(0xAA86,32),(0xAA50,33),(0x7F36,0)):
   put(m,address,value.to_bytes(2,'little'))
  for index,rect in ((31,(1,1,16,5)),(32,(1,7,24,12)),(33,(1,20,16,3)),(0,(0,0,32,5))):
@@ -19,6 +23,8 @@ def prepare(base,selector=0,page=0x10):
 
 def main():
  station,_,base=make_context();counts=collections.Counter();rom_hash=None
+ pointers,protected_addresses,protected=draw_list_protection(station)
+ list_profiles=[]
  flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
  refresh_rows=[row for region in flow if region['name']=='Station' for row in region['instructions'] if 0xAA3D<=row['address']<0xAA4F]
  assert len(refresh_rows)==6
@@ -32,7 +38,10 @@ def main():
  for seed in range(0,256,17):
   for active in (0,1,2,255):
    for page in (0x10,0x18):
-    f=prepare(base,page=page);m=f.memory;r=f.sim.registers;m[0x99A3]=active;m[0xA8AF]=seed;put(m,0x98B4,bytes((0xA7,))*8)
+    f=prepare(base,page=page,watch=True);m=f.memory;r=f.sim.registers;m[0x99A3]=active;m[0xA8AF]=seed;put(m,0x98B4,bytes((0xA7,))*8)
+    # Подготовка полного набора исходных обёрток и снимка защищённых слов до генератора и рисунка.
+    rotation=counts['complete_offer_and_panels']%46;prepare_original_draw_list(m,pointers,rotation)
+    before_protected=snapshot_draw_protection(m,protected)
     g=prepare(base,page=page);g.memory[0x99A3]=active;g.memory[0xA8AF]=seed;put(g.memory,0x98B4,bytes((0xA7,))*8);g.run(0xAC14)
     expected=bytes(g.memory[0x98B0:0x98C0]);calls=[]
     if active==1:assert expected[2:4]!=bytes((0xF3,0x4A))
@@ -45,7 +54,10 @@ def main():
      result=original_step()
      if own:proof.after(r[15])
      return result
-    f.sim.run=step;f.run(0xAA3D,observe)
+    f.sim.run=step;m.protected=protected;m.watch=True;f.run(0xAA3D,observe);m.watch=False
+    assert not m.protected_writes and snapshot_draw_protection(m,protected)==before_protected
+    list_profiles.append(dict(seed=seed,ActiveCode=active,initial_page=page,initial_rotation=rotation,
+     IM2_wakeups=f.wakes,protected_write_attempts=len(m.protected_writes)))
     assert proof.m1==proof.steps==6
     assert calls[-5:]==[0xA49F,0x6FC5,0xAA85,0x7F35,0xA496] and calls[:-5] and set(calls[:-5])=={0xAC14},calls
     assert bytes(m[0x98B0:0x98C0])==expected and bytes(m[0xA8AF:0xA8B2])==bytes(g.memory[0xA8AF:0xA8B2])
@@ -94,7 +106,24 @@ def main():
   assert all(r[index]==value for index,value in enumerate(wanted) if index!=25)
   guard_cases+=1
  assert [bytes(bank) for bank in m.banks]==before
- report=dict(passed=True,post_prefix_carry_all_AF_full_context_except_time_and_RAM_cases=guard_cases,action_own_original_full_bytes_each_R_checked=True,action_own_M1_by_path={key:sorted(value) for key,value in action_costs.items()},action_whole_execution_each_R_checked_without_IRQ=True,action_full_M1_min=min(action_full_costs),action_full_M1_max=max(action_full_costs),action_initial_R_values=256,refresh_own_original_full_bytes_each_R_checked=True,refresh_own_M1=6,refresh_initial_R_values=len(refresh_seeds),whole_generator_draw_and_ISR_R_not_checked=True,cases_by_path=dict(counts),generator_checked_by_existing_independent_mission_offer_model=True,
+ assert len(list_profiles)==128 and sum(row['IM2_wakeups'] for row in list_profiles)==256
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==4)
+ assert station==disk[entry['offset']:entry['offset']+entry['length']]
+ preservation=dict(CPU_cases=128,original_wrapper_count=46,protected_physical_bytes=len(protected),
+  protected_absolute_addresses=sorted(protected_addresses),profiles=list_profiles,
+  protected_write_attempts=0,model_IM2_wakeups=256,
+  original_wrapper_indices_handler_words_head_list_and_zero_tail_unchanged=True,
+  no_mission_completion_path=True,list_and_bound_indices_prepared_by_fixture=True,
+  arbitrary_IRQ_schedules_and_all_UI_lifecycles_proved=False)
+ report=dict(passed=True,producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],station_sha256=hashlib.sha256(station).hexdigest(),
+  shared_protection_source_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Research/CheckEquipmentTradeMode.py').read_bytes()).hexdigest(),
+  fixture_source_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Research/ProbeShipPreviewCallbacks.py').read_bytes()).hexdigest(),
+  control_flow_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()).hexdigest(),
+  refresh_draw_list_preservation=preservation,post_prefix_carry_all_AF_full_context_except_time_and_RAM_cases=guard_cases,action_own_original_full_bytes_each_R_checked=True,action_own_M1_by_path={key:sorted(value) for key,value in action_costs.items()},action_whole_execution_each_R_checked_without_IRQ=True,action_full_M1_min=min(action_full_costs),action_full_M1_max=max(action_full_costs),action_initial_R_values=256,refresh_own_original_full_bytes_each_R_checked=True,refresh_own_M1=6,refresh_initial_R_values=len(refresh_seeds),whole_generator_draw_and_ISR_R_not_checked=True,cases_by_path=dict(counts),generator_checked_by_existing_independent_mission_offer_model=True,
   actual_generator_and_draws=True,full_offer_matches_separate_generator=True,all_selector_bytes=True,exact_close_order_and_physical_tails=True,
   native_rom_verified=False,model_rom_sha256=rom_hash,rom_only_read_as_data=True,independent_whole_redraw_bitmap=False,
   irq_only_at_caption_halt=True,music_disabled=True,native_execution=False,assembly_executed=False)

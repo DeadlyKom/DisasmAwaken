@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1e703056910cba7adada2b51161ff54b467d632b92923627e0a2de72db6dfe17",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "CPU_cases": 3840,
+  "witnesses": [
+    {
+      "mode": 0,
+      "low_Y": 0,
+      "reads": [
+        [
+          26896,
+          39821,
+          0
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          255
+        ],
+        [
+          26907,
+          39822,
+          255
+        ]
+      ]
+    },
+    {
+      "mode": 0,
+      "low_Y": 1,
+      "reads": [
+        [
+          26896,
+          39821,
+          0
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          0
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 1,
+      "low_Y": 0,
+      "reads": [
+        [
+          26896,
+          39821,
+          1
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          0
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 1,
+      "low_Y": 1,
+      "reads": [
+        [
+          26896,
+          39821,
+          1
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          1
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 128,
+      "low_Y": 0,
+      "reads": [
+        [
+          26896,
+          39821,
+          128
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          127
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 128,
+      "low_Y": 1,
+      "reads": [
+        [
+          26896,
+          39821,
+          128
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          128
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 255,
+      "low_Y": 0,
+      "reads": [
+        [
+          26896,
+          39821,
+          255
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          254
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    },
+    {
+      "mode": 255,
+      "low_Y": 1,
+      "reads": [
+        [
+          26896,
+          39821,
+          255
+        ],
+        [
+          26899,
+          39822,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26904,
+          39821,
+          255
+        ],
+        [
+          26907,
+          39822,
+          0
+        ]
+      ]
+    }
+  ],
+  "count_prepared": 9,
+  "logical_wide_record_index": 8,
+  "component": "Y",
+  "word_part": "bits31..16",
+  "header_addresses": [
+    39821,
+    39822
+  ],
+  "all_ModeBits_values": true,
+  "fixed_input_components": [
+    0,
+    0,
+    0
+  ],
+  "derived_steps": [
+    1,
+    1,
+    1
+  ],
+  "full_RAM_except_two_temporary_stack_bytes_compared": true,
+  "whole_motion_or_near_vector_search_executed": false,
+  "natural_count9_origin_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

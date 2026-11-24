@@ -1,0 +1,2646 @@
+{
+  "passed": true,
+  "producer_sha256": "69e8ed5c86bcd55f08f5cad7d84cdd7aea78126811c06cef4fdc6ec38cb50857",
+  "parent_script_sha256": "ef970af6b663ef48514be425b766c5f3703d987efd876eeab6772eb502eb21df",
+  "parent_report_sha256": "f03407c567cb59ab9e3b2bfb58aee737b2fbfb0013b08b6c52e73f5bac6b713d",
+  "parent_result_byte_semantics_identical": true,
+  "local_stack_report_sha256": "18dff5da71a3bcedcd2f9a95ce75d96a79772e5657db9293303ee38691455ac7",
+  "safe_stack_report_sha256": "e24b4983e2695a94af4220f73d8871d1f7f079dbad87588074bcfd5a3913692e",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "observation_starts_at_original_MainLoop_boundary": true,
+  "original_root_candidates": 290,
+  "observed_roots": 115,
+  "original_Station_stack_site_candidates": 1167,
+  "observed_entry_SP_envelope": [
+    24523,
+    65502
+  ],
+  "root_entries": [
+    {
+      "PC": 25494,
+      "entry_SP": 24553,
+      "count": 2
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24557,
+      "count": 8
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24559,
+      "count": 8
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24561,
+      "count": 4
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24563,
+      "count": 26
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24565,
+      "count": 30
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24567,
+      "count": 26
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24569,
+      "count": 18
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24571,
+      "count": 54
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 25494,
+      "entry_SP": 39979,
+      "count": 802
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24553,
+      "count": 5
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24557,
+      "count": 10
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24559,
+      "count": 11
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24561,
+      "count": 7
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24563,
+      "count": 59
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24565,
+      "count": 30
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24567,
+      "count": 26
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24569,
+      "count": 66
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24571,
+      "count": 64
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 39979,
+      "count": 802
+    },
+    {
+      "PC": 25503,
+      "entry_SP": 39981,
+      "count": 401
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24549,
+      "count": 1
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24553,
+      "count": 3
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24557,
+      "count": 2
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24559,
+      "count": 3
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24561,
+      "count": 4
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24563,
+      "count": 30
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24565,
+      "count": 1
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24569,
+      "count": 4
+    },
+    {
+      "PC": 25539,
+      "entry_SP": 24571,
+      "count": 2
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24549,
+      "count": 1
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24559,
+      "count": 3
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24561,
+      "count": 7
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24563,
+      "count": 3
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24565,
+      "count": 1
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24569,
+      "count": 23
+    },
+    {
+      "PC": 25560,
+      "entry_SP": 24571,
+      "count": 12
+    },
+    {
+      "PC": 25585,
+      "entry_SP": 39977,
+      "count": 84
+    },
+    {
+      "PC": 25612,
+      "entry_SP": 39979,
+      "count": 84
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24537,
+      "count": 1
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24547,
+      "count": 3
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24549,
+      "count": 7
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24551,
+      "count": 3
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24557,
+      "count": 23
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 24559,
+      "count": 12
+    },
+    {
+      "PC": 25619,
+      "entry_SP": 39979,
+      "count": 15
+    },
+    {
+      "PC": 26023,
+      "entry_SP": 39979,
+      "count": 402
+    },
+    {
+      "PC": 26248,
+      "entry_SP": 39979,
+      "count": 802
+    },
+    {
+      "PC": 26484,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 26496,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 26576,
+      "entry_SP": 24573,
+      "count": 7
+    },
+    {
+      "PC": 26592,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 26592,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 26592,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 26736,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 26743,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 26743,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 26828,
+      "entry_SP": 24573,
+      "count": 5
+    },
+    {
+      "PC": 26858,
+      "entry_SP": 24573,
+      "count": 43
+    },
+    {
+      "PC": 26942,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 26949,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 26949,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 26962,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 26962,
+      "entry_SP": 24569,
+      "count": 4
+    },
+    {
+      "PC": 28298,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 31051,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 31061,
+      "entry_SP": 24563,
+      "count": 1
+    },
+    {
+      "PC": 31061,
+      "entry_SP": 24569,
+      "count": 6
+    },
+    {
+      "PC": 31168,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 31175,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 31262,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 31268,
+      "entry_SP": 24567,
+      "count": 1
+    },
+    {
+      "PC": 31268,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 31326,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 31332,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 31352,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 32234,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 32241,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 32241,
+      "entry_SP": 24567,
+      "count": 1
+    },
+    {
+      "PC": 32287,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 32287,
+      "entry_SP": 24565,
+      "count": 1
+    },
+    {
+      "PC": 32565,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 32565,
+      "entry_SP": 24569,
+      "count": 6
+    },
+    {
+      "PC": 39513,
+      "entry_SP": 24575,
+      "count": 1
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24533,
+      "count": 1
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24539,
+      "count": 3
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24541,
+      "count": 12
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24543,
+      "count": 9
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24545,
+      "count": 31
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24547,
+      "count": 29
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24549,
+      "count": 35
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24551,
+      "count": 7
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24553,
+      "count": 17
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24555,
+      "count": 18
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24557,
+      "count": 23
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24559,
+      "count": 14
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24561,
+      "count": 8
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24563,
+      "count": 43
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24565,
+      "count": 3
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24567,
+      "count": 5
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24569,
+      "count": 9
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24571,
+      "count": 37
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 24573,
+      "count": 66
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 50761,
+      "count": 2
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 50763,
+      "count": 5
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 50765,
+      "count": 2
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 50770,
+      "count": 3
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 65498,
+      "count": 2
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 65500,
+      "count": 1
+    },
+    {
+      "PC": 39658,
+      "entry_SP": 65502,
+      "count": 16
+    },
+    {
+      "PC": 40003,
+      "entry_SP": 24573,
+      "count": 66
+    },
+    {
+      "PC": 40055,
+      "entry_SP": 24573,
+      "count": 6
+    },
+    {
+      "PC": 40229,
+      "entry_SP": 24573,
+      "count": 6
+    },
+    {
+      "PC": 40378,
+      "entry_SP": 24573,
+      "count": 18
+    },
+    {
+      "PC": 40479,
+      "entry_SP": 24565,
+      "count": 12
+    },
+    {
+      "PC": 40567,
+      "entry_SP": 24563,
+      "count": 3
+    },
+    {
+      "PC": 40567,
+      "entry_SP": 24569,
+      "count": 5
+    },
+    {
+      "PC": 40567,
+      "entry_SP": 24573,
+      "count": 10
+    },
+    {
+      "PC": 40599,
+      "entry_SP": 24569,
+      "count": 6
+    },
+    {
+      "PC": 40613,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 40613,
+      "entry_SP": 24567,
+      "count": 4
+    },
+    {
+      "PC": 40613,
+      "entry_SP": 24569,
+      "count": 5
+    },
+    {
+      "PC": 40644,
+      "entry_SP": 24571,
+      "count": 6
+    },
+    {
+      "PC": 40663,
+      "entry_SP": 24571,
+      "count": 6
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24535,
+      "count": 1
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24545,
+      "count": 3
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24547,
+      "count": 14
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24549,
+      "count": 11
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24551,
+      "count": 5
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24553,
+      "count": 3
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24555,
+      "count": 38
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24557,
+      "count": 30
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24559,
+      "count": 63
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24561,
+      "count": 158
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24563,
+      "count": 9
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24565,
+      "count": 69
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24567,
+      "count": 4
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24569,
+      "count": 12
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 24571,
+      "count": 2
+    },
+    {
+      "PC": 40685,
+      "entry_SP": 39977,
+      "count": 15
+    },
+    {
+      "PC": 41636,
+      "entry_SP": 24567,
+      "count": 9
+    },
+    {
+      "PC": 41652,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 41664,
+      "entry_SP": 24569,
+      "count": 2
+    },
+    {
+      "PC": 41745,
+      "entry_SP": 24571,
+      "count": 7
+    },
+    {
+      "PC": 41838,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 41838,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 41838,
+      "entry_SP": 24567,
+      "count": 4
+    },
+    {
+      "PC": 41844,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 41850,
+      "entry_SP": 24559,
+      "count": 1
+    },
+    {
+      "PC": 41850,
+      "entry_SP": 24565,
+      "count": 6
+    },
+    {
+      "PC": 41856,
+      "entry_SP": 24557,
+      "count": 3
+    },
+    {
+      "PC": 41856,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 41856,
+      "entry_SP": 24565,
+      "count": 5
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24547,
+      "count": 3
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24549,
+      "count": 3
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24551,
+      "count": 4
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24553,
+      "count": 15
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24555,
+      "count": 16
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24557,
+      "count": 2
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24559,
+      "count": 56
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24561,
+      "count": 8
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24563,
+      "count": 23
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24565,
+      "count": 8
+    },
+    {
+      "PC": 41872,
+      "entry_SP": 24567,
+      "count": 6
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24561,
+      "count": 1
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24565,
+      "count": 12
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24569,
+      "count": 3
+    },
+    {
+      "PC": 42094,
+      "entry_SP": 24571,
+      "count": 1
+    },
+    {
+      "PC": 42134,
+      "entry_SP": 24563,
+      "count": 3
+    },
+    {
+      "PC": 42134,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 42134,
+      "entry_SP": 24571,
+      "count": 19
+    },
+    {
+      "PC": 42134,
+      "entry_SP": 24573,
+      "count": 10
+    },
+    {
+      "PC": 42137,
+      "entry_SP": 24563,
+      "count": 3
+    },
+    {
+      "PC": 42137,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 42137,
+      "entry_SP": 24571,
+      "count": 19
+    },
+    {
+      "PC": 42137,
+      "entry_SP": 24573,
+      "count": 10
+    },
+    {
+      "PC": 42143,
+      "entry_SP": 24561,
+      "count": 3
+    },
+    {
+      "PC": 42143,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 42143,
+      "entry_SP": 24571,
+      "count": 29
+    },
+    {
+      "PC": 42692,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 42692,
+      "entry_SP": 24569,
+      "count": 4
+    },
+    {
+      "PC": 42734,
+      "entry_SP": 24573,
+      "count": 66
+    },
+    {
+      "PC": 43014,
+      "entry_SP": 24567,
+      "count": 1
+    },
+    {
+      "PC": 43014,
+      "entry_SP": 24573,
+      "count": 2
+    },
+    {
+      "PC": 43075,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 43075,
+      "entry_SP": 24565,
+      "count": 4
+    },
+    {
+      "PC": 43103,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 43115,
+      "entry_SP": 24561,
+      "count": 2
+    },
+    {
+      "PC": 43201,
+      "entry_SP": 24567,
+      "count": 27
+    },
+    {
+      "PC": 43291,
+      "entry_SP": 24573,
+      "count": 1
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24551,
+      "count": 2
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24557,
+      "count": 13
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24561,
+      "count": 3
+    },
+    {
+      "PC": 43507,
+      "entry_SP": 24563,
+      "count": 7
+    },
+    {
+      "PC": 43549,
+      "entry_SP": 24559,
+      "count": 1
+    },
+    {
+      "PC": 43549,
+      "entry_SP": 24561,
+      "count": 1
+    },
+    {
+      "PC": 44148,
+      "entry_SP": 24565,
+      "count": 2
+    },
+    {
+      "PC": 44148,
+      "entry_SP": 24569,
+      "count": 6
+    },
+    {
+      "PC": 44493,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 44493,
+      "entry_SP": 24565,
+      "count": 4
+    },
+    {
+      "PC": 44493,
+      "entry_SP": 24567,
+      "count": 2
+    },
+    {
+      "PC": 44586,
+      "entry_SP": 24561,
+      "count": 450
+    },
+    {
+      "PC": 44586,
+      "entry_SP": 24563,
+      "count": 935
+    },
+    {
+      "PC": 44586,
+      "entry_SP": 24565,
+      "count": 56
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24537,
+      "count": 7
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24545,
+      "count": 33
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24547,
+      "count": 19
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24549,
+      "count": 34
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24551,
+      "count": 197
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24553,
+      "count": 169
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24555,
+      "count": 26
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24557,
+      "count": 465
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24559,
+      "count": 615
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24561,
+      "count": 912
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24563,
+      "count": 359
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24565,
+      "count": 1195
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24567,
+      "count": 48
+    },
+    {
+      "PC": 44685,
+      "entry_SP": 24571,
+      "count": 660
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24523,
+      "count": 14
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24531,
+      "count": 66
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24533,
+      "count": 38
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24535,
+      "count": 60
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24537,
+      "count": 386
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24539,
+      "count": 310
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24541,
+      "count": 26
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24543,
+      "count": 930
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24545,
+      "count": 1202
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24547,
+      "count": 1774
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24549,
+      "count": 666
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24551,
+      "count": 2216
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24553,
+      "count": 48
+    },
+    {
+      "PC": 44799,
+      "entry_SP": 24557,
+      "count": 660
+    },
+    {
+      "PC": 48062,
+      "entry_SP": 24563,
+      "count": 4
+    },
+    {
+      "PC": 48062,
+      "entry_SP": 24567,
+      "count": 12
+    },
+    {
+      "PC": 48084,
+      "entry_SP": 24559,
+      "count": 4
+    },
+    {
+      "PC": 48084,
+      "entry_SP": 24563,
+      "count": 12
+    },
+    {
+      "PC": 48129,
+      "entry_SP": 24559,
+      "count": 1
+    },
+    {
+      "PC": 48129,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 48129,
+      "entry_SP": 24565,
+      "count": 6
+    },
+    {
+      "PC": 48129,
+      "entry_SP": 24567,
+      "count": 6
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24551,
+      "count": 1
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24555,
+      "count": 2
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24557,
+      "count": 10
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24559,
+      "count": 7
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24561,
+      "count": 12
+    },
+    {
+      "PC": 48299,
+      "entry_SP": 24565,
+      "count": 6
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24539,
+      "count": 8
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24547,
+      "count": 34
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24549,
+      "count": 22
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24551,
+      "count": 30
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24553,
+      "count": 192
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24555,
+      "count": 160
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24559,
+      "count": 539
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24561,
+      "count": 225
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24563,
+      "count": 130
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24565,
+      "count": 336
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24567,
+      "count": 1275
+    },
+    {
+      "PC": 48392,
+      "entry_SP": 24569,
+      "count": 48
+    },
+    {
+      "PC": 48426,
+      "entry_SP": 24555,
+      "count": 50
+    },
+    {
+      "PC": 48426,
+      "entry_SP": 24561,
+      "count": 50
+    },
+    {
+      "PC": 48426,
+      "entry_SP": 24563,
+      "count": 100
+    },
+    {
+      "PC": 48550,
+      "entry_SP": 24559,
+      "count": 136
+    },
+    {
+      "PC": 48550,
+      "entry_SP": 24561,
+      "count": 284
+    },
+    {
+      "PC": 48550,
+      "entry_SP": 24563,
+      "count": 11
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24549,
+      "count": 3
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24551,
+      "count": 4
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24559,
+      "count": 62
+    },
+    {
+      "PC": 48586,
+      "entry_SP": 24561,
+      "count": 2
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24553,
+      "count": 7
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24563,
+      "count": 8
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24565,
+      "count": 1
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24567,
+      "count": 4
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24569,
+      "count": 6
+    },
+    {
+      "PC": 48696,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24531,
+      "count": 1
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24541,
+      "count": 6
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24543,
+      "count": 4
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24545,
+      "count": 1
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24547,
+      "count": 15
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24549,
+      "count": 12
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24551,
+      "count": 58
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24553,
+      "count": 2
+    },
+    {
+      "PC": 48785,
+      "entry_SP": 24555,
+      "count": 6
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24549,
+      "count": 6
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24551,
+      "count": 4
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24555,
+      "count": 15
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24557,
+      "count": 12
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24559,
+      "count": 58
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24561,
+      "count": 2
+    },
+    {
+      "PC": 48814,
+      "entry_SP": 24563,
+      "count": 6
+    },
+    {
+      "PC": 49069,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 49069,
+      "entry_SP": 24567,
+      "count": 6
+    },
+    {
+      "PC": 49141,
+      "entry_SP": 24569,
+      "count": 66
+    },
+    {
+      "PC": 49152,
+      "entry_SP": 24567,
+      "count": 66
+    },
+    {
+      "PC": 49209,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 49209,
+      "entry_SP": 24563,
+      "count": 6
+    },
+    {
+      "PC": 49209,
+      "entry_SP": 24565,
+      "count": 66
+    },
+    {
+      "PC": 49284,
+      "entry_SP": 24547,
+      "count": 3
+    },
+    {
+      "PC": 49284,
+      "entry_SP": 24553,
+      "count": 14
+    },
+    {
+      "PC": 49284,
+      "entry_SP": 24555,
+      "count": 12
+    },
+    {
+      "PC": 49299,
+      "entry_SP": 24539,
+      "count": 3
+    },
+    {
+      "PC": 49299,
+      "entry_SP": 24545,
+      "count": 14
+    },
+    {
+      "PC": 49299,
+      "entry_SP": 24547,
+      "count": 12
+    },
+    {
+      "PC": 49353,
+      "entry_SP": 24539,
+      "count": 3
+    },
+    {
+      "PC": 49353,
+      "entry_SP": 24545,
+      "count": 14
+    },
+    {
+      "PC": 49353,
+      "entry_SP": 24547,
+      "count": 12
+    },
+    {
+      "PC": 49715,
+      "entry_SP": 24549,
+      "count": 3
+    },
+    {
+      "PC": 49715,
+      "entry_SP": 24555,
+      "count": 14
+    },
+    {
+      "PC": 49715,
+      "entry_SP": 24557,
+      "count": 12
+    },
+    {
+      "PC": 49799,
+      "entry_SP": 24561,
+      "count": 3
+    },
+    {
+      "PC": 49799,
+      "entry_SP": 24567,
+      "count": 14
+    },
+    {
+      "PC": 49799,
+      "entry_SP": 24569,
+      "count": 12
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24549,
+      "count": 1
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24559,
+      "count": 3
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24561,
+      "count": 4
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24563,
+      "count": 1
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24565,
+      "count": 1
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24569,
+      "count": 56
+    },
+    {
+      "PC": 49887,
+      "entry_SP": 24571,
+      "count": 2
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24541,
+      "count": 1
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24551,
+      "count": 3
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24553,
+      "count": 4
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24561,
+      "count": 62
+    },
+    {
+      "PC": 49935,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24541,
+      "count": 1
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24551,
+      "count": 3
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24553,
+      "count": 4
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24561,
+      "count": 62
+    },
+    {
+      "PC": 49957,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24549,
+      "count": 3
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24551,
+      "count": 4
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24559,
+      "count": 56
+    },
+    {
+      "PC": 49995,
+      "entry_SP": 24561,
+      "count": 2
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24537,
+      "count": 1
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24547,
+      "count": 3
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24549,
+      "count": 4
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24551,
+      "count": 1
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24557,
+      "count": 56
+    },
+    {
+      "PC": 50060,
+      "entry_SP": 24559,
+      "count": 2
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24539,
+      "count": 1
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24549,
+      "count": 3
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24551,
+      "count": 4
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24553,
+      "count": 1
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24555,
+      "count": 1
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24559,
+      "count": 56
+    },
+    {
+      "PC": 50078,
+      "entry_SP": 24561,
+      "count": 2
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24535,
+      "count": 1
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24545,
+      "count": 3
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24547,
+      "count": 4
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24549,
+      "count": 1
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24551,
+      "count": 1
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24555,
+      "count": 56
+    },
+    {
+      "PC": 50084,
+      "entry_SP": 24557,
+      "count": 2
+    },
+    {
+      "PC": 50230,
+      "entry_SP": 24535,
+      "count": 1
+    },
+    {
+      "PC": 50230,
+      "entry_SP": 24545,
+      "count": 3
+    },
+    {
+      "PC": 50230,
+      "entry_SP": 24549,
+      "count": 1
+    },
+    {
+      "PC": 50230,
+      "entry_SP": 24555,
+      "count": 54
+    },
+    {
+      "PC": 50726,
+      "entry_SP": 24563,
+      "count": 2
+    },
+    {
+      "PC": 50726,
+      "entry_SP": 24567,
+      "count": 6
+    },
+    {
+      "PC": 50726,
+      "entry_SP": 24569,
+      "count": 66
+    },
+    {
+      "PC": 50807,
+      "entry_SP": 24559,
+      "count": 16
+    },
+    {
+      "PC": 50807,
+      "entry_SP": 24563,
+      "count": 48
+    },
+    {
+      "PC": 51315,
+      "entry_SP": 24563,
+      "count": 9
+    },
+    {
+      "PC": 51315,
+      "entry_SP": 24565,
+      "count": 4
+    },
+    {
+      "PC": 51324,
+      "entry_SP": 24569,
+      "count": 3
+    },
+    {
+      "PC": 51348,
+      "entry_SP": 24559,
+      "count": 3
+    },
+    {
+      "PC": 51401,
+      "entry_SP": 24555,
+      "count": 3
+    },
+    {
+      "PC": 51996,
+      "entry_SP": 24561,
+      "count": 9
+    },
+    {
+      "PC": 51996,
+      "entry_SP": 24563,
+      "count": 4
+    },
+    {
+      "PC": 52068,
+      "entry_SP": 24569,
+      "count": 8
+    },
+    {
+      "PC": 52137,
+      "entry_SP": 24555,
+      "count": 7
+    },
+    {
+      "PC": 52137,
+      "entry_SP": 24557,
+      "count": 1
+    },
+    {
+      "PC": 52137,
+      "entry_SP": 24565,
+      "count": 5
+    },
+    {
+      "PC": 52137,
+      "entry_SP": 24567,
+      "count": 1
+    },
+    {
+      "PC": 52210,
+      "entry_SP": 24571,
+      "count": 4
+    },
+    {
+      "PC": 52257,
+      "entry_SP": 24571,
+      "count": 6
+    },
+    {
+      "PC": 52353,
+      "entry_SP": 24571,
+      "count": 6
+    }
+  ],
+  "changed_first_opcode_root_entries": [],
+  "all_observed_root_SP_pass_local_shadow_condition": true,
+  "actual_stack_write_sites": 515,
+  "actual_stack_byte_writes": 130294,
+  "stack_shadow_writes": 0,
+  "accepted_IRQs": 401,
+  "IRQ_shadow_writes": 0,
+  "actual_IRQ_byte_writes": 802,
+  "accepted_IRQs_with_upper_window_SP": 31,
+  "accepted_IRQ_profiles": [
+    {
+      "SP_before": 24535,
+      "SP_after": 24533,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24541,
+      "SP_after": 24539,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24543,
+      "SP_after": 24541,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 8
+    },
+    {
+      "SP_before": 24543,
+      "SP_after": 24541,
+      "page": 25,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24543,
+      "SP_after": 24541,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24545,
+      "SP_after": 24543,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24545,
+      "SP_after": 24543,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 6
+    },
+    {
+      "SP_before": 24547,
+      "SP_after": 24545,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 14
+    },
+    {
+      "SP_before": 24547,
+      "SP_after": 24545,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 17
+    },
+    {
+      "SP_before": 24549,
+      "SP_after": 24547,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 19
+    },
+    {
+      "SP_before": 24549,
+      "SP_after": 24547,
+      "page": 25,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 24549,
+      "SP_after": 24547,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 24551,
+      "SP_after": 24549,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24551,
+      "SP_after": 24549,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 24
+    },
+    {
+      "SP_before": 24551,
+      "SP_after": 24549,
+      "page": 25,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24551,
+      "SP_after": 24549,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 8
+    },
+    {
+      "SP_before": 24553,
+      "SP_after": 24551,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24553,
+      "SP_after": 24551,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 6
+    },
+    {
+      "SP_before": 24555,
+      "SP_after": 24553,
+      "page": 23,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 24555,
+      "SP_after": 24553,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 6
+    },
+    {
+      "SP_before": 24555,
+      "SP_after": 24553,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 6
+    },
+    {
+      "SP_before": 24557,
+      "SP_after": 24555,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 8
+    },
+    {
+      "SP_before": 24557,
+      "SP_after": 24555,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24557,
+      "SP_after": 24555,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 7
+    },
+    {
+      "SP_before": 24559,
+      "SP_after": 24557,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24559,
+      "SP_after": 24557,
+      "page": 23,
+      "vector_target": 33153,
+      "count": 4
+    },
+    {
+      "SP_before": 24559,
+      "SP_after": 24557,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24559,
+      "SP_after": 24557,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 15
+    },
+    {
+      "SP_before": 24561,
+      "SP_after": 24559,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 4
+    },
+    {
+      "SP_before": 24561,
+      "SP_after": 24559,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24561,
+      "SP_after": 24559,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 8
+    },
+    {
+      "SP_before": 24563,
+      "SP_after": 24561,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 4
+    },
+    {
+      "SP_before": 24563,
+      "SP_after": 24561,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24563,
+      "SP_after": 24561,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24565,
+      "SP_after": 24563,
+      "page": 22,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24565,
+      "SP_after": 24563,
+      "page": 23,
+      "vector_target": 33153,
+      "count": 34
+    },
+    {
+      "SP_before": 24565,
+      "SP_after": 24563,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24565,
+      "SP_after": 24563,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 24567,
+      "SP_after": 24565,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24567,
+      "SP_after": 24565,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24569,
+      "SP_after": 24567,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 24569,
+      "SP_after": 24567,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 24571,
+      "SP_after": 24569,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 24571,
+      "SP_after": 24569,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 4
+    },
+    {
+      "SP_before": 24573,
+      "SP_after": 24571,
+      "page": 22,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 24573,
+      "SP_after": 24571,
+      "page": 24,
+      "vector_target": 33153,
+      "count": 19
+    },
+    {
+      "SP_before": 24573,
+      "SP_after": 24571,
+      "page": 27,
+      "vector_target": 33153,
+      "count": 17
+    },
+    {
+      "SP_before": 24575,
+      "SP_after": 24573,
+      "page": 16,
+      "vector_target": 33153,
+      "count": 66
+    },
+    {
+      "SP_before": 50763,
+      "SP_after": 50761,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 50765,
+      "SP_after": 50763,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 5
+    },
+    {
+      "SP_before": 50767,
+      "SP_after": 50765,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 50772,
+      "SP_after": 50770,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 3
+    },
+    {
+      "SP_before": 65500,
+      "SP_after": 65498,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 2
+    },
+    {
+      "SP_before": 65502,
+      "SP_after": 65500,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 1
+    },
+    {
+      "SP_before": 65504,
+      "SP_after": 65502,
+      "page": 28,
+      "vector_target": 33153,
+      "count": 16
+    }
+  ],
+  "actual_shadow_writes": [
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 16,
+      "count": 92
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 17,
+      "count": 3
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 19,
+      "count": 138
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 20,
+      "count": 7
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 22,
+      "count": 5
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 16,
+      "before": 16,
+      "after": 23,
+      "count": 34
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 17,
+      "before": 17,
+      "after": 16,
+      "count": 3
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 19,
+      "before": 19,
+      "after": 16,
+      "count": 92
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 19,
+      "before": 19,
+      "after": 22,
+      "count": 3
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 19,
+      "before": 19,
+      "after": 23,
+      "count": 43
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 20,
+      "before": 20,
+      "after": 16,
+      "count": 7
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 20,
+      "before": 20,
+      "after": 22,
+      "count": 2
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 22,
+      "before": 22,
+      "after": 16,
+      "count": 8
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 22,
+      "before": 22,
+      "after": 20,
+      "count": 2
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 23,
+      "before": 23,
+      "after": 16,
+      "count": 43
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 23,
+      "before": 23,
+      "after": 24,
+      "count": 34
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 24,
+      "before": 24,
+      "after": 16,
+      "count": 34
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 24,
+      "before": 24,
+      "after": 24,
+      "count": 119
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 24,
+      "before": 24,
+      "after": 25,
+      "count": 27
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 24,
+      "before": 24,
+      "after": 27,
+      "count": 269
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 24,
+      "before": 24,
+      "after": 28,
+      "count": 39
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 25,
+      "before": 25,
+      "after": 24,
+      "count": 34
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 27,
+      "before": 27,
+      "after": 24,
+      "count": 142
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 27,
+      "before": 27,
+      "after": 25,
+      "count": 7
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 27,
+      "before": 27,
+      "after": 27,
+      "count": 17
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 27,
+      "before": 27,
+      "after": 28,
+      "count": 120
+    },
+    {
+      "kind": "opcode",
+      "PC": 25504,
+      "page": 28,
+      "before": 28,
+      "after": 24,
+      "count": 159
+    }
+  ],
+  "host_input_or_snapshot_writes_excluded": true,
+  "game_fields_CPU_context_or_inputs_not_changed_by_observer": true,
+  "all_other_call_paths_root_preconditions_or_future_frames_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

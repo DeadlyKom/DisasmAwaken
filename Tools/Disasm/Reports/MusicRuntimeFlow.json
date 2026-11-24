@@ -2,6 +2,13 @@
   "passed": true,
   "method": "original_initialized_music_until_first_position_loop",
   "ticks": 5377,
+  "producer_sha256": "87d4c5992de4dcb05eeab946b83a49811c5c81c3e6452fab3c75bef5c48051e7",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "dependencies_sha256": {
+    "Tools/Disasm/Research/CheckMusic.py": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462",
+    "Tools/Disasm/InspectZ80.py": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+    "Tools/Disasm/Reports/ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3"
+  },
   "source_sha256": "7123daa920c078f50f61a0f6f0a7b9f139218bbb9d730ae5aafa3c3a49808f1d",
   "position_loop_reached": true,
   "unique_executed_pcs": 1010,
@@ -47244,6 +47251,198 @@
   "independent_audio_oracle": false,
   "native_execution": false,
   "irq_executed": false,
+  "all_actual_port_events_checked": true,
+  "port_counts": {
+    "48893": 59147,
+    "49149": 11114,
+    "65533": 70261
+  },
+  "port_sites": [
+    {
+      "PC": 56195,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 56199,
+      "ports": [
+        49149
+      ]
+    },
+    {
+      "PC": 58137,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58140,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58143,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58146,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58149,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58152,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58155,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58158,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58161,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58164,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58167,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58170,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58173,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58182,
+      "ports": [
+        49149
+      ]
+    },
+    {
+      "PC": 58186,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58191,
+      "ports": [
+        49149
+      ]
+    },
+    {
+      "PC": 58195,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58198,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58201,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58204,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58207,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58210,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58213,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58216,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58219,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58222,
+      "ports": [
+        48893
+      ]
+    },
+    {
+      "PC": 58229,
+      "ports": [
+        65533
+      ]
+    },
+    {
+      "PC": 58232,
+      "ports": [
+        49149
+      ]
+    }
+  ],
+  "no_actual_port_matches_7FFD_decode_in_observed_prefix": true,
+  "paging_port_negative_control_rejected": true,
+  "flat_memory_model": true,
+  "all_future_ticks_proved": false,
   "all_possible_module_commands_proved": false,
   "assembly_executed": false
 }

@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "source_script_sha256": "293c09a16767cb2979f6d8e2aa21025d72dde8077963aec8c0aa2bc228f9b1f9",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "profile": {
+    "transition": {
+      "record": 18498,
+      "source_action": 3,
+      "target_action": 28,
+      "extra_bits": 1,
+      "preserved_index": 16,
+      "source_count": 17,
+      "target_count": 16,
+      "BAR_read_offset": 2124,
+      "reads_following_group_header": true,
+      "bytes_interpreted_as_step": "0c0000000101003500faff000000",
+      "loaded_BD": 250,
+      "loaded_frame_address": 255,
+      "loaded_width": 0,
+      "loaded_height": 0
+    },
+    "stop_reason": "first_instruction_change",
+    "stop_PC": 18403,
+    "stop_SP": 49150,
+    "executed_steps": 263640,
+    "paging_values": [
+      24
+    ],
+    "invalid_sprite_code_address": 20750,
+    "invalid_sprite_code_value": 0,
+    "field_reads": [
+      {
+        "PC": 18400,
+        "address": 18506,
+        "fixed_address": 18506,
+        "value": 0
+      },
+      {
+        "PC": 18400,
+        "address": 18508,
+        "fixed_address": 18508,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 18589,
+        "fixed_address": 18589,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 18591,
+        "fixed_address": 18591,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 19025,
+        "fixed_address": 19025,
+        "value": 203
+      },
+      {
+        "PC": 18400,
+        "address": 19026,
+        "fixed_address": 19026,
+        "value": 0
+      },
+      {
+        "PC": 18400,
+        "address": 19030,
+        "fixed_address": 19030,
+        "value": 0
+      }
+    ],
+    "pixel_writes": 20683,
+    "pixel_store_instructions": 32743,
+    "ROM_pixel_store_instructions_ignored": 12060,
+    "ROM_reads": 28394,
+    "ROM_write_callbacks_ignored": 0,
+    "first_instruction_change": {
+      "writer_PC": 18402,
+      "address": 16384,
+      "fixed_address": 16384,
+      "instruction_PC": 16384,
+      "old_value": 49,
+      "new_value": 85,
+      "pixel_write_number": 20683
+    },
+    "original_mirror_table_prepared_and_all_256_bytes_checked": true,
+    "original_mirror_preparation_preserves_boundary_fighter_record": true,
+    "changed_instruction_executed_after_write": false
+  },
+  "helper_source_sha256": "433af0c1d8caac547895a79f0e02b85623d45ad22fbbfda3725adc4bef422cc9",
+  "physical_paging_Pentagon_model": true,
+  "ROM_write_protection": true,
+  "field_observer_CPU_fixed_and_alias_positive_and_wrong_page_negative_controls": true,
+  "original_CPU_store_to_ROM_control_passed": true,
+  "first_boundary_snapshot_from_original_keyboard_select_advance_apply": true,
+  "boundary_frame_fields_not_overridden": true,
+  "direct_DrawFighter_entry_and_return_stack_prepared": true,
+  "nonloaded_RAM_and_invalid_sprite_table_tail_from_zero_based_model": true,
+  "residual_510E_evidence": null,
+  "nonloaded_RAM_except_imported_residual_from_zero_based_model": true,
+  "full_boot_RAM_snapshot_replayed": false,
+  "BD_boot_sector_tails_and_510E_not_replaced": false,
+  "prepared_external_return_word_address": 49150,
+  "boot_initial_flat_memory_sha256": null,
+  "all_16_boot_bank_sha256": null,
+  "all_seven_fields_read_before_stop": true,
+  "full_game_boot_proved": false,
+  "IRQ_executed": false,
+  "DOS_executed": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

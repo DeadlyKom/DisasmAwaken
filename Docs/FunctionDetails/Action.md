@@ -3436,9 +3436,9 @@ Unknown, оставшийся фрагмент AE73..AF42 ещё не разоб
 
 [Алгоритм, контракты и независимая модель](../ActionRecordIterator.md).
 
-## FindFilteredRecordOr26
+## FindFilteredRecordOrPlayer
 
-[Action.FindFilteredRecordOr26](../../Source/Action/FindFilteredRecordOr26.asm)
+[Action.FindFilteredRecordOrPlayer](../../Source/Action/FindFilteredRecordOrPlayer.asm)
 
 Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18.
 

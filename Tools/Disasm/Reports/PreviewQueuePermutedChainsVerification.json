@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "producer_sha256": "fcdb72693c8cb205ee72cf022c4fceb0757ab8db198683b223bc0e30d974497b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_instructions_physically_checked": 86,
+  "cases": 12562,
+  "by_size": [
+    {
+      "nodes": 0,
+      "physical_link_orders": 1,
+      "cases": 2,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 1,
+      "physical_link_orders": 1,
+      "cases": 4,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 2,
+      "physical_link_orders": 2,
+      "cases": 12,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 3,
+      "physical_link_orders": 6,
+      "cases": 48,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 4,
+      "physical_link_orders": 24,
+      "cases": 240,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 5,
+      "physical_link_orders": 120,
+      "cases": 1440,
+      "all_permutations": true,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 6,
+      "physical_link_orders": 32,
+      "cases": 448,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 7,
+      "physical_link_orders": 32,
+      "cases": 512,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 8,
+      "physical_link_orders": 32,
+      "cases": 576,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 9,
+      "physical_link_orders": 32,
+      "cases": 640,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 10,
+      "physical_link_orders": 32,
+      "cases": 704,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 11,
+      "physical_link_orders": 32,
+      "cases": 768,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 12,
+      "physical_link_orders": 32,
+      "cases": 832,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 13,
+      "physical_link_orders": 32,
+      "cases": 896,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 14,
+      "physical_link_orders": 32,
+      "cases": 960,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 15,
+      "physical_link_orders": 32,
+      "cases": 1024,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 16,
+      "physical_link_orders": 32,
+      "cases": 1088,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 17,
+      "physical_link_orders": 32,
+      "cases": 1152,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    },
+    {
+      "nodes": 18,
+      "physical_link_orders": 32,
+      "cases": 1216,
+      "all_permutations": false,
+      "all_insertion_positions": true
+    }
+  ],
+  "outcomes": {
+    "head": 1076,
+    "tail": 1074,
+    "middle": 9196,
+    "full": 1216
+  },
+  "orders_sha256": "669112516586e367bbca0f6aa0495f1bc75a99d57f0826651a1ecf9fbadb2be1",
+  "all_RAM_compared": true,
+  "old_Flags_whole_bytes_preserved": true,
+  "full_queue_writes_nothing": true,
+  "final_SP_and_external_continuation_checked": true,
+  "successful_insert_byte_writes": 17,
+  "all_permutations_for_sizes_6_to_18": false,
+  "all_flag_and_key_combinations": false,
+  "synthetic_valid_chains": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -227,7 +227,7 @@
                 include "../Station/HandleModelDescriptionHover.asm"
                 ent
                 assert $ == #0BC2
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
+                ; Действие панели описания модели, вход EventHandler+3
                 disp #6916
                 include "../Station/HandleModelDescriptionClick.asm"
                 ent
@@ -250,7 +250,7 @@
                 include "../Station/PrintModelDescription.asm"
                 ent
                 assert $ == #0C0F
-                ; Unknown, исходные байты вне подтверждённого прямого потока управления
+                ; Банковая обёртка подсчёта строк описания модели
                 disp #6963
                 include "../Station/CountModelDescriptionRows.asm"
                 ent
@@ -1640,8 +1640,14 @@
                 include "../Station/HandleMissionGroupAction.asm"
                 ent
                 assert $ == #4A82
-                ; Два RET перед пустым наведением, раскладка архивного WMISS2
-                incbin "../Station/Resources/LegacyMissionReturnPair.bin"
+                ; Два сохранённых RET, штатные вызывающие входы не установлены
+                disp #AA82
+                include "../Station/ReturnLegacyMissionAction.asm"
+                ent
+                assert $ == #4A83
+                disp #AA83
+                include "../Station/ReturnLegacyMissionSelection.asm"
+                ent
                 assert $ == #4A84
                 assert $ == #4A84
                 disp #AA84
@@ -2241,6 +2247,8 @@
                 ; Хвост чтения удаления 64-го указателя, штатная длина не установлена
                 incbin "../Station/Resources/InitialConditionalPopupShiftTail.bin"
                 assert $ == #94DE
-                ; Unknown, назначение дальнейшего нулевого диапазона не установлено
+                ; Unknown, 2850 нулевых байтов внутри логической длины STATIONF, это не секторное выравнивание.
+                ; После загрузки по #6000 диапазон расположен по #F4DE..#FFFF в банке 0, неиспользуемость не доказана.
+                ; [Граница файла и условные обращения](../../Docs/UnclassifiedRanges.md#логическая-граница-нулевого-хвоста-stationf).
                 incbin "../Resources/04_STATIONF/Unclassified94DE_A000.bin"
                 assert $ == #A000

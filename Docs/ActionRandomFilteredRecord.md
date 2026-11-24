@@ -1,11 +1,20 @@
 # Код 26 либо фильтрованный индекс
 
-[FindFilteredRecordOr26](../Source/Action/FindFilteredRecordOr26.asm)
+[FindFilteredRecordOrPlayer](../Source/Action/FindFilteredRecordOrPlayer.asm)
 занимает E6E2..E70C ACTION банка 0. Сначала исполняется настоящий
 [NextRandomWord10](../Source/Action/NextRandomWord10.asm), обновляющий
 Stream10. Если младший байт нового LowWord не меньше RandomLowLimit, возвращается
-отдельный код 1A=26. Его игровое значение пока не установлено, это не
-объявляется индексом найденной строки. Из числового порога без доказанного
+индекс PLAYER #1A. Он возвращается без поиска обычной записи массива.
+[ConfigureClass0Link](../Source/Action/ConfigureClass0Link.asm) принимает
+его по NZ и сохраняет в LinkedIndex. Затем
+[PrepareLinkedRecordContext](../Source/Action/PrepareLinkedRecordContext.asm)
+передаёт индекс преобразователю адреса, для #1A получается PLAYER по #A780.
+[Связанное исполнение преобразования и чтения PLAYER](ActionPreferredRecord.md#код-1a-и-связь-с-player)
+проверено также для другой исходной цепочки, сам факт выбора здесь этим
+не подменяется. В исходнике используется существующий PlayerIndex,
+значение #1A и флаги результата сохранены.
+
+Из числового порога без доказанного
 распределения генератора нельзя вывести вероятность ветви.
 
 На пути кода 26 пара INC A и DEC A оставляет A=1A и формирует F=0A,

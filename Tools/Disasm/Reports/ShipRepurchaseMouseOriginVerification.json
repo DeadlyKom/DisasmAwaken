@@ -1,0 +1,403 @@
+{
+  "passed": true,
+  "producer_sha256": "ef970af6b663ef48514be425b766c5f3703d987efd876eeab6772eb502eb21df",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "state": {
+    "before_ship": 255,
+    "before_money": 14000,
+    "before_capacity": 50,
+    "table_before": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402",
+    "row_after_attempted_six": 0,
+    "hover_rows": 5,
+    "panel_height": 10,
+    "preview_base": 1,
+    "final_attempted_pointer": [
+      44,
+      76
+    ],
+    "after_ship": 255,
+    "after_money": 14000,
+    "after_capacity": 50,
+    "table_after": "6400fa82015ae0ab78013c409c8c0146b8886e0148d0845a01507869640132e02e4600003075aa05007869960400c05d82030050466402"
+  },
+  "frames": [
+    {
+      "label": "reopen_ships_00",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_01",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_02",
+      "key": 7,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_03",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_04",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_05",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_10",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_11",
+      "key": 7,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_12",
+      "key": 7,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 1
+    },
+    {
+      "label": "reopen_ships_13",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "reopen_ships_14",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "reopen_ships_15",
+      "key": 7,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode0",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode1",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode2",
+      "key": 29,
+      "buttons": 253,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode3",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode4",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "purchase_mode5",
+      "key": 29,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list0",
+      "key": 25,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list1",
+      "key": 25,
+      "buttons": 255,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list2",
+      "key": 25,
+      "buttons": 253,
+      "row": 255,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list3",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list4",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "raise_list5",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_0",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_1",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_2",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "hover_ship6_3",
+      "key": 25,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase0",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase1",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase2",
+      "key": 30,
+      "buttons": 253,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase3",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    },
+    {
+      "label": "confirm_purchase4",
+      "key": 30,
+      "buttons": 255,
+      "row": 0,
+      "ship": 255,
+      "money": 14000,
+      "owned_mode": 0
+    }
+  ],
+  "observed_accesses": [
+    {
+      "mode": "read",
+      "address": 38920,
+      "PC": 50677,
+      "value": 224,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 38921,
+      "PC": 50679,
+      "value": 171,
+      "count": 1
+    }
+  ],
+  "unknown_speed_and_skimmer_capacity_not_accessed": true,
+  "parent_report_byte_identical": true,
+  "physical_table_and_reader_bytes_checked": true,
+  "successful_purchase_proved": false,
+  "selected_row_before_confirmation": 0,
+  "preview_mask_accesses": {
+    "reads_by_fill_index": {
+      "1": 789,
+      "2": 1762,
+      "3": 2103
+    },
+    "original_reader_instructions_checked": 7,
+    "reads_by_PC": [
+      {
+        "PC": 53763,
+        "operation": "AND (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53765,
+        "operation": "OR (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53858,
+        "operation": "AND (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53860,
+        "operation": "OR (HL)",
+        "count": 778
+      },
+      {
+        "PC": 53868,
+        "operation": "LD A,(HL)",
+        "count": 514
+      },
+      {
+        "PC": 53872,
+        "operation": "OR (HL)",
+        "count": 514
+      },
+      {
+        "PC": 53876,
+        "operation": "AND (HL)",
+        "count": 514
+      }
+    ],
+    "reads": 4654,
+    "writes": 0,
+    "additional_indices_reads": 0,
+    "full_512_bytes_preserved": true,
+    "original_mask_bytes_checked": true,
+    "scalar_CPU_accesses_only": true,
+    "current_bank_4_required": true,
+    "host_snapshot_reads_excluded": true,
+    "all_other_consumers_or_writers_excluded": false
+  },
+  "only_mouse_inputs_changed": true,
+  "CPU_registers_or_trade_fields_not_assigned": true,
+  "observation_scope": "after_sale_return_through_purchase_UI",
+  "full_game_or_all_other_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

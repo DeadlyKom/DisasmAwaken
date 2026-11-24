@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "producer_sha256": "8ea594cc1b85eb9a2e5199d0f4e06226b40963ad77d4854a255f677d04fb010a",
+  "parent_model_sha256": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
+  "source_sha256": {
+    "Source/ArchiveEngine/DrawFighter.asm": "a78c74b166cbb5cc1c22db9c5e9b6c2e21552c8a388fab3728618d062ee1ade9",
+    "Source/ArchiveEngine/SelectSpritePage.asm": "f89c0e0278f21132478634a53ec5d7d59a22f7940c11cfb83e3dcf1c1410f3b6",
+    "Source/ArchiveEngine/SelectPage.asm": "1638df141629eb5acc27eaef6a4aaa60310f629d572f7b9d68f3ecc2fb11af69",
+    "Source/ArchiveEngine/SelectPentagonPage.asm": "ef08f080c216f3382e3d1ab53a43a34e93940c1d0463612cebd89140c63bbec8"
+  },
+  "memory_model_sha256": "ac8c2ccde53fc3fe0927e039743b8dcaf2eeaa0702b581c79578f81f0e5cc2bf",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_engine_instructions_checked": 1325,
+  "typed_engine_bytes_checked": 653,
+  "original_sprites": 56,
+  "cases": 336,
+  "both_fighter_records": true,
+  "side_counts": {
+    "0": 112,
+    "1": 112,
+    "128": 112
+  },
+  "all_256_initial_R_values": true,
+  "every_instruction_R_checked": true,
+  "IX_IY_I_IM_IFF_preserved": true,
+  "normal_return_SP_plus_two": true,
+  "direct_alternate_HL_DE_BC_preserved": true,
+  "M1_formula_direct": "65 + height * (17 + 8 * width)",
+  "M1_formula_mirrored": "68 + height * (13 + 16 * width)",
+  "M1_range": [
+    2145,
+    15377
+  ],
+  "stack_bytes_below_entry": [
+    6
+  ],
+  "independent_bitmap_and_fighter_record_oracle_reused": true,
+  "geometry_decoder_sha256": "b2fdb3d63e1ad900cf6cf57756feaa2059105d6f68bca919a9cb6026f54d3a6d",
+  "paging_branch": "Pentagon",
+  "BD_sectors_injected_without_TRDOS": true,
+  "paging_model_sha256": "ab64bdf0d18971762db752743a392f515d357a033bb634c4c3ef9334eb58596a",
+  "ROM": null,
+  "executed_ROM_instruction_counts": [],
+  "input_geometry_records_registers_and_scene_prepared": true,
+  "IRQ_and_full_archive_boot_not_executed": true,
+  "physical_hardware_routing_verified": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,347 @@
+{
+  "passed": true,
+  "producer_sha256": "bf2623a454bf25fa1301cd8c0ed5ad051aa5f40156336df4daea9875dfb38a30",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "structure_source_sha256": "9bd451b20570417a7083d6fcc45d49b88f150240ec92575aeb75520888d4d550",
+  "checked_record_field_offsets": {
+    "Components": 0,
+    "ModelOffset": 6,
+    "OffsetPhase0": 7,
+    "OffsetPhase1": 8,
+    "OffsetPhase2": 9,
+    "StateCode": 10,
+    "LinkedIndex": 11,
+    "LinkFlags": 12,
+    "Phase0OrLink": 13,
+    "LocalPhase1": 14,
+    "Phase2OrTarget": 15,
+    "OffsetScaleLow": 16,
+    "Unknown11": 17,
+    "ClassCode": 18,
+    "EffectReserve": 19,
+    "MissileDelay": 20,
+    "LinkOverride": 21,
+    "SavedStateCode": 22
+  },
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_state_handler_table": {
+    "slot": 17,
+    "offset": 36688,
+    "length": 44,
+    "kind": "typed_data",
+    "path": "Source/Action/Data/ObjectStateHandlers.asm",
+    "origin": 61264,
+    "sha256": "959c4c2f7e278af9ab6169e3d9416288699e575e6f511e78aefe36d1745b4ec1"
+  },
+  "dependency_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckActionPreferredRecord.py": "17d4d0779fd19d7bc75ed600691bd354472d04f668cb0aed9c58478f816d6a1c"
+  },
+  "original_ACTION_instructions_checked": 12040,
+  "entry": 62750,
+  "cases": 8192,
+  "profiles": [
+    {
+      "list_style": 0,
+      "current_record": 41216,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "a8bae0d23296731a7fd02ed32331b3415285585e690877032d08893503b0c698"
+    },
+    {
+      "list_style": 0,
+      "current_record": 41216,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "7bf35a021a97d9fdb870669447719bbdac31afab26e592e3f69d2c28b158f475"
+    },
+    {
+      "list_style": 0,
+      "current_record": 41216,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "f03e8ae55d2490c02856d8d3b83fed8f04b77ec77450d01f72d71380e58ee438"
+    },
+    {
+      "list_style": 0,
+      "current_record": 41216,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "e7733bbc096ccfb4c6ba672e15db69ed3b104c199a351877c20448f6ccef171a"
+    },
+    {
+      "list_style": 1,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "dbe9cbae393cdd5b3656fd3c7b70e5d6d4c495d5a6e0672987f3ea3df8fda3dd"
+    },
+    {
+      "list_style": 1,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "4d02aa3d26329aeac0def4d131689ac6309e2522ba2df78a5c1e3ddd3e89b147"
+    },
+    {
+      "list_style": 1,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "c1e9cedd29b58438f56b8f8451b983f2a50aaf5233d14c41dda8064d2e1690ee"
+    },
+    {
+      "list_style": 1,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "ae9db6aa22d984f147698adabc4f588c88c97d3460f32b54c1731d309e43e24c"
+    },
+    {
+      "list_style": 2,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "b1fb2928fb6c435f82c131053d2d1c49823e458cf7dc367253a95f2aa5668d63"
+    },
+    {
+      "list_style": 2,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "69dea2d5a385b7333b96bc2e1a631b0778aa19d1daa00b48b0deecb7f35c6f9f"
+    },
+    {
+      "list_style": 2,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "a7ebd381dfae7fae8fd0795be1ced58a479ce2d8b13efef35beb1b26563bf515"
+    },
+    {
+      "list_style": 2,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "71b2fcd505965760a4836efa63cd167345380adde46bbd608efc94fac349d726"
+    },
+    {
+      "list_style": 3,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "316bf5cccccd111aefa7de22f2f65499acde91acdd1389f105268e2689284b63"
+    },
+    {
+      "list_style": 3,
+      "current_record": 41344,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "428862c1449f0e9dfd4702db45b3895bd03324611a8b4e6b6d95cf0a7ddd16ee"
+    },
+    {
+      "list_style": 3,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "226abc3982311159e970bf50a815e83dcf7b14c3cf9b4143935eea6897e5e64f"
+    },
+    {
+      "list_style": 3,
+      "current_record": 41344,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "8340a21d3517ec8d0fc222b3893f83df3133fcac791dfdbf730095d296f512f6"
+    },
+    {
+      "list_style": 4,
+      "current_record": 41408,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "e568b3f3fe8cb4869f0b721b680069b866c1b7c4dd33e633ce1591514467b9e6"
+    },
+    {
+      "list_style": 4,
+      "current_record": 41408,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "9a0c00737c9745d72193d7fb22cacbea21da323eb4b361021f7d1e2adf37338e"
+    },
+    {
+      "list_style": 4,
+      "current_record": 41408,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "a4daf4c228ae850fde8369edb1fca1707a6588237716a71787f472e6a32c20c0"
+    },
+    {
+      "list_style": 4,
+      "current_record": 41408,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "f3bc1c0d9742c15f9d470f05001c3bfda2004fa29992c4a0d7fefe0b7c1b6e0a"
+    },
+    {
+      "list_style": 5,
+      "current_record": 41280,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "22957e89b4851797ccea5cdc1e19f1b06bea030513ace8585c3226bcd0d5bae3"
+    },
+    {
+      "list_style": 5,
+      "current_record": 41280,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "88f1a885fea9b5649e63549c9d68dbf1a815632521242fff4bd979606b4a6c2c"
+    },
+    {
+      "list_style": 5,
+      "current_record": 41280,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "720cdec650aea7441974bd114c205d5e90226dcb6e6ac980f0ce6431952bc0eb"
+    },
+    {
+      "list_style": 5,
+      "current_record": 41280,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "7651c4d8ef254cd41103cfeda2aa972de996b12680bdb3e18e202e6b9e204c23"
+    },
+    {
+      "list_style": 6,
+      "current_record": 41472,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "3b46255a679989ba25cd5e24bf0a999396b38ca35ac282ced5e559b91bc89518"
+    },
+    {
+      "list_style": 6,
+      "current_record": 41472,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "50aafef496d96ac4783f5b548f16f1ff6da91628c1466ed4eb1704c71a333261"
+    },
+    {
+      "list_style": 6,
+      "current_record": 41472,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "148f2a65a1249bd07b1a6b8f9e9f295d94f452febb7f59b787c1c3019f26e02d"
+    },
+    {
+      "list_style": 6,
+      "current_record": 41472,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "c9217eab2d654d88e01eaea416b3805b369d6dc272fbf4ed4e02a16bc8f35a49"
+    },
+    {
+      "list_style": 7,
+      "current_record": 41536,
+      "R": 0,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "7c533a29f8dff2e52c94179b9da1f167848cfc18213afe90760d3307dba6f2d0"
+    },
+    {
+      "list_style": 7,
+      "current_record": 41536,
+      "R": 0,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "03e20e3f1b78963153ed5408c6b2e07e80bfe372131d027bd9ec9adc0ec7fcb3"
+    },
+    {
+      "list_style": 7,
+      "current_record": 41536,
+      "R": 228,
+      "gate": 0,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "895fd416b53d3b4187e2bdae15cfa4e9f8a43c91ac050a385b101fe04e7c1bd2"
+    },
+    {
+      "list_style": 7,
+      "current_record": 41536,
+      "R": 228,
+      "gate": 80,
+      "class3_matching_count": null,
+      "compared_values": 256,
+      "normalized_output_sha256": "3294182544e4f9c486cc4e59bd62961a9b7e30a1d47ed7e3e6087831d63cbcfd"
+    }
+  ],
+  "StateCode": 9,
+  "sweep_class11_effect_branch_executed": null,
+  "all_26_record_byte11_reads": 0,
+  "child_byte11_write_cases": 0,
+  "parent_byte11_writes": 0,
+  "child_write_value": null,
+  "normalized_all_eight_banks_and_registers_equal_for_all_field_values": true,
+  "prepared_state_and_lists": true,
+  "creator_or_full_UpdateObjects_executed": false,
+  "all_lists_random_states_other_states_or_indirect_entries_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

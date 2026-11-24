@@ -1,5 +1,6 @@
                 module Action
                 module ScanActionKeys
+                ; Проверка [индексные чтения и отрицательная адресация маски](../../Docs/ActionObjectRecords.md#все-индексные-чтения-и-записи-полётных-фаз)
                 ; Проверка [тройки клавиш и состояние IFF](../../Docs/ControlsTemporaryModule.md#тройки-клавиш-в-одном-проходе-сканера)
                 ; Проверка [непрерывное удержание и общие точки отсечения](../../Docs/ActionContinuousKeyClip.md)
                 ; Документация [алгоритм и проверка](../../Docs/ActionMotionVectorTail.md)

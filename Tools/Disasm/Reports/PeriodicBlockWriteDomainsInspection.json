@@ -1,0 +1,2080 @@
+{
+  "passed": true,
+  "producer_sha256": "c61fa6da2c1df6cad66a39be25c442918c76ee0111c30f145917ad3d32737f78",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "fixed_evidence_sha256": "5c367e7be8976000d0ec7b87c612ffc742d7b0d0119573719e6b72524107e514",
+  "target_bank": 2,
+  "fixed_window_targets": [
+    39561,
+    39562
+  ],
+  "bank2_upper_aliases": [
+    55945,
+    55946
+  ],
+  "fixed_LDIR_sites": [
+    {
+      "region": "StationBoot",
+      "PC": 25354,
+      "function": "RelocateBootstrap",
+      "destination": 22529,
+      "length": 767,
+      "end_exclusive": 23296,
+      "DE_setup": 25347,
+      "BC_setup": 25350,
+      "registered_setup_mutations": [
+        {
+          "register": "BC",
+          "writer_region": "StationBoot",
+          "writer": 16870,
+          "target": 25351
+        },
+        {
+          "register": "DE",
+          "writer_region": "StationBoot",
+          "writer": 17036,
+          "target": 25348
+        }
+      ],
+      "fresh_original_source_required": true,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 25366,
+      "function": "RelocateBootstrap",
+      "destination": 16384,
+      "length": 693,
+      "end_exclusive": 17077,
+      "DE_setup": 25356,
+      "BC_setup": 25360,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16393,
+      "function": "InitializeStation",
+      "destination": 25378,
+      "length": 7274,
+      "end_exclusive": 32652,
+      "DE_setup": 16387,
+      "BC_setup": 16390,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "intersecting_operand_bytes": 86,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16417,
+      "function": "InitializeStation",
+      "destination": 49153,
+      "length": 6911,
+      "end_exclusive": 56064,
+      "DE_setup": 16410,
+      "BC_setup": 16413,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": true,
+      "destination_bank_required": 7,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16515,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16509,
+      "BC_setup": 16512,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16541,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16535,
+      "BC_setup": 16538,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16570,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16564,
+      "BC_setup": 16567,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16596,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16590,
+      "BC_setup": 16593,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16661,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16655,
+      "BC_setup": 16658,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16687,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16681,
+      "BC_setup": 16684,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16804,
+      "function": "StartStation",
+      "destination": 32769,
+      "length": 256,
+      "end_exclusive": 33025,
+      "DE_setup": 16796,
+      "BC_setup": 16799,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 28172,
+      "function": "DrawDecodedMessagePanel",
+      "destination": 16384,
+      "length": 512,
+      "end_exclusive": 16896,
+      "DE_setup": 28166,
+      "BC_setup": 28169,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 29781,
+      "function": "HandleSaveSlotAction",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 29775,
+      "BC_setup": 29778,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 29918,
+      "function": "HandleLoadSlotAction",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 29912,
+      "BC_setup": 29915,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 32373,
+      "function": "PrepareFlightTransition",
+      "destination": 55297,
+      "length": 767,
+      "end_exclusive": 56064,
+      "DE_setup": 32366,
+      "BC_setup": 32369,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": true,
+      "destination_bank_required": 7,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 32400,
+      "function": "PrepareFlightTransition",
+      "destination": 22529,
+      "length": 767,
+      "end_exclusive": 23296,
+      "DE_setup": 32393,
+      "BC_setup": 32396,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 32432,
+      "function": "PrepareFlightTransition",
+      "destination": 16384,
+      "length": 512,
+      "end_exclusive": 16896,
+      "DE_setup": 32426,
+      "BC_setup": 32429,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 32443,
+      "function": "PrepareFlightTransition",
+      "destination": 16896,
+      "length": 256,
+      "end_exclusive": 17152,
+      "DE_setup": 32437,
+      "BC_setup": 32440,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 40657,
+      "function": "ClearWorkspace",
+      "destination": 34305,
+      "length": 767,
+      "end_exclusive": 35072,
+      "DE_setup": 40650,
+      "BC_setup": 40653,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 40677,
+      "function": "ResetIndexTable",
+      "destination": 34049,
+      "length": 127,
+      "end_exclusive": 34176,
+      "DE_setup": 40669,
+      "BC_setup": 40672,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 41450,
+      "function": "ScrollWindowRows",
+      "destination": 55296,
+      "length": 768,
+      "end_exclusive": 56064,
+      "DE_setup": 41444,
+      "BC_setup": 41447,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": true,
+      "destination_bank_required": 7,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 41557,
+      "function": "ScrollWindowRows",
+      "destination": 49152,
+      "length": 6144,
+      "end_exclusive": 55296,
+      "DE_setup": 41551,
+      "BC_setup": 41554,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    },
+    {
+      "region": "Station",
+      "PC": 43288,
+      "function": "ClearMarketRows",
+      "destination": 38230,
+      "length": 59,
+      "end_exclusive": 38289,
+      "DE_setup": 43280,
+      "BC_setup": 43283,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0,
+      "numeric_upper_alias_overlap": false,
+      "destination_bank_required": null,
+      "PeriodicCall_physical_bank2_excluded": true
+    }
+  ],
+  "screen_copy": {
+    "sites": [
+      42165,
+      42167,
+      42169,
+      42171,
+      42173,
+      42175,
+      42177,
+      42179,
+      42181,
+      42183,
+      42185,
+      42187,
+      42189,
+      42191,
+      42193,
+      42195,
+      42197,
+      42199,
+      42201,
+      42203,
+      42205,
+      42207,
+      42209,
+      42211,
+      42213,
+      42215,
+      42217,
+      42219,
+      42221,
+      42223,
+      42225,
+      42227,
+      42229,
+      42231,
+      42233,
+      42235,
+      42237,
+      42239,
+      42241,
+      42243,
+      42245,
+      42247,
+      42249,
+      42251,
+      42253,
+      42255,
+      42257,
+      42259,
+      42261,
+      42263,
+      42265,
+      42267,
+      42269,
+      42271,
+      42273,
+      42275,
+      42277,
+      42279,
+      42281,
+      42283,
+      42285,
+      42287,
+      42289,
+      42291,
+      42293,
+      42295,
+      42297,
+      42299,
+      42301,
+      42303,
+      42305,
+      42307,
+      42309,
+      42311,
+      42313,
+      42315,
+      42317,
+      42319,
+      42321,
+      42323,
+      42325,
+      42327,
+      42329,
+      42331,
+      42333,
+      42335,
+      42337,
+      42339,
+      42341,
+      42343,
+      42345,
+      42347,
+      42349,
+      42351,
+      42353,
+      42355,
+      42357,
+      42359,
+      42361,
+      42363,
+      42365,
+      42367,
+      42369,
+      42371,
+      42373,
+      42375,
+      42377,
+      42379,
+      42381,
+      42383,
+      42385,
+      42387,
+      42389,
+      42391,
+      42393,
+      42395,
+      42397,
+      42399,
+      42401,
+      42403,
+      42405,
+      42407,
+      42409,
+      42411,
+      42413,
+      42415,
+      42417,
+      42419,
+      42421,
+      42423,
+      42425,
+      42427,
+      42429,
+      42431,
+      42433,
+      42435,
+      42437,
+      42439,
+      42441,
+      42443,
+      42445,
+      42447,
+      42449,
+      42451,
+      42453,
+      42455,
+      42457,
+      42459,
+      42461,
+      42463,
+      42465,
+      42467,
+      42469,
+      42471,
+      42473,
+      42475,
+      42477,
+      42479,
+      42481,
+      42483,
+      42485,
+      42487,
+      42489,
+      42491,
+      42493,
+      42495,
+      42497,
+      42499,
+      42501,
+      42503,
+      42505,
+      42507,
+      42509,
+      42511,
+      42513,
+      42515,
+      42517,
+      42519,
+      42521,
+      42523,
+      42525,
+      42527,
+      42529,
+      42531,
+      42533,
+      42535,
+      42537,
+      42539,
+      42541,
+      42543,
+      42545,
+      42547,
+      42549,
+      42551,
+      42553,
+      42555,
+      42557,
+      42559,
+      42561,
+      42563,
+      42565,
+      42567,
+      42569,
+      42571,
+      42573,
+      42575,
+      42577,
+      42579,
+      42581,
+      42583,
+      42585,
+      42587,
+      42589,
+      42591,
+      42593,
+      42595,
+      42597,
+      42599,
+      42601,
+      42603,
+      42605,
+      42607,
+      42609,
+      42611,
+      42613,
+      42615,
+      42617,
+      42619,
+      42621,
+      42623,
+      42625,
+      42627,
+      42629,
+      42631,
+      42633,
+      42635,
+      42637,
+      42639,
+      42641,
+      42643,
+      42645,
+      42647,
+      42649,
+      42651,
+      42653,
+      42655,
+      42657,
+      42659,
+      42661,
+      42663,
+      42665,
+      42667,
+      42669,
+      42671,
+      42673,
+      42675
+    ],
+    "destination_bank": 7,
+    "destination_interval": [
+      49152,
+      56063
+    ],
+    "bytes": 6912,
+    "rounds": 27
+  },
+  "checked_original_instruction_positions": 367,
+  "block_site_inventory": 296,
+  "conditionally_excluded_count": 296,
+  "fixed_and_screen_site_count": 279,
+  "additional_conditional_domains": [
+    {
+      "report": "SecondaryBlockIndexWritesInspection.json",
+      "report_sha256": "f4cdbf998afe1b6443f73109b52dac9400551e253099661cafcf0ebd2f8a8674",
+      "sites": [
+        31744,
+        31810
+      ],
+      "destination_intervals_inclusive": [
+        [
+          39229,
+          39278
+        ]
+      ],
+      "output_bank_if_required": null,
+      "assumptions": [
+        "Cursor and found record select one of ten aligned physical slots",
+        "selected Hole precedes first 7F..FE and is one of the aligned slots",
+        "physical byte 996F remains 80 before operation",
+        "stack and other writers do not alias the list or its end"
+      ]
+    },
+    {
+      "report": "RebuildBlockIndexWritesInspection.json",
+      "report_sha256": "e4428349e79e2f9dc84810d5bc492f346154d627ee9a5ad81f19b0dfb00a37f5",
+      "sites": [
+        40175,
+        40194
+      ],
+      "destination_intervals_inclusive": [
+        [
+          62430,
+          62681
+        ]
+      ],
+      "output_bank_if_required": null,
+      "assumptions": [
+        "upper window keeps station bank 0 throughout both block transfers",
+        "HeadOperand stays F3DE",
+        "list has at most 63 pointers and an accessible high-byte-1 terminator",
+        "IX advances through the aligned entries and no external writer changes the list during grouping"
+      ]
+    },
+    {
+      "report": "ListShiftBoundIndicesInspection.json",
+      "report_sha256": "595a1444cce82e05de1e111d02dc0781ad9144c9b30325e29d40c782a2063500",
+      "sites": [
+        48734,
+        52040
+      ],
+      "destination_intervals_inclusive": [
+        [
+          62430,
+          62681
+        ]
+      ],
+      "output_bank_if_required": null,
+      "assumptions": [
+        "HeadOperand stays F3DE",
+        "upper bank stays 0 during transfer",
+        "aligned list has at most 63 handlers and a high-byte-1 terminator",
+        "search reaches the selected aligned entry without external list changes"
+      ]
+    },
+    {
+      "report": "PointerBlockIndexWritesVerification.json",
+      "report_sha256": "f95bb5bbac7fb7eae86375dd67d3c0ab7e74ad0ac30a5f038def66579c36fca8",
+      "sites": [
+        25822,
+        25824,
+        25947,
+        25949
+      ],
+      "destination_intervals_inclusive": [
+        [
+          25973,
+          25988
+        ],
+        [
+          16384,
+          22528
+        ]
+      ],
+      "output_bank_if_required": null,
+      "assumptions": [
+        "verified opcode layout and constants, selected mask base and saved background operands remain parameters",
+        "original row and column lookup tables, X=0..255 and Y=0..191",
+        "coordinates remain stable during preparation, IRQ and external writers excluded",
+        "normal function entry and valid owner/list contracts if the prefix is executed",
+        "saved BackgroundAddr and VisibleRows correspond to a completed prior draw, no intervening corruption"
+      ]
+    },
+    {
+      "report": "WindowIconBoundIndicesVerification.json",
+      "report_sha256": "bfeeeb45e3ce9efd1227b35f4e8cf9ee071a283d4d099a005bf566c57d9c0263",
+      "sites": [
+        41019,
+        41021,
+        41023,
+        41025
+      ],
+      "destination_intervals_inclusive": [
+        [
+          16417,
+          23327
+        ]
+      ],
+      "output_bank_if_required": null,
+      "assumptions": [
+        "verified opcode layout and immediate constants remain unchanged",
+        "original lookup tables and TextWindow origin=(8*X+3,8*Y+3), X=0..27, Y=0..19",
+        "normal function entry, stack does not overlap executed code, lookup tables or TextWindow state",
+        "no interfering IRQ or external writer, source is readable in the standard memory model"
+      ]
+    },
+    {
+      "report": "BackdropUnpackBoundIndicesVerification.json",
+      "report_sha256": "91361ffb143462cbd83867776aea6eb9f240027b51bf767fd5fce2a3715aa481",
+      "sites": [
+        40728,
+        40860,
+        40885
+      ],
+      "destination_intervals_inclusive": [
+        [
+          49153,
+          56063
+        ]
+      ],
+      "output_bank_if_required": 3,
+      "assumptions": [
+        "Only 16 original backdrop streams with source and output beginning at C000",
+        "CPU upper bank remains 3, substituted disk read and no IRQ in retained profiles",
+        "Arbitrary streams, destinations and indirect entries are not exhausted"
+      ]
+    }
+  ],
+  "reused_CPU_evidence_reexecuted": false,
+  "current_pointer_and_icon_domain_functions_sha256": "27b999dc8ef2262a3f9ae67c88f8be8fbdccd18bf0fa8e610602b2f8f9c3692f",
+  "conditionally_excluded_sites": [
+    {
+      "phase": "Station",
+      "PC": 25822
+    },
+    {
+      "phase": "Station",
+      "PC": 25824
+    },
+    {
+      "phase": "Station",
+      "PC": 25947
+    },
+    {
+      "phase": "Station",
+      "PC": 25949
+    },
+    {
+      "phase": "Station",
+      "PC": 28172
+    },
+    {
+      "phase": "Station",
+      "PC": 29781
+    },
+    {
+      "phase": "Station",
+      "PC": 29918
+    },
+    {
+      "phase": "Station",
+      "PC": 31744
+    },
+    {
+      "phase": "Station",
+      "PC": 31810
+    },
+    {
+      "phase": "Station",
+      "PC": 32373
+    },
+    {
+      "phase": "Station",
+      "PC": 32400
+    },
+    {
+      "phase": "Station",
+      "PC": 32432
+    },
+    {
+      "phase": "Station",
+      "PC": 32443
+    },
+    {
+      "phase": "Station",
+      "PC": 40175
+    },
+    {
+      "phase": "Station",
+      "PC": 40194
+    },
+    {
+      "phase": "Station",
+      "PC": 40657
+    },
+    {
+      "phase": "Station",
+      "PC": 40677
+    },
+    {
+      "phase": "Station",
+      "PC": 40728
+    },
+    {
+      "phase": "Station",
+      "PC": 40860
+    },
+    {
+      "phase": "Station",
+      "PC": 40885
+    },
+    {
+      "phase": "Station",
+      "PC": 41019
+    },
+    {
+      "phase": "Station",
+      "PC": 41021
+    },
+    {
+      "phase": "Station",
+      "PC": 41023
+    },
+    {
+      "phase": "Station",
+      "PC": 41025
+    },
+    {
+      "phase": "Station",
+      "PC": 41450
+    },
+    {
+      "phase": "Station",
+      "PC": 41557
+    },
+    {
+      "phase": "Station",
+      "PC": 42165
+    },
+    {
+      "phase": "Station",
+      "PC": 42167
+    },
+    {
+      "phase": "Station",
+      "PC": 42169
+    },
+    {
+      "phase": "Station",
+      "PC": 42171
+    },
+    {
+      "phase": "Station",
+      "PC": 42173
+    },
+    {
+      "phase": "Station",
+      "PC": 42175
+    },
+    {
+      "phase": "Station",
+      "PC": 42177
+    },
+    {
+      "phase": "Station",
+      "PC": 42179
+    },
+    {
+      "phase": "Station",
+      "PC": 42181
+    },
+    {
+      "phase": "Station",
+      "PC": 42183
+    },
+    {
+      "phase": "Station",
+      "PC": 42185
+    },
+    {
+      "phase": "Station",
+      "PC": 42187
+    },
+    {
+      "phase": "Station",
+      "PC": 42189
+    },
+    {
+      "phase": "Station",
+      "PC": 42191
+    },
+    {
+      "phase": "Station",
+      "PC": 42193
+    },
+    {
+      "phase": "Station",
+      "PC": 42195
+    },
+    {
+      "phase": "Station",
+      "PC": 42197
+    },
+    {
+      "phase": "Station",
+      "PC": 42199
+    },
+    {
+      "phase": "Station",
+      "PC": 42201
+    },
+    {
+      "phase": "Station",
+      "PC": 42203
+    },
+    {
+      "phase": "Station",
+      "PC": 42205
+    },
+    {
+      "phase": "Station",
+      "PC": 42207
+    },
+    {
+      "phase": "Station",
+      "PC": 42209
+    },
+    {
+      "phase": "Station",
+      "PC": 42211
+    },
+    {
+      "phase": "Station",
+      "PC": 42213
+    },
+    {
+      "phase": "Station",
+      "PC": 42215
+    },
+    {
+      "phase": "Station",
+      "PC": 42217
+    },
+    {
+      "phase": "Station",
+      "PC": 42219
+    },
+    {
+      "phase": "Station",
+      "PC": 42221
+    },
+    {
+      "phase": "Station",
+      "PC": 42223
+    },
+    {
+      "phase": "Station",
+      "PC": 42225
+    },
+    {
+      "phase": "Station",
+      "PC": 42227
+    },
+    {
+      "phase": "Station",
+      "PC": 42229
+    },
+    {
+      "phase": "Station",
+      "PC": 42231
+    },
+    {
+      "phase": "Station",
+      "PC": 42233
+    },
+    {
+      "phase": "Station",
+      "PC": 42235
+    },
+    {
+      "phase": "Station",
+      "PC": 42237
+    },
+    {
+      "phase": "Station",
+      "PC": 42239
+    },
+    {
+      "phase": "Station",
+      "PC": 42241
+    },
+    {
+      "phase": "Station",
+      "PC": 42243
+    },
+    {
+      "phase": "Station",
+      "PC": 42245
+    },
+    {
+      "phase": "Station",
+      "PC": 42247
+    },
+    {
+      "phase": "Station",
+      "PC": 42249
+    },
+    {
+      "phase": "Station",
+      "PC": 42251
+    },
+    {
+      "phase": "Station",
+      "PC": 42253
+    },
+    {
+      "phase": "Station",
+      "PC": 42255
+    },
+    {
+      "phase": "Station",
+      "PC": 42257
+    },
+    {
+      "phase": "Station",
+      "PC": 42259
+    },
+    {
+      "phase": "Station",
+      "PC": 42261
+    },
+    {
+      "phase": "Station",
+      "PC": 42263
+    },
+    {
+      "phase": "Station",
+      "PC": 42265
+    },
+    {
+      "phase": "Station",
+      "PC": 42267
+    },
+    {
+      "phase": "Station",
+      "PC": 42269
+    },
+    {
+      "phase": "Station",
+      "PC": 42271
+    },
+    {
+      "phase": "Station",
+      "PC": 42273
+    },
+    {
+      "phase": "Station",
+      "PC": 42275
+    },
+    {
+      "phase": "Station",
+      "PC": 42277
+    },
+    {
+      "phase": "Station",
+      "PC": 42279
+    },
+    {
+      "phase": "Station",
+      "PC": 42281
+    },
+    {
+      "phase": "Station",
+      "PC": 42283
+    },
+    {
+      "phase": "Station",
+      "PC": 42285
+    },
+    {
+      "phase": "Station",
+      "PC": 42287
+    },
+    {
+      "phase": "Station",
+      "PC": 42289
+    },
+    {
+      "phase": "Station",
+      "PC": 42291
+    },
+    {
+      "phase": "Station",
+      "PC": 42293
+    },
+    {
+      "phase": "Station",
+      "PC": 42295
+    },
+    {
+      "phase": "Station",
+      "PC": 42297
+    },
+    {
+      "phase": "Station",
+      "PC": 42299
+    },
+    {
+      "phase": "Station",
+      "PC": 42301
+    },
+    {
+      "phase": "Station",
+      "PC": 42303
+    },
+    {
+      "phase": "Station",
+      "PC": 42305
+    },
+    {
+      "phase": "Station",
+      "PC": 42307
+    },
+    {
+      "phase": "Station",
+      "PC": 42309
+    },
+    {
+      "phase": "Station",
+      "PC": 42311
+    },
+    {
+      "phase": "Station",
+      "PC": 42313
+    },
+    {
+      "phase": "Station",
+      "PC": 42315
+    },
+    {
+      "phase": "Station",
+      "PC": 42317
+    },
+    {
+      "phase": "Station",
+      "PC": 42319
+    },
+    {
+      "phase": "Station",
+      "PC": 42321
+    },
+    {
+      "phase": "Station",
+      "PC": 42323
+    },
+    {
+      "phase": "Station",
+      "PC": 42325
+    },
+    {
+      "phase": "Station",
+      "PC": 42327
+    },
+    {
+      "phase": "Station",
+      "PC": 42329
+    },
+    {
+      "phase": "Station",
+      "PC": 42331
+    },
+    {
+      "phase": "Station",
+      "PC": 42333
+    },
+    {
+      "phase": "Station",
+      "PC": 42335
+    },
+    {
+      "phase": "Station",
+      "PC": 42337
+    },
+    {
+      "phase": "Station",
+      "PC": 42339
+    },
+    {
+      "phase": "Station",
+      "PC": 42341
+    },
+    {
+      "phase": "Station",
+      "PC": 42343
+    },
+    {
+      "phase": "Station",
+      "PC": 42345
+    },
+    {
+      "phase": "Station",
+      "PC": 42347
+    },
+    {
+      "phase": "Station",
+      "PC": 42349
+    },
+    {
+      "phase": "Station",
+      "PC": 42351
+    },
+    {
+      "phase": "Station",
+      "PC": 42353
+    },
+    {
+      "phase": "Station",
+      "PC": 42355
+    },
+    {
+      "phase": "Station",
+      "PC": 42357
+    },
+    {
+      "phase": "Station",
+      "PC": 42359
+    },
+    {
+      "phase": "Station",
+      "PC": 42361
+    },
+    {
+      "phase": "Station",
+      "PC": 42363
+    },
+    {
+      "phase": "Station",
+      "PC": 42365
+    },
+    {
+      "phase": "Station",
+      "PC": 42367
+    },
+    {
+      "phase": "Station",
+      "PC": 42369
+    },
+    {
+      "phase": "Station",
+      "PC": 42371
+    },
+    {
+      "phase": "Station",
+      "PC": 42373
+    },
+    {
+      "phase": "Station",
+      "PC": 42375
+    },
+    {
+      "phase": "Station",
+      "PC": 42377
+    },
+    {
+      "phase": "Station",
+      "PC": 42379
+    },
+    {
+      "phase": "Station",
+      "PC": 42381
+    },
+    {
+      "phase": "Station",
+      "PC": 42383
+    },
+    {
+      "phase": "Station",
+      "PC": 42385
+    },
+    {
+      "phase": "Station",
+      "PC": 42387
+    },
+    {
+      "phase": "Station",
+      "PC": 42389
+    },
+    {
+      "phase": "Station",
+      "PC": 42391
+    },
+    {
+      "phase": "Station",
+      "PC": 42393
+    },
+    {
+      "phase": "Station",
+      "PC": 42395
+    },
+    {
+      "phase": "Station",
+      "PC": 42397
+    },
+    {
+      "phase": "Station",
+      "PC": 42399
+    },
+    {
+      "phase": "Station",
+      "PC": 42401
+    },
+    {
+      "phase": "Station",
+      "PC": 42403
+    },
+    {
+      "phase": "Station",
+      "PC": 42405
+    },
+    {
+      "phase": "Station",
+      "PC": 42407
+    },
+    {
+      "phase": "Station",
+      "PC": 42409
+    },
+    {
+      "phase": "Station",
+      "PC": 42411
+    },
+    {
+      "phase": "Station",
+      "PC": 42413
+    },
+    {
+      "phase": "Station",
+      "PC": 42415
+    },
+    {
+      "phase": "Station",
+      "PC": 42417
+    },
+    {
+      "phase": "Station",
+      "PC": 42419
+    },
+    {
+      "phase": "Station",
+      "PC": 42421
+    },
+    {
+      "phase": "Station",
+      "PC": 42423
+    },
+    {
+      "phase": "Station",
+      "PC": 42425
+    },
+    {
+      "phase": "Station",
+      "PC": 42427
+    },
+    {
+      "phase": "Station",
+      "PC": 42429
+    },
+    {
+      "phase": "Station",
+      "PC": 42431
+    },
+    {
+      "phase": "Station",
+      "PC": 42433
+    },
+    {
+      "phase": "Station",
+      "PC": 42435
+    },
+    {
+      "phase": "Station",
+      "PC": 42437
+    },
+    {
+      "phase": "Station",
+      "PC": 42439
+    },
+    {
+      "phase": "Station",
+      "PC": 42441
+    },
+    {
+      "phase": "Station",
+      "PC": 42443
+    },
+    {
+      "phase": "Station",
+      "PC": 42445
+    },
+    {
+      "phase": "Station",
+      "PC": 42447
+    },
+    {
+      "phase": "Station",
+      "PC": 42449
+    },
+    {
+      "phase": "Station",
+      "PC": 42451
+    },
+    {
+      "phase": "Station",
+      "PC": 42453
+    },
+    {
+      "phase": "Station",
+      "PC": 42455
+    },
+    {
+      "phase": "Station",
+      "PC": 42457
+    },
+    {
+      "phase": "Station",
+      "PC": 42459
+    },
+    {
+      "phase": "Station",
+      "PC": 42461
+    },
+    {
+      "phase": "Station",
+      "PC": 42463
+    },
+    {
+      "phase": "Station",
+      "PC": 42465
+    },
+    {
+      "phase": "Station",
+      "PC": 42467
+    },
+    {
+      "phase": "Station",
+      "PC": 42469
+    },
+    {
+      "phase": "Station",
+      "PC": 42471
+    },
+    {
+      "phase": "Station",
+      "PC": 42473
+    },
+    {
+      "phase": "Station",
+      "PC": 42475
+    },
+    {
+      "phase": "Station",
+      "PC": 42477
+    },
+    {
+      "phase": "Station",
+      "PC": 42479
+    },
+    {
+      "phase": "Station",
+      "PC": 42481
+    },
+    {
+      "phase": "Station",
+      "PC": 42483
+    },
+    {
+      "phase": "Station",
+      "PC": 42485
+    },
+    {
+      "phase": "Station",
+      "PC": 42487
+    },
+    {
+      "phase": "Station",
+      "PC": 42489
+    },
+    {
+      "phase": "Station",
+      "PC": 42491
+    },
+    {
+      "phase": "Station",
+      "PC": 42493
+    },
+    {
+      "phase": "Station",
+      "PC": 42495
+    },
+    {
+      "phase": "Station",
+      "PC": 42497
+    },
+    {
+      "phase": "Station",
+      "PC": 42499
+    },
+    {
+      "phase": "Station",
+      "PC": 42501
+    },
+    {
+      "phase": "Station",
+      "PC": 42503
+    },
+    {
+      "phase": "Station",
+      "PC": 42505
+    },
+    {
+      "phase": "Station",
+      "PC": 42507
+    },
+    {
+      "phase": "Station",
+      "PC": 42509
+    },
+    {
+      "phase": "Station",
+      "PC": 42511
+    },
+    {
+      "phase": "Station",
+      "PC": 42513
+    },
+    {
+      "phase": "Station",
+      "PC": 42515
+    },
+    {
+      "phase": "Station",
+      "PC": 42517
+    },
+    {
+      "phase": "Station",
+      "PC": 42519
+    },
+    {
+      "phase": "Station",
+      "PC": 42521
+    },
+    {
+      "phase": "Station",
+      "PC": 42523
+    },
+    {
+      "phase": "Station",
+      "PC": 42525
+    },
+    {
+      "phase": "Station",
+      "PC": 42527
+    },
+    {
+      "phase": "Station",
+      "PC": 42529
+    },
+    {
+      "phase": "Station",
+      "PC": 42531
+    },
+    {
+      "phase": "Station",
+      "PC": 42533
+    },
+    {
+      "phase": "Station",
+      "PC": 42535
+    },
+    {
+      "phase": "Station",
+      "PC": 42537
+    },
+    {
+      "phase": "Station",
+      "PC": 42539
+    },
+    {
+      "phase": "Station",
+      "PC": 42541
+    },
+    {
+      "phase": "Station",
+      "PC": 42543
+    },
+    {
+      "phase": "Station",
+      "PC": 42545
+    },
+    {
+      "phase": "Station",
+      "PC": 42547
+    },
+    {
+      "phase": "Station",
+      "PC": 42549
+    },
+    {
+      "phase": "Station",
+      "PC": 42551
+    },
+    {
+      "phase": "Station",
+      "PC": 42553
+    },
+    {
+      "phase": "Station",
+      "PC": 42555
+    },
+    {
+      "phase": "Station",
+      "PC": 42557
+    },
+    {
+      "phase": "Station",
+      "PC": 42559
+    },
+    {
+      "phase": "Station",
+      "PC": 42561
+    },
+    {
+      "phase": "Station",
+      "PC": 42563
+    },
+    {
+      "phase": "Station",
+      "PC": 42565
+    },
+    {
+      "phase": "Station",
+      "PC": 42567
+    },
+    {
+      "phase": "Station",
+      "PC": 42569
+    },
+    {
+      "phase": "Station",
+      "PC": 42571
+    },
+    {
+      "phase": "Station",
+      "PC": 42573
+    },
+    {
+      "phase": "Station",
+      "PC": 42575
+    },
+    {
+      "phase": "Station",
+      "PC": 42577
+    },
+    {
+      "phase": "Station",
+      "PC": 42579
+    },
+    {
+      "phase": "Station",
+      "PC": 42581
+    },
+    {
+      "phase": "Station",
+      "PC": 42583
+    },
+    {
+      "phase": "Station",
+      "PC": 42585
+    },
+    {
+      "phase": "Station",
+      "PC": 42587
+    },
+    {
+      "phase": "Station",
+      "PC": 42589
+    },
+    {
+      "phase": "Station",
+      "PC": 42591
+    },
+    {
+      "phase": "Station",
+      "PC": 42593
+    },
+    {
+      "phase": "Station",
+      "PC": 42595
+    },
+    {
+      "phase": "Station",
+      "PC": 42597
+    },
+    {
+      "phase": "Station",
+      "PC": 42599
+    },
+    {
+      "phase": "Station",
+      "PC": 42601
+    },
+    {
+      "phase": "Station",
+      "PC": 42603
+    },
+    {
+      "phase": "Station",
+      "PC": 42605
+    },
+    {
+      "phase": "Station",
+      "PC": 42607
+    },
+    {
+      "phase": "Station",
+      "PC": 42609
+    },
+    {
+      "phase": "Station",
+      "PC": 42611
+    },
+    {
+      "phase": "Station",
+      "PC": 42613
+    },
+    {
+      "phase": "Station",
+      "PC": 42615
+    },
+    {
+      "phase": "Station",
+      "PC": 42617
+    },
+    {
+      "phase": "Station",
+      "PC": 42619
+    },
+    {
+      "phase": "Station",
+      "PC": 42621
+    },
+    {
+      "phase": "Station",
+      "PC": 42623
+    },
+    {
+      "phase": "Station",
+      "PC": 42625
+    },
+    {
+      "phase": "Station",
+      "PC": 42627
+    },
+    {
+      "phase": "Station",
+      "PC": 42629
+    },
+    {
+      "phase": "Station",
+      "PC": 42631
+    },
+    {
+      "phase": "Station",
+      "PC": 42633
+    },
+    {
+      "phase": "Station",
+      "PC": 42635
+    },
+    {
+      "phase": "Station",
+      "PC": 42637
+    },
+    {
+      "phase": "Station",
+      "PC": 42639
+    },
+    {
+      "phase": "Station",
+      "PC": 42641
+    },
+    {
+      "phase": "Station",
+      "PC": 42643
+    },
+    {
+      "phase": "Station",
+      "PC": 42645
+    },
+    {
+      "phase": "Station",
+      "PC": 42647
+    },
+    {
+      "phase": "Station",
+      "PC": 42649
+    },
+    {
+      "phase": "Station",
+      "PC": 42651
+    },
+    {
+      "phase": "Station",
+      "PC": 42653
+    },
+    {
+      "phase": "Station",
+      "PC": 42655
+    },
+    {
+      "phase": "Station",
+      "PC": 42657
+    },
+    {
+      "phase": "Station",
+      "PC": 42659
+    },
+    {
+      "phase": "Station",
+      "PC": 42661
+    },
+    {
+      "phase": "Station",
+      "PC": 42663
+    },
+    {
+      "phase": "Station",
+      "PC": 42665
+    },
+    {
+      "phase": "Station",
+      "PC": 42667
+    },
+    {
+      "phase": "Station",
+      "PC": 42669
+    },
+    {
+      "phase": "Station",
+      "PC": 42671
+    },
+    {
+      "phase": "Station",
+      "PC": 42673
+    },
+    {
+      "phase": "Station",
+      "PC": 42675
+    },
+    {
+      "phase": "Station",
+      "PC": 43288
+    },
+    {
+      "phase": "Station",
+      "PC": 48734
+    },
+    {
+      "phase": "Station",
+      "PC": 52040
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16393
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16417
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16515
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16541
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16570
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16596
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16661
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16687
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 16804
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 25354
+    },
+    {
+      "phase": "StationBoot",
+      "PC": 25366
+    }
+  ],
+  "remaining_count": 0,
+  "remaining_sites": [],
+  "assumptions": [
+    "Для фиксированной группы исходные установки DE/BC и opcode сохранны",
+    "Для fresh_original_source_required выполняется условие свежего исходного кода",
+    "Для банковых исключений аппаратная блокировка 7FFD снята, выполняется проверенный префикс",
+    "Во время экранного копирования сохраняются BC, указатели и выбранный банк 7",
+    "Для дополнительных групп действуют их отдельно сохранённые адресные договоры",
+    "IRQ/NMI или внешние писатели не меняют код, регистры либо порт в рассматриваемых участках"
+  ],
+  "dynamic_setup_mutations_retained_per_fixed_site": true,
+  "arbitrary_indirect_entries_and_unregistered_mutations_exhausted": false,
+  "all_block_sites_conditionally_accounted_for": true,
+  "stack_generated_and_other_context_writers_exhausted": false,
+  "global_PeriodicCall_value_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

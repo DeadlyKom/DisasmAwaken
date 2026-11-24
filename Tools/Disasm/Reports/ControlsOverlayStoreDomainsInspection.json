@@ -1,0 +1,344 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "store_domains": {
+    "59819": {
+      "range_end_exclusive": [
+        33870,
+        34063
+      ],
+      "exact_address_count": 7,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59825": {
+      "range_end_exclusive": [
+        33873,
+        34066
+      ],
+      "exact_address_count": 7,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59847": {
+      "range_end_exclusive": [
+        34574,
+        34767
+      ],
+      "exact_address_count": 7,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59853": {
+      "range_end_exclusive": [
+        34577,
+        34770
+      ],
+      "exact_address_count": 7,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59871": {
+      "range_end_exclusive": [
+        33033,
+        33047
+      ],
+      "exact_address_count": 14,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59891": {
+      "range_end_exclusive": [
+        33065,
+        35818
+      ],
+      "exact_address_count": 87,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "59897": {
+      "range_end_exclusive": [
+        33078,
+        35831
+      ],
+      "exact_address_count": 87,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": false,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60095": {
+      "range_end_exclusive": [
+        33097,
+        35510
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60100": {
+      "range_end_exclusive": [
+        33098,
+        35511
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60105": {
+      "range_end_exclusive": [
+        33129,
+        35542
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60110": {
+      "range_end_exclusive": [
+        33130,
+        35543
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60115": {
+      "range_end_exclusive": [
+        33161,
+        35574
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60120": {
+      "range_end_exclusive": [
+        33162,
+        35575
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60125": {
+      "range_end_exclusive": [
+        33193,
+        35606
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60130": {
+      "range_end_exclusive": [
+        33194,
+        35607
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60135": {
+      "range_end_exclusive": [
+        33225,
+        35638
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60140": {
+      "range_end_exclusive": [
+        33226,
+        35639
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60145": {
+      "range_end_exclusive": [
+        33257,
+        35670
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60150": {
+      "range_end_exclusive": [
+        33258,
+        35671
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60155": {
+      "range_end_exclusive": [
+        33289,
+        35702
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60160": {
+      "range_end_exclusive": [
+        33290,
+        35703
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60165": {
+      "range_end_exclusive": [
+        33321,
+        35734
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    },
+    "60170": {
+      "range_end_exclusive": [
+        33322,
+        35735
+      ],
+      "exact_address_count": 988,
+      "proof_family": "overlay_frame_or_guarded_icon",
+      "original_Entry_or_successful_projection_return_at_EA4A_required": true,
+      "actual_coordinate_guards_executed": true,
+      "direct_DrawIcon_entry_and_modified_opcodes_excluded": true,
+      "bank1_code_and_disjoint_stack_no_IRQ_required": true,
+      "projection_and_implicit_stack_writes_included": false
+    }
+  },
+  "source_script_sha256": "4369483e6d5ba877555f370d5302006ac50e404eac8108942f27e00798e28964",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "frame_CPU_profiles_count": 2,
+  "icon_CPU_profiles": {
+    "rejected_byte_pairs": 58392,
+    "ordinary": 7144,
+    "highlight": 7144,
+    "nonzero_high_byte_rejections": 510
+  },
+  "CPU_profiles_count": 73192,
+  "CPU_executed": true,
+  "icon_glyph_addresses": [
+    60174,
+    60190,
+    60206,
+    60222,
+    60238,
+    60254,
+    60270,
+    60286,
+    60302,
+    60318,
+    60334,
+    60350,
+    60366,
+    60382,
+    60398,
+    60414
+  ],
+  "all_scalar_store_sites_exercised": true,
+  "every_memory_store_address_PC_and_value_checked": true,
+  "projection_executed": false,
+  "previous_projection_CPU_report_sha256": "b2da996ddb499fd64636b24fc611236e53be24cb203b158d73222cf77d2831a3",
+  "previous_projection_CPU_report_rerun": false,
+  "external_stack_aliases_excluded": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

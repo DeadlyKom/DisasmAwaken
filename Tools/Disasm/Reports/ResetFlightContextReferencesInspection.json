@@ -1,10 +1,10 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "e2771a59f0893dbe8ea6243df1c04cd74793ddc7c9a46e09fbfa9ff443a889dd",
+  "source_script_sha256": "6c37449dbd1af7181302c59e4e34a7facf0f66cac055f1d783cb9675955bfe5a",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
-  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "source_map_sha256": "ebb1a2b3fd07e43deaa8d50d88be83e770d4dfe4c5ebbb3dc0e040e93e467b0e",
   "original_instructions_physically_checked": 50957,
   "prefix_interval": [
     56711,
@@ -680,6 +680,23 @@
       "category": "other_region_numeric_overlap"
     }
   ],
+  "legacy_loader_storage_and_relocated_contexts": {
+    "source": "Source/Controls/LoadLegacyPackedBlock.asm",
+    "slot": 23,
+    "catalog_load_address": 56030,
+    "relocated_entry_PC": 24095,
+    "catalog_storage_entry_PC": 56157,
+    "relocated_call_PC": 24121,
+    "catalog_storage_call_PC": 56183,
+    "absolute_call_target": 56711,
+    "original_call_hex": "cd87dd",
+    "catalog_storage_RestoreStack_PC": 56176,
+    "initial_RestoreStack_operand": 0,
+    "callee_address_matches_its_catalog_storage_address": true,
+    "same_physical_instruction_not_two_callers": true,
+    "catalog_storage_alias_is_not_actual_entry_execution_proof": true,
+    "actual_legacy_relocation_and_game_caller_proved": false
+  },
   "direct_activation_references": [
     {
       "region": "Action",

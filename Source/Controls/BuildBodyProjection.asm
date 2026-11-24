@@ -87,6 +87,7 @@ ProjectAxisY:   AND @ControlsProjectConst.HighMask
                 EXX
                 LD A, B
                 EXX
+                ; Сохранение накопленных признаков, B' создан нулём и меняется только SET разрядов 0..3.
                 LD (@ControlsBodyProjection.Value.Flags), A
                 LD A, (@ActionComponentWork.Component2.High)
                 AND A
@@ -219,6 +220,7 @@ ProjectAxisY0:  AND @ControlsProjectConst.HighMask
                 EXX
                 LD A, B
                 EXX
+                ; Сохранение накопленных признаков, B' создан нулём и меняется только SET разрядов 0..3.
                 LD (@ControlsBodyProjection.Value.Flags), A
                 LD A, (@ActionComponentWork.Component0.High)
                 AND A

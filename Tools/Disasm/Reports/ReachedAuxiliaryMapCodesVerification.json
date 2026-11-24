@@ -1,0 +1,662 @@
+{
+  "passed": true,
+  "producer_sha256": "4bbdf9d59260df31f89c6d1ef42138d20c57e98185212f86fcba04e907c10da9",
+  "parent_script_sha256": "65594d4046faeec6cdfd6e99eb0351962381c510778b450ed9b6a49c410e2c28",
+  "parent_report_sha256": "a141e4aca8872fbbfbe5326ce10b7a02ed0166da3af7c84c964966fdc8deee60",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "code_reader_PC": 49408,
+  "observed_auxiliary_passes": 1,
+  "code_reads": [
+    {
+      "address": 39331,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "address": 39332,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "address": 39333,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39334,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39335,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39336,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39337,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39338,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39339,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39340,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "address": 39341,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "address": 39342,
+      "value": 129,
+      "count": 1
+    }
+  ],
+  "key_byte_reads": [
+    {
+      "address": 39299,
+      "count": 1
+    },
+    {
+      "address": 39300,
+      "count": 1
+    },
+    {
+      "address": 39301,
+      "count": 1
+    },
+    {
+      "address": 39302,
+      "count": 1
+    },
+    {
+      "address": 39303,
+      "count": 1
+    },
+    {
+      "address": 39304,
+      "count": 1
+    },
+    {
+      "address": 39305,
+      "count": 1
+    },
+    {
+      "address": 39306,
+      "count": 1
+    },
+    {
+      "address": 39307,
+      "count": 1
+    },
+    {
+      "address": 39308,
+      "count": 1
+    },
+    {
+      "address": 39309,
+      "count": 1
+    },
+    {
+      "address": 39310,
+      "count": 1
+    },
+    {
+      "address": 39311,
+      "count": 1
+    },
+    {
+      "address": 39312,
+      "count": 1
+    },
+    {
+      "address": 39313,
+      "count": 1
+    },
+    {
+      "address": 39314,
+      "count": 1
+    },
+    {
+      "address": 39315,
+      "count": 1
+    },
+    {
+      "address": 39316,
+      "count": 1
+    },
+    {
+      "address": 39317,
+      "count": 1
+    },
+    {
+      "address": 39318,
+      "count": 1
+    },
+    {
+      "address": 39319,
+      "count": 1
+    },
+    {
+      "address": 39320,
+      "count": 1
+    },
+    {
+      "address": 39321,
+      "count": 1
+    },
+    {
+      "address": 39322,
+      "count": 1
+    },
+    {
+      "address": 39323,
+      "count": 1
+    },
+    {
+      "address": 39324,
+      "count": 1
+    },
+    {
+      "address": 39325,
+      "count": 1
+    },
+    {
+      "address": 39326,
+      "count": 1
+    },
+    {
+      "address": 39327,
+      "count": 1
+    },
+    {
+      "address": 39328,
+      "count": 1
+    },
+    {
+      "address": 39329,
+      "count": 1
+    },
+    {
+      "address": 39330,
+      "count": 1
+    }
+  ],
+  "all_observed_accesses": [
+    {
+      "mode": "read",
+      "address": 39299,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39300,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39301,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39302,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39303,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39304,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39305,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39306,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39307,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39308,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39309,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39310,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39311,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39312,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39313,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39314,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39315,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39316,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39317,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39318,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39319,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39320,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39321,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39322,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39323,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39324,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39325,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39326,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39327,
+      "PC": 49417,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39328,
+      "PC": 49420,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39329,
+      "PC": 49423,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39330,
+      "PC": 49426,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39331,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39332,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39333,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39334,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39335,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39336,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39337,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39338,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39339,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39340,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39341,
+      "PC": 49408,
+      "count": 1
+    },
+    {
+      "mode": "read",
+      "address": 39342,
+      "PC": 49408,
+      "count": 1
+    }
+  ],
+  "final_keys_and_codes": [
+    57,
+    75,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    129
+  ],
+  "writes_in_watched_frames": [],
+  "reached_marker_calls": [
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    },
+    {
+      "entry_SP": 24563,
+      "return_address": 49435,
+      "FirstWord": 0,
+      "SecondWord": 0,
+      "resource": 52931,
+      "OriginX": 14503,
+      "OriginY": 19226,
+      "return_PC": 49749,
+      "return_operation": "RET NZ",
+      "returned_HL": 46307,
+      "returned_DE": 51030,
+      "screen_before_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "screen_after_sha256": "11004aee10fc67b806098317c2ff9a7a67ec3b3385af4233e604383281618dfe",
+      "changed_screen_bytes": 0
+    }
+  ],
+  "source_station_frames": 7,
+  "mouse_frames": 6,
+  "memory_registers_stack_and_scene_not_assigned": true,
+  "original_parent_report_byte_identical": true,
+  "observed_code_behaviour_not_individual_gameplay_role_proof": true,
+  "all_other_writers_or_gameplay_paths_excluded": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

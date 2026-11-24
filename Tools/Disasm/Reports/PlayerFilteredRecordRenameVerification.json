@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "old_name": "FindFilteredRecordOr26",
+  "new_name": "FindFilteredRecordOrPlayer",
+  "changed_files": [
+    "Includes/Structs/Include.inc",
+    "Includes/Variables/Include.inc",
+    "Docs/ActionApplyParameters.md",
+    "Tools/Disasm/Research/ActionApplyParametersFacts.py",
+    "Tools/Disasm/Research/ActionClass0LinkFacts.py",
+    "Docs/ActionClass0Link.md",
+    "Docs/ActionObjectRecords.md",
+    "Tools/Disasm/Research/ActionRandomFilteredRecordFacts.py",
+    "Docs/ActionParameterThresholds.md",
+    "Source/Files/17_ACTION.inc",
+    "Docs/ActionRandomFilteredRecord.md",
+    "Source/Action/FindFilteredRecordOr26.asm",
+    "Source/Action/ConfigureClass0Link.asm",
+    "Docs/Functions.md",
+    "Docs/FunctionDetails/Action.md",
+    "Source/Action/Data/ParameterSet.asm",
+    "Tools/Disasm/Reports/ActionRandomDirectCallersVerification.json",
+    "Tools/Disasm/Research/PublishActionParameterThresholds.py",
+    "Tools/Disasm/Reports/FlightIndexedAccessesInspection.json",
+    "Tools/Disasm/Reports/Functions.json",
+    "Tools/Disasm/Reports/ModifiedCode.json",
+    "Tools/Disasm/Reports/SourceMap.json",
+    "Tools/Disasm/Reports/SpawnFinishClassAccessDomainsInspection.json",
+    "Tools/Disasm/Reports/Symbols.json",
+    "Tools/Disasm/Reports/WideTargetClassIXBasesInspection.json"
+  ],
+  "old_path": "Source/Action/FindFilteredRecordOr26.asm",
+  "new_path": "Source/Action/FindFilteredRecordOrPlayer.asm",
+  "core_registry_rename_only": {
+    "Functions.json": {
+      "before_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+      "after_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24"
+    },
+    "SourceMap.json": {
+      "before_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+      "after_sha256": "ebb1a2b3fd07e43deaa8d50d88be83e770d4dfe4c5ebbb3dc0e040e93e467b0e"
+    },
+    "ModifiedCode.json": {
+      "before_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+      "after_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4"
+    },
+    "Symbols.json": {
+      "before_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+      "after_sha256": "9841a2f1152832b93ed289f00d08ea911d695d64191ff510610dbdd9946f59e5"
+    }
+  },
+  "physical_offsets_addresses_lengths_and_data_hashes_unchanged": true,
+  "code_not_reassembled": true,
+  "assembly_executed": false,
+  "source_inverse_rename_matches_previous_bytes_before_comment_alignment": true,
+  "right_comment_alignment_adjusted_lines": [
+    55,
+    59,
+    63
+  ],
+  "instruction_sequence_unchanged_after_comment_alignment": true,
+  "current_source_instruction_text_sha256": "1af20c2df0779728a5dcc7b3ee584c3ad477b93e59078948ffe9f4fe9c4f8ffd",
+  "active_file_placement_errors": 0,
+  "full_file_placement_passed": true,
+  "separate_archive_source_verifiers_passed": [
+    "CheckArchiveBasicSource.py",
+    "CheckArchiveRunSource.py",
+    "CheckArchiveEngineSource.py",
+    "CheckArchiveStartSource.py"
+  ],
+  "source_instruction_verification_passed": true,
+  "source_label_verification_passed": true,
+  "conformance_findings": [],
+  "previous_archive_file_placement_checker_limitations": {
+    "44_BASIC.inc": 6,
+    "45_RUN.inc": 72,
+    "46_ENGINE.inc": 174,
+    "47_START.inc": 152
+  },
+  "file_placement_report_sha256": "a4252360a315a8bf0d2bf4d312e15d996cc71a11e55664a3cf139e48ce6be3d1",
+  "archive_file_placement_checker_limitations_resolved": true
+}

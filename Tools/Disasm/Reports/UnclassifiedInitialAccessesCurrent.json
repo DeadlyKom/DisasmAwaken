@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "method": "actual_cpu_accesses_at_initial_physical_load_addresses",
+  "producer_sha256": "517baac8de457507be1a9c578f900f5c832a6f9c234492991cc7ca9aee66e863",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "profiles": {
+    "station": {
+      "frame_entries": 8,
+      "checked_ranges": 4,
+      "checked_bytes": 2854,
+      "touched_ranges": []
+    },
+    "flight": {
+      "frame_entries": 65,
+      "checked_ranges": 41,
+      "checked_bytes": 1871,
+      "touched_ranges": []
+    }
+  },
+  "original_logical_payloads_checked_against_disk": true,
+  "trace_harness_sha256": "c22c9af6bd6d8113d9ac470e06904760d6c93e389d4268771525fcb60d00d3d0",
+  "CPU_observer_sha256": "04b6ff1afeb751992d034586df7e4ea28b97c1756064d1a90f35ddea4ca35087",
+  "all_runtime_aliases_tracked": false,
+  "semantic_classification_performed": false,
+  "trdos_stub": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

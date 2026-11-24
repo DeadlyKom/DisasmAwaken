@@ -15,6 +15,7 @@ FUNCTION_USAGE = {
         'status': 'unused_in_current_version',
         'basis': 'user_classification',
         'reason': 'штатный вызов не найден, по указанию пользователя блок помечен как неиспользуемый',
+        'reference_report': 'Tools/Disasm/Reports/ControlsTemporaryModuleReferenceAudit.json',
         'global_unreachability_proved': False,
         'contract_scope': 'direct_entry_prefix_and_hypothetical_relocated_algorithm',
         'direct_entry_prefix_end': 0xDAEB,

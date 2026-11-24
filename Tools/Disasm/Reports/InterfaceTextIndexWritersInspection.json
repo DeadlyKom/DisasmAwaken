@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "producer_sha256": "0cb064b8eefb884a469eae144abe8e1f22ad0f181126ad71cce17bd1041d1e35",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "absolute_store_decoder_sha256": "778abf201e011ab057139bf5ec49433a6bbb820aeb04ff0f05b373bdb295a729",
+  "structure_source_sha256": "998a439df749adddef0c95f8f1eba8f94738afb7f6a5a83a56df58b79d47e197",
+  "original_instructions_checked": 50959,
+  "absolute_LD_stores_checked": 2514,
+  "physical_TextIndex_fields": 46,
+  "numeric_overlaps": [
+    {
+      "region": "Station",
+      "PC": 25449,
+      "operation": "LD (#F382),A",
+      "slot": 4,
+      "file_offset": 1557,
+      "bytes_hex": "3282f3",
+      "target": 62338,
+      "width": 1,
+      "numeric_TextIndex_overlaps": [
+        {
+          "address": 62338,
+          "index": 40
+        }
+      ],
+      "known_direct_caller_region": "D3D",
+      "known_direct_caller": 57521,
+      "required_window_bank": 4,
+      "Station_interface_table_bank": 0,
+      "target_in_known_context": "PreviewFaceHeaders.Quad1",
+      "Station_TextIndex_written_in_known_context": false,
+      "arbitrary_entry_with_bank0_excluded": false
+    }
+  ],
+  "helper_context_report": "Tools/Disasm/Reports/InterfaceEventWritersInspection.json",
+  "helper_context_report_sha256": "9f95a8c4ca381add5149aabc60d0f32d828f03b5333d053d0d89e52103e94547",
+  "helper_context_script_sha256": "6f83f0108d110f3fc93c4f6cd904b209289dcceb5108fcc8e937118233511133",
+  "variable_source_sha256": "1e09800acbbb41d6d24255d31c141f25894ff23d8be0254702e9a916fc1b486b",
+  "own_language_bank_domain": {
+    "own_Text_instructions_checked": 1325,
+    "original_context_instructions": [
+      {
+        "region": "Station",
+        "PC": 28531,
+        "operation": "LD A,#16"
+      },
+      {
+        "region": "Station",
+        "PC": 28533,
+        "operation": "CALL #6396"
+      },
+      {
+        "region": "Station",
+        "PC": 28536,
+        "operation": "LD A,#11"
+      },
+      {
+        "region": "Station",
+        "PC": 28538,
+        "operation": "LD (#983A),A"
+      },
+      {
+        "region": "Station",
+        "PC": 28541,
+        "operation": "CALL #C000"
+      },
+      {
+        "region": "Station",
+        "PC": 28544,
+        "operation": "LD A,#10"
+      },
+      {
+        "region": "Station",
+        "PC": 28546,
+        "operation": "CALL #6396"
+      },
+      {
+        "region": "Station",
+        "PC": 25494,
+        "operation": "PUSH BC"
+      },
+      {
+        "region": "Station",
+        "PC": 25495,
+        "operation": "LD C,A"
+      },
+      {
+        "region": "Station",
+        "PC": 25496,
+        "operation": "LD A,(#6306)"
+      },
+      {
+        "region": "Station",
+        "PC": 25499,
+        "operation": "AND #F8"
+      },
+      {
+        "region": "Station",
+        "PC": 25501,
+        "operation": "OR C"
+      },
+      {
+        "region": "Station",
+        "PC": 25502,
+        "operation": "POP BC"
+      },
+      {
+        "region": "Station",
+        "PC": 25503,
+        "operation": "PUSH BC"
+      },
+      {
+        "region": "Station",
+        "PC": 25504,
+        "operation": "LD (#6306),A"
+      },
+      {
+        "region": "Station",
+        "PC": 25507,
+        "operation": "LD BC,#7FFD"
+      },
+      {
+        "region": "Station",
+        "PC": 25510,
+        "operation": "OUT (C),A"
+      },
+      {
+        "region": "Station",
+        "PC": 25512,
+        "operation": "POP BC"
+      },
+      {
+        "region": "Station",
+        "PC": 25513,
+        "operation": "RET"
+      }
+    ],
+    "paging_shadow_values_checked": 128,
+    "selected_bank": 6,
+    "Station_TextIndex_bank": 0,
+    "excluded_TextIndex_addresses": [
+      61698,
+      61714,
+      61730,
+      61746,
+      61762,
+      61778,
+      61794,
+      61810,
+      61826,
+      61842,
+      61858,
+      61874,
+      61890,
+      61906,
+      61922,
+      61938,
+      61954,
+      61970,
+      61986,
+      62002,
+      62018,
+      62034,
+      62050,
+      62066,
+      62082,
+      62098,
+      62114,
+      62130,
+      62146,
+      62162,
+      62178,
+      62194,
+      62210,
+      62226,
+      62242,
+      62258,
+      62274,
+      62290,
+      62306,
+      62322,
+      62338,
+      62354,
+      62370,
+      62386,
+      62402,
+      62418
+    ],
+    "arbitrary_16bit_memory_addresses_allowed": true,
+    "own_OUT_instructions": 0,
+    "assumptions": [
+      "LANG loaded into bank 6, paging unlocked and shadow consistent",
+      "bank 6 selected during the own instruction, original opcodes preserved",
+      "no IRQ NMI or external paging change within that instruction"
+    ],
+    "external_calls_interrupts_and_generated_code_excluded": false,
+    "fixed_bank2_map_codes_excluded": false
+  },
+  "language_bank_decoder_source_sha256": "1316401504d38028b0a347454b739dc02c81af260cce88ad4fbb1958a02913b9",
+  "direct_absolute_Station_TextIndex_writer_in_known_context_found": false,
+  "all_indirect_block_stack_and_generated_writers_excluded": false,
+  "original_caption_bindings_globally_immutable_proved": false,
+  "current_character_window_or_map_slot_identity_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

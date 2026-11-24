@@ -1,0 +1,273 @@
+{
+  "passed": true,
+  "producer_sha256": "b686865f62ee72947e4f74dfffb6cfd66ece59cbcc3fa7a8e9c4dc181579dcc5",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "symbols_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+  "current_own_IRQ_report_sha256": "75fb7a31009de78765858d6756e38fe2d46d8302d160424cbd650a6f7493a2a4",
+  "retained_historical_own_IRQ_report_sha256": "0827e368f0db635662d01b43db11c41255e44704c43718254d85d26734b87aaf",
+  "caller_contexts": [
+    {
+      "entry": 25494,
+      "entry_SP": 39979,
+      "states": 12,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": []
+    },
+    {
+      "entry": 26328,
+      "entry_SP": 39979,
+      "states": 14,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": []
+    },
+    {
+      "entry": 26168,
+      "entry_SP": 39979,
+      "states": 142,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": []
+    },
+    {
+      "entry": 26177,
+      "entry_SP": 39979,
+      "states": 176,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": []
+    },
+    {
+      "entry": 26023,
+      "entry_SP": 39979,
+      "states": 90,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": []
+    },
+    {
+      "entry": 25612,
+      "entry_SP": 39979,
+      "states": 189,
+      "ordinary_return_SPs": [
+        39981
+      ],
+      "calls": [
+        {
+          "PC": 25612,
+          "target": 25585,
+          "entry_SP": 39977
+        },
+        {
+          "PC": 25616,
+          "target": 25927,
+          "entry_SP": 39977
+        },
+        {
+          "PC": 25619,
+          "target": 40342,
+          "entry_SP": 39977
+        },
+        {
+          "PC": 25644,
+          "target": 40683,
+          "entry_SP": 39977
+        },
+        {
+          "PC": 25712,
+          "target": 52050,
+          "entry_SP": 39977
+        }
+      ]
+    },
+    {
+      "entry": 25503,
+      "entry_SP": 39981,
+      "states": 6,
+      "ordinary_return_SPs": [
+        39983
+      ],
+      "calls": []
+    },
+    {
+      "entry": 25585,
+      "entry_SP": 39977,
+      "states": 17,
+      "ordinary_return_SPs": [
+        39979
+      ],
+      "calls": []
+    },
+    {
+      "entry": 25927,
+      "entry_SP": 39977,
+      "states": 27,
+      "ordinary_return_SPs": [
+        39979
+      ],
+      "calls": []
+    },
+    {
+      "entry": 40342,
+      "entry_SP": 39977,
+      "states": 24,
+      "ordinary_return_SPs": [
+        39979
+      ],
+      "calls": []
+    },
+    {
+      "entry": 40683,
+      "entry_SP": 39977,
+      "states": 16,
+      "ordinary_return_SPs": [
+        39979
+      ],
+      "calls": []
+    },
+    {
+      "entry": 52050,
+      "entry_SP": 39977,
+      "states": 14,
+      "ordinary_return_SPs": [
+        39979
+      ],
+      "calls": []
+    }
+  ],
+  "distinct_caller_contexts": 12,
+  "instructions_in_composition": 584,
+  "direct_child_call_context_graph_acyclic": true,
+  "maximum_additional_CALL_depth": 1,
+  "stack_write_sites": [
+    {
+      "PC": 25494,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25503,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25503,
+      "first": 39979,
+      "last": 39980,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25585,
+      "first": 39975,
+      "last": 39976,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25586,
+      "first": 39973,
+      "last": 39974,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25612,
+      "first": 39977,
+      "last": 39978,
+      "kind": "CALL"
+    },
+    {
+      "PC": 25616,
+      "first": 39977,
+      "last": 39978,
+      "kind": "CALL"
+    },
+    {
+      "PC": 25619,
+      "first": 39977,
+      "last": 39978,
+      "kind": "CALL"
+    },
+    {
+      "PC": 25644,
+      "first": 39977,
+      "last": 39978,
+      "kind": "CALL"
+    },
+    {
+      "PC": 25647,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 25712,
+      "first": 39977,
+      "last": 39978,
+      "kind": "CALL"
+    },
+    {
+      "PC": 25797,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 26027,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 26032,
+      "first": 39975,
+      "last": 39976,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 26311,
+      "first": 39977,
+      "last": 39978,
+      "kind": "PUSH"
+    },
+    {
+      "PC": 40685,
+      "first": 39975,
+      "last": 39976,
+      "kind": "PUSH"
+    }
+  ],
+  "lowest_stack_write": 39973,
+  "highest_stack_write": 39980,
+  "original_direction_targets": [
+    26382,
+    26396,
+    26410,
+    26429,
+    26448,
+    26455,
+    26466,
+    26467,
+    26474
+  ],
+  "mouse_setup_nop_alternative_included": true,
+  "all_recognized_input_children_return_normal_SP": true,
+  "valid_six_bit_input_A_and_original_direction_table_required": true,
+  "valid_nonzero_pointer_owner_index_required": true,
+  "invalid_index_unbalanced_POP_branch_excluded_under_existing_DrawPointer_contract": 25639,
+  "saved_frames_and_code_not_overwritten_by_data_operations_required": true,
+  "music_stack_and_transient_paging_not_in_this_proof": true,
+  "hardware_PC_push_and_IRQ_NMI_delivery_not_in_this_proof": true,
+  "global_Flags_stack_exclusion_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

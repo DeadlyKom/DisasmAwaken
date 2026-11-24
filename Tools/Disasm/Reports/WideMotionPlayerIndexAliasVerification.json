@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "cases": 4096,
+  "all_256_initial_skimmer_bytes": true,
+  "initial_ship_indices": [
+    0,
+    1,
+    6,
+    255
+  ],
+  "initial_high_words": [
+    0,
+    65535
+  ],
+  "counts": [
+    13,
+    14
+  ],
+  "witnesses": [
+    {
+      "count": 13,
+      "ship": 0,
+      "skimmer": 0,
+      "result_32": 0,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 13,
+      "ship": 0,
+      "skimmer": 1,
+      "result_32": 256,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 13,
+      "ship": 0,
+      "skimmer": 255,
+      "result_32": 65280,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 13,
+      "ship": 6,
+      "skimmer": 0,
+      "result_32": 6,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 13,
+      "ship": 6,
+      "skimmer": 1,
+      "result_32": 262,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 13,
+      "ship": 6,
+      "skimmer": 255,
+      "result_32": 65286,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "count": 14,
+      "ship": 0,
+      "skimmer": 0,
+      "result_32": 4294967295,
+      "reads": [
+        [
+          26910,
+          39883,
+          0
+        ],
+        [
+          26913,
+          39884,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          255
+        ],
+        [
+          26933,
+          39884,
+          255
+        ]
+      ]
+    },
+    {
+      "count": 14,
+      "ship": 0,
+      "skimmer": 1,
+      "result_32": 255,
+      "reads": [
+        [
+          26910,
+          39883,
+          0
+        ],
+        [
+          26913,
+          39884,
+          1
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          255
+        ],
+        [
+          26933,
+          39884,
+          0
+        ]
+      ]
+    },
+    {
+      "count": 14,
+      "ship": 0,
+      "skimmer": 255,
+      "result_32": 65279,
+      "reads": [
+        [
+          26910,
+          39883,
+          0
+        ],
+        [
+          26913,
+          39884,
+          255
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          255
+        ],
+        [
+          26933,
+          39884,
+          254
+        ]
+      ]
+    },
+    {
+      "count": 14,
+      "ship": 6,
+      "skimmer": 0,
+      "result_32": 5,
+      "reads": [
+        [
+          26910,
+          39883,
+          6
+        ],
+        [
+          26913,
+          39884,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          5
+        ],
+        [
+          26933,
+          39884,
+          0
+        ]
+      ]
+    },
+    {
+      "count": 14,
+      "ship": 6,
+      "skimmer": 1,
+      "result_32": 261,
+      "reads": [
+        [
+          26910,
+          39883,
+          6
+        ],
+        [
+          26913,
+          39884,
+          1
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          5
+        ],
+        [
+          26933,
+          39884,
+          1
+        ]
+      ]
+    },
+    {
+      "count": 14,
+      "ship": 6,
+      "skimmer": 255,
+      "result_32": 65285,
+      "reads": [
+        [
+          26910,
+          39883,
+          6
+        ],
+        [
+          26913,
+          39884,
+          255
+        ]
+      ],
+      "writes": [
+        [
+          26930,
+          39883,
+          5
+        ],
+        [
+          26933,
+          39884,
+          255
+        ]
+      ]
+    }
+  ],
+  "all_RAM_checked_except_two_PUSH_AF_scratch_bytes": true,
+  "producer_sha256": "d9c93888b33ef721eaf170fdca46fb975f9bcacf92c2d7589786860c311d6b49",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "prepared_counter_and_zero_motion_arguments": true,
+  "CPU_execution": true,
+  "separate_ordinary_count_proof_sha256": "1f3a0936c1060265e2ab356cca83f51dcdb6725a44a5ec96baba95adc84ec00a",
+  "ordinary_generator_count_domain": [
+    0,
+    6
+  ],
+  "normal_reachability_of_count14_proved": false,
+  "paging_IRQ_full_flight_frame_or_all_motion_steps_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

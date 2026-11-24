@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "producer_sha256": "0177db753d676be7fd26871b2ae30545ed522102c71921552f9d08633762ab93",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "hover_initial": 255,
+  "first_PointerY": 3,
+  "late_PointerY": 43,
+  "hover_result": 40,
+  "filename": "SAVEX   s",
+  "dos_calls": [
+    [
+      10,
+      63
+    ],
+    [
+      8,
+      255
+    ],
+    [
+      5,
+      255
+    ]
+  ],
+  "transfer_requests": [
+    {
+      "track": 0,
+      "sector": 0,
+      "count": 2,
+      "buffer": 38971,
+      "descriptor": "00000000000000000000000000000000"
+    }
+  ],
+  "actual_read_sectors": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "state_equals_original_first_512_disk_bytes": true,
+  "final_MouseOption": 84,
+  "final_map_codes": "4300c0de1a1b044b434f4e54",
+  "same_RAM_and_CPU_used": true,
+  "hover_result_not_replaced_before_action": true,
+  "geometry_owner_late_pointer_and_external_action_frame_prepared": true,
+  "full_event_dispatcher_hardware_mouse_change_or_IRQ_delivery_proved": false,
+  "TRDOS_calls_substituted": false,
+  "disk_image_or_game_sources_modified": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "map_continuation": {
+    "entry": 49401,
+    "stop": 49444,
+    "instructions": 60,
+    "marker_key_addresses": [
+      39291
+    ],
+    "stop_code_address": 39333,
+    "stop_code": 192,
+    "final_IX": 39299,
+    "final_HL": 39334,
+    "loaded_512_bytes_preserved": true,
+    "map_bank_and_local_register_frame_prepared": true,
+    "map_file_bytes_checked_against_original_disk": true,
+    "complete_map_opening_or_scene_proved": false,
+    "bitmap_result_compared": false
+  }
+}

@@ -240,6 +240,7 @@ def main():
     mode.add_argument('--refresh',action='store_true')
     mode.add_argument('--check',action='store_true')
     mode.add_argument('--candidate',action='store_true')
+    mode.add_argument('--inspect-json',action='store_true')
     mode.add_argument('--station-tail-contexts-only',action='store_true')
     args=parser.parse_args()
     reports=ROOT/'Tools/Disasm/Reports'
@@ -325,6 +326,9 @@ def main():
     result['object_table_alignment_classified'] = any(
         row.get('format') == 'ACTION_OBJECT_TABLE_ALIGNMENT' for row in source_map)
     add_literal_contexts(result)
+    if args.inspect_json:
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return
     target=reports/'UnclassifiedRangeReferences.json';document=ROOT/'Docs/UnclassifiedRanges.md'
     after={target:(json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode('utf-8'),
            document:document_text(result).encode('utf-8')}

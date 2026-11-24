@@ -1,5 +1,7 @@
 """Полный рисователь DD23 с настоящими детьми, сравнение композиционного эталона всех регистров и RAM."""
 from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 import json,math,random
 from itertools import combinations
 from CheckPreviewPolygon import hull
@@ -14,13 +16,30 @@ def main(clipped=False):
     base[5],base[2],base[0]=bytearray(flat[0x4000:0x8000]),bytearray(flat[0x8000:0xC000]),bytearray(flat[0xC000:])
     memory=RecordedBanks(banks=[bytearray(b) for b in base],out7ffd=16);sim=Simulator(memory);counts=Counter()
     entry=0xDBBD if clipped else 0xDD23
-    events=Counter()
+    events=Counter();line_profiles=Counter();line_first_values=set();line_pixel_writes=0
+    # Проверка исходных байтов обоих рисователей и линии по физическому размещению TRD.
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    checked_instructions=0
+    for group in json.loads(flow_bytes):
+        if group['name']!='Action':continue
+        for row in group['instructions']:
+            pc=row['address']
+            if not 0xDBBD<=pc<0xDEF0:continue
+            raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw==bytes(flat[pc:pc+len(raw)])
+            checked_instructions+=1
     ops={}
     if clipped:
         from InspectZ80 import decoder
         ops={i.address:dict(operation=i.operation,hex=i.bytes.hex()) for i in decoder(flat).disassemble(0xC07A,0xC477,'h')}
 
     def check(records,points,gate=0,profile='mixed',codes=None):
+        nonlocal line_pixel_writes
         memory.recording=False
         for bank in (0,2):memory.banks[bank][:]=base[bank]
         serial=counts.total();source=bytes((i*37+serial*11)&255 for i in range(3072))
@@ -42,7 +61,20 @@ def main(clipped=False):
         sim.registers[:]=initial;memory.writes=[];memory.recording=True
         for _ in range(250000):
             if sim.registers[PC]==0x3FFF:break
+            pc=sim.registers[PC]
+            # Проверка фактических концов при входе в исходный рисователь, до исполнения первого пикселя.
+            if pc==0xDDF0:
+                first_values=(memory[0x8D2B],memory[0x8D2D])
+                assert all(first<=95 for first in first_values),(profile,'First вне окна',first_values)
+                line_profiles[profile]+=1;line_first_values.update(first_values)
+            before=len(memory.writes)
             sim.run()
+            # Проверка физических записей самого ребёнка, пиксели допустимого окна не достигают заголовка.
+            if 0xDDF0<=pc<0xDEF0:
+                for bank,offset,value in memory.writes[before:]:
+                    if bank==2:
+                        assert 0<=offset<0x0C00,(profile,hex(pc),bank,hex(offset))
+                        line_pixel_writes+=1
         else:raise AssertionError(('возврат рисователя',hex(entry)))
         memory.recording=False
         compared=(*range(13),14,*range(16,24),PC,26,27)
@@ -159,7 +191,15 @@ def main(clipped=False):
             for mode in range(4):check([(128+mode*16+2,[0,5])],points[:2],profile='zero_code_lines',codes=codes)
     assert events['orientation'] and events['fill'] and events['line'] and events['face_rejected'] and events['attached_line_rejected']
     if clipped:assert events['clip_polygon'] and events['clip_segment'] and events['zero_code_abort']
+    assert line_profiles.total()==events['line']>0 and line_pixel_writes>0
     report=dict(passed=True,total_cases=counts.total(),profiles=dict(counts),child_calls_and_paths=dict(events),entry=entry,
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        raster_and_renderer_instructions_physically_checked=checked_instructions,
+        line_entry_observations=dict(calls=line_profiles.total(),profiles=dict(line_profiles),
+            observed_First_values=sorted(line_first_values),all_observed_First_within_0_to_95=True,
+            physical_pixel_writes=line_pixel_writes,all_observed_pixel_destinations_within_8000_8BFF=True,
+            observed_line_writes_to_ModelByteOffset=0,all_possible_game_callers_or_inputs_proved=False),
         actual_children_executed_without_stubs=True,composition_oracle=True,independent_full_geometry=False,
         exact_registers_flags_except_R=True,all_physical_ram_bytes_proved=True,write_multiplicity_proved=True,
         convex_onscreen_face_profile=True,clipped_convex_face_profile=clipped,

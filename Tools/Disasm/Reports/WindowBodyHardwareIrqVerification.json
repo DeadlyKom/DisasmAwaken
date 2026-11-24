@@ -1,0 +1,513 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "slot": 0,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 0,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 0,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 0,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 0,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 0,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41218,
+      "interrupted_PC": 41122,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 1,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41220,
+      "interrupted_PC": 41126,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 2,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41222,
+      "interrupted_PC": 41128,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 3,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41224,
+      "interrupted_PC": 41130,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 4,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41226,
+      "interrupted_PC": 41132,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 5,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41228,
+      "interrupted_PC": 41134,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 6,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41230,
+      "interrupted_PC": 41136,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 7,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41232,
+      "interrupted_PC": 41138,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 0,
+      "page": 16,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 0,
+      "page": 20,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 0,
+      "page": 23,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 255,
+      "page": 16,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 255,
+      "page": 20,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    },
+    {
+      "slot": 8,
+      "fill_mode": 255,
+      "page": 23,
+      "hardware_PC_word": 41234,
+      "interrupted_PC": 41140,
+      "IRQ_steps": 209,
+      "final_SP": 32768
+    }
+  ],
+  "case_count": 54,
+  "producer_sha256": "f07ef2509af30d4f57da90ae2237ba3ad958538c54f890be09d838ee34bfdeb0",
+  "dependency_sha256": {
+    "Tools/Disasm/Research/CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "Tools/Disasm/Research/CheckStationIrqD3DBank.py": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+    "Tools/Disasm/Research/CheckStationInterrupt.py": "21fedb30656ee3fa676de417ab7659a94f79c91b765a5b0067c1a0baac949b62",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+    "Tools/Disasm/Reports/ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "hardware_word_physical_bank": 2,
+  "real_accept_interrupt_and_original_ISR": true,
+  "all_nine_SP_positions_reached_by_fill": true,
+  "repaired_chain_and_bitmap_checked": true,
+  "prepared_window_and_input_state": true,
+  "vector_table_prepared_from_documented_station_setup": true,
+  "automatic_interrupt_delivery_timing": false,
+  "all_instruction_phases": false,
+  "music_executed": false,
+  "NMI_checked": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

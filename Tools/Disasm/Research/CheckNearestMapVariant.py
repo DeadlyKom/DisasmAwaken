@@ -1,5 +1,9 @@
-"""Выбор первого ближайшего из не более шести вариантов, настоящий помощник и сумма квадратов."""
+"""Выбор первого ближайшего из не более шести вариантов, настоящий помощник и сумма квадратов.
+
+Домены курсоров: ../../../Docs/NearestMapVariant.md#домены-исходных-курсоров-и-граница-чтения
+"""
 from pathlib import Path
+from hashlib import sha256
 import json,random,sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
@@ -9,6 +13,79 @@ from CheckRowHighlight import make_context
 from CheckMapDistanceMinimum import distance
 from CheckSignedMultiply import sbc16_flags
 from CheckWorldSignature import logical_flags
+
+
+def inspect_original_cursor_domains(source):
+ """Условная замкнутость шести потоков, включая хранение адреса End."""
+ reports=ROOT/'Tools/Disasm/Reports'
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ assert source==disk[entries[7]['offset']:entries[7]['offset']+len(source)]
+ flow_bytes=(reports/'ControlFlow.json').read_bytes()
+ map_rows=[row for region in json.loads(flow_bytes) if region['name']=='Map' for row in region['instructions']]
+ code={row['address']:row for row in map_rows}
+ functions=json.loads((reports/'Functions.json').read_bytes())
+ checked=set()
+ def body(name):
+  owner=next(row for row in functions if row['region']=='Map' and row['name']==name)
+  rows=sorted((row for row in map_rows if row['slot']==owner['slot']
+       and owner['offset']<=row['offset']<owner['end_offset']),key=lambda row:row['offset'])
+  cursor=owner['offset']
+  for row in rows:
+   raw=bytes.fromhex(row['hex']);position=entries[row['slot']]['offset']+row['offset']
+   assert row['offset']==cursor and disk[position:position+len(raw)]==raw
+   cursor+=len(raw);checked.add(row['address'])
+  assert cursor==owner['end_offset']
+  return rows
+ xor_entry=body('XorVariantPhase')[0]['address']
+ body('SelectNearestMapVariant');body('UpdateMapDistanceMinimum')
+ assert code[0xC653]['operation']==code[0xC65C]['operation']=='LD A,(HL)'
+ assert code[0xC654]['operation']=='INC HL'
+ modified_bytes=(reports/'ModifiedCode.json').read_bytes();modified=json.loads(modified_bytes)
+ paths=((13,0xCACF),(10,0xCA7E),(7,0xCA45),(16,0xCB38),(19,0xCBB9),(22,0xCC52))
+ operands=(0xC6CA,0xC6E7,0xC704,0xC721,0xC73E,0xC75B)
+ domains=[];reads=set()
+ # Проверка исходного положения, сброса и единственного зарегистрированного писателя каждого курсора.
+ for index,((radius,start),operand) in enumerate(zip(paths,operands)):
+  rows=body('AnimateVariant'+str(index));end=start+8*radius
+  values=set(range(start,end+1,2));initial=int.from_bytes(source[operand-0xC000:operand-0xC000+2],'little')
+  assert initial in values and source[end-0xC000]==0x80
+  assert all(source[address-0xC000]!=0x80 for address in values if address!=end)
+  assert code[operand-1]['operation']==f'LD HL,#{initial:04X}'
+  resets=[row for row in rows if row['address']!=operand-1 and row['operation']==f'LD HL,#{start:04X}']
+  assert len(resets)==1
+  writers=[row for row in modified if row.get('target_region')=='Map'
+      and row['target']<operand+2 and row['target']+row['size']>operand]
+  assert len(writers)==1 and writers[0]['target']==operand and writers[0]['size']==2
+  writer=writers[0]['writer']
+  assert code[writer]['operation']==f'LD (#{operand:04X}),HL'
+  assert code[writer-3]['operation']==f'CALL #{xor_entry:04X}'
+  # Расчёт следующего сохранённого курсора по договору XorVariantPhase, недостигнутая обёртка сохраняет прежний.
+  successors={address:(start+2 if address==end else address+2) for address in values}
+  assert set(successors.values())<=values
+  for address in values:reads.update((address,address+1))
+  domains.append(dict(variant=index,path_start=start,path_end=end,cursor_operand=operand,
+      initial_cursor=initial,cursor_values=len(values),registered_writer=writer,
+      reset_instruction=resets[0]['address'],read_interval=[start,end+1]))
+ assert sum(row['cursor_values'] for row in domains)==354
+ assert reads==set(range(0xCA45,0xCD04))
+ from MarkerSpriteTables import RESOURCES
+ assert tuple(base for _,base in RESOURCES)==(0xCDC3,0xCE43,0xCEC3,0xCF43,0xCFC3,0xD043)
+ tails={base+16*phase+offset for _,base in RESOURCES for phase in range(8) for offset in (14,15)}
+ assert not reads.intersection(tails)
+ return dict(method='conditional_inductive_cursor_domains_from_original_wrapper_and_child_contracts',
+     original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
+     modified_code_sha256=sha256(modified_bytes).hexdigest(),original_instructions_checked=len(checked),
+     domains=domains,cursor_values=354,coordinate_read_cells=len(reads),coordinate_read_interval=[0xCA45,0xCD03],
+     marker_tail_overlaps=[],End_and_next_physical_byte_included=True,
+     assumptions=['original cursor initializers and only the six registered wrapper writers',
+         'original path bytes and End tests',
+         'XorVariantPhase returns HL advanced by two on both draw and skip paths',
+         'ordinary stacks and raster writes do not overlap paths cursor operands or code',
+         'no IRQ NMI or external writes during the relevant calls'],
+     arbitrary_direct_HL_or_corrupted_cursors_excluded=False,global_marker_tail_unused_proved=False)
 
 
 def main():
@@ -80,7 +157,9 @@ def main():
     pointer_xy=(((ty<<8)|tx)+0x2623)&65535
     check(count,0,pointer_xy,points,actual=True)
  assert physical_cases==13376 and marker_reads>0 and marker_winners>0
+ domains=inspect_original_cursor_domains(source)
  report=dict(passed=True,cases=cases,tied_candidate_comparisons=ties,all_count_bytes=True,all_origin_words=True,
+  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),original_cursor_domains=domains,
   method='original_C5E8_C653_SumSquares8_exact_minimum_variant_registers_flags_and_source_points',
   count_zero_or_above_six_processes_six=True,word_carries_in_target_preserved=True,first_equal_candidate_kept=True,
   synthetic_input_cases=98304,physical_cursor_cases=physical_cases,physical_cursor_profiles=len(profiles),

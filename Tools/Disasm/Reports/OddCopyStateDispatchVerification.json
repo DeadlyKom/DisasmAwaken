@@ -1,7 +1,7 @@
 {
   "passed": true,
   "disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "script_sha256": "35b427cdfd4d2f8f9c9ca56391f4da148538819f1e2dabd8e91fca3e0fdbdf04",
+  "script_sha256": "4c3bb3b29b977593942c386b607df08ed4d712e6004bf56eb7fe462ee8b27ef8",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
   "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
   "forced_copy_L": 143,
@@ -41,6 +41,34 @@
     63416,
     63417
   ],
+  "copied_WideTargetIndex_writes": [
+    {
+      "pc": 43790,
+      "address": 41254,
+      "record_index": 0,
+      "value": 91,
+      "source_address": 26329,
+      "page": 20
+    },
+    {
+      "pc": 43790,
+      "address": 41318,
+      "record_index": 1,
+      "value": 1,
+      "source_address": 26393,
+      "page": 20
+    },
+    {
+      "pc": 43790,
+      "address": 41382,
+      "record_index": 2,
+      "value": 34,
+      "source_address": 26457,
+      "page": 20
+    }
+  ],
+  "WideTargetIndex_values_not_replaced": true,
+  "WideTargetIndex_consumers_not_executed": true,
   "threshold": 22,
   "threshold_initialization_writes": [
     {

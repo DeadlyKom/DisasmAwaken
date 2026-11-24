@@ -2,7 +2,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source": "Source/Text/Data/MarketScript.asm",
   "source_sha256": "7ea9bb07cbdfcbf84d99bf13b5acfc64feb8e9a859b765acdd4332d448c7001d",
-  "inspection_script_sha256": "7f4009ec528fa633f91b5f4d6d4f0d371c7e7be5dbab64a8299795d2cd2bb625",
+  "inspection_script_sha256": "22685abe2961ede6ca83267e5dfef1ba18e967a75165820a60c981591f078697",
   "slot": 5,
   "origin": 51855,
   "length": 1161,
@@ -12,7 +12,7 @@
   "first_NUL_offset": 1160,
   "registered_writer_inspection": {
     "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
     "original_instructions_checked": 50957,
     "absolute_LD_stores_checked": 2514,
     "numeric_address_overlaps_in_other_regions": [
@@ -1056,6 +1056,3144 @@
     "indirect_indexed_stack_and_block_writes_exhausted": false,
     "runtime_script_immutability_proved": false
   },
+  "assignment_final_field_store_domains": {
+    "method": "literal_field_token_superset_and_original_index_address_formulas",
+    "functions_registry_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "candidates": [
+      {
+        "offset": 44,
+        "symbol": "Q",
+        "digits": "",
+        "next_byte": 110
+      },
+      {
+        "offset": 85,
+        "symbol": "g",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 90,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 97,
+        "symbol": "G",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 136,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 147,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 154,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 162,
+        "symbol": "g",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 186,
+        "symbol": "g",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 191,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 198,
+        "symbol": "G",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 251,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 262,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 269,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 277,
+        "symbol": "g",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 303,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 314,
+        "symbol": "G",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 319,
+        "symbol": "g",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 360,
+        "symbol": "y",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 418,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 428,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 435,
+        "symbol": "J",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 481,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 492,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 499,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 528,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 538,
+        "symbol": "J",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 590,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 654,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 694,
+        "symbol": "y",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 804,
+        "symbol": "o",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 809,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 857,
+        "symbol": "n",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 881,
+        "symbol": "o",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 886,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 43
+      },
+      {
+        "offset": 945,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 58
+      },
+      {
+        "offset": 967,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 1074,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 1084,
+        "symbol": "c",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 1092,
+        "symbol": "u",
+        "digits": "",
+        "next_byte": 45
+      },
+      {
+        "offset": 1098,
+        "symbol": "o",
+        "digits": "6",
+        "next_byte": 58
+      },
+      {
+        "offset": 1104,
+        "symbol": "o",
+        "digits": "7",
+        "next_byte": 58
+      },
+      {
+        "offset": 1110,
+        "symbol": "o",
+        "digits": "8",
+        "next_byte": 58
+      },
+      {
+        "offset": 1116,
+        "symbol": "o",
+        "digits": "9",
+        "next_byte": 58
+      },
+      {
+        "offset": 1122,
+        "symbol": "o",
+        "digits": "10",
+        "next_byte": 58
+      },
+      {
+        "offset": 1129,
+        "symbol": "o",
+        "digits": "3",
+        "next_byte": 58
+      },
+      {
+        "offset": 1135,
+        "symbol": "o",
+        "digits": "4",
+        "next_byte": 58
+      },
+      {
+        "offset": 1141,
+        "symbol": "o",
+        "digits": "32",
+        "next_byte": 58
+      }
+    ],
+    "possible_writer_symbols": [
+      "G",
+      "J",
+      "c",
+      "g",
+      "o",
+      "u"
+    ],
+    "nonwriter_candidate_symbols": [
+      "Q",
+      "n",
+      "y"
+    ],
+    "final_field_store_domains": [
+      {
+        "symbol": "G",
+        "first": 38229,
+        "last": 38739,
+        "target_count": 256,
+        "target_stride": 2,
+        "store_width": 1,
+        "writer_binding": {
+          "address": 51782,
+          "handler": 50870,
+          "source": "Source/Text/PushMarket7BitWriter.asm"
+        }
+      },
+      {
+        "symbol": "J",
+        "first": 38993,
+        "last": 38993,
+        "target_count": 1,
+        "target_stride": 1,
+        "store_width": 1,
+        "writer_binding": {
+          "address": 51791,
+          "handler": 50798,
+          "source": "Source/Text/PushByteJWriter.asm"
+        }
+      },
+      {
+        "symbol": "c",
+        "first": 38990,
+        "last": 38991,
+        "target_count": 1,
+        "target_stride": 1,
+        "store_width": 2,
+        "writer_binding": {
+          "address": 51773,
+          "handler": 50754,
+          "source": "Source/Text/PushWordFieldWriter.asm"
+        }
+      },
+      {
+        "symbol": "g",
+        "first": 38994,
+        "last": 39504,
+        "target_count": 256,
+        "target_stride": 2,
+        "store_width": 1,
+        "writer_binding": {
+          "address": 51779,
+          "handler": 50821,
+          "source": "Source/Text/PushCargo7BitWriter.asm"
+        }
+      },
+      {
+        "symbol": "o",
+        "first": 39054,
+        "last": 39309,
+        "target_count": 256,
+        "target_stride": 1,
+        "store_width": 1,
+        "writer_binding": {
+          "address": 51785,
+          "handler": 50876,
+          "source": "Source/Text/PushEquipmentQuantityWriter.asm"
+        }
+      },
+      {
+        "symbol": "u",
+        "first": 38987,
+        "last": 38987,
+        "target_count": 1,
+        "target_stride": 1,
+        "store_width": 1,
+        "writer_binding": {
+          "address": 51776,
+          "handler": 50775,
+          "source": "Source/Text/PushByteUWriter.asm"
+        }
+      }
+    ],
+    "verified_functions": {
+      "DispatchWriteField": {
+        "source": "Source/Text/DispatchWriteField.asm",
+        "instructions": 5,
+        "source_sha256": "ee9e027f297c733d3a41b9511e5c96305c7f581f8518c2c6e0b7d960b78661c2"
+      },
+      "GetCargoIndex": {
+        "source": "Source/Text/GetCargoIndex.asm",
+        "instructions": 7,
+        "source_sha256": "8e73600e598e2770eafe6d998d6823cd030d895760336ab8b9763fb0b3ea08ff"
+      },
+      "GetEquipIndex": {
+        "source": "Source/Text/GetEquipIndex.asm",
+        "instructions": 7,
+        "source_sha256": "d4ffacc1397b1dd398c04c4e1934346115372970867d771e4bb87d18b90c87fc"
+      },
+      "ParseFieldSuffix": {
+        "source": "Source/Text/ParseFieldSuffix.asm",
+        "instructions": 30,
+        "source_sha256": "b8a55104dd0bd9ee2d102102f4875be12d7caec7841547aa07e4e24e63b0c359"
+      },
+      "ReadDecimal5": {
+        "source": "Source/Text/ReadDecimal5.asm",
+        "instructions": 124,
+        "source_sha256": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a"
+      },
+      "ReadCargoField": {
+        "source": "Source/Text/ReadCargoField.asm",
+        "instructions": 13,
+        "source_sha256": "9f9b8371fcc63eadbcda03cdbe892722b7a02441fb7049084505037c14756751"
+      },
+      "ReadMarketField": {
+        "source": "Source/Text/ReadMarketField.asm",
+        "instructions": 15,
+        "source_sha256": "7b94eadad53c297c89c985392e3fa9c46384787f184d0d2ab61db8310ea824ad"
+      },
+      "ReadEquipmentQuantity": {
+        "source": "Source/Text/ReadEquipmentQuantity.asm",
+        "instructions": 16,
+        "source_sha256": "6044e032c6c78640dc62523fa3d3a17ba8f71b3318aa750a9147d759107de451"
+      },
+      "PushWordFieldWriter": {
+        "source": "Source/Text/PushWordFieldWriter.asm",
+        "instructions": 10,
+        "source_sha256": "2528ab8092620f99c5faa73aee8766e72b35319ef6bd7f7822bcc0103f3f8e6e"
+      },
+      "PushByteUWriter": {
+        "source": "Source/Text/PushByteUWriter.asm",
+        "instructions": 12,
+        "source_sha256": "d26714751838fb38e9036091fb5b4dfd99a754a1b71be09a19d0a3dda73059a3"
+      },
+      "PushByteJWriter": {
+        "source": "Source/Text/PushByteJWriter.asm",
+        "instructions": 12,
+        "source_sha256": "391686b9073807245fd1a8611f1850bdbc248050abdd95375d6bf26832c258a5"
+      },
+      "PushCargo7BitWriter": {
+        "source": "Source/Text/PushCargo7BitWriter.asm",
+        "instructions": 29,
+        "source_sha256": "65b5053fe8593833036c4401fbb4fe5c41f76094b075eec203672802489f7fea"
+      },
+      "PushMarket7BitWriter": {
+        "source": "Source/Text/PushMarket7BitWriter.asm",
+        "instructions": 2,
+        "source_sha256": "506a90f094deb8157ad1f55c6eafb37f5c287680385c77d3f69da939efe86cd8"
+      },
+      "PushEquipmentQuantityWriter": {
+        "source": "Source/Text/PushEquipmentQuantityWriter.asm",
+        "instructions": 22,
+        "source_sha256": "47da023f964278410bc297ecabbceb5f46f48350b89bb9cf8981ded86db227a9"
+      }
+    },
+    "original_expression_storage_bound": {
+      "method": "original_literal_parentheses_and_three_to_one_stack_reduction",
+      "parentheses": [
+        {
+          "address": 52161,
+          "kind": "open",
+          "depth": 1
+        },
+        {
+          "address": 52167,
+          "kind": "close",
+          "depth": 1
+        },
+        {
+          "address": 52825,
+          "kind": "open",
+          "depth": 1
+        },
+        {
+          "address": 52831,
+          "kind": "close",
+          "depth": 1
+        }
+      ],
+      "maximum_literal_parenthesis_depth": 1,
+      "word_bound_formula": "3 + 2 * maximum_parenthesis_depth",
+      "root_bounds": [
+        {
+          "root": "TestExpression",
+          "base": 51815,
+          "words_upper_bound": 5,
+          "last_written_upper_bound": 51824
+        },
+        {
+          "root": "AssignValue",
+          "base": 51835,
+          "words_upper_bound": 5,
+          "last_written_upper_bound": 51844
+        }
+      ],
+      "original_command_and_parenthesis_entry_positions_required": true,
+      "original_dispatch_opcodes_and_valid_CPU_stack_required": true,
+      "unchanged_script_required": true,
+      "numbers_and_selected_field_values_unrestricted": true,
+      "expression_buffer_writes_cannot_reach_CA85_or_MarketScript_under_conditions": true,
+      "CPU_stack_or_external_stores_exhausted": false,
+      "whole_runtime_script_immutability_proved": false,
+      "verified_functions": {
+        "TestExpression": {
+          "source": "Source/Text/TestExpression.asm",
+          "instructions": 13,
+          "source_sha256": "25be6634d781cfa758dbd7533c766d0a30ae063e5a5e6762f9899bc8714dbddb"
+        },
+        "AssignValue": {
+          "source": "Source/Text/AssignValue.asm",
+          "instructions": 38,
+          "source_sha256": "2b8ff6143828bf57558fddff6494e674a494d0ed5a448bcd3484c2ccbc58848f"
+        },
+        "ReadFieldCode28": {
+          "source": "Source/Text/ReadFieldCode28.asm",
+          "instructions": 9,
+          "source_sha256": "4469e7ddb94001c6fc8535b9a65c44004686c123693869f8fbef4ec6fcfa5343"
+        },
+        "PushExpressionWord": {
+          "source": "Source/Text/PushExpressionWord.asm",
+          "instructions": 9,
+          "source_sha256": "408d08292a001420331273ab3f90b357f8e353816278ab02e3ed0593dbfa7d02"
+        },
+        "EmitOperator": {
+          "source": "Source/Text/EmitOperator.asm",
+          "instructions": 18,
+          "source_sha256": "a86d13ba775eeb4b00e1bfe0d8a61b1755e77dfe899cd8476fdb19007683f3c9"
+        },
+        "CallExpression": {
+          "source": "Source/Text/CallExpression.asm",
+          "instructions": 30,
+          "source_sha256": "1e5b5ae5428d9f885b77342339bd41397f69edd438808dab1ba7bea32ffb9252"
+        }
+      },
+      "original_binary_operator_proof": {
+        "method": "physical_operator_bindings_and_acyclic_register_only_CFG",
+        "handlers": [
+          {
+            "symbol": "=",
+            "binding_address": 51554,
+            "handler": 50133,
+            "source": "Source/Text/CompareEqual.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50140,
+              50142
+            ],
+            "source_sha256": "1487c28686392b96567a1bb7d6b036675058f29cca3c619e6848dc04724b4073"
+          },
+          {
+            "symbol": "*",
+            "binding_address": 51557,
+            "handler": 50143,
+            "source": "Source/Text/MultiplyWithChecks.asm",
+            "instructions": 99,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [
+              {
+                "PC": 50150,
+                "target": 50153
+              },
+              {
+                "PC": 50154,
+                "target": 50308
+              },
+              {
+                "PC": 50161,
+                "target": 50164
+              },
+              {
+                "PC": 50165,
+                "target": 50308
+              },
+              {
+                "PC": 50172,
+                "target": 50175
+              },
+              {
+                "PC": 50176,
+                "target": 50308
+              },
+              {
+                "PC": 50183,
+                "target": 50186
+              },
+              {
+                "PC": 50187,
+                "target": 50308
+              },
+              {
+                "PC": 50193,
+                "target": 50196
+              },
+              {
+                "PC": 50197,
+                "target": 50308
+              },
+              {
+                "PC": 50203,
+                "target": 50206
+              },
+              {
+                "PC": 50207,
+                "target": 50308
+              },
+              {
+                "PC": 50213,
+                "target": 50216
+              },
+              {
+                "PC": 50217,
+                "target": 50308
+              },
+              {
+                "PC": 50223,
+                "target": 50226
+              },
+              {
+                "PC": 50227,
+                "target": 50308
+              },
+              {
+                "PC": 50233,
+                "target": 50236
+              },
+              {
+                "PC": 50237,
+                "target": 50308
+              },
+              {
+                "PC": 50243,
+                "target": 50246
+              },
+              {
+                "PC": 50247,
+                "target": 50308
+              },
+              {
+                "PC": 50253,
+                "target": 50256
+              },
+              {
+                "PC": 50257,
+                "target": 50308
+              },
+              {
+                "PC": 50263,
+                "target": 50266
+              },
+              {
+                "PC": 50267,
+                "target": 50308
+              },
+              {
+                "PC": 50273,
+                "target": 50276
+              },
+              {
+                "PC": 50277,
+                "target": 50308
+              },
+              {
+                "PC": 50283,
+                "target": 50286
+              },
+              {
+                "PC": 50287,
+                "target": 50308
+              },
+              {
+                "PC": 50293,
+                "target": 50296
+              },
+              {
+                "PC": 50297,
+                "target": 50308
+              },
+              {
+                "PC": 50303,
+                "target": 50306
+              }
+            ],
+            "RET_positions": [
+              50307,
+              50311
+            ],
+            "source_sha256": "e586dc764847c0fae3b85d990a83a137b6816a0fab021a810316748838ebe76d"
+          },
+          {
+            "symbol": "+",
+            "binding_address": 51560,
+            "handler": 50312,
+            "source": "Source/Text/AddSaturated.asm",
+            "instructions": 6,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [
+              {
+                "PC": 50314,
+                "target": 50319
+              }
+            ],
+            "RET_positions": [
+              50320
+            ],
+            "source_sha256": "1a9cb1a22d49a7c8bface3715dbeaed73cb66e137c47e87d27a7eba721110c60"
+          },
+          {
+            "symbol": "-",
+            "binding_address": 51563,
+            "handler": 50321,
+            "source": "Source/Text/SubtractSaturated.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [
+              {
+                "PC": 50325,
+                "target": 50330
+              }
+            ],
+            "RET_positions": [
+              50331
+            ],
+            "source_sha256": "2aa0578beb98d048bf1fbd9a96526ba9c1f7bfef5916b1d696b0e0d734674730"
+          },
+          {
+            "symbol": "<",
+            "binding_address": 51566,
+            "handler": 50332,
+            "source": "Source/Text/CompareLess.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50339,
+              50341
+            ],
+            "source_sha256": "ca4e35ba1bd610eeb66f3595f70c813637bfcf0efb390442c3a723d4eb9c8a2c"
+          },
+          {
+            "symbol": ">",
+            "binding_address": 51569,
+            "handler": 50342,
+            "source": "Source/Text/CompareGreater.asm",
+            "instructions": 8,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50349,
+              50350,
+              50352
+            ],
+            "source_sha256": "227211c1838ac11bccca99c91b554608aa71fee7e14d11c59c3d2a93f781c662"
+          },
+          {
+            "symbol": "[",
+            "binding_address": 51572,
+            "handler": 50353,
+            "source": "Source/Text/CompareNotGreater.asm",
+            "instructions": 8,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50360,
+              50361,
+              50363
+            ],
+            "source_sha256": "0309e8353ff108d5d7e6b71b7ae6d74a780b6fc3cc0eedd069104ebc7d369eec"
+          },
+          {
+            "symbol": "]",
+            "binding_address": 51575,
+            "handler": 50364,
+            "source": "Source/Text/CompareNotLess.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50371,
+              50373
+            ],
+            "source_sha256": "79af9f10e3ca22f68a41da4e20fc848d3eb2e9c9c4d7f8ae0b27e09b851e27be"
+          },
+          {
+            "symbol": "&",
+            "binding_address": 51578,
+            "handler": 50374,
+            "source": "Source/Text/AndWords.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50380
+            ],
+            "source_sha256": "286def7c790f5008dabd464024a732bac2506510dcf43038fc791006cf38de99"
+          },
+          {
+            "symbol": "!",
+            "binding_address": 51581,
+            "handler": 50381,
+            "source": "Source/Text/OrWords.asm",
+            "instructions": 7,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50387
+            ],
+            "source_sha256": "c5fe97233623148db406edff79dd0933711ca315f06b62f9ad3b7c84b98432ef"
+          },
+          {
+            "symbol": ":",
+            "binding_address": 51584,
+            "handler": 50388,
+            "source": "Source/Text/CopyRightOperand.asm",
+            "instructions": 3,
+            "all_instruction_positions_reached": true,
+            "forward_branches": [],
+            "RET_positions": [
+              50390
+            ],
+            "source_sha256": "b3012192b6eb4015fbb04e237fda139f5db03c14eba237c0f2a79f93ccbf71cb"
+          }
+        ],
+        "all_conditional_edges_included": true,
+        "alternate_HL_preserved_for_all_operand_values": true,
+        "no_expression_buffer_or_other_data_writes": true,
+        "no_CPU_stack_writes": true,
+        "valid_external_RET_word_required": true,
+        "original_opcode_bytes_and_branch_targets_required": true,
+        "IRQ_NMI_and_reentrancy_excluded": true
+      },
+      "original_binary_operators_preserve_rewound_pointer_and_return_proved": true,
+      "simple_reader_proof": {
+        "method": "first_match_reader_bindings_and_exact_shared_append_sequences",
+        "certified_bindings": [
+          {
+            "symbol": "c",
+            "binding_address": 51587,
+            "handler": 49589,
+            "source": "Source/Text/ReadCredits.asm",
+            "name": "ReadCredits"
+          },
+          {
+            "symbol": "j",
+            "binding_address": 51602,
+            "handler": 49729,
+            "source": "Source/Text/PushUsedTonnage.asm",
+            "name": "PushUsedTonnage"
+          },
+          {
+            "symbol": "J",
+            "binding_address": 51605,
+            "handler": 49740,
+            "source": "Source/Text/PushTonnageCapacity.asm",
+            "name": "PushTonnageCapacity"
+          },
+          {
+            "symbol": "y",
+            "binding_address": 51608,
+            "handler": 49746,
+            "source": "Source/Text/PushTrue.asm",
+            "name": "PushTrue"
+          },
+          {
+            "symbol": "n",
+            "binding_address": 51611,
+            "handler": 49751,
+            "source": "Source/Text/PushFalse.asm",
+            "name": "PushFalse"
+          },
+          {
+            "symbol": "X",
+            "binding_address": 51614,
+            "handler": 49755,
+            "source": "Source/Text/ReadEventCode.asm",
+            "name": "ReadEventCode"
+          },
+          {
+            "symbol": "u",
+            "binding_address": 51617,
+            "handler": 49761,
+            "source": "Source/Text/ReadFieldLoweru.asm",
+            "name": "ReadFieldLoweru"
+          },
+          {
+            "symbol": "1",
+            "binding_address": 51653,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "2",
+            "binding_address": 51656,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "3",
+            "binding_address": 51659,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "4",
+            "binding_address": 51662,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "5",
+            "binding_address": 51665,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "6",
+            "binding_address": 51668,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "7",
+            "binding_address": 51671,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "8",
+            "binding_address": 51674,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "9",
+            "binding_address": 51677,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          },
+          {
+            "symbol": "0",
+            "binding_address": 51680,
+            "handler": 49955,
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "name": "ReadFieldCode1"
+          }
+        ],
+        "remaining_nonparenthesis_bindings": [
+          {
+            "symbol": "o",
+            "binding_address": 51590,
+            "handler": 49602,
+            "source": "Source/Text/ReadFieldLowero.asm",
+            "name": "ReadFieldLowero"
+          },
+          {
+            "symbol": "k",
+            "binding_address": 51596,
+            "handler": 49665,
+            "source": "Source/Text/ReadFieldLowerk.asm",
+            "name": "ReadFieldLowerk"
+          },
+          {
+            "symbol": "G",
+            "binding_address": 51620,
+            "handler": 49767,
+            "source": "Source/Text/ReadFieldUpperG.asm",
+            "name": "ReadFieldUpperG"
+          },
+          {
+            "symbol": "O",
+            "binding_address": 51623,
+            "handler": 49801,
+            "source": "Source/Text/ReadFieldUpperO.asm",
+            "name": "ReadFieldUpperO"
+          },
+          {
+            "symbol": "K",
+            "binding_address": 51629,
+            "handler": 49872,
+            "source": "Source/Text/ReadFieldUpperK.asm",
+            "name": "ReadFieldUpperK"
+          },
+          {
+            "symbol": "g",
+            "binding_address": 51635,
+            "handler": 49924,
+            "source": "Source/Text/ReadFieldLowerg.asm",
+            "name": "ReadFieldLowerg"
+          },
+          {
+            "symbol": "m",
+            "binding_address": 51641,
+            "handler": 49997,
+            "source": "Source/Text/ReadFieldLowerm.asm",
+            "name": "ReadFieldLowerm"
+          },
+          {
+            "symbol": "t",
+            "binding_address": 51647,
+            "handler": 50005,
+            "source": "Source/Text/ReadFieldLowert.asm",
+            "name": "ReadFieldLowert"
+          },
+          {
+            "symbol": "L",
+            "binding_address": 51683,
+            "handler": 50045,
+            "source": "Source/Text/ReadFieldUpperL.asm",
+            "name": "ReadFieldUpperL"
+          }
+        ],
+        "shadowed_bindings": [
+          {
+            "first": {
+              "symbol": "y",
+              "binding_address": 51608,
+              "handler": 49746,
+              "source": "Source/Text/PushTrue.asm",
+              "name": "PushTrue"
+            },
+            "later": {
+              "symbol": "y",
+              "binding_address": 51692,
+              "handler": 50111,
+              "source": "Source/Text/ReadFieldLowery.asm",
+              "name": "ReadFieldLowery"
+            }
+          }
+        ],
+        "expression_pointer_delta_bytes_modulo_65536": 2,
+        "expression_buffer_byte_writes_per_normal_return": 2,
+        "numeric_helper_preserves_alternate_HL": true,
+        "numeric_helper_return_contract_required": true,
+        "CPU_stack_disjoint_from_expression_buffer_required": true,
+        "expression_buffer_disjoint_from_executing_code_required": true,
+        "original_tables_opcodes_and_shared_fallthrough_required": true,
+        "all_readers_proved": false,
+        "verified_functions": {
+          "ReadCredits": {
+            "source": "Source/Text/ReadCredits.asm",
+            "instructions": 1,
+            "source_sha256": "50ffe61877547014fa6e297c44493ba66ac700d5808a1b1d5188e812236de2db"
+          },
+          "PushUsedTonnage": {
+            "source": "Source/Text/PushUsedTonnage.asm",
+            "instructions": 8,
+            "source_sha256": "2285da003f2810a135dbaad2fefb5bbe3f0abae292982676b1a3b0026e5d9201"
+          },
+          "PushTonnageCapacity": {
+            "source": "Source/Text/PushTonnageCapacity.asm",
+            "instructions": 2,
+            "source_sha256": "61c8dbdf3fc490f13c5ad241014bb254ccbd110230803588d4bdada6c8da679b"
+          },
+          "PushTrue": {
+            "source": "Source/Text/PushTrue.asm",
+            "instructions": 2,
+            "source_sha256": "3931184cb584ea945408d144a22b8c651cd66797add87ac9f55fb3ccdc4038eb"
+          },
+          "PushFalse": {
+            "source": "Source/Text/PushFalse.asm",
+            "instructions": 2,
+            "source_sha256": "1fcb94f0f2e57f7b5abb042c121aad811d7eec5a8506cb62585e01461bbf3fa0"
+          },
+          "ReadEventCode": {
+            "source": "Source/Text/ReadEventCode.asm",
+            "instructions": 2,
+            "source_sha256": "a9491377b409c3ec86c11f09982bb9ef1634dbcbc6f048336043ec8538e04e32"
+          },
+          "ReadFieldLoweru": {
+            "source": "Source/Text/ReadFieldLoweru.asm",
+            "instructions": 2,
+            "source_sha256": "0958df68eb50a7ef3a6867cd34010aed457cf61eb76c32e7e5d0cdc21d8cfe5b"
+          },
+          "ReadFieldCode1": {
+            "source": "Source/Text/ReadFieldCode1.asm",
+            "instructions": 4,
+            "source_sha256": "85186e0d7ea75213a74c46ca2520fda2bd180f49ac4ea42b16c73beca33425a7"
+          },
+          "ReadDecimal5": {
+            "source": "Source/Text/ReadDecimal5.asm",
+            "instructions": 124,
+            "source_sha256": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a"
+          },
+          "PushExpressionWord": {
+            "source": "Source/Text/PushExpressionWord.asm",
+            "instructions": 9,
+            "source_sha256": "408d08292a001420331273ab3f90b357f8e353816278ab02e3ed0593dbfa7d02"
+          },
+          "DispatchReadField": {
+            "source": "Source/Text/DispatchReadField.asm",
+            "instructions": 4,
+            "source_sha256": "bf04424f983d929147b76656ce7b621528d86aee05af8c2f19dc27a9f96a24d8"
+          },
+          "DispatchToken": {
+            "source": "Source/Text/DispatchToken.asm",
+            "instructions": 7,
+            "source_sha256": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7"
+          },
+          "FindToken": {
+            "source": "Source/Text/FindToken.asm",
+            "instructions": 6,
+            "source_sha256": "5be98d7c62c894c464d5aafc03a13bd445bbe018b4e10984d83095e1edbe98a7"
+          }
+        }
+      },
+      "remaining_reader_proof": {
+        "method": "per_call_unit_EXX_parity_and_closed_helper_graph",
+        "reader_roots": [
+          {
+            "region": "Text",
+            "PC": 49602
+          },
+          {
+            "region": "Text",
+            "PC": 49665
+          },
+          {
+            "region": "Text",
+            "PC": 49767
+          },
+          {
+            "region": "Text",
+            "PC": 49801
+          },
+          {
+            "region": "Text",
+            "PC": 49872
+          },
+          {
+            "region": "Text",
+            "PC": 49924
+          },
+          {
+            "region": "Text",
+            "PC": 49997
+          },
+          {
+            "region": "Text",
+            "PC": 50005
+          },
+          {
+            "region": "Text",
+            "PC": 50045
+          }
+        ],
+        "literal_writer_creators": [
+          {
+            "symbol": "c",
+            "binding_address": 51773,
+            "entry_PC": 50754,
+            "source": "Source/Text/PushWordFieldWriter.asm",
+            "Invoke": 50760,
+            "Invoke_source": "PushWordFieldWriter"
+          },
+          {
+            "symbol": "u",
+            "binding_address": 51776,
+            "entry_PC": 50775,
+            "source": "Source/Text/PushByteUWriter.asm",
+            "Invoke": 50781,
+            "Invoke_source": "PushByteUWriter"
+          },
+          {
+            "symbol": "g",
+            "binding_address": 51779,
+            "entry_PC": 50821,
+            "source": "Source/Text/PushCargo7BitWriter.asm",
+            "Invoke": 50837,
+            "Invoke_source": "PushCargo7BitWriter"
+          },
+          {
+            "symbol": "G",
+            "binding_address": 51782,
+            "entry_PC": 50870,
+            "source": "Source/Text/PushMarket7BitWriter.asm",
+            "Invoke": 50837,
+            "Invoke_source": "PushCargo7BitWriter"
+          },
+          {
+            "symbol": "o",
+            "binding_address": 51785,
+            "entry_PC": 50876,
+            "source": "Source/Text/PushEquipmentQuantityWriter.asm",
+            "Invoke": 50891,
+            "Invoke_source": "PushEquipmentQuantityWriter"
+          },
+          {
+            "symbol": "J",
+            "binding_address": 51791,
+            "entry_PC": 50798,
+            "source": "Source/Text/PushByteJWriter.asm",
+            "Invoke": 50804,
+            "Invoke_source": "PushByteJWriter"
+          }
+        ],
+        "symbols_registry_sha256": "9841a2f1152832b93ed289f00d08ea911d695d64191ff510610dbdd9946f59e5",
+        "abstract_states": 2401,
+        "call_units": 37,
+        "call_unit_summaries": [
+          {
+            "region": "Map",
+            "entry_PC": 51641,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 45,
+            "normal_RET_positions": [
+              {
+                "region": "Map",
+                "PC": 51706
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Map",
+            "entry_PC": 59257,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 40,
+            "normal_RET_positions": [
+              {
+                "region": "Map",
+                "PC": 59275
+              },
+              {
+                "region": "Map",
+                "PC": 59294
+              },
+              {
+                "region": "Map",
+                "PC": 59300
+              },
+              {
+                "region": "Map",
+                "PC": 59306
+              },
+              {
+                "region": "Map",
+                "PC": 59312
+              },
+              {
+                "region": "Map",
+                "PC": 59318
+              },
+              {
+                "region": "Map",
+                "PC": 59321
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 25494,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 12,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 25513
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 42084,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 13,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 42111
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 42094,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 10,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 42111
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 42112,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 6,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 42122
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 43507,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 30,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 43548
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Station",
+            "entry_PC": 43549,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 10,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 43570
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49602,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49608,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49665,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49671,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 271,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49767,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49773,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49801,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49807,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49872,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49878,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49924,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49930,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 49997,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 7,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49732
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50005,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 9,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49732
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50045,
+            "reader_root": true,
+            "writer_creator_root": false,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50051,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 270,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 49637
+              },
+              {
+                "region": "Text",
+                "PC": 49696
+              },
+              {
+                "region": "Text",
+                "PC": 49800
+              },
+              {
+                "region": "Text",
+                "PC": 49844
+              },
+              {
+                "region": "Text",
+                "PC": 49897
+              },
+              {
+                "region": "Text",
+                "PC": 49954
+              },
+              {
+                "region": "Text",
+                "PC": 50066
+              },
+              {
+                "region": "Text",
+                "PC": 50402
+              },
+              {
+                "region": "Text",
+                "PC": 50414
+              },
+              {
+                "region": "Text",
+                "PC": 50457
+              },
+              {
+                "region": "Text",
+                "PC": 50517
+              },
+              {
+                "region": "Text",
+                "PC": 50519
+              },
+              {
+                "region": "Text",
+                "PC": 50548
+              },
+              {
+                "region": "Text",
+                "PC": 50550
+              },
+              {
+                "region": "Text",
+                "PC": 50569
+              },
+              {
+                "region": "Text",
+                "PC": 50654
+              },
+              {
+                "region": "Text",
+                "PC": 50664
+              },
+              {
+                "region": "Text",
+                "PC": 50680
+              },
+              {
+                "region": "Text",
+                "PC": 50696
+              },
+              {
+                "region": "Text",
+                "PC": 50722
+              },
+              {
+                "region": "Text",
+                "PC": 50729
+              },
+              {
+                "region": "Text",
+                "PC": 50737
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50754,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50775,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50798,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 3,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50821,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 7,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50870,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 8,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50876,
+            "reader_root": false,
+            "writer_creator_root": true,
+            "reached_positions": 6,
+            "normal_RET_positions": [],
+            "expression_emitters": [
+              49593
+            ],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 50922,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 124,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 50992
+              },
+              {
+                "region": "Text",
+                "PC": 51013
+              },
+              {
+                "region": "Text",
+                "PC": 51038
+              },
+              {
+                "region": "Text",
+                "PC": 51069
+              },
+              {
+                "region": "Text",
+                "PC": 51099
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51171,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 7,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 51176
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": true
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51273,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 21,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 51310
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51311,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 93,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 51455
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51456,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 7,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 51467
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51480,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 7,
+            "normal_RET_positions": [
+              {
+                "region": "Text",
+                "PC": 51491
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          },
+          {
+            "region": "Text",
+            "entry_PC": 51492,
+            "reader_root": false,
+            "writer_creator_root": false,
+            "reached_positions": 18,
+            "normal_RET_positions": [
+              {
+                "region": "Station",
+                "PC": 42122
+              },
+              {
+                "region": "Station",
+                "PC": 42133
+              }
+            ],
+            "expression_emitters": [],
+            "SkipLine_reachable": false
+          }
+        ],
+        "decoded_physical_instruction_positions": 786,
+        "calls": 90,
+        "normal_RET_states": 180,
+        "port_output_sites": [
+          {
+            "region": "Station",
+            "PC": 25510,
+            "operation": "OUT (C),A"
+          }
+        ],
+        "constant_paging_call_sites": [
+          {
+            "region": "Station",
+            "PC": 42097,
+            "target": 25494,
+            "literal_A": 17
+          },
+          {
+            "region": "Station",
+            "PC": 42107,
+            "target": 25494,
+            "literal_A": 16
+          },
+          {
+            "region": "Station",
+            "PC": 42118,
+            "target": 25494,
+            "literal_A": 22
+          },
+          {
+            "region": "Station",
+            "PC": 42129,
+            "target": 25494,
+            "literal_A": 22
+          },
+          {
+            "region": "Station",
+            "PC": 43551,
+            "target": 25494,
+            "literal_A": 20
+          },
+          {
+            "region": "Station",
+            "PC": 43567,
+            "target": 25494,
+            "literal_A": 22
+          }
+        ],
+        "helper_paging_only_through_standard_driver": true,
+        "normal_reader_emitters": 9,
+        "normal_writer_creator_emitters": 6,
+        "suffix_bindings": [
+          {
+            "reader": "ReadEquipmentQuantity",
+            "address": 51695,
+            "symbol": "s",
+            "target": 50415
+          },
+          {
+            "reader": "ReadEquipmentQuantity",
+            "address": 51698,
+            "symbol": "n",
+            "target": 50458
+          },
+          {
+            "reader": "ReadSelectedPrimaryFields",
+            "address": 51743,
+            "symbol": "c",
+            "target": 50665
+          },
+          {
+            "reader": "ReadSelectedPrimaryFields",
+            "address": 51746,
+            "symbol": "t",
+            "target": 50681
+          },
+          {
+            "reader": "ReadSelectedPrimaryFields",
+            "address": 51749,
+            "symbol": "s",
+            "target": 50697
+          },
+          {
+            "reader": "ReadMarketField",
+            "address": 51734,
+            "symbol": "c",
+            "target": 50631
+          },
+          {
+            "reader": "ReadMarketField",
+            "address": 51737,
+            "symbol": "s",
+            "target": 50637
+          },
+          {
+            "reader": "ReadMarketField",
+            "address": 51740,
+            "symbol": "m",
+            "target": 50655
+          },
+          {
+            "reader": "CheckEquipmentThreshold",
+            "address": 51707,
+            "symbol": "c",
+            "target": 50391
+          },
+          {
+            "reader": "CheckEquipmentThreshold",
+            "address": 51710,
+            "symbol": "v",
+            "target": 50403
+          },
+          {
+            "reader": "CheckEquipmentThreshold",
+            "address": 51713,
+            "symbol": "s",
+            "target": 50520
+          },
+          {
+            "reader": "CheckEquipmentThreshold",
+            "address": 51716,
+            "symbol": "k",
+            "target": 50551
+          },
+          {
+            "reader": "ReadBank4PrimaryFields",
+            "address": 51743,
+            "symbol": "c",
+            "target": 50665
+          },
+          {
+            "reader": "ReadBank4PrimaryFields",
+            "address": 51746,
+            "symbol": "t",
+            "target": 50681
+          },
+          {
+            "reader": "ReadBank4PrimaryFields",
+            "address": 51749,
+            "symbol": "s",
+            "target": 50697
+          },
+          {
+            "reader": "ReadCargoField",
+            "address": 51731,
+            "symbol": "c",
+            "target": 50625
+          },
+          {
+            "reader": "ReadCurrentKeyParams",
+            "address": 51752,
+            "symbol": "s",
+            "target": 50715
+          },
+          {
+            "reader": "ReadCurrentKeyParams",
+            "address": 51755,
+            "symbol": "c",
+            "target": 50723
+          },
+          {
+            "reader": "ReadCurrentKeyParams",
+            "address": 51758,
+            "symbol": "u",
+            "target": 50730
+          }
+        ],
+        "allowed_suffix_targets": [
+          50391,
+          50403,
+          50415,
+          50458,
+          50520,
+          50551,
+          50625,
+          50631,
+          50637,
+          50655,
+          50665,
+          50681,
+          50697,
+          50715,
+          50723,
+          50730
+        ],
+        "allowed_default_targets": [
+          49624,
+          49690,
+          49789,
+          49823,
+          49894,
+          49946,
+          50066
+        ],
+        "banked_Map_call": {
+          "caller": 42101,
+          "target": 51641,
+          "selected_page": 17
+        },
+        "source_sha256": {
+          "Source/Map/ClassifyKeyRegion.asm": "3e618fed9bc7989cc21e7cc195f2a204cff979371f85cb1dbb14ad88a554212b",
+          "Source/Map/DescribeKey.asm": "d8bdba3418050a247950d074671e250a2a95e364a63c0bdb7b2d3b0539352f7d",
+          "Source/Station/DescribeCurrentKey.asm": "519f61a7f7d1b50281e619a809b6c90d53b4ba4c5419b2be6083d26859cf1c77",
+          "Source/Station/DescribeCurrentKeyForLang.asm": "ead77e1e5482f6c19ace02e8739fd257fbfb4190fa14af3b8451b8afadaccee6",
+          "Source/Station/DescribeKeyBanked.asm": "92968b806b9ab1e0848de51ecbe0788965751eaef1b9ae03f5d5122027941f6a",
+          "Source/Station/DescribeKeyForLang.asm": "7c17ce8b7615bb5f91629821108b7e8e8392a50e24250dcaa9b63c8d586931a6",
+          "Source/Station/SelectMemoryPage.asm": "2a5c3166b52b8ac1a14f7c8cdeadf8d12d4124c15e026c0f1e57047491fcfd00",
+          "Source/Station/SelectRamBank.asm": "47cbb79f89ace55b8f486f86696a099c70610494f87c56e6466ada613f5d754b",
+          "Source/Station/StepSignatureKey.asm": "f84a290234fc5777ecda967176cb16c91456839bdc34fc4eab26ed21dca49dce",
+          "Source/Station/SumBank4Index.asm": "d4c96891336c46866ea96dffb166ce996290e7335d9b7f49d7f40b31ebc1a44f",
+          "Source/Text/CheckEquipmentThreshold.asm": "e5f7934e1515f6f886c5452aa7a71adfdca5f7446104d296880bd5f0d28fc7a2",
+          "Source/Text/CheckThresholdSet30.asm": "ff56dc447de38ca1aae8a1960f3831dbc70010384d90e5e04ea5de37c145a347",
+          "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+          "Source/Text/DescribeKeyChoice.asm": "65c2bedff9f0f133668190b0a5cfd801c0d939a6af6422903d5b2ff78c1892d5",
+          "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
+          "Source/Text/FindDelimitedRecord.asm": "809ccac99ef7916e4c4600d8c51bbfb6d6bf5b72826ce934226bbe1f7a018e51",
+          "Source/Text/FindToken.asm": "5be98d7c62c894c464d5aafc03a13bd445bbe018b4e10984d83095e1edbe98a7",
+          "Source/Text/GetCargoIndex.asm": "8e73600e598e2770eafe6d998d6823cd030d895760336ab8b9763fb0b3ea08ff",
+          "Source/Text/GetCargoSecondByte.asm": "2ef20bbfca6c4018abc049b00ac767b2f5bc4d6b3ea97832ff375067478780f4",
+          "Source/Text/GetEquipIndex.asm": "d4ffacc1397b1dd398c04c4e1934346115372970867d771e4bb87d18b90c87fc",
+          "Source/Text/GetIndexedLoad.asm": "e8da2f7e92c2bcb931c488fb3fd77ba30984b0c1370ad85a628f0ed794ccdb56",
+          "Source/Text/GetKeyMajor.asm": "ca25b27fae2bf742b14f2090a1a84cf76130bd0d9199baf6c5196c62191e46cf",
+          "Source/Text/GetKeyMinor.asm": "45b579e1df94366f7153c48044e74f5a3b5b2fb61ecb1d028769011b46dbb0ee",
+          "Source/Text/GetKeySize.asm": "bcc64ed8fa3493abc6e5291bf262dadb8429362e9e3ccfd1943a5dae9ed61aba",
+          "Source/Text/GetMarketPrice.asm": "5181606e6236e1b3b5a99a85240c9b1559f82b6204d58c8faf82e3d6e885753b",
+          "Source/Text/HasActiveNeighbor.asm": "6eb52d54fb0cb627c34cbf5fd9a3515176b4697202a6289f3f29d6eb266a4236",
+          "Source/Text/IsMarketSaleLegal.asm": "fa5505a9918ad321d2587a83ba5d9ef48a7d86248e4e4972db6821f4f5b8254e",
+          "Source/Text/IsShipTypeMissingFromRow.asm": "5a576a39364c71785c5dd92271bd63bc9f3ee48e89569349874dc1e1e383be9d",
+          "Source/Text/ParseFieldSuffix.asm": "b8a55104dd0bd9ee2d102102f4875be12d7caec7841547aa07e4e24e63b0c359",
+          "Source/Text/PushByteJWriter.asm": "391686b9073807245fd1a8611f1850bdbc248050abdd95375d6bf26832c258a5",
+          "Source/Text/PushByteUWriter.asm": "d26714751838fb38e9036091fb5b4dfd99a754a1b71be09a19d0a3dda73059a3",
+          "Source/Text/PushCargo7BitWriter.asm": "65b5053fe8593833036c4401fbb4fe5c41f76094b075eec203672802489f7fea",
+          "Source/Text/PushEquipmentQuantityWriter.asm": "47da023f964278410bc297ecabbceb5f46f48350b89bb9cf8981ded86db227a9",
+          "Source/Text/PushMarket7BitWriter.asm": "506a90f094deb8157ad1f55c6eafb37f5c287680385c77d3f69da939efe86cd8",
+          "Source/Text/PushWordFieldWriter.asm": "2528ab8092620f99c5faa73aee8766e72b35319ef6bd7f7822bcc0103f3f8e6e",
+          "Source/Text/ReadBank4PrimaryFields.asm": "b68b2c52fb737a6654a09bc5328df5a9beea1d6be3207b3049d40959ee13e29b",
+          "Source/Text/ReadCargoField.asm": "9f9b8371fcc63eadbcda03cdbe892722b7a02441fb7049084505037c14756751",
+          "Source/Text/ReadCurrentKeyParams.asm": "3982c747876b09831a623d8df7b9008f7a52f60bd1d3a01a7ce1bc29f31d8adb",
+          "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
+          "Source/Text/ReadEquipmentQuantity.asm": "6044e032c6c78640dc62523fa3d3a17ba8f71b3318aa750a9147d759107de451",
+          "Source/Text/ReadFieldLowere.asm": "703fa1ca8971785f94599560bf48af8f135ad734ff4ec742a6633adf05c1aaf3",
+          "Source/Text/ReadFieldLowerg.asm": "12bcb7781ef4b8a943bf275561aca7bc90c12b937b35789577603ef28e1c2213",
+          "Source/Text/ReadFieldLowerk.asm": "a6deda4a7a817a80b67a591875c5dc064a3217d2aba1647d9b9fee862d1b1f29",
+          "Source/Text/ReadFieldLowerm.asm": "6ab2cb3107b7b7d115fef429579b6e7c40af06f77a7a1e0622ab7e4798f90c49",
+          "Source/Text/ReadFieldLowero.asm": "3a85478ea256396fd204030225fff1363a3edfe37f5d57468ab6fc867b686d33",
+          "Source/Text/ReadFieldLowerp.asm": "96b5caa12029742de1d25f11e068ada282e048261959970eeec9b47936e282dc",
+          "Source/Text/ReadFieldLowert.asm": "e50c270e26f8e9f2604b930e72bf0477675ef3de488140d634d8b6e6186fc923",
+          "Source/Text/ReadFieldUpperG.asm": "e01354f797ad5a5dbd7b0343cd9ce95cf9ce922fc914246b0df5ed04ba74e0d6",
+          "Source/Text/ReadFieldUpperK.asm": "ad928eee72ce4673779ffd8841b099d96175da27a2f6924e0bb56c329f7bd75e",
+          "Source/Text/ReadFieldUpperL.asm": "7279724c723925ae8be0020f9f9a57eccb78d926e7b9c5b469a3075fd3b8a7ea",
+          "Source/Text/ReadFieldUpperO.asm": "c15d0ad1348c404b9db68cde2a3e21b88ce5da6339b752715339e2ce70a3874d",
+          "Source/Text/ReadMarketField.asm": "7b94eadad53c297c89c985392e3fa9c46384787f184d0d2ab61db8310ea824ad",
+          "Source/Text/ReadSelectedPrimaryFields.asm": "f8911ebef2c3d87ac2086b7bab596003db9f59dc3dd5fc52cb13a405e1004e8f",
+          "Source/Text/ReadShipEquipmentLimit.asm": "14d77f95c7068a7a6d630dd0e10332bc367f2d108ab8861b518901059315cfa1",
+          "Source/Text/ReadShipSaleField.asm": "d9897df1d0e190a40ad12c64fe04c9307a6ec35b4c06c613dd784fd4818d4d11",
+          "Source/Text/ReadStrideFiveByte.asm": "21d85e201eb24248d9476fd5451d9889c37d3d6377d6a0cb154580e5e642b709",
+          "Source/Text/ReadStrideFiveWord.asm": "a0e2c8ccf0fb3fdc5c8f04867a9dc7bb0c5e6c8b304a5974aa3b7076902d97dd",
+          "Source/Text/ReadStridedByte.asm": "6e198afa5f4f5940e237dadb61abd1384732f6a238c5594449308182c10b6c8d",
+          "Source/Text/ReadStridedWord.asm": "529551e18c53d9ba39a2c16411a50b8e9a8ba2e2a23aba216ca781ba73045066"
+        },
+        "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+        "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+        "non_CPU_stack_store_sites": [
+          {
+            "region": "Map",
+            "PC": 51655,
+            "address": 25372,
+            "width": 2,
+            "operation": "LD (#631C),HL"
+          },
+          {
+            "region": "Map",
+            "PC": 51658,
+            "address": 25374,
+            "width": 2,
+            "operation": "LD (#631E),DE"
+          },
+          {
+            "region": "Station",
+            "PC": 25504,
+            "address": 25350,
+            "width": 1,
+            "operation": "LD (#6306),A"
+          },
+          {
+            "region": "Station",
+            "PC": 43536,
+            "address": 25372,
+            "width": 2,
+            "operation": "LD (#631C),HL"
+          },
+          {
+            "region": "Station",
+            "PC": 43539,
+            "address": 25374,
+            "width": 2,
+            "operation": "LD (#631E),DE"
+          },
+          {
+            "region": "Text",
+            "PC": 50420,
+            "address": 50441,
+            "width": 1,
+            "operation": "LD (#C509),A"
+          },
+          {
+            "region": "Text",
+            "PC": 50825,
+            "address": 50839,
+            "width": 2,
+            "operation": "LD (#C697),HL"
+          },
+          {
+            "region": "Text",
+            "PC": 50828,
+            "address": 50842,
+            "width": 1,
+            "operation": "LD (#C69A),A"
+          },
+          {
+            "region": "Text",
+            "PC": 50879,
+            "address": 50893,
+            "width": 2,
+            "operation": "LD (#C6CD),HL"
+          },
+          {
+            "region": "Text",
+            "PC": 50882,
+            "address": 50896,
+            "width": 1,
+            "operation": "LD (#C6D0),A"
+          },
+          {
+            "region": "Text",
+            "PC": 51182,
+            "address": 51204,
+            "width": 2,
+            "operation": "LD (#C804),HL"
+          },
+          {
+            "region": "Text",
+            "PC": 51273,
+            "address": 51286,
+            "width": 1,
+            "operation": "LD (#C856),A"
+          },
+          {
+            "region": "Text",
+            "PC": 51277,
+            "address": 51298,
+            "width": 1,
+            "operation": "LD (#C862),A"
+          },
+          {
+            "region": "Text",
+            "PC": 51316,
+            "address": 51332,
+            "width": 2,
+            "operation": "LD (#C884),HL"
+          },
+          {
+            "region": "Text",
+            "PC": 51383,
+            "address": 51391,
+            "width": 1,
+            "operation": "LD (#C8BF),A"
+          },
+          {
+            "region": "Text",
+            "PC": 51417,
+            "address": 51425,
+            "width": 1,
+            "operation": "LD (#C8E1),A"
+          }
+        ],
+        "helper_alternate_HL_unchanged_on_normal_return": true,
+        "no_helper_reaches_expression_emitter": true,
+        "no_CALL_targets_word_emitting_root": true,
+        "all_nine_roots_normal_exits_are_one_word_emitter_or_abort": true,
+        "all_six_literal_writer_creators_emit_one_Invoke_word_on_normal_exit": true,
+        "helper_non_CPU_stack_stores_cannot_touch_transport_tables_or_script": true,
+        "helper_non_CPU_stack_stores_cannot_touch_expression_buffers": true,
+        "original_suffix_tables_and_captured_default_targets_required": true,
+        "selected_bank_contexts_and_unlocked_7FFD_required": true,
+        "CPU_frames_and_instruction_opcodes_not_overwritten_required": true,
+        "external_CPU_stack_disjoint_from_code_data_and_expression_buffers_required": true,
+        "IRQ_NMI_and_reentrancy_excluded": true,
+        "all_helper_termination_or_numeric_results_proved": false,
+        "CPU_execution": false,
+        "assembly_executed": false,
+        "native_execution": false
+      },
+      "all_effective_original_script_atom_reader_word_effects_covered": true,
+      "literal_assignment_writer_creator_word_effects_covered": true
+    },
+    "all_default_byte_selector_values_covered": true,
+    "literal_equipment_indices_covered": true,
+    "final_field_stores_cannot_touch_transport_trade_tables": true,
+    "final_field_stores_cannot_touch_MarketScript": true,
+    "original_IX_dispatch_and_valid_captured_target_frames_required": true,
+    "unchanged_script_required": true,
+    "expression_operator_stack_patch_and_external_stores_exhausted": false,
+    "whole_runtime_script_immutability_proved": false
+  },
+  "other_command_writes": {
+    "producer_sha256": "658f80c2296bc01f17f667fbfb3ed482c28a2aa0193c1086c033e78e7be39e11",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+    "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+    "method": "physical_command_bindings_and_banked_nonexpression_write_classes",
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "commands": [
+      {
+        "symbol": "?",
+        "address": 51509,
+        "handler": 49209,
+        "source": "Source/Text/TestExpression.asm"
+      },
+      {
+        "symbol": ":",
+        "address": 51512,
+        "handler": 49239,
+        "source": "Source/Text/ApplyCondition.asm"
+      },
+      {
+        "symbol": "{",
+        "address": 51515,
+        "handler": 49365,
+        "source": "Source/Text/BeginBlock.asm"
+      },
+      {
+        "symbol": "}",
+        "address": 51518,
+        "handler": 49368,
+        "source": "Source/Text/EndBlock.asm"
+      },
+      {
+        "symbol": "@",
+        "address": 51521,
+        "handler": 49280,
+        "source": "Source/Text/ApplyInverseCondition.asm"
+      },
+      {
+        "symbol": "+",
+        "address": 51524,
+        "handler": 49296,
+        "source": "Source/Text/ApplyAddFieldOperation.asm"
+      },
+      {
+        "symbol": "-",
+        "address": 51527,
+        "handler": 49308,
+        "source": "Source/Text/ApplyRemoveFieldOperation.asm"
+      },
+      {
+        "symbol": "=",
+        "address": 51530,
+        "handler": 49311,
+        "source": "Source/Text/AssignValue.asm"
+      },
+      {
+        "symbol": ",",
+        "address": 51533,
+        "handler": 49293,
+        "source": "Source/Text/ContinueAfterComma.asm"
+      },
+      {
+        "symbol": "T",
+        "address": 51536,
+        "handler": 49371,
+        "source": "Source/Text/RecomputeTonnage.asm"
+      },
+      {
+        "symbol": "M",
+        "address": 51539,
+        "handler": 49388,
+        "source": "Source/Text/QueueTextAndStopAtLine.asm"
+      },
+      {
+        "symbol": "m",
+        "address": 51542,
+        "handler": 49408,
+        "source": "Source/Text/QueueTextCommand.asm"
+      },
+      {
+        "symbol": "^",
+        "address": 51545,
+        "handler": 49383,
+        "source": "Source/Text/FinishScript.asm"
+      },
+      {
+        "symbol": "#",
+        "address": 51548,
+        "handler": 49419,
+        "source": "Source/Text/ContinueAfterHash.asm"
+      },
+      {
+        "symbol": "W",
+        "address": 51551,
+        "handler": 49411,
+        "source": "Source/Text/RequestFlightTransition.asm"
+      }
+    ],
+    "expression_commands_separately_proved": [
+      "?",
+      "="
+    ],
+    "unary_literal_candidates": [
+      {
+        "offset": 92,
+        "sign": "-",
+        "symbol": "G"
+      },
+      {
+        "offset": 164,
+        "sign": "-",
+        "symbol": "g"
+      },
+      {
+        "offset": 171,
+        "sign": "+",
+        "symbol": "G"
+      },
+      {
+        "offset": 193,
+        "sign": "+",
+        "symbol": "G"
+      },
+      {
+        "offset": 279,
+        "sign": "-",
+        "symbol": "g"
+      },
+      {
+        "offset": 290,
+        "sign": "+",
+        "symbol": "c"
+      },
+      {
+        "offset": 316,
+        "sign": "+",
+        "symbol": "g"
+      },
+      {
+        "offset": 321,
+        "sign": "-",
+        "symbol": "g"
+      },
+      {
+        "offset": 425,
+        "sign": "+",
+        "symbol": "K"
+      },
+      {
+        "offset": 430,
+        "sign": "-",
+        "symbol": "K"
+      },
+      {
+        "offset": 501,
+        "sign": "+",
+        "symbol": "k"
+      },
+      {
+        "offset": 506,
+        "sign": "-",
+        "symbol": "K"
+      },
+      {
+        "offset": 513,
+        "sign": "+",
+        "symbol": "K"
+      },
+      {
+        "offset": 530,
+        "sign": "+",
+        "symbol": "k"
+      },
+      {
+        "offset": 535,
+        "sign": "-",
+        "symbol": "K"
+      },
+      {
+        "offset": 627,
+        "sign": "-",
+        "symbol": "k"
+      },
+      {
+        "offset": 787,
+        "sign": "+",
+        "symbol": "O"
+      },
+      {
+        "offset": 811,
+        "sign": "-",
+        "symbol": "O"
+      },
+      {
+        "offset": 866,
+        "sign": "+",
+        "symbol": "O"
+      },
+      {
+        "offset": 888,
+        "sign": "+",
+        "symbol": "O"
+      },
+      {
+        "offset": 938,
+        "sign": "-",
+        "symbol": "L"
+      }
+    ],
+    "selected_unary_symbols": [
+      "K"
+    ],
+    "active_nonexpression_positions": 308,
+    "message_callback_page0_positions": 124,
+    "message_callback_has_no_paging_IO": true,
+    "external_summaries": [
+      "QueueTextRowForLang_page0_then_restore6",
+      "SumBank4Index_page4_then_restore6"
+    ],
+    "fixed_banked_call_wrappers_verified": true,
+    "bank_driver_ops": [
+      "PUSH BC",
+      "LD C,A",
+      "LD A,(#6306)",
+      "AND #F8",
+      "OR C",
+      "POP BC",
+      "PUSH BC",
+      "LD (#6306),A",
+      "LD BC,#7FFD",
+      "OUT (C),A",
+      "POP BC",
+      "RET"
+    ],
+    "port_output_sites": [
+      {
+        "region": "Station",
+        "PC": 25510,
+        "operation": "OUT (C),A"
+      }
+    ],
+    "constant_paging_call_sites": [
+      {
+        "region": "Station",
+        "PC": 43118,
+        "target": 25494,
+        "literal_A": 16
+      },
+      {
+        "region": "Station",
+        "PC": 43127,
+        "target": 25494,
+        "literal_A": 22
+      },
+      {
+        "region": "Station",
+        "PC": 43551,
+        "target": 25494,
+        "literal_A": 20
+      },
+      {
+        "region": "Station",
+        "PC": 43567,
+        "target": 25494,
+        "literal_A": 22
+      }
+    ],
+    "covered_command_paging_only_through_standard_driver": true,
+    "redecoded_instruction_positions": 487,
+    "non_CPU_stack_language_store_sites": [
+      {
+        "PC": 49156,
+        "address": 49180,
+        "width": 2,
+        "operation": "LD (#C01C),SP"
+      },
+      {
+        "PC": 49161,
+        "address": 49192,
+        "width": 1,
+        "operation": "LD (#C028),A"
+      },
+      {
+        "PC": 49377,
+        "address": 38992,
+        "width": 1,
+        "operation": "LD (#9850),A"
+      },
+      {
+        "PC": 49390,
+        "address": 49192,
+        "width": 1,
+        "operation": "LD (#C028),A"
+      },
+      {
+        "PC": 49413,
+        "address": 39607,
+        "width": 1,
+        "operation": "LD (#9AB7),A"
+      },
+      {
+        "PC": 49571,
+        "address": 38985,
+        "width": 1,
+        "operation": "LD (#9849),A"
+      },
+      {
+        "PC": 51316,
+        "address": 51332,
+        "width": 2,
+        "operation": "LD (#C884),HL"
+      },
+      {
+        "PC": 51383,
+        "address": 51391,
+        "width": 1,
+        "operation": "LD (#C8BF),A"
+      },
+      {
+        "PC": 51417,
+        "address": 51425,
+        "width": 1,
+        "operation": "LD (#C8E1),A"
+      }
+    ],
+    "source_sha256": {
+      "Source/Station/GetItemField.asm": "a7db7bb9870d36883814b37a1ce1904fa9b53d6bf977d68031ee86fb84a1fe44",
+      "Source/Station/MoveItemToTail.asm": "9096d85f72640d906811c4af59438b3ab26c4d95a1b9af68d94115d7007fd74c",
+      "Source/Station/QueueTextRow.asm": "9032499c2f66d813f35751ddf7e1ab8165d151afa57c6011ccadcc8f5bf061c3",
+      "Source/Station/QueueTextRowForLang.asm": "bdfd4cc4bdfe03a05e9f88c4235f1a7af35664d8fc148e84197e754d681f3328",
+      "Source/Station/RestoreItemBounds.asm": "4f0fee90376dee8eb8e04539c2e4898f4511b2ce094dde6b6be3fdeb82851c34",
+      "Source/Station/SelectMemoryPage.asm": "2a5c3166b52b8ac1a14f7c8cdeadf8d12d4124c15e026c0f1e57047491fcfd00",
+      "Source/Station/SelectRamBank.asm": "47cbb79f89ace55b8f486f86696a099c70610494f87c56e6466ada613f5d754b",
+      "Source/Station/SumBank4Index.asm": "d4c96891336c46866ea96dffb166ce996290e7335d9b7f49d7f40b31ebc1a44f",
+      "Source/Text/ApplyAddFieldOperation.asm": "557aa7a768f404832f4406f9e03ed401906c3b3f985eb6de759d3c8e49ebd979",
+      "Source/Text/ApplyCondition.asm": "ef4d86c4e694548ced3a23ec10c888c3fb74e5e4b929c916fa89fec4abe6981b",
+      "Source/Text/ApplyInverseCondition.asm": "ae686b2785a27cc5554c052102b1a22b29fd1bb0d8c527a9084a80b18ea1edf6",
+      "Source/Text/ApplyRemoveFieldOperation.asm": "027c8b34f30400cf3c3f9ef049e027bbc0e6213ad4b62643d3193a8d6289c16c",
+      "Source/Text/BeginBlock.asm": "431926c2acdf9a6d6972cccffc0c20be126d49455a3bbdb5f845527a0f2a7975",
+      "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+      "Source/Text/ContinueAfterComma.asm": "eb95757587cedb2291593c0dac3468d620c0c3ee4a689036fc0d5f6d9139c868",
+      "Source/Text/ContinueAfterHash.asm": "790b9a242f2e3ec0406a83be125f3a064b07e7c5fd1fb4d6acb84d28fc135395",
+      "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
+      "Source/Text/DispatchUnaryField.asm": "1fabd37676609e9a4f816c777ff77059ee7f51a27d41bf9f12959fb4c528f0a3",
+      "Source/Text/EndBlock.asm": "9311fc009d5cfe53b862e41727bfc59c1e017146486aff2ae5d595cd72be4468",
+      "Source/Text/FindToken.asm": "5be98d7c62c894c464d5aafc03a13bd445bbe018b4e10984d83095e1edbe98a7",
+      "Source/Text/FinishScript.asm": "47ae58c967f559ce19a3ab98f7740c4d86de8a215c580a360473bb09197c3d58",
+      "Source/Text/NextCommand.asm": "595069f95bd56be2572311eeb5f4dac971ed91aaac521459a5d7287c50b7e061",
+      "Source/Text/QueueTextAndStopAtLine.asm": "ab9f61698f3f6ec7a6bcaea6e70e8d9877a827685ec6368464b74edaec650a5f",
+      "Source/Text/QueueTextCommand.asm": "dd38f18740357fe175a5de3ba08b0c13c0d6dde398acd5446134b6f6a49ff291",
+      "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
+      "Source/Text/RecomputeTonnage.asm": "3ea17bcb07a60b5d83e985523c0e7d0d84d4d9b3334883f6c2fa9fb2a7282b46",
+      "Source/Text/RequestFlightTransition.asm": "922a17dd40a381c31d341498b0ba346d784bf095394e8363cbcdddc1040c821d",
+      "Source/Text/RunMarketScript.asm": "030fc13643a7c9250ba809e3c8a138eb61857320cad27ef149d4feff97fca93a",
+      "Source/Text/SetPrimarySelection.asm": "804d49688d74fb9abb506963f94f0c23f8dd44dd682d192ff587c9b726a8f6ed",
+      "Source/Text/SkipLine.asm": "7a707537b009751289fa4813d7c9abcdc79854d2de9266380035869a0e601cbc"
+    },
+    "W_handoff_boundary": {
+      "region": "Station",
+      "PC": 32346
+    },
+    "active_language_writes_do_not_touch_script_tables_or_expression_buffers": true,
+    "page0_callback_writes_cannot_touch_physical_LANG_bank6": true,
+    "external_CPU_stack_in_common_RAM_below_C000_required": true,
+    "station_callback_drawlist_records_and_code_contracts_required": true,
+    "bank_shadow_consistent_and_7FFD_unlocked_required": true,
+    "original_opcode_table_and_captured_target_contracts_required": true,
+    "unchanged_literal_command_stream_and_original_entry_positions_required": true,
+    "IRQ_NMI_and_reentrancy_excluded": true,
+    "after_W_handoff_execution_excluded": true,
+    "all_external_writers_and_whole_game_immutability_proved": false,
+    "CPU_execution": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
   "lower_i_count": 0,
   "upper_I_count": 0,
   "original_token_bindings": [
@@ -1078,5 +4216,406 @@
   "all_speed_field_consumers_exhausted": false,
   "CPU_execution_performed": false,
   "build_performed": false,
-  "native_run_performed": false
+  "native_run_performed": false,
+  "active_call_preservation": {
+    "method": "closed_write_classes_and_first_altered_script_byte_argument",
+    "protected_bank": 6,
+    "protected_first": 51855,
+    "protected_end_exclusive": 53016,
+    "token_tables_first": 51509,
+    "token_tables_end_exclusive": 51815,
+    "expression_engine_instruction_positions": 125,
+    "expression_engine_buffer_store_sites": [
+      {
+        "source": "Source/Text/EmitOperator.asm",
+        "PC": 51120,
+        "operation": "LD (HL),E",
+        "write_class": "bounded_expression_buffer_word"
+      },
+      {
+        "source": "Source/Text/EmitOperator.asm",
+        "PC": 51122,
+        "operation": "LD (HL),D",
+        "write_class": "bounded_expression_buffer_word"
+      },
+      {
+        "source": "Source/Text/PushExpressionWord.asm",
+        "PC": 49596,
+        "operation": "LD (HL),E",
+        "write_class": "bounded_expression_buffer_word"
+      },
+      {
+        "source": "Source/Text/PushExpressionWord.asm",
+        "PC": 49598,
+        "operation": "LD (HL),D",
+        "write_class": "bounded_expression_buffer_word"
+      },
+      {
+        "source": "Source/Text/PushUsedTonnage.asm",
+        "PC": 49733,
+        "operation": "LD (HL),A",
+        "write_class": "bounded_expression_buffer_word"
+      },
+      {
+        "source": "Source/Text/PushUsedTonnage.asm",
+        "PC": 49735,
+        "operation": "LD (HL),#00",
+        "write_class": "bounded_expression_buffer_word"
+      }
+    ],
+    "expression_engine_source_sha256": {
+      "Source/Text/TestExpression.asm": "25be6634d781cfa758dbd7533c766d0a30ae063e5a5e6762f9899bc8714dbddb",
+      "Source/Text/AssignValue.asm": "2b8ff6143828bf57558fddff6494e674a494d0ed5a448bcd3484c2ccbc58848f",
+      "Source/Text/ReadFieldCode28.asm": "4469e7ddb94001c6fc8535b9a65c44004686c123693869f8fbef4ec6fcfa5343",
+      "Source/Text/CallExpression.asm": "1e5b5ae5428d9f885b77342339bd41397f69edd438808dab1ba7bea32ffb9252",
+      "Source/Text/EmitOperator.asm": "a86d13ba775eeb4b00e1bfe0d8a61b1755e77dfe899cd8476fdb19007683f3c9",
+      "Source/Text/PushExpressionWord.asm": "408d08292a001420331273ab3f90b357f8e353816278ab02e3ed0593dbfa7d02",
+      "Source/Text/PushUsedTonnage.asm": "2285da003f2810a135dbaad2fefb5bbe3f0abae292982676b1a3b0026e5d9201"
+    },
+    "indirect_engine_JP_protocols": [
+      "AssignValue_to_captured_writer_Invoke",
+      "CallExpression_to_original_binary_operator"
+    ],
+    "decoded_Text_code_end_exclusive": 51509,
+    "mutable_operand_bindings": [
+      {
+        "address": 49180,
+        "width": 2,
+        "instruction_PC": 49179,
+        "instruction_hex": "310000",
+        "instruction": "LD SP,#0000",
+        "writers": [
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 49156
+          }
+        ]
+      },
+      {
+        "address": 49192,
+        "width": 1,
+        "instruction_PC": 49191,
+        "instruction_hex": "3e00",
+        "instruction": "LD A,#00",
+        "writers": [
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 49161
+          },
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 49390
+          }
+        ]
+      },
+      {
+        "address": 50441,
+        "width": 1,
+        "instruction_PC": 50440,
+        "instruction_hex": "3e00",
+        "instruction": "LD A,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 50420
+          }
+        ]
+      },
+      {
+        "address": 50839,
+        "width": 2,
+        "instruction_PC": 50838,
+        "instruction_hex": "210000",
+        "instruction": "LD HL,#0000",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 50825
+          }
+        ]
+      },
+      {
+        "address": 50842,
+        "width": 1,
+        "instruction_PC": 50841,
+        "instruction_hex": "3e00",
+        "instruction": "LD A,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 50828
+          }
+        ]
+      },
+      {
+        "address": 50893,
+        "width": 2,
+        "instruction_PC": 50892,
+        "instruction_hex": "210000",
+        "instruction": "LD HL,#0000",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 50879
+          }
+        ]
+      },
+      {
+        "address": 50896,
+        "width": 1,
+        "instruction_PC": 50895,
+        "instruction_hex": "3e00",
+        "instruction": "LD A,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 50882
+          }
+        ]
+      },
+      {
+        "address": 51204,
+        "width": 2,
+        "instruction_PC": 51203,
+        "instruction_hex": "c30000",
+        "instruction": "JP #0000",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51182
+          }
+        ]
+      },
+      {
+        "address": 51286,
+        "width": 1,
+        "instruction_PC": 51285,
+        "instruction_hex": "0600",
+        "instruction": "LD B,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51273
+          }
+        ]
+      },
+      {
+        "address": 51298,
+        "width": 1,
+        "instruction_PC": 51297,
+        "instruction_hex": "0600",
+        "instruction": "LD B,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51277
+          }
+        ]
+      },
+      {
+        "address": 51332,
+        "width": 2,
+        "instruction_PC": 51331,
+        "instruction_hex": "210000",
+        "instruction": "LD HL,#0000",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51316
+          },
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 51316
+          }
+        ]
+      },
+      {
+        "address": 51391,
+        "width": 1,
+        "instruction_PC": 51390,
+        "instruction_hex": "c600",
+        "instruction": "ADD A,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51383
+          },
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 51383
+          }
+        ]
+      },
+      {
+        "address": 51425,
+        "width": 1,
+        "instruction_PC": 51424,
+        "instruction_hex": "c600",
+        "instruction": "ADD A,#00",
+        "writers": [
+          {
+            "component": "reader_helpers_and_writer_creators",
+            "writer_PC": 51417
+          },
+          {
+            "component": "other_commands_and_entry",
+            "writer_PC": 51417
+          }
+        ]
+      }
+    ],
+    "mutable_operand_bytes": 18,
+    "mutable_JP_default_targets": [
+      49624,
+      49690,
+      49789,
+      49823,
+      49894,
+      49946,
+      50066
+    ],
+    "field_writer_targets_all_in_common_RAM": true,
+    "expression_buffer_upper_bounds": [
+      {
+        "root": "TestExpression",
+        "base": 51815,
+        "words_upper_bound": 5,
+        "last_written_upper_bound": 51824
+      },
+      {
+        "root": "AssignValue",
+        "base": 51835,
+        "words_upper_bound": 5,
+        "last_written_upper_bound": 51844
+      }
+    ],
+    "operators_write_no_data": true,
+    "station_message_callback_page": 0,
+    "CPU_stack_required_in_common_RAM": true,
+    "fixed_language_stores_change_only_typed_operands": true,
+    "opcode_bytes_and_token_tables_preserved_by_covered_write_classes": true,
+    "unchanged_script_component_assumptions_discharged_by_first_write_argument": true,
+    "script_preserved_until_normal_return_or_W_handoff_under_conditions": true,
+    "literal_i_dispatch_excluded_in_that_scope": true,
+    "required_conditions": [
+      "Исходный LANG загружен в банк 6, обычный вход RunMarketScript и штатный разбор курсора.",
+      "CPU-стек и временные рамки находятся в общей RAM ниже C000, вне кода и всех изменяемых данных.",
+      "Вызываемые процедуры соблюдают договоры рамок, возвратов и захваченных целей.",
+      "Станционные списки и записи допустимы, callback не повреждает исполняемый код или CPU-рамки.",
+      "Тень страницы согласована с аппаратной, блокировка 7FFD.bit5 снята.",
+      "Нет IRQ, NMI, повторного входа, внешнего изменения RAM и внешних вызовов произвольных API LANG."
+    ],
+    "W_handoff_boundary": {
+      "region": "Station",
+      "PC": 32346
+    },
+    "after_handoff_or_between_calls_script_preservation_proved": false,
+    "all_external_writers_and_whole_game_immutability_proved": false,
+    "speed_fields_globally_unused_proved": false,
+    "CPU_execution": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "active_call_IRQ_extension": {
+    "method": "active_write_closure_plus_station_IRQ_and_standard_paging_protocol",
+    "stationary_IRQ_proof": "Tools/Disasm/Reports/StationLangIrqCompositionInspection.json",
+    "stationary_IRQ_proof_sha256": "26a70fc154edbd499bae47ae0570a88a50282139f7cf951c78213b2b1501b182",
+    "paging_window_proof": "Tools/Disasm/Reports/PagingIrqWindowVerification.json",
+    "paging_window_proof_sha256": "56c9fd43123bb58c20bd9a81d214545f191e65288acb0dc1dcfc2336537bf49f",
+    "all_registered_Text_instructions_redecoded": 1325,
+    "Text_port_outputs": 0,
+    "helper_and_command_port_output_sites": [
+      {
+        "region": "Station",
+        "PC": 25510,
+        "operation": "OUT (C),A"
+      }
+    ],
+    "paging_call_sites": [
+      {
+        "region": "Station",
+        "PC": 42097,
+        "target": 25494,
+        "literal_A": 17
+      },
+      {
+        "region": "Station",
+        "PC": 42107,
+        "target": 25494,
+        "literal_A": 16
+      },
+      {
+        "region": "Station",
+        "PC": 42118,
+        "target": 25494,
+        "literal_A": 22
+      },
+      {
+        "region": "Station",
+        "PC": 42129,
+        "target": 25494,
+        "literal_A": 22
+      },
+      {
+        "region": "Station",
+        "PC": 43118,
+        "target": 25494,
+        "literal_A": 16
+      },
+      {
+        "region": "Station",
+        "PC": 43127,
+        "target": 25494,
+        "literal_A": 22
+      },
+      {
+        "region": "Station",
+        "PC": 43551,
+        "target": 25494,
+        "literal_A": 20
+      },
+      {
+        "region": "Station",
+        "PC": 43567,
+        "target": 25494,
+        "literal_A": 22
+      }
+    ],
+    "common_helper_instruction_positions_checked": 179,
+    "common_helper_code_bytes": 269,
+    "conservative_IRQ_common_write_bytes": 6253,
+    "IRQ_writable_physical_banks_under_conditions": [
+      2,
+      3,
+      5
+    ],
+    "IRQ_preserved_physical_banks_under_conditions": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "callback_bank0_and_Map_helper_bank1_code_preserved": true,
+    "IRQ_writes_do_not_overlap_covered_common_helper_code": true,
+    "IRQ_restores_expression_registers_including_alternative_HL_and_IX": true,
+    "IRQ_preserves_physical_LANG_code_tables_expression_buffers_and_script": true,
+    "original_i_dispatch_stays_excluded_with_IRQ_under_conditions": true,
+    "scope": "normal_RunMarketScript_until_normal_return_or_W_handoff",
+    "conditions": [
+      "Договоры курсора, рамок, захваченных целей и допустимых структур сохраняются на границах IRQ.",
+      "Прежний запрет IRQ заменён данным разбором, требование согласованной тени допускает только штатное окно селектора.",
+      "На границах IRQ соблюдены условия составного станционного разбора и допустимости указателя.",
+      "Тень и порт #10..#1F согласованы либо IRQ принят в двух штатных состояниях селектора #63A3/#63A6.",
+      "Действующие CPU-рамки и аппаратное слово PC не пересекают другие записи обработчика.",
+      "Музыка исходной композиции после исходной инициализации, без внешних изменений.",
+      "Нет NMI, вложенного IRQ, повторного входа, внешнего изменения RAM или иных API LANG."
+    ],
+    "common_game_data_or_expression_results_unchanged": false,
+    "all_external_writers_or_between_call_immutability_proved": false,
+    "all_speed_field_consumers_exhausted": false,
+    "CPU_executed_by_this_inspector": false,
+    "assembly_executed": false,
+    "native_execution": false
+  }
 }

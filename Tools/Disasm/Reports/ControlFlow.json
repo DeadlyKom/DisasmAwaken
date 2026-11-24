@@ -12876,6 +12876,8 @@
       43599,
       43605,
       43608,
+      43650,
+      43651,
       43653,
       44052,
       44148,
@@ -53323,6 +53325,20 @@
         "hex": "c9",
         "slot": 4,
         "offset": 19073
+      },
+      {
+        "address": 43650,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 19074
+      },
+      {
+        "address": 43651,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 19075
       },
       {
         "address": 43652,
@@ -96571,10 +96587,10 @@
       }
     ],
     "overlaps": [],
-    "instruction_count": 11622,
-    "code_bytes": 19589,
+    "instruction_count": 11624,
+    "code_bytes": 19591,
     "total_bytes": 39474,
-    "classified_fraction": 0.4962506966610934
+    "classified_fraction": 0.49630136292242993
   },
   {
     "name": "Text",

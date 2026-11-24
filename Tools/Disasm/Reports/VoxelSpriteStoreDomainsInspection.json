@@ -1,0 +1,4243 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "fa606e8d0dc09e4b54cfd4fae0efdfebc88c84d606c5980865e944cb96148e9b",
+  "row_entry_checker_sha256": "420c33e0b1f2ba5b9d3ac34a9da11f6b731ff94ef6b46110d8750d881a424d47",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "checked_Voxel_instructions": 3451,
+  "pixel_writer_sites": 256,
+  "mask_writer_sites": 2,
+  "store_domains": {
+    "62979": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62468": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61957": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61446": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62475": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61964": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61453": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63506": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61971": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61460": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63511": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63002": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61467": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63516": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63007": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63521": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62498": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63012": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62503": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63017": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61994": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62508": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61999": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62513": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61490": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62004": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61495": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62009": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63546": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61500": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61505": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63042": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63553": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63560": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63049": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62538": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63567": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63056": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62545": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62034": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63063": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62552": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62041": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61530": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62559": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62048": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61537": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63590": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62055": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61544": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63595": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63086": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61551": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63600": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63091": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63605": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62582": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63096": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62587": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63101": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62078": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62592": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62083": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62597": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61574": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62088": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61579": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62093": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61070": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63630": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61584": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61075": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61589": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63126": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63637": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61080": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63644": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61085": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62622": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63133": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63651": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63140": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62629": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62118": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63147": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62636": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62125": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61614": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62643": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62132": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61621": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61110": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62139": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61628": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61117": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63675": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63680": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63170": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61635": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61124": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63685": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63175": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62666": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61131": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63180": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63690": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62671": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63185": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62162": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62676": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62167": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62681": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61658": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62172": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61663": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62177": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61154": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61668": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63716": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61159": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61673": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63210": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63723": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61164": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61169": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62706": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63217": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63730": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63224": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62713": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62202": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63737": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63231": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62720": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62209": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61698": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62727": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62216": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61705": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61194": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62223": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61712": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61201": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63254": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61719": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61208": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63259": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62750": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61215": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63264": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62755": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63269": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62246": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62760": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62251": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62765": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61742": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62256": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61747": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62261": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61238": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61752": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61243": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61757": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63294": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61248": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61253": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62790": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63301": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63308": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62797": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62286": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63315": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62804": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62293": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61782": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62811": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62300": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61789": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61278": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62307": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61796": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61285": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63338": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61803": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61292": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63343": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62834": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61299": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63348": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62839": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63353": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62330": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62844": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62335": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62849": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61826": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62340": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61831": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62345": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61322": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61836": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61327": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61841": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63378": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61332": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61337": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62874": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63385": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63392": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62881": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62370": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63399": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62888": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62377": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61866": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62895": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62384": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61873": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61362": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62391": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61880": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61369": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63422": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61887": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61376": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63427": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62918": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61383": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63432": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62923": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63437": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62414": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62928": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62419": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62933": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61910": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62424": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61915": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62429": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61406": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61920": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61411": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61925": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63462": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61416": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61421": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62958": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63469": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63476": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62965": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62454": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "63483": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62972": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "62461": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61950": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "destination_pair": "BC",
+      "valid_ClipSprite_visible_context_and_original_code_required": true,
+      "initial_destination_B_IYL_from_visible_y_and_pair_column_required": true,
+      "IXH_visible_height_between_1_and_24_minus_y_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_RasterizeSprite_entry_covered": false
+    },
+    "61008": {
+      "addresses": [
+        61054,
+        61138,
+        61222,
+        61306,
+        61390,
+        61474,
+        61558,
+        61642,
+        61726,
+        61810,
+        61894,
+        61978,
+        62062,
+        62146,
+        62230,
+        62314,
+        62398,
+        62482,
+        62566,
+        62650,
+        62734,
+        62818,
+        62902,
+        62986,
+        63070,
+        63154,
+        63238,
+        63322,
+        63406,
+        63490,
+        63574,
+        63658
+      ],
+      "original_RowEntry_and_FirstPair_preparation_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_HL_or_saved_operand_covered": false
+    },
+    "63783": {
+      "addresses": [
+        61054,
+        61138,
+        61222,
+        61306,
+        61390,
+        61474,
+        61558,
+        61642,
+        61726,
+        61810,
+        61894,
+        61978,
+        62062,
+        62146,
+        62230,
+        62314,
+        62398,
+        62482,
+        62566,
+        62650,
+        62734,
+        62818,
+        62902,
+        62986,
+        63070,
+        63154,
+        63238,
+        63322,
+        63406,
+        63490,
+        63574,
+        63658
+      ],
+      "original_RowEntry_and_FirstPair_preparation_required": true,
+      "no_IRQ_or_unregistered_opcode_changes_required": true,
+      "arbitrary_HL_or_saved_operand_covered": false
+    }
+  },
+  "EXX_control_flow_states": 2148,
+  "pixel_writes_use_destination_register_set": true,
+  "all_original_body_instructions_reached_by_abstract_CFG": true,
+  "destination_row_update_original_prefix_checked": true,
+  "IXH_only_decremented_and_IYL_only_row_advanced": true,
+  "destination_register_mutations": [
+    {
+      "PC": 61072,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61077,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61082,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61089,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61112,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61119,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61126,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61132,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61156,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61161,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61166,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61173,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61196,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61203,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61210,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61216,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61240,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61245,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61250,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61257,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61280,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61287,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61294,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61300,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61324,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61329,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61334,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61341,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61364,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61371,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61378,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61384,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61408,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61413,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61418,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61425,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61448,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61455,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61462,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61468,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61492,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61497,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61502,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61509,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61532,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61539,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61546,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61552,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61576,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61581,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61586,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61593,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61616,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61623,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61630,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61636,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61660,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61665,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61670,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61677,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61700,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61707,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61714,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61720,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61744,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61749,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61754,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61761,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61784,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61791,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61798,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61804,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61828,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61833,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61838,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61845,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61868,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61875,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 61882,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61888,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61912,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61917,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61922,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61929,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61952,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 61959,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 61966,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 61972,
+      "operation": "INC C"
+    },
+    {
+      "PC": 61996,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62001,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62006,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62013,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62036,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62043,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62050,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62056,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62080,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62085,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62090,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62097,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62120,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62127,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62134,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62140,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62164,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62169,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62174,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62181,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62204,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62211,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62218,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62224,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62248,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62253,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62258,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62265,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62288,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62295,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62302,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62308,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62332,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62337,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62342,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62349,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62372,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62379,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62386,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62392,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62416,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62421,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62426,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62433,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62456,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62463,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62470,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62476,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62500,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62505,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62510,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62517,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62540,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62547,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62554,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62560,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62584,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62589,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62594,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62601,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62624,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62631,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62638,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62644,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62668,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62673,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62678,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62685,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62708,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62715,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62722,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62728,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62752,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62757,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62762,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62769,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62792,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62799,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62806,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62812,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62836,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62841,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62846,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62853,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62876,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62883,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 62890,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62896,
+      "operation": "INC C"
+    },
+    {
+      "PC": 62920,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62925,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62930,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62937,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62960,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 62967,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 62974,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 62980,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63004,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63009,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63014,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63021,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63044,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63051,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63058,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63064,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63088,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63093,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63098,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63105,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63128,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63135,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63142,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63148,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63172,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63177,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63182,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63189,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63212,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63219,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63226,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63232,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63256,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63261,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63266,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63273,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63296,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63303,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63310,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63316,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63340,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63345,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63350,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63357,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63380,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63387,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63394,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63400,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63424,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63429,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63434,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63441,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63464,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63471,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63478,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63484,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63508,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63513,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63518,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63525,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63548,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63555,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63562,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63568,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63592,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63597,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63602,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63609,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63632,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63639,
+      "operation": "RES 5,C"
+    },
+    {
+      "PC": 63646,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63652,
+      "operation": "INC C"
+    },
+    {
+      "PC": 63677,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63682,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63687,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63694,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63718,
+      "operation": "SET 6,C"
+    },
+    {
+      "PC": 63725,
+      "operation": "SET 5,C"
+    },
+    {
+      "PC": 63732,
+      "operation": "RES 6,C"
+    },
+    {
+      "PC": 63742,
+      "operation": "LD C,A"
+    },
+    {
+      "PC": 63747,
+      "operation": "INC B"
+    },
+    {
+      "PC": 63748,
+      "operation": "SET 5,C"
+    }
+  ],
+  "visible_pixel_addresses": 3072,
+  "visible_row_increment_cases": 736,
+  "valid_RowEntry_targets": 64,
+  "mask_addresses": [
+    61054,
+    61138,
+    61222,
+    61306,
+    61390,
+    61474,
+    61558,
+    61642,
+    61726,
+    61810,
+    61894,
+    61978,
+    62062,
+    62146,
+    62230,
+    62314,
+    62398,
+    62482,
+    62566,
+    62650,
+    62734,
+    62818,
+    62902,
+    62986,
+    63070,
+    63154,
+    63238,
+    63322,
+    63406,
+    63490,
+    63574,
+    63658
+  ],
+  "valid_visible_clip_context_assumed_not_globally_proved": true,
+  "all_input_geometry_or_generated_code_states_exhausted": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

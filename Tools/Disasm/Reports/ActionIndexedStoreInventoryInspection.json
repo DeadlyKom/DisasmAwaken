@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "db965cdcb5fc0a9ecffb5b91a40267f184a48e19e26504364f16545b0327ac8e",
+  "source_script_sha256": "4d7037f66ba3cec754781cdba269d9a0445e3086d3c80fbcc35ddef5804739a2",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
   "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
   "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
@@ -4947,6 +4947,688 @@
       "registered_displacement_writers": []
     }
   ],
+  "linked_index_value_sources": {
+    "indexed_offset_0B_sites": 29,
+    "record_LinkedIndex_sites": 28,
+    "independent_wide_vector_site": 26947,
+    "value_source_counts": {
+      "LinkOverride_except_FF": 1,
+      "candidate_list_or_retained_choice": 4,
+      "converted_record_address": 2,
+      "literal": 12,
+      "parent_LinkedIndex": 1,
+      "parent_Phase0OrLink": 1,
+      "record_filter_result": 5,
+      "zero_after_XOR": 2
+    },
+    "sites": [
+      {
+        "PC": 24855,
+        "source": "Source/Action/CreateLinkedMissileRecord.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "zero_after_XOR",
+        "value": 0,
+        "zero_prefix": [
+          {
+            "address": 24837,
+            "operation": "XOR A",
+            "hex": "af",
+            "slot": 17,
+            "offset": 834
+          },
+          {
+            "address": 24838,
+            "operation": "LD (IY+#06),#90",
+            "hex": "fd360690",
+            "slot": 17,
+            "offset": 835
+          },
+          {
+            "address": 24842,
+            "operation": "LD (IY+#07),A",
+            "hex": "fd7707",
+            "slot": 17,
+            "offset": 839
+          },
+          {
+            "address": 24845,
+            "operation": "LD (IY+#08),A",
+            "hex": "fd7708",
+            "slot": 17,
+            "offset": 842
+          },
+          {
+            "address": 24848,
+            "operation": "LD (IY+#09),A",
+            "hex": "fd7709",
+            "slot": 17,
+            "offset": 845
+          },
+          {
+            "address": 24851,
+            "operation": "LD (IY+#0A),#08",
+            "hex": "fd360a08",
+            "slot": 17,
+            "offset": 848
+          },
+          {
+            "address": 24855,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 852
+          }
+        ]
+      },
+      {
+        "PC": 25722,
+        "source": "Source/Action/CreateCargoAndUpdateList.asm",
+        "operation": "LD (IY+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 25941,
+        "source": "Source/Action/ConfigureClass2Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 25954,
+        "source": "Source/Action/ConfigureClass2Link.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "record_filter_result",
+        "value_source_prefix": [
+          {
+            "address": 25950,
+            "operation": "CALL #E729",
+            "hex": "cd29e7",
+            "slot": 17,
+            "offset": 1947
+          },
+          {
+            "address": 25953,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 1950
+          },
+          {
+            "address": 25954,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 1951
+          }
+        ]
+      },
+      {
+        "PC": 25970,
+        "source": "Source/Action/ConfigureClass7Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 25979,
+        "source": "Source/Action/ConfigureClass7Link.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "record_filter_result",
+        "value_source_prefix": [
+          {
+            "address": 25975,
+            "operation": "CALL #E70D",
+            "hex": "cd0de7",
+            "slot": 17,
+            "offset": 1972
+          },
+          {
+            "address": 25978,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 1975
+          },
+          {
+            "address": 25979,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 1976
+          }
+        ]
+      },
+      {
+        "PC": 26041,
+        "source": "Source/Action/ConfigureClass4Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 26050,
+        "source": "Source/Action/ConfigureClass4Link.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "record_filter_result",
+        "value_source_prefix": [
+          {
+            "address": 26046,
+            "operation": "CALL #E745",
+            "hex": "cd45e7",
+            "slot": 17,
+            "offset": 2043
+          },
+          {
+            "address": 26049,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 2046
+          },
+          {
+            "address": 26050,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 2047
+          }
+        ]
+      },
+      {
+        "PC": 26073,
+        "source": "Source/Action/ConfigureClass9Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 26090,
+        "source": "Source/Action/ConfigureClass3Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 26100,
+        "source": "Source/Action/ConfigureClass3Link.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "record_filter_result",
+        "value_source_prefix": [
+          {
+            "address": 26096,
+            "operation": "CALL #E745",
+            "hex": "cd45e7",
+            "slot": 17,
+            "offset": 2093
+          },
+          {
+            "address": 26099,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 2096
+          },
+          {
+            "address": 26100,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 2097
+          }
+        ]
+      },
+      {
+        "PC": 26121,
+        "source": "Source/Action/ConfigureClass3Link.asm",
+        "operation": "LD (IX+#0B),#1A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 26
+      },
+      {
+        "PC": 26138,
+        "source": "Source/Action/ConfigureClass0Link.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 26147,
+        "source": "Source/Action/ConfigureClass0Link.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "record_filter_result",
+        "value_source_prefix": [
+          {
+            "address": 26143,
+            "operation": "CALL #E6E2",
+            "hex": "cde2e6",
+            "slot": 17,
+            "offset": 2140
+          },
+          {
+            "address": 26146,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 2143
+          },
+          {
+            "address": 26147,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 2144
+          }
+        ]
+      },
+      {
+        "PC": 26161,
+        "source": "Source/Action/CopyRecordLinkOverride.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "LinkOverride_except_FF",
+        "source_byte_offset": 21,
+        "accepted_source_range": [
+          0,
+          254
+        ],
+        "index_range_check_present": false,
+        "prefix": [
+          {
+            "address": 26155,
+            "operation": "LD A,(IX+#15)",
+            "hex": "dd7e15",
+            "slot": 17,
+            "offset": 2152
+          },
+          {
+            "address": 26158,
+            "operation": "INC A",
+            "hex": "3c",
+            "slot": 17,
+            "offset": 2155
+          },
+          {
+            "address": 26159,
+            "operation": "RET Z",
+            "hex": "c8",
+            "slot": 17,
+            "offset": 2156
+          },
+          {
+            "address": 26160,
+            "operation": "DEC A",
+            "hex": "3d",
+            "slot": 17,
+            "offset": 2157
+          },
+          {
+            "address": 26161,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 2158
+          }
+        ]
+      },
+      {
+        "PC": 26947,
+        "source": "Source/Action/UpdateBodyMotion.asm",
+        "operation": "LD (IY+#0B),H",
+        "field": "FActionWideVector.Component2.Byte3",
+        "value_source": "H",
+        "LinkedIndex_writer": false
+      },
+      {
+        "PC": 30976,
+        "source": "Source/Action/SpawnAlternate.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "zero_after_XOR",
+        "value": 0,
+        "zero_prefix": [
+          {
+            "address": 30965,
+            "operation": "XOR A",
+            "hex": "af",
+            "slot": 17,
+            "offset": 6962
+          },
+          {
+            "address": 30966,
+            "operation": "LD (IY+#07),A",
+            "hex": "fd7707",
+            "slot": 17,
+            "offset": 6963
+          },
+          {
+            "address": 30969,
+            "operation": "LD (IY+#09),A",
+            "hex": "fd7709",
+            "slot": 17,
+            "offset": 6966
+          },
+          {
+            "address": 30972,
+            "operation": "LD (IY+#0A),#09",
+            "hex": "fd360a09",
+            "slot": 17,
+            "offset": 6969
+          },
+          {
+            "address": 30976,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 6973
+          }
+        ]
+      },
+      {
+        "PC": 31351,
+        "source": "Source/Action/SpawnAlternate.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 32244,
+        "source": "Source/Action/FinishSpawnRecord.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 59442,
+        "source": "Source/Action/CheckAndToggleLinkedOverlay.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "converted_record_address",
+        "value_source_prefix": [
+          {
+            "address": 59437,
+            "operation": "POP HL",
+            "hex": "e1",
+            "slot": 17,
+            "offset": 34861
+          },
+          {
+            "address": 59438,
+            "operation": "CALL #E6C7",
+            "hex": "cdc7e6",
+            "slot": 17,
+            "offset": 34862
+          },
+          {
+            "address": 59441,
+            "operation": "POP HL",
+            "hex": "e1",
+            "slot": 17,
+            "offset": 34865
+          },
+          {
+            "address": 59442,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 34866
+          }
+        ]
+      },
+      {
+        "PC": 59653,
+        "source": "Source/Action/SpawnLinkedClass9Records.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "parent_LinkedIndex",
+        "value_source_prefix": [
+          {
+            "address": 59650,
+            "operation": "LD A,(IX+#0B)",
+            "hex": "dd7e0b",
+            "slot": 17,
+            "offset": 35074
+          },
+          {
+            "address": 59653,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 35077
+          }
+        ]
+      },
+      {
+        "PC": 59696,
+        "source": "Source/Action/CheckLinkedTargetTransition.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "candidate_list_or_retained_choice",
+        "value_source_prefix": [
+          {
+            "address": 59689,
+            "operation": "CALL #E9C2",
+            "hex": "cdc2e9",
+            "slot": 17,
+            "offset": 35113
+          },
+          {
+            "address": 59692,
+            "operation": "LD (IX+#0A),#0E",
+            "hex": "dd360a0e",
+            "slot": 17,
+            "offset": 35116
+          },
+          {
+            "address": 59696,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 35120
+          }
+        ]
+      },
+      {
+        "PC": 61776,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "candidate_list_or_retained_choice",
+        "value_source_prefix": [
+          {
+            "address": 61769,
+            "operation": "CALL #E9C2",
+            "hex": "cdc2e9",
+            "slot": 17,
+            "offset": 37193
+          },
+          {
+            "address": 61772,
+            "operation": "LD (IX+#0A),#0E",
+            "hex": "dd360a0e",
+            "slot": 17,
+            "offset": 37196
+          },
+          {
+            "address": 61776,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 37200
+          }
+        ]
+      },
+      {
+        "PC": 61906,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 62113,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "candidate_list_or_retained_choice",
+        "value_source_prefix": [
+          {
+            "address": 62106,
+            "operation": "CALL #E9C2",
+            "hex": "cdc2e9",
+            "slot": 17,
+            "offset": 37530
+          },
+          {
+            "address": 62109,
+            "operation": "LD (IX+#0A),#0E",
+            "hex": "dd360a0e",
+            "slot": 17,
+            "offset": 37533
+          },
+          {
+            "address": 62113,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 37537
+          }
+        ]
+      },
+      {
+        "PC": 62233,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "operation": "LD (IX+#0B),#FF",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "literal",
+        "value": 255
+      },
+      {
+        "PC": 62589,
+        "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "parent_Phase0OrLink",
+        "value_source_prefix": [
+          {
+            "address": 62582,
+            "operation": "LD A,(IX+#0D)",
+            "hex": "dd7e0d",
+            "slot": 17,
+            "offset": 38006
+          },
+          {
+            "address": 62585,
+            "operation": "LD (IY+#15),#FF",
+            "hex": "fd3615ff",
+            "slot": 17,
+            "offset": 38009
+          },
+          {
+            "address": 62589,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 38013
+          }
+        ]
+      },
+      {
+        "PC": 62866,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "operation": "LD (IY+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "converted_record_address",
+        "value_source_prefix": [
+          {
+            "address": 62863,
+            "operation": "CALL #E6B5",
+            "hex": "cdb5e6",
+            "slot": 17,
+            "offset": 38287
+          },
+          {
+            "address": 62866,
+            "operation": "LD (IY+#0B),A",
+            "hex": "fd770b",
+            "slot": 17,
+            "offset": 38290
+          }
+        ]
+      },
+      {
+        "PC": 63173,
+        "source": "Source/Action/AcquireLinkAndApplyOffsets.asm",
+        "operation": "LD (IX+#0B),A",
+        "field": "FActionRecord.LinkedIndex",
+        "LinkedIndex_writer": true,
+        "value_source": "candidate_list_or_retained_choice",
+        "value_source_prefix": [
+          {
+            "address": 63170,
+            "operation": "CALL #E9C2",
+            "hex": "cdc2e9",
+            "slot": 17,
+            "offset": 38594
+          },
+          {
+            "address": 63173,
+            "operation": "LD (IX+#0B),A",
+            "hex": "dd770b",
+            "slot": 17,
+            "offset": 38597
+          }
+        ]
+      }
+    ],
+    "domain_00_to_1A_or_FF_preserved_by_all_writers_proved": false,
+    "indirect_word_block_stack_or_generated_writers_exhausted": false,
+    "IX_IY_runtime_base_provenance_not_assumed": true
+  },
   "raw_and_textual_write_decoders_agree": true,
   "decoder_controls": 8,
   "original_displacements_27_to_3F_absent": true,

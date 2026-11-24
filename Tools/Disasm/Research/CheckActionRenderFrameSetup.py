@@ -1,6 +1,9 @@
 """Подготовка E020 до ADB7 и публикация девяти коэффициентов после него."""
 from itertools import product
 import json
+import argparse
+from hashlib import sha256
+from pathlib import Path
 
 from CheckActionParameterActivation import flat_action
 from CheckIntro import ROOT
@@ -68,5 +71,79 @@ def main():
     print(payload)
 
 
+def check_mode_flag():
+    """Точное формирование ModeBits по E135..E144, до загрузки IY и проекции.
+
+    Документация: ../../../Docs/ActionRenderHeaderPhysicalData.md#производитель-modebits
+    """
+    from CheckFighterRepeatFlags import Writes
+    from skoolkit.simutils import A,B,F,R,T
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={r['slot']:r for r in manifest['entries']}
+    flow_bytes=(ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
+    memory=Writes(flat_action());sim=Simulator(memory);expected_memory=bytearray(memory)
+    checked=[]
+    for group in json.loads(flow_bytes):
+        if group['name']!='Action':continue
+        for row in group['instructions']:
+            if not 0xE135<=row['address']<0xE145:continue
+            pc=row['address'];raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert bytes(memory[pc:pc+len(raw)])==disk[offset:offset+len(raw)]==raw
+            checked.append(dict(PC=pc,hex=row['hex'],operation=row['operation']))
+    assert len(checked)==8
+    cases=one=0
+    def check(phase0,phase2,old,af):
+        nonlocal cases,one
+        memory.recording=False
+        for address,value in ((0x9B12,phase0),(0x9B14,phase2),(0x9B8D,old)):
+            memory[address]=value;expected_memory[address]=value
+        initial=get_registers(dict(PC=0xE135,SP=0xBFFE,HL=0x1357,DE=0x247A,BC=0x36C9,
+            AF=af,IX=0xABCD,IY=0x5C3A,
+            **{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+        initial[R]=(cases*73+19)&255;initial[T]=cases%1000
+        initial[14]=(cases*19)&255;initial[26],initial[27]=cases&1,cases%3
+        sim.registers[:]=initial;memory.writes=[];memory.recording=True
+        for _ in range(9):
+            if sim.registers[PC]==0xE145:break
+            sim.run()
+        else:raise AssertionError('Производитель ModeBits не достиг границы')
+        memory.recording=False
+        mode=int((phase0|phase2)==0);wanted=initial.copy()
+        wanted[A],wanted[F],wanted[B]=mode,0x44,phase2
+        wanted[R]=(initial[R]&128)|((initial[R]+(7 if mode else 8))&127)
+        wanted[T]=initial[T]+(66 if mode else 65);wanted[PC]=0xE145
+        assert list(sim.registers)==list(wanted),(phase0,phase2,old,af)
+        assert memory.writes==[(0x9B8D,mode)]
+        expected_memory[0x9B8D]=mode
+        cases+=1;one+=mode
+    # Полное произведение фаз, определяющих режим.
+    for p0,p2 in product(range(256),repeat=2):check(p0,p2,(p0*73+p2*19)&255,(p0<<8)|p2)
+    # Все входные AF на нулевых и ненулевых комбинациях фаз.
+    for af,(p0,p2) in product(range(65536),((0,0),(0,1),(1,0),(255,255))):check(p0,p2,af>>8,af)
+    # Каждый прежний байт режима в обеих выходных ветвях.
+    for old,(p0,p2) in product(range(256),((0,0),(1,2))):check(p0,p2,old,0xA55A)
+    assert cases==328192 and bytes(memory)==expected_memory
+    source='Source/Action/RenderSceneFrame.asm'
+    report=dict(passed=True,cases=cases,one_axis=one,three_axis=cases-one,
+        original_disk_sha256=manifest['sha256'],source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        helper_source_sha256=sha256((ROOT/'Tools/Disasm/Research/CheckFighterRepeatFlags.py').read_bytes()).hexdigest(),
+        documented_source_sha256={source:sha256((ROOT/source).read_bytes()).hexdigest()},
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),original_instructions=checked,
+        all_Phase0_Phase2_pairs=True,all_AF_values_on_four_phase_profiles=True,
+        all_previous_ModeBits_values_on_both_branches=True,all_registers_including_T_R_I_IFF_IM_checked=True,
+        exact_single_byte_write_checked=True,final_full_RAM_checked=True,previous_ModeBits_preserved=False,
+        full_joint_input_cartesian_domain_exhausted=False,following_projection_and_queue_executed=False,
+        contention_IRQ_and_NMI_excluded=True,assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/RenderHeaderModeProducerVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:report[k] for k in ('passed','cases','one_axis','three_axis')}))
+
+
 if __name__ == '__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--mode-flag',action='store_true')
+    args=parser.parse_args()
+    if args.mode_flag:check_mode_flag()
+    else:main()

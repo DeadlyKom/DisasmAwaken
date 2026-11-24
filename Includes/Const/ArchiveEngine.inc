@@ -70,5 +70,7 @@ PrimaryKeyCount equ #05                                                         
 ExtraKeyCount   equ #04                                                         ; число битов дополнительной группы клавиш
 ActionRepeatBit equ #06                                                         ; номер бита повтора группы
 FacingMask      equ #01                                                         ; маска младшего бита стороны
+ApartThreshold  equ #05                                                         ; порог расстояния X для раздвижения движущихся бойцов при равных Y
+ScrollYTrigger  equ #A6                                                         ; нижняя строка кадра, с которой рассчитывается кандидат вертикального смещения
                 endmodule
 

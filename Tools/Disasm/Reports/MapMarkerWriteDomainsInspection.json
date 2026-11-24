@@ -1,0 +1,1587 @@
+{
+  "passed": true,
+  "producer_sha256": "7dee1afb96e34f81d42443603d1b89225ef7d599886502c9ee356acd510483c7",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "symbols_sha256": "9841a2f1152832b93ed289f00d08ea911d695d64191ff510610dbdd9946f59e5",
+  "structs_sha256": "65600784dde8a8a36df171b8e448bb9f52f30d8e5cf4e758aa05d927e58106a9",
+  "write_domain_report_sha256": "d4341ec6d49317a1dca4df45f1912ba76073cc156a630bb263196f2f72a6498d",
+  "physical_resource_bank": 1,
+  "resources": [
+    {
+      "name": "Selected",
+      "address": 52675,
+      "source_sha256": "64c9c1066cf68ea6aa554f6092700b3b5f015dd77a67fad88005a418e98e2bf5"
+    },
+    {
+      "name": "Secondary",
+      "address": 52803,
+      "source_sha256": "fa99c4cc0a47c799b48ec9f6d42c7bfe10d031d56a7b151f7ab6c0e0c94cc181"
+    },
+    {
+      "name": "ActiveAux",
+      "address": 52931,
+      "source_sha256": "53a593a4014ac7d1c48bec7e7e1cbcee7d5c1e67b84f76ca21dc1e9cbf494125"
+    },
+    {
+      "name": "Cursor",
+      "address": 53059,
+      "source_sha256": "9821a79cddb50b7a6f8a178af3ad532ae13052b329df931dbc9cbc22bbc9926f"
+    },
+    {
+      "name": "Primary",
+      "address": 53187,
+      "source_sha256": "3ee91848b948974e19bb84a4f551dc6dd061451adb5a761ae73b21548c53d8c3"
+    },
+    {
+      "name": "Stored",
+      "address": 53315,
+      "source_sha256": "bb120d19bfc9e88ad557fe8d63bc67059ed4a14e2924f2c85bc8b6a9f7628ba2"
+    }
+  ],
+  "tail_CPU_addresses": [
+    52689,
+    52690,
+    52705,
+    52706,
+    52721,
+    52722,
+    52737,
+    52738,
+    52753,
+    52754,
+    52769,
+    52770,
+    52785,
+    52786,
+    52801,
+    52802,
+    52817,
+    52818,
+    52833,
+    52834,
+    52849,
+    52850,
+    52865,
+    52866,
+    52881,
+    52882,
+    52897,
+    52898,
+    52913,
+    52914,
+    52929,
+    52930,
+    52945,
+    52946,
+    52961,
+    52962,
+    52977,
+    52978,
+    52993,
+    52994,
+    53009,
+    53010,
+    53025,
+    53026,
+    53041,
+    53042,
+    53057,
+    53058,
+    53073,
+    53074,
+    53089,
+    53090,
+    53105,
+    53106,
+    53121,
+    53122,
+    53137,
+    53138,
+    53153,
+    53154,
+    53169,
+    53170,
+    53185,
+    53186,
+    53201,
+    53202,
+    53217,
+    53218,
+    53233,
+    53234,
+    53249,
+    53250,
+    53265,
+    53266,
+    53281,
+    53282,
+    53297,
+    53298,
+    53313,
+    53314,
+    53329,
+    53330,
+    53345,
+    53346,
+    53361,
+    53362,
+    53377,
+    53378,
+    53393,
+    53394,
+    53409,
+    53410,
+    53425,
+    53426,
+    53441,
+    53442
+  ],
+  "tail_bytes": 96,
+  "absolute_LD_positions_excluded": 210,
+  "indirect_block_positions_conditionally_excluded": 162,
+  "reused_domain_conditions": [
+    {
+      "function": "BuildMapSectorTable",
+      "sites": [
+        {
+          "PC": 50318,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50323,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        242,
+        243,
+        244,
+        245
+      ],
+      "destination_interval": [
+        61952,
+        62975
+      ],
+      "assumptions": [
+        "Original quadrant caller loads HL=F200,F300,F500,F400 with L=0",
+        "Generator works in the other EXX set, output H stays unchanged, only L advances",
+        "Original code, correct EXX context and stack remain intact, no intervening IRQ"
+      ]
+    },
+    {
+      "function": "BuildMapScreenTables",
+      "sites": [
+        {
+          "PC": 50358,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        },
+        {
+          "PC": 50360,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 50389,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50392,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        238,
+        239,
+        240,
+        241
+      ],
+      "destination_interval": [
+        60928,
+        61951
+      ],
+      "assumptions": [
+        "Normal entry and original loops, row pointer pages EE/EF and column pages F0/F1",
+        "INC L wraps inside each page, original H and L remain intact across loop bodies"
+      ]
+    },
+    {
+      "function": "BuildVisibleMapPoints",
+      "sites": [
+        {
+          "PC": 50480,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50483,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50491,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        },
+        {
+          "PC": 50493,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 50531,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50534,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50542,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        },
+        {
+          "PC": 50544,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 50581,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50586,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50594,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        },
+        {
+          "PC": 50596,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 50611,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 50641,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50646,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50654,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        },
+        {
+          "PC": 50656,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        }
+      ],
+      "destination_pages": [
+        246,
+        247
+      ],
+      "destination_interval": [
+        62976,
+        63487
+      ],
+      "assumptions": [
+        "Normal entry initializes output HL=F600 before EXX, output pointer context is preserved",
+        "Four accepted-point bodies restore output HL after SP-2 calculation and keep H=F6",
+        "Pointer stores and final terminator temporarily use H=F7, byte L wraps without carry",
+        "HALT wakeup, stack, original code and EXX context are valid, no register corruption by IRQ"
+      ]
+    },
+    {
+      "function": "DrawMapPointChain",
+      "sites": [
+        {
+          "PC": 53696,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 53706,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 53717,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 53727,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        }
+      ],
+      "destination_pages": [
+        248
+      ],
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "assumptions": [
+        "Normal entry masks N with 0F, N=0 or 1 returns before stores, other counts are 2..15",
+        "DE starts F800, each iteration writes four bytes and advances DE five times",
+        "EX AF preserves iteration count, original code and working registers remain intact"
+      ]
+    },
+    {
+      "function": "BuildMapPointOutcodes",
+      "sites": [
+        {
+          "PC": 54398,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        248
+      ],
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "assumptions": [
+        "Normal entry initializes H=F8, coordinate and code cursor changes use only L",
+        "EXX restores the output register set after reading the header, code and registers remain intact"
+      ]
+    },
+    {
+      "function": "MapClipCases",
+      "sites": [
+        {
+          "PC": 54525,
+          "kind": "indirect_data",
+          "operation": "SET 0,(HL)"
+        },
+        {
+          "PC": 54551,
+          "kind": "indirect_data",
+          "operation": "SET 1,(HL)"
+        },
+        {
+          "PC": 54577,
+          "kind": "indirect_data",
+          "operation": "SET 2,(HL)"
+        },
+        {
+          "PC": 54603,
+          "kind": "indirect_data",
+          "operation": "SET 3,(HL)"
+        },
+        {
+          "PC": 54920,
+          "kind": "indirect_data",
+          "operation": "SET 0,(HL)"
+        },
+        {
+          "PC": 54955,
+          "kind": "indirect_data",
+          "operation": "SET 0,(HL)"
+        },
+        {
+          "PC": 54977,
+          "kind": "indirect_data",
+          "operation": "SET 0,(HL)"
+        },
+        {
+          "PC": 55024,
+          "kind": "indirect_data",
+          "operation": "SET 0,(HL)"
+        },
+        {
+          "PC": 55049,
+          "kind": "indirect_data",
+          "operation": "SET 1,(HL)"
+        },
+        {
+          "PC": 55089,
+          "kind": "indirect_data",
+          "operation": "SET 1,(HL)"
+        },
+        {
+          "PC": 55116,
+          "kind": "indirect_data",
+          "operation": "SET 1,(HL)"
+        },
+        {
+          "PC": 55147,
+          "kind": "indirect_data",
+          "operation": "SET 1,(HL)"
+        },
+        {
+          "PC": 55281,
+          "kind": "indirect_data",
+          "operation": "SET 2,(HL)"
+        },
+        {
+          "PC": 55300,
+          "kind": "indirect_data",
+          "operation": "SET 2,(HL)"
+        },
+        {
+          "PC": 55341,
+          "kind": "indirect_data",
+          "operation": "SET 2,(HL)"
+        },
+        {
+          "PC": 55378,
+          "kind": "indirect_data",
+          "operation": "SET 2,(HL)"
+        },
+        {
+          "PC": 55410,
+          "kind": "indirect_data",
+          "operation": "SET 3,(HL)"
+        },
+        {
+          "PC": 55438,
+          "kind": "indirect_data",
+          "operation": "SET 3,(HL)"
+        },
+        {
+          "PC": 55497,
+          "kind": "indirect_data",
+          "operation": "SET 3,(HL)"
+        },
+        {
+          "PC": 55513,
+          "kind": "indirect_data",
+          "operation": "SET 3,(HL)"
+        }
+      ],
+      "destination_pages": [
+        222
+      ],
+      "destination_interval": [
+        56832,
+        57087
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "function": "AppendTopClipIntersection",
+      "sites": [
+        {
+          "PC": 55691,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55694,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55711,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 55713,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        }
+      ],
+      "destination_pages": [
+        249
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendBottomClipIntersection",
+      "sites": [
+        {
+          "PC": 55766,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55769,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55786,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 55788,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        }
+      ],
+      "destination_pages": [
+        249
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendLeftClipIntersection",
+      "sites": [
+        {
+          "PC": 55845,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55848,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55862,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55865,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55880,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55883,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        }
+      ],
+      "destination_pages": [
+        249
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendRightClipIntersection",
+      "sites": [
+        {
+          "PC": 55939,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55942,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55956,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55959,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#00"
+        },
+        {
+          "PC": 55974,
+          "kind": "indirect_data",
+          "operation": "LD (HL),#FF"
+        },
+        {
+          "PC": 55977,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        }
+      ],
+      "destination_pages": [
+        249
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendSecondClipPoint",
+      "sites": [
+        {
+          "PC": 56144,
+          "kind": "indirect_data",
+          "operation": "LD (HL),E"
+        },
+        {
+          "PC": 56146,
+          "kind": "indirect_data",
+          "operation": "LD (HL),D"
+        }
+      ],
+      "destination_pages": [
+        249
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "XorSelectionBand",
+      "sites": [
+        {
+          "PC": 51482,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51488,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51492,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51496,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51500,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51504,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51508,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51512,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51516,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51520,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51524,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51528,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51532,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51536,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51540,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51544,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51548,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51552,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51556,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51560,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51564,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51568,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51572,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51576,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51580,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51584,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51588,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51592,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51596,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51600,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51604,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51608,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51617,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Normal entry uses bitmap address Y=0..184 and byte column 0..31, width B=0..31",
+        "WidthSkip is 4*(31-B), selects an aligned unrolled entry, edge flags may have any value",
+        "All body pointer changes use L, saved C restores row start before screen-row step",
+        "Eight original row iterations, no reentry or interfering modification of code and registers"
+      ]
+    },
+    {
+      "function": "XorMapPointMarker",
+      "sites": [
+        {
+          "PC": 49788,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49793,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49815,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49820,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49842,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49847,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49869,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49874,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49896,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49901,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49923,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49928,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49950,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49955,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "destination_interval": [
+        16384,
+        34303
+      ],
+      "assumptions": [
+        "Station tables were generated by the checked boot loop, map row tables by BuildMapScreenTables",
+        "Original generated RowHigh values are 40..7F, adding the column does not propagate carry into D",
+        "Seven original row bodies and byte INC E, no corruption of prepared tables, code or registers",
+        "This broad range excludes Layout but does not prove that out-of-screen drawing is safe"
+      ]
+    },
+    {
+      "function": "DrawVariantCluster",
+      "sites": [
+        {
+          "PC": 50842,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50847,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50852,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50857,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 50872,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "destination_interval": [
+        16384,
+        26623
+      ],
+      "assumptions": [
+        "Original station RowHigh values are 40..5F, initial four INC H and four row increments add at most eight",
+        "Only SUB 08 can reduce that high byte, all indices and low-byte values may vary",
+        "Normal checked prefix and original tables, live pointer and code remain intact"
+      ]
+    },
+    {
+      "function": "XorVariantPhase",
+      "sites": [
+        {
+          "PC": 51280,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51285,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51307,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51312,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51334,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 51339,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "destination_interval": [
+        16384,
+        25087
+      ],
+      "assumptions": [
+        "Original station RowHigh values are 40..5F, each of two row changes increments H at most once",
+        "Second column uses INC L, no carry into H, row restoration uses DEC L",
+        "Source computation and EX DE,HL preserve raster DE until the checked exchange",
+        "Normal checked prefix and original tables, live pointers and code remain intact"
+      ]
+    },
+    {
+      "function": "BuildSystemName",
+      "sites": [
+        {
+          "PC": 59064,
+          "kind": "block_data",
+          "operation": "LDI"
+        },
+        {
+          "PC": 59073,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59090,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59107,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59120,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59124,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        }
+      ],
+      "destination_pages": [
+        99
+      ],
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "assumptions": [
+        "Normal entry selects one of the 16 original LF-terminated prefixes, SkipLfRecords Separator=LF",
+        "DE starts 630B, prefix length is at most 7, two decimal groups write at most 3 each, five other bytes",
+        "Original EXX register context, helper contracts, source strings and stack remain intact",
+        "Full write envelope is 630B..631C, last LF is written without further INC DE"
+      ]
+    },
+    {
+      "function": "AppendCompactDecimal",
+      "sites": [
+        {
+          "PC": 59142,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59161,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 59166,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        }
+      ],
+      "destination_pages": [
+        99
+      ],
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "assumptions": [
+        "Called from the two checked BuildSystemName call sites with its bounded buffer cursor",
+        "Any input byte writes 1..3 digits and increments DE exactly once per byte",
+        "Arbitrary external or indirect callers with another DE are not excluded"
+      ]
+    },
+    {
+      "function": "DrawMapScene",
+      "sites": [
+        {
+          "PC": 49567,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49612,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49658,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        },
+        {
+          "PC": 49705,
+          "kind": "indirect_data",
+          "operation": "LD (DE),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "destination_interval": [
+        16384,
+        32767
+      ],
+      "assumptions": [
+        "Checked point-drawing prefixes use the original generated MapScreenTables",
+        "D is loaded from RowHigh in page EE, range 40..7F, ADD of low bytes changes only E",
+        "Mask lookup in page F1 affects the pixel value, not DE, no row step occurs before the store",
+        "Table preparation, register context and original prefix remain intact, no interfering IRQ",
+        "Other callees and stack writes of the scene are not excluded by these four point stores"
+      ]
+    },
+    {
+      "function": "RasterizeMapLine",
+      "sites": [
+        {
+          "PC": 54084,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54086,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54094,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54136,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54208,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54210,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54218,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 54260,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Original generated map tables map both endpoints and every intermediate coordinate into bitmap",
+        "Normal entry orders endpoints by increasing Y, Bresenham steps stay between endpoints",
+        "MaskOffset=20 with Mode=38B1/38A9, or MaskOffset=28 with Mode=30A1, original mask tables",
+        "Patched pixel opcode is OR C, XOR C or AND C, byte-cross opcode is the matching JR C/NC",
+        "Only byte L changes at horizontal crossings, checked screen-row steps preserve bitmap within the coordinate contract",
+        "Code, prepared tables and working registers remain intact, arbitrary coordinates or corrupted modes not covered"
+      ]
+    },
+    {
+      "function": "RasterizeArcEdges",
+      "sites": [
+        {
+          "PC": 58079,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58156,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58253,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58258,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58347,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58352,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58413,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58433,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58454,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58473,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58526,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        },
+        {
+          "PC": 58602,
+          "kind": "indirect_data",
+          "operation": "LD (HL),A"
+        }
+      ],
+      "destination_pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Six checked roots use their documented raster EXX context, CloseBothTails receives it in the alternate set",
+        "Initial edge addresses are bitmap, both edge columns stay in the same normalized raster row",
+        "UpperRow and LowerRow encode valid top/bottom rows with 0<=top<bottom<=192",
+        "Horizontal clipping keeps both edges in their row, previous step exits before leaving top, next exits on bottom",
+        "Closing JR opcodes are 30 or 38, all other code and helper EXX contracts remain intact",
+        "Special return frame, RasterStack and ordinary PUSH/POP pairs remain valid, no IRQ or external corruption",
+        "Call-return edges conservatively include normal helper return, nonlocal exits produce no later raster stores here"
+      ]
+    }
+  ],
+  "offset_loop_conditions": [
+    "Normal entry through CA37 and original contiguous prefix through CA44",
+    "B, HL, opcode and stack remain intact, no intervening IRQ or external writer"
+  ],
+  "reused_domain_proofs_reexecuted": false,
+  "stack_other_phases_and_generated_writers_exhausted": false,
+  "arbitrary_indirect_entries_or_broken_domain_conditions_covered": false,
+  "global_tail_nonuse_or_authorial_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

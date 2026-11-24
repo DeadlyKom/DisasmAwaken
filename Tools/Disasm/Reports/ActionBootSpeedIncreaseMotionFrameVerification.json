@@ -63,6 +63,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -133,6 +134,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -203,6 +205,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -273,6 +276,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -343,6 +347,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -413,6 +418,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -483,6 +489,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,
@@ -553,6 +560,7 @@
         "0000",
         "0000"
       ],
+      "motion_opcode": 58,
       "expected_active": [
         0,
         0,

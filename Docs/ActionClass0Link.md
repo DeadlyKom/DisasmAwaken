@@ -18,7 +18,7 @@ SelectLink устанавливает LinkedIndex=FF. Если прочитан�
 сохранены, итоговая стоимость 14 либо 20 M1 соответственно.
 
 Если R не меньше 70, настоящий
-[FindFilteredRecordOr26](ActionRandomFilteredRecord.md) обновляет Stream10
+[FindFilteredRecordOrPlayer](ActionRandomFilteredRecord.md) обновляет Stream10
 и выбирает отдельный код 26 либо ищет класс 1..15 или 18. При маркере
 возвращается Z, LinkedIndex остаётся FF. При NZ возвращённый A записывается
 в LinkedIndex и StateCode получает 02. Индекс 0 имеет NZ от принятого класса
@@ -42,7 +42,7 @@ D, AF' и IX сохранены. I, IM, IFF и страница не меняю�
 На вершине стека SelectLink находится обычный внешний возврат, отдельная
 сохранённая рамка для него не требуется.
 
-Пусть T обозначает число M1 настоящего FindFilteredRecordOr26. Для Class00
+Пусть T обозначает число M1 настоящего FindFilteredRecordOrPlayer. Для Class00
 с LinkOverride=FF поиск с маркером даёт 16+T M1, принятый результат 21+T.
 Для разрешённого нуля соответственно 22+T и 27+T. Прямой SelectLink
 с Carry=0 даёт 5+T при маркере и 10+T при принятом результате.

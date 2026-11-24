@@ -1,0 +1,499 @@
+{
+  "passed": true,
+  "producer_sha256": "4243d28c89cfb02070c4f09b7b41a07ace728ae5f93c4d0b3d4bc88417cdd6e4",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "preview_SP_roles_sha256": "a080d003602a1e8bf637d8c2a8b82a4849825773d7b8b42779ad3f2df7e6c1a4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_prefix_instructions_checked": 12,
+  "original_pointer_read_bytes_sha256": "59ffe3a0adc8110ced57918f0c01e0b39fb9b27039b368c13bc2f1087efdd76c",
+  "input_offset_alternate_branch_cases": 512,
+  "parity_preserved_by_alternate_pointer_selection": true,
+  "first_POP_byte_domain_inclusive": [
+    53248,
+    53504
+  ],
+  "even_catalog_offsets": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+  ],
+  "even_offsets_after_catalog_read_zero_pointer": 106,
+  "pointer_counts_by_target_window": {
+    "ROM": 214,
+    "fixed_bank_5": 9,
+    "fixed_bank_2": 2,
+    "upper_window": 31
+  },
+  "distinct_targets": 31,
+  "target_groups": [
+    {
+      "target": 0,
+      "selected_offsets": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254
+      ],
+      "window": "ROM"
+    },
+    {
+      "target": 243,
+      "selected_offsets": [
+        43
+      ],
+      "window": "ROM"
+    },
+    {
+      "target": 16371,
+      "selected_offsets": [
+        33
+      ],
+      "window": "ROM"
+    },
+    {
+      "target": 16372,
+      "selected_offsets": [
+        31
+      ],
+      "window": "ROM"
+    },
+    {
+      "target": 22256,
+      "selected_offsets": [
+        17
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 22258,
+      "selected_offsets": [
+        15
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 25585,
+      "selected_offsets": [
+        1,
+        23,
+        25
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 26611,
+      "selected_offsets": [
+        35
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 26612,
+      "selected_offsets": [
+        37
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 29168,
+      "selected_offsets": [
+        11
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 29170,
+      "selected_offsets": [
+        13
+      ],
+      "window": "fixed_bank_5"
+    },
+    {
+      "target": 44019,
+      "selected_offsets": [
+        41
+      ],
+      "window": "fixed_bank_2"
+    },
+    {
+      "target": 44020,
+      "selected_offsets": [
+        39
+      ],
+      "window": "fixed_bank_2"
+    },
+    {
+      "target": 49393,
+      "selected_offsets": [
+        3
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 49394,
+      "selected_offsets": [
+        5
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 53745,
+      "selected_offsets": [
+        27
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 53748,
+      "selected_offsets": [
+        29
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 61526,
+      "selected_offsets": [
+        16,
+        18
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 61686,
+      "selected_offsets": [
+        8,
+        10
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 61795,
+      "selected_offsets": [
+        0,
+        2,
+        24,
+        26
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 61942,
+      "selected_offsets": [
+        20,
+        22
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62065,
+      "selected_offsets": [
+        12,
+        14
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62144,
+      "selected_offsets": [
+        4,
+        6
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62271,
+      "selected_offsets": [
+        32,
+        34
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62379,
+      "selected_offsets": [
+        40,
+        42
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62567,
+      "selected_offsets": [
+        36,
+        38
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 62673,
+      "selected_offsets": [
+        28,
+        30
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 63216,
+      "selected_offsets": [
+        9,
+        19
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 63217,
+      "selected_offsets": [
+        21
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 63218,
+      "selected_offsets": [
+        7
+      ],
+      "window": "upper_window"
+    },
+    {
+      "target": 65280,
+      "selected_offsets": [
+        255
+      ],
+      "window": "upper_window"
+    }
+  ],
+  "first_POP_final_SP_for_selected_FF": 53505,
+  "second_POP_SP_equals_selected_word": true,
+  "header_bytes_below_upper_window_not_inferred_from_D3D_payload": true,
+  "runtime_pointer_page_preservation_and_ModelOffset_writers_proved": false,
+  "initial_physical_bytes_only": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "source_script_sha256": "293c09a16767cb2979f6d8e2aa21025d72dde8077963aec8c0aa2bc228f9b1f9",
+  "original_engine_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "profile": {
+    "transition": {
+      "record": 18498,
+      "source_action": 3,
+      "target_action": 28,
+      "extra_bits": 1,
+      "preserved_index": 16,
+      "source_count": 17,
+      "target_count": 16,
+      "BAR_read_offset": 2124,
+      "reads_following_group_header": true,
+      "bytes_interpreted_as_step": "0c0000000101003500faff000000",
+      "loaded_BD": 250,
+      "loaded_frame_address": 255,
+      "loaded_width": 0,
+      "loaded_height": 0
+    },
+    "stop_reason": "first_instruction_change",
+    "stop_PC": 18403,
+    "stop_SP": 24574,
+    "executed_steps": 263640,
+    "paging_values": [
+      95
+    ],
+    "invalid_sprite_code_address": 20750,
+    "invalid_sprite_code_value": 255,
+    "field_reads": [
+      {
+        "PC": 18400,
+        "address": 18506,
+        "fixed_address": 18506,
+        "value": 0
+      },
+      {
+        "PC": 18400,
+        "address": 18508,
+        "fixed_address": 18508,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 18589,
+        "fixed_address": 18589,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 18591,
+        "fixed_address": 18591,
+        "value": 0
+      },
+      {
+        "PC": 18398,
+        "address": 19025,
+        "fixed_address": 19025,
+        "value": 203
+      },
+      {
+        "PC": 18400,
+        "address": 19026,
+        "fixed_address": 19026,
+        "value": 0
+      },
+      {
+        "PC": 18400,
+        "address": 19030,
+        "fixed_address": 19030,
+        "value": 0
+      }
+    ],
+    "pixel_writes": 20683,
+    "pixel_store_instructions": 32743,
+    "ROM_pixel_store_instructions_ignored": 12060,
+    "ROM_reads": 28394,
+    "ROM_write_callbacks_ignored": 0,
+    "first_instruction_change": {
+      "writer_PC": 18402,
+      "address": 16384,
+      "fixed_address": 16384,
+      "instruction_PC": 16384,
+      "old_value": 49,
+      "new_value": 85,
+      "pixel_write_number": 20683
+    },
+    "original_mirror_table_prepared_and_all_256_bytes_checked": true,
+    "original_mirror_preparation_preserves_boundary_fighter_record": true,
+    "changed_instruction_executed_after_write": false
+  },
+  "helper_source_sha256": "433af0c1d8caac547895a79f0e02b85623d45ad22fbbfda3725adc4bef422cc9",
+  "physical_paging_Pentagon_model": true,
+  "ROM_write_protection": true,
+  "field_observer_CPU_fixed_and_alias_positive_and_wrong_page_negative_controls": true,
+  "original_CPU_store_to_ROM_control_passed": true,
+  "first_boundary_snapshot_from_original_keyboard_select_advance_apply": true,
+  "boundary_frame_fields_not_overridden": true,
+  "direct_DrawFighter_entry_and_return_stack_prepared": true,
+  "nonloaded_RAM_and_invalid_sprite_table_tail_from_zero_based_model": false,
+  "residual_510E_evidence": null,
+  "nonloaded_RAM_except_imported_residual_from_zero_based_model": false,
+  "full_boot_RAM_snapshot_replayed": true,
+  "BD_boot_sector_tails_and_510E_not_replaced": true,
+  "prepared_external_return_word_address": 24574,
+  "boot_initial_flat_memory_sha256": "8b9f6b181512156d90ac00a3f55c6185ac41dc764e8fb9aab8289e692e766147",
+  "all_16_boot_bank_sha256": [
+    "bda5b03d3a554020267f7bbf0aee8ecfb79c0286657f7869cd08dfc6a13ea06a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "07e6edfbf4724cdcc55791cac0b7f7220a9fc40fd0b8c5d025e9290f69224323",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "f01c86e59273162787ead574d6719652ad8a0dd49eaa73fd7432a67327b5bf9a",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+    "b3838d2f0cbeacc180f428e9e44432f029c3a5c759f5d8610f749396d3362e9d",
+    "bc507349ecd5dfc9cbc36ea65d76661e193512e095bb40a33b8552b50242942e",
+    "0dac62a9238486ee7c653f3719324f23e6d1d79fb28aba880e9a7a5a528cb668",
+    "fb76d71168d8464acc5c8697f7166c3444e52d8534673a167829007225262b84",
+    "d996d3d0e2f9a1867102c7a330e3ec874ce304dcc0321aa8ec5f51a0586f0e1f",
+    "4fbfd86e50c378a09522557902b9a52364246b0623d5beb4e32a21bf1d2cd9b3",
+    "facd053d84f984eee7c5f9352ca251cd72ddaec7f8c68bc334b8ff58b5738462",
+    "b058cf6df4fa4eb343db55c37232b3864e37a92e20ba3bd9fc77cb6b7d5896d4",
+    "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+  ],
+  "all_seven_fields_read_before_stop": true,
+  "full_game_boot_proved": false,
+  "IRQ_executed": true,
+  "DOS_executed": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "boot_producer_report_sha256": "e69abfc7ebf472c790a15cf1f233e89cff5c96c55191f134345c5afc7824644c",
+  "boot_producer_script_sha256": "56c46c7dd9bb80c963ab4fe5044d37da50393de20555e27d730e47e86b802375",
+  "producer_archived_catalogue_fixture_required": true,
+  "full_continuous_frame_loop_to_input_executed": false,
+  "DOS_and_IRQ_scope": "boot_producer_and_separate_normal_frame_validation",
+  "DOS_during_boundary_and_draw": false,
+  "IRQ_during_boundary_and_draw": false,
+  "boot_checkpoint_before_engine_frame_validation": true,
+  "producer_validation_engine_frames": 32
+}

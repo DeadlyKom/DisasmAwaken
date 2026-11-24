@@ -3,15 +3,17 @@
 Документация: ../../../Docs/AuxiliaryMapPoints.md#совместный-код-и-координаты-одиннадцатого-ключа
 """
 from hashlib import sha256
+from collections import Counter
 import json
 from pathlib import Path
+import sys
 
 from CheckMapScene import ROOT, marker
 from CheckRowHighlight import make_context
 from CheckMusic import Simulator, get_registers, PC, SP
 
 
-def main():
+def main(*, joint_xy=False):
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -42,14 +44,20 @@ def main():
     flow = json.loads(flow_bytes)
     reached = set()
     profiles, cases, alias_calls = [], 0, 0
-    for position in (2, 3):
-        positive_images = {code10: set() for code10 in (0, 1, 127)}
+    stops = Counter()
+    compact_marker_calls = 0
+    code10_values = (1,) if joint_xy else (0, 1, 127)
+    for position in ((None,) if joint_xy else (2, 3)):
+        positive_images = {code10: set() for code10 in code10_values}
         coordinates = []
-        for value in range(256):
+        for value in range(65536 if joint_xy else 256):
             reference_positive_image = None
-            for code10 in (0, 1, 127):
+            for code10 in code10_values:
                 memory[:] = baseline
-                memory[0x99A3 + position] = value
+                if joint_xy:
+                    memory[0x99A5:0x99A7] = bytes([value >> 8, value & 255])
+                else:
+                    memory[0x99A3 + position] = value
                 memory[0x99AD] = code10
                 snapshot = bytes(memory[0x997B:0x99AF])
                 expected, calls = bytearray(bitmap), []
@@ -66,6 +74,24 @@ def main():
                                0xFFFD, 0xFFFD, 128, 96)
                 else:
                     raise AssertionError('Исходная граница 81 не найдена')
+                if joint_xy:
+                    # Независимая свёртка чётных одинаковых XOR-маркеров в формулу двух координат.
+                    x, y = value >> 8, value & 255
+                    compact = bytearray(bitmap)
+                    if x < 128:
+                        if y >= 128:
+                            origin_marker = x != 0
+                        else:
+                            origin_marker = bool(x) != bool(y)
+                        if origin_marker:
+                            marker(compact, source, 0xCEC3, 0, 0, 0xFFFD, 0xFFFD, 128, 96)
+                            compact_marker_calls += 1
+                        if y < 128:
+                            marker(compact, source, 0xCEC3, x, y, 0xFFFD, 0xFFFD, 128, 96)
+                            compact_marker_calls += 1
+                    assert compact == expected
+                    expected = compact
+                stops[stop_index] += 1
                 cpu.registers[:] = initial
                 cpu.registers[PC] = 0xC0F9
                 observed = []
@@ -88,15 +114,16 @@ def main():
                 assert r[8] * 256 + r[9] == 0x997B + 4 * stop_index
                 assert r[6] * 256 + r[7] == 0x99A4 + stop_index
                 alias = [row for row in observed if row[0] == 0x99A3]
-                assert bool(alias) == (value < 128 and code10 > 0)
+                assert bool(alias) == (memory[0x99A5] < 128 and memory[0x99A6] < 128 and code10 > 0)
                 if alias:
                     _, a, b, c, d = alias[0]
                     assert a == b == 0
-                    assert (c, d) == ((value, 1) if position == 2 else (1, value))
+                    expected_xy = (value >> 8, value & 255) if joint_xy else ((value, 1) if position == 2 else (1, value))
+                    assert (c, d) == expected_xy
                     alias_calls += 1
-                    if code10 == 1:
+                    if code10 == 1 and (not joint_xy or value in (0, 1, 127, 256, 257, 0x7F00, 0x7F7F)):
                         coordinates.append([value, c, d])
-                if 1 <= value < 128:
+                if not joint_xy and 1 <= value < 128:
                     image = bytes(memory[0x4000:0x5B00])
                     positive_images[code10].add(sha256(image).hexdigest())
                     if code10 == 1:
@@ -104,10 +131,12 @@ def main():
                     if code10 == 127:
                         assert image == reference_positive_image
                 cases += 1
-        assert len(positive_images[0]) == 1
-        assert len(positive_images[1]) > 1 and positive_images[1] == positive_images[127]
-        profiles.append(dict(field='Unknown' + str(position).zfill(2),
-            cases=256 * 3, positive_value_distinct_bitmaps={str(k): len(v) for k, v in positive_images.items()},
+        if not joint_xy:
+            assert len(positive_images[0]) == 1
+            assert len(positive_images[1]) > 1 and positive_images[1] == positive_images[127]
+        profiles.append(dict(field='Unknown02_and_Unknown03' if joint_xy else 'Unknown' + str(position).zfill(2),
+            cases=65536 if joint_xy else 256 * 3,
+            positive_value_distinct_bitmaps=None if joint_xy else {str(k): len(v) for k, v in positive_images.items()},
             alias_coordinates_by_byte=coordinates))
     # Проверка всех достигнутых команд по физическим байтам, подготовка окна не считается частью наблюдаемого цикла.
     rows = {row['address']: row for group in flow if group['name'] == 'Map' for row in group['instructions']}
@@ -117,24 +146,34 @@ def main():
         raw = bytes.fromhex(row['hex'])
         start = allocations[row['slot']]['offset'] + row['offset']
         assert disk[start:start + len(raw)] == raw
-    assert cases == 1536 and alias_calls == 512
+    assert (cases, alias_calls) == ((65536, 16384) if joint_xy else (1536, 512))
+    if joint_xy:
+        assert stops == {2: 32768, 3: 16384, 11: 16384}
     result = dict(passed=True, original_disk_sha256=manifest['sha256'],
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         control_flow_sha256=sha256(flow_bytes).hexdigest(), map_sha256=sha256(source).hexdigest(),
-        cases=cases, fields=[2, 3], values_per_field=256, code10_values=[0, 1, 127],
+        cases=cases, fields=[2, 3], values_per_field=256, code10_values=list(code10_values),
+        full_joint_Unknown02_Unknown03_domain=joint_xy,
+        stop_index_counts=dict(stops), compact_XOR_marker_calls=compact_marker_calls,
+        joint_XY_piecewise_bitmap_oracle_checked=joint_xy,
         alias_calls=alias_calls, original_reached_instructions_checked=len(reached), profiles=profiles,
         actual_marker_without_stubs=True, exact_marker_arguments_and_stop_pointers=True,
-        bitmap_attributes_and_input_region_checked=True, own_key_positive_values_equivalent_with_code10_zero=True,
+        bitmap_attributes_and_input_region_checked=True, own_key_positive_values_equivalent_with_code10_zero=not joint_xy,
         positive_values_not_globally_bitmap_equivalent_when_code10_positive=True,
-        positive_code10_1_and_127_same_result_in_these_profiles=True,
+        positive_code10_1_and_127_same_result_in_these_profiles=not joint_xy,
         original_code10_positive_reachability_proved=False, global_field_roles_proved=False,
         full_joint_code_space_exhausted=False, viewport=[128, 96], origin=[0xFFFD, 0xFFFD],
         IRQ_executed=False, assembly_executed=False, native_execution=False)
-    (reports / 'MapAuxiliaryJointKeyAliasVerification.json').write_text(
+    filename = 'MapAuxiliaryJointXYVerification.json' if joint_xy else 'MapAuxiliaryJointKeyAliasVerification.json'
+    (reports / filename).write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(passed=True, cases=cases, alias_calls=alias_calls,
                          distinct_positive_images=[row['positive_value_distinct_bitmaps'] for row in profiles])))
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--joint-xy']:
+        main(joint_xy=True)
+    else:
+        assert not sys.argv[1:]
+        main()

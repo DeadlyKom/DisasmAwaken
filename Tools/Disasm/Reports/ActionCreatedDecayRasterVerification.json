@@ -1,0 +1,2286 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profiles": [
+    {
+      "frame": 1,
+      "counter": 18,
+      "instructions": 10946,
+      "components": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 25,
+      "effect_frames": 25,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55296,
+          "return_pc": 28193,
+          "changed_bytes": 878
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 2,
+      "counter": 17,
+      "instructions": 11143,
+      "components": [
+        243,
+        255,
+        5,
+        0,
+        132,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 24,
+      "effect_frames": 24,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55488,
+          "return_pc": 28193,
+          "changed_bytes": 400
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 3,
+      "counter": 16,
+      "instructions": 11143,
+      "components": [
+        237,
+        255,
+        7,
+        0,
+        71,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 23,
+      "effect_frames": 23,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55680,
+          "return_pc": 28193,
+          "changed_bytes": 388
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 4,
+      "counter": 15,
+      "instructions": 11141,
+      "components": [
+        234,
+        255,
+        8,
+        0,
+        41,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 22,
+      "effect_frames": 22,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55872,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 5,
+      "counter": 14,
+      "instructions": 11141,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        27,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 21,
+      "effect_frames": 21,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56064,
+          "return_pc": 28193,
+          "changed_bytes": 226
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 6,
+      "counter": 13,
+      "instructions": 11143,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        21,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 20,
+      "effect_frames": 20,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56256,
+          "return_pc": 28193,
+          "changed_bytes": 334
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 7,
+      "counter": 12,
+      "instructions": 11143,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 19,
+      "effect_frames": 19,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56448,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 8,
+      "counter": 11,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 18,
+      "effect_frames": 18,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56640,
+          "return_pc": 28193,
+          "changed_bytes": 316
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 9,
+      "counter": 10,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 17,
+      "effect_frames": 17,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56832,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 10,
+      "counter": 9,
+      "instructions": 11142,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 16,
+      "effect_frames": 16,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57024,
+          "return_pc": 28193,
+          "changed_bytes": 292
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 11,
+      "counter": 8,
+      "instructions": 11142,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 15,
+      "effect_frames": 15,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57216,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 12,
+      "counter": 7,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 14,
+      "effect_frames": 14,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57408,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 13,
+      "counter": 6,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 13,
+      "effect_frames": 13,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57600,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 14,
+      "counter": 5,
+      "instructions": 11142,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 12,
+      "effect_frames": 12,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55296,
+          "return_pc": 28193,
+          "changed_bytes": 244
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 15,
+      "counter": 4,
+      "instructions": 11142,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 11,
+      "effect_frames": 11,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55488,
+          "return_pc": 28193,
+          "changed_bytes": 400
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 16,
+      "counter": 3,
+      "instructions": 11220,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 10,
+      "effect_frames": 10,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55680,
+          "return_pc": 28193,
+          "changed_bytes": 388
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 17,
+      "counter": 2,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 9,
+      "effect_frames": 9,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 55872,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 18,
+      "counter": 1,
+      "instructions": 11140,
+      "components": [
+        233,
+        255,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 8,
+      "effect_frames": 8,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56064,
+          "return_pc": 28193,
+          "changed_bytes": 226
+        }
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 19,
+      "counter": 0,
+      "instructions": 10804,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 7,
+      "effect_frames": 7,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56256,
+          "return_pc": 28193,
+          "changed_bytes": 334
+        }
+      ],
+      "component_reference_path": [
+        "first_inactive",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 20,
+      "counter": 0,
+      "instructions": 10709,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 6,
+      "effect_frames": 6,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56448,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 21,
+      "counter": 0,
+      "instructions": 10707,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 5,
+      "effect_frames": 5,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56640,
+          "return_pc": 28193,
+          "changed_bytes": 316
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 22,
+      "counter": 0,
+      "instructions": 10707,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 4,
+      "effect_frames": 4,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 56832,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 23,
+      "counter": 0,
+      "instructions": 10709,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 3,
+      "effect_frames": 3,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57024,
+          "return_pc": 28193,
+          "changed_bytes": 292
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 24,
+      "counter": 0,
+      "instructions": 10709,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 2,
+      "effect_frames": 2,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57216,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 25,
+      "counter": 0,
+      "instructions": 10707,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 1,
+      "effect_frames": 1,
+      "effects_enabled": 1,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57408,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 26,
+      "counter": 0,
+      "instructions": 10709,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 0,
+      "effect_frames": 0,
+      "effects_enabled": 0,
+      "effect_render_calls": 1,
+      "effect_resume_checks": [
+        {
+          "depth": 4064,
+          "flags": 8,
+          "reason": "admitted",
+          "coefficients": [
+            127,
+            0,
+            0,
+            0,
+            127,
+            0,
+            0,
+            0,
+            127
+          ],
+          "input_words": [
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "effect_zero_depth_branches": [
+        {
+          "taken": false,
+          "next_pc": 28133
+        }
+      ],
+      "independent_raster_cases": [
+        {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 23,
+          "source_width": 12,
+          "source_height": 12,
+          "source": 57600,
+          "return_pc": 28193,
+          "changed_bytes": 220
+        }
+      ],
+      "component_reference_path": []
+    },
+    {
+      "frame": 27,
+      "counter": 0,
+      "instructions": 264,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        15
+      ],
+      "ports": [],
+      "frame_calls": [
+        43208,
+        43215,
+        43218,
+        43221
+      ],
+      "effect_state": 0,
+      "effect_frames": 0,
+      "effects_enabled": 0,
+      "effect_render_calls": 0,
+      "effect_resume_checks": [],
+      "effect_zero_depth_branches": [],
+      "independent_raster_cases": [],
+      "component_reference_path": []
+    }
+  ],
+  "full_UpdateObjects_calls": 27,
+  "component_update_bank_checks": 19,
+  "original_OBJECT3D_and_CONTROL_loaded": true,
+  "reference_LOG_EXP_tables_prepared": true,
+  "RAM_not_reset_between_calls": true,
+  "external_registers_and_frame_prepared": true,
+  "prepared_single_active_class3_State07": false,
+  "prepared_single_active_class3_State06": true,
+  "actual_State06_creator_in_UpdateObjects": true,
+  "visual_effect_updates_executed": true,
+  "intermediate_scaled_vector_and_body_motion_executed": true,
+  "continuous_entry": 43208,
+  "continuous_stop": 43224,
+  "continued_until_effect_disabled": true,
+  "parent_release_pass": 19,
+  "original_render_setup": {
+    "entry": 57415,
+    "stop": 57536,
+    "instructions": 108,
+    "ports": [
+      [
+        32765,
+        19
+      ],
+      [
+        32765,
+        16
+      ]
+    ],
+    "coefficients": [
+      127,
+      0,
+      0,
+      0,
+      127,
+      0,
+      0,
+      0,
+      127
+    ]
+  },
+  "prepared_positive_component2": true,
+  "independent_raster_comparison": true,
+  "independently_compared_raster_calls": 26,
+  "raster_bytes_compared": 79872,
+  "disabled_effect_pass_RAM_and_writes_checked": true,
+  "all_game_frame_phases_executed": false,
+  "full_handler_register_and_write_contract_compared": false,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

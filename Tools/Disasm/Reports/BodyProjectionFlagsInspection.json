@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "method": "conservative_local_CFG_register_bank_and_shadow_stack_analysis",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "9f0808d9fa50eaa8f7f9f5b8dc92824e446c80d6f6b11ea6aaf3bf1027a5e37b",
+  "original_kernel_sha256": "a364ce295f8508c8e709437d8e9dfe7612befd36350c74b37e44fb61cd82cf26",
+  "original_kernel_bytes": 626,
+  "original_instructions_checked": 336,
+  "abstract_states": 739,
+  "ordinary_entry": 53003,
+  "end_exclusive": 53629,
+  "maximum_shadow_stack_words": 4,
+  "external_returns": [
+    {
+      "PC": 53442,
+      "register_bank": 0
+    },
+    {
+      "PC": 53589,
+      "register_bank": 0
+    }
+  ],
+  "alternate_B_writers": [
+    {
+      "address": 53004,
+      "operation": "LD BC,#0003",
+      "hex": "010300",
+      "slot": 22,
+      "offset": 3852
+    },
+    {
+      "address": 53049,
+      "operation": "SET 0,B",
+      "hex": "cbc0",
+      "slot": 22,
+      "offset": 3897
+    },
+    {
+      "address": 53083,
+      "operation": "SET 1,B",
+      "hex": "cbc8",
+      "slot": 22,
+      "offset": 3931
+    },
+    {
+      "address": 53223,
+      "operation": "SET 0,B",
+      "hex": "cbc0",
+      "slot": 22,
+      "offset": 4071
+    },
+    {
+      "address": 53267,
+      "operation": "SET 0,B",
+      "hex": "cbc0",
+      "slot": 22,
+      "offset": 4115
+    },
+    {
+      "address": 53301,
+      "operation": "SET 1,B",
+      "hex": "cbc8",
+      "slot": 22,
+      "offset": 4149
+    },
+    {
+      "address": 53431,
+      "operation": "SET 0,B",
+      "hex": "cbc0",
+      "slot": 22,
+      "offset": 4279
+    },
+    {
+      "address": 53522,
+      "operation": "SET 2,B",
+      "hex": "cbd0",
+      "slot": 22,
+      "offset": 4370
+    },
+    {
+      "address": 53531,
+      "operation": "SET 3,B",
+      "hex": "cbd8",
+      "slot": 22,
+      "offset": 4379
+    }
+  ],
+  "Flags_stores": [
+    {
+      "PC": 53099,
+      "prefix": [
+        {
+          "address": 53096,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 22,
+          "offset": 3944
+        },
+        {
+          "address": 53097,
+          "operation": "LD A,B",
+          "hex": "78",
+          "slot": 22,
+          "offset": 3945
+        },
+        {
+          "address": 53098,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 22,
+          "offset": 3946
+        },
+        {
+          "address": 53099,
+          "operation": "LD (#D17F),A",
+          "hex": "327fd1",
+          "slot": 22,
+          "offset": 3947
+        }
+      ],
+      "unique_sequential_value_source": true
+    },
+    {
+      "PC": 53317,
+      "prefix": [
+        {
+          "address": 53314,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 22,
+          "offset": 4162
+        },
+        {
+          "address": 53315,
+          "operation": "LD A,B",
+          "hex": "78",
+          "slot": 22,
+          "offset": 4163
+        },
+        {
+          "address": 53316,
+          "operation": "EXX",
+          "hex": "d9",
+          "slot": 22,
+          "offset": 4164
+        },
+        {
+          "address": 53317,
+          "operation": "LD (#D17F),A",
+          "hex": "327fd1",
+          "slot": 22,
+          "offset": 4165
+        }
+      ],
+      "unique_sequential_value_source": true
+    }
+  ],
+  "written_Flags_allowed_mask": 15,
+  "upper_bits_zero_at_both_direct_stores": true,
+  "all_conditional_branches_explored_without_numeric_feasibility_filter": true,
+  "ordinary_entry_and_immutable_code_and_nonoverlapping_stack_required": true,
+  "interrupt_or_external_register_interference_excluded": true,
+  "unwritten_Flags_on_early_reject_may_retain_previous_bits": true,
+  "other_entrypoints_or_external_writers_exhausted": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

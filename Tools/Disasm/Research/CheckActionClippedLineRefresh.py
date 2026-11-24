@@ -195,7 +195,7 @@ def check_queue_alias(projected=False):
     print('Непрерывный DBBD, отсечение и линия:',result['cases'],'профилей, изменено поле узла',changed,flush=True)
 
 
-def check_original_st11_gate(accepted_base_first=None):
+def check_original_st11_gate(accepted_base_first=None, *, projection_base=None):
     """Исходное ребро St11 не отменяет ранний отказ другой вершины полного объекта."""
     from ActionModelPhysicalData import model_path,parse
     from CheckActionRenderMatrix import OUTPUT
@@ -220,6 +220,9 @@ def check_original_st11_gate(accepted_base_first=None):
     assert primitive['indices']==[10,80,60]
     coefficients=((90,166,0),(90,90,0),(0,0,127))
     base=(38,1248,232) if accepted_base_first is None else (472,accepted_base_first&65535,0)
+    if projection_base is not None:
+        assert accepted_base_first is not None and len(projection_base)==3
+        base=tuple(projection_base)
     expected=[];vertices=[];offset=4
     for record in packet['fixed_groups']:
         words,depths=general(coefficients,record['components'])

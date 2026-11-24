@@ -25,6 +25,7 @@ def name_operands(region,function_address,operation):
         operation=operation.replace('(IX+#'+format(offset,'02X')+')','(IX + @FActionRecord.'+name+')')
     return (operation.replace('(IX+#0B)','(IX + @FActionRecord.LinkedIndex)')
             .replace('(IX+#18)','(IX + @FActionRecord.ReuseByte)')
+            .replace('BIT 3,','BIT @ActionMissileCreateConst.ParamSelectBit,')
             .replace('CALL #E6B5','CALL @Action.RecordIXToIndex.Entry')
             .replace('JP #60E8','JP @Action.CreateLinkedMissileRecord.Entry')
             .replace('LD A, #0A','LD A, @ActionMissileCreateConst.FallbackParam')

@@ -1,0 +1,988 @@
+{
+  "passed": true,
+  "producer_sha256": "536608018ef5910d3d10d658c1751729232fc44aba6bea2e83802267077e2b02",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "seed_inspector_sha256": "8972a8db95dcc613670beb5674a2a28b765b829ad7784ae22d679a4edd94b4ae",
+  "checked_original_instructions": 412,
+  "direct_MoveItemToTail_callers": [
+    26849,
+    30922,
+    32546,
+    40576,
+    52147,
+    52222,
+    52278,
+    52353
+  ],
+  "RestoreItemBounds_prepared_direct_entries": [
+    {
+      "caller_PC": 30064,
+      "setup_PC": 30061,
+      "setup": "LD HL,#7492",
+      "candidate": 29842
+    },
+    {
+      "caller_PC": 31381,
+      "setup_PC": 31378,
+      "setup": "LD HL,#69A8",
+      "candidate": 27048
+    },
+    {
+      "caller_PC": 31387,
+      "setup_PC": 31384,
+      "setup": "LD HL,#6A5B",
+      "candidate": 27227
+    },
+    {
+      "caller_PC": 31409,
+      "setup_PC": 31406,
+      "setup": "LD HL,#6DD4",
+      "candidate": 28116
+    },
+    {
+      "caller_PC": 31436,
+      "setup_PC": 31433,
+      "setup": "LD HL,#7B51",
+      "candidate": 31569
+    },
+    {
+      "caller_PC": 31442,
+      "setup_PC": 31439,
+      "setup": "LD HL,#7CF8",
+      "candidate": 31992
+    },
+    {
+      "caller_PC": 31448,
+      "setup_PC": 31445,
+      "setup": "LD HL,#768F",
+      "candidate": 30351
+    },
+    {
+      "caller_PC": 31454,
+      "setup_PC": 31451,
+      "setup": "LD HL,#7BA8",
+      "candidate": 31656
+    },
+    {
+      "caller_PC": 31460,
+      "setup_PC": 31457,
+      "setup": "LD HL,#7C1E",
+      "candidate": 31774
+    },
+    {
+      "caller_PC": 31466,
+      "setup_PC": 31463,
+      "setup": "LD HL,#7C7E",
+      "candidate": 31870
+    },
+    {
+      "caller_PC": 31472,
+      "setup_PC": 31469,
+      "setup": "LD HL,#7CB6",
+      "candidate": 31926
+    },
+    {
+      "caller_PC": 31478,
+      "setup_PC": 31475,
+      "setup": "LD HL,#7D24",
+      "candidate": 32036
+    },
+    {
+      "caller_PC": 31484,
+      "setup_PC": 31481,
+      "setup": "LD HL,#7D53",
+      "candidate": 32083
+    },
+    {
+      "caller_PC": 31490,
+      "setup_PC": 31487,
+      "setup": "LD HL,#6DA8",
+      "candidate": 28072
+    },
+    {
+      "caller_PC": 31496,
+      "setup_PC": 31493,
+      "setup": "LD HL,#788C",
+      "candidate": 30860
+    },
+    {
+      "caller_PC": 32138,
+      "setup_PC": 32135,
+      "setup": "LD HL,#6FC5",
+      "candidate": 28613
+    },
+    {
+      "caller_PC": 32144,
+      "setup_PC": 32141,
+      "setup": "LD HL,#AA4F",
+      "candidate": 43599
+    },
+    {
+      "caller_PC": 32150,
+      "setup_PC": 32147,
+      "setup": "LD HL,#AA85",
+      "candidate": 43653
+    },
+    {
+      "caller_PC": 32172,
+      "setup_PC": 32169,
+      "setup": "LD HL,#7D77",
+      "candidate": 32119
+    },
+    {
+      "caller_PC": 32178,
+      "setup_PC": 32175,
+      "setup": "LD HL,#7071",
+      "candidate": 28785
+    },
+    {
+      "caller_PC": 32204,
+      "setup_PC": 32201,
+      "setup": "LD HL,#6AB6",
+      "candidate": 27318
+    },
+    {
+      "caller_PC": 32210,
+      "setup_PC": 32207,
+      "setup": "LD HL,#7B40",
+      "candidate": 31552
+    },
+    {
+      "caller_PC": 32216,
+      "setup_PC": 32213,
+      "setup": "LD HL,#7B25",
+      "candidate": 31525
+    },
+    {
+      "caller_PC": 32222,
+      "setup_PC": 32219,
+      "setup": "LD HL,#7227",
+      "candidate": 29223
+    },
+    {
+      "caller_PC": 32248,
+      "setup_PC": 32245,
+      "setup": "LD HL,#7A15",
+      "candidate": 31253
+    },
+    {
+      "caller_PC": 32254,
+      "setup_PC": 32251,
+      "setup": "LD HL,#7A82",
+      "candidate": 31362
+    },
+    {
+      "caller_PC": 32260,
+      "setup_PC": 32257,
+      "setup": "LD HL,#7A55",
+      "candidate": 31317
+    },
+    {
+      "caller_PC": 32266,
+      "setup_PC": 32263,
+      "setup": "LD HL,#67E0",
+      "candidate": 26592
+    },
+    {
+      "caller_PC": 32272,
+      "setup_PC": 32269,
+      "setup": "LD HL,#6945",
+      "candidate": 26949
+    },
+    {
+      "caller_PC": 32278,
+      "setup_PC": 32275,
+      "setup": "LD HL,#6877",
+      "candidate": 26743
+    },
+    {
+      "caller_PC": 40564,
+      "setup_PC": 40561,
+      "setup": "LD HL,#7583",
+      "candidate": 30083
+    },
+    {
+      "caller_PC": 42982,
+      "setup_PC": 42979,
+      "setup": "LD HL,#6BA5",
+      "candidate": 27557
+    },
+    {
+      "caller_PC": 42988,
+      "setup_PC": 42985,
+      "setup": "LD HL,#7637",
+      "candidate": 30263
+    },
+    {
+      "caller_PC": 42994,
+      "setup_PC": 42991,
+      "setup": "LD HL,#751B",
+      "candidate": 29979
+    },
+    {
+      "caller_PC": 43110,
+      "setup_PC": 43107,
+      "setup": "LD HL,#6E8A",
+      "candidate": 28298
+    }
+  ],
+  "prepared_entry_count": 35,
+  "restored_HL_pointer_cases": 65536,
+  "index_read_offsets": [
+    1,
+    2
+  ],
+  "proven_call_PC": 52147,
+  "proven_candidate_set": [
+    26592,
+    26743,
+    26949,
+    27048,
+    27227,
+    27318,
+    27557,
+    28072,
+    28116,
+    28298,
+    28613,
+    28785,
+    29223,
+    29842,
+    29979,
+    30083,
+    30263,
+    30351,
+    30860,
+    31061,
+    31253,
+    31317,
+    31362,
+    31390,
+    31412,
+    31499,
+    31525,
+    31552,
+    31569,
+    31656,
+    31774,
+    31870,
+    31926,
+    31992,
+    32036,
+    32083,
+    32119,
+    32153,
+    32181,
+    32225,
+    32281,
+    32529,
+    32565,
+    42734,
+    43599,
+    43653
+  ],
+  "repaint_dispatched_candidates": {
+    "proven_call_PC": 52222,
+    "entries": [
+      {
+        "action_entry": 26682,
+        "gate": 52192,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 26682
+      },
+      {
+        "action_entry": 27661,
+        "gate": 52194,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 27661
+      },
+      {
+        "action_entry": 43608,
+        "gate": 52194,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 43608
+      },
+      {
+        "action_entry": 26484,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 26484
+      },
+      {
+        "action_entry": 26902,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 26902
+      },
+      {
+        "action_entry": 27003,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 27003
+      },
+      {
+        "action_entry": 27104,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 27104
+      },
+      {
+        "action_entry": 27270,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 27270
+      },
+      {
+        "action_entry": 27372,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 27372
+      },
+      {
+        "action_entry": 28101,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 28101
+      },
+      {
+        "action_entry": 28290,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 28290
+      },
+      {
+        "action_entry": 28316,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 28316
+      },
+      {
+        "action_entry": 28657,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 28657
+      },
+      {
+        "action_entry": 29045,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 29045
+      },
+      {
+        "action_entry": 29729,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 29729
+      },
+      {
+        "action_entry": 29866,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 29866
+      },
+      {
+        "action_entry": 30012,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 30012
+      },
+      {
+        "action_entry": 30108,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 30108
+      },
+      {
+        "action_entry": 30329,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 30329
+      },
+      {
+        "action_entry": 30779,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 30779
+      },
+      {
+        "action_entry": 31051,
+        "gate": 52203,
+        "transfer": "CALL",
+        "input_HL_from_dispatcher": 31051
+      }
+    ],
+    "all_registered_direct_gate_body_references": [
+      {
+        "phase": "Station",
+        "PC": 26484,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 26682,
+        "operation": "CALL #CBE0",
+        "target": 52192
+      },
+      {
+        "phase": "Station",
+        "PC": 26902,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 27003,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 27104,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 27270,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 27372,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 27661,
+        "operation": "CALL #CBE2",
+        "target": 52194
+      },
+      {
+        "phase": "Station",
+        "PC": 28101,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 28290,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 28316,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 28657,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 29045,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 29729,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 29866,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 30012,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 30108,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 30329,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 30779,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 31051,
+        "operation": "CALL #CBEB",
+        "target": 52203
+      },
+      {
+        "phase": "Station",
+        "PC": 43608,
+        "operation": "CALL #CBE2",
+        "target": 52194
+      },
+      {
+        "phase": "Station",
+        "PC": 52201,
+        "operation": "JR #CBF2",
+        "target": 52210
+      },
+      {
+        "phase": "Controls",
+        "PC": 52132,
+        "operation": "JP P,#CBF0",
+        "target": 52208
+      },
+      {
+        "phase": "Controls",
+        "PC": 52146,
+        "operation": "JR C,#CBE4",
+        "target": 52196
+      }
+    ],
+    "interior_KeepSelector_calls_included": true,
+    "other_phase_numeric_targets_not_treated_as_Station_entries": true,
+    "candidate_equals_incoming_event_action_address": true,
+    "candidate_is_DrawHandler_claimed": false,
+    "CloseActiveItem_saved_HL_restoration_checked": true,
+    "original_EventHandler_words_and_dispatcher_path_required": true,
+    "child_calls_preserve_saved_stack_words_required": true,
+    "arbitrary_indirect_or_direct_non_dispatch_entries_covered": false
+  },
+  "status_dispatched_candidate": {
+    "proven_call_PC": 32546,
+    "action_entry": 32538,
+    "candidate": 32538,
+    "original_dispatcher_entry_required": true,
+    "TrackItemGeometry_preserves_HL_contract_required": true,
+    "CloseActiveItem_saved_HL_restoration_required": true
+  },
+  "activation_candidates": {
+    "proven_call_PCs": [
+      52278,
+      52353
+    ],
+    "station_entries": [
+      {
+        "caller_PC": 31171,
+        "candidate": 31175,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31265,
+        "candidate": 31268,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31329,
+        "candidate": 31332,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31374,
+        "candidate": 31378,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31402,
+        "candidate": 31406,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31424,
+        "candidate": 31428,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31511,
+        "candidate": 31514,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31537,
+        "candidate": 31540,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31564,
+        "candidate": 31568,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31581,
+        "candidate": 31585,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31676,
+        "candidate": 31680,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31840,
+        "candidate": 31844,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31882,
+        "candidate": 31886,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 31938,
+        "candidate": 31942,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32004,
+        "candidate": 32008,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32048,
+        "candidate": 32052,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32095,
+        "candidate": 32099,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32131,
+        "candidate": 32135,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32165,
+        "candidate": 32169,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32193,
+        "candidate": 32197,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32237,
+        "candidate": 32241,
+        "origin": "immediate_LD_HL"
+      },
+      {
+        "caller_PC": 32342,
+        "candidate": 32342,
+        "origin": "original_EventHandler_plus_3_from_dispatcher"
+      },
+      {
+        "caller_PC": 43577,
+        "candidate": 43581,
+        "origin": "immediate_LD_HL"
+      }
+    ],
+    "separate_program_phase_calls": [
+      {
+        "phase": "Action",
+        "PC": 52248
+      },
+      {
+        "phase": "Action",
+        "PC": 52253
+      },
+      {
+        "phase": "ThreeD",
+        "PC": 52248
+      },
+      {
+        "phase": "ThreeD",
+        "PC": 52253
+      }
+    ],
+    "immediate_HL_entries": 22,
+    "dispatcher_flight_entry": 32342,
+    "TrackItemGeometry_preserves_HL_contract_required": true,
+    "unknown_indirect_entries_exhausted": false
+  },
+  "geometry_contract_evidence": {
+    "path": "Tools/Disasm/Reports/TrackGeometryVerification.json",
+    "sha256": "237a2cb48eafd6c1a5a5e33358eb52ead10f4d74b134641cd58e204063a87106",
+    "cases": 18432,
+    "original_physical_station_sha256_checked": true,
+    "saved_HL_push_pop_code_checked": true,
+    "CPU_reexecuted": false,
+    "all_possible_native_inputs_proved": false
+  },
+  "conditionally_proven_candidate_call_PCs": [
+    52147,
+    52222,
+    32546,
+    52278,
+    52353,
+    40576
+  ],
+  "CloseActiveItem_candidate_contexts": {
+    "internal_MoveItemToTail_call": 40576,
+    "direct_close_callers": [
+      32543,
+      39646,
+      52219,
+      52367
+    ],
+    "status_call": {
+      "PC": 32543,
+      "candidate": 32538,
+      "original_dispatcher_path_required": true
+    },
+    "repaint_call": {
+      "PC": 52219,
+      "candidates": [
+        26682,
+        27661,
+        43608,
+        26484,
+        26902,
+        27003,
+        27104,
+        27270,
+        27372,
+        28101,
+        28290,
+        28316,
+        28657,
+        29045,
+        29729,
+        29866,
+        30012,
+        30108,
+        30329,
+        30779,
+        31051
+      ],
+      "original_dispatcher_path_required": true
+    },
+    "activate_call": {
+      "PC": 52367,
+      "candidate": 39512
+    },
+    "main_loop_call": {
+      "PC": 39646,
+      "counter_call": 39621,
+      "active_counter_candidate": "word stored at A6EF",
+      "normal_initialized_counter_index": 1,
+      "active_counter_children_preserve_HL_contracts_required": [
+        "FillItemBitmap",
+        "DrawGlyph"
+      ],
+      "RestoreTextWindow_and_MergeActionInputs_do_not_modify_HL": true,
+      "disabled_counter_preserves_pre_counter_HL": true,
+      "disabled_counter_candidate_bounded": false,
+      "disabled_counter_pulse_zero_candidate": 39512,
+      "disabled_counter_return_candidates_under_original_script_contracts": [
+        39512,
+        49383,
+        49411
+      ],
+      "active_counter_canonical_item_index_range_required": [
+        0,
+        45
+      ],
+      "allowed_counter_opcodes_required": [
+        33,
+        201
+      ],
+      "conditional_candidate_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        39512,
+        49383,
+        49411
+      ],
+      "earlier_periodic_and_hover_HL_erased_at": 39570,
+      "pulse_zero_skips_LANG_at": 39579,
+      "reaching_PollActions_without_transition_handoff_required": true,
+      "SaveTextWindow_does_not_modify_HL": true,
+      "remaining_disabled_counter_frontier": "Runtime preservation of original script and helper contracts",
+      "runtime_counter_index_and_opcode_invariant_proved": false
+    },
+    "conditional_candidate_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      26484,
+      26682,
+      26902,
+      27003,
+      27104,
+      27270,
+      27372,
+      27661,
+      28101,
+      28290,
+      28316,
+      28657,
+      29045,
+      29729,
+      29866,
+      30012,
+      30108,
+      30329,
+      30779,
+      31051,
+      32538,
+      39512,
+      43608,
+      49383,
+      49411
+    ],
+    "conditionally_bounded_under_declared_entry_contracts": true,
+    "parking_evidence": {
+      "path": "Tools/Disasm/Reports/ParkingScriptReturnHLVerification.json",
+      "sha256": "4ab80db12705808556d5306c1b1715df4a78bf2f2aa9196208686f59a7330df6",
+      "CPU_profiles": 254,
+      "CPU_reexecuted": false,
+      "source_flow_assumptions": [
+        "Событие X=16 и исходный поток сценария сохранны",
+        "Прочие корневые блоки пропущены по договору условного блока",
+        "Чтения полей, выражения и присваивания нормально возвращаются по своим договорам",
+        "QueueTextRowForLang сохраняет IX через штатную обёртку и нормально возвращается",
+        "Сохранённый SP, таблицы команд и код не повреждены",
+        "IRQ/NMI не вмешиваются"
+      ]
+    },
+    "saved_HL_is_passed_to_internal_move_before_callback": true,
+    "all_four_caller_contexts_unconditionally_closed": false,
+    "arbitrary_indirect_entries_covered": false
+  },
+  "unknown_index_values_do_not_change_candidate_pointer": true,
+  "found_branch_uses_existing_list_pointer": true,
+  "append_branch_uses_incoming_candidate": true,
+  "retained_CPU_evidence": {
+    "path": "Tools/Disasm/Reports/MoveDrawItemVerification.json",
+    "sha256": "ad5de33ac4e60d0630ab83b1255557132a7c4d964e1ddfbbc280091db11de2ed",
+    "cases": 29580,
+    "original_physical_station_sha256_checked": true,
+    "CPU_reexecuted": false
+  },
+  "candidate_excluded_from_CopyWindowIcon": true,
+  "remaining_direct_callers_without_candidate_proof": [
+    26849,
+    30922
+  ],
+  "assumptions": [
+    "Вход RestoreItemBounds получен из одного из 35 проверенных прямых вызовов",
+    "Исходные opcode, непосредственные операнды и стек не повреждены",
+    "MoveItemToTail и список удовлетворяют своим отдельным предусловиям",
+    "Нет вмешательства IRQ/NMI и посторонних писателей в рассматриваемом префиксе"
+  ],
+  "arbitrary_indirect_entry_to_RestoreItemBounds_covered": false,
+  "candidate_index_matches_original_item_proved": false,
+  "runtime_draw_list_membership_invariant_proved": false,
+  "CopyWindowIcon_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

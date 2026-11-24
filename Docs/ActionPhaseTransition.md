@@ -1,5 +1,8 @@
 # Проверка переходов к ожиданию и фазовому смещению
 
+База IX пяти локальных писателей и связь с State03/State0F проверены
+в [адресном разборе общих переходов фаз](ActionWideVectorState.md#ix-общих-переходов-фаз-и-раннего-сближения).
+
 [CheckObjectPhaseTransition](../Source/Action/CheckObjectPhaseTransition.asm)
 занимает E935..E97B ACTION банка 0. IX указывает изменяемую
 [FActionRecord](ActionObjectRecords.md). Байты оригинала и порядок записей

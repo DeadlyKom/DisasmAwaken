@@ -1,0 +1,1335 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1ca5dbd35c03257d7acc51b36fd8e4c3c6fbf12bc92afa29cf63972dfff19a46",
+  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "documented_source_sha256": "031b3ea0fe5b378de0df1cfdb7aaef86e14dcde6dc570719c337f7bf8b95dbb4",
+  "constant_source_sha256": "14f25e278804d1e7f058196144d08151e7427c67694b9a3ee52f3d4334d5b035",
+  "source_comparison": [
+    1325,
+    653
+  ],
+  "cases": 1179648,
+  "paths": {
+    "immediate_0": 132096,
+    "immediate_1": 1024,
+    "immediate_2": 1024,
+    "deferred": 516096,
+    "immediate_4": 1024,
+    "immediate_9": 132096,
+    "immediate_11": 132096,
+    "already_turning": 264192
+  },
+  "all_Request_TurnPending_byte_pairs": true,
+  "full_AF_domain_actions": [
+    0,
+    3,
+    9,
+    11,
+    34,
+    35,
+    255
+  ],
+  "full_R_Request_byte_pairs": true,
+  "state_addresses": [
+    18498,
+    18581
+  ],
+  "all_registers_including_T_R_I_IFF_IM_checked": true,
+  "exact_full_AF_formula": true,
+  "exact_CPU_write_sequence_checked": true,
+  "old_pending_preserved_except_deferred": true,
+  "same_value_write_observer_control": true,
+  "final_full_RAM_checked": true,
+  "own_stack_and_port_writes": 0,
+  "branch_costs_by_action": [
+    {
+      "action": 0,
+      "M1": 12,
+      "base_cycles": 98
+    },
+    {
+      "action": 1,
+      "M1": 14,
+      "base_cycles": 112
+    },
+    {
+      "action": 2,
+      "M1": 16,
+      "base_cycles": 126
+    },
+    {
+      "action": 3,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 4,
+      "M1": 18,
+      "base_cycles": 140
+    },
+    {
+      "action": 5,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 6,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 7,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 8,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 9,
+      "M1": 20,
+      "base_cycles": 154
+    },
+    {
+      "action": 10,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 11,
+      "M1": 22,
+      "base_cycles": 168
+    },
+    {
+      "action": 12,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 13,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 14,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 15,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 16,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 17,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 18,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 19,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 20,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 21,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 22,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 23,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 24,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 25,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 26,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 27,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 28,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 29,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 30,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 31,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 32,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 33,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 34,
+      "M1": 4,
+      "base_cycles": 37
+    },
+    {
+      "action": 35,
+      "M1": 6,
+      "base_cycles": 49
+    },
+    {
+      "action": 36,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 37,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 38,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 39,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 40,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 41,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 42,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 43,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 44,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 45,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 46,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 47,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 48,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 49,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 50,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 51,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 52,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 53,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 54,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 55,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 56,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 57,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 58,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 59,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 60,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 61,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 62,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 63,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 64,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 65,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 66,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 67,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 68,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 69,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 70,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 71,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 72,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 73,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 74,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 75,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 76,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 77,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 78,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 79,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 80,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 81,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 82,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 83,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 84,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 85,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 86,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 87,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 88,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 89,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 90,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 91,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 92,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 93,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 94,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 95,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 96,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 97,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 98,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 99,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 100,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 101,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 102,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 103,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 104,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 105,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 106,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 107,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 108,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 109,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 110,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 111,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 112,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 113,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 114,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 115,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 116,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 117,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 118,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 119,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 120,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 121,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 122,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 123,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 124,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 125,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 126,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 127,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 128,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 129,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 130,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 131,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 132,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 133,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 134,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 135,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 136,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 137,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 138,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 139,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 140,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 141,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 142,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 143,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 144,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 145,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 146,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 147,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 148,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 149,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 150,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 151,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 152,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 153,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 154,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 155,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 156,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 157,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 158,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 159,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 160,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 161,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 162,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 163,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 164,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 165,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 166,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 167,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 168,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 169,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 170,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 171,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 172,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 173,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 174,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 175,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 176,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 177,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 178,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 179,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 180,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 181,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 182,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 183,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 184,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 185,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 186,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 187,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 188,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 189,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 190,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 191,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 192,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 193,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 194,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 195,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 196,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 197,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 198,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 199,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 200,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 201,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 202,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 203,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 204,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 205,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 206,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 207,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 208,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 209,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 210,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 211,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 212,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 213,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 214,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 215,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 216,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 217,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 218,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 219,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 220,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 221,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 222,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 223,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 224,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 225,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 226,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 227,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 228,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 229,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 230,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 231,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 232,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 233,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 234,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 235,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 236,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 237,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 238,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 239,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 240,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 241,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 242,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 243,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 244,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 245,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 246,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 247,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 248,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 249,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 250,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 251,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 252,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 253,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 254,
+      "M1": 22,
+      "base_cycles": 163
+    },
+    {
+      "action": 255,
+      "M1": 22,
+      "base_cycles": 163
+    }
+  ],
+  "full_Request_TurnPending_AF_R_hardware_cartesian_domain_exhausted": false,
+  "contention_IRQ_and_NMI_excluded": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "post_model_comment_refresh_source_byte_comparison": [
+    1325,
+    653
+  ]
+}

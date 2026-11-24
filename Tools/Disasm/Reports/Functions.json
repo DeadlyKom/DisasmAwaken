@@ -3106,12 +3106,12 @@
   },
   {
     "region": "Action",
-    "name": "FindFilteredRecordOr26",
+    "name": "FindFilteredRecordOrPlayer",
     "address": 59106,
     "slot": 17,
     "offset": 34530,
     "end_offset": 34573,
-    "path": "Source/Action/FindFilteredRecordOr26.asm",
+    "path": "Source/Action/FindFilteredRecordOrPlayer.asm",
     "description": "Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18",
     "semantic_status": "described"
   },
@@ -11719,6 +11719,28 @@
     "description": "Общее действие панели миссии и условное закрытие трёх связанных панелей",
     "semantic_status": "described",
     "path": "Source/Station/HandleMissionGroupAction.asm"
+  },
+  {
+    "region": "Station",
+    "name": "ReturnLegacyMissionAction",
+    "address": 43650,
+    "slot": 4,
+    "offset": 19074,
+    "end_offset": 19075,
+    "description": "Сохранённый обычный возврат после действия панели контракта",
+    "semantic_status": "described",
+    "path": "Source/Station/ReturnLegacyMissionAction.asm"
+  },
+  {
+    "region": "Station",
+    "name": "ReturnLegacyMissionSelection",
+    "address": 43651,
+    "slot": 4,
+    "offset": 19075,
+    "end_offset": 19076,
+    "description": "Сохранённый возврат архивной проверки селектора панели контракта",
+    "semantic_status": "described",
+    "path": "Source/Station/ReturnLegacyMissionSelection.asm"
   },
   {
     "region": "Station",

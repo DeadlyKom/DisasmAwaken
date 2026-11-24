@@ -1,11 +1,11 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "59be78ded4b26f92ab008514279c33d5da3016e3e099defe80031b5f135fc621",
+  "source_script_sha256": "57df93114fc261ffdaf11882b5c8f7fccd11e01eadc8c148b1bcdaa60f54fcfe",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
   "screens_report_sha256": "f5ff6d2e83819d3329ba455516410e945bf687c92c9c0d3591ac21e4ade0fb5c",
   "binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
-  "previous_block_report_sha256": "373dbdb2f4f49901b3008c18edc5a0d18c0e33db22f906ed58ccdd683c68cdaf",
+  "previous_block_report_sha256": "595a1444cce82e05de1e111d02dc0781ad9144c9b30325e29d40c782a2063500",
   "direct_station_callers": [
     {
       "region": "StationBoot",
@@ -23,6 +23,15 @@
         "9F9C": 5049,
         "9FB5": 41
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1095,
+        "9FBC": 41,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 680
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "da399f2940b2e17114eec2aaf7fc33e1eedbb8ba0da70dccddb7bcdc5f26130f",
       "all_bound_indices_preserved": true
     },
@@ -36,6 +45,15 @@
         "9F9C": 5519,
         "9FB5": 28
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1121,
+        "9FBC": 28,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 210
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "519ba4782e7bacb65056007e2dbf42f17e0a25e1cc0729832b1cc378015e5d27",
       "all_bound_indices_preserved": true
     },
@@ -49,6 +67,15 @@
         "9F9C": 5574,
         "9FB5": 38
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 632,
+        "9FBC": 38,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 624
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "51983d524e243776a734fce42bddadf7f0de034d9c4c782ac954b6e8c3e3e3ed",
       "all_bound_indices_preserved": true
     },
@@ -62,6 +89,15 @@
         "9F9C": 5645,
         "9FB5": 55
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 935,
+        "9FBC": 55,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 216
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "36fefbc9e13cbb06411d04bca740284d0be1412dd52e8adb93fae5d861ffc050",
       "all_bound_indices_preserved": true
     },
@@ -75,6 +111,15 @@
         "9F9C": 5866,
         "9FB5": 12
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 828,
+        "9FBC": 12,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 188
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "a107cd1bba08818374ce427c3c58c3a29063fe0645c77e169978d4d08989228e",
       "all_bound_indices_preserved": true
     },
@@ -88,6 +133,15 @@
         "9F9C": 5036,
         "9FB5": 59
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1168,
+        "9FBC": 59,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 584
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "e597250ef149848f9a58b2eb41d375863210946c99d39a4627f80ac25e78a52a",
       "all_bound_indices_preserved": true
     },
@@ -101,6 +155,15 @@
         "9F9C": 4011,
         "9FB5": 55
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1707,
+        "9FBC": 55,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 1078
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "5ac91ad32f3bdec0e1e2cd3f9f02fb07ea8f6f5a553f31cab2abf79015aa34a1",
       "all_bound_indices_preserved": true
     },
@@ -114,6 +177,15 @@
         "9F9C": 5181,
         "9FB5": 57
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1265,
+        "9FBC": 57,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 346
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "d456e7107e22e60e63ae0eebf763cc937af1b7fa5d9cf4fb0b0efaecf5a818db",
       "all_bound_indices_preserved": true
     },
@@ -127,6 +199,15 @@
         "9F9C": 5063,
         "9FB5": 59
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1381,
+        "9FBC": 59,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 344
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "b76e9c63c25c677182983fa49ea15db23c9c2ae6fb06b6328be13eef76c91fea",
       "all_bound_indices_preserved": true
     },
@@ -140,6 +221,15 @@
         "9F9C": 5210,
         "9FB5": 30
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 984,
+        "9FBC": 30,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 652
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "f3ea50f558db33327812f23173ecae90f3f2ba7f9f86d7d1af20973e645883c9",
       "all_bound_indices_preserved": true
     },
@@ -153,6 +243,15 @@
         "9F9C": 3881,
         "9FB5": 68
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1685,
+        "9FBC": 68,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 1204
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "f41bfb54f66dbb8b14cfa34d9bd9c0ae579352e3f24c7a67ac8ad3acb4916685",
       "all_bound_indices_preserved": true
     },
@@ -166,6 +265,15 @@
         "9F9C": 5372,
         "9FB5": 47
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1156,
+        "9FBC": 47,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 284
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "f4462efadf7afb78ff41d83e9932525a821bdcb817697deb14895e11e4f200fb",
       "all_bound_indices_preserved": true
     },
@@ -179,6 +287,15 @@
         "9F9C": 4614,
         "9FB5": 53
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1666,
+        "9FBC": 53,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 520
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "9909f2216708dd5d8491fc1becc02d35dc2e7795ce40a8b5e501a3a7eb0cfa5e",
       "all_bound_indices_preserved": true
     },
@@ -192,6 +309,15 @@
         "9F9C": 4280,
         "9FB5": 73
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 1892,
+        "9FBC": 73,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 588
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "ae2f84d5f27f2707e830a91c62afe5e1286011fafbd0a1c024ecf87ffc09eb58",
       "all_bound_indices_preserved": true
     },
@@ -205,6 +331,15 @@
         "9F9C": 4276,
         "9FB5": 105
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 2206,
+        "9FBC": 105,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 214
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "799658674ded908e9f0d02a4507f1f7c1699b371829de2812834bad017dccebe",
       "all_bound_indices_preserved": true
     },
@@ -218,6 +353,15 @@
         "9F9C": 4038,
         "9FB5": 87
       },
+      "scalar_writes_by_PC": {
+        "9F3B": 2240,
+        "9FBC": 87,
+        "9FE7": 3,
+        "9FE9": 3,
+        "A00E": 454
+      },
+      "scalar_tail_six_bytes_match": true,
+      "scalar_writes_avoid_interface_Flags": true,
       "output_sha256": "c34c60518313d24d212d018622c3e39a58f57597706accfb33626d0b1b7a0b42",
       "all_bound_indices_preserved": true
     }
@@ -234,6 +378,56 @@
   },
   "block_destination_envelope": [
     49153,
+    56063
+  ],
+  "newly_covered_scalar_sites": [
+    40763,
+    40892,
+    40935,
+    40937,
+    40974
+  ],
+  "scalar_writes_by_PC": {
+    "9F3B": 21961,
+    "9FBC": 867,
+    "9FE7": 48,
+    "9FE9": 48,
+    "A00E": 8186
+  },
+  "scalar_destination_domains": {
+    "9F3B": {
+      "minimum": 49152,
+      "maximum": 55983,
+      "distinct_addresses": 6070
+    },
+    "9FBC": {
+      "minimum": 49163,
+      "maximum": 55878,
+      "distinct_addresses": 811
+    },
+    "9FE7": {
+      "minimum": 56058,
+      "maximum": 56062,
+      "distinct_addresses": 3
+    },
+    "9FE9": {
+      "minimum": 56059,
+      "maximum": 56063,
+      "distinct_addresses": 3
+    },
+    "A00E": {
+      "minimum": 49153,
+      "maximum": 55290,
+      "distinct_addresses": 4424
+    }
+  },
+  "scalar_all_46_interface_Flags_avoided": true,
+  "scalar_tail_restore_addresses": [
+    56058,
+    56059,
+    56060,
+    56061,
+    56062,
     56063
   ],
   "physical_index_overlap_for_eight_upper_banks": false,

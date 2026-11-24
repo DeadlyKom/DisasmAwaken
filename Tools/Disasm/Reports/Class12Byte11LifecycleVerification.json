@@ -1,0 +1,332 @@
+{
+  "passed": true,
+  "cases": 512,
+  "handler_calls": 12288,
+  "producer_sha256": "f9cd3235502f894abd48d02375da40be2c94c7eb0a64c4ac45af22dca71a30fe",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "original_state_handler_table": {
+    "slot": 17,
+    "offset": 36688,
+    "length": 44,
+    "kind": "typed_data",
+    "path": "Source/Action/Data/ObjectStateHandlers.asm",
+    "origin": 61264,
+    "sha256": "959c4c2f7e278af9ab6169e3d9416288699e575e6f511e78aefe36d1745b4ec1"
+  },
+  "original_ACTION_instructions_checked": 12040,
+  "profiles": [
+    {
+      "initial_R": 0,
+      "history": [
+        [
+          9,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          9,
+          0
+        ],
+        [
+          9,
+          9,
+          0
+        ]
+      ],
+      "all_record_byte11_writes": [
+        [
+          8593,
+          70
+        ],
+        [
+          8657,
+          70
+        ]
+      ],
+      "normalized_result_sha256": "3c9637f0ab716c5d7ff06a0d3fbd82b82fd56310f80a439037ee419b3267cf6e",
+      "all_record_byte11_read_count": 0,
+      "paging_writes": [],
+      "final_child_states": [
+        2,
+        2
+      ],
+      "parent_free_searches": []
+    },
+    {
+      "initial_R": 128,
+      "history": [
+        [
+          9,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          2
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          11,
+          1
+        ],
+        [
+          11,
+          9,
+          0
+        ],
+        [
+          9,
+          9,
+          0
+        ]
+      ],
+      "all_record_byte11_writes": [
+        [
+          8593,
+          70
+        ],
+        [
+          8657,
+          70
+        ]
+      ],
+      "normalized_result_sha256": "170c2d6e12f5f14529213a1fcd8094d0994ee13b2432da144114d55a14ed181e",
+      "all_record_byte11_read_count": 0,
+      "paging_writes": [],
+      "final_child_states": [
+        2,
+        2
+      ],
+      "parent_free_searches": []
+    }
+  ],
+  "dependency_sha256": {
+    "CheckClass12State09Byte11.py": "bf2623a454bf25fa1301cd8c0ed5ad051aa5f40156336df4daea9875dfb38a30",
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920"
+  },
+  "parent_byte11_reads": 0,
+  "all_record_byte11_reads": 0,
+  "parent_byte11_writes": 0,
+  "full_list_geometry_resource": [],
+  "child_byte11_writes_per_case": [
+    2,
+    2
+  ],
+  "other_record_State07_initializations_per_case": [
+    0,
+    0
+  ],
+  "normalized_all_eight_banks_and_registers_equal": true,
+  "state_and_counter_not_reassigned_between_calls": true,
+  "prepared_list_and_initial_registers": true,
+  "complete_UpdateObjects_executed": false,
+  "real_time_or_frame_period_proved": false,
+  "IRQ_execution": false,
+  "other_lists_states_and_all_initial_registers_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

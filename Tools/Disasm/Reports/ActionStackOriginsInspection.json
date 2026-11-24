@@ -38,7 +38,10 @@
           "target_bank": 5
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 27712,
@@ -73,7 +76,10 @@
           "target_bank": 5
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 27825,
@@ -108,7 +114,10 @@
           "target_bank": 5
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 28113,
@@ -145,7 +154,10 @@
           "writer_offset": 4099
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 16914,
@@ -159,7 +171,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "hyperjump_CPU_stack_reset",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 16960,
@@ -173,7 +188,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "hyperjump_CPU_stack_reset",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29512,
@@ -187,7 +205,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "tractor_component_pointer",
+      "documentation_from_project_root": "Docs/ActionTractorCollect.md#адресная-граница-стека-компонент",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29543,
@@ -201,7 +222,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "tractor_component_pointer",
+      "documentation_from_project_root": "Docs/ActionTractorCollect.md#адресная-граница-стека-компонент",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29544,
@@ -215,7 +239,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "tractor_component_pointer",
+      "documentation_from_project_root": "Docs/ActionTractorCollect.md#адресная-граница-стека-компонент",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29573,
@@ -229,7 +256,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "tractor_component_pointer",
+      "documentation_from_project_root": "Docs/ActionTractorCollect.md#адресная-граница-стека-компонент",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29574,
@@ -243,7 +273,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "tractor_component_pointer",
+      "documentation_from_project_root": "Docs/ActionTractorCollect.md#адресная-граница-стека-компонент",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 29603,
@@ -278,7 +311,10 @@
           "target_bank": 5
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44295,
@@ -313,7 +349,10 @@
           "target_bank": 2
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44884,
@@ -327,7 +366,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44903,
@@ -341,7 +383,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44939,
@@ -355,7 +400,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44959,
@@ -369,7 +417,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 44996,
@@ -383,7 +434,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 45016,
@@ -397,7 +451,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_vector_accumulator",
+      "documentation_from_project_root": "Docs/UnclassifiedRanges.md#арифметический-sp-в-векторном-вычислителе",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 53518,
@@ -411,7 +468,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "work_buffer_descending_write_start",
+      "documentation_from_project_root": "Docs/ActionWorkBuffer.md",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 53544,
@@ -448,7 +508,10 @@
           "writer_offset": 28938
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 53859,
@@ -484,7 +547,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 54723,
@@ -498,7 +564,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "polygon_scratch_stack_start",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#граница-временного-стека-заливки",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 54936,
@@ -549,7 +618,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "projected_group_work_page_start",
+      "documentation_from_project_root": "Docs/ActionVertexGroup.md#два-назначения-sp",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 55196,
@@ -584,7 +656,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 56220,
@@ -598,7 +673,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "projected_point_next_pointer",
+      "documentation_from_project_root": "Docs/ActionPerspective.md#граница-рабочих-стековых-записей-одной-группы",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 56229,
@@ -612,7 +690,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "projected_point_next_pointer",
+      "documentation_from_project_root": "Docs/ActionPerspective.md#граница-рабочих-стековых-записей-одной-группы",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 56240,
@@ -626,7 +707,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "projected_point_next_pointer",
+      "documentation_from_project_root": "Docs/ActionPerspective.md#граница-рабочих-стековых-записей-одной-группы",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 56250,
@@ -640,7 +724,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "projected_point_next_pointer",
+      "documentation_from_project_root": "Docs/ActionPerspective.md#граница-рабочих-стековых-записей-одной-группы",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 56832,
@@ -654,7 +741,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "numeric_line_stride",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57068,
@@ -689,7 +779,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57299,
@@ -703,7 +796,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "face_point_read_pointer",
+      "documentation_from_project_root": "Docs/ActionFaceOrientation.md#границы-временных-стековых-чтений-точек",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57305,
@@ -717,7 +813,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "face_point_read_pointer",
+      "documentation_from_project_root": "Docs/ActionFaceOrientation.md#границы-временных-стековых-чтений-точек",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57311,
@@ -731,7 +830,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "face_point_read_pointer",
+      "documentation_from_project_root": "Docs/ActionFaceOrientation.md#границы-временных-стековых-чтений-точек",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57315,
@@ -766,7 +868,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57572,
@@ -780,7 +885,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "render_record_read_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderFrameSetup.md#адреса-при-сохранном-исходном-маркере",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57691,
@@ -794,7 +902,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "render_view_write_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderFrameSetup.md#адреса-при-сохранном-исходном-маркере",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 57778,
@@ -808,7 +919,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58508,
@@ -822,7 +936,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "queue_payload_write_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderQueueControl.md#рабочий-sp-при-произвольном-младшем-смещении",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58522,
@@ -836,7 +953,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "queue_payload_write_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderQueueControl.md#рабочий-sp-при-произвольном-младшем-смещении",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58534,
@@ -871,7 +991,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58553,
@@ -885,7 +1008,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "queue_payload_read_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderQueueControl.md#рабочий-sp-при-произвольном-младшем-смещении",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58562,
@@ -899,7 +1025,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "queue_payload_read_pointer",
+      "documentation_from_project_root": "Docs/ActionRenderQueueControl.md#рабочий-sp-при-произвольном-младшем-смещении",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58581,
@@ -934,7 +1063,10 @@
           "target_bank": 0
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58798,
@@ -948,7 +1080,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "record_component_pointer",
+      "documentation_from_project_root": "Docs/ActionRecordUpdate.md#адресная-граница-временного-sp-обычных-записей",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58839,
@@ -962,7 +1097,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "record_component_pointer",
+      "documentation_from_project_root": "Docs/ActionRecordUpdate.md#адресная-граница-временного-sp-обычных-записей",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58840,
@@ -976,7 +1114,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "record_component_pointer",
+      "documentation_from_project_root": "Docs/ActionRecordUpdate.md#адресная-граница-временного-sp-обычных-записей",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58866,
@@ -990,7 +1131,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "record_component_pointer",
+      "documentation_from_project_root": "Docs/ActionRecordUpdate.md#адресная-граница-временного-sp-обычных-записей",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58867,
@@ -1004,7 +1148,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "record_component_pointer",
+      "documentation_from_project_root": "Docs/ActionRecordUpdate.md#адресная-граница-временного-sp-обычных-записей",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58884,
@@ -1041,7 +1188,10 @@
           "writer_slot": 17
         }
       ],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     },
     {
       "pc": 58968,
@@ -1055,7 +1205,10 @@
       ],
       "operand_byte_offsets_written_by_registered_SMC": [],
       "operand_writers": [],
-      "runtime_SP_value_proved": false
+      "runtime_SP_value_proved": false,
+      "semantic_role": "restore_CPU_stack",
+      "documentation_from_project_root": "Docs/ActionArchivedFileEnd.md#переключения-sp-и-границы-доказательства",
+      "role_classification_proves_runtime_SP_value": false
     }
   ],
   "counts": {
@@ -1063,6 +1216,29 @@
     "register_pair": 19,
     "relative_adjustment": 10,
     "memory_word": 2
+  },
+  "semantic_role_classification": {
+    "covered_operations": 51,
+    "roles": {
+      "restore_CPU_stack": 16,
+      "hyperjump_CPU_stack_reset": 2,
+      "tractor_component_pointer": 5,
+      "numeric_vector_accumulator": 6,
+      "work_buffer_descending_write_start": 1,
+      "polygon_scratch_stack_start": 1,
+      "projected_group_work_page_start": 1,
+      "projected_point_next_pointer": 4,
+      "numeric_line_stride": 1,
+      "face_point_read_pointer": 3,
+      "render_record_read_pointer": 1,
+      "render_view_write_pointer": 1,
+      "queue_payload_write_pointer": 2,
+      "queue_payload_read_pointer": 2,
+      "record_component_pointer": 5
+    },
+    "conditional_address_bounds_require_the_documented_entry_and_code_assumptions": true,
+    "all_CPU_stack_values_or_game_paths_proved": false,
+    "unknown_tail_unused_proved": false
   },
   "immediate_sites_with_registered_operand_writers": 15,
   "line_stride_interval": {

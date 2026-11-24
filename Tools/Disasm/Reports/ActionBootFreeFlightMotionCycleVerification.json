@@ -1,0 +1,2609 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "completed_frames": 24,
+  "original_loader_executed": true,
+  "frames": [
+    {
+      "frame": 1,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 27
+        }
+      ],
+      "speed": 28,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 58,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 2,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 3,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 4,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 5,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 6,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 7,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 8,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 9,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 10,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 11,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 12,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 13,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 14,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 15,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 16,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 17,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 18,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 19,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 20,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 21,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 201,
+      "expected_active": [
+        0,
+        0,
+        27
+      ],
+      "after_motion": [
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "frame": 22,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            27
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 35
+        }
+      ],
+      "speed": 36,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 58,
+      "expected_active": [
+        0,
+        0,
+        35
+      ],
+      "after_motion": [
+        0,
+        0,
+        35
+      ]
+    },
+    {
+      "frame": 23,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            35
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            35
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            35
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 43
+        }
+      ],
+      "speed": 44,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 58,
+      "expected_active": [
+        0,
+        0,
+        43
+      ],
+      "after_motion": [
+        0,
+        0,
+        43
+      ]
+    },
+    {
+      "frame": 24,
+      "events": [
+        {
+          "name": "UpdateObjects",
+          "pc": 43208,
+          "active": [
+            0,
+            0,
+            43
+          ]
+        },
+        {
+          "name": "SubtractScaledWorkVector",
+          "pc": 43215,
+          "active": [
+            0,
+            0,
+            43
+          ]
+        },
+        {
+          "name": "UpdateMotionFromControls",
+          "pc": 43224,
+          "active": [
+            0,
+            0,
+            43
+          ]
+        }
+      ],
+      "products": [
+        {
+          "component": 0,
+          "pc": 28290,
+          "value": 0
+        },
+        {
+          "component": 1,
+          "pc": 28309,
+          "value": 0
+        },
+        {
+          "component": 2,
+          "pc": 28328,
+          "value": 51
+        }
+      ],
+      "speed": 52,
+      "coefficients": [
+        0,
+        0,
+        127
+      ],
+      "polarity_pairs": [
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "motion_opcode": 58,
+      "expected_active": [
+        0,
+        0,
+        51
+      ],
+      "after_motion": [
+        0,
+        0,
+        51
+      ]
+    },
+    {
+      "frame": 25,
+      "events": [],
+      "products": []
+    }
+  ],
+  "full_motion_products_checked": 12,
+  "old_vector_consumed_before_new_control_vector": true,
+  "no_scene_or_speed_fixture_writes": true,
+  "TRDOS_interface_stubbed": true,
+  "physical_SI_units_proved": false,
+  "real_time_step_proved": false,
+  "arbitrary_keys_or_full_game_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "input_events": [
+    {
+      "frame": 1,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 1,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 1,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 1,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 1,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 2,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 2,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 2,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 2,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 3,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 3,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 3,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 3,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 3,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 4,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 4,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 4,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 4,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 4,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 5,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 5,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 5,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 5,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 5,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 6,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 6,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 6,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 6,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 6,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 7,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 7,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 7,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 7,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 7,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 8,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 8,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 8,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 8,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 8,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 9,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 9,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 9,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 9,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 9,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 10,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 10,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 10,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 10,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 10,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 11,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 11,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 11,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 11,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 11,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 12,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 12,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 12,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 12,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 12,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 13,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 13,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 13,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 13,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 13,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 14,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 14,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 14,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 14,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 14,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 15,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 15,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 15,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 15,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 15,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 16,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 16,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 16,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 16,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 16,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 17,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 17,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 17,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 17,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 17,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 18,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 18,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 18,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 18,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 18,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 19,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 19,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 19,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 19,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 19,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 20,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 20,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 20,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 20,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 20,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 21,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 21,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 21,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 21,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 21,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 22,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 22,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 22,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 22,
+      "port": 65022,
+      "value": 247
+    },
+    {
+      "frame": 23,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 23,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 23,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 23,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 23,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 24,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 24,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 24,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 24,
+      "port": 32766,
+      "value": 254
+    },
+    {
+      "frame": 24,
+      "port": 32766,
+      "value": 254
+    }
+  ],
+  "increase_handler_entries": [
+    {
+      "frame": 1,
+      "speed_before": 20
+    },
+    {
+      "frame": 2,
+      "speed_before": 28
+    },
+    {
+      "frame": 3,
+      "speed_before": 36
+    },
+    {
+      "frame": 4,
+      "speed_before": 36
+    },
+    {
+      "frame": 5,
+      "speed_before": 36
+    },
+    {
+      "frame": 6,
+      "speed_before": 36
+    },
+    {
+      "frame": 7,
+      "speed_before": 36
+    },
+    {
+      "frame": 8,
+      "speed_before": 36
+    },
+    {
+      "frame": 9,
+      "speed_before": 36
+    },
+    {
+      "frame": 10,
+      "speed_before": 36
+    },
+    {
+      "frame": 11,
+      "speed_before": 36
+    },
+    {
+      "frame": 12,
+      "speed_before": 36
+    },
+    {
+      "frame": 13,
+      "speed_before": 36
+    },
+    {
+      "frame": 14,
+      "speed_before": 36
+    },
+    {
+      "frame": 15,
+      "speed_before": 36
+    },
+    {
+      "frame": 16,
+      "speed_before": 36
+    },
+    {
+      "frame": 17,
+      "speed_before": 36
+    },
+    {
+      "frame": 18,
+      "speed_before": 36
+    },
+    {
+      "frame": 19,
+      "speed_before": 36
+    },
+    {
+      "frame": 20,
+      "speed_before": 36
+    },
+    {
+      "frame": 21,
+      "speed_before": 36
+    },
+    {
+      "frame": 22,
+      "speed_before": 36
+    },
+    {
+      "frame": 23,
+      "speed_before": 36
+    },
+    {
+      "frame": 24,
+      "speed_before": 44
+    }
+  ],
+  "key_input_only_at_dispatcher_IN": true,
+  "SpeedWord_written_by_original_handler": true,
+  "observed_speed_values": [
+    28,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    44,
+    52
+  ],
+  "free_flight_handler_entries": [
+    {
+      "frame": 2,
+      "delay_before": 0,
+      "equipment": 254,
+      "limit": 136,
+      "opcode_before": 58
+    },
+    {
+      "frame": 22,
+      "delay_before": 0,
+      "equipment": 254,
+      "limit": 136,
+      "opcode_before": 201
+    }
+  ],
+  "original_increase_opcode_gate": [
+    {
+      "frame": 1,
+      "opcode": 58,
+      "rejected": false
+    },
+    {
+      "frame": 2,
+      "opcode": 58,
+      "rejected": false
+    },
+    {
+      "frame": 3,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 4,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 5,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 6,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 7,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 8,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 9,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 10,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 11,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 12,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 13,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 14,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 15,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 16,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 17,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 18,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 19,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 20,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 21,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 22,
+      "opcode": 201,
+      "rejected": true
+    },
+    {
+      "frame": 23,
+      "opcode": 58,
+      "rejected": false
+    },
+    {
+      "frame": 24,
+      "opcode": 58,
+      "rejected": false
+    }
+  ],
+  "original_opcode_stores": [
+    {
+      "frame": 2,
+      "PC": 30088,
+      "value": 201
+    },
+    {
+      "frame": 22,
+      "PC": 30088,
+      "value": 58
+    }
+  ],
+  "original_speed_stores": [
+    {
+      "frame": 1,
+      "value": 28
+    },
+    {
+      "frame": 2,
+      "value": 36
+    },
+    {
+      "frame": 23,
+      "value": 44
+    },
+    {
+      "frame": 24,
+      "value": 52
+    }
+  ],
+  "flight_cycle_checks": {
+    "passed": true,
+    "total_cases": 1,
+    "method": "bounded_skoolkit_with_trdos_stub",
+    "startup_page_checkpoints": [
+      {
+        "pc": 43059,
+        "page": 30
+      },
+      {
+        "pc": 43070,
+        "page": 30
+      },
+      {
+        "pc": 43075,
+        "page": 16
+      },
+      {
+        "pc": 43083,
+        "page": 17
+      },
+      {
+        "pc": 43086,
+        "page": 16
+      },
+      {
+        "pc": 43089,
+        "page": 16
+      },
+      {
+        "pc": 43096,
+        "page": 16
+      }
+    ],
+    "complete_frame_returns": 24,
+    "frame_entries": 25,
+    "frame_call_sites": [
+      {
+        "pc": 43111,
+        "page": 16
+      },
+      {
+        "pc": 43114,
+        "page": 16
+      },
+      {
+        "pc": 43119,
+        "page": 16
+      },
+      {
+        "pc": 43122,
+        "page": 17
+      },
+      {
+        "pc": 43125,
+        "page": 17
+      },
+      {
+        "pc": 43130,
+        "page": 17
+      },
+      {
+        "pc": 43133,
+        "page": 16
+      },
+      {
+        "pc": 43136,
+        "page": 16
+      },
+      {
+        "pc": 43208,
+        "page": 16
+      },
+      {
+        "pc": 43215,
+        "page": 16
+      },
+      {
+        "pc": 43218,
+        "page": 16
+      },
+      {
+        "pc": 43221,
+        "page": 16
+      },
+      {
+        "pc": 43224,
+        "page": 16
+      },
+      {
+        "pc": 43229,
+        "page": 16
+      },
+      {
+        "pc": 43232,
+        "page": 17
+      },
+      {
+        "pc": 43237,
+        "page": 17
+      },
+      {
+        "pc": 43240,
+        "page": 16
+      },
+      {
+        "pc": 43390,
+        "page": 16
+      },
+      {
+        "pc": 43395,
+        "page": 16
+      },
+      {
+        "pc": 43655,
+        "page": 20
+      },
+      {
+        "pc": 43658,
+        "page": 16
+      },
+      {
+        "pc": 43679,
+        "page": 16
+      },
+      {
+        "pc": 43683,
+        "page": 17
+      },
+      {
+        "pc": 43686,
+        "page": 17
+      },
+      {
+        "pc": 43689,
+        "page": 17
+      },
+      {
+        "pc": 43692,
+        "page": 17
+      },
+      {
+        "pc": 43695,
+        "page": 17
+      },
+      {
+        "pc": 43698,
+        "page": 17
+      },
+      {
+        "pc": 43701,
+        "page": 17
+      },
+      {
+        "pc": 43704,
+        "page": 17
+      },
+      {
+        "pc": 43707,
+        "page": 17
+      },
+      {
+        "pc": 43712,
+        "page": 17
+      }
+    ],
+    "loop_entry_sp": 49150,
+    "child_frame_return_address": 43100,
+    "legacy_control0_parameters": {
+      "track": 75,
+      "sector": 5,
+      "sector_count": 27,
+      "old_opcode": 0,
+      "old_count_opcode": 0
+    },
+    "legacy_runtime_execution_visits": 0,
+    "panel_bytes_compared": 6912,
+    "boot_table_bytes_compared": 1792,
+    "loads": [
+      {
+        "slot": 25,
+        "address": 49152,
+        "length": 1536,
+        "bank": 6
+      },
+      {
+        "slot": 20,
+        "address": 49152,
+        "length": 11264,
+        "bank": 3
+      },
+      {
+        "slot": 21,
+        "address": 60416,
+        "length": 3840,
+        "bank": 3
+      },
+      {
+        "slot": 22,
+        "address": 49152,
+        "length": 6912,
+        "bank": 1
+      },
+      {
+        "slot": 23,
+        "address": 56030,
+        "length": 6656,
+        "bank": 1
+      },
+      {
+        "slot": 24,
+        "address": 49152,
+        "length": 10752,
+        "bank": 4
+      }
+    ],
+    "real_boot_verified": false,
+    "assembly_executed": false
+  },
+  "source_script_sha256": "11f1c3e4905339f656637e49c596c050418708372114549b75d1c71fa9f44af2",
+  "original_command_opcode_stores_observed": true,
+  "MotionOpcode_not_overridden_by_observer": true,
+  "CommandDelay_not_overridden": true,
+  "equipment_not_overridden": true,
+  "enabled_frames": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "disabled_again_frame": 22
+}

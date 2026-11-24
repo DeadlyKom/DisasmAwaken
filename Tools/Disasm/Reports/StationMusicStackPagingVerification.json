@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "producer_sha256": "ddb52c437f1862022579ee351a12c8f268636e729c0c2b3845fecc32aab09d0d",
+  "parent_script_sha256": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "current_parent_report_sha256": "126c047e2b83fe0fa075ac35a5f529f6e3cbda7a4feb104b2859918a8fb2a1ad",
+  "historical_parent_report_sha256": "8a38dcabc06e4bd404d36780100b408433704f4e72052082bbd730bb2b35e68d",
+  "original_music_calls": 5377,
+  "ordinary_returns": 5377,
+  "music_CPU_operations": 2213643,
+  "Music_entry_SP": 39979,
+  "after_Music_return_SP": 39981,
+  "page_during_every_observed_music_operation": 19,
+  "IFF_during_observed_music_operations": 0,
+  "private_SP_range": [
+    39975,
+    39979
+  ],
+  "upper_SP_range_in_physical_bank3": [
+    56588,
+    63268
+  ],
+  "private_stack_opcode_observations": 773110,
+  "upper_stack_opcode_observations": 1440533,
+  "observed_SP_setter_results": [
+    {
+      "PC": 57259,
+      "observations": 29,
+      "distinct_values": 19,
+      "minimum": 59366,
+      "maximum": 59474
+    },
+    {
+      "PC": 57276,
+      "observations": 29,
+      "distinct_values": 1,
+      "minimum": 39979,
+      "maximum": 39979
+    },
+    {
+      "PC": 57333,
+      "observations": 4358,
+      "distinct_values": 7,
+      "minimum": 62906,
+      "maximum": 63150
+    },
+    {
+      "PC": 57352,
+      "observations": 4358,
+      "distinct_values": 31,
+      "minimum": 62908,
+      "maximum": 63184
+    },
+    {
+      "PC": 57463,
+      "observations": 4358,
+      "distinct_values": 14,
+      "minimum": 63188,
+      "maximum": 63266
+    },
+    {
+      "PC": 57492,
+      "observations": 4358,
+      "distinct_values": 49,
+      "minimum": 56588,
+      "maximum": 56802
+    },
+    {
+      "PC": 57588,
+      "observations": 5374,
+      "distinct_values": 1,
+      "minimum": 62912,
+      "maximum": 62912
+    },
+    {
+      "PC": 57607,
+      "observations": 5374,
+      "distinct_values": 1,
+      "minimum": 62914,
+      "maximum": 62914
+    },
+    {
+      "PC": 57719,
+      "observations": 5374,
+      "distinct_values": 4,
+      "minimum": 63188,
+      "maximum": 63201
+    },
+    {
+      "PC": 57748,
+      "observations": 5374,
+      "distinct_values": 19,
+      "minimum": 56596,
+      "maximum": 56700
+    },
+    {
+      "PC": 57844,
+      "observations": 5164,
+      "distinct_values": 7,
+      "minimum": 62856,
+      "maximum": 63026
+    },
+    {
+      "PC": 57862,
+      "observations": 5164,
+      "distinct_values": 50,
+      "minimum": 62858,
+      "maximum": 63072
+    },
+    {
+      "PC": 57973,
+      "observations": 5164,
+      "distinct_values": 4,
+      "minimum": 63188,
+      "maximum": 63201
+    },
+    {
+      "PC": 58002,
+      "observations": 5164,
+      "distinct_values": 18,
+      "minimum": 56620,
+      "maximum": 56772
+    },
+    {
+      "PC": 58125,
+      "observations": 5377,
+      "distinct_values": 1,
+      "minimum": 39979,
+      "maximum": 39979
+    }
+  ],
+  "music_OUT_ports": [
+    {
+      "port": 48893,
+      "count": 59147
+    },
+    {
+      "port": 49149,
+      "count": 11100
+    },
+    {
+      "port": 65533,
+      "count": 70247
+    }
+  ],
+  "physical_bank0_Flags_bytes_preserved_after_every_Music_call": 46,
+  "upper_SP_is_physical_bank3_not_bank0": true,
+  "initialization_and_ISR_input_stack_fixtures_inherited_from_parent": true,
+  "hardware_PC_word_supplied_by_parent_not_real_IRQ_delivery": true,
+  "arbitrary_modified_modules_or_all_input_registers_proved": false,
+  "global_Flags_invariance_or_all_game_paths_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

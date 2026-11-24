@@ -60,13 +60,23 @@ CONTRACTS = {
          'в двух непрерывных профилях по 64 кадра модель с подменой TR-DOS проследила слово Stream0 из NextRandomWord0 через ScheduleSpawn в CheckDistance и CheckSavedWord+1'],
     ),
     ('Action', 0x7B58): (
-        ['Entry читает изменяемые операнды фазы, счётчика и порога, аргументы в регистрах ему не нужны',
+        ['при исходном OpcodeGate=#3E Entry читает операнды фазы, счётчика и порога, аргументы в регистрах не нужны',
+         'при OpcodeGate=#02 и нулевом байте счётчика BC задаёт адрес записи повёрнутой фазы после допуска RET NC',
          'доступны список FActionRecord, рабочий вектор, таблицы класса и модели, банки 0, 1, 3 и 4 и незаблокированный 7FFD'],
         ['фаза определяет ранний возврат, переход на SpawnAlternate или попытку выделения записи',
          'после выделения задаются класс, модель, координаты и начальные поля, управление передаётся в FinishSpawnRecord',
          'ветка BuildPosition без числа целей пропускает изменение индекса, при ненулевом числе проверяет индекс и вызывает шаг к выбранной цели'],
         ["HL, DE, BC, AF, HL', DE', BC', AF', IX, IY, R, рабочие записи, операнды кода, состояния потоков, 7FFD"],
-        ['класс 3 недостижим только при исходных равных порогах #50, BuildParameterTables меняет все девять порогов, класс 8 проверяет #9B82',
+        ['договор основного алгоритма относится к исходному OpcodeGate=#3E, ResetFlightContext меняет границы команд',
+         'StartFlight вызывает BuildAndActivateParameters по DE0A после писателя DE07, этот вызов не выполняет свёртку и запись OpcodeGate префиксом ResetFlightContext',
+         'варианты входа [opcode из свёртки ключа](../../Docs/ModifiedOpcodeDomains.md#opcode-планировщика-из-свёртки-ключа)',
+         'для #02 модель подтвердила запись #80 при заданном BC=#688B, штатное получение такого BC не доказано',
+         'остальные изменённые opcode и ненулевой байт счётчика требуют отдельного договора исполнения',
+         'класс 3 недостижим только при исходных равных порогах #50, BuildParameterTables меняет все девять порогов, класс 8 проверяет #9B82',
+         'исходный выбор класса ограничивает C значениями 0..8 независимо от девяти байтов порогов CP',
+         'при исходных указателях и парах этих классов ModelOffset кратен четырём, ближний вариант с прибавлением 2 остаётся чётным',
+         'прямой вход SelectModel с подставленным классом 9 и более поздние писатели ModelOffset этим выводом не охвачены',
+         'доказательство [домен модели и копирования](../../Docs/ActionObjectStreamStorage.md#диапазон-выбора-модели-после-ограничения-класса)',
          'BuildPosition зацикливается, если все три компоненты равны 0 или #8000, игровая достижимость не установлена',
          'модели разделяют точки входа, полный выход регистров после диспетчера, IRQ и нативный игровой запуск не проверены'],
     ),
@@ -171,6 +181,7 @@ def name_operands(region, address, operation):
     operation = operation.replace('(#9B82)', '(@ActionGlyphIndicatorState.Control.ThirdGate)')
     operation = operation.replace('(#9B83)', '(@ActionGlyphIndicatorState.Control.TemplateMode)')
     if address == 0x7859:
+        operation = operation.replace('CP #80', 'CP @ActionSpawnTemplateConst.EndCode')
         operation = operation.replace('LD DE, #7799', 'LD DE, @ActionSpawnTemplates.Seed00')
         operation = operation.replace('LD BC, #0008', 'LD BC, FSpawnTemplateRow')
         operation = operation.replace('(#792E)', '(@Action.SpawnAlternate.InitialReuse + 3)')

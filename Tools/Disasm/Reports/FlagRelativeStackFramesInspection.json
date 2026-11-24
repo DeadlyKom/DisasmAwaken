@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "465cf4d4b9210b43e42188d8facdc5cfc24fc768813a711f78d3f835fcf6d9c7",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "profiles": [
+    {
+      "name": "DrawCenteredItem",
+      "path": "Source/Station/DrawCenteredItem.asm",
+      "entry": 49887,
+      "original_instructions_checked": 42,
+      "own_CFG_states": 42,
+      "external_called_targets": [
+        40685,
+        41872,
+        48586,
+        48814,
+        49995,
+        50078
+      ],
+      "EX_SP_HL_offsets": [
+        {
+          "PC": 49911,
+          "SP_minus_entry_SP": [
+            -8
+          ]
+        },
+        {
+          "PC": 49915,
+          "SP_minus_entry_SP": [
+            -8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DrawCaptionItem",
+      "path": "Source/Station/DrawCaptionItem.asm",
+      "entry": 49799,
+      "original_instructions_checked": 47,
+      "own_CFG_states": 47,
+      "external_called_targets": [
+        40685,
+        41872,
+        48392,
+        48814,
+        49284,
+        49715
+      ],
+      "EX_SP_HL_offsets": [
+        {
+          "PC": 49820,
+          "SP_minus_entry_SP": [
+            -10
+          ]
+        },
+        {
+          "PC": 49824,
+          "SP_minus_entry_SP": [
+            -10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RegisterAndFillItem",
+      "path": "Source/Station/RegisterAndFillItem.asm",
+      "entry": 49069,
+      "original_instructions_checked": 44,
+      "own_CFG_states": 44,
+      "external_called_targets": [
+        40685,
+        48814,
+        49209
+      ],
+      "EX_SP_HL_offsets": [
+        {
+          "PC": 49133,
+          "SP_minus_entry_SP": [
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TrackItemGeometry",
+      "path": "Source/Station/TrackItemGeometry.asm",
+      "entry": 51324,
+      "original_instructions_checked": 239,
+      "own_CFG_states": 239,
+      "external_called_targets": [
+        25539,
+        25585,
+        40003,
+        40342,
+        40685,
+        50366
+      ],
+      "EX_SP_HL_offsets": [
+        {
+          "PC": 51438,
+          "SP_minus_entry_SP": [
+            -14
+          ]
+        },
+        {
+          "PC": 51453,
+          "SP_minus_entry_SP": [
+            -14
+          ]
+        },
+        {
+          "PC": 51458,
+          "SP_minus_entry_SP": [
+            -14
+          ]
+        },
+        {
+          "PC": 51462,
+          "SP_minus_entry_SP": [
+            -14
+          ]
+        },
+        {
+          "PC": 51652,
+          "SP_minus_entry_SP": [
+            -14
+          ]
+        },
+        {
+          "PC": 51654,
+          "SP_minus_entry_SP": [
+            -12
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ResizeGeometry",
+      "path": "Source/Station/ResizeGeometry.asm",
+      "entry": 51743,
+      "original_instructions_checked": 148,
+      "own_CFG_states": 148,
+      "external_called_targets": [
+        25539,
+        25585,
+        40003,
+        50366
+      ],
+      "EX_SP_HL_offsets": [
+        {
+          "PC": 51940,
+          "SP_minus_entry_SP": [
+            0
+          ]
+        },
+        {
+          "PC": 51942,
+          "SP_minus_entry_SP": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "relative_offsets_are_modulo_65536": true,
+  "normal_returning_CALL_preserves_caller_SP_required": true,
+  "external_reentry_into_own_middle_excluded": true,
+  "IRQ_NMI_and_external_code_mutation_excluded": true,
+  "external_tail_continuations_and_child_stack_writes_analyzed": false,
+  "all_branches_overapproximated_without_value_guards": true,
+  "absolute_caller_SP_or_global_Flags_invariance_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

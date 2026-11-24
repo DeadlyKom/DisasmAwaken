@@ -1,5 +1,8 @@
 # Диспетчер класса записи
 
+Происхождение IX с выхода создания, первые десять слов таблицы
+и 27 писателей замкнутой группы настроек проверены в [адресном разборе Class00..Class09](ActionWideVectorState.md#ix-настроек-class00class09).
+
 [DispatchRecordClass](../Source/Action/DispatchRecordClass.asm) занимает
 исходные 64DF..64EF перенесённого ACTION. IX указывает FActionRecord.
 Из ClassCode со смещением 12 берётся полный байт, затем SLA A вычисляет

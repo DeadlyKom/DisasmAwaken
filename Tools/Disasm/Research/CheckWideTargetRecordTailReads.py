@@ -152,6 +152,8 @@ def check():
     cpu = Simulator(memory, config={'fast_djnz': False})
     memory.cpu = cpu
     profiles, eye_profiles = [], []
+    param11_addresses = {0xA111+64*index for index in range(25)}
+    param11_reads = []
     total_reads = total_tail_reads = 0
     union = set()
     for index in range(256):
@@ -181,6 +183,13 @@ def check():
         pointer = 0x9B27 + 12 * index
         expected_reads = list(zip(READ_SITES, range(pointer, pointer + 12)))
         assert memory.reads == expected_reads
+        for read_pc, address in memory.reads:
+            if address in param11_addresses:
+                record = (address-0xA111)//64
+                assert READ_SITES.index(read_pc)%4 == 2
+                assert (address-0x9B27)//12 == index
+                param11_reads.append(dict(record=record,address=address,index=index,PC=read_pc,
+                                          component=READ_SITES.index(read_pc)//4,byte_in_component=2))
         values = before[pointer:pointer + 12]
         expected_writes = [(0xBFFC, return_address & 255), (0xBFFD, return_address >> 8)]
         for address, offset in STORES:
@@ -218,6 +227,7 @@ def check():
         total_tail_reads += len(hits)
         union.update(address for _, address in hits)
     assert len(profiles) == 72 and total_reads == 3072 and total_tail_reads == len(union) == 600
+    assert len(param11_reads)==25 and {row['address'] for row in param11_reads}==param11_addresses
     assert union == {0xA100 + 64 * index + offset for index in range(24) for offset in range(0x27, 0x40)}
     assert [row['index'] for row in eye_profiles] == [9, 10]
     assert [read['address'] for row in eye_profiles for read in row['reads']] == list(EYE_FIELDS)
@@ -236,6 +246,7 @@ def check():
         last_tail_index=profiles[-1]['index'], records_with_tail_reads=list(range(24)),
         exact_source_reads_registers_except_T_refresh_stack_and_full_RAM_checked=True,
         write_multiplicity_checked=True, profiles=profiles, index_writer=writer,
+        parameter11_coordinate_reads=param11_reads,
         eye_state=eye_state,
         scope='Выбор адреса и копирование 12 байтов в операнды, до первого CALL геометрии',
         prerequisites=['Банк 0 ACTION выбран', 'Общее ядро ACTION перенесено в банк 5',

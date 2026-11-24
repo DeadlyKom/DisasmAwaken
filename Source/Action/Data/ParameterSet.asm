@@ -13,7 +13,7 @@ Value:          FActionParameterSet {
                     #00,                                                        ; ThirdGaugeStep, поле 05, шаг фазы повышения третьей шкалы, адрес изменяемого операнда A8B5
                     #00,                                                        ; SpawnLowAndBias, общий начальный SpawnLowLimit и база пересчёта SpawnBiasBase
                     #00,                                                        ; Class0RLimit, поле 07, изменяемый операнд CP аппаратного R в ConfigureClass0Link, адрес изменяемого операнда 6615
-                    #00,                                                        ; RandomLowLimit, поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOr26, адрес изменяемого операнда E6E7
+                    #00,                                                        ; RandomLowLimit, поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOrPlayer, адрес изменяемого операнда E6E7
                     #00,                                                        ; LinkedRLimit, поле 09, порог R обратной связи в CheckAndToggleLinkedOverlay, адрес изменяемого операнда E823
                     #00,                                                        ; Class3RLimit, поле 0A, изменяемый операнд CP аппаратного R в ConfigureClass3Link, адрес изменяемого операнда 65E5
                     #00,                                                        ; SavedLowLimit, поле 0B, нижний предел младшего байта сохранённого слова с верхним байтом 23, адрес изменяемого операнда 79A4

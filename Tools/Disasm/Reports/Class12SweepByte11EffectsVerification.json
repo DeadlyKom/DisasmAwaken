@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "producer_sha256": "7770318ee6b414833d787e2ad2f7be6a265079369451f3572c091ff3f61db2af",
+  "scenario_producer_sha256": "206f652e2a3f4b9349e12e3630ca7aa726dbf08d7dfb9da6af2c195e93e8bd45",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_payload_sha256": {
+    "Tools/Disasm/Extracted/Active/17_ACTION.C.bin": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+    "Tools/Disasm/Extracted/Active/20_VOXAL0.C.bin": "17c876d1b34cef75cc60df001765f97780cd23ca3734807f6e3738da5d808693",
+    "Tools/Disasm/Extracted/Active/21_VOXAL.C.bin": "81311afc3bc747a58f9f3c498f575b7ac936d5207c7c301c70de1892ce5094e4",
+    "Tools/Disasm/Extracted/Active/24_OBJECT3D.C.bin": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42"
+  },
+  "underlying_report_sha256": "b9243496c6bee1b9fc434f4869726a5c7317d7332b17bc2eb1fdf541b44c1851",
+  "underlying_verification": {
+    "passed": true,
+    "total_cases": 38144,
+    "profiles": {
+      "all_phase_and_list_styles": 34560,
+      "all_delta_state_bytes": 1024,
+      "all_mode_bytes": 2560
+    },
+    "paths": {
+      "phase_skips_sweep": 17280,
+      "parent_state_0B": 15104,
+      "immediate_delta_32": 7424,
+      "large_effect_allocated": 7680,
+      "large_current_record_released": 20736,
+      "class17_effect": 20736,
+      "large_effect_list_full": 13056,
+      "two_class3_skip_spawn_state": 5760
+    },
+    "maximum_additional_stack_bytes": 18,
+    "maximum_effect_calls_per_sweep": 3,
+    "all_phase_bytes": true,
+    "all_old_delta_state_and_mode_bytes": true,
+    "real_large_effect_bank3_count_delta_and_reset_children_executed": true,
+    "exact_registers_flags_r_sp": true,
+    "full_eight_bank_ram_and_write_multiplicity_compared": true,
+    "real_ports_compared": true,
+    "complete_external_return": true,
+    "all_input_products_exhausted": false,
+    "assembly_executed": false,
+    "irq_executed": false,
+    "native_execution": false
+  },
+  "retained_standard_report_sha256": "8510c4bbb43c0dcc0c0ece746695ade250358ce072da0c818cea0777c1104e54",
+  "standard_report_restored_byte_for_byte": true,
+  "dependency_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckEffects.py": "bff504cf2691dce6e7e57d00153620c3ac504d25e89c2456cf38cbb0173475c8",
+    "ReferenceActionClass17Sweep.py": "42adeb1d0338da51220d6259925d56f516a93c477f25fc3bf0997607adef20f4"
+  },
+  "prepared_parent": {
+    "address": 42752,
+    "ClassCode": 18,
+    "StateCode": 10
+  },
+  "cases": 38144,
+  "paths": {
+    "phase_skips_sweep": 17280,
+    "parent_state_0B": 15104,
+    "immediate_delta_32": 7424,
+    "large_effect_allocated": 7680,
+    "large_current_record_released": 20736,
+    "class17_effect": 20736,
+    "large_effect_list_full": 13056,
+    "two_class3_skip_spawn_state": 5760
+  },
+  "maximum_effect_calls_per_sweep": 3,
+  "record_byte11_reads": [],
+  "record_byte11_writes": [],
+  "watched_slots": 26,
+  "physical_bank2_upper_aliases_included": true,
+  "original_effects_bank3_and_object_data_bank4_executed": true,
+  "full_registers_eight_banks_ports_and_write_multiplicity_compared": true,
+  "parent_class_seed_changed_before_CPU": true,
+  "CPU_writes_or_registers_not_substituted": true,
+  "field_values_exhaustively_varied": false,
+  "all_lists_or_states_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

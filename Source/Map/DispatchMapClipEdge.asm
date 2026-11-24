@@ -71,6 +71,8 @@ PickCase:       XOR A
                 OR L
                 LD L, A
                 ; поиск младшего и старшего байтов цели на разнесённых страницах DE и DF
+                ; При несогласованном втором ClipCodes #2D возможен индекс #AD, тогда старший байт читается из QuadrantCode.
+                ; [Условия и проверка перехода](../../Docs/ArcWorkspace.md#условное-чтение-как-старшего-байта-цели-отсечения).
                 LD H, @MapClipConst.DispatchLowPage
                 LD E, (HL)
                 INC H

@@ -1,5 +1,5 @@
 """Исходный поток 10 выбирает между кодом 26 и фильтрованным поиском, равномерность не предполагается."""
-FUNCTIONS={0xE6E2:('FindFilteredRecordOr26','Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18')}
+FUNCTIONS={0xE6E2:('FindFilteredRecordOrPlayer','Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18')}
 LOCAL={0xE6F4:'ScanNext',0xE708:'IndexRecord'}
 CONTRACTS={('Action',0xE6E2):(
     ['HL, DE, BC, AF аргументов не задают, D сохраняется, действуют условия NextRandomWord10',
@@ -15,7 +15,7 @@ CONTRACTS={('Action',0xE6E2):(
      'SP=входной SP+2, I, IM, IFF и страница сохраняются, Stream10 всегда обновляется',
      'R получает 73 M1 для кода 26, иначе 76 плюс стоимость поиска, бит 7 сохраняется'],
     ["HL, E, BC, AF, HL', DE', BC', IY, R, три байта Stream10 и до шести байтов CPU-стека"],
-    ['код 26 является исходным отдельным результатом и не объявляется найденным индексом, его полная игровая роль ещё не доказана',
+    ['индекс PLAYER #1A возвращается без поиска обычной записи, последующий LinkedIndex адресует PLAYER по A780',
      'поиск исключает класс 0, принимает 1..15 и 18, остальные активные классы пропускает',
      'пара INC A и DEC A формирует F=0A на пути 1A, Carry остаётся от сравнения нового L с текущим RandomLowLimit',
      '81745 сценариев включили все слова состояния при FoldByte=0 и все FoldByte на пяти границах слова',
@@ -24,8 +24,8 @@ CONTRACTS={('Action',0xE6E2):(
 COMMENTS={
 0xE6E2:(['Обновление только физического Stream10 и получение нового слова для выбора ветви.'],None),
 0xE6E6:(['Проверка младшего байта нового слова, вероятность из порога без доказанного распределения не выводится.'],None),
-0xE6E8:(['Подготовка отдельного кода 1A, INC и DEC сохраняют его, но задают исходные флаги.'],None),
-0xE6EC:([], 'выход, если младший байт нового слова не меньше текущего RandomLowLimit, вернуть код 1A'),
+0xE6E8:(['Подготовка индекса PLAYER, INC и DEC сохраняют его, но задают исходные флаги.'],None),
+0xE6EC:([], 'выход, если младший байт нового слова не меньше текущего RandomLowLimit, вернуть индекс PLAYER'),
 0xE6ED:(['Выбор позиции перед первой записью и исходного шага FActionRecord.'],None),
 0xE6F4:(['Поиск следующей активной строки либо маркера, неактивные строки пропускает сам итератор.'],None),
 0xE6F7:([], 'выход, если достигнут маркер конца 80,80'),
@@ -42,7 +42,7 @@ INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionRandomRecordConst',
     '\n                ; Числовые пороги исходного выбора записи по потоку 10\n'
     '                module ActionRandomRecordConst\n'+
     'Threshold'.ljust(16)+'equ #A0'.ljust(64)+'; граница младшего байта нового слова\n'+
-    'DefaultCode'.ljust(16)+'equ #1A'.ljust(64)+'; отдельный исходный результат без поиска\n'+
+    'DefaultCode'.ljust(16)+'equ #1A'.ljust(64)+'; индекс PLAYER, возвращаемый без поиска обычных записей\n'+
     'ClassZero'.ljust(16)+'equ #00'.ljust(64)+'; исключённый нулевой класс\n'+
     'Class18'.ljust(16)+'equ #12'.ljust(64)+'; отдельный разрешённый класс 18\n'+
     'ClassLimit'.ljust(16)+'equ #10'.ljust(64)+'; первая запрещённая граница после классов 1..15\n'
@@ -55,6 +55,6 @@ def name_operands(region,address,operation):
         operation=operation.replace('#'+format(value,'04X'),'@'+name)
     operation=operation.replace('#A0C0','@ActionObjectRecords.Record00-@FActionRecord').replace('#0040','@FActionRecord')
     operation=operation.replace('(IY+#12)','(IY + @FActionRecord.ClassCode)')
-    for value,name in (('#A0','Threshold'),('#1A','DefaultCode'),('#00','ClassZero'),('#12','Class18'),('#10','ClassLimit')):
+    for value,name in (('#A0','Threshold'),('#00','ClassZero'),('#12','Class18'),('#10','ClassLimit')):
         operation=operation.replace(value,'@ActionRandomRecordConst.'+name)
-    return operation
+    return operation.replace('#1A','@ActionRecordIndexConst.PlayerIndex')

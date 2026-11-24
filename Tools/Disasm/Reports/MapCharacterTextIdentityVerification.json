@@ -1,0 +1,1161 @@
+{
+  "passed": true,
+  "producer_sha256": "c006f508c7ee324221bf4490645b48057b077dc90cfab5664eb7a09e11605540",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archived_source": "awk6.trd:DATAT.a",
+  "archived_source_sha256": "cfc29c6c832e8cf56052ba5da91940179f8b2b8a00fd0da46fc06a7f16a0503f",
+  "current_resource": "Source/Station/Resources/SubscriberSystemRows.bin",
+  "current_resource_sha256": "a17db901454ae1994b8da6620f336fe75b01c65123a6e3556be96977c3223243",
+  "current_resource_bytes": 382,
+  "matched_archived_row_bytes": 357,
+  "rows": [
+    {
+      "text_row": 0,
+      "archived_line": 318,
+      "archived_original_line_hex": "200567228fa5e2e02083e0a5aa222c322c228ca8a8e0222c43522c4554",
+      "name": "Петр Грек",
+      "system": "Миир",
+      "body_offset": 0,
+      "bytes_hex": "8fa5e2e02083e0a5aa028ca8a8e00d0a",
+      "current_file_offset": 33021,
+      "current_bank0_address": 57597,
+      "original_disk_offset": 118525,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 1,
+      "archived_line": 319,
+      "archived_original_line_hex": "2005672280aba5aae1a5a92082aee0e1a8ad222c322c228fa8aaa0222c43522c4554",
+      "name": "Алексей Ворсин",
+      "system": "Пика",
+      "body_offset": 16,
+      "bytes_hex": "80aba5aae1a5a92082aee0e1a8ad028fa8aaa00d0a",
+      "current_file_offset": 33037,
+      "current_bank0_address": 57613,
+      "original_disk_offset": 118541,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 2,
+      "archived_line": 320,
+      "archived_original_line_hex": "200567228da8aaaeaba0a92083e0aeacaea2222c322c2291e3aba8222c43522c4554",
+      "name": "Николай Громов",
+      "system": "Сули",
+      "body_offset": 37,
+      "bytes_hex": "8da8aaaeaba0a92083e0aeacaea20291e3aba80d0a",
+      "current_file_offset": 33058,
+      "current_bank0_address": 57634,
+      "original_disk_offset": 118562,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 3,
+      "archived_line": 321,
+      "archived_original_line_hex": "2005672281aee0a8e12091a8acaeadaea2222c322c228baeabed222c43522c4554",
+      "name": "Борис Симонов",
+      "system": "Лолэ",
+      "body_offset": 58,
+      "bytes_hex": "81aee0a8e12091a8acaeadaea2028baeabed0d0a",
+      "current_file_offset": 33079,
+      "current_bank0_address": 57655,
+      "original_disk_offset": 118583,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 4,
+      "archived_line": 322,
+      "archived_original_line_hex": "2005672291a5e0a3a5a92085e0a5aca5a5a2222c322c2290a5a4a8a2ae222c43522c4554",
+      "name": "Сергей Еремеев",
+      "system": "Редиво",
+      "body_offset": 78,
+      "bytes_hex": "91a5e0a3a5a92085e0a5aca5a5a20290a5a4a8a2ae0d0a",
+      "current_file_offset": 33099,
+      "current_bank0_address": 57675,
+      "original_disk_offset": 118603,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 5,
+      "archived_line": 323,
+      "archived_original_line_hex": "2005672285a2a3a5ada8a9208faeaae0aea2e1aaa8a9222c322c228aa0a0aba8e1222c43522c4554",
+      "name": "Евгений Покровский",
+      "system": "Каалис",
+      "body_offset": 101,
+      "bytes_hex": "85a2a3a5ada8a9208faeaae0aea2e1aaa8a9028aa0a0aba8e10d0a",
+      "current_file_offset": 33122,
+      "current_bank0_address": 57698,
+      "original_disk_offset": 118626,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 6,
+      "archived_line": 324,
+      "archived_original_line_hex": "2005672283e0a8a3aee0a8a9208eafaee0e1aaa8a9222c322c2280aca8a3ae222c43522c4554",
+      "name": "Григорий Опорский",
+      "system": "Амиго",
+      "body_offset": 128,
+      "bytes_hex": "83e0a8a3aee0a8a9208eafaee0e1aaa8a90280aca8a3ae0d0a",
+      "current_file_offset": 33149,
+      "current_bank0_address": 57725,
+      "original_disk_offset": 118653,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 7,
+      "archived_line": 325,
+      "archived_original_line_hex": "2005672284aca8e2e0a8a92091aca8e0adaea2222c322c2290e3aeaae0222c43522c4554",
+      "name": "Дмитрий Смирнов",
+      "system": "Руокр",
+      "body_offset": 153,
+      "bytes_hex": "84aca8e2e0a8a92091aca8e0adaea20290e3aeaae00d0a",
+      "current_file_offset": 33174,
+      "current_bank0_address": 57750,
+      "original_disk_offset": 118678,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 8,
+      "archived_line": 326,
+      "archived_original_line_hex": "200567228ca0aae1a8ac2090e3e1abaea2222c322c229ea2a5a3a0e6a7222c43522c4554",
+      "name": "Максим Руслов",
+      "system": "Ювегацз",
+      "body_offset": 176,
+      "bytes_hex": "8ca0aae1a8ac2090e3e1abaea2029ea2a5a3a0e6a70d0a",
+      "current_file_offset": 33197,
+      "current_bank0_address": 57773,
+      "original_disk_offset": 118701,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 9,
+      "archived_line": 327,
+      "archived_original_line_hex": "2005672282a0a4a8ac2095abaeafaee2a8ad222c322c228fa8aaa0e1ae222c43522c4554",
+      "name": "Вадим Хлопотин",
+      "system": "Пикасо",
+      "body_offset": 199,
+      "bytes_hex": "82a0a4a8ac2095abaeafaee2a8ad028fa8aaa0e1ae0d0a",
+      "current_file_offset": 33220,
+      "current_bank0_address": 57796,
+      "original_disk_offset": 118724,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 10,
+      "archived_line": 328,
+      "archived_original_line_hex": "2005672282a8e2a0aba8a92081aee0a4aea2222c322c2292a5e0a0222c43522c4554",
+      "name": "Виталий Бордов",
+      "system": "Тера",
+      "body_offset": 222,
+      "bytes_hex": "82a8e2a0aba8a92081aee0a4aea20292a5e0a00d0a",
+      "current_file_offset": 33243,
+      "current_bank0_address": 57819,
+      "original_disk_offset": 118747,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 11,
+      "archived_line": 329,
+      "archived_original_line_hex": "2005672282aba0a4a8aca8e02087a5aca5e0e1aaa8a9222c322c2280e0a3aeada0222c43522c4554",
+      "name": "Владимир Земерский",
+      "system": "Аргона",
+      "body_offset": 243,
+      "bytes_hex": "82aba0a4a8aca8e02087a5aca5e0e1aaa8a90280e0a3aeada00d0a",
+      "current_file_offset": 33264,
+      "current_bank0_address": 57840,
+      "original_disk_offset": 118768,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 12,
+      "archived_line": 330,
+      "archived_original_line_hex": "2005672284a5ada8e12092a8afaea2e1aaa8a9222c322c2296aeaaa8222c43522c4554",
+      "name": "Денис Типовский",
+      "system": "Цоки",
+      "body_offset": 270,
+      "bytes_hex": "84a5ada8e12092a8afaea2e1aaa8a90296aeaaa80d0a",
+      "current_file_offset": 33291,
+      "current_bank0_address": 57867,
+      "original_disk_offset": 118795,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 13,
+      "archived_line": 331,
+      "archived_original_line_hex": "200567228fa0a2a5ab2082aee0aea6a8ad222c322c2290a5a7a5e0a0222c43522c4554",
+      "name": "Павел Ворожин",
+      "system": "Резера",
+      "body_offset": 292,
+      "bytes_hex": "8fa0a2a5ab2082aee0aea6a8ad0290a5a7a5e0a00d0a",
+      "current_file_offset": 33313,
+      "current_bank0_address": 57889,
+      "original_disk_offset": 118817,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 14,
+      "archived_line": 332,
+      "archived_original_line_hex": "200567228aa8e0a8ab2090a8aca0adaea260222c322c2290e3a1a8ada0222c43522c4554",
+      "name": "Кирил Риманов`",
+      "system": "Рубина",
+      "body_offset": 314,
+      "bytes_hex": "8aa8e0a8ab2090a8aca0adaea2600290e3a1a8ada00d0a",
+      "current_file_offset": 33335,
+      "current_bank0_address": 57911,
+      "original_disk_offset": 118839,
+      "current_map_code_index_assigned": false
+    },
+    {
+      "text_row": 15,
+      "archived_line": 333,
+      "archived_original_line_hex": "2005672288a2a0ad2085e4e0a5acaea2222c322c2288afe0a0a1a8222c4352",
+      "name": "Иван Ефремов",
+      "system": "Ипраби",
+      "body_offset": 337,
+      "bytes_hex": "88a2a0ad2085e4e0a5acaea20288afe0a0a1a80d",
+      "current_file_offset": 33358,
+      "current_bank0_address": 57934,
+      "original_disk_offset": 118862,
+      "current_map_code_index_assigned": false
+    }
+  ],
+  "current_NABONS_start": 57596,
+  "current_NABONS_bytes": 358,
+  "current_first_name_start": 57597,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "constant_HL_prefix_inspection": {
+    "method": "constant_only_straight_line_HL_prefixes",
+    "candidates": [],
+    "supported_instruction_positions": 11831,
+    "register_pair_loads": true,
+    "split_high_low_byte_loads": true,
+    "byte_register_copies": true,
+    "INC_DEC_pairs": true,
+    "ADD_HL_pairs": true,
+    "EX_DE_HL": true,
+    "XOR_A_zero": true,
+    "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+    "memory_reads_and_stack_values_not_propagated": true,
+    "branch_joins_and_cross_call_values_not_propagated": true,
+    "self_modified_runtime_operands_not_modelled": true,
+    "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+    "all_computed_pointers_excluded": false
+  },
+  "constant_prefix_controls": [
+    {
+      "name": "split_bytes",
+      "bytes_hex": "26E02EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "base_plus_offset",
+      "bytes_hex": "2100E011FC0019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "word_wrap",
+      "bytes_hex": "21FFFF2311FCE019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "exchange",
+      "bytes_hex": "11FCE0EB",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "byte_copy",
+      "bytes_hex": "3EE0672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "call_cuts_facts",
+      "bytes_hex": "26E0CD10602EFC",
+      "extra_bytes_hex": "c9",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "branch_cuts_facts",
+      "bytes_hex": "26E018002EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "RAM_load_not_propagated",
+      "bytes_hex": "2A1060",
+      "extra_bytes_hex": "fce0",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 1,
+      "synthetic_RAM_not_game_memory": true
+    }
+  ],
+  "current_table_base_reference_inspection": {
+    "literal_base_references": [
+      {
+        "region": "Station",
+        "PC": 28374,
+        "operation": "LD A,(#99A3)",
+        "function": "ProcessMissionAction",
+        "source": "Source/Station/ProcessMissionAction.asm",
+        "bytes_hex": "3aa399"
+      },
+      {
+        "region": "Station",
+        "PC": 28400,
+        "operation": "LD (#99A3),A",
+        "function": "ProcessMissionAction",
+        "source": "Source/Station/ProcessMissionAction.asm",
+        "bytes_hex": "32a399"
+      },
+      {
+        "region": "Station",
+        "PC": 28510,
+        "operation": "LD (#99A3),A",
+        "function": "CancelMission",
+        "source": "Source/Station/CancelMission.asm",
+        "bytes_hex": "32a399"
+      },
+      {
+        "region": "Station",
+        "PC": 31947,
+        "operation": "LD HL,#99A3",
+        "function": "CenterContractMap",
+        "source": "Source/Station/CenterContractMap.asm",
+        "bytes_hex": "21a399"
+      },
+      {
+        "region": "Station",
+        "PC": 31958,
+        "operation": "LD HL,#99A3",
+        "function": "CenterContractMap",
+        "source": "Source/Station/CenterContractMap.asm",
+        "bytes_hex": "21a399"
+      },
+      {
+        "region": "Station",
+        "PC": 31971,
+        "operation": "LD DE,#99A3",
+        "function": "CenterContractMap",
+        "source": "Source/Station/CenterContractMap.asm",
+        "bytes_hex": "11a399"
+      },
+      {
+        "region": "Station",
+        "PC": 43693,
+        "operation": "LD A,(#99A3)",
+        "function": "DrawMissionConditions",
+        "source": "Source/Station/DrawMissionConditions.asm",
+        "bytes_hex": "3aa399"
+      },
+      {
+        "region": "Station",
+        "PC": 43844,
+        "operation": "LD (#99A3),A",
+        "function": "DrawMissionConditions",
+        "source": "Source/Station/DrawMissionConditions.asm",
+        "bytes_hex": "32a399"
+      },
+      {
+        "region": "Text",
+        "PC": 49556,
+        "operation": "LD DE,#9A41",
+        "function": "WriteIndexedEMode",
+        "source": "Source/Text/WriteIndexedEMode.asm",
+        "bytes_hex": "11419a"
+      },
+      {
+        "region": "Map",
+        "PC": 49401,
+        "operation": "LD IX,#997B",
+        "function": "DrawMapScene",
+        "source": "Source/Map/DrawMapScene.asm",
+        "bytes_hex": "dd217b99"
+      },
+      {
+        "region": "Map",
+        "PC": 49405,
+        "operation": "LD HL,#99A3",
+        "function": "DrawMapScene",
+        "source": "Source/Map/DrawMapScene.asm",
+        "bytes_hex": "21a399"
+      }
+    ],
+    "searched_numeric_bases": [
+      39289,
+      39291,
+      39331,
+      39489
+    ],
+    "contract_function_source": "Source/Station/CenterContractMap.asm",
+    "contract_original_instructions": [
+      {
+        "address": 31942,
+        "operation": "LD A,#01",
+        "hex": "3e01",
+        "slot": 4,
+        "offset": 8050
+      },
+      {
+        "address": 31944,
+        "operation": "LD (#98BF),A",
+        "hex": "32bf98",
+        "slot": 4,
+        "offset": 8052
+      },
+      {
+        "address": 31947,
+        "operation": "LD HL,#99A3",
+        "hex": "21a399",
+        "slot": 4,
+        "offset": 8055
+      },
+      {
+        "address": 31950,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 8058
+      },
+      {
+        "address": 31951,
+        "operation": "LD A,(#0001)",
+        "hex": "3a0100",
+        "slot": 4,
+        "offset": 8059
+      },
+      {
+        "address": 31954,
+        "operation": "AND A",
+        "hex": "a7",
+        "slot": 4,
+        "offset": 8062
+      },
+      {
+        "address": 31955,
+        "operation": "JP P,#7CD9",
+        "hex": "f2d97c",
+        "slot": 4,
+        "offset": 8063
+      },
+      {
+        "address": 31958,
+        "operation": "LD HL,#99A3",
+        "hex": "21a399",
+        "slot": 4,
+        "offset": 8066
+      },
+      {
+        "address": 31961,
+        "operation": "JR Z,#7CCE",
+        "hex": "28f3",
+        "slot": 4,
+        "offset": 8069
+      },
+      {
+        "address": 31963,
+        "operation": "LD (#7CCC),HL",
+        "hex": "22cc7c",
+        "slot": 4,
+        "offset": 8071
+      },
+      {
+        "address": 31966,
+        "operation": "LD A,(#0001)",
+        "hex": "3a0100",
+        "slot": 4,
+        "offset": 8074
+      },
+      {
+        "address": 31969,
+        "operation": "AND A",
+        "hex": "a7",
+        "slot": 4,
+        "offset": 8077
+      },
+      {
+        "address": 31970,
+        "operation": "RET Z",
+        "hex": "c8",
+        "slot": 4,
+        "offset": 8078
+      },
+      {
+        "address": 31971,
+        "operation": "LD DE,#99A3",
+        "hex": "11a399",
+        "slot": 4,
+        "offset": 8079
+      },
+      {
+        "address": 31974,
+        "operation": "SBC HL,DE",
+        "hex": "ed52",
+        "slot": 4,
+        "offset": 8082
+      },
+      {
+        "address": 31976,
+        "operation": "ADD HL,HL",
+        "hex": "29",
+        "slot": 4,
+        "offset": 8084
+      },
+      {
+        "address": 31977,
+        "operation": "ADD HL,HL",
+        "hex": "29",
+        "slot": 4,
+        "offset": 8085
+      },
+      {
+        "address": 31978,
+        "operation": "LD DE,#98B0",
+        "hex": "11b098",
+        "slot": 4,
+        "offset": 8086
+      },
+      {
+        "address": 31981,
+        "operation": "ADD HL,DE",
+        "hex": "19",
+        "slot": 4,
+        "offset": 8089
+      },
+      {
+        "address": 31982,
+        "operation": "LD E,(HL)",
+        "hex": "5e",
+        "slot": 4,
+        "offset": 8090
+      },
+      {
+        "address": 31983,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 8091
+      },
+      {
+        "address": 31984,
+        "operation": "LD D,(HL)",
+        "hex": "56",
+        "slot": 4,
+        "offset": 8092
+      },
+      {
+        "address": 31985,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 8093
+      },
+      {
+        "address": 31986,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 8094
+      },
+      {
+        "address": 31987,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 8095
+      },
+      {
+        "address": 31988,
+        "operation": "LD H,(HL)",
+        "hex": "66",
+        "slot": 4,
+        "offset": 8096
+      },
+      {
+        "address": 31989,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 4,
+        "offset": 8097
+      },
+      {
+        "address": 31990,
+        "operation": "JR #7D14",
+        "hex": "181c",
+        "slot": 4,
+        "offset": 8098
+      }
+    ],
+    "contract_code_index_base": 39331,
+    "contract_key_base": 39088,
+    "current_auxiliary_key_base": 39291,
+    "contract_key_base_is_auxiliary_key_base": false,
+    "contract_reads_ROM0001_not_contents_at_cursor": true,
+    "computed_encoded_or_unregistered_table_pointers_excluded": false,
+    "current_ABONS_slot_to_text_row_association_proved": false
+  },
+  "archived_photo_address_current_mapping": {
+    "archived_equ_source": "awk6.trd:EQUS.a",
+    "archived_equ_source_sha256": "eff491ccf2176e7d02cfa55a6f57433d7c3e2540f101e6426613e81257d614f9",
+    "archived_PGFOTOS_line": {
+      "line": 13,
+      "bytes_hex": "5047464f544f53068505660682233137"
+    },
+    "archived_FOTOS_line": {
+      "line": 15,
+      "bytes_hex": "464f544f530687056606822345373030"
+    },
+    "archived_port_value": 23,
+    "archived_physical_bank": 7,
+    "archived_FOTOS_address": 59136,
+    "original_HELP_loader_instructions": [
+      {
+        "address": 16556,
+        "operation": "LD A,#17",
+        "hex": "3e17",
+        "slot": 4,
+        "offset": 965
+      },
+      {
+        "address": 16558,
+        "operation": "CALL #639F",
+        "hex": "cd9f63",
+        "slot": 4,
+        "offset": 967
+      },
+      {
+        "address": 16561,
+        "operation": "LD HL,#4045",
+        "hex": "214540",
+        "slot": 4,
+        "offset": 970
+      },
+      {
+        "address": 16564,
+        "operation": "LD DE,#5CDD",
+        "hex": "11dd5c",
+        "slot": 4,
+        "offset": 973
+      },
+      {
+        "address": 16567,
+        "operation": "LD BC,#0009",
+        "hex": "010900",
+        "slot": 4,
+        "offset": 976
+      },
+      {
+        "address": 16570,
+        "operation": "LDIR",
+        "hex": "edb0",
+        "slot": 4,
+        "offset": 979
+      },
+      {
+        "address": 16572,
+        "operation": "LD HL,#DB00",
+        "hex": "2100db",
+        "slot": 4,
+        "offset": 981
+      },
+      {
+        "address": 16575,
+        "operation": "LD C,#0E",
+        "hex": "0e0e",
+        "slot": 4,
+        "offset": 984
+      },
+      {
+        "address": 16577,
+        "operation": "LD A,#03",
+        "hex": "3e03",
+        "slot": 4,
+        "offset": 986
+      },
+      {
+        "address": 16579,
+        "operation": "CALL #3D13",
+        "hex": "cd133d",
+        "slot": 4,
+        "offset": 988
+      }
+    ],
+    "original_direct_selector_instructions": [
+      {
+        "address": 25503,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 1611
+      },
+      {
+        "address": 25504,
+        "operation": "LD (#6306),A",
+        "hex": "320663",
+        "slot": 4,
+        "offset": 1612
+      },
+      {
+        "address": 25507,
+        "operation": "LD BC,#7FFD",
+        "hex": "01fd7f",
+        "slot": 4,
+        "offset": 1615
+      },
+      {
+        "address": 25510,
+        "operation": "OUT (C),A",
+        "hex": "ed79",
+        "slot": 4,
+        "offset": 1618
+      },
+      {
+        "address": 25512,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 1620
+      },
+      {
+        "address": 25513,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 1621
+      }
+    ],
+    "original_HELP_file_key_hex": "48454c502020202043",
+    "key_file_offset": 862,
+    "HELP_slot": 8,
+    "HELP_load_address": 56064,
+    "HELP_logical_length": 5921,
+    "FOTOS_numeric_address_in_HELP_file": 3072,
+    "current_source": "Source/Resources/08_HELP/SectionTexts.bin",
+    "current_source_sha256": "56fba16f99457f6ecee797b50d55bab81c9ea4f7c55c058f5adb2df5d6d3b955",
+    "text_excerpt_hex": "aae0ebe2a8a520afaeacaee9a82e0d0d84a5a9e1e2a2a8a520ada020aea1eaa5aae22027aba8ada8ef2720aba5a2aea920aaadaeafaaaea920ada820aa20e7a5ace320ada520afe0a8a2aea4a8e22e0d0d84a5a9e1e2a2a8a520ada020aea1ea",
+    "text_excerpt_cp866": "крытие помощи.\r\rДействие на объект 'линия' левой кнопкой ни к чему не приводит.\r\rДействие на объ",
+    "assumptions": [
+      "successful original HELP load into bank 7, paging unlocked",
+      "no later overwrite of the inspected address before this observation"
+    ],
+    "current_HELP_load_not_portrait_table_binding": true,
+    "all_later_writers_or_other_banks_excluded": false,
+    "current_portrait_to_map_slot_association_proved": false
+  },
+  "synthetic_prefix_controls_CPU_executed": true,
+  "original_registered_instructions_checked": 50959,
+  "numeric_references_to_NABONS_and_adjacent_bytes": [
+    {
+      "region": "Action",
+      "target": 57597,
+      "instruction": {
+        "address": 57592,
+        "operation": "JP P,#E0FD",
+        "hex": "f2fde0",
+        "slot": 17,
+        "offset": 33016
+      }
+    },
+    {
+      "region": "Controls",
+      "target": 57596,
+      "instruction": {
+        "address": 57592,
+        "operation": "JR NC,#E0FC",
+        "hex": "3002",
+        "slot": 23,
+        "offset": 1562
+      }
+    }
+  ],
+  "literal_word_occurrences_in_full_disk": [
+    {
+      "word": 57595,
+      "disk_offset": 58165,
+      "physical_owners": [
+        {
+          "slot": 0,
+          "file_offset": 54069,
+          "inside_logical_file": false,
+          "source_ranges": []
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 63102,
+      "physical_owners": [
+        {
+          "slot": 0,
+          "file_offset": 59006,
+          "inside_logical_file": false,
+          "source_ranges": []
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 335096,
+      "physical_owners": [
+        {
+          "slot": 26,
+          "file_offset": 1016,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Screens/Panel26/Include.inc",
+              "kind": "resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 466950,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 10758,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 470637,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 14445,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 471168,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 14976,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 471669,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 15477,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57595,
+      "disk_offset": 472200,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 16008,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57596,
+      "disk_offset": 35175,
+      "physical_owners": [
+        {
+          "slot": 0,
+          "file_offset": 31079,
+          "inside_logical_file": false,
+          "source_ranges": []
+        }
+      ]
+    },
+    {
+      "word": 57596,
+      "disk_offset": 98023,
+      "physical_owners": [
+        {
+          "slot": 4,
+          "file_offset": 12519,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Station/Resources/FontGlyphs.bin",
+              "kind": "binary_resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57596,
+      "disk_offset": 338556,
+      "physical_owners": [
+        {
+          "slot": 28,
+          "file_offset": 1404,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Screens/Panel28/Include.inc",
+              "kind": "resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57596,
+      "disk_offset": 526187,
+      "physical_owners": [
+        {
+          "slot": 42,
+          "file_offset": 1131,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/42_BD2/Sprite0000.bin",
+              "kind": "binary_resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 63176,
+      "physical_owners": [
+        {
+          "slot": 0,
+          "file_offset": 59080,
+          "inside_logical_file": false,
+          "source_ranges": []
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 192570,
+      "physical_owners": [
+        {
+          "slot": 9,
+          "file_offset": 27962,
+          "inside_logical_file": false,
+          "source_ranges": [
+            {
+              "path": "Source/Screens/Station/Include.inc",
+              "kind": "resource"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 269305,
+      "physical_owners": [
+        {
+          "slot": 17,
+          "file_offset": 33017,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Action/RenderSceneFrame.asm",
+              "kind": "code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 423452,
+      "physical_owners": [
+        {
+          "slot": 35,
+          "file_offset": 28,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/35_BANK2/StripsPrefix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 424496,
+      "physical_owners": [
+        {
+          "slot": 35,
+          "file_offset": 1072,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/35_BANK2/StripsPrefix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 471675,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 15483,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 472206,
+      "physical_owners": [
+        {
+          "slot": 37,
+          "file_offset": 16014,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/37_BANK4/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 482919,
+      "physical_owners": [
+        {
+          "slot": 38,
+          "file_offset": 10343,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/38_BANK5/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 483450,
+      "physical_owners": [
+        {
+          "slot": 38,
+          "file_offset": 10874,
+          "inside_logical_file": true,
+          "source_ranges": [
+            {
+              "path": "Source/Resources/38_BANK5/StripsSuffix.asm",
+              "kind": "typed_data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": 57597,
+      "disk_offset": 590156,
+      "physical_owners": []
+    }
+  ],
+  "current_station_direct_pointer_to_NABONS_found": false,
+  "computed_encoded_or_unregistered_NABONS_pointers_excluded": false,
+  "original_spelling_and_all_separators_preserved": true,
+  "system_labels_not_reinterpreted_as_callsigns": true,
+  "current_character_window_caller_proved": false,
+  "current_ABONS_slot_to_text_row_association_proved": false,
+  "Unknown02_to_Unknown09_gameplay_entities_established": false,
+  "CPU_execution": true,
+  "game_CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

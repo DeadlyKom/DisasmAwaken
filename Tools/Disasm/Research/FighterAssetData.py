@@ -51,7 +51,7 @@ FIELDS = {
     'FFighterPosePointer': (('FileOffset', 2, 'смещение начала группы в BAR'),),
     'FFighterPoseHeader': (
         ('FrameCount', 1, 'число кадров группы'),
-        ('RepeatFlags', 1, 'флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction'),
+        ('RepeatFlags', 1, 'флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction, смысл битов 7 и 5..0 не установлен'),
         ('RepeatIndex', 1, 'индекс кадра после окончания группы при повторе'),
         ('NextAction', 1, 'следующий код действия при отключённом повторе'),
     ),

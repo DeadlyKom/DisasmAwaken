@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "source_script_sha256": "f9c5389698091bda39f37c680c037045ae9c4aaa4a1dbc86e89467716ea82ec2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "forced_copy_index": 35,
+  "source_pointer": 17860,
+  "copy_bytes": 704,
+  "copy_return_SP": 24576,
+  "dependency_script_sha256": {
+    "CheckActionObjectStreamStorage.py": "f29c1fd0aa3bfaa7b8d94b1a266734a0d6c614f068058e12f74de82a0e709c71",
+    "CheckWideTargetRecordTailReads.py": "0b13c2ff93f58585a12c2cc20430be3e6d289b5bb0b5bec289f9cf20fa7407af"
+  },
+  "index_writes": [
+    {
+      "PC": 43768,
+      "address": 41254,
+      "value": 170,
+      "source_address": 18382
+    }
+  ],
+  "target_reads": [
+    {
+      "PC": 32439,
+      "address": 41759,
+      "value": 0
+    },
+    {
+      "PC": 32442,
+      "address": 41760,
+      "value": 0
+    },
+    {
+      "PC": 32445,
+      "address": 41761,
+      "value": 0
+    },
+    {
+      "PC": 32448,
+      "address": 41762,
+      "value": 0
+    },
+    {
+      "PC": 32458,
+      "address": 41763,
+      "value": 0
+    },
+    {
+      "PC": 32461,
+      "address": 41764,
+      "value": 0
+    },
+    {
+      "PC": 32464,
+      "address": 41765,
+      "value": 0
+    },
+    {
+      "PC": 32467,
+      "address": 41766,
+      "value": 0
+    },
+    {
+      "PC": 32477,
+      "address": 41767,
+      "value": 0
+    },
+    {
+      "PC": 32480,
+      "address": 41768,
+      "value": 0
+    },
+    {
+      "PC": 32483,
+      "address": 41769,
+      "value": 0
+    },
+    {
+      "PC": 32486,
+      "address": 41770,
+      "value": 0
+    }
+  ],
+  "tail_reads": [
+    {
+      "PC": 32477,
+      "address": 41767,
+      "value": 0
+    },
+    {
+      "PC": 32480,
+      "address": 41768,
+      "value": 0
+    },
+    {
+      "PC": 32483,
+      "address": 41769,
+      "value": 0
+    },
+    {
+      "PC": 32486,
+      "address": 41770,
+      "value": 0
+    }
+  ],
+  "consumer_entry": 61630,
+  "stop_before": 32496,
+  "selected_target": 41759,
+  "all_eight_banks_compared_after_reader": true,
+  "same_CPU_and_RAM_after_copy": true,
+  "fields_or_target_bytes_replaced": false,
+  "reader_PC_SP_IX_prepared": true,
+  "full_copy_return_checked": true,
+  "geometry_and_native_record_state_dispatch_not_executed": true,
+  "natural_odd_index_proved": false,
+  "TRDOS_substituted": true,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

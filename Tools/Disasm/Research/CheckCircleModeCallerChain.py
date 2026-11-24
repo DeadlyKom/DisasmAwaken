@@ -50,6 +50,12 @@ def check():
                 assert bytes(memory.banks[1][pc:pc + len(raw)]) == raw
     baseline = [bytes(bank) for bank in memory.banks]
     flag_pushes = {0xD1B6, 0xD1CB, 0xD5A2}
+    # Выбор представителя каждого возможного F после AND A, прежние четыре Mode сохраняются.
+    flag_representatives = {}
+    for mode in range(256):
+        flag_representatives.setdefault(mode_flags(mode), mode)
+    modes = sorted({0, 1, 0x80, 0xFF} | set(flag_representatives.values()))
+    assert {mode_flags(mode) for mode in modes} == {mode_flags(mode) for mode in range(256)}
     groups = []
     cases = 0
     # Проверка всех одиннадцати геометрических назначений и обоих исходов каждого внешнего условия.
@@ -57,7 +63,7 @@ def check():
         for route, condition in (('wide_vector_loop', 0x6B50), ('body_then_wide_vectors', 0x6B25)):
             for context in (0, 1):
                 reference = None
-                for mode in (0, 1, 0x80, 0xFF):
+                for mode in modes:
                     memory.recording = False
                     for bank in range(8):
                         memory.banks[bank][:] = baseline[bank]
@@ -120,7 +126,7 @@ def check():
                         assert all(bytes(a) == b for a, b in zip(expected, result[3]))
                     cases += 1
                 groups.append(dict(target=profile['target'], route=route, context_byte=context,
-                    modes=[0, 1, 128, 255], final_PC=expected_pc))
+                    modes=modes, final_PC=expected_pc))
     helpers = ('CheckCircleModePairedRaster.py', 'CheckActionParameterActivation.py',
                'CheckControlsTextQueue.py', 'CheckScreenUpdate.py')
     report = dict(passed=True, original_disk_sha256=manifest['sha256'],
@@ -132,6 +138,10 @@ def check():
         all_10_drawing_targets_and_early_rejection_observed=True,
         profile_3FFF_means_early_dispatch_return_to_D235=True,
         CPU_runs=cases, paired_groups=len(groups), groups=groups,
+        Mode_values_executed=modes,
+        AND_Mode_flag_classes={f'{flags:02X}': mode for flags, mode in sorted(flag_representatives.items())},
+        all_possible_AND_Mode_flag_values_represented=True,
+        all_256_Mode_values_executed=False,
         full_raster_executed=True, return_flags_not_substituted=True,
         original_page_selector_and_next_condition_executed=True,
         all_final_registers_including_R_T_equal_within_Mode_groups=True,

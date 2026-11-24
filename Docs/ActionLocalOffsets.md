@@ -1,5 +1,8 @@
 # Расчёт баз из локальных фаз записи
 
+База IX на нормальных фазовых входах и адрес записи по #F6CD
+проверены в [разборе общих фазовых префиксов](ActionWideVectorState.md#ix-state0b-state12-и-общих-фазовых-префиксов).
+
 [ApplyRecordLocalOffsets](../Source/Action/ApplyRecordLocalOffsets.asm)
 занимает F6CD..F6EB ACTION банка 0. OffsetPhase0 увеличивается по модулю 256,
 но фазы текущего расчёта берутся из **других** байтов записи IX:

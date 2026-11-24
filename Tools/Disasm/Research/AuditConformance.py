@@ -16,6 +16,7 @@ from urllib.parse import unquote
 from SourcePresentation import BOILERPLATE, continuity, operation
 from MapRuntimeProfiles import GUARDS as MAP_ORIGINAL_PROFILE_GUARDS
 from Knowledge import FUNCTION_USAGE
+from InspectPreviewStackCoverageSummary import inspect as preview_stack_coverage_summary
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -503,6 +504,7 @@ def audit():
         "structure_unresolved_annotation_counts": dict(Counter(row['structure'] for row in unresolved_fields)),
         "structure_unresolved_annotation_dimensions": dict(Counter(row['unresolved_dimension'] for row in unresolved_fields)),
         "unresolved_dimension_breakdown_does_not_resolve_fields": True,
+        "preview_local_stack_domain_coverage": preview_stack_coverage_summary(),
         "findings": findings, "full_semantic_analysis_complete": False,
         "assembly_executed": False,
     }

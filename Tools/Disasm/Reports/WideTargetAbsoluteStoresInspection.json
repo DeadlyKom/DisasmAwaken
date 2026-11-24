@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "producer_sha256": "9665858692d971998074c0c7e66c12f067b18806fc5f7c1463b0aec5e4b01e66",
+  "overlap_classifier_sha256": "9272e3a6f9592038e8c66d5114bea7f0b905540b597b7796598002ec91a19469",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "symbols_sha256": "9841a2f1152832b93ed289f00d08ea911d695d64191ff510610dbdd9946f59e5",
+  "structs_sha256": "0c4baa7f75f37b796efaeb09f3b883a5eec3b355cbffc33c35f2ae7f519c8acd",
+  "original_instructions_checked": 50957,
+  "physical_target_bank": 2,
+  "targets": [
+    {
+      "address": 41254,
+      "value": 0
+    },
+    {
+      "address": 41318,
+      "value": 0
+    },
+    {
+      "address": 41382,
+      "value": 0
+    },
+    {
+      "address": 41446,
+      "value": 0
+    },
+    {
+      "address": 41510,
+      "value": 0
+    },
+    {
+      "address": 41574,
+      "value": 0
+    },
+    {
+      "address": 41638,
+      "value": 0
+    },
+    {
+      "address": 41702,
+      "value": 0
+    },
+    {
+      "address": 41766,
+      "value": 0
+    },
+    {
+      "address": 41830,
+      "value": 0
+    },
+    {
+      "address": 41894,
+      "value": 0
+    },
+    {
+      "address": 41958,
+      "value": 0
+    },
+    {
+      "address": 42022,
+      "value": 0
+    },
+    {
+      "address": 42086,
+      "value": 0
+    },
+    {
+      "address": 42150,
+      "value": 0
+    },
+    {
+      "address": 42214,
+      "value": 0
+    },
+    {
+      "address": 42278,
+      "value": 0
+    },
+    {
+      "address": 42342,
+      "value": 0
+    },
+    {
+      "address": 42406,
+      "value": 0
+    },
+    {
+      "address": 42470,
+      "value": 0
+    },
+    {
+      "address": 42534,
+      "value": 0
+    },
+    {
+      "address": 42598,
+      "value": 0
+    },
+    {
+      "address": 42662,
+      "value": 0
+    },
+    {
+      "address": 42726,
+      "value": 0
+    },
+    {
+      "address": 42790,
+      "value": 0
+    },
+    {
+      "address": 42854,
+      "value": 0
+    }
+  ],
+  "word_overlap_positive_controls": 52,
+  "fixed_absolute_candidates": [
+    {
+      "phase": "Station",
+      "PC": 26919,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 27025,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 27145,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 27288,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 27415,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 28698,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 29101,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 29553,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    },
+    {
+      "phase": "Station",
+      "PC": 30151,
+      "operation": "LD (#A265),HL",
+      "window": "fixed",
+      "touched_address": 41574,
+      "byte_in_store": 1
+    }
+  ],
+  "upper_alias_candidates": [
+    {
+      "phase": "Map",
+      "PC": 57292,
+      "operation": "LD (#E426),A",
+      "window": "upper",
+      "touched_address": 58406,
+      "byte_in_store": 0,
+      "original_execution_bank": 1,
+      "alias_requires_upper_bank": 2,
+      "qualified_original_phase_hits_bank2": false
+    },
+    {
+      "phase": "Music",
+      "PC": 59068,
+      "operation": "LD (#E2A6),HL",
+      "window": "upper",
+      "touched_address": 58022,
+      "byte_in_store": 0,
+      "original_execution_bank": 3,
+      "alias_requires_upper_bank": 2,
+      "qualified_original_phase_hits_bank2": false
+    },
+    {
+      "phase": "Music",
+      "PC": 59097,
+      "operation": "LD (#E2A6),HL",
+      "window": "upper",
+      "touched_address": 58022,
+      "byte_in_store": 0,
+      "original_execution_bank": 3,
+      "alias_requires_upper_bank": 2,
+      "qualified_original_phase_hits_bank2": false
+    }
+  ],
+  "flight_phase_absolute_LD_matches": [],
+  "station_matches_are_same_RAM_in_another_program_phase": true,
+  "successful_full_ACTION_load_resets_all_26_indices": true,
+  "load_report_sha256": "ad927a96d94ce9eb37c39d632e63f18762d7ff6153f3b557d816adae09619fd3",
+  "retained_DOS_model_reexecuted": false,
+  "successful_original_file_load_and_qualified_bank_context_required": true,
+  "indirect_block_stack_generated_and_alternative_entry_writers_exhausted": false,
+  "global_WideTargetIndex_domain_proved": false,
+  "global_record_tail_nonuse_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

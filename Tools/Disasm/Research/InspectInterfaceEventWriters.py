@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from StationLegacyReturnPublication import inspect_delta
 
 ROOT=Path(__file__).resolve().parents[3]
 
@@ -19,6 +20,11 @@ def inspect():
     entries={r['slot']:r for r in manifest['entries']}
     flow_bytes=(reports/'ControlFlow.json').read_bytes()
     flow=json.loads(flow_bytes)
+    # Проверка публикации только двух сохранённых RET, прежний реестр обязан восстанавливаться побайтно.
+    publication=inspect_delta()
+    assert publication['previous_full_registries_reconstructed_byte_identically']
+    assert publication['only_added_two_Station_RET_rows_and_analysis_roots']
+    assert publication['control_flow_sha256']==sha256(flow_bytes).hexdigest()
     code={g['name']:{r['address']:r for r in g['instructions']} for g in flow}
     fields={0xF0FD+16*i+j:(i,j-6) for i in range(46) for j in (6,7)}
     pattern=re.compile(r'LD \(#([0-9A-F]{4})\),(A|BC|DE|HL|SP|IX|IY)$')
@@ -51,7 +57,7 @@ def inspect():
             if touched:
                 candidates.append(dict(region=group['name'],writer=row['address'],
                     target=address,size=width,operation=row['operation'],numeric_field_overlaps=touched))
-    assert checked==50957 and len(stores)==2514
+    assert checked==50959 and len(stores)==2514
     assert len(candidates)==1
     candidate=candidates[0]
     assert (candidate['region'],candidate['writer'],candidate['target'],candidate['size'])==(
@@ -150,6 +156,7 @@ def inspect():
         IRQ_and_arbitrary_stack_aliases_proved=False)
     report=dict(passed=True,source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        legacy_return_publication=publication,
         original_instructions_checked=checked,absolute_LD_stores_checked=len(stores),
         absolute_LD_stores_by_region=dict(Counter(r['region'] for r in stores)),
         physical_EventHandler_words=46,numeric_overlap_count=1,numeric_overlaps=candidates,

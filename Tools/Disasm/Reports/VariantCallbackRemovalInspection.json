@@ -1,0 +1,1307 @@
+{
+  "passed": true,
+  "producer_sha256": "6930f5527414ed760e1edcfc22bf58f0af9296e54805d024b77a777c45ced679",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "checked_original_instructions": 550,
+  "group_entry": 27681,
+  "removal_key_sources": [
+    31570,
+    31657,
+    31775,
+    31871,
+    31927,
+    32037,
+    32084,
+    31993,
+    30352,
+    30861
+  ],
+  "variant_key_source": 30861,
+  "variant_drop_call": 27748,
+  "callback_clear_setup": 27751,
+  "callback_clear_store": 27754,
+  "callback_target_word": 39561,
+  "callback_replacement": 39512,
+  "return_PC": 27757,
+  "DropItemDraw_direct_call_census": [
+    {
+      "phase": "Station",
+      "PC": 26506,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 26513,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 26520,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 26527,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 26534,
+      "operation": "JP #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27019,
+      "operation": "JP #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27121,
+      "operation": "JP #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27685,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27692,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27699,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27706,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27713,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27720,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27727,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27734,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27741,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 27748,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 28294,
+      "operation": "JP #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 28674,
+      "operation": "JP #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 29062,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 29069,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 29076,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 29819,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 29956,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 30025,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 31242,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 40520,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 42925,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 43632,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 43639,
+      "operation": "CALL #C873"
+    },
+    {
+      "phase": "Station",
+      "PC": 43646,
+      "operation": "JP #C873"
+    }
+  ],
+  "fixed_bound_key_callers": {
+    "binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+    "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+    "physical_DrawHandler_words_checked": 46,
+    "original_binding_instructions_checked": 16,
+    "fixed_key_call_sites": [
+      {
+        "PC": 26506,
+        "key_load_PC": 26502,
+        "key_operand": 31254,
+        "canonical_index": 30,
+        "draw_handler": 31253,
+        "draw_source": "Source/Station/DrawShipTradeConfirmButton.asm"
+      },
+      {
+        "PC": 26513,
+        "key_load_PC": 26509,
+        "key_operand": 26744,
+        "canonical_index": 26,
+        "draw_handler": 26743,
+        "draw_source": "Source/Station/DrawShipPreview.asm"
+      },
+      {
+        "PC": 26520,
+        "key_load_PC": 26516,
+        "key_operand": 26950,
+        "canonical_index": 27,
+        "draw_handler": 26949,
+        "draw_source": "Source/Station/DrawModelDescriptionPanel.asm"
+      },
+      {
+        "PC": 26527,
+        "key_load_PC": 26523,
+        "key_operand": 31318,
+        "canonical_index": 28,
+        "draw_handler": 31317,
+        "draw_source": "Source/Station/DrawSaleModeButton.asm"
+      },
+      {
+        "PC": 26534,
+        "key_load_PC": 26530,
+        "key_operand": 31363,
+        "canonical_index": 29,
+        "draw_handler": 31362,
+        "draw_source": "Source/Station/DrawPurchaseModeButton.asm"
+      },
+      {
+        "PC": 27019,
+        "key_load_PC": 27015,
+        "key_operand": 27228,
+        "canonical_index": 22,
+        "draw_handler": 27227,
+        "draw_source": "Source/Station/DrawHelpContents.asm"
+      },
+      {
+        "PC": 27121,
+        "key_load_PC": 27117,
+        "key_operand": 27049,
+        "canonical_index": 23,
+        "draw_handler": 27048,
+        "draw_source": "Source/Station/DrawHelpText.asm"
+      },
+      {
+        "PC": 27685,
+        "key_load_PC": 27681,
+        "key_operand": 31570,
+        "canonical_index": 21,
+        "draw_handler": 31569,
+        "draw_source": "Source/Station/DrawFlightButton.asm"
+      },
+      {
+        "PC": 27692,
+        "key_load_PC": 27688,
+        "key_operand": 31657,
+        "canonical_index": 12,
+        "draw_handler": 31656,
+        "draw_source": "Source/Station/DrawStoredPointToggle.asm"
+      },
+      {
+        "PC": 27699,
+        "key_load_PC": 27695,
+        "key_operand": 31775,
+        "canonical_index": 13,
+        "draw_handler": 31774,
+        "draw_source": "Source/Station/DrawSecondaryPointToggle.asm"
+      },
+      {
+        "PC": 27706,
+        "key_load_PC": 27702,
+        "key_operand": 31871,
+        "canonical_index": 14,
+        "draw_handler": 31870,
+        "draw_source": "Source/Station/DrawClearRouteButton.asm"
+      },
+      {
+        "PC": 27713,
+        "key_load_PC": 27709,
+        "key_operand": 31927,
+        "canonical_index": 15,
+        "draw_handler": 31926,
+        "draw_source": "Source/Station/DrawStoredPointCycleButton.asm"
+      },
+      {
+        "PC": 27720,
+        "key_load_PC": 27716,
+        "key_operand": 32037,
+        "canonical_index": 17,
+        "draw_handler": 32036,
+        "draw_source": "Source/Station/DrawCurrentMapCenterButton.asm"
+      },
+      {
+        "PC": 27727,
+        "key_load_PC": 27723,
+        "key_operand": 32084,
+        "canonical_index": 16,
+        "draw_handler": 32083,
+        "draw_source": "Source/Station/DrawRoutePositionButton.asm"
+      },
+      {
+        "PC": 27734,
+        "key_load_PC": 27730,
+        "key_operand": 31993,
+        "canonical_index": 18,
+        "draw_handler": 31992,
+        "draw_source": "Source/Station/DrawContractButton.asm"
+      },
+      {
+        "PC": 27741,
+        "key_load_PC": 27737,
+        "key_operand": 30352,
+        "canonical_index": 19,
+        "draw_handler": 30351,
+        "draw_source": "Source/Station/DrawSystemInfoPanel.asm"
+      },
+      {
+        "PC": 27748,
+        "key_load_PC": 27744,
+        "key_operand": 30861,
+        "canonical_index": 20,
+        "draw_handler": 30860,
+        "draw_source": "Source/Station/DrawVariantPanel.asm"
+      },
+      {
+        "PC": 28674,
+        "key_load_PC": 28670,
+        "key_operand": 32120,
+        "canonical_index": 35,
+        "draw_handler": 32119,
+        "draw_source": "Source/Station/DrawSellControl.asm"
+      },
+      {
+        "PC": 29062,
+        "key_load_PC": 29058,
+        "key_operand": 31526,
+        "canonical_index": 37,
+        "draw_handler": 31525,
+        "draw_source": "Source/Station/DrawEquipmentPurchase.asm"
+      },
+      {
+        "PC": 29069,
+        "key_load_PC": 29065,
+        "key_operand": 31553,
+        "canonical_index": 36,
+        "draw_handler": 31552,
+        "draw_source": "Source/Station/DrawEquipmentSale.asm"
+      },
+      {
+        "PC": 29076,
+        "key_load_PC": 29072,
+        "key_operand": 27319,
+        "canonical_index": 39,
+        "draw_handler": 27318,
+        "draw_source": "Source/Station/DrawEquipmentInfo.asm"
+      },
+      {
+        "PC": 31242,
+        "key_load_PC": 31238,
+        "key_operand": 26593,
+        "canonical_index": 25,
+        "draw_handler": 26592,
+        "draw_source": "Source/Station/DrawModelListPanel.asm"
+      },
+      {
+        "PC": 43632,
+        "key_load_PC": 43628,
+        "key_operand": 28614,
+        "canonical_index": 31,
+        "draw_handler": 28613,
+        "draw_source": "Source/Station/DrawMissionOfferName.asm"
+      },
+      {
+        "PC": 43639,
+        "key_load_PC": 43635,
+        "key_operand": 43654,
+        "canonical_index": 32,
+        "draw_handler": 43653,
+        "draw_source": "Source/Station/DrawMissionConditions.asm"
+      },
+      {
+        "PC": 43646,
+        "key_load_PC": 43642,
+        "key_operand": 43600,
+        "canonical_index": 33,
+        "draw_handler": 43599,
+        "draw_source": "Source/Station/DrawNewMissionOfferButton.asm"
+      }
+    ],
+    "fixed_key_call_count": 25,
+    "only_fixed_key_call_for_variant_panel": 27748,
+    "other_direct_key_contexts": [
+      28294,
+      29819,
+      29956,
+      30025,
+      40520,
+      42925
+    ],
+    "original_binding_completed_and_operand_values_preserved_required": true,
+    "original_preceding_key_load_reaches_each_call_required": true,
+    "arbitrary_internal_entries_or_runtime_index_integrity_proved": false,
+    "binding_CPU_report_reexecuted": false,
+    "CloseMenuOnRow_fallthrough_still_separate": true
+  },
+  "queued_message_dispatch_key": {
+    "call_PC": 28294,
+    "original_item_index": 10,
+    "instance": "InterfaceItems.Item10",
+    "original_event_handler": 28287,
+    "dispatched_action": 29866,
+    "symbol_registry_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+    "DE_frame": {
+      "entry": 52203,
+      "abstract_states": 31,
+      "normal_return_sites": [
+        52213,
+        52246,
+        52248,
+        52253,
+        52256
+      ],
+      "incoming_DE_restored_on_every_normal_exit": true,
+      "opaque_children_DE_preservation_assumed": false,
+      "mutable_exit_37_or_A7_only_changes_flags_not_DE": true,
+      "normal_intact_child_frames_and_TrackItemGeometry_DE_contract_required": true
+    },
+    "geometry_report_sha256": "237a2cb48eafd6c1a5a5e33358eb52ead10f4d74b134641cd58e204063a87106",
+    "geometry_CPU_cases_retained": 18432,
+    "geometry_CPU_profiles_reexecuted": false,
+    "dispatcher_saved_DE_and_field_lookup_checked": true,
+    "dispatcher_tail_original_instructions": 34,
+    "GetItemField_original_instructions": 15,
+    "negative_omitted_DE_restore_controls_rejected": [
+      52240,
+      52250
+    ],
+    "original_dispatch_DE_matches_item_index_required": true,
+    "original_EventHandler_and_normal_helper_contracts_required": true,
+    "removal_key_10_differs_from_variant_key_20": true,
+    "all_other_callers_or_runtime_EventHandler_integrity_proved": false
+  },
+  "remaining_direct_key_contexts_under_declared_contracts": [
+    40520,
+    42925
+  ],
+  "save_load_dispatch_keys": [
+    {
+      "action": "Save",
+      "instance": "InterfaceItems.Item43",
+      "original_item_index": 43,
+      "original_EventHandler": 29726,
+      "dispatched_action": 29729,
+      "original_prefix_instructions": 7,
+      "transfer_entry": 29742,
+      "direct_drop_call": 29819,
+      "implicit_close_call": 29737,
+      "direct_and_own_CloseMenuOnRow_keys_differ_from_variant_20": true,
+      "DE_frame": {
+        "original_body_instructions": 36,
+        "DOS_calls": [
+          29785,
+          29791,
+          29805
+        ],
+        "DE_clobber_positions": [
+          29775,
+          29781,
+          29785,
+          29791,
+          29797,
+          29805
+        ],
+        "DE_restore_PC": 29814,
+        "saved_key_restored_before_DropItemDraw": true,
+        "DOS_DE_preservation_assumed": false,
+        "normal_DOS_return_and_saved_words_intact_required": true
+      },
+      "negative_omitted_DE_restore_control_rejected": true,
+      "original_dispatch_DE_matches_item_index_required": true,
+      "original_EventHandler_and_shared_RepaintAndFlag_contract_required": true,
+      "descriptor_copies_and_DOS_must_not_corrupt_saved_words": true,
+      "actual_DOS_execution_or_all_other_callers_reproved": false
+    },
+    {
+      "action": "Load",
+      "instance": "InterfaceItems.Item44",
+      "original_item_index": 44,
+      "original_EventHandler": 29863,
+      "dispatched_action": 29866,
+      "original_prefix_instructions": 7,
+      "transfer_entry": 29879,
+      "direct_drop_call": 29956,
+      "implicit_close_call": 29874,
+      "direct_and_own_CloseMenuOnRow_keys_differ_from_variant_20": true,
+      "DE_frame": {
+        "original_body_instructions": 36,
+        "DOS_calls": [
+          29922,
+          29928,
+          29942
+        ],
+        "DE_clobber_positions": [
+          29912,
+          29918,
+          29922,
+          29928,
+          29934,
+          29942
+        ],
+        "DE_restore_PC": 29948,
+        "saved_key_restored_before_DropItemDraw": true,
+        "DOS_DE_preservation_assumed": false,
+        "normal_DOS_return_and_saved_words_intact_required": true
+      },
+      "negative_omitted_DE_restore_control_rejected": true,
+      "original_dispatch_DE_matches_item_index_required": true,
+      "original_EventHandler_and_shared_RepaintAndFlag_contract_required": true,
+      "descriptor_copies_and_DOS_must_not_corrupt_saved_words": true,
+      "actual_DOS_execution_or_all_other_callers_reproved": false
+    }
+  ],
+  "remaining_variable_key_context_rules": {
+    "CloseAllItems": {
+      "call_PC": 42925,
+      "original_instructions": 29,
+      "callback_clear_PC": 42884,
+      "callback_replacement": 39512,
+      "clear_precedes_loop_and_all_removals": true,
+      "child_callback_calls": 0,
+      "normal_children_and_list_stack_destinations_disjoint_from_callback_required": true,
+      "HeadOperand_must_match_fixed_list_F3DE": true
+    },
+    "RemoveOtherPopups": {
+      "call_PC": 40520,
+      "original_instructions": 31,
+      "variant_key": 20,
+      "qualified_Flags": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "qualified_group": 0,
+      "original_and_bit0_toggled_values": [
+        2,
+        3
+      ],
+      "symbolic_skipped_index_values_per_Flags": 65536,
+      "symbolic_Flags_and_skipped_word_combinations": 2097152,
+      "all_skipped_words_preserve_variant_under_qualified_Flags": true,
+      "retained_CPU_profiles_match_original_group_decision": true,
+      "retained_CPU_report_sha256": "008586e6b213f49fcbe6b3706a3991aa1927f8925078a95885d0ff3765e86f1b",
+      "retained_CPU_cases": 1024,
+      "retained_CPU_positive_removals": 96,
+      "retained_CPU_profiles_reexecuted": false,
+      "correct_wrapper_index_and_original_GetItemFlags_contract_required": true,
+      "group_preservation_by_all_writers_proved": false
+    }
+  },
+  "direct_call_context_classification": [
+    {
+      "PC": 26506,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 26513,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 26520,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 26527,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 26534,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27019,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27121,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27685,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27692,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27699,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27706,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27713,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27720,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27727,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27734,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27741,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 27748,
+      "conditional_rule": "variant_removed_then_callback_cleared"
+    },
+    {
+      "PC": 28294,
+      "conditional_rule": "other_key_10_under_original_notification_dispatch"
+    },
+    {
+      "PC": 28674,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 29062,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 29069,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 29076,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 29819,
+      "conditional_rule": "other_slot_key_restored_after_normal_DOS_return"
+    },
+    {
+      "PC": 29956,
+      "conditional_rule": "other_slot_key_restored_after_normal_DOS_return"
+    },
+    {
+      "PC": 30025,
+      "conditional_rule": "other_key_40_under_original_menu_dispatch"
+    },
+    {
+      "PC": 31242,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 40520,
+      "conditional_rule": "variant_kept_if_its_Flags_group_remains_zero"
+    },
+    {
+      "PC": 42925,
+      "conditional_rule": "callback_cleared_before_any_close_all_removal"
+    },
+    {
+      "PC": 43632,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 43639,
+      "conditional_rule": "other_key_after_original_binding"
+    },
+    {
+      "PC": 43646,
+      "conditional_rule": "other_key_after_original_binding"
+    }
+  ],
+  "direct_call_contexts_with_conditional_rule": 31,
+  "direct_contexts_without_conditional_rule": [],
+  "CloseMenuOnRow_short_dispatch_contexts": {
+    "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "original_EventHandler_words_checked": 46,
+    "repaint_gate_frames": {
+      "CBE0": {
+        "entry": 52192,
+        "abstract_states": 33,
+        "normal_return_sites": [
+          52213,
+          52246,
+          52248,
+          52253,
+          52256
+        ],
+        "incoming_DE_restored_on_every_normal_exit": true,
+        "opaque_children_DE_preservation_assumed": false,
+        "mutable_exit_37_or_A7_only_changes_flags_not_DE": true,
+        "normal_intact_child_frames_and_TrackItemGeometry_DE_contract_required": true
+      },
+      "CBE2": {
+        "entry": 52194,
+        "abstract_states": 32,
+        "normal_return_sites": [
+          52213,
+          52246,
+          52248,
+          52253,
+          52256
+        ],
+        "incoming_DE_restored_on_every_normal_exit": true,
+        "opaque_children_DE_preservation_assumed": false,
+        "mutable_exit_37_or_A7_only_changes_flags_not_DE": true,
+        "normal_intact_child_frames_and_TrackItemGeometry_DE_contract_required": true
+      },
+      "CBEB": {
+        "entry": 52203,
+        "abstract_states": 31,
+        "normal_return_sites": [
+          52213,
+          52246,
+          52248,
+          52253,
+          52256
+        ],
+        "incoming_DE_restored_on_every_normal_exit": true,
+        "opaque_children_DE_preservation_assumed": false,
+        "mutable_exit_37_or_A7_only_changes_flags_not_DE": true,
+        "normal_intact_child_frames_and_TrackItemGeometry_DE_contract_required": true
+      }
+    },
+    "qualified_contexts": [
+      {
+        "PC": 26491,
+        "action_entry": 26484,
+        "action_name": "HandleShipModelAction",
+        "original_item_index": 25,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 26689,
+        "action_entry": 26682,
+        "action_name": "HandleModelPreviewClick",
+        "original_item_index": 26,
+        "gate": 52192,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 26909,
+        "action_entry": 26902,
+        "action_name": "HandleModelDescriptionClick",
+        "original_item_index": 27,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 27010,
+        "action_entry": 27003,
+        "action_name": "HandleHelpTextAction",
+        "original_item_index": 23,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 27112,
+        "action_entry": 27104,
+        "action_name": "HandleHelpContentsAction",
+        "original_item_index": 22,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 27278,
+        "action_entry": 27270,
+        "action_name": "HandleEquipmentInfoAction",
+        "original_item_index": 39,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 27380,
+        "action_entry": 27372,
+        "action_name": "HandleEnvironmentAction",
+        "original_item_index": 41,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 27676,
+        "action_entry": 27661,
+        "action_name": "HandleMapPanelEvent",
+        "original_item_index": 11,
+        "gate": 52194,
+        "original_prefix_instructions": 8,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 28109,
+        "action_entry": 28101,
+        "action_name": "HandleDecodedMessageClick",
+        "original_item_index": 24,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 28324,
+        "action_entry": 28316,
+        "action_name": "ProcessMissionAction",
+        "original_item_index": 31,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 28665,
+        "action_entry": 28657,
+        "action_name": "HandleTradePanelClick",
+        "original_item_index": 34,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 29053,
+        "action_entry": 29045,
+        "action_name": "HandleEquipmentListAction",
+        "original_item_index": 38,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 29737,
+        "action_entry": 29729,
+        "action_name": "HandleSaveSlotAction",
+        "original_item_index": 43,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 29874,
+        "action_entry": 29866,
+        "action_name": "HandleLoadSlotAction",
+        "original_item_index": 44,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 30020,
+        "action_entry": 30012,
+        "action_name": "ActivateContextMenu",
+        "original_item_index": 40,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 30116,
+        "action_entry": 30108,
+        "action_name": "HandleGameSettingsAction",
+        "original_item_index": 42,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 30337,
+        "action_entry": 30329,
+        "action_name": "HandleSystemInfoAction",
+        "original_item_index": 19,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 30787,
+        "action_entry": 30779,
+        "action_name": "HandleSystemMapAction",
+        "original_item_index": 20,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": true
+      },
+      {
+        "PC": 31057,
+        "action_entry": 31051,
+        "action_name": "HandleWelcomeAction",
+        "original_item_index": 45,
+        "gate": 52203,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      },
+      {
+        "PC": 43616,
+        "action_entry": 43608,
+        "action_name": "HandleMissionGroupAction",
+        "original_item_index": 32,
+        "gate": 52194,
+        "original_prefix_instructions": 5,
+        "DE_preserved_on_original_prefix_path": true,
+        "original_variant_key": false
+      }
+    ],
+    "qualified_context_count": 20,
+    "original_variant_close_context": 30787,
+    "DropItemDraw_return_Z_cases": [
+      {
+        "RemoveItemDraw_return_Z": false,
+        "DropItemDraw_return_Z": true
+      },
+      {
+        "RemoveItemDraw_return_Z": true,
+        "DropItemDraw_return_Z": true
+      }
+    ],
+    "DropItemDraw_all_normal_returns_have_Z_set": true,
+    "matching_CloseMenuOnRow_falls_through_to_DropItemDraw": true,
+    "variant_close_original_tail_instructions": 5,
+    "variant_close_callback_clear_PC": 30795,
+    "variant_close_locally_clears_callback_after_matching_row": true,
+    "separate_mission_frame_contexts": [
+      28459
+    ],
+    "normal_dispatch_DE_and_original_EventHandler_required": true,
+    "normal_child_contracts_and_intact_frames_required": true,
+    "entry_after_external_tail_reentry_or_changed_prefix_not_covered": true,
+    "global_callback_request_and_list_invariant_proved": false
+  },
+  "CloseMenuOnRow_mission_frame_context": {
+    "original_item_index": 31,
+    "dispatched_action": 28316,
+    "delayed_close_call": 28459,
+    "CancelMission_entry": 28509,
+    "shared_finish": 28436,
+    "structure": "FMissionActionFrame",
+    "structure_bytes": 14,
+    "structures_sha256": "02c9c0c7b58bc5209c7f50e275acd3e6a9063afe70f05425d6caf690001c7ad3",
+    "structure_parser_sha256": "84ca4e282f6aa2b95a2f1c28e7996acb56d8ce97b706d9b4a29314438f4b7548",
+    "frame_proof": {
+      "abstract_states": 107,
+      "reached_CloseMenuOnRow_calls": [
+        28324,
+        28459
+      ],
+      "own_frame_words_including_return": 7,
+      "original_DE_restored_at_both_close_calls": true,
+      "opaque_child_targets": [
+        25494,
+        28613,
+        32565,
+        42134,
+        42143,
+        43653,
+        44052,
+        48392,
+        49152
+      ],
+      "opaque_children_DE_preservation_assumed": false,
+      "normal_child_returns_wakeups_and_intact_saved_words_required": true,
+      "branch_flags_overapproximated": true,
+      "post_close_continuation_executed": false
+    },
+    "negative_omitted_DE_restore_control_rejected": true,
+    "original_dispatch_DE_and_EventHandler_required": true,
+    "phase_handoffs_or_nonreturning_script_paths_not_reachability_proof": true,
+    "global_frame_integrity_or_callback_lifecycle_proved": false
+  },
+  "CloseMenuOnRow_direct_context_classification": [
+    {
+      "PC": 26491,
+      "original_item_index": 25,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 26689,
+      "original_item_index": 26,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 26909,
+      "original_item_index": 27,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 27010,
+      "original_item_index": 23,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 27112,
+      "original_item_index": 22,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 27278,
+      "original_item_index": 39,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 27380,
+      "original_item_index": 41,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 27676,
+      "original_item_index": 11,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 28109,
+      "original_item_index": 24,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 28324,
+      "original_item_index": 31,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 28665,
+      "original_item_index": 34,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 29053,
+      "original_item_index": 38,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 29737,
+      "original_item_index": 43,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 29874,
+      "original_item_index": 44,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 30020,
+      "original_item_index": 40,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 30116,
+      "original_item_index": 42,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 30337,
+      "original_item_index": 19,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 30787,
+      "original_item_index": 20,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 31057,
+      "original_item_index": 45,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 43616,
+      "original_item_index": 32,
+      "proof": "short_original_dispatch_prefix"
+    },
+    {
+      "PC": 28459,
+      "original_item_index": 31,
+      "proof": "shared_mission_stack_frame"
+    }
+  ],
+  "CloseMenuOnRow_direct_contexts_with_conditional_rule": 21,
+  "CloseMenuOnRow_contexts_without_conditional_rule": [],
+  "context_menu_dispatch_key": {
+    "call_PC": 30025,
+    "original_item_index": 40,
+    "instance": "InterfaceItems.Item40",
+    "original_event_handler": 30009,
+    "dispatched_action": 30012,
+    "symbol_registry_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+    "shared_RepaintAndFlag_DE_frame": {
+      "entry": 52203,
+      "abstract_states": 31,
+      "normal_return_sites": [
+        52213,
+        52246,
+        52248,
+        52253,
+        52256
+      ],
+      "incoming_DE_restored_on_every_normal_exit": true,
+      "opaque_children_DE_preservation_assumed": false,
+      "mutable_exit_37_or_A7_only_changes_flags_not_DE": true,
+      "normal_intact_child_frames_and_TrackItemGeometry_DE_contract_required": true
+    },
+    "action_prefix_original_instructions": 8,
+    "direct_drop_key_40_differs_from_variant_key_20": true,
+    "CloseMenuOnRow_call_PC": 30020,
+    "CloseMenuOnRow_original_instructions": 11,
+    "CloseMenuOnRow_direct_call_census": [
+      {
+        "phase": "Station",
+        "PC": 26491,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 26689,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 26909,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 27010,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 27112,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 27278,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 27380,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 27676,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 28109,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 28324,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 28459,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 28665,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 29053,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 29737,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 29874,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 30020,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 30116,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 30337,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 30787,
+        "operation": "CALL #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 31057,
+        "operation": "JP #C85E"
+      },
+      {
+        "phase": "Station",
+        "PC": 43616,
+        "operation": "CALL #C85E"
+      }
+    ],
+    "CloseMenuOnRow_preserves_DE_before_fallthrough": true,
+    "implicit_DropItemDraw_entry": 51315,
+    "implicit_drop_from_menu_uses_key_40": true,
+    "original_dispatch_DE_matches_item_index_required": true,
+    "original_EventHandler_and_normal_helper_contracts_required": true,
+    "other_20_CloseMenuOnRow_contexts_exhausted": false,
+    "all_other_callers_or_runtime_EventHandler_integrity_proved": false
+  },
+  "RemoveItemDraw_branches": [
+    {
+      "PC": 52012,
+      "target": 52044
+    },
+    {
+      "PC": 52028,
+      "target": 52005
+    }
+  ],
+  "child_callback_calls": 0,
+  "periodic_call_between_variant_removal_and_clear": false,
+  "assumptions": [
+    "Достигнута исходная ветвь #6C21 с сохранным кодом",
+    "Индексы обёрток, список и стек удовлетворяют договорам удаления",
+    "Каждый вызов удаления нормально возвращается",
+    "Нет IRQ/NMI с повторным входом в MainLoop и внешнего изменения callback"
+  ],
+  "other_drop_paths_or_fallthrough_entries_exhausted": false,
+  "all_list_writers_or_global_callback_lifecycle_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

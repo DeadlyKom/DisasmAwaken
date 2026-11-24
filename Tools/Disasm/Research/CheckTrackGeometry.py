@@ -62,7 +62,7 @@ def resize_axis(position,size,delta,screen,minimum):
     return max(1-position,min(screen-position,value))
 
 
-def main(trade_panel_only=False):
+def main(trade_panel_only=False, trade_panel_growth_only=False, return_growth_memory=False):
     manifest = json.loads((ROOT / "Tools/Disasm/Disk/Manifest.json").read_text(encoding="utf-8"))
     entry = next(e for e in manifest["entries"] if e["slot"] == 4)
     source = (ROOT / (entry["path"]+".sectors.bin")).read_bytes()
@@ -107,7 +107,8 @@ def main(trade_panel_only=False):
         memory.writer_pc=pc
         simulator.run()
 
-    def execute(geometry,pixel,flags,zero,frames,key=0,spin=False,owner=1,invalid_index=False):
+    def execute(geometry,pixel,flags,zero,frames,key=0,spin=False,owner=1,invalid_index=False,
+                physical_tail=None):
         nonlocal wakeups,spins,multi
         x,y,w,h = geometry
         px,py = pixel
@@ -132,6 +133,9 @@ def main(trade_panel_only=False):
             final_pointer = [((cell<<3)&255)|(px&7),(((current[1]+current[3]-1)<<3)&255)|(py&7)]
         record = 0xF0FD+16*key
         original = [x&255,y&255,w,h,flags,0,0,0x68,x&255,y&255,w,h,0,0x70,0xAB,0xCD]
+        if physical_tail is not None:
+            assert len(physical_tail)==12 and physical_tail[0]==flags
+            original[4:]=physical_tail
         memory[record:record+16] = original
         memory[0x4000:0x6000] = baseline
         memory[0x8600:0x8900] = [0]*768
@@ -223,6 +227,37 @@ def main(trade_panel_only=False):
                     input_frames=[list(frame) for frame in frames],action=action,
                     minimum=minimum,final_geometry=memory[record:record+4],
                     final_pointer=memory[0x6307:0x6309],modeled_wakeups=local_wakes)
+
+    if trade_panel_growth_only:
+        # Проверка роста настоящего Item34 с исходными сохранёнными координатами и размерами.
+        physical_record=source[0x931D:0x932D]
+        assert list(physical_record[4:5])==[1] and list(physical_record[8:12])==[0,0,25,19]
+        profiles=[]
+        for flags in (1,3):
+            profiles.append(execute((0,0,25,19),(0,144),flags,True,[(128,104)],key=34,
+                                    physical_tail=[flags]+list(physical_record[5:])))
+            if flags==1:
+                growth_memory=bytes(memory)
+        assert profiles[0]['action']=='resize' and profiles[0]['final_geometry']==[0,0,25,23]
+        assert profiles[1]['action']=='none' and profiles[1]['final_geometry']==[0,0,25,19]
+        report=dict(passed=True,profiles=profiles,full_tracker_executed=True,
+                    original_disk_sha256=manifest['sha256'],
+                    source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                    source_sha256=hashlib.sha256(source).hexdigest(),
+                    initial_active_geometry_from_original_saved_fields=True,
+                    original_record_tail_preserved_except_control_flags=True,
+                    original_record_all_intermediate_writes_checked=True,
+                    bitmap_and_attributes_restored=True,registers_and_stack_checked=True,
+                    selected_record_writer_cases=[dict(pc=pc,offset=offset,cases=n)
+                        for (pc,offset),n in sorted(field_writers.items())],
+                    initial_owner_and_pointer_prepared=True,input_frames_prepared=True,
+                    hardware_IRQ_and_HALT_wakeup_executed=False,
+                    subsequent_trade_redraw_hover_or_script_executed=False,
+                    assembly_executed=False,native_execution=False)
+        destination=ROOT/'Tools/Disasm/Reports/TradePanelGrowthGeometryVerification.json'
+        destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(dict(passed=True,profiles=len(profiles),height=23)))
+        return (report,growth_memory) if return_growth_memory else report
 
     if trade_panel_only:
         disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()

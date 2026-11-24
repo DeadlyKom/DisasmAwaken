@@ -1,0 +1,759 @@
+{
+  "passed": true,
+  "producer_sha256": "490e85172521b6e6bd5f6df879376181a3d9de94ccda6cd3eac2656135e1e321",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "handler_inspector_sha256": "8972a8db95dcc613670beb5674a2a28b765b829ad7784ae22d679a4edd94b4ae",
+  "caption_resource_sha256": "625f638ed07fc06c8c21c52f223742b6bd9c860da6cd0fd2cd80311cf82d5e1c",
+  "caption_base": 58265,
+  "caption_selector_reference": [
+    {
+      "TextIndex": 0,
+      "address": 58266,
+      "text": ""
+    },
+    {
+      "TextIndex": 1,
+      "address": 58267,
+      "text": "Вызов абонента"
+    }
+  ],
+  "subscriber_caption_TextIndex": 1,
+  "subscriber_caption": "Вызов абонента",
+  "records": [
+    {
+      "index": 0,
+      "address": 61693,
+      "bytes_hex": "000000008000177f00171b01357f0000",
+      "TextIndex": 0,
+      "EventHandler": 32535,
+      "DrawHandler": 32565,
+      "event_function": "HandleStatusPanelAction",
+      "draw_function": "DrawPlayerStatus"
+    },
+    {
+      "index": 1,
+      "address": 61709,
+      "bytes_hex": "000000008000eaa61b170501eea60000",
+      "TextIndex": 0,
+      "EventHandler": 42730,
+      "DrawHandler": 42734,
+      "event_function": "IgnoreCounterEvent",
+      "draw_function": "DrawStationCounter"
+    },
+    {
+      "index": 2,
+      "address": 61725,
+      "bytes_hex": "000000004001a47a0a130502b47a0000",
+      "TextIndex": 1,
+      "EventHandler": 31396,
+      "DrawHandler": 31412,
+      "event_function": "InstallGalaxyNewsCallback",
+      "draw_function": "DrawGalaxyNewsButton"
+    },
+    {
+      "index": 3,
+      "address": 61741,
+      "bytes_hex": "000000004002ba7a021304020b7b0000",
+      "TextIndex": 2,
+      "EventHandler": 31418,
+      "DrawHandler": 31499,
+      "event_function": "InstallMapPanelsCallback",
+      "draw_function": "DrawGalaxyMapButton"
+    },
+    {
+      "index": 4,
+      "address": 61757,
+      "bytes_hex": "0000000040037d7d05150502997d0000",
+      "TextIndex": 3,
+      "EventHandler": 32125,
+      "DrawHandler": 32153,
+      "event_function": "HandleContractsControl",
+      "draw_function": "DrawContractPanelsButton"
+    },
+    {
+      "index": 5,
+      "address": 61773,
+      "bytes_hex": "0000000040049f7d06130402b57d0000",
+      "TextIndex": 4,
+      "EventHandler": 32159,
+      "DrawHandler": 32181,
+      "event_function": "HandleTradeControl",
+      "draw_function": "DrawTradePanelsButton"
+    },
+    {
+      "index": 6,
+      "address": 61789,
+      "bytes_hex": "000000004005bb7d0f140603e17d0000",
+      "TextIndex": 5,
+      "EventHandler": 32187,
+      "DrawHandler": 32225,
+      "event_function": "HandleEquipmentControl",
+      "draw_function": "DrawEquipmentPanelsButton"
+    },
+    {
+      "index": 7,
+      "address": 61805,
+      "bytes_hex": "000000004007e77d0a150502197e0000",
+      "TextIndex": 7,
+      "EventHandler": 32231,
+      "DrawHandler": 32281,
+      "event_function": "HandleShipControl",
+      "draw_function": "DrawShipControl"
+    },
+    {
+      "index": 8,
+      "address": 61821,
+      "bytes_hex": "000000004009537e01150402117f0000",
+      "TextIndex": 9,
+      "EventHandler": 32339,
+      "DrawHandler": 32529,
+      "event_function": "PrepareFlightTransition",
+      "draw_function": "DrawLaunchButton"
+    },
+    {
+      "index": 9,
+      "address": 61837,
+      "bytes_hex": "000000004015887a001302029e7a0000",
+      "TextIndex": 21,
+      "EventHandler": 31368,
+      "DrawHandler": 31390,
+      "event_function": "InstallHelpPanelsCallback",
+      "draw_function": "DrawHelpButton"
+    },
+    {
+      "index": 10,
+      "address": 61853,
+      "bytes_hex": "0000000021147f6e070512088a6e0000",
+      "TextIndex": 20,
+      "EventHandler": 28287,
+      "DrawHandler": 28298,
+      "event_function": "HandleQueuedMessageHover",
+      "draw_function": "DrawQueuedMessagePanel"
+    },
+    {
+      "index": 11,
+      "address": 61869,
+      "bytes_hex": "0000000001030a6c0b00150fa86d0000",
+      "TextIndex": 3,
+      "EventHandler": 27658,
+      "DrawHandler": 28072,
+      "event_function": "HandleGalaxyMapHover",
+      "draw_function": "DrawMapPanel"
+    },
+    {
+      "index": 12,
+      "address": 61885,
+      "bytes_hex": "00000000600e577b0b0f0502a87b0000",
+      "TextIndex": 14,
+      "EventHandler": 31575,
+      "DrawHandler": 31656,
+      "event_function": "HandleStoredPointToggle",
+      "draw_function": "DrawStoredPointToggle"
+    },
+    {
+      "index": 13,
+      "address": 61901,
+      "bytes_hex": "00000000600fb67b100f05021e7c0000",
+      "TextIndex": 15,
+      "EventHandler": 31670,
+      "DrawHandler": 31774,
+      "event_function": "HandleSecondaryPointToggle",
+      "draw_function": "DrawSecondaryPointToggle"
+    },
+    {
+      "index": 14,
+      "address": 61917,
+      "bytes_hex": "0000000060105a7c101105027e7c0000",
+      "TextIndex": 16,
+      "EventHandler": 31834,
+      "DrawHandler": 31870,
+      "event_function": "HandleSecondaryClear",
+      "draw_function": "DrawClearRouteButton"
+    },
+    {
+      "index": 15,
+      "address": 61933,
+      "bytes_hex": "000000006011847c0b110502b67c0000",
+      "TextIndex": 17,
+      "EventHandler": 31876,
+      "DrawHandler": 31926,
+      "event_function": "HandleStoredPointCycle",
+      "draw_function": "DrawStoredPointCycleButton"
+    },
+    {
+      "index": 16,
+      "address": 61949,
+      "bytes_hex": "0000000060122a7d10130502537d0000",
+      "TextIndex": 18,
+      "EventHandler": 32042,
+      "DrawHandler": 32083,
+      "event_function": "HandleSecondaryCursor",
+      "draw_function": "DrawRoutePositionButton"
+    },
+    {
+      "index": 17,
+      "address": 61965,
+      "bytes_hex": "000000006013fe7c0b130502247d0000",
+      "TextIndex": 19,
+      "EventHandler": 31998,
+      "DrawHandler": 32036,
+      "event_function": "HandleCurrentMapCenter",
+      "draw_function": "DrawCurrentMapCenterButton"
+    },
+    {
+      "index": 18,
+      "address": 61981,
+      "bytes_hex": "000000006014bc7c0b150502f87c0000",
+      "TextIndex": 20,
+      "EventHandler": 31932,
+      "DrawHandler": 31992,
+      "event_function": "InstallContractMapCallback",
+      "draw_function": "DrawContractButton"
+    },
+    {
+      "index": 19,
+      "address": 61997,
+      "bytes_hex": "00000000010d767600000b178f760000",
+      "TextIndex": 13,
+      "EventHandler": 30326,
+      "DrawHandler": 30351,
+      "event_function": "HandleSystemInfoHover",
+      "draw_function": "DrawSystemInfoPanel"
+    },
+    {
+      "index": 20,
+      "address": 62013,
+      "bytes_hex": "00000000020e3878150f09098c780000",
+      "TextIndex": 14,
+      "EventHandler": 30776,
+      "DrawHandler": 30860,
+      "event_function": "HandleSystemMapHover",
+      "draw_function": "DrawVariantPanel"
+    },
+    {
+      "index": 21,
+      "address": 62029,
+      "bytes_hex": "000000006028467b10150502517b0000",
+      "TextIndex": 40,
+      "EventHandler": 31558,
+      "DrawHandler": 31569,
+      "event_function": "InstallFlightButtonCallback",
+      "draw_function": "DrawFlightButton"
+    },
+    {
+      "index": 22,
+      "address": 62045,
+      "bytes_hex": "00000000010fdd6900000b0a5b6a0000",
+      "TextIndex": 15,
+      "EventHandler": 27101,
+      "DrawHandler": 27227,
+      "event_function": "HandleHelpIndexHover",
+      "draw_function": "DrawHelpContents"
+    },
+    {
+      "index": 23,
+      "address": 62061,
+      "bytes_hex": "00000000011078690b001513a8690000",
+      "TextIndex": 16,
+      "EventHandler": 27000,
+      "DrawHandler": 27048,
+      "event_function": "HandleHelpTextHover",
+      "draw_function": "DrawHelpText"
+    },
+    {
+      "index": 24,
+      "address": 62077,
+      "bytes_hex": "000000000102c26d08031010d46d0000",
+      "TextIndex": 2,
+      "EventHandler": 28098,
+      "DrawHandler": 28116,
+      "event_function": "HandleDecodedMessageHover",
+      "draw_function": "DrawDecodedMessagePanel"
+    },
+    {
+      "index": 25,
+      "address": 62093,
+      "bytes_hex": "00000000011171670000080ae0670000",
+      "TextIndex": 17,
+      "EventHandler": 26481,
+      "DrawHandler": 26592,
+      "event_function": "HandleShipListHover",
+      "draw_function": "DrawModelListPanel"
+    },
+    {
+      "index": 26,
+      "address": 62109,
+      "bytes_hex": "000000000113376815000b0c77680000",
+      "TextIndex": 19,
+      "EventHandler": 26679,
+      "DrawHandler": 26743,
+      "event_function": "IgnoreModelPreviewHover",
+      "draw_function": "DrawShipPreview"
+    },
+    {
+      "index": 27,
+      "address": 62125,
+      "bytes_hex": "000000000112136908000d1545690000",
+      "TextIndex": 18,
+      "EventHandler": 26899,
+      "DrawHandler": 26949,
+      "event_function": "HandleModelDescriptionHover",
+      "draw_function": "DrawModelDescriptionPanel"
+    },
+    {
+      "index": 28,
+      "address": 62141,
+      "bytes_hex": "00000000700a1b7a000a0502557a0000",
+      "TextIndex": 10,
+      "EventHandler": 31259,
+      "DrawHandler": 31317,
+      "event_function": "HandleShipSaleButton",
+      "draw_function": "DrawSaleModeButton"
+    },
+    {
+      "index": 29,
+      "address": 62157,
+      "bytes_hex": "00000000710b5b7a000c0502827a0000",
+      "TextIndex": 11,
+      "EventHandler": 31323,
+      "DrawHandler": 31362,
+      "event_function": "HandleShipPurchaseButton",
+      "draw_function": "DrawPurchaseModeButton"
+    },
+    {
+      "index": 30,
+      "address": 62173,
+      "bytes_hex": "000000006016bd79000e0502157a0000",
+      "TextIndex": 22,
+      "EventHandler": 31165,
+      "DrawHandler": 31253,
+      "event_function": "InstallShipTradeCallback",
+      "draw_function": "DrawShipTradeConfirmButton"
+    },
+    {
+      "index": 31,
+      "address": 62189,
+      "bytes_hex": "000000000104996e060a0b04c56f0000",
+      "TextIndex": 4,
+      "EventHandler": 28313,
+      "DrawHandler": 28613,
+      "event_function": "HandleMissionHover",
+      "draw_function": "DrawMissionOfferName"
+    },
+    {
+      "index": 32,
+      "address": 62205,
+      "bytes_hex": "00000000010455aa060f110885aa0000",
+      "TextIndex": 4,
+      "EventHandler": 43605,
+      "DrawHandler": 43653,
+      "event_function": "HandleContractHover",
+      "draw_function": "DrawMissionConditions"
+    },
+    {
+      "index": 33,
+      "address": 62221,
+      "bytes_hex": "00000000600633aa171406034faa0000",
+      "TextIndex": 6,
+      "EventHandler": 43571,
+      "DrawHandler": 43599,
+      "event_function": "InstallMissionOfferCallback",
+      "draw_function": "DrawNewMissionOfferButton"
+    },
+    {
+      "index": 34,
+      "address": 62237,
+      "bytes_hex": "000000000105ee6f0000191371700000",
+      "TextIndex": 5,
+      "EventHandler": 28654,
+      "DrawHandler": 28785,
+      "event_function": "HandleTradePanelHover",
+      "draw_function": "DrawTradePanel"
+    },
+    {
+      "index": 35,
+      "address": 62253,
+      "bytes_hex": "00000000600d597d19000503777d0000",
+      "TextIndex": 13,
+      "EventHandler": 32089,
+      "DrawHandler": 32119,
+      "event_function": "HandleSellControl",
+      "draw_function": "DrawSellControl"
+    },
+    {
+      "index": 36,
+      "address": 62269,
+      "bytes_hex": "00000000700a2b7b1b000502407b0000",
+      "TextIndex": 10,
+      "EventHandler": 31531,
+      "DrawHandler": 31552,
+      "event_function": "HandleEquipmentSaleButton",
+      "draw_function": "DrawEquipmentSale"
+    },
+    {
+      "index": 37,
+      "address": 62285,
+      "bytes_hex": "00000000710b117b1b020502257b0000",
+      "TextIndex": 11,
+      "EventHandler": 31505,
+      "DrawHandler": 31525,
+      "event_function": "HandleEquipmentPurchaseButton",
+      "draw_function": "DrawEquipmentPurchase"
+    },
+    {
+      "index": 38,
+      "address": 62301,
+      "bytes_hex": "00000000010672710000191027720000",
+      "TextIndex": 6,
+      "EventHandler": 29042,
+      "DrawHandler": 29223,
+      "event_function": "HandleEquipmentListHover",
+      "draw_function": "DrawEquipmentList"
+    },
+    {
+      "index": 39,
+      "address": 62317,
+      "bytes_hex": "00000000010c836a00102007b66a0000",
+      "TextIndex": 12,
+      "EventHandler": 27267,
+      "DrawHandler": 27318,
+      "event_function": "HandleEquipmentInfoHover",
+      "draw_function": "DrawEquipmentInfo"
+    },
+    {
+      "index": 40,
+      "address": 62333,
+      "bytes_hex": "00000000260039750802090983750000",
+      "TextIndex": 0,
+      "EventHandler": 30009,
+      "DrawHandler": 30083,
+      "event_function": "HandleContextMenuHover",
+      "draw_function": "DrawContextMenu"
+    },
+    {
+      "index": 41,
+      "address": 62349,
+      "bytes_hex": "00000000010ae96a05020b0ca56b0000",
+      "TextIndex": 10,
+      "EventHandler": 27369,
+      "DrawHandler": 27557,
+      "event_function": "HandleEnvironmentHover",
+      "draw_function": "DrawEnvironmentPanel"
+    },
+    {
+      "index": 42,
+      "address": 62365,
+      "bytes_hex": "00000000010b99750502110c37760000",
+      "TextIndex": 11,
+      "EventHandler": 30105,
+      "DrawHandler": 30263,
+      "event_function": "HandleGameSettingsHover",
+      "draw_function": "DrawGameSettings"
+    },
+    {
+      "index": 43,
+      "address": 62381,
+      "bytes_hex": "0000000026001e740507070692740000",
+      "TextIndex": 0,
+      "EventHandler": 29726,
+      "DrawHandler": 29842,
+      "event_function": "HandleSaveSlotHover",
+      "draw_function": "DrawSaveSlotPanel"
+    },
+    {
+      "index": 44,
+      "address": 62397,
+      "bytes_hex": "000000002600a774100707061b750000",
+      "TextIndex": 0,
+      "EventHandler": 29863,
+      "DrawHandler": 29979,
+      "event_function": "HandleLoadSlotHover",
+      "draw_function": "DrawLoadSlotPanel"
+    },
+    {
+      "index": 45,
+      "address": 62413,
+      "bytes_hex": "00000000031548790606140755790000",
+      "TextIndex": 21,
+      "EventHandler": 31048,
+      "DrawHandler": 31061,
+      "event_function": "HandleWelcomeHover",
+      "draw_function": "DrawWelcomePanel"
+    }
+  ],
+  "direct_caption_callers": [
+    {
+      "PC": 26595,
+      "operation": "CALL #C287",
+      "owner": "DrawModelListPanel",
+      "path": "Source/Station/DrawModelListPanel.asm",
+      "original_bound_item_indices": [
+        25
+      ],
+      "original_bound_TextIndex": [
+        17
+      ]
+    },
+    {
+      "PC": 26749,
+      "operation": "CALL #C287",
+      "owner": "DrawShipPreview",
+      "path": "Source/Station/DrawShipPreview.asm",
+      "original_bound_item_indices": [
+        26
+      ],
+      "original_bound_TextIndex": [
+        19
+      ]
+    },
+    {
+      "PC": 26952,
+      "operation": "CALL #C287",
+      "owner": "DrawModelDescriptionPanel",
+      "path": "Source/Station/DrawModelDescriptionPanel.asm",
+      "original_bound_item_indices": [
+        27
+      ],
+      "original_bound_TextIndex": [
+        18
+      ]
+    },
+    {
+      "PC": 27051,
+      "operation": "CALL #C287",
+      "owner": "DrawHelpText",
+      "path": "Source/Station/DrawHelpText.asm",
+      "original_bound_item_indices": [
+        23
+      ],
+      "original_bound_TextIndex": [
+        16
+      ]
+    },
+    {
+      "PC": 27230,
+      "operation": "CALL #C287",
+      "owner": "DrawHelpContents",
+      "path": "Source/Station/DrawHelpContents.asm",
+      "original_bound_item_indices": [
+        22
+      ],
+      "original_bound_TextIndex": [
+        15
+      ]
+    },
+    {
+      "PC": 27321,
+      "operation": "CALL #C287",
+      "owner": "DrawEquipmentInfo",
+      "path": "Source/Station/DrawEquipmentInfo.asm",
+      "original_bound_item_indices": [
+        39
+      ],
+      "original_bound_TextIndex": [
+        12
+      ]
+    },
+    {
+      "PC": 27560,
+      "operation": "CALL #C287",
+      "owner": "DrawEnvironmentPanel",
+      "path": "Source/Station/DrawEnvironmentPanel.asm",
+      "original_bound_item_indices": [
+        41
+      ],
+      "original_bound_TextIndex": [
+        10
+      ]
+    },
+    {
+      "PC": 28078,
+      "operation": "CALL #C287",
+      "owner": "DrawMapPanel",
+      "path": "Source/Station/DrawMapPanel.asm",
+      "original_bound_item_indices": [
+        11
+      ],
+      "original_bound_TextIndex": [
+        3
+      ]
+    },
+    {
+      "PC": 28119,
+      "operation": "CALL #C287",
+      "owner": "DrawDecodedMessagePanel",
+      "path": "Source/Station/DrawDecodedMessagePanel.asm",
+      "original_bound_item_indices": [
+        24
+      ],
+      "original_bound_TextIndex": [
+        2
+      ]
+    },
+    {
+      "PC": 28301,
+      "operation": "CALL #C287",
+      "owner": "DrawQueuedMessagePanel",
+      "path": "Source/Station/DrawQueuedMessagePanel.asm",
+      "original_bound_item_indices": [
+        10
+      ],
+      "original_bound_TextIndex": [
+        20
+      ]
+    },
+    {
+      "PC": 28616,
+      "operation": "CALL #C287",
+      "owner": "DrawMissionOfferName",
+      "path": "Source/Station/DrawMissionOfferName.asm",
+      "original_bound_item_indices": [
+        31
+      ],
+      "original_bound_TextIndex": [
+        4
+      ]
+    },
+    {
+      "PC": 28788,
+      "operation": "CALL #C287",
+      "owner": "DrawTradePanel",
+      "path": "Source/Station/DrawTradePanel.asm",
+      "original_bound_item_indices": [
+        34
+      ],
+      "original_bound_TextIndex": [
+        5
+      ]
+    },
+    {
+      "PC": 29226,
+      "operation": "CALL #C287",
+      "owner": "DrawEquipmentList",
+      "path": "Source/Station/DrawEquipmentList.asm",
+      "original_bound_item_indices": [
+        38
+      ],
+      "original_bound_TextIndex": [
+        6
+      ]
+    },
+    {
+      "PC": 29665,
+      "operation": "CALL #C287",
+      "owner": "DrawSecondaryList",
+      "path": "Source/Station/DrawSecondaryList.asm",
+      "original_bound_item_indices": [],
+      "original_bound_TextIndex": []
+    },
+    {
+      "PC": 29845,
+      "operation": "CALL #C287",
+      "owner": "DrawSaveSlotPanel",
+      "path": "Source/Station/DrawSaveSlotPanel.asm",
+      "original_bound_item_indices": [
+        43
+      ],
+      "original_bound_TextIndex": [
+        0
+      ]
+    },
+    {
+      "PC": 29982,
+      "operation": "CALL #C287",
+      "owner": "DrawLoadSlotPanel",
+      "path": "Source/Station/DrawLoadSlotPanel.asm",
+      "original_bound_item_indices": [
+        44
+      ],
+      "original_bound_TextIndex": [
+        0
+      ]
+    },
+    {
+      "PC": 30086,
+      "operation": "CALL #C287",
+      "owner": "DrawContextMenu",
+      "path": "Source/Station/DrawContextMenu.asm",
+      "original_bound_item_indices": [
+        40
+      ],
+      "original_bound_TextIndex": [
+        0
+      ]
+    },
+    {
+      "PC": 30266,
+      "operation": "CALL #C287",
+      "owner": "DrawGameSettings",
+      "path": "Source/Station/DrawGameSettings.asm",
+      "original_bound_item_indices": [
+        42
+      ],
+      "original_bound_TextIndex": [
+        11
+      ]
+    },
+    {
+      "PC": 30354,
+      "operation": "CALL #C287",
+      "owner": "DrawSystemInfoPanel",
+      "path": "Source/Station/DrawSystemInfoPanel.asm",
+      "original_bound_item_indices": [
+        19
+      ],
+      "original_bound_TextIndex": [
+        13
+      ]
+    },
+    {
+      "PC": 30866,
+      "operation": "CALL #C287",
+      "owner": "DrawVariantPanel",
+      "path": "Source/Station/DrawVariantPanel.asm",
+      "original_bound_item_indices": [
+        20
+      ],
+      "original_bound_TextIndex": [
+        14
+      ]
+    },
+    {
+      "PC": 31064,
+      "operation": "CALL #C287",
+      "owner": "DrawWelcomePanel",
+      "path": "Source/Station/DrawWelcomePanel.asm",
+      "original_bound_item_indices": [
+        45
+      ],
+      "original_bound_TextIndex": [
+        21
+      ]
+    },
+    {
+      "PC": 43656,
+      "operation": "CALL #C287",
+      "owner": "DrawMissionConditions",
+      "path": "Source/Station/DrawMissionConditions.asm",
+      "original_bound_item_indices": [
+        32
+      ],
+      "original_bound_TextIndex": [
+        4
+      ]
+    }
+  ],
+  "caption_index1_original_item": 2,
+  "caption_index1_item_original_draw_tail": "210000c3dfc2",
+  "caption_index1_item_uses_DrawCenteredItem": true,
+  "original_caption_caller_bindings_selecting_index1": [],
+  "DrawSecondaryList_not_bound_by_original_46_records": true,
+  "runtime_mutations_and_arbitrary_caller_arguments_excluded": false,
+  "current_character_window_global_unreachability_proved": false,
+  "current_map_slot_to_named_character_association_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

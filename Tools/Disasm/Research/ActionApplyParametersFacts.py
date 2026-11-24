@@ -14,7 +14,7 @@ TARGETS = (
     ('SpawnLowLimit',0x7B6B,'поле 06, начальный порог младшего байта потока 0 в ScheduleSpawn'),
     ('SpawnBiasBase',0x6874,'поле 06, база последующего пересчёта SpawnLowLimit в UpdateBodyMotion'),
     ('Class0RLimit',0x6615,'поле 07, изменяемый операнд CP аппаратного R в ConfigureClass0Link'),
-    ('RandomLowLimit',0xE6E7,'поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOr26'),
+    ('RandomLowLimit',0xE6E7,'поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOrPlayer'),
     ('LinkedRLimit',0xE823,'поле 09, порог R обратной связи в CheckAndToggleLinkedOverlay'),
     ('Class3RLimit',0x65E5,'поле 0A, изменяемый операнд CP аппаратного R в ConfigureClass3Link'),
     ('SavedLowLimit',0x79A4,'поле 0B, нижний предел младшего байта сохранённого слова с верхним байтом 23'),

@@ -223,4 +223,84 @@ def inspect_saved_stack_write_domains():
  return report
 
 
-if __name__=='__main__':main()
+def inspect_scale_jump_domains():
+ """Три изменяемых JR, все байтовые заголовки и исходные указатели моделей."""
+ from hashlib import sha256
+ from skoolkit.simutils import B
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==6)
+ raw=disk[entry['offset']:entry['offset']+entry['length']]
+ assert raw==(ROOT/'Tools/Disasm/Extracted/Active/06_D3D.C.bin').read_bytes()
+ flow_bytes=(ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()
+ code={row['address']:row for group in json.loads(flow_bytes) if group['name']=='D3D'
+       for row in group['instructions']}
+ jumps=(0xED5B,0xEDC3,0xEDFC)
+ prefix={pc:row for pc,row in code.items() if 0xED4A<=pc<0xED5B}
+ for pc,row in list(prefix.items())+[(pc,code[pc]) for pc in jumps]:
+  opcode=bytes.fromhex(row['hex'])
+  assert row['slot']==6 and raw[row['offset']:row['offset']+len(opcode)]==opcode
+ for jump in jumps:
+  assert raw[jump-0xC000:jump-0xC000+7]==bytes.fromhex('18 FE 29 29 29 29 29')
+ class Writes(bytearray):
+  recording=False
+  def __setitem__(self,address,value):
+   if self.recording:self.writes.append((address,value))
+   super().__setitem__(address,value)
+ profiles=[]
+ for header in range(256):
+  memory=Writes(65536);memory[0xC000:0xC000+len(raw)]=raw
+  expected=bytearray(memory)
+  exponent=header&127;displacement=(6-exponent)&255
+  for jump in jumps:expected[jump+1]=displacement
+  cpu=Simulator(memory,{'PC':0xED4A,'SP':0x5FF7,'BC':header*256+42,'HL':0x1357})
+  memory.writes=[];memory.recording=True
+  for _ in range(12):
+   pc=cpu.registers[PC]
+   if pc==0xED5B:break
+   row=prefix[pc];opcode=bytes.fromhex(row['hex'])
+   assert memory[pc:pc+len(opcode)]==opcode
+   cpu.run()
+  else:raise AssertionError('Не достигнут первый JR после записи операндов')
+  assert cpu.registers[B]==exponent and cpu.registers[SP]==0x5FF7
+  assert cpu.registers[H]*256+cpu.registers[L]==42
+  assert memory==expected and memory.writes==[(jump+1,displacement) for jump in jumps]
+  targets=[]
+  for jump in jumps:
+   cpu.registers[PC]=jump;memory.writes=[]
+   cpu.run()
+   target=(jump+2+(displacement if displacement<128 else displacement-256))&65535
+   assert cpu.registers[PC]==target and not memory.writes and memory==expected
+   assert (jump+2<=target<=jump+7)==(1<=exponent<=6)
+   targets.append(target)
+  profiles.append(dict(header=header,exponent=exponent,displacement=displacement,targets=targets))
+ original_headers=[]
+ for index in range(22):
+  pointer=int.from_bytes(raw[0x1000+2*index:0x1002+2*index],'little')
+  assert 0xC000<=pointer<0xC000+len(raw)-1
+  size,header=raw[pointer-0xC000:pointer-0xC000+2]
+  assert header&127 in (2,3)
+  original_headers.append(dict(pointer_address=0xD000+2*index,target=pointer,
+   size=size,header=header,displacement=profiles[header]['displacement'],
+   jump_targets=profiles[header]['targets']))
+ assert profiles[8]['targets']==list(jumps) and profiles[136]['targets']==list(jumps)
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+  control_flow_sha256=sha256(flow_bytes).hexdigest(),prefix_instructions=len(prefix),
+  prefix_executions=256,jump_executions=768,original_model_pointer_headers=original_headers,
+  safe_exponent_interval=[1,6],original_exponents=sorted({r['header']&127 for r in original_headers}),
+  counterexamples=[profiles[i] for i in (0,7,8,136)],profiles=profiles,
+  all_RAM_and_prefix_write_order_checked=True,target_instructions_executed=False,
+  original_header_preservation_proved=False,queue_termination_proved=False,
+  CPU_execution=True,assembly_executed=False,native_execution=False)
+ (ROOT/'Tools/Disasm/Reports/PreviewScaleJumpDomainsVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,prefix_executions=256,jump_executions=768,
+  original_model_pointers=22,original_exponents=report['original_exponents'])))
+ return report
+
+
+if __name__=='__main__':
+ if sys.argv[1:]==['--inspect-scale-jumps']:inspect_scale_jump_domains()
+ else:main()

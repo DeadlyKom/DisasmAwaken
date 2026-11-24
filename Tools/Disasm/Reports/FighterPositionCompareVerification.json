@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "7f24b39f754f25586f0f714e3b8a52a16f8a5bc44d99ca965c104fb8097fab34",
+  "helper_source_sha256": {
+    "CheckFighterRepeatFlags.py": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+    "CheckFighterViewReconcile.py": "d92141b19fd3ccb28622e32b0946397ade4951e9aae2a85bd1033289fbdc17e4"
+  },
+  "documented_source_sha256": "cac4def0db81df3ea3501e4e8c3bc086da4655375cec754d157edabdbc5de02b",
+  "constant_source_sha256": "14f25e278804d1e7f058196144d08151e7427c67694b9a3ee52f3d4334d5b035",
+  "source_comparison": [
+    1325,
+    653
+  ],
+  "cases": 1171456,
+  "paths": {
+    "same_Y_close": 36800,
+    "same_Y_far": 1012032,
+    "different_Y": 122624
+  },
+  "IX_result_cases": {
+    "input": 1131008,
+    "first": 26624,
+    "second": 13824
+  },
+  "same_Y_full_X_pair_domain_movement_codes": [
+    0,
+    1,
+    128,
+    255
+  ],
+  "different_Y_both_orders": true,
+  "full_Y_pair_domain_fixed_X": 20,
+  "full_Y_pair_domain_sides": [
+    1,
+    1
+  ],
+  "different_Y_all_Request_values_with_permuted_second": true,
+  "initial_HL_IX_and_C_varied_by_case": true,
+  "all_registers_except_T_checked": true,
+  "exact_nonstack_write_sequence_checked": true,
+  "final_full_RAM_checked": true,
+  "VerticalOffset_unchanged": true,
+  "external_return_preserved": true,
+  "stack_write_addresses": [
+    32762,
+    32763,
+    32764,
+    32765
+  ],
+  "observed_M1_by_path": [
+    [
+      "different_Y",
+      26
+    ],
+    [
+      "different_Y",
+      33
+    ],
+    [
+      "different_Y",
+      34
+    ],
+    [
+      "different_Y",
+      35
+    ],
+    [
+      "different_Y",
+      36
+    ],
+    [
+      "different_Y",
+      41
+    ],
+    [
+      "different_Y",
+      42
+    ],
+    [
+      "different_Y",
+      43
+    ],
+    [
+      "different_Y",
+      44
+    ],
+    [
+      "different_Y",
+      45
+    ],
+    [
+      "different_Y",
+      46
+    ],
+    [
+      "different_Y",
+      47
+    ],
+    [
+      "different_Y",
+      48
+    ],
+    [
+      "different_Y",
+      49
+    ],
+    [
+      "different_Y",
+      50
+    ],
+    [
+      "different_Y",
+      51
+    ],
+    [
+      "different_Y",
+      52
+    ],
+    [
+      "different_Y",
+      59
+    ],
+    [
+      "different_Y",
+      60
+    ],
+    [
+      "different_Y",
+      61
+    ],
+    [
+      "different_Y",
+      62
+    ],
+    [
+      "different_Y",
+      67
+    ],
+    [
+      "different_Y",
+      68
+    ],
+    [
+      "different_Y",
+      69
+    ],
+    [
+      "different_Y",
+      70
+    ],
+    [
+      "different_Y",
+      71
+    ],
+    [
+      "different_Y",
+      72
+    ],
+    [
+      "different_Y",
+      73
+    ],
+    [
+      "different_Y",
+      74
+    ],
+    [
+      "different_Y",
+      75
+    ],
+    [
+      "different_Y",
+      76
+    ],
+    [
+      "different_Y",
+      77
+    ],
+    [
+      "different_Y",
+      78
+    ],
+    [
+      "same_Y_close",
+      22
+    ],
+    [
+      "same_Y_close",
+      26
+    ],
+    [
+      "same_Y_close",
+      30
+    ],
+    [
+      "same_Y_far",
+      15
+    ]
+  ],
+  "full_position_movement_side_request_register_cartesian_space_exhausted": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "post_model_comment_and_operand_name_refresh_source_byte_comparison": [
+    1325,
+    653
+  ]
+}

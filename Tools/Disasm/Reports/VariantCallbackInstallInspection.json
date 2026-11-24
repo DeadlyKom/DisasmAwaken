@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "producer_sha256": "dfb04217a09e6e630b9717cde29a5a42fe3ed05975edfe3bbc5e43450ad04366",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 83,
+  "direct_body_references": [
+    {
+      "phase": "Station",
+      "PC": 30881,
+      "operation": "JR NC,#78A6",
+      "target": 30886
+    },
+    {
+      "phase": "Action",
+      "PC": 30900,
+      "operation": "JP PO,#78B8",
+      "target": 30904
+    },
+    {
+      "phase": "Action",
+      "PC": 31043,
+      "operation": "JP #78A1",
+      "target": 30881
+    }
+  ],
+  "direct_Station_entry_calls": [],
+  "sequential_entry_from_TryDrawVariantPanel": 30859,
+  "TryDraw_requires_exact_pointer_788C_not_only_matching_index": true,
+  "callback_install_order": [
+    {
+      "PC": 30866,
+      "call": "DrawCaptionItem"
+    },
+    {
+      "PC": 30869,
+      "call": "ResetBandMode"
+    },
+    {
+      "PC": 30875,
+      "call": "CheckItemRect"
+    },
+    {
+      "PC": 30886,
+      "store": "PeriodicCall"
+    }
+  ],
+  "registration_inside_caption": {
+    "PC": 49821,
+    "call": "RegisterItemCells",
+    "purpose": "owner map and index pairs",
+    "draw_list_insertion_claimed": false
+  },
+  "callback_targets": {
+    "Carry_set": 30934,
+    "Carry_clear": 39512
+  },
+  "gate_uses_byte_wrapped_bounds": true,
+  "gate_prevents_prior_caption_drawing": false,
+  "assumptions": [
+    "Исходный код и целевые слова вызовов сохранны",
+    "Исполняется активная обёртка с допустимым индексом и геометрией Caption",
+    "Помощники нормально возвращаются по своим опубликованным договорам",
+    "TestDrawPointer получает корректный завершающийся список",
+    "Индексные пары и карта владельцев удовлетворяют RegisterItemCells",
+    "IRQ/NMI и внешние писатели не вмешиваются"
+  ],
+  "arbitrary_indirect_entries_and_other_list_writers_exhausted": false,
+  "RegisterItemCells_is_not_a_draw_list_membership_proof": true,
+  "callback_implies_global_panel_membership_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

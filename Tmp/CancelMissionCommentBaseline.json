@@ -1,0 +1,12 @@
+{
+  "Source/Station/CancelMission.asm": {
+    "sha256": "22c80dcb6b121068f34f2a4a65bef5eee49f238a8ee8635f96d68cc9d3fa21b3",
+    "instructions": "                module Station\n                module CancelMission\nEntry:          XOR A\n                LD (@MissionState.ActiveCode), A\n                LD A, (@OwnedCargoRows.Row00 + FOwnedCargoRow.QuantityAndMark)\n                LD L, A\n                LD A, (@MissionOffer.Entry.RequiredTonnage)\n                LD E, A\n                XOR A\n                SBC HL, DE\n                JP C, @Station.CancelMission.ClearQuantity\n                LD A, L\n                LD (@OwnedCargoRows.Row00 + FOwnedCargoRow.QuantityAndMark), A\nRecomputeLoad:  LD A, #16\n                CALL @Station.SelectRamBank.Entry\n                LD A, #11\n                LD (@ScriptCallState.EventCode), A\n                CALL @Text.RunMarketScript.Entry\n                LD A, #10\n                CALL @Station.SelectRamBank.Entry\n                LD HL, (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money)\n                LD DE, @MissionOfferConst.CancelPenalty\n                XOR A\n                SBC HL, DE\n                JP C, @Station.CancelMission.ClearCredits\n                LD (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money), HL\nPrintCancelled: LD HL, @MissionCancelMessage.Entry\n                CALL @Station.PrintText.Entry\n                HALT\n                HALT\n                CALL @Station.GenerateMissionOffer.Entry\n                CALL @Station.DrawPlayerStatus.Entry\n                JP @Station.ProcessMissionAction.FinishAction\nClearQuantity:  XOR A\n                LD (@OwnedCargoRows.Row00 + FOwnedCargoRow.QuantityAndMark), A\n                JP @Station.CancelMission.RecomputeLoad\nClearCredits:   LD HL, #0000\n                LD (@PlayerSaveHeader.Entry + FPlayerSaveHeader.Money), HL\n                JP @Station.CancelMission.PrintCancelled\n                endmodule\n                endmodule",
+    "staged": "a11e203f43e287949a34976fed59834df18c4ab7"
+  },
+  "Tools/Disasm/Research/MissionActionFacts.py": {
+    "sha256": "379ce5f248632a1b44e39b3092487238d16f1b05f2415556561def5e6e39776c",
+    "instructions": "",
+    "staged": "fd00a7f3d14386d2150b31c2b4a2f2d18ecad389"
+  }
+}

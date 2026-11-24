@@ -1,6 +1,6 @@
 """Физические изменения двух пятибайтовых списков, исходные поиски и точные направления LDIR/LDDR."""
 from pathlib import Path
-import collections,json,sys
+import collections,hashlib,json,sys
 from CheckPreviewFrame import FrameRefreshTrace
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'Tools/Disasm/Research/vendor/skoolkit-10.1'),str(ROOT/'Tools/Disasm/Research')]
@@ -10,11 +10,16 @@ from skoolkit.simutils import get_registers,A,F,B,C,D,E,H,L,PC,SP
 from CheckRowHighlight import make_context
 from CheckScreenUpdate import PortTrace
 from CheckMapViewCenter import reference as center
+from CheckEquipmentTradeMode import (ProtectedDrawMemory,draw_list_protection,
+ snapshot_draw_protection,prepare_original_draw_list)
 
 
 def main():
  station,_,banks=make_context();initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5D,'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
- m=SliceableMemory(banks=[b.copy() for b in banks],out7ffd=0x10);s=Simulator(m);trace=PortTrace(s);s.set_tracer(trace);counts=dict(toggle_a=0,insert_b=0,delete_b=0,clear_b=0,seek_b=0,cycle_a=0,center_key=0);shifted=0
+ m=ProtectedDrawMemory(banks=[b.copy() for b in banks],out7ffd=0x10);s=Simulator(m);trace=PortTrace(s);s.set_tracer(trace);counts=dict(toggle_a=0,insert_b=0,delete_b=0,clear_b=0,seek_b=0,cycle_a=0,center_key=0);shifted=0
+ pointers,protected_addresses,protected=draw_list_protection(station)
+ prepare_original_draw_list(m,pointers,0);m.protected=protected
+ before_protected=snapshot_draw_protection(m,protected);protected_prefix_calls=0
  flow=json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
  ranges=((0x7B61,0x7B9B),(0x7BAE,0x7BB6),(0x7BC0,0x7C1E),(0x7C24,0x7C4A),(0x7C64,0x7C7E),(0x7C8E,0x7CB6),(0x7D08,0x7D14),(0x7D14,0x7D24),(0x7D34,0x7D53))
  groups={start:[row for region in flow if region['name']=='Station' for row in region['instructions'] if start<=row['address']<end] for start,end in ranges}
@@ -29,10 +34,16 @@ def main():
  def fixture(a,b,selected,cursor):
   m.out7ffd(0x10);m[0x6306]=0x10;m[0x78D7]=0xA7;put(0x990A,b''.join(a)+bytes([0x80]));put(0x993D,b''.join(b)+bytes([0x80]));put(0x9844,selected);put(0x6309,cursor.to_bytes(2,'little'));put(0x7FFE,[255,63]);s.registers[:]=initial
  def run(entry,allow_center=False):
-  nonlocal serial
+  nonlocal serial,protected_prefix_calls
   r=s.registers;r[PC]=entry;r[15]=serial&255;serial+=1
+  # Наблюдение только исходного выполнения префикса, подготовка следующего профиля выполняется вне него.
+  m.protected_writes=[];m.watch=True
   own={start:FrameRefreshTrace(rows,r[15]) for start,rows in groups.items()}
   def finish():
+   nonlocal protected_prefix_calls
+   m.watch=False
+   assert not m.protected_writes
+   protected_prefix_calls+=1
    if entry==0x7C64:assert own[entry].m1==9+6*((r[H]*256+r[L]-0x993D)//5)
    for start,proof in own.items():
     if proof.steps:costs[start].add(proof.m1);own_steps[start]+=proof.steps
@@ -139,7 +150,23 @@ def main():
     assert bytes(m[0x6300:0x6304])==bytes([cx&255,cy&255,cx>>8,cy>>8]) and bytes(m[0x9844:0x9849])==key[:4]+bytes([size if matched else 0])
     assert (r[H]*256+r[L],r[D]*256+r[E],r[B]*256+r[C],r[A],r[F],r[SP])==(((cy>>8)<<8)|(cx>>8),((cy&255)<<8)|(cx&255),0xFF00|(-((255-size)>>1)&255),0x10,flags,0x7FFE)
     assert m[0x78D7]==(1 if entry==0x7D08 else 0xA7) and m[0x6306]==0x10 and r[10:12]==initial[10:12];counts['center_key']+=1
- report=dict(passed=True,cycle_early_all_F_full_context_except_time=cycle_early,selection_own_each_R_checked=True,cycle_mutable_cursor_opcode_only=True,selection_original_full_bytes_except_cursor_immediate=True,selection_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key>=0x7C8E},mutation_own_original_full_bytes_each_R_checked=True,mutation_initial_R_values=256,clear_lengths_0_to_10_and_nonterminating_negative_bytes=clear_lengths,mutation_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key<0x7C8E},mutation_own_steps_by_address={hex(key):value for key,value in own_steps.items() if key<0x7C8E},banked_search_and_redraw_R_not_checked=True,cases=counts,shifted_insert_cases=shifted,variant_ignored_by_lookup=True,all_ten_slot_hole_masks=True,insertion_immediate_hole_and_shifted_hole_have_different_target=True,first_byte_only_tombstones=True,scope='original_mutations_and_banked_lookup_until_refresh_or_secondary_order_entry',redraw_executed=False,secondary_order_executed=False,irq_executed=False,native_execution=False,assembly_executed=False)
+ assert protected_prefix_calls==serial==sum(counts.values())+clear_lengths+cycle_early==42284
+ assert snapshot_draw_protection(m,protected)==before_protected
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes();manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ source_entry=next(row for row in manifest['entries'] if row['slot']==4)
+ assert station==disk[source_entry['offset']:source_entry['offset']+source_entry['length']]
+ preservation=dict(CPU_prefix_calls=protected_prefix_calls,main_profiles=sum(counts.values()),
+  clear_length_profiles=clear_lengths,early_cycle_profiles=cycle_early,
+  protected_physical_bytes=len(protected),protected_absolute_addresses=sorted(protected_addresses),
+  protected_write_attempts=0,whole_series_final_protected_snapshot_unchanged=True,
+  original_wrapper_count=46,watch_covers_only_CPU_execution_not_fixture_writes=True,
+  redraw_secondary_order_and_all_UI_lifecycles_proved=False)
+ report=dict(passed=True,producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],station_sha256=hashlib.sha256(station).hexdigest(),
+  shared_protection_source_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Research/CheckEquipmentTradeMode.py').read_bytes()).hexdigest(),
+  control_flow_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()).hexdigest(),
+  draw_list_prefix_preservation=preservation,cycle_early_all_F_full_context_except_time=cycle_early,selection_own_each_R_checked=True,cycle_mutable_cursor_opcode_only=True,selection_original_full_bytes_except_cursor_immediate=True,selection_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key>=0x7C8E},mutation_own_original_full_bytes_each_R_checked=True,mutation_initial_R_values=256,clear_lengths_0_to_10_and_nonterminating_negative_bytes=clear_lengths,mutation_own_M1_by_address={hex(key):sorted(value) for key,value in costs.items() if key<0x7C8E},mutation_own_steps_by_address={hex(key):value for key,value in own_steps.items() if key<0x7C8E},banked_search_and_redraw_R_not_checked=True,cases=counts,shifted_insert_cases=shifted,variant_ignored_by_lookup=True,all_ten_slot_hole_masks=True,insertion_immediate_hole_and_shifted_hole_have_different_target=True,first_byte_only_tombstones=True,scope='original_mutations_and_banked_lookup_until_refresh_or_secondary_order_entry',redraw_executed=False,secondary_order_executed=False,irq_executed=False,native_execution=False,assembly_executed=False)
  (ROOT/'Tools/Disasm/Reports/StoredPointEditsVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

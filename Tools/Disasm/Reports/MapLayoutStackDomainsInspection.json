@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "producer_sha256": "067a6c4488886eb1dc69775d70cc45ecf06bf4007470260b026e1b5ae68e4631",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "input_report_sha256": {
+    "MapArcStackDomainInspection.json": "9c7e740833b050b6d9036cd2420a4089d236bb2335bef7845606ed777b8c8271",
+    "MapSectorStackDomainInspection.json": "6d61aad47ee58a75a2948e72fdcdde0fd6f0ca27a0bf838058cfc572a16c47eb",
+    "MapClipDispatch.json": "d797da19ea19eb18ec42600d0ee6b06222845b634cdca1611b3bf96b516035e1"
+  },
+  "target_CPU_addresses": [
+    39280,
+    55664
+  ],
+  "physical_target_bank": 2,
+  "ordinary_scene_stack_write_offsets": [
+    -24,
+    -1
+  ],
+  "input_SP_values_checked": 65536,
+  "potentially_overlapping_input_SP_intervals": [
+    [
+      39281,
+      39304
+    ],
+    [
+      55665,
+      55688
+    ]
+  ],
+  "potentially_overlapping_input_SP_count": 48,
+  "intervals_are_conservative_not_reachability_witnesses": true,
+  "Map_SP_mutation_and_save_sites": [
+    {
+      "PC": 49484,
+      "operation": "LD (#C22E),SP"
+    },
+    {
+      "PC": 49526,
+      "operation": "LD SP,#F1FE"
+    },
+    {
+      "PC": 49709,
+      "operation": "LD SP,#0000"
+    },
+    {
+      "PC": 50406,
+      "operation": "LD (#C5B6),SP"
+    },
+    {
+      "PC": 50451,
+      "operation": "LD SP,#F200"
+    },
+    {
+      "PC": 50613,
+      "operation": "LD SP,#0000"
+    },
+    {
+      "PC": 58139,
+      "operation": "LD SP,(#DFB4)"
+    },
+    {
+      "PC": 58311,
+      "operation": "LD SP,(#DFB4)"
+    },
+    {
+      "PC": 58323,
+      "operation": "LD SP,(#DFB4)"
+    },
+    {
+      "PC": 58586,
+      "operation": "LD SP,(#DFB4)"
+    },
+    {
+      "PC": 58790,
+      "operation": "LD SP,(#DFB4)"
+    },
+    {
+      "PC": 58834,
+      "operation": "LD SP,(#DFB4)"
+    }
+  ],
+  "sector_borrowed_SP_intervals": [
+    [
+      61950,
+      62976
+    ],
+    [
+      61952,
+      62976
+    ]
+  ],
+  "sector_passes_no_software_stack_writes_under_retained_conditions": true,
+  "panel_scene_call_frame": {
+    "panel_entry": 27992,
+    "scene_CALL": 28056,
+    "scene_entry_SP_offset": -2,
+    "scene_and_CALL_write_offsets": [
+      -26,
+      -1
+    ],
+    "panel_own_SP_mutations": false,
+    "preceding_calls": [
+      {
+        "PC": 27995,
+        "operation": "CALL #A6C4"
+      },
+      {
+        "PC": 28017,
+        "operation": "CALL #6396"
+      },
+      {
+        "PC": 28023,
+        "operation": "CALL NZ,#C49B"
+      },
+      {
+        "PC": 28029,
+        "operation": "CALL NZ,#C44A"
+      },
+      {
+        "PC": 28050,
+        "operation": "CALL NZ,#D0C3"
+      },
+      {
+        "PC": 28056,
+        "operation": "CALL #C000"
+      },
+      {
+        "PC": 28061,
+        "operation": "CALL #6396"
+      }
+    ],
+    "forbidden_panel_SP_intervals": [
+      [
+        39281,
+        39306
+      ],
+      [
+        55665,
+        55690
+      ]
+    ],
+    "potentially_overlapping_panel_SP_count": 52,
+    "helper_normal_return_and_SP_restoration_required": true,
+    "other_panel_helper_stack_depths_not_in_this_interval": true,
+    "actual_panel_entry_SP_or_all_game_callers_proved": false
+  },
+  "assumptions": [
+    "Retained scene/sector stack proof contracts hold, return and fabricated clip words remain intact",
+    "Incoming scene SP is outside both conservative forbidden intervals",
+    "C22E and C5B6 restoration operands and RasterStack are not overwritten externally",
+    "Original clip table words and opcode layout remain intact, HALT wakeup preserves context",
+    "IRQ/NMI stack writes and arbitrary alternative entries are excluded"
+  ],
+  "retained_symbolic_walk_reexecuted": false,
+  "actual_caller_SP_proved": false,
+  "all_Map_stack_roots_or_other_phases_exhausted": false,
+  "all_Layout_writers_proved": false,
+  "high_bits_6_7_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

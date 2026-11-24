@@ -20,6 +20,59 @@ def overlaps(operation, targets):
             if (start + index) & 65535 in targets]
 
 
+def upper_alias_candidates(flow, targets):
+    """Кандидаты верхнего окна, физическое совпадение требует подключения банка 2."""
+    aliases = {address + 0x4000: address for address in targets}
+    hits = []
+    codes = {group['name']: {row['address']: row for row in group['instructions']} for group in flow}
+    for group in flow:
+        for row in group['instructions']:
+            for byte, target in overlaps(row['operation'], aliases):
+                hits.append(dict(region=group['name'], pc=row['address'], operation=row['operation'],
+                    virtual_target=target, bank2_target=aliases[target], byte_in_store=byte,
+                    target_name=targets[aliases[target]]))
+    assert [(r['region'], r['pc'], r['virtual_target']) for r in hits] == [
+        ('Station', 0x67B9, 0xE146), ('Station', 0x79D4, 0xE146),
+        ('Station', 0x7A2B, 0xE146), ('Station', 0x7A6B, 0xE146),
+        ('Station', 0x7E4A, 0xE146), ('Action', 0xE1CE, 0xE2C6),
+        ('Action', 0xE55C, 0xE606), ('D3D', 0xE055, 0xE646)]
+    # Проверка общего селектора, вход #14 задаёт младшие три бита 4 при любой тени.
+    selector = [(pc, codes['Station'][pc]['operation']) for pc in sorted(codes['Station'])
+                if 0x6396 <= pc <= 0x63A9]
+    assert [op for _, op in selector] == ['PUSH BC', 'LD C,A', 'LD A,(#6306)', 'AND #F8',
+        'OR C', 'POP BC', 'PUSH BC', 'LD (#6306),A', 'LD BC,#7FFD', 'OUT (C),A', 'POP BC', 'RET']
+    assert all((((shadow & 0xF8) | 0x14) & 7) == 4 for shadow in range(256))
+    prefixes = {
+        0x67B9: (0x67AD, ['LD A,#14', 'CALL #6396', 'LD A,(#67D7)', 'CP #FF', 'JR Z,#67BC']),
+        0x79D4: (0x79CC, ['LD A,#14', 'CALL #6396', 'LD A,(#67D7)']),
+        0x7A2B: (0x7A25, ['LD A,#14', 'CALL #6396', 'XOR A']),
+        0x7A6B: (0x7A65, ['LD A,#14', 'CALL #6396', 'XOR A']),
+        0x7E4A: (0x7E44, ['LD A,#14', 'CALL #6396', 'XOR A']),
+    }
+    for hit in hits:
+        if hit['region'] == 'Station':
+            pc, operations = prefixes[hit['pc']]
+            verified = []
+            for operation in operations:
+                row = codes['Station'][pc]
+                assert row['operation'] == operation
+                verified.append(dict(pc=pc, operation=operation))
+                pc += len(bytes.fromhex(row['hex']))
+            assert pc == hit['pc']
+            hit.update(expected_upper_bank=4, bank_selection_prefix=verified,
+                       prefix_entry_and_successful_paging_without_IRQ_required=True)
+        else:
+            # Запись и opcode находятся в одном верхнем окне, OUT внутри LD отсутствует.
+            assert hit['pc'] >= 0xC000
+            hit.update(expected_upper_bank=0 if hit['region'] == 'Action' else 4,
+                       original_code_fetch_bank_required=True)
+        hit['writes_bank2_ModelOffset_in_qualified_context'] = False
+    return dict(candidates=hits, station_selector=selector, shadow_values_checked=256,
+        required_physical_upper_bank_for_alias=2,
+        paging_lock_IRQ_or_entry_into_prefix_middle_excluded=False,
+        arbitrary_runtime_bank_contexts_exhausted=False)
+
+
 def inspect():
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -112,6 +165,7 @@ def inspect():
     result = dict(passed=True, checked_registered_instructions=checked,
         targets=[dict(address=address, name=name) for address, name in sorted(targets.items())],
         absolute_LD_hits=hits, word_overlap_positive_controls=len(targets),
+        upper_window_alias_audit=upper_alias_candidates(flow, targets),
         disk_sha256=manifest['sha256'],
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         control_flow_sha256=hashlib.sha256((reports / 'ControlFlow.json').read_bytes()).hexdigest(),

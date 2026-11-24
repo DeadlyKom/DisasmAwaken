@@ -1,0 +1,288 @@
+{
+  "passed": true,
+  "producer_sha256": "95294dfa99c812bff8635712ac2df14ae00448d4f377340bba878ebb69402a66",
+  "parent_script_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+  "alias_inspector_sha256": "ec791725f18695a66f770ad1d3c30ab4a4fcced4c55d0d6b13ed4e9e3075db57",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "frames": 256,
+  "original_fixed_code_candidates": 17,
+  "observed_candidate_sites": 13,
+  "candidate_execution_count": 1993,
+  "observed_pages": [
+    {
+      "phase": "ACTION_loader",
+      "PC": 44169,
+      "operation": "LD (#E6E7),A",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 1
+    },
+    {
+      "phase": "flight",
+      "PC": 26328,
+      "operation": "LD DE,(#E5B3)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    },
+    {
+      "phase": "flight",
+      "PC": 26381,
+      "operation": "LD DE,(#E5ED)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    },
+    {
+      "phase": "flight",
+      "PC": 26529,
+      "operation": "LD DE,(#E5B3)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 16
+    },
+    {
+      "phase": "flight",
+      "PC": 26586,
+      "operation": "LD DE,(#E5ED)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 16
+    },
+    {
+      "phase": "flight",
+      "PC": 26767,
+      "operation": "LD HL,(#E5B3)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    },
+    {
+      "phase": "flight",
+      "PC": 26805,
+      "operation": "LD HL,(#E5ED)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    },
+    {
+      "phase": "flight",
+      "PC": 27928,
+      "operation": "LD (#E5B0),HL",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 186
+    },
+    {
+      "phase": "flight",
+      "PC": 27954,
+      "operation": "LD (#E5EA),HL",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 186
+    },
+    {
+      "phase": "flight",
+      "PC": 28004,
+      "operation": "LD BC,(#E5ED)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 26
+    },
+    {
+      "phase": "flight",
+      "PC": 28026,
+      "operation": "LD BC,(#E5B3)",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 26
+    },
+    {
+      "phase": "flight",
+      "PC": 28290,
+      "operation": "LD (#E5B3),HL",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    },
+    {
+      "phase": "flight",
+      "PC": 28328,
+      "operation": "LD (#E5ED),HL",
+      "page": 16,
+      "physical_bank": 0,
+      "count": 256
+    }
+  ],
+  "unobserved_candidate_PCs": [
+    28387,
+    28397,
+    28400,
+    28410
+  ],
+  "ReverseScaledVector_static_bank_preservation": {
+    "entry": 28382,
+    "end_exclusive": 28445,
+    "instructions": 42,
+    "no_calls_branches_or_port_operations_before_final_RET": true,
+    "bank0_at_entry_and_no_IRQ_or_external_paging_required": true,
+    "actual_entry_into_this_function_not_proved": true
+  },
+  "observed_candidates_with_bank2": 0,
+  "actual_opcode_bytes_checked": true,
+  "loader_and_flight_scope": true,
+  "all_other_input_or_call_paths_proved": false,
+  "fixed_tail_observer_result": [
+    {
+      "field": "LinkFlags",
+      "reads": 435,
+      "writes": 438
+    },
+    {
+      "field": "Unknown11",
+      "reads": 0,
+      "writes": 3
+    },
+    {
+      "field": "ReuseByte",
+      "reads": 4,
+      "writes": 8
+    },
+    {
+      "field": "Unknown27",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown28",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown29",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2A",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2B",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2C",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2D",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2E",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown2F",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown30",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown31",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown32",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown33",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown34",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown35",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown36",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown37",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown38",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown39",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3A",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3B",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3C",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3D",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3E",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "Unknown3F",
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "field": "LinkOverride",
+      "reads": 16,
+      "writes": 3
+    }
+  ],
+  "parent_result_sha256": "08bf62bdefad6f78b9ca683b15df18cd44afec8a3565af07b3a18c69df3ec933",
+  "game_fields_CPU_context_or_paging_not_assigned": true,
+  "TRDOS_calls_substituted": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

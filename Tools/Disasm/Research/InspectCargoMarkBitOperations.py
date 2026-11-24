@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from InspectInterfaceFlagAccessors import station_store_census, market_generation_scalar_domains
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -69,6 +71,12 @@ def inspect():
         ('Station', 0xA9B9), ('Action', 0x6245),
         ('Controls', 0xE497), ('Controls', 0xE4A1), ('Controls', 0xE4AA)}
     code = {g['name']: {r['address']: r for r in g['instructions']} for g in groups}
+    # Проверка адресов генератора рынка относительно обоих физических грузовых массивов.
+    station_census=station_store_census(groups,functions)
+    cargo_addresses=set(range(0x9852,0x988E))|set(range(0x9BD4,0x9C10))
+    market_domains=market_generation_scalar_domains(code['Station'],station_census,cargo_addresses)
+    market_write_addresses=market_domains['possible_store_addresses']
+    assert market_write_addresses['A9BD']==list(range(0x9555,0x958B,2))
 
     def sequence(region, start, expected):
         for operation in expected:
@@ -109,6 +117,8 @@ def inspect():
         ('Station', 0xA9B9): dict(role='MarketState.MarkMode_XOR_80_mask_before_merge',
             output_formula='((MarkMode XOR 128) AND old_HL_byte) OR D',
             writes_through_HL=True, market_row_context_required=True,
+            normal_entry_store_A9BD_addresses=market_write_addresses['A9BD'],
+            normal_entry_saved_frames_and_counter_exclude_owned_cargo=True,
             arbitrary_HL_cannot_alias_owned_cargo_proved=False),
         ('Action', 0x6245): dict(role='phase_timer_direction_toggle',
             target='IX+FActionRecord.PhaseMoveTimer', displacement=0x17,
@@ -122,6 +132,16 @@ def inspect():
     report = dict(passed=True, original_disk_sha256=manifest['sha256'],
         control_flow_sha256=sha256(flow_bytes).hexdigest(), functions_sha256=sha256(functions_bytes).hexdigest(),
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        market_domain_helper_sha256=sha256((Path(__file__).parent/'InspectInterfaceFlagAccessors.py').read_bytes()).hexdigest(),
+        market_generation_owned_cargo_exclusion=dict(
+            original_body_sha256=market_domains['original_body_sha256'],
+            covered_site_count=market_domains['covered_site_count'],
+            possible_store_addresses=market_write_addresses,
+            generation_scalar_write_events=market_domains['generation_scalar_write_events'],
+            assumptions=market_domains['assumptions'],
+            station_owned_cargo_range_end_exclusive=[0x9852,0x988E],
+            flight_owned_cargo_range_end_exclusive=[0x9BD4,0x9C10],
+            arbitrary_mid_entry_HL_or_other_writers_exhausted=False),
         original_instructions_checked=checked, candidate_count=len(candidates), candidates=candidates,
         expanded_bit_operation_sites=expanded_sites,
         expanded_opcode_search_scope=['SET 7,register_or_memory', 'RES 7,register_or_memory',

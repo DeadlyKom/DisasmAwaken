@@ -1,0 +1,856 @@
+{
+  "passed": true,
+  "producer_sha256": "888de52e4d2df2de4dcb2563838ad80018bf37e6d29857458a9c064f2f2e170d",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "conditional_list_basis_sha256": "7ecdcff66dad235b763aeda5c16cd48f9155ffcf76a3fdba6106630f05b7d2d7",
+  "original_Station_instructions_checked": 11622,
+  "SkippedIndex_operand": 40497,
+  "selected_index_store_PC": 40412,
+  "dispatcher_cleanup_call_PC": 40417,
+  "selected_prefix_rows": [
+    {
+      "address": 40409,
+      "operation": "DEC H",
+      "hex": "25",
+      "slot": 4,
+      "offset": 15833
+    },
+    {
+      "address": 40410,
+      "operation": "LD D,H",
+      "hex": "54",
+      "slot": 4,
+      "offset": 15834
+    },
+    {
+      "address": 40411,
+      "operation": "LD E,L",
+      "hex": "5d",
+      "slot": 4,
+      "offset": 15835
+    },
+    {
+      "address": 40412,
+      "operation": "LD (#9E31),HL",
+      "hex": "22319e",
+      "slot": 4,
+      "offset": 15836
+    },
+    {
+      "address": 40415,
+      "operation": "PUSH HL",
+      "hex": "e5",
+      "slot": 4,
+      "offset": 15839
+    },
+    {
+      "address": 40416,
+      "operation": "PUSH DE",
+      "hex": "d5",
+      "slot": 4,
+      "offset": 15840
+    },
+    {
+      "address": 40417,
+      "operation": "CALL #9E1F",
+      "hex": "cd1f9e",
+      "slot": 4,
+      "offset": 15841
+    },
+    {
+      "address": 40420,
+      "operation": "POP DE",
+      "hex": "d1",
+      "slot": 4,
+      "offset": 15844
+    },
+    {
+      "address": 40421,
+      "operation": "POP HL",
+      "hex": "e1",
+      "slot": 4,
+      "offset": 15845
+    },
+    {
+      "address": 40422,
+      "operation": "LD A,(#9A82)",
+      "hex": "3a829a",
+      "slot": 4,
+      "offset": 15846
+    },
+    {
+      "address": 40425,
+      "operation": "OR A",
+      "hex": "b7",
+      "slot": 4,
+      "offset": 15849
+    },
+    {
+      "address": 40426,
+      "operation": "JR Z,#9E0A",
+      "hex": "281e",
+      "slot": 4,
+      "offset": 15850
+    },
+    {
+      "address": 40458,
+      "operation": "POP AF",
+      "hex": "f1",
+      "slot": 4,
+      "offset": 15882
+    },
+    {
+      "address": 40459,
+      "operation": "RET",
+      "hex": "c9",
+      "slot": 4,
+      "offset": 15883
+    }
+  ],
+  "event_dispatch_gate_rows": [
+    {
+      "address": 40428,
+      "operation": "XOR A",
+      "hex": "af",
+      "slot": 4,
+      "offset": 15852
+    },
+    {
+      "address": 40429,
+      "operation": "CALL #9EED",
+      "hex": "cded9e",
+      "slot": 4,
+      "offset": 15853
+    },
+    {
+      "address": 40432,
+      "operation": "PUSH HL",
+      "hex": "e5",
+      "slot": 4,
+      "offset": 15856
+    },
+    {
+      "address": 40433,
+      "operation": "POP IX",
+      "hex": "dde1",
+      "slot": 4,
+      "offset": 15857
+    },
+    {
+      "address": 40435,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15859
+    },
+    {
+      "address": 40436,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15860
+    },
+    {
+      "address": 40437,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15861
+    },
+    {
+      "address": 40438,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15862
+    },
+    {
+      "address": 40439,
+      "operation": "LD A,(HL)",
+      "hex": "7e",
+      "slot": 4,
+      "offset": 15863
+    },
+    {
+      "address": 40440,
+      "operation": "LD (#CA20),A",
+      "hex": "3220ca",
+      "slot": 4,
+      "offset": 15864
+    },
+    {
+      "address": 40443,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15867
+    },
+    {
+      "address": 40444,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15868
+    },
+    {
+      "address": 40445,
+      "operation": "LD A,(HL)",
+      "hex": "7e",
+      "slot": 4,
+      "offset": 15869
+    },
+    {
+      "address": 40446,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15870
+    },
+    {
+      "address": 40447,
+      "operation": "LD H,(HL)",
+      "hex": "66",
+      "slot": 4,
+      "offset": 15871
+    },
+    {
+      "address": 40448,
+      "operation": "LD L,A",
+      "hex": "6f",
+      "slot": 4,
+      "offset": 15872
+    },
+    {
+      "address": 40449,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15873
+    },
+    {
+      "address": 40450,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15874
+    },
+    {
+      "address": 40451,
+      "operation": "INC HL",
+      "hex": "23",
+      "slot": 4,
+      "offset": 15875
+    },
+    {
+      "address": 40452,
+      "operation": "POP AF",
+      "hex": "f1",
+      "slot": 4,
+      "offset": 15876
+    },
+    {
+      "address": 40453,
+      "operation": "DEC A",
+      "hex": "3d",
+      "slot": 4,
+      "offset": 15877
+    },
+    {
+      "address": 40454,
+      "operation": "LD (#9839),A",
+      "hex": "323998",
+      "slot": 4,
+      "offset": 15878
+    },
+    {
+      "address": 40457,
+      "operation": "JP (HL)",
+      "hex": "e9",
+      "slot": 4,
+      "offset": 15881
+    }
+  ],
+  "helper_rows": {
+    "RemoveOtherPopups": [
+      {
+        "address": 40479,
+        "operation": "LD HL,(#9CA6)",
+        "hex": "2aa69c",
+        "slot": 4,
+        "offset": 15903
+      },
+      {
+        "address": 40482,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15906
+      },
+      {
+        "address": 40483,
+        "operation": "LD B,(HL)",
+        "hex": "46",
+        "slot": 4,
+        "offset": 15907
+      },
+      {
+        "address": 40484,
+        "operation": "DEC B",
+        "hex": "05",
+        "slot": 4,
+        "offset": 15908
+      },
+      {
+        "address": 40485,
+        "operation": "RET Z",
+        "hex": "c8",
+        "slot": 4,
+        "offset": 15909
+      },
+      {
+        "address": 40486,
+        "operation": "INC B",
+        "hex": "04",
+        "slot": 4,
+        "offset": 15910
+      },
+      {
+        "address": 40487,
+        "operation": "DEC HL",
+        "hex": "2b",
+        "slot": 4,
+        "offset": 15911
+      },
+      {
+        "address": 40488,
+        "operation": "LD C,(HL)",
+        "hex": "4e",
+        "slot": 4,
+        "offset": 15912
+      },
+      {
+        "address": 40489,
+        "operation": "INC BC",
+        "hex": "03",
+        "slot": 4,
+        "offset": 15913
+      },
+      {
+        "address": 40490,
+        "operation": "LD A,(BC)",
+        "hex": "0a",
+        "slot": 4,
+        "offset": 15914
+      },
+      {
+        "address": 40491,
+        "operation": "INC BC",
+        "hex": "03",
+        "slot": 4,
+        "offset": 15915
+      },
+      {
+        "address": 40492,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 4,
+        "offset": 15916
+      },
+      {
+        "address": 40493,
+        "operation": "LD A,(BC)",
+        "hex": "0a",
+        "slot": 4,
+        "offset": 15917
+      },
+      {
+        "address": 40494,
+        "operation": "LD D,A",
+        "hex": "57",
+        "slot": 4,
+        "offset": 15918
+      },
+      {
+        "address": 40495,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 15919
+      },
+      {
+        "address": 40496,
+        "operation": "LD HL,#FFF0",
+        "hex": "21f0ff",
+        "slot": 4,
+        "offset": 15920
+      },
+      {
+        "address": 40499,
+        "operation": "XOR A",
+        "hex": "af",
+        "slot": 4,
+        "offset": 15923
+      },
+      {
+        "address": 40500,
+        "operation": "SBC HL,DE",
+        "hex": "ed52",
+        "slot": 4,
+        "offset": 15924
+      },
+      {
+        "address": 40502,
+        "operation": "JR Z,#9E40",
+        "hex": "2808",
+        "slot": 4,
+        "offset": 15926
+      },
+      {
+        "address": 40504,
+        "operation": "LD L,E",
+        "hex": "6b",
+        "slot": 4,
+        "offset": 15928
+      },
+      {
+        "address": 40505,
+        "operation": "LD H,D",
+        "hex": "62",
+        "slot": 4,
+        "offset": 15929
+      },
+      {
+        "address": 40506,
+        "operation": "CALL #9EEB",
+        "hex": "cdeb9e",
+        "slot": 4,
+        "offset": 15930
+      },
+      {
+        "address": 40509,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 15933
+      },
+      {
+        "address": 40510,
+        "operation": "AND #E0",
+        "hex": "e6e0",
+        "slot": 4,
+        "offset": 15934
+      },
+      {
+        "address": 40512,
+        "operation": "CP #20",
+        "hex": "fe20",
+        "slot": 4,
+        "offset": 15936
+      },
+      {
+        "address": 40514,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 15938
+      },
+      {
+        "address": 40515,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15939
+      },
+      {
+        "address": 40516,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15940
+      },
+      {
+        "address": 40517,
+        "operation": "JP NZ,#9E22",
+        "hex": "c2229e",
+        "slot": 4,
+        "offset": 15941
+      },
+      {
+        "address": 40520,
+        "operation": "CALL #C873",
+        "hex": "cd73c8",
+        "slot": 4,
+        "offset": 15944
+      },
+      {
+        "address": 40523,
+        "operation": "JP #9E1F",
+        "hex": "c31f9e",
+        "slot": 4,
+        "offset": 15947
+      }
+    ],
+    "GetItemFlags": [
+      {
+        "address": 40683,
+        "operation": "LD A,#04",
+        "hex": "3e04",
+        "slot": 4,
+        "offset": 16107
+      }
+    ],
+    "RemoveItemDraw": [
+      {
+        "address": 51996,
+        "operation": "PUSH IX",
+        "hex": "dde5",
+        "slot": 4,
+        "offset": 27420
+      },
+      {
+        "address": 51998,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 27422
+      },
+      {
+        "address": 51999,
+        "operation": "PUSH DE",
+        "hex": "d5",
+        "slot": 4,
+        "offset": 27423
+      },
+      {
+        "address": 52000,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 27424
+      },
+      {
+        "address": 52001,
+        "operation": "LD IX,(#9CA6)",
+        "hex": "dd2aa69c",
+        "slot": 4,
+        "offset": 27425
+      },
+      {
+        "address": 52005,
+        "operation": "LD L,(IX+#00)",
+        "hex": "dd6e00",
+        "slot": 4,
+        "offset": 27429
+      },
+      {
+        "address": 52008,
+        "operation": "LD A,(IX+#01)",
+        "hex": "dd7e01",
+        "slot": 4,
+        "offset": 27432
+      },
+      {
+        "address": 52011,
+        "operation": "DEC A",
+        "hex": "3d",
+        "slot": 4,
+        "offset": 27435
+      },
+      {
+        "address": 52012,
+        "operation": "JR Z,#CB4C",
+        "hex": "281e",
+        "slot": 4,
+        "offset": 27436
+      },
+      {
+        "address": 52014,
+        "operation": "INC A",
+        "hex": "3c",
+        "slot": 4,
+        "offset": 27438
+      },
+      {
+        "address": 52015,
+        "operation": "LD H,A",
+        "hex": "67",
+        "slot": 4,
+        "offset": 27439
+      },
+      {
+        "address": 52016,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 27440
+      },
+      {
+        "address": 52017,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 27441
+      },
+      {
+        "address": 52018,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 27442
+      },
+      {
+        "address": 52019,
+        "operation": "LD H,(HL)",
+        "hex": "66",
+        "slot": 4,
+        "offset": 27443
+      },
+      {
+        "address": 52020,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 4,
+        "offset": 27444
+      },
+      {
+        "address": 52021,
+        "operation": "INC IX",
+        "hex": "dd23",
+        "slot": 4,
+        "offset": 27445
+      },
+      {
+        "address": 52023,
+        "operation": "INC IX",
+        "hex": "dd23",
+        "slot": 4,
+        "offset": 27447
+      },
+      {
+        "address": 52025,
+        "operation": "OR A",
+        "hex": "b7",
+        "slot": 4,
+        "offset": 27449
+      },
+      {
+        "address": 52026,
+        "operation": "SBC HL,DE",
+        "hex": "ed52",
+        "slot": 4,
+        "offset": 27450
+      },
+      {
+        "address": 52028,
+        "operation": "JR NZ,#CB25",
+        "hex": "20e7",
+        "slot": 4,
+        "offset": 27452
+      },
+      {
+        "address": 52030,
+        "operation": "PUSH IX",
+        "hex": "dde5",
+        "slot": 4,
+        "offset": 27454
+      },
+      {
+        "address": 52032,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 4,
+        "offset": 27456
+      },
+      {
+        "address": 52033,
+        "operation": "LD H,D",
+        "hex": "62",
+        "slot": 4,
+        "offset": 27457
+      },
+      {
+        "address": 52034,
+        "operation": "LD L,E",
+        "hex": "6b",
+        "slot": 4,
+        "offset": 27458
+      },
+      {
+        "address": 52035,
+        "operation": "DEC DE",
+        "hex": "1b",
+        "slot": 4,
+        "offset": 27459
+      },
+      {
+        "address": 52036,
+        "operation": "DEC DE",
+        "hex": "1b",
+        "slot": 4,
+        "offset": 27460
+      },
+      {
+        "address": 52037,
+        "operation": "LD BC,#0080",
+        "hex": "018000",
+        "slot": 4,
+        "offset": 27461
+      },
+      {
+        "address": 52040,
+        "operation": "LDIR",
+        "hex": "edb0",
+        "slot": 4,
+        "offset": 27464
+      },
+      {
+        "address": 52042,
+        "operation": "XOR A",
+        "hex": "af",
+        "slot": 4,
+        "offset": 27466
+      },
+      {
+        "address": 52043,
+        "operation": "INC A",
+        "hex": "3c",
+        "slot": 4,
+        "offset": 27467
+      },
+      {
+        "address": 52044,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 27468
+      },
+      {
+        "address": 52045,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 4,
+        "offset": 27469
+      },
+      {
+        "address": 52046,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 27470
+      },
+      {
+        "address": 52047,
+        "operation": "POP IX",
+        "hex": "dde1",
+        "slot": 4,
+        "offset": 27471
+      },
+      {
+        "address": 52049,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 27473
+      }
+    ],
+    "DropItemDraw": [
+      {
+        "address": 51315,
+        "operation": "CALL #CB1C",
+        "hex": "cd1ccb",
+        "slot": 4,
+        "offset": 26739
+      },
+      {
+        "address": 51318,
+        "operation": "RET Z",
+        "hex": "c8",
+        "slot": 4,
+        "offset": 26742
+      },
+      {
+        "address": 51319,
+        "operation": "XOR A",
+        "hex": "af",
+        "slot": 4,
+        "offset": 26743
+      },
+      {
+        "address": 51320,
+        "operation": "LD (#9A82),A",
+        "hex": "32829a",
+        "slot": 4,
+        "offset": 26744
+      },
+      {
+        "address": 51323,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 26747
+      }
+    ]
+  },
+  "group_mask": 224,
+  "deleted_group": 32,
+  "eligible_Flags_values": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "deletion_condition": "current_key != SkippedIndex and (Flags & E0) == 20",
+  "selected_key_Flags_not_read": true,
+  "selected_key_forced_group_value": 0,
+  "conditional_postcondition": {
+    "initial_unique_original_list_bound": 46,
+    "remaining_keys": "entry order filtered by key == SkippedIndex or (Flags & E0) != 20",
+    "selected_key_preserved_if_present": true,
+    "maximum_deletions_with_selected_present": 45,
+    "every_deletion_strictly_reduces_length": true,
+    "no_callback_invoked": true,
+    "event_suppressed_after_any_deletion": true,
+    "selected_HL_and_DE_restored": true
+  },
+  "assumptions": [
+    "Уникальный список исходных рисователей по F3DE, целостные индексы 0..45 и ограничитель",
+    "SkippedIndex равен выбранному ключу, Flags и индексные слова не меняются внешним кодом",
+    "На входе банк 0, код и стек целостны, стек не пересекает данные и хвост сдвига",
+    "IRQ либо не доставляются, либо сохраняют эти рамки, страницы и данные",
+    "Между очисткой и проверкой диспетчера никто не меняет EventEnabled"
+  ],
+  "owner_map_key_provenance_or_global_UI_list_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

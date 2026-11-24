@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "e013c0949e2e5e3570f1ac3b021c3940dc81f64d61fb0c45fa087e82a4b31a4b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions": [
+    {
+      "PC": 58502,
+      "hex": "c60e",
+      "operation": "ADD A,#0E"
+    },
+    {
+      "PC": 58504,
+      "hex": "32a29b",
+      "operation": "LD (#9BA2),A"
+    },
+    {
+      "PC": 58507,
+      "hex": "6f",
+      "operation": "LD L,A"
+    },
+    {
+      "PC": 58508,
+      "hex": "f9",
+      "operation": "LD SP,HL"
+    },
+    {
+      "PC": 58509,
+      "hex": "c5",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58510,
+      "hex": "2ac4d7",
+      "operation": "LD HL,(#D7C4)"
+    },
+    {
+      "PC": 58513,
+      "hex": "e5",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58514,
+      "hex": "2ab6d9",
+      "operation": "LD HL,(#D9B6)"
+    },
+    {
+      "PC": 58517,
+      "hex": "e5",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58518,
+      "hex": "3a149b",
+      "operation": "LD A,(#9B14)"
+    },
+    {
+      "PC": 58521,
+      "hex": "f5",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 58522,
+      "hex": "33",
+      "operation": "INC SP"
+    },
+    {
+      "PC": 58523,
+      "hex": "2a129b",
+      "operation": "LD HL,(#9B12)"
+    },
+    {
+      "PC": 58526,
+      "hex": "e5",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58527,
+      "hex": "2a8d9b",
+      "operation": "LD HL,(#9B8D)"
+    },
+    {
+      "PC": 58530,
+      "hex": "e5",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58531,
+      "hex": "c3e2e0",
+      "operation": "JP #E0E2"
+    },
+    {
+      "PC": 58545,
+      "hex": "e5",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58546,
+      "hex": "ed73d6e4",
+      "operation": "LD (#E4D6),SP"
+    },
+    {
+      "PC": 58550,
+      "hex": "2c",
+      "operation": "INC L"
+    },
+    {
+      "PC": 58551,
+      "hex": "2c",
+      "operation": "INC L"
+    },
+    {
+      "PC": 58552,
+      "hex": "2c",
+      "operation": "INC L"
+    },
+    {
+      "PC": 58553,
+      "hex": "f9",
+      "operation": "LD SP,HL"
+    },
+    {
+      "PC": 58554,
+      "hex": "e1",
+      "operation": "POP HL"
+    },
+    {
+      "PC": 58555,
+      "hex": "228d9b",
+      "operation": "LD (#9B8D),HL"
+    }
+  ],
+  "queue_header_roundtrip": {
+    "profiles": 1179648,
+    "node_offsets": [
+      0,
+      14,
+      28,
+      42,
+      56,
+      70,
+      84,
+      98,
+      112,
+      126,
+      140,
+      154,
+      168,
+      182,
+      196,
+      210,
+      224,
+      238
+    ],
+    "all_ModelByteOffset_values": true,
+    "header_node_offset": 3,
+    "ModelByteOffset_node_offset": 4,
+    "header_preserved_exactly": true,
+    "poisoned_current_header_replaced_from_node": true,
+    "unknown_node_bytes_1_2_preserved": true,
+    "all_joint_header_word_values_not_exhausted": false,
+    "all_ModeBits_ModelByteOffset_pairs_at_all_18_nodes": true,
+    "writer_entry": 58502,
+    "writer_stop": 57570,
+    "reader_entry": 58545,
+    "reader_stop": 58558,
+    "sorting_allocation_and_remaining_reader_not_executed": true
+  },
+  "full_RAM_and_register_contract_checked": false,
+  "full_queue_and_AY_and_rendering_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

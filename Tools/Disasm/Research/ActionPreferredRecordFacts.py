@@ -18,9 +18,9 @@ COMMENTS={
 0xF524:(['Обновление настоящего Stream2 перед проверкой его нового младшего байта.'],None),
 0xF527:(['Проверка младшего байта нового слова, при прямом входе аргумент находится в L.'],None),
 0xF52A:([], 'переход, если L не меньше 28, искать опору по классам'),
-0xF52C:(['Проверка существующего внешнего байта, его полное игровое назначение ещё не установлено.'],None),
-0xF531:(['Подготовка отдельного кода 1A без подмены его найденным индексом.'],None),
-0xF533:([], 'переход, если StatusCode не меньше 50, использовать отдельный код 1A'),
+0xF52C:(['Проверка полного полицейского статуса перед разрешением опоры PLAYER.'],None),
+0xF531:(['Подготовка индекса PLAYER без поиска обычной записи в списке.'],None),
+0xF533:([], 'переход, если полицейский StatusCode не меньше #50, использовать PLAYER как опору'),
 0xF535:(['Поиск первого активного класса 0, приоритет не зависит от позиции классов 7 и 5.'],None),
 0xF53A:([], 'переход, если класс 0 не найден, проверить класс 7'),
 0xF53C:(['Расчёт индекса найденного IY, полученный Z от сдвигов индекса здесь не означает отказ.'],None),
@@ -52,7 +52,7 @@ def operands(region,address,operation):
     for value,field in ((0x0A,'StateCode'),(0x0D,'Phase0OrLink'),(0x16,'SavedStateCode')):
         operation=operation.replace('(IY+#'+format(value,'02X')+')','(IY + @FActionRecord.'+field+')')
     values={'#E6':'ActionPreferredRecordConst.RLimit','#28':'ActionPreferredRecordConst.WordLimit',
-            '#50':'ActionPreferredRecordConst.GateLimit','#1A':'ActionRandomRecordConst.DefaultCode',
+            '#50':'ActionPreferredRecordConst.GateLimit','#1A':'ActionRecordIndexConst.PlayerIndex',
             '#00':'ActionRandomRecordConst.ClassZero','#07':'ActionFilterClassConst.Class7',
             '#05':'ActionFilterClassConst.Class5','#03':'ActionPreferredRecordConst.Class3',
             '#12':'ActionRandomRecordConst.Class18','#0B':'ActionPreferredRecordConst.RecordCode',
@@ -77,10 +77,14 @@ def contract(entry):
              'SP=входной SP+2, I, IM, IFF и страница сохраняются, точный R доказан числовой моделью, бит 7 сохранён']
     notes=['каждый физический фрагмент наследует обычный внешний возврат, отдельная инструкция CALL между продолжениями не добавляется',
            'приоритет 0, затем 7, затем 5 выбирает первый экземпляр соответствующего класса, а не первую запись любого из трёх классов',
-           'отдельный код 26 допускается только после R>=E6, нового L<28 и StatusCode>=50',
+           'на входе UpdatePreferredClass18.Entry индекс PLAYER #1A выбирается при прочитанном R>=#E6, новом L<#28 и StatusCode>=#50',
+           'прямой CheckPreferredRandomWord.Entry проверяет только L и StatusCode, R не читается, генератор потока не вызывается',
+           'входы ContinuePreferredClass0, ContinuePreferredClass7 и ApplyPreferredToClass18 принимают уже выбранную опору в A',
            'после выбора наличие первого активного класса 3 блокирует обновление, изменяется только первый активный класс 18',
            '383744 сценария исполнили все восемь входов и настоящих детей, сопоставлены регистры включая R, восемь банков RAM и кратность записей',
-           'полные игровые роли StatusCode, StateCode, Phase0OrLink и SavedStateCode, полный домен состояний и списков, распределение, период, IRQ, точные T, сборка и нативный запуск не доказаны']
+           'полные игровые роли StateCode, Phase0OrLink и SavedStateCode, полный домен состояний и списков, распределение, период, IRQ, точные T, сборка и нативный запуск не доказаны',
+           'StatusCode является числовым полицейским статусом по 9BCD, тот же полный байт возвращается на станцию для подписи и штрафов',
+           '[перенос и использование полицейского статуса](../../Docs/PlayerSavedFields.md) подтверждают назначение этого байта']
     return inputs,outputs,["HL, D, BC, AF, HL', DE', BC', AF', IY, R, три Base, Stream2 при вызове и поля первого класса 18 при разрешённом обновлении, шесть байтов CPU-стека"],notes
 
 
@@ -96,5 +100,5 @@ def fragment(entry):
     end=next((a for a in sorted(FUNCTIONS) if a>entry),0xF572)
     return SimpleNamespace(FUNCTIONS={entry:FUNCTIONS[entry]},LOCAL={},CONTRACTS={('Action',entry):contract(entry)},
         COMMENTS={a:v for a,v in COMMENTS.items() if entry<=a<end},name_operands=operands,FALLTHROUGH=entry in (0xF527,0xF557),
-        STATE_FIELDS=(('StatusCode',0x9BCD,'исходный внешний байт порога, полный игровой смысл ещё не доказан'),) if entry==0xF527 else (),
+        STATE_FIELDS=(('StatusCode',0x9BCD,'числовой полицейский статус, для особой опоры проверяется полный байт не меньше #50'),) if entry==0xF527 else (),
         INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionPreferredRecordConst',BLOCK),) if entry==0xF557 else ())

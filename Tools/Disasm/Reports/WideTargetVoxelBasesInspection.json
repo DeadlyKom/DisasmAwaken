@@ -1,0 +1,610 @@
+{
+  "passed": true,
+  "producer_sha256": "05ea81694fb626569986e4d5fef5aad7689972bbca1405f2cd600cf7232c883a",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
+  "effect_pool_report_sha256": "ab132da1d5b7b124e7ee471e245413756ddf2fe62ac6fafe70372f0dd3c24d9f",
+  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "checked_original_instructions": [
+    {
+      "phase": "Action",
+      "PC": 27887,
+      "operation": "EX AF,AF'"
+    },
+    {
+      "phase": "Action",
+      "PC": 27888,
+      "operation": "LD E,A"
+    },
+    {
+      "phase": "Action",
+      "PC": 27889,
+      "operation": "LD A,#13"
+    },
+    {
+      "phase": "Action",
+      "PC": 27891,
+      "operation": "CALL #AB1B"
+    },
+    {
+      "phase": "Action",
+      "PC": 27894,
+      "operation": "LD A,E"
+    },
+    {
+      "phase": "Action",
+      "PC": 27895,
+      "operation": "LD IY,#A783"
+    },
+    {
+      "phase": "Action",
+      "PC": 27899,
+      "operation": "LD DE,#6D00"
+    },
+    {
+      "phase": "Action",
+      "PC": 27902,
+      "operation": "PUSH DE"
+    },
+    {
+      "phase": "Action",
+      "PC": 27903,
+      "operation": "JP (HL)"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60416,
+      "operation": "LD HL,#D800"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60419,
+      "operation": "LD DE,#00C0"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60422,
+      "operation": "LD (#EC5A),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60425,
+      "operation": "LD A,#0C"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60427,
+      "operation": "LD (#EC7D),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60430,
+      "operation": "LD A,#0C"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60432,
+      "operation": "LD (#EC79),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60435,
+      "operation": "LD A,#0D"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60437,
+      "operation": "LD (#EC6C),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60440,
+      "operation": "JP #EC33"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60443,
+      "operation": "LD HL,#C400"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60446,
+      "operation": "LD DE,#0280"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60449,
+      "operation": "LD (#EC5A),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60452,
+      "operation": "LD A,#14"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60454,
+      "operation": "LD (#EC7D),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60457,
+      "operation": "LD A,#14"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60459,
+      "operation": "LD (#EC79),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60462,
+      "operation": "LD A,#08"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60464,
+      "operation": "LD (#EC6C),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60467,
+      "operation": "LD BC,#0012"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60470,
+      "operation": "ADD IY,BC"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60472,
+      "operation": "LD A,(IY+#07)"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60475,
+      "operation": "AND A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60476,
+      "operation": "RET M"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60477,
+      "operation": "JR NZ,#EC36"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60479,
+      "operation": "EXX"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60479,
+      "operation": "EXX"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60480,
+      "operation": "LD (IY+#00),L"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60483,
+      "operation": "LD (IY+#01),H"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60486,
+      "operation": "LD (IY+#02),E"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60489,
+      "operation": "LD (IY+#03),D"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60492,
+      "operation": "LD (IY+#04),C"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60495,
+      "operation": "LD (IY+#05),B"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60498,
+      "operation": "EX AF,AF'"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60499,
+      "operation": "LD (IY+#07),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60502,
+      "operation": "EXX"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60503,
+      "operation": "LD (IY+#06),#00"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60507,
+      "operation": "LD (IY+#08),L"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60510,
+      "operation": "LD (IY+#09),H"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60513,
+      "operation": "LD (IY+#0A),L"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60516,
+      "operation": "LD (IY+#0B),H"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60519,
+      "operation": "LD (IY+#0C),#01"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60523,
+      "operation": "LD A,#00"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60525,
+      "operation": "LD (IY+#0D),A"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60528,
+      "operation": "LD (IY+#0E),E"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60531,
+      "operation": "LD (IY+#0F),D"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60534,
+      "operation": "LD (IY+#10),#00"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60538,
+      "operation": "LD (IY+#11),#00"
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60542,
+      "operation": "RET"
+    },
+    {
+      "phase": "ActionBoot",
+      "PC": 17056,
+      "operation": "LD A,#19"
+    },
+    {
+      "phase": "ActionBoot",
+      "PC": 17058,
+      "operation": "CALL #AB1B"
+    },
+    {
+      "phase": "ActionBoot",
+      "PC": 17061,
+      "operation": "CALL #EC0E"
+    }
+  ],
+  "callback_dispatcher": 27887,
+  "seeded_IY": 42883,
+  "required_original_Voxel_bank": 3,
+  "qualified_indexed_store_positions": [
+    {
+      "phase": "Voxel",
+      "PC": 60480,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7500",
+      "operation": "LD (IY+#00),L",
+      "index_register": "IY",
+      "signed_displacement": 0,
+      "address_residue_if_base_aligned": 0,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60483,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7401",
+      "operation": "LD (IY+#01),H",
+      "index_register": "IY",
+      "signed_displacement": 1,
+      "address_residue_if_base_aligned": 1,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60486,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7302",
+      "operation": "LD (IY+#02),E",
+      "index_register": "IY",
+      "signed_displacement": 2,
+      "address_residue_if_base_aligned": 2,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60489,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7203",
+      "operation": "LD (IY+#03),D",
+      "index_register": "IY",
+      "signed_displacement": 3,
+      "address_residue_if_base_aligned": 3,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60492,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7104",
+      "operation": "LD (IY+#04),C",
+      "index_register": "IY",
+      "signed_displacement": 4,
+      "address_residue_if_base_aligned": 4,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60495,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7005",
+      "operation": "LD (IY+#05),B",
+      "index_register": "IY",
+      "signed_displacement": 5,
+      "address_residue_if_base_aligned": 5,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60499,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7707",
+      "operation": "LD (IY+#07),A",
+      "index_register": "IY",
+      "signed_displacement": 7,
+      "address_residue_if_base_aligned": 7,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60503,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd360600",
+      "operation": "LD (IY+#06),#00",
+      "index_register": "IY",
+      "signed_displacement": 6,
+      "address_residue_if_base_aligned": 6,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60507,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7508",
+      "operation": "LD (IY+#08),L",
+      "index_register": "IY",
+      "signed_displacement": 8,
+      "address_residue_if_base_aligned": 8,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60510,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd7409",
+      "operation": "LD (IY+#09),H",
+      "index_register": "IY",
+      "signed_displacement": 9,
+      "address_residue_if_base_aligned": 9,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60513,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd750a",
+      "operation": "LD (IY+#0A),L",
+      "index_register": "IY",
+      "signed_displacement": 10,
+      "address_residue_if_base_aligned": 10,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60516,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd740b",
+      "operation": "LD (IY+#0B),H",
+      "index_register": "IY",
+      "signed_displacement": 11,
+      "address_residue_if_base_aligned": 11,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60519,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd360c01",
+      "operation": "LD (IY+#0C),#01",
+      "index_register": "IY",
+      "signed_displacement": 12,
+      "address_residue_if_base_aligned": 12,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60525,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd770d",
+      "operation": "LD (IY+#0D),A",
+      "index_register": "IY",
+      "signed_displacement": 13,
+      "address_residue_if_base_aligned": 13,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60528,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd730e",
+      "operation": "LD (IY+#0E),E",
+      "index_register": "IY",
+      "signed_displacement": 14,
+      "address_residue_if_base_aligned": 14,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60531,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd720f",
+      "operation": "LD (IY+#0F),D",
+      "index_register": "IY",
+      "signed_displacement": 15,
+      "address_residue_if_base_aligned": 15,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60534,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd361000",
+      "operation": "LD (IY+#10),#00",
+      "index_register": "IY",
+      "signed_displacement": 16,
+      "address_residue_if_base_aligned": 16,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Voxel",
+      "PC": 60538,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "original_hex": "fd361100",
+      "operation": "LD (IY+#11),#00",
+      "index_register": "IY",
+      "signed_displacement": 17,
+      "address_residue_if_base_aligned": 17,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    }
+  ],
+  "count": 18,
+  "selected_slots": [
+    {
+      "slot": 0,
+      "IY": 42901,
+      "destination_interval": [
+        42901,
+        42918
+      ]
+    },
+    {
+      "slot": 1,
+      "IY": 42919,
+      "destination_interval": [
+        42919,
+        42936
+      ]
+    },
+    {
+      "slot": 2,
+      "IY": 42937,
+      "destination_interval": [
+        42937,
+        42954
+      ]
+    },
+    {
+      "slot": 3,
+      "IY": 42955,
+      "destination_interval": [
+        42955,
+        42972
+      ]
+    },
+    {
+      "slot": 4,
+      "IY": 42973,
+      "destination_interval": [
+        42973,
+        42990
+      ]
+    },
+    {
+      "slot": 5,
+      "IY": 42991,
+      "destination_interval": [
+        42991,
+        43008
+      ]
+    },
+    {
+      "slot": 6,
+      "IY": 43009,
+      "destination_interval": [
+        43009,
+        43026
+      ]
+    },
+    {
+      "slot": 7,
+      "IY": 43027,
+      "destination_interval": [
+        43027,
+        43044
+      ]
+    }
+  ],
+  "full_destination_interval": [
+    42901,
+    43044
+  ],
+  "negative_terminal_State": 43052,
+  "terminal_failure_has_no_record_writes": true,
+  "boot_EC0E_numeric_match": {
+    "PC": 17061,
+    "selected_page": 25,
+    "required_bank": 1,
+    "target": "Controls.InitializeTextWindow",
+    "not_Voxel_allocator": true
+  },
+  "assumptions": [
+    "Normal Action dispatcher entry with a target among the four original effect-creation entries",
+    "Unlocked paging selects bank 3 and original code remains accessible",
+    "State at A82C remains negative, each earlier State may be zero, positive or negative",
+    "No code/stack/IRQ corruption, input State and stored data may have any byte values"
+  ],
+  "arbitrary_direct_Voxel_entries_or_other_incoming_IY_covered": false,
+  "all_other_index_bases_or_global_WideTargetIndex_domain_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,3689 @@
+{
+  "passed": true,
+  "producer_sha256": "c60e1faf5f3f4f0450a4f191fbc689f959d29d0db1727eb4172a7d35e97c94ed",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "historical_domain_report": "Tools/Disasm/Reports/InterfaceFlagAccessorsInspection.json",
+  "historical_domain_report_sha256": "beea0986b1e55dad7eb67a8a33c96bbabd5fd9e353926d8b2823f776e4d60bb6",
+  "historical_producer_sha256": "982e9a967f29a22f7e21a907df1713598121e8cd45f31b6230923ba1cd115b00",
+  "fixed_block_report_sha256": "5c367e7be8976000d0ec7b87c612ffc742d7b0d0119573719e6b72524107e514",
+  "current_fixed_block_report": "Tools/Disasm/Reports/StationFixedBlockIndexWritesCurrentInspection.json",
+  "current_fixed_block_report_sha256": "73f8b143498a3cc5208b940071f8a4f0fbe11a85728dd48f8cc871852a04dde6",
+  "fixed_block_domains_rechecked_with_current_ModifiedCode": true,
+  "changed_fixed_block_input_hash_fields": [
+    "control_flow_sha256",
+    "functions_sha256",
+    "modified_code_sha256"
+  ],
+  "exact_registry_delta": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "current_Station_and_StationBoot_instruction_positions_physically_checked": 11928,
+  "current_potential_store_positions": {
+    "absolute_data": 487,
+    "block_data": 296,
+    "implicit_stack": 1195,
+    "indirect_data": 733,
+    "stack_exchange": 13
+  },
+  "old_store_census_identical_after_two_nonwriting_RET_additions": true,
+  "indirect_scalar_positions_conditionally_accounted": 733,
+  "own_Flags_bit0_writer_positions": 5,
+  "block_positions_conditionally_accounted": 296,
+  "current_pending_indirect_scalar_positions": 0,
+  "current_pending_block_positions": 0,
+  "domain_assumptions_from_each_original_group_retained": true,
+  "current_stack_positions_without_global_Flags_destination_exclusion": [
+    {
+      "region": "Station",
+      "source": "Source/Station/ActivateContextMenu.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        30012,
+        30020,
+        30025
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ActivateInterfaceCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        52265
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ActivateItem.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        52353,
+        52356,
+        52367,
+        52380
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/AnimateShipPreview.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        26863,
+        26873,
+        26876,
+        26882,
+        26887,
+        26892,
+        26895
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ApplyPointerInput.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        26311
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/BeginScreenUpdate.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        42143,
+        42144,
+        42145,
+        42153,
+        42680,
+        42688
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CancelMission.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        28533,
+        28541,
+        28546,
+        28567,
+        28572,
+        28575
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CenterItemLine.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        49969,
+        49982
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CenterKeyAndRefreshMap.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        32022,
+        32025,
+        32030
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CheckItemRect.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        42693
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ClearAndDrawMapPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        27985,
+        27989
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ClearScrollWindowBody.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        50864
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ClearWorkspace.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        40644,
+        40645,
+        40646
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CloseActiveItem.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        40571,
+        40572,
+        40576,
+        40579,
+        40586
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CloseAllItems.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        42905,
+        42906,
+        42925
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ConfirmShipModelTrade.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        31182,
+        31193,
+        31218,
+        31221,
+        31226,
+        31229,
+        31232,
+        31235,
+        31242,
+        31245
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CopyWindowIcon.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        40992
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CountModelDescriptionRows.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        26981,
+        26987,
+        26992
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/CountTextRows.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        43065,
+        43066
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DescribeCurrentKeyForLang.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        42112,
+        42118
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DescribeKeyBanked.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        42097,
+        42101,
+        42107
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DescribeKeyForLang.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        42123,
+        42129
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DispatchInterfaceEvent.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        40388,
+        40389,
+        40415,
+        40416,
+        40417,
+        40429,
+        40432
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawBandFrame.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        49316,
+        49327,
+        49334,
+        49337,
+        49340,
+        49343,
+        49346,
+        49349
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawBandSync.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        49284,
+        49286,
+        49287,
+        49290
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawCaptionItem.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        49800,
+        49802,
+        49803,
+        49804,
+        49805,
+        49807,
+        49817,
+        49821,
+        49827,
+        49828,
+        49836,
+        49843
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawCaptionItem.asm",
+      "kind": "stack_exchange",
+      "positions": 2,
+      "PCs": [
+        49820,
+        49824
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawCenteredItem.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        49887,
+        49888,
+        49889,
+        49890,
+        49897,
+        49908,
+        49912,
+        49920,
+        49927,
+        49935,
+        49953
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawCenteredItem.asm",
+      "kind": "stack_exchange",
+      "positions": 2,
+      "PCs": [
+        49911,
+        49915
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawCenteredWithoutOwner.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        49867,
+        49875,
+        49878
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawContextMenu.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30086
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawDecodedMessagePanel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        28119
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawEnvironmentPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27560,
+        27568,
+        27574
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawEquipmentInfo.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27321,
+        27324,
+        27330
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawEquipmentList.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        29226,
+        29234,
+        29240,
+        29252
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawFrameKeepHL.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        50078,
+        50079
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawFrameType.asm",
+      "kind": "implicit_stack",
+      "positions": 37,
+      "PCs": [
+        50091,
+        50102,
+        50109,
+        50112,
+        50115,
+        50118,
+        50121,
+        50124,
+        50128,
+        50134,
+        50137,
+        50140,
+        50143,
+        50146,
+        50149,
+        50155,
+        50162,
+        50165,
+        50168,
+        50171,
+        50174,
+        50177,
+        50180,
+        50183,
+        50186,
+        50191,
+        50196,
+        50199,
+        50202,
+        50205,
+        50208,
+        50211,
+        50214,
+        50217,
+        50220,
+        50223,
+        50226
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawGameSettings.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        30266,
+        30274,
+        30280
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawGlyph.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        44685,
+        44686,
+        44687,
+        44689,
+        44690,
+        44691,
+        44693
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawHelpContents.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        27230,
+        27238,
+        27246,
+        27249,
+        27254
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawHelpText.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27051,
+        27054,
+        27060
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawInsetFrame.asm",
+      "kind": "implicit_stack",
+      "positions": 35,
+      "PCs": [
+        50233,
+        50244,
+        50251,
+        50254,
+        50257,
+        50260,
+        50264,
+        50270,
+        50273,
+        50276,
+        50279,
+        50282,
+        50285,
+        50288,
+        50294,
+        50301,
+        50304,
+        50307,
+        50310,
+        50313,
+        50316,
+        50319,
+        50322,
+        50325,
+        50330,
+        50335,
+        50338,
+        50341,
+        50344,
+        50347,
+        50350,
+        50353,
+        50356,
+        50359,
+        50362
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawKeyLabel.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        48628,
+        48636,
+        48637,
+        48647,
+        48652,
+        48657,
+        48661
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawLoadSlotPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29982
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawMapPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        28075,
+        28078,
+        28081
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawMapPanelContents.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        27995,
+        28017,
+        28023,
+        28029,
+        28050,
+        28056,
+        28061
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawMissionConditions.asm",
+      "kind": "implicit_stack",
+      "positions": 22,
+      "PCs": [
+        43656,
+        43662,
+        43671,
+        43677,
+        43684,
+        43690,
+        43716,
+        43719,
+        43724,
+        43730,
+        43736,
+        43810,
+        43818,
+        43823,
+        43826,
+        43829,
+        43835,
+        43847,
+        43850,
+        43853,
+        43856,
+        43859
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawMissionOfferName.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        28616,
+        28637,
+        28640,
+        28645
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawModelDescriptionPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        26952,
+        26958
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawModelListPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        26595,
+        26632,
+        26656,
+        26666,
+        26671
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawPlayerStatus.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        32573,
+        32581,
+        32584,
+        32587,
+        32605,
+        32608,
+        32612,
+        32620,
+        32623,
+        32632,
+        32637,
+        32646
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawPointer.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        25619,
+        25644,
+        25647,
+        25712,
+        25797
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawQueuedMessagePanel.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        28301,
+        28309
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawSaveSlotPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29845
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawSecondaryList.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        29665,
+        29668,
+        29679,
+        29691
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawShipPreview.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        26746,
+        26749,
+        26752,
+        26758,
+        26780,
+        26801,
+        26819,
+        26824
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawStationCounter.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        42745,
+        42751,
+        42776,
+        42784,
+        42796,
+        42804,
+        42809,
+        42824,
+        42832,
+        42837,
+        42852,
+        42860
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawSystemInfoPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 51,
+      "PCs": [
+        30354,
+        30364,
+        30386,
+        30409,
+        30412,
+        30420,
+        30436,
+        30442,
+        30454,
+        30457,
+        30463,
+        30469,
+        30482,
+        30494,
+        30499,
+        30518,
+        30523,
+        30536,
+        30551,
+        30565,
+        30566,
+        30572,
+        30583,
+        30584,
+        30585,
+        30600,
+        30601,
+        30602,
+        30617,
+        30618,
+        30619,
+        30634,
+        30635,
+        30636,
+        30651,
+        30652,
+        30653,
+        30668,
+        30673,
+        30685,
+        30688,
+        30694,
+        30700,
+        30713,
+        30725,
+        30730,
+        30749,
+        30754,
+        30757,
+        30770,
+        30771
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawTradeNumericColumns.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        28832,
+        28834,
+        28876,
+        28884,
+        28905,
+        28919,
+        28944,
+        28952,
+        28973,
+        28986
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawTradePanel.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        28788,
+        28791,
+        28802,
+        28814
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawVariantPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        30863,
+        30866,
+        30869,
+        30875,
+        30889,
+        30896,
+        30900,
+        30905
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DrawWelcomePanel.asm",
+      "kind": "implicit_stack",
+      "positions": 17,
+      "PCs": [
+        31064,
+        31075,
+        31078,
+        31079,
+        31087,
+        31091,
+        31094,
+        31104,
+        31107,
+        31113,
+        31134,
+        31139,
+        31143,
+        31146,
+        31147,
+        31157,
+        31161
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DropItemDraw.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        51315
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/DropShipDetailPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        26506,
+        26513,
+        26520,
+        26527
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/EndScreenUpdate.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        42134,
+        42139
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/FillItemBitmap.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        49141,
+        49143
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/FillRectangle.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        50726,
+        50727
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/FinishBandFrame.asm",
+      "kind": "implicit_stack",
+      "positions": 44,
+      "PCs": [
+        49353,
+        49359,
+        49362,
+        49365,
+        49368,
+        49371,
+        49374,
+        49377,
+        49384,
+        49387,
+        49390,
+        49393,
+        49396,
+        49399,
+        49402,
+        49406,
+        49412,
+        49415,
+        49418,
+        49421,
+        49428,
+        49435,
+        49438,
+        49441,
+        49444,
+        49447,
+        49450,
+        49453,
+        49456,
+        49459,
+        49464,
+        49469,
+        49472,
+        49475,
+        49478,
+        49481,
+        49484,
+        49487,
+        49490,
+        49493,
+        49496,
+        49499,
+        49502,
+        49505
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/FinishItemFill.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        49154
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/FormatSettingsLabel.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        41315,
+        41320,
+        41349
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/GenerateMarket.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        43291,
+        43340,
+        43342,
+        43344
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/GenerateMissionOffer.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        44066,
+        44094,
+        44114,
+        44123,
+        44132,
+        44141
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/GetItemField.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        40685
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/GetItemFrameBit.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        40599,
+        40600,
+        40601,
+        40603
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/GetPointerRow.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41636
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleContractsControl.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32131
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleCurrentMapCenter.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32004
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleDecodedMessageClick.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        28101,
+        28109
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEnvironmentAction.asm",
+      "kind": "implicit_stack",
+      "positions": 14,
+      "PCs": [
+        27372,
+        27380,
+        27394,
+        27404,
+        27429,
+        27474,
+        27477,
+        27478,
+        27479,
+        27482,
+        27486,
+        27524,
+        27527,
+        27530
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEquipmentControl.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32193
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEquipmentInfoAction.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        27270,
+        27278,
+        27282,
+        27302
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEquipmentListAction.asm",
+      "kind": "implicit_stack",
+      "positions": 19,
+      "PCs": [
+        29045,
+        29053,
+        29062,
+        29069,
+        29076,
+        29080,
+        29090,
+        29115,
+        29150,
+        29153,
+        29156,
+        29159,
+        29176,
+        29179,
+        29184,
+        29187,
+        29190,
+        29193,
+        29196
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEquipmentPurchaseButton.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31511
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleEquipmentSaleButton.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31537
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleGameSettingsAction.asm",
+      "kind": "implicit_stack",
+      "positions": 14,
+      "PCs": [
+        30108,
+        30116,
+        30130,
+        30140,
+        30165,
+        30209,
+        30212,
+        30213,
+        30214,
+        30217,
+        30221,
+        30230,
+        30233,
+        30236
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleHelpContentsAction.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        27104,
+        27112,
+        27124,
+        27134,
+        27159,
+        27186,
+        27190,
+        27195,
+        27198,
+        27201,
+        27204,
+        27207
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleHelpTextAction.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27003,
+        27010,
+        27039
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleLoadSlotAction.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        29866,
+        29874,
+        29900,
+        29901,
+        29902,
+        29903,
+        29922,
+        29928,
+        29942,
+        29956
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleMapPanelEvent.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        27661,
+        27676,
+        27685,
+        27692,
+        27699,
+        27706,
+        27713,
+        27720,
+        27727,
+        27734,
+        27741,
+        27748
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleMissionGroupAction.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        43608,
+        43616,
+        43632,
+        43639
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleModelDescriptionClick.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        26902,
+        26909,
+        26913,
+        26933
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleModelPreviewClick.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        26682,
+        26689,
+        26703,
+        26709,
+        26714,
+        26720,
+        26726,
+        26731
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleQueuedMessageClick.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        28290
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSaveSlotAction.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        29729,
+        29737,
+        29754,
+        29756,
+        29757,
+        29758,
+        29785,
+        29791,
+        29805,
+        29819
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSecondaryClear.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31840
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSecondaryCursor.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32048
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSecondaryPointToggle.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31676
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSellControl.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32095
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleShipControl.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32237
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleShipModelAction.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        26484,
+        26491
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleShipPurchaseButton.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31329
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleShipSaleButton.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31265
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleStatusPanelAction.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        32538,
+        32542,
+        32543,
+        32546,
+        32552,
+        32558
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleStoredPointCycle.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31882
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleStoredPointToggle.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31581
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSystemInfoAction.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        30329,
+        30337
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleSystemMapAction.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        30779,
+        30787,
+        30809,
+        30818,
+        30827,
+        30831,
+        30836,
+        30839,
+        30842,
+        30845,
+        30848
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleTradeControl.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32165
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleTradePanelClick.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        28657,
+        28665,
+        28677,
+        28687,
+        28712
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HandleWelcomeAction.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31051
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/HoverContextMenu.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30075
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/IndexHelpText.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27071,
+        27074,
+        27079
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallContractMapCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31938
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallFlightButtonCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31564
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallGalaxyNewsCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31402
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallHelpPanelsCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31374
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallMapPanelsCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31424
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallMissionOfferCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        43577
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InstallShipTradeCallback.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31171
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/Interrupt.asm",
+      "kind": "implicit_stack",
+      "positions": 20,
+      "PCs": [
+        39666,
+        39668,
+        39670,
+        39671,
+        39672,
+        39673,
+        39675,
+        39677,
+        39678,
+        39679,
+        39683,
+        39686,
+        39689,
+        39692,
+        39695,
+        39698,
+        39706,
+        39799,
+        39802,
+        39863
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/InvalidateItemIndex.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        48785
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/JustifyAfterLF.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41844
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MainLoop.asm",
+      "kind": "implicit_stack",
+      "positions": 17,
+      "PCs": [
+        39525,
+        39532,
+        39537,
+        39545,
+        39550,
+        39556,
+        39560,
+        39567,
+        39590,
+        39598,
+        39603,
+        39618,
+        39621,
+        39624,
+        39627,
+        39646,
+        39652
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MeasureTextRun.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        48550,
+        48551
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MeasureTextRunSaved.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        48586,
+        48587,
+        48588
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MergeActionInputs.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        40003
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MoveItemToTail.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        48696,
+        48697,
+        48698,
+        48724,
+        48725,
+        48726
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/MoveItemToTailIfListed.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        48679,
+        48680,
+        48684,
+        48690
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenContractPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        32138,
+        32144
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenEquipmentPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        32204,
+        32210,
+        32216
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenHelpPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        31381
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenMapPanelGroup.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        31436,
+        31442,
+        31448,
+        31454,
+        31460,
+        31466,
+        31472,
+        31478,
+        31484,
+        31490
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenShipPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        32242,
+        32248,
+        32254,
+        32260,
+        32266,
+        32272
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/OpenTradePanels.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32172
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PanMapView.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        27829,
+        27855,
+        27902,
+        27904,
+        27909
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ParseSettingsLabel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41361
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PollMouse.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        26027,
+        26032
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrepareFlightTransition.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32342
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/Print4DigitCore.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        48299,
+        48300,
+        48320,
+        48346,
+        48371,
+        48379
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintAfterCR.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41838
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintAfterLF.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41850
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintEnvironmentRows.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27592,
+        27594,
+        27618
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintEquipmentInfo.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        27365
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintEquipmentRows.asm",
+      "kind": "implicit_stack",
+      "positions": 15,
+      "PCs": [
+        29264,
+        29268,
+        29272,
+        29276,
+        29280,
+        29291,
+        29293,
+        29309,
+        29356,
+        29364,
+        29386,
+        29414,
+        29425,
+        29444,
+        29470
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintFromRow.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        43084,
+        43085,
+        43086
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintGameSettingsRows.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        30298,
+        30300
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintHelpLine.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        27089,
+        27092,
+        27097
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintJustified.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        44511,
+        44514,
+        44541,
+        44562,
+        44579
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintMin2.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        48062,
+        48063,
+        48075,
+        48081
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintMin3.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        48087,
+        48088,
+        48100,
+        48117,
+        48123
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintMin4.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        48040,
+        48041,
+        48053
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintModelDescription.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        26964,
+        26970,
+        26975
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintPlayerRank.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        44151
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintSecondaryRows.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        29703,
+        29707,
+        29711,
+        29715,
+        29719
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintSystemTraits.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        41899,
+        41915,
+        41931,
+        41939,
+        41943,
+        41961,
+        41979
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintText.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        48405,
+        48445,
+        48471
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintTextWord.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        44469,
+        44482
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintWord.asm",
+      "kind": "implicit_stack",
+      "positions": 9,
+      "PCs": [
+        48129,
+        48130,
+        48132,
+        48150,
+        48173,
+        48196,
+        48219,
+        48226,
+        48287
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/PrintWrapWord.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        44599,
+        44612
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ProcessMissionAction.asm",
+      "kind": "implicit_stack",
+      "positions": 16,
+      "PCs": [
+        28316,
+        28324,
+        28329,
+        28330,
+        28331,
+        28332,
+        28333,
+        28335,
+        28436,
+        28439,
+        28442,
+        28445,
+        28448,
+        28459,
+        28471,
+        28476
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/QueueTextRow.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        43103,
+        43110
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/QueueTextRowForLang.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        43115,
+        43118,
+        43122,
+        43127
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ReadMatrixKey.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        41238,
+        41239,
+        41240,
+        41283
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RebuildInterface.asm",
+      "kind": "implicit_stack",
+      "positions": 13,
+      "PCs": [
+        40060,
+        40089,
+        40092,
+        40098,
+        40104,
+        40108,
+        40112,
+        40113,
+        40160,
+        40183,
+        40184,
+        40218,
+        40222
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshMapPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        27972,
+        27975
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshMissionOfferPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        43581,
+        43584,
+        43587,
+        43590,
+        43593
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshSecondaryListPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        31820,
+        31823,
+        31828
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshShipPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        26836,
+        26839,
+        26842,
+        26849,
+        26852
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshStoredMapPanels.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        31643,
+        31646,
+        31649,
+        31652
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RefreshVariantPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        30922,
+        30925,
+        30928
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RegisterAndFillItem.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        49069,
+        49071,
+        49082,
+        49134
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RegisterAndFillItem.asm",
+      "kind": "stack_exchange",
+      "positions": 1,
+      "PCs": [
+        49133
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RegisterItemCells.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        48814,
+        48815,
+        48816,
+        48818,
+        48887
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RemoveFoundSecondaryPoint.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        31794,
+        31795
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RemoveItemDraw.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        51996,
+        51998,
+        51999,
+        52000,
+        52030
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RemoveOtherPopups.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        40495,
+        40506,
+        40520
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RepaintItemCore.asm",
+      "kind": "implicit_stack",
+      "positions": 9,
+      "PCs": [
+        52215,
+        52217,
+        52218,
+        52219,
+        52222,
+        52231,
+        52232,
+        52236,
+        52243
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResetIndexTable.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        40663,
+        40664,
+        40665
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResetShipPanelSelection.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        32309,
+        32319,
+        32326,
+        32335
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResizeGeometry.asm",
+      "kind": "implicit_stack",
+      "positions": 12,
+      "PCs": [
+        51749,
+        51755,
+        51764,
+        51773,
+        51774,
+        51775,
+        51777,
+        51783,
+        51915,
+        51916,
+        51926,
+        51931
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResizeGeometry.asm",
+      "kind": "stack_exchange",
+      "positions": 2,
+      "PCs": [
+        51940,
+        51942
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RestoreBackground.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        40231,
+        40336
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RestoreItemBounds.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        52147,
+        52150,
+        52151,
+        52152,
+        52157,
+        52160
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RestoreScrollPointer.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41426
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResumeActionPointer.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32560
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ResumePointer.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        25560,
+        25562,
+        25563,
+        25564,
+        25565,
+        25571
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/RunTradeEventAndRedraw.asm",
+      "kind": "implicit_stack",
+      "positions": 7,
+      "PCs": [
+        28745,
+        28748,
+        28753,
+        28756,
+        28759,
+        28762,
+        28765
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ScrollSecondaryRows.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        29542,
+        29567
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ScrollWindowRows.asm",
+      "kind": "implicit_stack",
+      "positions": 15,
+      "PCs": [
+        41434,
+        41435,
+        41438,
+        41454,
+        41478,
+        41479,
+        41482,
+        41541,
+        41542,
+        41545,
+        41561,
+        41567,
+        41571,
+        41572,
+        41576
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectMapPointAndRefresh.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        27919,
+        27934,
+        27939,
+        27942,
+        27945,
+        27948,
+        27951,
+        27954,
+        27961,
+        27964,
+        27967
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectMemoryPage.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        25503
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectPurchaseMode.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        31335,
+        31344
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectRamBank.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        25494
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectSaleMode.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        31271,
+        31280
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectSecondaryListCursor.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        32059,
+        32062,
+        32068
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SelectSecondaryRow.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        29604,
+        29607,
+        29610,
+        29613,
+        29631,
+        29634,
+        29639,
+        29642,
+        29645,
+        29648,
+        29651
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SellCurrentCargo.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        32110
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SetupCenterText.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        49995
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SetupEquipmentColumns.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29527
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SetupInsetTextWindow.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        49715
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SetupTextWindow.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        49209
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ShipModelChoice.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        26538,
+        26543,
+        26558,
+        26567
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SkipCrRecords.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        41856,
+        41863
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SkipJustifyRow.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        44371,
+        44374,
+        44401,
+        44420,
+        44438
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SkipLfRecords.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        41872,
+        41873
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/StepRandomState.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        43206,
+        43273
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/StepSignatureKey.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        43507
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/StopMusic.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        25516,
+        25519,
+        25534
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SumBank4Index.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        43551,
+        43567
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SuspendPointer.asm",
+      "kind": "implicit_stack",
+      "positions": 6,
+      "PCs": [
+        25539,
+        25541,
+        25542,
+        25543,
+        25544,
+        25550
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/SwitchItemContour.asm",
+      "kind": "implicit_stack",
+      "positions": 9,
+      "PCs": [
+        43014,
+        43017,
+        43024,
+        43027,
+        43030,
+        43036,
+        43043,
+        43046,
+        43049
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TestDrawPointer.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        52068
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TestMotionParameters.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        25585,
+        25586
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ToggleItemBounds.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        52276,
+        52277,
+        52278
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ToggleItemFrame.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        40613,
+        40614,
+        40615,
+        40617,
+        40628,
+        40632,
+        40634,
+        40637
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ToggleSecondaryMapPoint.asm",
+      "kind": "implicit_stack",
+      "positions": 5,
+      "PCs": [
+        31687,
+        31690,
+        31696,
+        31722,
+        31732
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/ToggleStoredMapPoint.asm",
+      "kind": "implicit_stack",
+      "positions": 3,
+      "PCs": [
+        31592,
+        31595,
+        31601
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TrackItemGeometry.asm",
+      "kind": "implicit_stack",
+      "positions": 22,
+      "PCs": [
+        51324,
+        51326,
+        51327,
+        51328,
+        51329,
+        51341,
+        51363,
+        51366,
+        51367,
+        51441,
+        51488,
+        51516,
+        51525,
+        51534,
+        51535,
+        51536,
+        51538,
+        51544,
+        51630,
+        51631,
+        51638,
+        51643
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TrackItemGeometry.asm",
+      "kind": "stack_exchange",
+      "positions": 6,
+      "PCs": [
+        51438,
+        51453,
+        51458,
+        51462,
+        51652,
+        51654
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawEnvironmentPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        27553
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawEquipmentInfo.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        27314
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawEquipmentList.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29219
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawGameSettings.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30259
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawModelDescription.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        26945
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawSecondaryList.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29658
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawShipPreview.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        26739
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawSystemInfo.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30347
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/TryDrawVariantPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30856
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UnpackResource.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        40703,
+        40704,
+        40735,
+        40744,
+        40754,
+        40769,
+        40781,
+        40815,
+        40838,
+        40904,
+        40952
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateEnvironmentHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        27542
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateEquipmentHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29208
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateEquipmentInfo.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        27344,
+        27350
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateFromPositionHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29971
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateGameSettingsHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        30248
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateIndexListHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        27219
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateMissionRowHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        28501
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdatePixelHover.asm",
+      "kind": "implicit_stack",
+      "positions": 9,
+      "PCs": [
+        41793,
+        41794,
+        41796,
+        41805,
+        41816,
+        41823,
+        41824,
+        41828,
+        41831
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdatePointer.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        25612,
+        25616
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateRowHover.asm",
+      "kind": "implicit_stack",
+      "positions": 10,
+      "PCs": [
+        41745,
+        41746,
+        41748,
+        41757,
+        41760,
+        41771,
+        41778,
+        41779,
+        41783,
+        41786
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateShipListHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        26584
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateToPositionHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        29834
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateTradeRowHover.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        28777
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/UpdateVariantPanel.asm",
+      "kind": "implicit_stack",
+      "positions": 11,
+      "PCs": [
+        30946,
+        30956,
+        30959,
+        30964,
+        31011,
+        31022,
+        31023,
+        31029,
+        31033,
+        31038,
+        31044
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorItemRow.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        41660,
+        41733,
+        41736,
+        41741
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorOutlineColumn.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        50674
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorOutlineRow.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        50534
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorPointerRow.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        41652
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorRectOutline.asm",
+      "kind": "implicit_stack",
+      "positions": 8,
+      "PCs": [
+        50366,
+        50367,
+        50369,
+        50461,
+        50473,
+        50489,
+        50507,
+        50525
+      ]
+    },
+    {
+      "region": "Station",
+      "source": "Source/Station/XorRowIfSelected.asm",
+      "kind": "implicit_stack",
+      "positions": 4,
+      "PCs": [
+        41586,
+        41587,
+        41590,
+        41594
+      ]
+    },
+    {
+      "region": "StationBoot",
+      "source": "Source/StationBoot/InitializeStation.asm",
+      "kind": "implicit_stack",
+      "positions": 2,
+      "PCs": [
+        16404,
+        16421
+      ]
+    },
+    {
+      "region": "StationBoot",
+      "source": "Source/StationBoot/RelocateBootstrap.asm",
+      "kind": "implicit_stack",
+      "positions": 1,
+      "PCs": [
+        25359
+      ]
+    },
+    {
+      "region": "StationBoot",
+      "source": "Source/StationBoot/StartStation.asm",
+      "kind": "implicit_stack",
+      "positions": 25,
+      "PCs": [
+        16503,
+        16524,
+        16529,
+        16550,
+        16553,
+        16558,
+        16579,
+        16584,
+        16605,
+        16649,
+        16670,
+        16675,
+        16691,
+        16697,
+        16712,
+        16760,
+        16769,
+        16786,
+        16968,
+        16977,
+        16980,
+        17021,
+        17041,
+        17051,
+        17056
+      ]
+    }
+  ],
+  "implicit_stack_positions": 1195,
+  "stack_exchange_positions": 13,
+  "conditional_local_stack_exchange_domains": {
+    "passed": true,
+    "producer_sha256": "bc797fe3e20aa90123870475725196bfb978acfdee8eda9791247627cd699ed3",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "instruction_positions_physically_checked": 11928,
+    "explicit_SP_setters": [
+      {
+        "region": "Station",
+        "PC": 39663,
+        "operation": "LD SP,#9C43"
+      },
+      {
+        "region": "Station",
+        "PC": 39948,
+        "operation": "LD SP,#0000"
+      },
+      {
+        "region": "Station",
+        "PC": 41119,
+        "operation": "LD SP,#A104"
+      },
+      {
+        "region": "Station",
+        "PC": 41152,
+        "operation": "LD SP,#0000"
+      }
+    ],
+    "SP_capture_stores": [
+      {
+        "PC": 39659,
+        "operation": "LD (#9C0D),SP"
+      },
+      {
+        "PC": 41115,
+        "operation": "LD (#A0C1),SP"
+      }
+    ],
+    "own_EX_SP_positions_conditionally_covered": 13,
+    "functions": [
+      {
+        "source": "Source/Station/DrawCaptionItem.asm",
+        "entry": 49799,
+        "symbolic_states": 47,
+        "exchanges": [
+          {
+            "PC": 49820,
+            "SP_offset": -10,
+            "write_offsets": [
+              -10,
+              -9
+            ]
+          },
+          {
+            "PC": 49824,
+            "SP_offset": -10,
+            "write_offsets": [
+              -10,
+              -9
+            ]
+          }
+        ],
+        "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+          16394,
+          49160
+        ],
+        "calls_assumed_to_return_with_previous_SP": [
+          {
+            "PC": 49807,
+            "operation": "CALL #9EED"
+          },
+          {
+            "PC": 49817,
+            "operation": "CALL #C233"
+          },
+          {
+            "PC": 49821,
+            "operation": "CALL #BEAE"
+          },
+          {
+            "PC": 49828,
+            "operation": "CALL #C084"
+          },
+          {
+            "PC": 49836,
+            "operation": "CALL #A390"
+          },
+          {
+            "PC": 49843,
+            "operation": "CALL #BD08"
+          }
+        ],
+        "local_tail_boundaries": []
+      },
+      {
+        "source": "Source/Station/DrawCenteredItem.asm",
+        "entry": 49887,
+        "symbolic_states": 42,
+        "exchanges": [
+          {
+            "PC": 49911,
+            "SP_offset": -8,
+            "write_offsets": [
+              -8,
+              -7
+            ]
+          },
+          {
+            "PC": 49915,
+            "SP_offset": -8,
+            "write_offsets": [
+              -8,
+              -7
+            ]
+          }
+        ],
+        "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+          16392,
+          49158
+        ],
+        "calls_assumed_to_return_with_previous_SP": [
+          {
+            "PC": 49897,
+            "operation": "CALL #9EED"
+          },
+          {
+            "PC": 49908,
+            "operation": "CALL #C34B"
+          },
+          {
+            "PC": 49912,
+            "operation": "CALL #BEAE"
+          },
+          {
+            "PC": 49920,
+            "operation": "CALL #C39E"
+          },
+          {
+            "PC": 49927,
+            "operation": "CALL #A390"
+          },
+          {
+            "PC": 49953,
+            "operation": "CALL #BDCA"
+          }
+        ],
+        "local_tail_boundaries": [
+          {
+            "PC": 49940,
+            "target": 49977
+          },
+          {
+            "PC": 49956,
+            "target": 49957
+          }
+        ]
+      },
+      {
+        "source": "Source/Station/RegisterAndFillItem.asm",
+        "entry": 49069,
+        "symbolic_states": 44,
+        "exchanges": [
+          {
+            "PC": 49133,
+            "SP_offset": -2,
+            "write_offsets": [
+              -2,
+              -1
+            ]
+          }
+        ],
+        "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+          16386,
+          49152
+        ],
+        "calls_assumed_to_return_with_previous_SP": [
+          {
+            "PC": 49071,
+            "operation": "CALL #9EED"
+          },
+          {
+            "PC": 49082,
+            "operation": "CALL #C039"
+          },
+          {
+            "PC": 49134,
+            "operation": "CALL #BEAE"
+          }
+        ],
+        "local_tail_boundaries": [
+          {
+            "PC": 49138,
+            "target": 50726
+          }
+        ]
+      },
+      {
+        "source": "Source/Station/ResizeGeometry.asm",
+        "entry": 51743,
+        "symbolic_states": 148,
+        "exchanges": [
+          {
+            "PC": 51940,
+            "SP_offset": 0,
+            "write_offsets": [
+              0,
+              1
+            ]
+          },
+          {
+            "PC": 51942,
+            "SP_offset": 2,
+            "write_offsets": [
+              2,
+              3
+            ]
+          }
+        ],
+        "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+          16384,
+          49148
+        ],
+        "calls_assumed_to_return_with_previous_SP": [
+          {
+            "PC": 51749,
+            "operation": "CALL #63C3"
+          },
+          {
+            "PC": 51764,
+            "operation": "CALL #C4BE"
+          },
+          {
+            "PC": 51777,
+            "operation": "CALL #9C43"
+          },
+          {
+            "PC": 51783,
+            "operation": "CALL #63F1"
+          },
+          {
+            "PC": 51926,
+            "operation": "CALL #C4BE"
+          },
+          {
+            "PC": 51931,
+            "operation": "CALL #9C43"
+          }
+        ],
+        "local_tail_boundaries": [
+          {
+            "PC": 51747,
+            "target": 51733
+          },
+          {
+            "PC": 51993,
+            "target": 51716
+          }
+        ]
+      },
+      {
+        "source": "Source/Station/TrackItemGeometry.asm",
+        "entry": 51324,
+        "symbolic_states": 239,
+        "exchanges": [
+          {
+            "PC": 51438,
+            "SP_offset": -14,
+            "write_offsets": [
+              -14,
+              -13
+            ]
+          },
+          {
+            "PC": 51453,
+            "SP_offset": -14,
+            "write_offsets": [
+              -14,
+              -13
+            ]
+          },
+          {
+            "PC": 51458,
+            "SP_offset": -14,
+            "write_offsets": [
+              -14,
+              -13
+            ]
+          },
+          {
+            "PC": 51462,
+            "SP_offset": -14,
+            "write_offsets": [
+              -14,
+              -13
+            ]
+          },
+          {
+            "PC": 51652,
+            "SP_offset": -14,
+            "write_offsets": [
+              -14,
+              -13
+            ]
+          },
+          {
+            "PC": 51654,
+            "SP_offset": -12,
+            "write_offsets": [
+              -12,
+              -11
+            ]
+          }
+        ],
+        "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+          16398,
+          49162
+        ],
+        "calls_assumed_to_return_with_previous_SP": [
+          {
+            "PC": 51341,
+            "operation": "CALL #9D96"
+          },
+          {
+            "PC": 51363,
+            "operation": "CALL #9EED"
+          },
+          {
+            "PC": 51488,
+            "operation": "CALL #63C3"
+          },
+          {
+            "PC": 51525,
+            "operation": "CALL #C4BE"
+          },
+          {
+            "PC": 51538,
+            "operation": "CALL #9C43"
+          },
+          {
+            "PC": 51544,
+            "operation": "CALL #63F1"
+          },
+          {
+            "PC": 51638,
+            "operation": "CALL #C4BE"
+          },
+          {
+            "PC": 51643,
+            "operation": "CALL #9C43"
+          }
+        ],
+        "local_tail_boundaries": [
+          {
+            "PC": 51345,
+            "target": 51735
+          },
+          {
+            "PC": 51358,
+            "target": 51735
+          },
+          {
+            "PC": 51467,
+            "target": 51735
+          },
+          {
+            "PC": 51477,
+            "target": 51743
+          },
+          {
+            "PC": 51485,
+            "target": 51733
+          },
+          {
+            "PC": 51713,
+            "target": 51716
+          }
+        ]
+      }
+    ],
+    "initial_entry_only_not_all_internal_entries": true,
+    "callee_normal_SP_return_is_a_precondition_not_reproved_here": true,
+    "original_commands_and_noninterfering_stack_frames_are_preconditions": true,
+    "other_writers_of_saved_SP_operands_exhausted": false,
+    "entry_SP_intervals_not_all_actual_callers_proved": true,
+    "no_game_memory_or_stack_placement_assigned": true,
+    "IRQ_NMI_and_callee_stack_writes_excluded_from_this_local_proof": true,
+    "global_Flags_stack_exclusion_proved": false,
+    "bit3_role_proved": false,
+    "CPU_execution": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "stack_exchange_positions_without_this_local_model": 0,
+  "implicit_stack_local_report": "Tools/Disasm/Reports/StationImplicitStackDomainsInspection.json",
+  "implicit_stack_local_report_sha256": "18dff5da71a3bcedcd2f9a95ce75d96a79772e5657db9293303ee38691455ac7",
+  "conditional_local_implicit_stack_positions": 1195,
+  "implicit_stack_positions_without_this_local_model": 0,
+  "IRQ_NMI_stack_writes_not_instruction_positions": true,
+  "all_original_auxiliary_model_inputs_revalidated": false,
+  "original_CPU_models_reexecuted": false,
+  "all_domain_preconditions_globally_discharged": false,
+  "global_Flags_bit3_invariance_proved": false,
+  "bit3_role_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,2628 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "1d8a1c5bb29ff6af68a8e55fb1b96ea866caa7b87447e197b6c1bff3c944aad7",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
+  "boot_binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
+  "block_sites": 296,
+  "block_inventory": [
+    {
+      "region": "StationBoot",
+      "PC": 25354,
+      "operation": "LDIR",
+      "function": "RelocateBootstrap"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 25366,
+      "operation": "LDIR",
+      "function": "RelocateBootstrap"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16393,
+      "operation": "LDIR",
+      "function": "InitializeStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16417,
+      "operation": "LDIR",
+      "function": "InitializeStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16515,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16541,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16570,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16596,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16661,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16687,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16804,
+      "operation": "LDIR",
+      "function": "StartStation"
+    },
+    {
+      "region": "Station",
+      "PC": 25822,
+      "operation": "LDI",
+      "function": "DrawPointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25824,
+      "operation": "LDI",
+      "function": "DrawPointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25947,
+      "operation": "LDI",
+      "function": "RestorePointer"
+    },
+    {
+      "region": "Station",
+      "PC": 25949,
+      "operation": "LDI",
+      "function": "RestorePointer"
+    },
+    {
+      "region": "Station",
+      "PC": 28172,
+      "operation": "LDIR",
+      "function": "DrawDecodedMessagePanel"
+    },
+    {
+      "region": "Station",
+      "PC": 29781,
+      "operation": "LDIR",
+      "function": "HandleSaveSlotAction"
+    },
+    {
+      "region": "Station",
+      "PC": 29918,
+      "operation": "LDIR",
+      "function": "HandleLoadSlotAction"
+    },
+    {
+      "region": "Station",
+      "PC": 31744,
+      "operation": "LDDR",
+      "function": "ToggleSecondaryMapPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 31810,
+      "operation": "LDIR",
+      "function": "RemoveFoundSecondaryPoint"
+    },
+    {
+      "region": "Station",
+      "PC": 32373,
+      "operation": "LDIR",
+      "function": "PrepareFlightTransition"
+    },
+    {
+      "region": "Station",
+      "PC": 32400,
+      "operation": "LDIR",
+      "function": "PrepareFlightTransition"
+    },
+    {
+      "region": "Station",
+      "PC": 32432,
+      "operation": "LDIR",
+      "function": "PrepareFlightTransition"
+    },
+    {
+      "region": "Station",
+      "PC": 32443,
+      "operation": "LDIR",
+      "function": "PrepareFlightTransition"
+    },
+    {
+      "region": "Station",
+      "PC": 40175,
+      "operation": "LDDR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40194,
+      "operation": "LDIR",
+      "function": "RebuildInterface"
+    },
+    {
+      "region": "Station",
+      "PC": 40657,
+      "operation": "LDIR",
+      "function": "ClearWorkspace"
+    },
+    {
+      "region": "Station",
+      "PC": 40677,
+      "operation": "LDIR",
+      "function": "ResetIndexTable"
+    },
+    {
+      "region": "Station",
+      "PC": 40728,
+      "operation": "LDDR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40860,
+      "operation": "LDIR",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 40885,
+      "operation": "LDI",
+      "function": "UnpackResource"
+    },
+    {
+      "region": "Station",
+      "PC": 41019,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41021,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41023,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41025,
+      "operation": "LDI",
+      "function": "CopyWindowIcon"
+    },
+    {
+      "region": "Station",
+      "PC": 41450,
+      "operation": "LDIR",
+      "function": "ScrollWindowRows"
+    },
+    {
+      "region": "Station",
+      "PC": 41557,
+      "operation": "LDIR",
+      "function": "ScrollWindowRows"
+    },
+    {
+      "region": "Station",
+      "PC": 42165,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42167,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42169,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42171,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42173,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42175,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42177,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42179,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42181,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42183,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42185,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42187,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42189,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42191,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42193,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42195,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42197,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42199,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42201,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42203,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42205,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42207,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42209,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42211,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42213,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42215,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42217,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42219,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42221,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42223,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42225,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42227,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42229,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42231,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42233,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42235,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42237,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42239,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42241,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42243,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42245,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42247,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42249,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42251,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42253,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42255,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42257,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42259,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42261,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42263,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42265,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42267,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42269,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42271,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42273,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42275,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42277,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42279,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42281,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42283,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42285,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42287,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42289,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42291,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42293,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42295,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42297,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42299,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42301,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42303,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42305,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42307,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42309,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42311,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42313,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42315,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42317,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42319,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42321,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42323,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42325,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42327,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42329,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42331,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42333,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42335,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42337,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42339,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42341,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42343,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42345,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42347,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42349,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42351,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42353,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42355,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42357,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42359,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42361,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42363,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42365,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42367,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42369,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42371,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42373,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42375,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42377,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42379,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42381,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42383,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42385,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42387,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42389,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42391,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42393,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42395,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42397,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42399,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42401,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42403,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42405,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42407,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42409,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42411,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42413,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42415,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42417,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42419,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42421,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42423,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42425,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42427,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42429,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42431,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42433,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42435,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42437,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42439,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42441,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42443,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42445,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42447,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42449,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42451,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42453,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42455,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42457,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42459,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42461,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42463,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42465,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42467,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42469,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42471,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42473,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42475,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42477,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42479,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42481,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42483,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42485,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42487,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42489,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42491,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42493,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42495,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42497,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42499,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42501,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42503,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42505,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42507,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42509,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42511,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42513,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42515,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42517,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42519,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42521,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42523,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42525,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42527,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42529,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42531,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42533,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42535,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42537,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42539,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42541,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42543,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42545,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42547,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42549,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42551,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42553,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42555,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42557,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42559,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42561,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42563,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42565,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42567,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42569,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42571,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42573,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42575,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42577,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42579,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42581,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42583,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42585,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42587,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42589,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42591,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42593,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42595,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42597,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42599,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42601,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42603,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42605,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42607,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42609,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42611,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42613,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42615,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42617,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42619,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42621,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42623,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42625,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42627,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42629,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42631,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42633,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42635,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42637,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42639,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42641,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42643,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42645,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42647,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42649,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42651,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42653,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42655,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42657,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42659,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42661,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42663,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42665,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42667,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42669,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42671,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42673,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 42675,
+      "operation": "LDI",
+      "function": "BeginScreenUpdate"
+    },
+    {
+      "region": "Station",
+      "PC": 43288,
+      "operation": "LDIR",
+      "function": "ClearMarketRows"
+    },
+    {
+      "region": "Station",
+      "PC": 48734,
+      "operation": "LDIR",
+      "function": "MoveItemToTail"
+    },
+    {
+      "region": "Station",
+      "PC": 52040,
+      "operation": "LDIR",
+      "function": "RemoveItemDraw"
+    }
+  ],
+  "block_counts": {
+    "LDIR": 28,
+    "LDI": 265,
+    "LDDR": 3
+  },
+  "fixed_LDIR_sites": [
+    {
+      "region": "StationBoot",
+      "PC": 25354,
+      "function": "RelocateBootstrap",
+      "destination": 22529,
+      "length": 767,
+      "end_exclusive": 23296,
+      "DE_setup": 25347,
+      "BC_setup": 25350,
+      "registered_setup_mutations": [
+        {
+          "register": "BC",
+          "writer_region": "StationBoot",
+          "writer": 16870,
+          "target": 25351
+        },
+        {
+          "register": "DE",
+          "writer_region": "StationBoot",
+          "writer": 17036,
+          "target": 25348
+        }
+      ],
+      "fresh_original_source_required": true,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 25366,
+      "function": "RelocateBootstrap",
+      "destination": 16384,
+      "length": 693,
+      "end_exclusive": 17077,
+      "DE_setup": 25356,
+      "BC_setup": 25360,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16393,
+      "function": "InitializeStation",
+      "destination": 25378,
+      "length": 7274,
+      "end_exclusive": 32652,
+      "DE_setup": 16387,
+      "BC_setup": 16390,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "intersecting_operand_bytes": 86
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16417,
+      "function": "InitializeStation",
+      "destination": 49153,
+      "length": 6911,
+      "end_exclusive": 56064,
+      "DE_setup": 16410,
+      "BC_setup": 16413,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16515,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16509,
+      "BC_setup": 16512,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16541,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16535,
+      "BC_setup": 16538,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16570,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16564,
+      "BC_setup": 16567,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16596,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16590,
+      "BC_setup": 16593,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16661,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16655,
+      "BC_setup": 16658,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16687,
+      "function": "StartStation",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 16681,
+      "BC_setup": 16684,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "StationBoot",
+      "PC": 16804,
+      "function": "StartStation",
+      "destination": 32769,
+      "length": 256,
+      "end_exclusive": 33025,
+      "DE_setup": 16796,
+      "BC_setup": 16799,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 28172,
+      "function": "DrawDecodedMessagePanel",
+      "destination": 16384,
+      "length": 512,
+      "end_exclusive": 16896,
+      "DE_setup": 28166,
+      "BC_setup": 28169,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 29781,
+      "function": "HandleSaveSlotAction",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 29775,
+      "BC_setup": 29778,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 29918,
+      "function": "HandleLoadSlotAction",
+      "destination": 23773,
+      "length": 9,
+      "end_exclusive": 23782,
+      "DE_setup": 29912,
+      "BC_setup": 29915,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 32373,
+      "function": "PrepareFlightTransition",
+      "destination": 55297,
+      "length": 767,
+      "end_exclusive": 56064,
+      "DE_setup": 32366,
+      "BC_setup": 32369,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 32400,
+      "function": "PrepareFlightTransition",
+      "destination": 22529,
+      "length": 767,
+      "end_exclusive": 23296,
+      "DE_setup": 32393,
+      "BC_setup": 32396,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 32432,
+      "function": "PrepareFlightTransition",
+      "destination": 16384,
+      "length": 512,
+      "end_exclusive": 16896,
+      "DE_setup": 32426,
+      "BC_setup": 32429,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 32443,
+      "function": "PrepareFlightTransition",
+      "destination": 16896,
+      "length": 256,
+      "end_exclusive": 17152,
+      "DE_setup": 32437,
+      "BC_setup": 32440,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 40657,
+      "function": "ClearWorkspace",
+      "destination": 34305,
+      "length": 767,
+      "end_exclusive": 35072,
+      "DE_setup": 40650,
+      "BC_setup": 40653,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 40677,
+      "function": "ResetIndexTable",
+      "destination": 34049,
+      "length": 127,
+      "end_exclusive": 34176,
+      "DE_setup": 40669,
+      "BC_setup": 40672,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 41450,
+      "function": "ScrollWindowRows",
+      "destination": 55296,
+      "length": 768,
+      "end_exclusive": 56064,
+      "DE_setup": 41444,
+      "BC_setup": 41447,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 41557,
+      "function": "ScrollWindowRows",
+      "destination": 49152,
+      "length": 6144,
+      "end_exclusive": 55296,
+      "DE_setup": 41551,
+      "BC_setup": 41554,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    },
+    {
+      "region": "Station",
+      "PC": 43288,
+      "function": "ClearMarketRows",
+      "destination": 38230,
+      "length": 59,
+      "end_exclusive": 38289,
+      "DE_setup": 43280,
+      "BC_setup": 43283,
+      "registered_setup_mutations": [],
+      "fresh_original_source_required": false,
+      "intersecting_bound_indices": [],
+      "intersecting_operand_bytes": 0
+    }
+  ],
+  "all_eight_upper_RAM_bank_aliases_checked": true,
+  "only_core_relocation_4009_overlaps_bound_operands": true,
+  "core_relocation_happens_before_binding": true,
+  "immediate_setup_must_execute_before_initial_LDIR": true,
+  "bootstrap_630A_proof_applies_before_later_41E6_and_428C_writers": true,
+  "fresh_bootstrap_CPU_start": 25344,
+  "fresh_bootstrap_CPU_stop": 16395,
+  "bootstrap_first_attribute_clear_observed": {
+    "destination": 22529,
+    "count": 767
+  },
+  "bootstrap_actual_index_byte_writes": [
+    [
+      16393,
+      26593,
+      0
+    ],
+    [
+      16393,
+      26594,
+      0
+    ],
+    [
+      16393,
+      26744,
+      0
+    ],
+    [
+      16393,
+      26745,
+      0
+    ],
+    [
+      16393,
+      26950,
+      0
+    ],
+    [
+      16393,
+      26951,
+      0
+    ],
+    [
+      16393,
+      27049,
+      0
+    ],
+    [
+      16393,
+      27050,
+      0
+    ],
+    [
+      16393,
+      27228,
+      0
+    ],
+    [
+      16393,
+      27229,
+      0
+    ],
+    [
+      16393,
+      27319,
+      0
+    ],
+    [
+      16393,
+      27320,
+      0
+    ],
+    [
+      16393,
+      27558,
+      0
+    ],
+    [
+      16393,
+      27559,
+      0
+    ],
+    [
+      16393,
+      28073,
+      0
+    ],
+    [
+      16393,
+      28074,
+      0
+    ],
+    [
+      16393,
+      28117,
+      0
+    ],
+    [
+      16393,
+      28118,
+      0
+    ],
+    [
+      16393,
+      28299,
+      0
+    ],
+    [
+      16393,
+      28300,
+      0
+    ],
+    [
+      16393,
+      28614,
+      0
+    ],
+    [
+      16393,
+      28615,
+      0
+    ],
+    [
+      16393,
+      28786,
+      0
+    ],
+    [
+      16393,
+      28787,
+      0
+    ],
+    [
+      16393,
+      29224,
+      0
+    ],
+    [
+      16393,
+      29225,
+      0
+    ],
+    [
+      16393,
+      29843,
+      0
+    ],
+    [
+      16393,
+      29844,
+      0
+    ],
+    [
+      16393,
+      29980,
+      0
+    ],
+    [
+      16393,
+      29981,
+      0
+    ],
+    [
+      16393,
+      30084,
+      0
+    ],
+    [
+      16393,
+      30085,
+      0
+    ],
+    [
+      16393,
+      30264,
+      0
+    ],
+    [
+      16393,
+      30265,
+      0
+    ],
+    [
+      16393,
+      30352,
+      0
+    ],
+    [
+      16393,
+      30353,
+      0
+    ],
+    [
+      16393,
+      30861,
+      0
+    ],
+    [
+      16393,
+      30862,
+      0
+    ],
+    [
+      16393,
+      31062,
+      0
+    ],
+    [
+      16393,
+      31063,
+      0
+    ],
+    [
+      16393,
+      31254,
+      0
+    ],
+    [
+      16393,
+      31255,
+      0
+    ],
+    [
+      16393,
+      31318,
+      0
+    ],
+    [
+      16393,
+      31319,
+      0
+    ],
+    [
+      16393,
+      31363,
+      0
+    ],
+    [
+      16393,
+      31364,
+      0
+    ],
+    [
+      16393,
+      31391,
+      0
+    ],
+    [
+      16393,
+      31392,
+      0
+    ],
+    [
+      16393,
+      31413,
+      0
+    ],
+    [
+      16393,
+      31414,
+      0
+    ],
+    [
+      16393,
+      31500,
+      0
+    ],
+    [
+      16393,
+      31501,
+      0
+    ],
+    [
+      16393,
+      31526,
+      0
+    ],
+    [
+      16393,
+      31527,
+      0
+    ],
+    [
+      16393,
+      31553,
+      0
+    ],
+    [
+      16393,
+      31554,
+      0
+    ],
+    [
+      16393,
+      31570,
+      0
+    ],
+    [
+      16393,
+      31571,
+      0
+    ],
+    [
+      16393,
+      31657,
+      0
+    ],
+    [
+      16393,
+      31658,
+      0
+    ],
+    [
+      16393,
+      31775,
+      0
+    ],
+    [
+      16393,
+      31776,
+      0
+    ],
+    [
+      16393,
+      31871,
+      0
+    ],
+    [
+      16393,
+      31872,
+      0
+    ],
+    [
+      16393,
+      31927,
+      0
+    ],
+    [
+      16393,
+      31928,
+      0
+    ],
+    [
+      16393,
+      31993,
+      0
+    ],
+    [
+      16393,
+      31994,
+      0
+    ],
+    [
+      16393,
+      32037,
+      0
+    ],
+    [
+      16393,
+      32038,
+      0
+    ],
+    [
+      16393,
+      32084,
+      0
+    ],
+    [
+      16393,
+      32085,
+      0
+    ],
+    [
+      16393,
+      32120,
+      0
+    ],
+    [
+      16393,
+      32121,
+      0
+    ],
+    [
+      16393,
+      32154,
+      0
+    ],
+    [
+      16393,
+      32155,
+      0
+    ],
+    [
+      16393,
+      32182,
+      0
+    ],
+    [
+      16393,
+      32183,
+      0
+    ],
+    [
+      16393,
+      32226,
+      0
+    ],
+    [
+      16393,
+      32227,
+      0
+    ],
+    [
+      16393,
+      32282,
+      0
+    ],
+    [
+      16393,
+      32283,
+      0
+    ],
+    [
+      16393,
+      32530,
+      0
+    ],
+    [
+      16393,
+      32531,
+      0
+    ],
+    [
+      16393,
+      32566,
+      0
+    ],
+    [
+      16393,
+      32567,
+      0
+    ]
+  ],
+  "bootstrap_core_copy_86_actual_zero_writes": true,
+  "late_6304_6307_writers_not_executed_in_bootstrap_prefix": true,
+  "other_instructions_in_setup_or_indirect_operand_mutations_exhausted": false,
+  "remaining_block_sites_not_excluded_by_this_fixed_range_proof": 273,
+  "whole_bound_index_immutability_or_station_tail_unused_proved": false,
+  "CPU_execution": true,
+  "only_fresh_bootstrap_prefix_CPU_executed": true,
+  "other_fixed_block_sites_CPU_executed": false,
+  "physical_paging_emulated": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

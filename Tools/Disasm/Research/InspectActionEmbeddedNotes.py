@@ -1,7 +1,50 @@
-"""Извлечение исследовательского представления исходных заметок без изменения сборочных ресурсов."""
+"""Извлечение исследовательского представления исходных заметок без изменения сборочных ресурсов.
+
+Документация: ../../../Docs/ActionEmbeddedNotes.md
+Документация: ../../../Docs/ActionNewsOrdersAndJumpCost.md
+"""
 from pathlib import Path
 import hashlib,json,re
 from CheckIntro import ROOT
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
+
+
+def inspect_order_description(notes, action, disk, entry):
+    """Несовпадение полного старого описания и физической длины ORDER."""
+    assert notes.endswith('ВЕС (B),ЕС'.encode('cp866'))
+    assert hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() == ARCHIVE_SHA256
+    sources, _, _ = load_sources(ARCHIVE)
+    source = next(row for row in sources if row['member'] == 'awk6.trd'
+                  and row['name'] == 'DATA_M  a')
+    lines = source['content'].split(b'\r')
+    assert lines[876] == b'ORDER'
+    declarations = lines[877:885]
+    assert len(declarations) == 8
+    for index in range(0, 8, 2):
+        assert b'\x05g' in declarations[index] and declarations[index].endswith(b'#FF')
+        assert b'\x05i' in declarations[index+1] and declarations[index+1].endswith(b'15')
+    descriptions = lines[885:894]
+    assert 'НОМЕР ПЛАНЕТЫ (B)' in [row.decode('cp866') for row in descriptions]
+    # Проверка объявленного размера ведётся по физическим байтам текущего
+    # ACTION, комментарий другой редакции не превращает запись в 17-байтовую.
+    offset = 0x3C48
+    physical = action[offset:offset+64]
+    assert physical == (b'\xFF' + bytes(15))*4
+    assert physical == disk[entry['offset']+offset:entry['offset']+offset+64]
+    widths = (4, 4, 4, 2, 1, 1)
+    assert 1 + sum(widths) == 17
+    return dict(archive_sha256=ARCHIVE_SHA256, member=source['member'], source=source['name'],
+        source_sha256=hashlib.sha256(source['content']).hexdigest(),
+        source_lines=[dict(line=877+index, raw_hex=raw.hex(), text=raw.decode('cp866'))
+            for index, raw in enumerate(lines[876:894])],
+        declared_records=4, declared_record_bytes=16, actual_current_record_bytes=16,
+        current_file_offset=offset, current_physical_bytes_sha256=hashlib.sha256(physical).hexdigest(),
+        full_archive_description_body_widths=list(widths),
+        full_archive_description_bytes_with_marker=17,
+        embedded_note_ends_mid_weight_comment=True,
+        archived_planet_byte_is_beyond_declared_record_if_fields_are_sequential=True,
+        current_field_offsets_or_marker_semantics_proved=False,
+        original_record_size_or_game_code_modified=False)
 
 
 def main():
@@ -31,6 +74,8 @@ def main():
         source_map_classification_changed=False,live_game_consumer_proved=False,
         labels_and_layout_of_current_binary_automatically_assumed=False,
         complete_document_present=False,assembly_executed=False,native_execution=False)
+    result['source_script_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    result['order_description_size_mismatch']=inspect_order_description(raw,source,original,entry)
     report=ROOT/'Tools/Disasm/Reports/ActionEmbeddedNotesInspection.json'
     if report.exists():
         previous=json.loads(report.read_bytes());assert (previous['slot'],previous['file_offset'],previous['length'],previous['sha256'])==(17,start,len(raw),result['sha256'])

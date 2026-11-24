@@ -1,0 +1,1841 @@
+{
+  "passed": true,
+  "method": "original_instruction_backed_conditional_induction",
+  "producer_sha256": "589df0a01ad6d167fd4fe67adc380e104b4a47bc7bbb7d023598f26ab76dfbb3",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "helper_instruction_rows": {
+    "ResetIndexTable": [
+      {
+        "address": 40663,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 16087
+      },
+      {
+        "address": 40664,
+        "operation": "PUSH DE",
+        "hex": "d5",
+        "slot": 4,
+        "offset": 16088
+      },
+      {
+        "address": 40665,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 16089
+      },
+      {
+        "address": 40666,
+        "operation": "LD HL,#8500",
+        "hex": "210085",
+        "slot": 4,
+        "offset": 16090
+      },
+      {
+        "address": 40669,
+        "operation": "LD DE,#8501",
+        "hex": "110185",
+        "slot": 4,
+        "offset": 16093
+      },
+      {
+        "address": 40672,
+        "operation": "LD BC,#007F",
+        "hex": "017f00",
+        "slot": 4,
+        "offset": 16096
+      },
+      {
+        "address": 40675,
+        "operation": "LD (HL),#FF",
+        "hex": "36ff",
+        "slot": 4,
+        "offset": 16099
+      },
+      {
+        "address": 40677,
+        "operation": "LDIR",
+        "hex": "edb0",
+        "slot": 4,
+        "offset": 16101
+      },
+      {
+        "address": 40679,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 16103
+      },
+      {
+        "address": 40680,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 4,
+        "offset": 16104
+      },
+      {
+        "address": 40681,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 16105
+      },
+      {
+        "address": 40682,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 16106
+      }
+    ],
+    "InvalidateItemIndex": [
+      {
+        "address": 48785,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 24209
+      },
+      {
+        "address": 48786,
+        "operation": "LD HL,#8500",
+        "hex": "210085",
+        "slot": 4,
+        "offset": 24210
+      },
+      {
+        "address": 48789,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 24213
+      },
+      {
+        "address": 48790,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24214
+      },
+      {
+        "address": 48791,
+        "operation": "CP E",
+        "hex": "bb",
+        "slot": 4,
+        "offset": 24215
+      },
+      {
+        "address": 48792,
+        "operation": "JR Z,#BEA0",
+        "hex": "2806",
+        "slot": 4,
+        "offset": 24216
+      },
+      {
+        "address": 48794,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24218
+      },
+      {
+        "address": 48795,
+        "operation": "JP NZ,#BE95",
+        "hex": "c295be",
+        "slot": 4,
+        "offset": 24219
+      },
+      {
+        "address": 48798,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 24222
+      },
+      {
+        "address": 48799,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 24223
+      },
+      {
+        "address": 48800,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 24224
+      },
+      {
+        "address": 48801,
+        "operation": "CP D",
+        "hex": "ba",
+        "slot": 4,
+        "offset": 24225
+      },
+      {
+        "address": 48802,
+        "operation": "JR Z,#BEAA",
+        "hex": "2806",
+        "slot": 4,
+        "offset": 24226
+      },
+      {
+        "address": 48804,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24228
+      },
+      {
+        "address": 48805,
+        "operation": "JP NZ,#BE95",
+        "hex": "c295be",
+        "slot": 4,
+        "offset": 24229
+      },
+      {
+        "address": 48808,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 24232
+      },
+      {
+        "address": 48809,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 24233
+      },
+      {
+        "address": 48810,
+        "operation": "LD (HL),#FF",
+        "hex": "36ff",
+        "slot": 4,
+        "offset": 24234
+      },
+      {
+        "address": 48812,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 24236
+      },
+      {
+        "address": 48813,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 24237
+      }
+    ],
+    "RegisterItemCells": [
+      {
+        "address": 48814,
+        "operation": "PUSH DE",
+        "hex": "d5",
+        "slot": 4,
+        "offset": 24238
+      },
+      {
+        "address": 48815,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 24239
+      },
+      {
+        "address": 48816,
+        "operation": "PUSH DE",
+        "hex": "d5",
+        "slot": 4,
+        "offset": 24240
+      },
+      {
+        "address": 48817,
+        "operation": "EX DE,HL",
+        "hex": "eb",
+        "slot": 4,
+        "offset": 24241
+      },
+      {
+        "address": 48818,
+        "operation": "CALL #BE91",
+        "hex": "cd91be",
+        "slot": 4,
+        "offset": 24242
+      },
+      {
+        "address": 48821,
+        "operation": "LD HL,#84FF",
+        "hex": "21ff84",
+        "slot": 4,
+        "offset": 24245
+      },
+      {
+        "address": 48824,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 24248
+      },
+      {
+        "address": 48825,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 24249
+      },
+      {
+        "address": 48826,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 24250
+      },
+      {
+        "address": 48827,
+        "operation": "INC A",
+        "hex": "3c",
+        "slot": 4,
+        "offset": 24251
+      },
+      {
+        "address": 48828,
+        "operation": "JP NZ,#BEB8",
+        "hex": "c2b8be",
+        "slot": 4,
+        "offset": 24252
+      },
+      {
+        "address": 48831,
+        "operation": "LD (HL),D",
+        "hex": "72",
+        "slot": 4,
+        "offset": 24255
+      },
+      {
+        "address": 48832,
+        "operation": "DEC HL",
+        "hex": "2b",
+        "slot": 4,
+        "offset": 24256
+      },
+      {
+        "address": 48833,
+        "operation": "LD (HL),E",
+        "hex": "73",
+        "slot": 4,
+        "offset": 24257
+      },
+      {
+        "address": 48834,
+        "operation": "LD A,L",
+        "hex": "7d",
+        "slot": 4,
+        "offset": 24258
+      },
+      {
+        "address": 48835,
+        "operation": "RRCA",
+        "hex": "0f",
+        "slot": 4,
+        "offset": 24259
+      },
+      {
+        "address": 48836,
+        "operation": "INC A",
+        "hex": "3c",
+        "slot": 4,
+        "offset": 24260
+      },
+      {
+        "address": 48837,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 4,
+        "offset": 24261
+      },
+      {
+        "address": 48838,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 24262
+      },
+      {
+        "address": 48839,
+        "operation": "LD A,C",
+        "hex": "79",
+        "slot": 4,
+        "offset": 24263
+      },
+      {
+        "address": 48840,
+        "operation": "AND A",
+        "hex": "a7",
+        "slot": 4,
+        "offset": 24264
+      },
+      {
+        "address": 48841,
+        "operation": "JP P,#BED3",
+        "hex": "f2d3be",
+        "slot": 4,
+        "offset": 24265
+      },
+      {
+        "address": 48844,
+        "operation": "ADD A,E",
+        "hex": "83",
+        "slot": 4,
+        "offset": 24268
+      },
+      {
+        "address": 48845,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 4,
+        "offset": 24269
+      },
+      {
+        "address": 48846,
+        "operation": "LD C,#00",
+        "hex": "0e00",
+        "slot": 4,
+        "offset": 24270
+      },
+      {
+        "address": 48848,
+        "operation": "JP #BEDF",
+        "hex": "c3dfbe",
+        "slot": 4,
+        "offset": 24272
+      },
+      {
+        "address": 48851,
+        "operation": "ADD A,E",
+        "hex": "83",
+        "slot": 4,
+        "offset": 24275
+      },
+      {
+        "address": 48852,
+        "operation": "CP #21",
+        "hex": "fe21",
+        "slot": 4,
+        "offset": 24276
+      },
+      {
+        "address": 48854,
+        "operation": "JP C,#BEDF",
+        "hex": "dadfbe",
+        "slot": 4,
+        "offset": 24278
+      },
+      {
+        "address": 48857,
+        "operation": "SUB #20",
+        "hex": "d620",
+        "slot": 4,
+        "offset": 24281
+      },
+      {
+        "address": 48859,
+        "operation": "NEG",
+        "hex": "ed44",
+        "slot": 4,
+        "offset": 24283
+      },
+      {
+        "address": 48861,
+        "operation": "ADD A,E",
+        "hex": "83",
+        "slot": 4,
+        "offset": 24285
+      },
+      {
+        "address": 48862,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 4,
+        "offset": 24286
+      },
+      {
+        "address": 48863,
+        "operation": "LD A,B",
+        "hex": "78",
+        "slot": 4,
+        "offset": 24287
+      },
+      {
+        "address": 48864,
+        "operation": "AND A",
+        "hex": "a7",
+        "slot": 4,
+        "offset": 24288
+      },
+      {
+        "address": 48865,
+        "operation": "JP P,#BEEB",
+        "hex": "f2ebbe",
+        "slot": 4,
+        "offset": 24289
+      },
+      {
+        "address": 48868,
+        "operation": "ADD A,D",
+        "hex": "82",
+        "slot": 4,
+        "offset": 24292
+      },
+      {
+        "address": 48869,
+        "operation": "LD D,A",
+        "hex": "57",
+        "slot": 4,
+        "offset": 24293
+      },
+      {
+        "address": 48870,
+        "operation": "LD B,#00",
+        "hex": "0600",
+        "slot": 4,
+        "offset": 24294
+      },
+      {
+        "address": 48872,
+        "operation": "JP #BEF7",
+        "hex": "c3f7be",
+        "slot": 4,
+        "offset": 24296
+      },
+      {
+        "address": 48875,
+        "operation": "ADD A,D",
+        "hex": "82",
+        "slot": 4,
+        "offset": 24299
+      },
+      {
+        "address": 48876,
+        "operation": "CP #19",
+        "hex": "fe19",
+        "slot": 4,
+        "offset": 24300
+      },
+      {
+        "address": 48878,
+        "operation": "JP C,#BEF7",
+        "hex": "daf7be",
+        "slot": 4,
+        "offset": 24302
+      },
+      {
+        "address": 48881,
+        "operation": "SUB #18",
+        "hex": "d618",
+        "slot": 4,
+        "offset": 24305
+      },
+      {
+        "address": 48883,
+        "operation": "NEG",
+        "hex": "ed44",
+        "slot": 4,
+        "offset": 24307
+      },
+      {
+        "address": 48885,
+        "operation": "ADD A,D",
+        "hex": "82",
+        "slot": 4,
+        "offset": 24309
+      },
+      {
+        "address": 48886,
+        "operation": "LD D,A",
+        "hex": "57",
+        "slot": 4,
+        "offset": 24310
+      },
+      {
+        "address": 48887,
+        "operation": "CALL #9DA6",
+        "hex": "cda69d",
+        "slot": 4,
+        "offset": 24311
+      },
+      {
+        "address": 48890,
+        "operation": "LD B,D",
+        "hex": "42",
+        "slot": 4,
+        "offset": 24314
+      },
+      {
+        "address": 48891,
+        "operation": "LD A,#20",
+        "hex": "3e20",
+        "slot": 4,
+        "offset": 24315
+      },
+      {
+        "address": 48893,
+        "operation": "SUB E",
+        "hex": "93",
+        "slot": 4,
+        "offset": 24317
+      },
+      {
+        "address": 48894,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 4,
+        "offset": 24318
+      },
+      {
+        "address": 48895,
+        "operation": "ADD A,A",
+        "hex": "87",
+        "slot": 4,
+        "offset": 24319
+      },
+      {
+        "address": 48896,
+        "operation": "LD (#BF08),A",
+        "hex": "3208bf",
+        "slot": 4,
+        "offset": 24320
+      },
+      {
+        "address": 48899,
+        "operation": "INC E",
+        "hex": "1c",
+        "slot": 4,
+        "offset": 24323
+      },
+      {
+        "address": 48900,
+        "operation": "LD D,#00",
+        "hex": "1600",
+        "slot": 4,
+        "offset": 24324
+      },
+      {
+        "address": 48902,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 24326
+      },
+      {
+        "address": 48903,
+        "operation": "JR #BF09",
+        "hex": "1800",
+        "slot": 4,
+        "offset": 24327
+      },
+      {
+        "address": 48905,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24329
+      },
+      {
+        "address": 48906,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24330
+      },
+      {
+        "address": 48907,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24331
+      },
+      {
+        "address": 48908,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24332
+      },
+      {
+        "address": 48909,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24333
+      },
+      {
+        "address": 48910,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24334
+      },
+      {
+        "address": 48911,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24335
+      },
+      {
+        "address": 48912,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24336
+      },
+      {
+        "address": 48913,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24337
+      },
+      {
+        "address": 48914,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24338
+      },
+      {
+        "address": 48915,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24339
+      },
+      {
+        "address": 48916,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24340
+      },
+      {
+        "address": 48917,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24341
+      },
+      {
+        "address": 48918,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24342
+      },
+      {
+        "address": 48919,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24343
+      },
+      {
+        "address": 48920,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24344
+      },
+      {
+        "address": 48921,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24345
+      },
+      {
+        "address": 48922,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24346
+      },
+      {
+        "address": 48923,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24347
+      },
+      {
+        "address": 48924,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24348
+      },
+      {
+        "address": 48925,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24349
+      },
+      {
+        "address": 48926,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24350
+      },
+      {
+        "address": 48927,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24351
+      },
+      {
+        "address": 48928,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24352
+      },
+      {
+        "address": 48929,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24353
+      },
+      {
+        "address": 48930,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24354
+      },
+      {
+        "address": 48931,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24355
+      },
+      {
+        "address": 48932,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24356
+      },
+      {
+        "address": 48933,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24357
+      },
+      {
+        "address": 48934,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24358
+      },
+      {
+        "address": 48935,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24359
+      },
+      {
+        "address": 48936,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24360
+      },
+      {
+        "address": 48937,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24361
+      },
+      {
+        "address": 48938,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24362
+      },
+      {
+        "address": 48939,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24363
+      },
+      {
+        "address": 48940,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24364
+      },
+      {
+        "address": 48941,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24365
+      },
+      {
+        "address": 48942,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24366
+      },
+      {
+        "address": 48943,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24367
+      },
+      {
+        "address": 48944,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24368
+      },
+      {
+        "address": 48945,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24369
+      },
+      {
+        "address": 48946,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24370
+      },
+      {
+        "address": 48947,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24371
+      },
+      {
+        "address": 48948,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24372
+      },
+      {
+        "address": 48949,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24373
+      },
+      {
+        "address": 48950,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24374
+      },
+      {
+        "address": 48951,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24375
+      },
+      {
+        "address": 48952,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24376
+      },
+      {
+        "address": 48953,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24377
+      },
+      {
+        "address": 48954,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24378
+      },
+      {
+        "address": 48955,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24379
+      },
+      {
+        "address": 48956,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24380
+      },
+      {
+        "address": 48957,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24381
+      },
+      {
+        "address": 48958,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24382
+      },
+      {
+        "address": 48959,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24383
+      },
+      {
+        "address": 48960,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24384
+      },
+      {
+        "address": 48961,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24385
+      },
+      {
+        "address": 48962,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24386
+      },
+      {
+        "address": 48963,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24387
+      },
+      {
+        "address": 48964,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24388
+      },
+      {
+        "address": 48965,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24389
+      },
+      {
+        "address": 48966,
+        "operation": "INC L",
+        "hex": "2c",
+        "slot": 4,
+        "offset": 24390
+      },
+      {
+        "address": 48967,
+        "operation": "LD (HL),A",
+        "hex": "77",
+        "slot": 4,
+        "offset": 24391
+      },
+      {
+        "address": 48968,
+        "operation": "ADD HL,DE",
+        "hex": "19",
+        "slot": 4,
+        "offset": 24392
+      },
+      {
+        "address": 48969,
+        "operation": "DJNZ #BF07",
+        "hex": "10bc",
+        "slot": 4,
+        "offset": 24393
+      },
+      {
+        "address": 48971,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 24395
+      },
+      {
+        "address": 48972,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 4,
+        "offset": 24396
+      },
+      {
+        "address": 48973,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 24397
+      }
+    ]
+  },
+  "initialized_pairs": 64,
+  "key_domain": [
+    0,
+    45
+  ],
+  "abstract_transitions": [
+    {
+      "occupied_before": 0,
+      "key_present": false,
+      "occupied_after_invalidation": 0,
+      "occupied_after": 1,
+      "first_free_pair_index_upper_bound": 0
+    },
+    {
+      "occupied_before": 1,
+      "key_present": false,
+      "occupied_after_invalidation": 1,
+      "occupied_after": 2,
+      "first_free_pair_index_upper_bound": 1
+    },
+    {
+      "occupied_before": 1,
+      "key_present": true,
+      "occupied_after_invalidation": 0,
+      "occupied_after": 1,
+      "first_free_pair_index_upper_bound": 0
+    },
+    {
+      "occupied_before": 2,
+      "key_present": false,
+      "occupied_after_invalidation": 2,
+      "occupied_after": 3,
+      "first_free_pair_index_upper_bound": 2
+    },
+    {
+      "occupied_before": 2,
+      "key_present": true,
+      "occupied_after_invalidation": 1,
+      "occupied_after": 2,
+      "first_free_pair_index_upper_bound": 1
+    },
+    {
+      "occupied_before": 3,
+      "key_present": false,
+      "occupied_after_invalidation": 3,
+      "occupied_after": 4,
+      "first_free_pair_index_upper_bound": 3
+    },
+    {
+      "occupied_before": 3,
+      "key_present": true,
+      "occupied_after_invalidation": 2,
+      "occupied_after": 3,
+      "first_free_pair_index_upper_bound": 2
+    },
+    {
+      "occupied_before": 4,
+      "key_present": false,
+      "occupied_after_invalidation": 4,
+      "occupied_after": 5,
+      "first_free_pair_index_upper_bound": 4
+    },
+    {
+      "occupied_before": 4,
+      "key_present": true,
+      "occupied_after_invalidation": 3,
+      "occupied_after": 4,
+      "first_free_pair_index_upper_bound": 3
+    },
+    {
+      "occupied_before": 5,
+      "key_present": false,
+      "occupied_after_invalidation": 5,
+      "occupied_after": 6,
+      "first_free_pair_index_upper_bound": 5
+    },
+    {
+      "occupied_before": 5,
+      "key_present": true,
+      "occupied_after_invalidation": 4,
+      "occupied_after": 5,
+      "first_free_pair_index_upper_bound": 4
+    },
+    {
+      "occupied_before": 6,
+      "key_present": false,
+      "occupied_after_invalidation": 6,
+      "occupied_after": 7,
+      "first_free_pair_index_upper_bound": 6
+    },
+    {
+      "occupied_before": 6,
+      "key_present": true,
+      "occupied_after_invalidation": 5,
+      "occupied_after": 6,
+      "first_free_pair_index_upper_bound": 5
+    },
+    {
+      "occupied_before": 7,
+      "key_present": false,
+      "occupied_after_invalidation": 7,
+      "occupied_after": 8,
+      "first_free_pair_index_upper_bound": 7
+    },
+    {
+      "occupied_before": 7,
+      "key_present": true,
+      "occupied_after_invalidation": 6,
+      "occupied_after": 7,
+      "first_free_pair_index_upper_bound": 6
+    },
+    {
+      "occupied_before": 8,
+      "key_present": false,
+      "occupied_after_invalidation": 8,
+      "occupied_after": 9,
+      "first_free_pair_index_upper_bound": 8
+    },
+    {
+      "occupied_before": 8,
+      "key_present": true,
+      "occupied_after_invalidation": 7,
+      "occupied_after": 8,
+      "first_free_pair_index_upper_bound": 7
+    },
+    {
+      "occupied_before": 9,
+      "key_present": false,
+      "occupied_after_invalidation": 9,
+      "occupied_after": 10,
+      "first_free_pair_index_upper_bound": 9
+    },
+    {
+      "occupied_before": 9,
+      "key_present": true,
+      "occupied_after_invalidation": 8,
+      "occupied_after": 9,
+      "first_free_pair_index_upper_bound": 8
+    },
+    {
+      "occupied_before": 10,
+      "key_present": false,
+      "occupied_after_invalidation": 10,
+      "occupied_after": 11,
+      "first_free_pair_index_upper_bound": 10
+    },
+    {
+      "occupied_before": 10,
+      "key_present": true,
+      "occupied_after_invalidation": 9,
+      "occupied_after": 10,
+      "first_free_pair_index_upper_bound": 9
+    },
+    {
+      "occupied_before": 11,
+      "key_present": false,
+      "occupied_after_invalidation": 11,
+      "occupied_after": 12,
+      "first_free_pair_index_upper_bound": 11
+    },
+    {
+      "occupied_before": 11,
+      "key_present": true,
+      "occupied_after_invalidation": 10,
+      "occupied_after": 11,
+      "first_free_pair_index_upper_bound": 10
+    },
+    {
+      "occupied_before": 12,
+      "key_present": false,
+      "occupied_after_invalidation": 12,
+      "occupied_after": 13,
+      "first_free_pair_index_upper_bound": 12
+    },
+    {
+      "occupied_before": 12,
+      "key_present": true,
+      "occupied_after_invalidation": 11,
+      "occupied_after": 12,
+      "first_free_pair_index_upper_bound": 11
+    },
+    {
+      "occupied_before": 13,
+      "key_present": false,
+      "occupied_after_invalidation": 13,
+      "occupied_after": 14,
+      "first_free_pair_index_upper_bound": 13
+    },
+    {
+      "occupied_before": 13,
+      "key_present": true,
+      "occupied_after_invalidation": 12,
+      "occupied_after": 13,
+      "first_free_pair_index_upper_bound": 12
+    },
+    {
+      "occupied_before": 14,
+      "key_present": false,
+      "occupied_after_invalidation": 14,
+      "occupied_after": 15,
+      "first_free_pair_index_upper_bound": 14
+    },
+    {
+      "occupied_before": 14,
+      "key_present": true,
+      "occupied_after_invalidation": 13,
+      "occupied_after": 14,
+      "first_free_pair_index_upper_bound": 13
+    },
+    {
+      "occupied_before": 15,
+      "key_present": false,
+      "occupied_after_invalidation": 15,
+      "occupied_after": 16,
+      "first_free_pair_index_upper_bound": 15
+    },
+    {
+      "occupied_before": 15,
+      "key_present": true,
+      "occupied_after_invalidation": 14,
+      "occupied_after": 15,
+      "first_free_pair_index_upper_bound": 14
+    },
+    {
+      "occupied_before": 16,
+      "key_present": false,
+      "occupied_after_invalidation": 16,
+      "occupied_after": 17,
+      "first_free_pair_index_upper_bound": 16
+    },
+    {
+      "occupied_before": 16,
+      "key_present": true,
+      "occupied_after_invalidation": 15,
+      "occupied_after": 16,
+      "first_free_pair_index_upper_bound": 15
+    },
+    {
+      "occupied_before": 17,
+      "key_present": false,
+      "occupied_after_invalidation": 17,
+      "occupied_after": 18,
+      "first_free_pair_index_upper_bound": 17
+    },
+    {
+      "occupied_before": 17,
+      "key_present": true,
+      "occupied_after_invalidation": 16,
+      "occupied_after": 17,
+      "first_free_pair_index_upper_bound": 16
+    },
+    {
+      "occupied_before": 18,
+      "key_present": false,
+      "occupied_after_invalidation": 18,
+      "occupied_after": 19,
+      "first_free_pair_index_upper_bound": 18
+    },
+    {
+      "occupied_before": 18,
+      "key_present": true,
+      "occupied_after_invalidation": 17,
+      "occupied_after": 18,
+      "first_free_pair_index_upper_bound": 17
+    },
+    {
+      "occupied_before": 19,
+      "key_present": false,
+      "occupied_after_invalidation": 19,
+      "occupied_after": 20,
+      "first_free_pair_index_upper_bound": 19
+    },
+    {
+      "occupied_before": 19,
+      "key_present": true,
+      "occupied_after_invalidation": 18,
+      "occupied_after": 19,
+      "first_free_pair_index_upper_bound": 18
+    },
+    {
+      "occupied_before": 20,
+      "key_present": false,
+      "occupied_after_invalidation": 20,
+      "occupied_after": 21,
+      "first_free_pair_index_upper_bound": 20
+    },
+    {
+      "occupied_before": 20,
+      "key_present": true,
+      "occupied_after_invalidation": 19,
+      "occupied_after": 20,
+      "first_free_pair_index_upper_bound": 19
+    },
+    {
+      "occupied_before": 21,
+      "key_present": false,
+      "occupied_after_invalidation": 21,
+      "occupied_after": 22,
+      "first_free_pair_index_upper_bound": 21
+    },
+    {
+      "occupied_before": 21,
+      "key_present": true,
+      "occupied_after_invalidation": 20,
+      "occupied_after": 21,
+      "first_free_pair_index_upper_bound": 20
+    },
+    {
+      "occupied_before": 22,
+      "key_present": false,
+      "occupied_after_invalidation": 22,
+      "occupied_after": 23,
+      "first_free_pair_index_upper_bound": 22
+    },
+    {
+      "occupied_before": 22,
+      "key_present": true,
+      "occupied_after_invalidation": 21,
+      "occupied_after": 22,
+      "first_free_pair_index_upper_bound": 21
+    },
+    {
+      "occupied_before": 23,
+      "key_present": false,
+      "occupied_after_invalidation": 23,
+      "occupied_after": 24,
+      "first_free_pair_index_upper_bound": 23
+    },
+    {
+      "occupied_before": 23,
+      "key_present": true,
+      "occupied_after_invalidation": 22,
+      "occupied_after": 23,
+      "first_free_pair_index_upper_bound": 22
+    },
+    {
+      "occupied_before": 24,
+      "key_present": false,
+      "occupied_after_invalidation": 24,
+      "occupied_after": 25,
+      "first_free_pair_index_upper_bound": 24
+    },
+    {
+      "occupied_before": 24,
+      "key_present": true,
+      "occupied_after_invalidation": 23,
+      "occupied_after": 24,
+      "first_free_pair_index_upper_bound": 23
+    },
+    {
+      "occupied_before": 25,
+      "key_present": false,
+      "occupied_after_invalidation": 25,
+      "occupied_after": 26,
+      "first_free_pair_index_upper_bound": 25
+    },
+    {
+      "occupied_before": 25,
+      "key_present": true,
+      "occupied_after_invalidation": 24,
+      "occupied_after": 25,
+      "first_free_pair_index_upper_bound": 24
+    },
+    {
+      "occupied_before": 26,
+      "key_present": false,
+      "occupied_after_invalidation": 26,
+      "occupied_after": 27,
+      "first_free_pair_index_upper_bound": 26
+    },
+    {
+      "occupied_before": 26,
+      "key_present": true,
+      "occupied_after_invalidation": 25,
+      "occupied_after": 26,
+      "first_free_pair_index_upper_bound": 25
+    },
+    {
+      "occupied_before": 27,
+      "key_present": false,
+      "occupied_after_invalidation": 27,
+      "occupied_after": 28,
+      "first_free_pair_index_upper_bound": 27
+    },
+    {
+      "occupied_before": 27,
+      "key_present": true,
+      "occupied_after_invalidation": 26,
+      "occupied_after": 27,
+      "first_free_pair_index_upper_bound": 26
+    },
+    {
+      "occupied_before": 28,
+      "key_present": false,
+      "occupied_after_invalidation": 28,
+      "occupied_after": 29,
+      "first_free_pair_index_upper_bound": 28
+    },
+    {
+      "occupied_before": 28,
+      "key_present": true,
+      "occupied_after_invalidation": 27,
+      "occupied_after": 28,
+      "first_free_pair_index_upper_bound": 27
+    },
+    {
+      "occupied_before": 29,
+      "key_present": false,
+      "occupied_after_invalidation": 29,
+      "occupied_after": 30,
+      "first_free_pair_index_upper_bound": 29
+    },
+    {
+      "occupied_before": 29,
+      "key_present": true,
+      "occupied_after_invalidation": 28,
+      "occupied_after": 29,
+      "first_free_pair_index_upper_bound": 28
+    },
+    {
+      "occupied_before": 30,
+      "key_present": false,
+      "occupied_after_invalidation": 30,
+      "occupied_after": 31,
+      "first_free_pair_index_upper_bound": 30
+    },
+    {
+      "occupied_before": 30,
+      "key_present": true,
+      "occupied_after_invalidation": 29,
+      "occupied_after": 30,
+      "first_free_pair_index_upper_bound": 29
+    },
+    {
+      "occupied_before": 31,
+      "key_present": false,
+      "occupied_after_invalidation": 31,
+      "occupied_after": 32,
+      "first_free_pair_index_upper_bound": 31
+    },
+    {
+      "occupied_before": 31,
+      "key_present": true,
+      "occupied_after_invalidation": 30,
+      "occupied_after": 31,
+      "first_free_pair_index_upper_bound": 30
+    },
+    {
+      "occupied_before": 32,
+      "key_present": false,
+      "occupied_after_invalidation": 32,
+      "occupied_after": 33,
+      "first_free_pair_index_upper_bound": 32
+    },
+    {
+      "occupied_before": 32,
+      "key_present": true,
+      "occupied_after_invalidation": 31,
+      "occupied_after": 32,
+      "first_free_pair_index_upper_bound": 31
+    },
+    {
+      "occupied_before": 33,
+      "key_present": false,
+      "occupied_after_invalidation": 33,
+      "occupied_after": 34,
+      "first_free_pair_index_upper_bound": 33
+    },
+    {
+      "occupied_before": 33,
+      "key_present": true,
+      "occupied_after_invalidation": 32,
+      "occupied_after": 33,
+      "first_free_pair_index_upper_bound": 32
+    },
+    {
+      "occupied_before": 34,
+      "key_present": false,
+      "occupied_after_invalidation": 34,
+      "occupied_after": 35,
+      "first_free_pair_index_upper_bound": 34
+    },
+    {
+      "occupied_before": 34,
+      "key_present": true,
+      "occupied_after_invalidation": 33,
+      "occupied_after": 34,
+      "first_free_pair_index_upper_bound": 33
+    },
+    {
+      "occupied_before": 35,
+      "key_present": false,
+      "occupied_after_invalidation": 35,
+      "occupied_after": 36,
+      "first_free_pair_index_upper_bound": 35
+    },
+    {
+      "occupied_before": 35,
+      "key_present": true,
+      "occupied_after_invalidation": 34,
+      "occupied_after": 35,
+      "first_free_pair_index_upper_bound": 34
+    },
+    {
+      "occupied_before": 36,
+      "key_present": false,
+      "occupied_after_invalidation": 36,
+      "occupied_after": 37,
+      "first_free_pair_index_upper_bound": 36
+    },
+    {
+      "occupied_before": 36,
+      "key_present": true,
+      "occupied_after_invalidation": 35,
+      "occupied_after": 36,
+      "first_free_pair_index_upper_bound": 35
+    },
+    {
+      "occupied_before": 37,
+      "key_present": false,
+      "occupied_after_invalidation": 37,
+      "occupied_after": 38,
+      "first_free_pair_index_upper_bound": 37
+    },
+    {
+      "occupied_before": 37,
+      "key_present": true,
+      "occupied_after_invalidation": 36,
+      "occupied_after": 37,
+      "first_free_pair_index_upper_bound": 36
+    },
+    {
+      "occupied_before": 38,
+      "key_present": false,
+      "occupied_after_invalidation": 38,
+      "occupied_after": 39,
+      "first_free_pair_index_upper_bound": 38
+    },
+    {
+      "occupied_before": 38,
+      "key_present": true,
+      "occupied_after_invalidation": 37,
+      "occupied_after": 38,
+      "first_free_pair_index_upper_bound": 37
+    },
+    {
+      "occupied_before": 39,
+      "key_present": false,
+      "occupied_after_invalidation": 39,
+      "occupied_after": 40,
+      "first_free_pair_index_upper_bound": 39
+    },
+    {
+      "occupied_before": 39,
+      "key_present": true,
+      "occupied_after_invalidation": 38,
+      "occupied_after": 39,
+      "first_free_pair_index_upper_bound": 38
+    },
+    {
+      "occupied_before": 40,
+      "key_present": false,
+      "occupied_after_invalidation": 40,
+      "occupied_after": 41,
+      "first_free_pair_index_upper_bound": 40
+    },
+    {
+      "occupied_before": 40,
+      "key_present": true,
+      "occupied_after_invalidation": 39,
+      "occupied_after": 40,
+      "first_free_pair_index_upper_bound": 39
+    },
+    {
+      "occupied_before": 41,
+      "key_present": false,
+      "occupied_after_invalidation": 41,
+      "occupied_after": 42,
+      "first_free_pair_index_upper_bound": 41
+    },
+    {
+      "occupied_before": 41,
+      "key_present": true,
+      "occupied_after_invalidation": 40,
+      "occupied_after": 41,
+      "first_free_pair_index_upper_bound": 40
+    },
+    {
+      "occupied_before": 42,
+      "key_present": false,
+      "occupied_after_invalidation": 42,
+      "occupied_after": 43,
+      "first_free_pair_index_upper_bound": 42
+    },
+    {
+      "occupied_before": 42,
+      "key_present": true,
+      "occupied_after_invalidation": 41,
+      "occupied_after": 42,
+      "first_free_pair_index_upper_bound": 41
+    },
+    {
+      "occupied_before": 43,
+      "key_present": false,
+      "occupied_after_invalidation": 43,
+      "occupied_after": 44,
+      "first_free_pair_index_upper_bound": 43
+    },
+    {
+      "occupied_before": 43,
+      "key_present": true,
+      "occupied_after_invalidation": 42,
+      "occupied_after": 43,
+      "first_free_pair_index_upper_bound": 42
+    },
+    {
+      "occupied_before": 44,
+      "key_present": false,
+      "occupied_after_invalidation": 44,
+      "occupied_after": 45,
+      "first_free_pair_index_upper_bound": 44
+    },
+    {
+      "occupied_before": 44,
+      "key_present": true,
+      "occupied_after_invalidation": 43,
+      "occupied_after": 44,
+      "first_free_pair_index_upper_bound": 43
+    },
+    {
+      "occupied_before": 45,
+      "key_present": false,
+      "occupied_after_invalidation": 45,
+      "occupied_after": 46,
+      "first_free_pair_index_upper_bound": 45
+    },
+    {
+      "occupied_before": 45,
+      "key_present": true,
+      "occupied_after_invalidation": 44,
+      "occupied_after": 45,
+      "first_free_pair_index_upper_bound": 44
+    },
+    {
+      "occupied_before": 46,
+      "key_present": true,
+      "occupied_after_invalidation": 45,
+      "occupied_after": 46,
+      "first_free_pair_index_upper_bound": 45
+    }
+  ],
+  "maximum_occupied_pairs": 46,
+  "minimum_free_initialized_pairs": 18,
+  "maximum_allocated_pair_index": 45,
+  "maximum_allocated_pair_address": 34138,
+  "maximum_allocated_high_address": 34139,
+  "owner_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "FF_high_keys_do_not_increase_occupancy": true,
+  "second_half_may_be_read_by_invalidation": true,
+  "arbitrary_initial_second_half_allowed": true,
+  "assumptions": [
+    "ResetIndexTable завершён до последовательности регистраций",
+    "Занимающие пары ключи принадлежат 0..45, дополнительные ключи имеют старший байт FF",
+    "Нет внешнего писателя первых 64 пар между операциями",
+    "Код, страницы и стек целостны, геометрия соблюдает договор RegisterItemCells",
+    "IRQ сохраняют используемые данные, страницы и рамки"
+  ],
+  "global_caller_key_domain_or_draw_list_membership_proved": false,
+  "stale_owner_cells_or_complete_UI_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

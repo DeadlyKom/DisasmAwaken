@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "producer_sha256": "11306b2a256fb98638cb750ea773006789e5377198417213169ecad434af351d",
+  "parent_report_sha256": "f03407c567cb59ab9e3b2bfb58aee737b2fbfb0013b08b6c52e73f5bac6b713d",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "price_source_sha256": "860c60fd9638f61ccdd61ae9be54479198551b1926ae42908aac0b6f7a30b85d",
+  "original_text_and_trade_table_bytes_checked": true,
+  "observed_money": 14000,
+  "observed_base": 1,
+  "candidates": [
+    {
+      "index": 0,
+      "name": "Dominion",
+      "trade_price": 64000,
+      "display_price": 64000,
+      "in_original_market_suffix": false,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 1,
+      "name": "Sofist",
+      "trade_price": 44000,
+      "display_price": 44000,
+      "in_original_market_suffix": true,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 2,
+      "name": "Memfis",
+      "trade_price": 40000,
+      "display_price": 40000,
+      "in_original_market_suffix": true,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 3,
+      "name": "Firs",
+      "trade_price": 35000,
+      "display_price": 35000,
+      "in_original_market_suffix": true,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 4,
+      "name": "Orsan",
+      "trade_price": 34000,
+      "display_price": 34000,
+      "in_original_market_suffix": true,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 5,
+      "name": "Baros",
+      "trade_price": 27000,
+      "display_price": 27000,
+      "in_original_market_suffix": true,
+      "affordable_at_observed_money": false
+    },
+    {
+      "index": 6,
+      "name": "Karen",
+      "trade_price": 12000,
+      "display_price": 13000,
+      "in_original_market_suffix": false,
+      "affordable_at_observed_money": true
+    }
+  ],
+  "minimum_offered_price": 27000,
+  "affordable_offered_models": 0,
+  "scope": "original_market_suffix_with_observed_base_and_unchanged_money",
+  "all_UI_paths_or_future_income_excluded": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -153,6 +153,46 @@ def inspect_absolute_writers():
     print('Прямые LD: 50957 инструкций, пять писателей груза станции, два совпадения с IRQ другого образа.')
 
 
+def inspect_initial_quantities():
+    """Начальный старший бит количества в станции, шести SAVE и дисковом ACTION."""
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert hashlib.sha256(disk).hexdigest() == manifest['sha256']
+    entries = {entry['slot']: entry for entry in manifest['entries']}
+    rows = []
+    # Проверка относительного смещения груза в обеих копиях сохраняемого блока.
+    assert 0x9852 - 0x983B == 0x9BD4 - 0x9BBD == 23
+    for slot in (4, 11, 12, 13, 14, 15, 16, 17):
+        entry = entries[slot]
+        payload = disk[entry['offset']:entry['offset'] + entry['length']]
+        assert hashlib.sha256(payload).hexdigest() == entry['payload_sha256']
+        offset = {4: 0x3852, 17: 0x3BD4}.get(slot, 23)
+        cargo = payload[offset:offset + 60]
+        assert len(cargo) == 60
+        quantities = list(cargo[::2])
+        # Проверка каждого физического количества, цены в нечётных байтах не подменяют количества.
+        assert len(quantities) == 30 and not any(value & 0x80 for value in quantities)
+        assert sum(quantities) == (25 if slot == 17 else 0)
+        if slot not in (4, 17):
+            assert entry['name'].startswith('SAVE') and len(payload) == 512
+        rows.append(dict(slot=slot, name=entry['name'], file_offset=offset,
+            disk_offset=entry['offset'] + offset,
+            cargo_sha256=hashlib.sha256(cargo).hexdigest(), quantities=quantities,
+            prices=list(cargo[1::2]), quantity_sum=sum(quantities),
+            quantity_max=max(quantities), bit7_set_rows=[]))
+    result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        source_script_sha256=hashlib.sha256(__import__('pathlib').Path(__file__).read_bytes()).hexdigest(),
+        physical_arrays=rows, quantity_fields_checked=240,
+        all_original_quantity_bit7_values_clear=True,
+        initial_ACTION_payload_is_not_post_station_transfer_state=True,
+        later_saves_disk_mutations_arithmetic_and_indirect_writers_exhausted=False,
+        cargo_bit7_game_meaning_proved=False, CPU_execution=False,
+        assembly_executed=False, native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/OwnedCargoInitialQuantitiesInspection.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps(dict(passed=True, physical_arrays=8, quantities=240, original_bit7_set=0)))
+
+
 def main():
     source=(ROOT/'Tools/Disasm/Extracted/Active/17_ACTION.C.bin').read_bytes()
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes());entry=next(e for e in manifest['entries'] if e['slot']==17)
@@ -167,5 +207,11 @@ def main():
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inspect-absolute-writers', action='store_true')
+    parser.add_argument('--inspect-initial-quantities', action='store_true')
     args = parser.parse_args()
-    inspect_absolute_writers() if args.inspect_absolute_writers else main()
+    if args.inspect_initial_quantities:
+        inspect_initial_quantities()
+    elif args.inspect_absolute_writers:
+        inspect_absolute_writers()
+    else:
+        main()

@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "producer_sha256": "0cefc1bc1774ab198d0038471887b04d2be64ac2fdada3af114a2933f8eb9c78",
+  "parent_report_sha256": "18dff5da71a3bcedcd2f9a95ce75d96a79772e5657db9293303ee38691455ac7",
+  "parent_producer_sha256": "717fdc4553f79288362cb2f473edc32a93b1ea656b867e5506ad47b116876df9",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "own_implicit_stack_sites": 1195,
+  "complete_function_scopes": 247,
+  "symbolic_relative_offset_envelope": [
+    -24,
+    11
+  ],
+  "absolute_address_envelope": [
+    39979,
+    40002
+  ],
+  "sufficient_independent_entry_S_intervals": [
+    [
+      16408,
+      25338
+    ],
+    [
+      25345,
+      25346
+    ],
+    [
+      25375,
+      58106
+    ],
+    [
+      58113,
+      58114
+    ],
+    [
+      58143,
+      65524
+    ]
+  ],
+  "upper_alias_requires_bank": 5,
+  "relative_offset_union": [
+    -24,
+    -23,
+    -22,
+    -21,
+    -20,
+    -19,
+    -18,
+    -17,
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "conservative_envelope_S_intervals": [
+    [
+      16408,
+      25338
+    ],
+    [
+      25375,
+      58106
+    ],
+    [
+      58143,
+      65524
+    ]
+  ],
+  "no_wrap_and_only_RAM_addresses_required": true,
+  "original_local_profile_preconditions_and_independent_roots_preserved": true,
+  "single_CALL_controls": [
+    {
+      "prepared_SP": 24575,
+      "PC_after": 51294,
+      "SP_after": 24573,
+      "writes_sorted": [
+        [
+          24573,
+          71
+        ],
+        [
+          24574,
+          117
+        ]
+      ],
+      "shadow_before": 19,
+      "shadow_after": 19
+    },
+    {
+      "prepared_SP": 39979,
+      "PC_after": 51294,
+      "SP_after": 39977,
+      "writes_sorted": [
+        [
+          39977,
+          71
+        ],
+        [
+          39978,
+          117
+        ]
+      ],
+      "shadow_before": 19,
+      "shadow_after": 19
+    },
+    {
+      "prepared_SP": 25352,
+      "PC_after": 51294,
+      "SP_after": 25350,
+      "writes_sorted": [
+        [
+          25350,
+          71
+        ],
+        [
+          25351,
+          117
+        ]
+      ],
+      "shadow_before": 19,
+      "shadow_after": 71
+    }
+  ],
+  "callee_or_entire_context_menu_not_executed": true,
+  "actual_game_entry_SP_values_or_call_depth_not_proved": true,
+  "global_page_shadow_stack_exclusion_proved": false,
+  "hardware_IRQ_pushes_not_proved": true,
+  "CPU_execution_scope": "three_isolated_original_CALL_opcodes_only",
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -149,6 +149,14 @@ CheckOverflow:  OR A
                 LD (IY + @FActionRecord.Phase0OrLink), A
                 LD (IY + @FActionRecord.Phase2OrTarget), A
                 LD (IY + @FActionRecord.OffsetScaleLow), A
+                ; Нулевая инициализация Unknown11 записи класса #12, универсальный таймер здесь не задан.
+                ; Все 16 исходных шаблонов проверены от Entry до первого полного UpdateObjects, прежний байт заменён нулём.
+                ; В проверенных цепочках State09, State0A и State0B поле родителя не читается и не изменяется.
+                ; State0B задаёт ребёнку собственный порог #46, нулевой байт родителя не переносится.
+                ; Полный обход с обработкой детей также проверен, это ограниченные профили, не все игровые состояния.
+                ; Разбор [Unknown11 класса 12 и границы проверки](../../Docs/ActionObjectRecords.md#unknown11-у-класса-12-в-state09)
+                ; Проверка [происхождение нуля](../../Docs/ActionObjectRecords.md#источник-нулевого-unknown11-шаблонного-класса-12)
+                ; Проверка [полный обход списка](../../Docs/ActionObjectRecords.md#полный-обход-updateobjects-в-той-же-цепочке)
                 LD (IY + @FActionRecord.Unknown11), A
                 ; повтор исходной записи OffsetScaleLow сохраняется, алгоритм не сокращается
                 LD (IY + @FActionRecord.OffsetScaleLow), A
@@ -168,7 +176,7 @@ InitialReuse:   LD (IY + @FActionRecord.ReuseByte), #10
                 ; чтение только EndCode следующей строки, младший байт ограничителя не участвует
                 LD A, (IX + @FSpawnTemplateEnd.EndCode)
                 ; проверка числового кода конца, другие значения продолжают шаблонный цикл
-                CP #80
+                CP @ActionSpawnTemplateConst.EndCode
 RestorePairs:   POP BC
                 POP DE
                 POP HL

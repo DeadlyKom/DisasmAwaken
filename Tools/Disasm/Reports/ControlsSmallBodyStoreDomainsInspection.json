@@ -1,0 +1,193 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "store_domains": {
+    "55752": {
+      "ranges_end_exclusive": [
+        [
+          55696,
+          55700
+        ]
+      ],
+      "observed_address_count": 4,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": true,
+      "phase_0_to_7_required": false,
+      "row_entry_through_DA51_required": false,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55759": {
+      "ranges_end_exclusive": [
+        [
+          55697,
+          55708
+        ]
+      ],
+      "observed_address_count": 11,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": true,
+      "phase_0_to_7_required": false,
+      "row_entry_through_DA51_required": false,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55937": {
+      "ranges_end_exclusive": [
+        [
+          0,
+          24575
+        ],
+        [
+          32767,
+          35839
+        ],
+        [
+          65535,
+          65536
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55943": {
+      "ranges_end_exclusive": [
+        [
+          0,
+          24575
+        ],
+        [
+          32767,
+          35839
+        ],
+        [
+          65535,
+          65536
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55948": {
+      "ranges_end_exclusive": [
+        [
+          0,
+          24576
+        ],
+        [
+          32768,
+          35840
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55953": {
+      "ranges_end_exclusive": [
+        [
+          0,
+          24576
+        ],
+        [
+          32768,
+          35840
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55962": {
+      "ranges_end_exclusive": [
+        [
+          1,
+          24577
+        ],
+        [
+          32769,
+          35841
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    },
+    "55967": {
+      "ranges_end_exclusive": [
+        [
+          1,
+          24577
+        ],
+        [
+          32769,
+          35841
+        ]
+      ],
+      "observed_address_count": 27648,
+      "proof_family": "small_mask_rows_or_clipped_three_byte_row",
+      "original_bank1_code_seeds_and_disjoint_stack_no_IRQ_required": true,
+      "radius_2_to_8_required": false,
+      "phase_0_to_7_required": true,
+      "row_entry_through_DA51_required": true,
+      "writes_below_6000_are_model_address_attempts_not_hardware_ROM_writes": true,
+      "all_runtime_entry_preconditions_proved": false,
+      "implicit_stack_writes_included": false
+    }
+  },
+  "source_script_sha256": "afdc123a803e63c005252ae29f4860f904000da53b8869d6908f79267667e8b9",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "mask_CPU_profiles": 14,
+  "row_address_CPU_profiles": 65536,
+  "boundary_phase_CPU_profiles": 384,
+  "CPU_profiles_count": 65934,
+  "CPU_executed": true,
+  "all_own_scalar_store_sites_exercised": true,
+  "original_full_entry_models_rerun": false,
+  "full_entry_executed_in_new_row_profiles": false,
+  "old_CPU_report_sha256": {
+    "ControlsSmallMasksVerification.json": "d2101177ca8fc9ba2c26fc1badf69dba929385e7d33a7f75dcdf84d01f095c5e",
+    "ControlsSmallBodiesVerification.json": "9a00f4612a5a94db3221321cda2e7e2aa5893985d252e2d0bb7db7c4e680456c"
+  },
+  "low_page_path_reachable_from_normal_entry_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

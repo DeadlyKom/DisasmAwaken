@@ -1,0 +1,649 @@
+{
+  "passed": true,
+  "producer_sha256": "ec791725f18695a66f770ad1d3c30ab4a4fcced4c55d0d6b13ed4e9e3075db57",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instructions_checked": {
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632
+  },
+  "absolute_access_candidates": [
+    {
+      "region": "Action",
+      "PC": 26328,
+      "operation": "LD DE,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 26381,
+      "operation": "LD DE,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 26529,
+      "operation": "LD DE,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 26586,
+      "operation": "LD DE,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 26767,
+      "operation": "LD HL,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 26805,
+      "operation": "LD HL,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 27928,
+      "operation": "LD (#E5B0),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42416,
+        42417
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 27954,
+      "operation": "LD (#E5EA),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42474,
+        42475
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28004,
+      "operation": "LD BC,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28026,
+      "operation": "LD BC,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28290,
+      "operation": "LD (#E5B3),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28328,
+      "operation": "LD (#E5ED),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28387,
+      "operation": "LD HL,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28397,
+      "operation": "LD (#E5B3),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28400,
+      "operation": "LD HL,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 28410,
+      "operation": "LD (#E5ED),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 44169,
+      "operation": "LD (#E6E7),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        42727
+      ],
+      "required_target_bank": 2,
+      "code_below_switchable_window": true
+    },
+    {
+      "region": "Action",
+      "PC": 57559,
+      "operation": "LD (#E4A7),SP",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42151,
+        42152
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "00000000",
+      "original_opcode_bytes": "ed73a7e4",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 57778,
+      "operation": "LD SP,(#E4A7)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42151,
+        42152
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "00000000",
+      "original_opcode_bytes": "ed7ba7e4",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 57791,
+      "operation": "LD (#E232),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        41522
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000080",
+      "original_opcode_bytes": "3232e2",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 57794,
+      "operation": "LD (#E26B),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        41579
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "326be2",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58065,
+      "operation": "LD (#E331),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        41777,
+        41778
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2231e3",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58081,
+      "operation": "LD (#E33A),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        41786,
+        41787
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "223ae3",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58095,
+      "operation": "LD (#E372),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        41842,
+        41843
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2272e3",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58124,
+      "operation": "LD (#E375),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        41845,
+        41846
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2275e3",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58199,
+      "operation": "LD HL,(#E331)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        41777,
+        41778
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2a31e3",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58727,
+      "operation": "LD HL,(#E5B3)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2ab3e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58737,
+      "operation": "LD (#E5B3),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "22b3e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58753,
+      "operation": "LD HL,(#E5ED)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "800000",
+      "original_opcode_bytes": "2aede5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 58763,
+      "operation": "LD (#E5ED),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "22ede5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 59022,
+      "operation": "LD (#E5B3),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42419,
+        42420
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "22b3e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 59034,
+      "operation": "LD (#E5ED),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42477,
+        42478
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "22ede5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 62837,
+      "operation": "LD (#E5B0),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42416,
+        42417
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "3b912f",
+      "original_opcode_bytes": "22b0e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 62843,
+      "operation": "LD (#E5EA),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42474,
+        42475
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "e0aea4",
+      "original_opcode_bytes": "22eae5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 62993,
+      "operation": "LD (#E5B0),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42416,
+        42417
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "2c303b",
+      "original_opcode_bytes": "22b0e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 62999,
+      "operation": "LD (#E5EA),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42474,
+        42475
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "a8aaa0",
+      "original_opcode_bytes": "22eae5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 63124,
+      "operation": "LD (#E5B0),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42416,
+        42417
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "83302c",
+      "original_opcode_bytes": "22b0e5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Action",
+      "PC": 63130,
+      "operation": "LD (#E5EA),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42474,
+        42475
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "808488",
+      "original_opcode_bytes": "22eae5",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Voxel",
+      "PC": 58652,
+      "operation": "LD (#E67B),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42619,
+        42620
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "227be6",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Voxel",
+      "PC": 58767,
+      "operation": "LD (#E67B),HL",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42619,
+        42620
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "227be6",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Voxel",
+      "PC": 58959,
+      "operation": "LD HL,(#E67B)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42619,
+        42620
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2a7be6",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Voxel",
+      "PC": 59043,
+      "operation": "LD HL,(#E67B)",
+      "width": 2,
+      "possible_fixed_addresses": [
+        42619,
+        42620
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "2a7be6",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Controls",
+      "PC": 58034,
+      "operation": "LD (#E2B0),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        41648
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "32b0e2",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Controls",
+      "PC": 58049,
+      "operation": "LD (#E2BC),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        41660
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "800000",
+      "original_opcode_bytes": "32bce2",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Controls",
+      "PC": 58052,
+      "operation": "LD (#E471),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        42097
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "3271e4",
+      "original_instruction_matches_initial_bank2": false
+    },
+    {
+      "region": "Controls",
+      "PC": 58494,
+      "operation": "LD (#E471),A",
+      "width": 1,
+      "possible_fixed_addresses": [
+        42097
+      ],
+      "required_target_bank": 2,
+      "initial_bank2_opcode_bytes": "000000",
+      "original_opcode_bytes": "3271e4",
+      "original_instruction_matches_initial_bank2": false
+    }
+  ],
+  "immediate_pointer_candidates": [
+    {
+      "region": "Controls",
+      "PC": 57534,
+      "operation": "LD DE,#E1B1",
+      "required_target_bank": 2
+    },
+    {
+      "region": "Controls",
+      "PC": 58060,
+      "operation": "LD SP,#E271",
+      "required_target_bank": 2
+    },
+    {
+      "region": "Controls",
+      "PC": 58497,
+      "operation": "LD SP,#E271",
+      "required_target_bank": 2
+    }
+  ],
+  "possible_alias_bytes": 650,
+  "fixed_code_candidates": 17,
+  "upper_code_candidates": 29,
+  "upper_candidates_with_different_initial_bank2_opcodes": 29,
+  "initial_fixed_bank2_bytes_from_ACTION_load": true,
+  "current_runtime_bank2_modifications_or_paging_at_candidates_proved": false,
+  "numeric_alias_does_not_prove_actual_object_tail_access": true,
+  "indirect_indexed_block_stack_and_ROM_accesses_exhausted": false,
+  "complete_tail_usage_graph_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

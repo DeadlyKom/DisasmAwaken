@@ -381,13 +381,13 @@ def check_overcapacity_count_prefix(*, finish_order=False):
  return result
 
 
-def check_original_state_order():
+def check_original_state_order(*, all_cursors=False):
  """Полный пересчёт на восьми исходных блоках состояния, включая нулевой SAVE5.
 
  Документация: ../../../Docs/SecondaryPointOrder.md#пересчёт-на-исходных-блоках-состояния
  """
  from hashlib import sha256
- check_overcapacity_count_prefix(finish_order=True)
+ if not all_cursors:check_overcapacity_count_prefix(finish_order=True)
  reports=ROOT/'Tools/Disasm/Reports'
  manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
  disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -408,12 +408,22 @@ def check_original_state_order():
    value=super().__getitem__(address)
    if self.recording and isinstance(address,int) and self.registers[PC]==count_pc:
     if address==self.registers[H]*256+self.registers[L]:self.count_reads.append((address,value))
+   if self.recording and isinstance(address,int):
+    if self.registers[PC]==0xCA01 and address==self.registers[H]*256+self.registers[L]:self.backward_reads.append((address,value))
+    if address in (0x9904,0x9905,0x9907,0x9909):self.unknown_context_reads.append((self.registers[PC],address,value))
    return value
   def __setitem__(self,address,value):
    if self.recording:
     assert isinstance(address,int)
     self.writes.append((address,value))
    super().__setitem__(address,value)
+ # Проверка наблюдателя четырьмя настоящими чтениями, чтобы отсутствие обращений в основных профилях было проверяемым.
+ probe=Memory(65536);probe[0x4000:0x400C]=bytes.fromhex('3a04993a05993a07993a0999')
+ probe_cpu=Simulator(probe,dict(PC=0x4000));probe.registers=probe_cpu.registers
+ probe.count_reads=[];probe.backward_reads=[];probe.unknown_context_reads=[];probe.writes=[];probe.recording=True
+ for _ in range(4):probe_cpu.run()
+ positive_reads=[(0x4000+3*index,address,0) for index,address in enumerate((0x9904,0x9905,0x9907,0x9909))]
+ assert probe.unknown_context_reads==positive_reads and not probe.writes
  profiles=[];cases=0
  for slot in (4,11,12,13,14,15,16,17):
   state_offset=0x383B if slot==4 else 0x3BBD if slot==17 else 0
@@ -421,11 +431,11 @@ def check_original_state_order():
   assert len(state)==512
   if slot==15:assert state==bytes(512)
   runs=[]
-  for seed in (0,127,128,255):
+  for initial_cursor,seed in ((0x993D+5*index,seed) for index in range(10 if all_cursors else 1) for seed in (0,127,128,255)):
    memory=Memory(65536)
    memory[0x6000:0x10000]=station;memory[0xC000:0xC000+len(karta)]=karta
    memory[0x983B:0x9A3B]=state
-   memory[0x6309:0x630B]=(0x993D).to_bytes(2,'little');memory[0x7FFE:0x8000]=bytes((255,63))
+   memory[0x6309:0x630B]=initial_cursor.to_bytes(2,'little');memory[0x7FFE:0x8000]=bytes((255,63))
    before=bytes(memory)
    # Независимый поиск конца и количества по исходным данным, включая байты после блока состояния.
    address=0x993D;count=0;reads=[]
@@ -434,8 +444,9 @@ def check_original_state_order():
     if 0x7F<=value<0xFF:break
     if value!=0xFF:count=(count+1)&255
    else:raise AssertionError(('нет маркера подсчёта',slot))
-   cursor=0x993D
+   cursor=initial_cursor;backward_reads=[]
    for _ in range(65536):
+    backward_reads.append((cursor,before[cursor]))
     if before[cursor]<0x7F:break
     cursor=(cursor-5)&65535
    else:raise AssertionError(('нет конца обратного поиска',slot))
@@ -448,7 +459,7 @@ def check_original_state_order():
    cpu=Simulator(memory,dict(PC=0xC9FB,SP=0x7FFE,R=seed,HL=0x1357,DE=0x2468,BC=0x369C,
                            AF=0x5A5D,IX=0x2468,IY=0x5C3A))
    r=cpu.registers;r[14]=seed^0xA5;r[26]=seed&1;r[27]=seed%3;initial=list(r)
-   memory.registers=r;memory.count_reads=[];memory.writes=[];memory.recording=True;m1=0
+   memory.registers=r;memory.count_reads=[];memory.backward_reads=[];memory.unknown_context_reads=[];memory.writes=[];memory.recording=True;m1=0
    # Полное исполнение оригинальной процедуры до RET, исходные данные SAVE не дополняются слотами или маркерами.
    for steps in range(5000):
     pc=r[PC]
@@ -465,8 +476,12 @@ def check_original_state_order():
    wanted[SP]=0x8000;wanted[PC]=0x3FFF;wanted[15]=(seed&128)|((seed+m1)&127)
    assert all(r[index]==wanted[index] for index in range(len(r)) if index!=25)
    assert memory==expected and memory.count_reads==reads
+   assert memory.backward_reads==backward_reads and not memory.unknown_context_reads
    assert memory.writes==[(0x6309,cursor&255),(0x630A,cursor>>8),(0x9970,layout)]+list(enumerate(order,0x9971))
-   runs.append(dict(initial_R=seed,CPU_steps=steps,M1=m1,final_AF=out_a*256+out_f,final_HL=out_hl))
+   assert cursor==(initial_cursor if slot==15 else 0x993D)
+   runs.append(dict(initial_R=seed,initial_Cursor=initial_cursor,final_Cursor=cursor,
+    backward_reads=backward_reads,unknown_context_reads=memory.unknown_context_reads,
+    CPU_steps=steps,M1=m1,final_AF=out_a*256+out_f,final_HL=out_hl))
    cases+=1
   terminator=reads[-1][0]
   owners=[dict(PC=row['address'],operation=row['operation'],slot=row['slot'],file_offset=row['offset'])
@@ -483,15 +498,115 @@ def check_original_state_order():
  result=dict(passed=True,method='original_STATIONF_SAVE_and_ACTION_state_blocks_in_full_secondary_order_model',
   source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),original_disk_sha256=manifest['sha256'],
   control_flow_sha256=sha256(flow_bytes).hexdigest(),cases=cases,profiles=profiles,
-  state_block_destination=0x983B,state_block_bytes=512,prepared_initial_Cursor=0x993D,
+  state_block_destination=0x983B,state_block_bytes=512,prepared_initial_Cursor=None if all_cursors else 0x993D,
+  prepared_initial_Cursors=list(range(0x993D,0x996B,5)) if all_cursors else [0x993D],
+  unknown_context_bytes_observed=[0x9904,0x9905,0x9907,0x9909],unknown_context_reads_absent=True,
+  unknown_context_observer_positive_control_reads=positive_reads,
+  backward_read_sequence_compared=True,
   Station_memory_outside_state_from_original_disk=True,original_runtime_startup_not_executed=True,
   exact_full_64K_and_write_sequence_compared=True,all_registers_except_T_compared=True,
   every_executed_Map_instruction_original_bytes_checked=True,count_read_sequence_compared=True,
   UI_SAVE5_selection_and_TR_DOS_load_not_executed=True,full_graphics_refresh_not_executed=True,
   IRQ_executed=False,assembly_executed=False,native_execution=False)
- (reports/'OriginalStateSecondaryOrderVerification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ assert cases==(320 if all_cursors else 32)
+ report_name='OriginalStateSecondaryCursorDomainVerification.json' if all_cursors else 'OriginalStateSecondaryOrderVerification.json'
+ (reports/report_name).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps(dict(passed=True,cases=cases,original_states=len(profiles),SAVE5_count=58,SAVE5_Layout=0x3A)))
  return result
 
 
-if __name__=='__main__':main()
+def check_order_slot_backward_reads():
+ """Условные чтения девяти полей станционных ORDER-совместимых записей.
+
+ Документация: ../../../Docs/StationOrderCompatibleSlots.md#обратный-поиск-курсора-в-полях-трёх-записей
+ """
+ from hashlib import sha256
+ import re
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ def payload(slot):
+  entry=entries[slot];return disk[entry['offset']:entry['offset']+entry['length']]
+ station,karta=payload(4),payload(7)
+ baseline=bytearray(65536);baseline[0x6000:0x6000+len(station)]=station
+ baseline[0xC000:0xC000+len(karta)]=karta
+ assert len(baseline)==65536
+ flow_bytes=(reports/'ControlFlow.json').read_bytes()
+ region=next(row for row in json.loads(flow_bytes) if row['name']=='Map')
+ code={row['address']:row for row in region['instructions'] if 0xC9FB<=row['address']<0xCA1B}
+ assert len(code)==16
+ for row in code.values():
+  raw=bytes.fromhex(row['hex']);position=entries[row['slot']]['offset']+row['offset']
+  assert row['slot']==7 and disk[position:position+len(raw)]==raw
+ structures=(ROOT/'Includes/Structs/Include.inc').read_text(encoding='utf-8')
+ body=structures.split('struct FActionOrderRecord',1)[1].split('                ends',1)[0]
+ fields=re.findall(r'^(\w+)\s+db\s+#00',body,re.M)
+ assert fields==['Marker']+[f'Byte{i:02d}' for i in range(1,16)]
+ class Memory(bytearray):
+  recording=False
+  def __getitem__(self,address):
+   value=super().__getitem__(address)
+   if self.recording and isinstance(address,int) and self.registers[PC]==0xCA01:
+    if address==self.registers[H]*256+self.registers[L]:self.reads.append((address,value))
+   return value
+  def __setitem__(self,address,value):
+   if self.recording:
+    assert isinstance(address,int);self.writes.append((address,value))
+   super().__setitem__(address,value)
+ profiles=[];cases=0
+ # Поиск последовательности девяти полей с шагом пять, предшествующие остановки явно снимаются стендом.
+ targets=list(range(0x98F2,0x98C5,-5))
+ assert len(targets)==9 and baseline[0x98C5]==1
+ for target in targets:
+  record,offset=divmod(target-0x98C6,16)
+  assert 0<=record<3 and fields[offset]==f'Byte{offset:02d}' and baseline[target]==0
+  assert baseline[target-5]==(1 if target==targets[-1] else 0)
+  original=baseline.copy();original[0x6309:0x630B]=b'\x3D\x99'
+  forced=list(range(0x993D,target,-5))
+  for address in forced:original[address]=255
+  outcomes={};maximum_steps=0
+  # Проверка всех байтов поля, 00..7E останавливают поиск, 7F..FF требуют следующего чтения.
+  for value in range(256):
+   memory=Memory(original);memory[target]=value
+   cpu=Simulator(memory,{'PC':0xC9FB,'SP':0x7000,'BC':0x1256,'DE':0x2468,'HL':0x3579})
+   memory.registers=cpu.registers;memory.reads=[];memory.writes=[];memory.recording=True
+   expected_reads=[(address,255) for address in forced]+[(target,value)]
+   if value>=0x7F:expected_reads.append((target-5,baseline[target-5]))
+   before=bytes(memory)
+   for steps in range(500):
+    pc=cpu.registers[PC]
+    if pc==0xCA1B:break
+    row=code[pc];raw=bytes.fromhex(row['hex'])
+    assert memory[pc:pc+len(raw)]==raw
+    cpu.run()
+   else:raise AssertionError('Обратный поиск не дошёл до прямого подсчёта')
+   assert memory.reads==expected_reads,(target,value,memory.reads,expected_reads)
+   assert memory.writes==[(0x6309,0x3D),(0x630A,0x99)]
+   assert bytes(memory)==before and cpu.registers[H]*256+cpu.registers[L]==0x993D
+   assert cpu.registers[SP]==0x7000
+   group='stop_at_field' if value<0x7F else 'continue_to_next_original_byte'
+   outcomes[group]=outcomes.get(group,0)+1;maximum_steps=max(maximum_steps,steps);cases+=1
+  assert outcomes==dict(stop_at_field=127,continue_to_next_original_byte=129)
+  profiles.append(dict(address=target,record=f'Slot{record}',field=fields[offset],field_offset=offset,
+   original_value=baseline[target],forced_FF_addresses=forced,next_original_address=target-5,
+   next_original_value=baseline[target-5],outcomes=outcomes,maximum_instructions=maximum_steps))
+ result=dict(passed=True,method='original_backward_cursor_prefix_with_forced_prior_skips_and_all_order_field_bytes',
+  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),original_disk_sha256=manifest['sha256'],
+  control_flow_sha256=sha256(flow_bytes).hexdigest(),cases=cases,profiles=profiles,
+  original_instructions_checked=len(code),entry=0xC9FB,stop_before=0xCA1B,read_pc=0xCA01,
+  every_executed_instruction_original_bytes_checked=True,exact_data_read_and_write_sequences_checked=True,
+  full_64K_unchanged_after_prefix=True,final_cursor=0x993D,SP_preserved=True,
+  earlier_backward_stops_deliberately_forced_to_FF=True,original_startup_or_game_reachability_proved=False,
+  original_ORDER_delivery_semantics_proved=False,forward_count_or_graphics_executed=False,
+  IRQ_executed=False,assembly_executed=False,native_execution=False)
+ (reports/'SecondaryOrderBackwardSlotAliasesVerification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(dict(passed=True,cases=cases,conditional_slot_fields=len(profiles))))
+ return result
+
+
+if __name__=='__main__':
+ if '--order-backward-aliases' in sys.argv:check_order_slot_backward_reads()
+ elif '--original-cursor-domain' in sys.argv:check_original_state_order(all_cursors=True)
+ else:main()

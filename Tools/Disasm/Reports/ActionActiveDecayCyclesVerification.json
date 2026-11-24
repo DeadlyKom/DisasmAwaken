@@ -1,0 +1,280 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profiles": [
+    {
+      "timer": 0,
+      "class_code": 3,
+      "initial_scale": 0,
+      "calls": 256,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 0,
+      "class_code": 3,
+      "initial_scale": 1,
+      "calls": 256,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 0,
+      "class_code": 3,
+      "initial_scale": 2,
+      "calls": 256,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 0,
+      "class_code": 3,
+      "initial_scale": 255,
+      "calls": 256,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 0,
+      "class_code": 20,
+      "initial_scale": 0,
+      "calls": 256,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 0,
+      "class_code": 20,
+      "initial_scale": 1,
+      "calls": 256,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 0,
+      "class_code": 20,
+      "initial_scale": 2,
+      "calls": 256,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 0,
+      "class_code": 20,
+      "initial_scale": 255,
+      "calls": 256,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 3,
+      "initial_scale": 0,
+      "calls": 1,
+      "final_scale": 0,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 3,
+      "initial_scale": 1,
+      "calls": 1,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 3,
+      "initial_scale": 2,
+      "calls": 1,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 3,
+      "initial_scale": 255,
+      "calls": 1,
+      "final_scale": 255,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 20,
+      "initial_scale": 0,
+      "calls": 1,
+      "final_scale": 0,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 20,
+      "initial_scale": 1,
+      "calls": 1,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 20,
+      "initial_scale": 2,
+      "calls": 1,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 1,
+      "class_code": 20,
+      "initial_scale": 255,
+      "calls": 1,
+      "final_scale": 255,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 18,
+      "class_code": 3,
+      "initial_scale": 0,
+      "calls": 18,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 18,
+      "class_code": 3,
+      "initial_scale": 1,
+      "calls": 18,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 18,
+      "class_code": 3,
+      "initial_scale": 2,
+      "calls": 18,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 18,
+      "class_code": 3,
+      "initial_scale": 255,
+      "calls": 18,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 18,
+      "class_code": 20,
+      "initial_scale": 0,
+      "calls": 18,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 18,
+      "class_code": 20,
+      "initial_scale": 1,
+      "calls": 18,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 18,
+      "class_code": 20,
+      "initial_scale": 2,
+      "calls": 18,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 18,
+      "class_code": 20,
+      "initial_scale": 255,
+      "calls": 18,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 255,
+      "class_code": 3,
+      "initial_scale": 0,
+      "calls": 255,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 255,
+      "class_code": 3,
+      "initial_scale": 1,
+      "calls": 255,
+      "final_scale": 1,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 255,
+      "class_code": 3,
+      "initial_scale": 2,
+      "calls": 255,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 255,
+      "class_code": 3,
+      "initial_scale": 255,
+      "calls": 255,
+      "final_scale": 2,
+      "final_high_scale": 0
+    },
+    {
+      "timer": 255,
+      "class_code": 20,
+      "initial_scale": 0,
+      "calls": 255,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 255,
+      "class_code": 20,
+      "initial_scale": 1,
+      "calls": 255,
+      "final_scale": 1,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 255,
+      "class_code": 20,
+      "initial_scale": 2,
+      "calls": 255,
+      "final_scale": 2,
+      "final_high_scale": 128
+    },
+    {
+      "timer": 255,
+      "class_code": 20,
+      "initial_scale": 255,
+      "calls": 255,
+      "final_scale": 2,
+      "final_high_scale": 128
+    }
+  ],
+  "full_calls": 4240,
+  "active_vector_calls": 4208,
+  "full_registers_including_R": true,
+  "all_eight_banks_and_write_multiplicity": true,
+  "all_returns_and_no_OUT_checked": true,
+  "RAM_not_restored_between_calls": true,
+  "input_registers_and_external_frame_prepared_each_call": true,
+  "timer_samples": [
+    0,
+    1,
+    18,
+    255
+  ],
+  "all_joint_inputs_exhausted": false,
+  "ordinary_record_update_and_dispatcher_executed": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

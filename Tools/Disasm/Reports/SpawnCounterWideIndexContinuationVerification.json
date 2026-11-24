@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "producer_sha256": "48c0c9aadbfc9f886276e645b8a24609982e26100633f55ac9281c83937aa808",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
+  "parent_script_sha256": "99ab073fab9a4ee4c172470f6f763ad6126c6455ef919118d47754bf270de7f3",
+  "parent_report_sha256": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+  "continuation": {
+    "instruction_steps": 588613,
+    "unique_instruction_positions": 1889,
+    "milestones": [
+      {
+        "region": "Action",
+        "PC": 31144,
+        "SP": 49148
+      },
+      {
+        "region": "Action",
+        "PC": 43114,
+        "SP": 49150
+      },
+      {
+        "region": "Action",
+        "PC": 26762,
+        "SP": 49148
+      }
+    ],
+    "target": "ActionObjectRecords.Record00.WideTargetIndex",
+    "target_address": 41254,
+    "physical_bank": 2,
+    "before": 0,
+    "after": 255,
+    "writes": [
+      {
+        "PC": 26947,
+        "bank": 2,
+        "address": 41254,
+        "value": 255
+      }
+    ],
+    "writer_PC": 26947,
+    "writer_operation": "LD (IY+#0B),H",
+    "wide_vector_row_index": 127,
+    "row_IY": 41243,
+    "final_PC": 26950,
+    "final_SP": 49148,
+    "final_page": 16,
+    "counter_preserved_at_128_at_every_step": true,
+    "original_instructions_checked_before_execution": true,
+    "modified_byte_differences_require_existing_registration": true,
+    "executed_modified_byte_positions": [
+      {
+        "region": "Action",
+        "address": 26763
+      },
+      {
+        "region": "Action",
+        "address": 26837
+      },
+      {
+        "region": "Action",
+        "address": 26877
+      },
+      {
+        "region": "Action",
+        "address": 26917
+      },
+      {
+        "region": "Action",
+        "address": 27310
+      },
+      {
+        "region": "Action",
+        "address": 27311
+      },
+      {
+        "region": "Action",
+        "address": 27713
+      },
+      {
+        "region": "Action",
+        "address": 27714
+      },
+      {
+        "region": "Action",
+        "address": 27826
+      },
+      {
+        "region": "Action",
+        "address": 27827
+      },
+      {
+        "region": "Action",
+        "address": 44872
+      },
+      {
+        "region": "Action",
+        "address": 44873
+      },
+      {
+        "region": "Action",
+        "address": 44886
+      },
+      {
+        "region": "Action",
+        "address": 44887
+      },
+      {
+        "region": "Action",
+        "address": 44905
+      },
+      {
+        "region": "Action",
+        "address": 44906
+      },
+      {
+        "region": "Action",
+        "address": 45041
+      },
+      {
+        "region": "Action",
+        "address": 45042
+      },
+      {
+        "region": "Action",
+        "address": 53545
+      },
+      {
+        "region": "Action",
+        "address": 53546
+      },
+      {
+        "region": "Action",
+        "address": 57800
+      },
+      {
+        "region": "Action",
+        "address": 57906
+      },
+      {
+        "region": "Action",
+        "address": 58535
+      },
+      {
+        "region": "Action",
+        "address": 58536
+      },
+      {
+        "region": "Action",
+        "address": 58782
+      },
+      {
+        "region": "Action",
+        "address": 58885
+      },
+      {
+        "region": "Action",
+        "address": 58886
+      },
+      {
+        "region": "Controls",
+        "address": 52916
+      },
+      {
+        "region": "Controls",
+        "address": 53824
+      },
+      {
+        "region": "Controls",
+        "address": 53825
+      },
+      {
+        "region": "Controls",
+        "address": 54709
+      },
+      {
+        "region": "Controls",
+        "address": 54710
+      },
+      {
+        "region": "Controls",
+        "address": 54784
+      },
+      {
+        "region": "Controls",
+        "address": 54785
+      },
+      {
+        "region": "Controls",
+        "address": 54898
+      }
+    ],
+    "registers_memory_and_page_not_reassigned_after_counter_write": true
+  },
+  "radar_phase": 0,
+  "upstream_conditional_count_write": {
+    "PC": 31584,
+    "physical_bank": 5,
+    "address": 26763,
+    "value": 128
+  },
+  "prepared_matrix_object_header_marker_opcode_and_upstream_call_frames_required": true,
+  "upstream_joint_normal_game_reachability_proved": false,
+  "complete_frame_return_checked_here": false,
+  "all_indices_or_counter_values_exhausted": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

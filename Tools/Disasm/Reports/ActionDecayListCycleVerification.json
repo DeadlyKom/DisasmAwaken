@@ -1,0 +1,507 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "profiles": [
+    {
+      "frame": 1,
+      "counter": 17,
+      "instructions": 644,
+      "components": [
+        243,
+        0,
+        5,
+        0,
+        132,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 2,
+      "counter": 16,
+      "instructions": 644,
+      "components": [
+        237,
+        0,
+        7,
+        0,
+        71,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 3,
+      "counter": 15,
+      "instructions": 644,
+      "components": [
+        234,
+        0,
+        8,
+        0,
+        41,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 4,
+      "counter": 14,
+      "instructions": 644,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        27,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 5,
+      "counter": 13,
+      "instructions": 644,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        21,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 6,
+      "counter": 12,
+      "instructions": 644,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 7,
+      "counter": 11,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 8,
+      "counter": 10,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 9,
+      "counter": 9,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 10,
+      "counter": 8,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 11,
+      "counter": 7,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 12,
+      "counter": 6,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 13,
+      "counter": 5,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 14,
+      "counter": 4,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 15,
+      "counter": 3,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 16,
+      "counter": 2,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 17,
+      "counter": 1,
+      "instructions": 643,
+      "components": [
+        233,
+        0,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "three_components",
+        "state_off"
+      ]
+    },
+    {
+      "frame": 18,
+      "counter": 0,
+      "instructions": 305,
+      "components": [
+        0,
+        128,
+        8,
+        0,
+        19,
+        255
+      ],
+      "ports": [
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "component_reference_path": [
+        "first_inactive",
+        "state_off"
+      ]
+    }
+  ],
+  "full_UpdateObjects_calls": 18,
+  "component_update_bank_checks": 18,
+  "original_OBJECT3D_and_CONTROL_loaded": true,
+  "reference_LOG_EXP_tables_prepared": true,
+  "RAM_not_reset_between_calls": true,
+  "external_registers_and_frame_prepared": true,
+  "prepared_single_active_class3_State07": true,
+  "prepared_single_active_class3_State06": false,
+  "actual_State06_creator_in_UpdateObjects": false,
+  "visual_effect_updates_executed": false,
+  "all_game_frame_phases_executed": false,
+  "full_handler_register_and_write_contract_compared": false,
+  "assembly_executed": false,
+  "IRQ_executed": false,
+  "native_execution": false
+}

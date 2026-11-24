@@ -1,5 +1,6 @@
 """Три проекции слова A78F на коэффициенты третьей строки матрицы."""
 from collections import Counter
+from pathlib import Path
 import argparse,json
 
 from CheckActionObjectOffsetVector import multiply
@@ -9,7 +10,7 @@ from CheckMusic import PC, SP, Simulator, get_registers
 from ReferenceControlsPointRespawn import refresh
 
 
-def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
+def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False, free_flight_cycle=False):
     """Оригинальный загрузчик и кадры, числовой масштаб и задержка вектора.
 
     Документация: ../../../Docs/ActionMotionVectorTail.md
@@ -17,7 +18,8 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
     from hashlib import sha256
     from TraceFlight import main as trace_flight, Ports
     assert not hold_until_limit or held_increase
-    completed_count=16 if hold_until_limit else 8
+    assert not free_flight_cycle or held_increase and not hold_until_limit
+    completed_count=24 if free_flight_cycle else 16 if hold_until_limit else 8
     disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
     assert sha256(disk).hexdigest()==manifest['sha256']
@@ -39,9 +41,19 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
             for row in flow if row['slot']==motion['slot'] and motion['offset']<=row['offset']<motion['end_offset']
             and row['operation']==f'LD (#{address:04X}),HL'}
     assert len(calls)==3 and len(stores)==3
-    frames=[];input_events=[];increase_entries=[];limit_checks=[];speed_stores=[]
+    increase=functions['IncreaseGaugeWord']
+    increase_compare=next(row for row in flow if row['slot']==increase['slot']
+        and increase['offset']<=row['offset']<increase['end_offset'] and row['operation']=='CP #3A')
+    increase_gate=increase_compare['address']+2
+    free=functions['ToggleFreeFlightMode']
+    free_store=next(row['address'] for row in flow if row['slot']==free['slot']
+        and free['offset']<=row['offset']<free['end_offset'] and row['operation']=='LD (#6E72),A')
+    frames=[];input_events=[];increase_entries=[];limit_checks=[];speed_stores=[];free_flight_entries=[];increase_gates=[];opcode_stores=[]
     class IncreaseKey(Ports):
         def read_port(self,registers,port):
+            if free_flight_cycle and len(frames) in (2,22) and registers[PC]==0x6F34 and port==0xFDFE:
+                input_events.append(dict(frame=len(frames),port=port,value=0xF7))
+                return 0xF7
             if held_increase and registers[PC]==0x6F34 and port==0x7FFE:
                 input_events.append(dict(frame=len(frames),port=port,value=0xFE))
                 return 0xFE
@@ -55,6 +67,16 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
         if pc==0xA85E:frames.append(dict(frame=len(frames)+1,events=[],products=[]))
         if not frames:return
         current=frames[-1]
+        if free_flight_cycle and pc==functions['ToggleFreeFlightMode']['address']:
+            free_flight_entries.append(dict(frame=len(frames),delay_before=memory[0xA85F],
+                equipment=memory[0x9C28],limit=memory[0x7693]+256*memory[0x7694],opcode_before=memory[0x6E72]))
+        if free_flight_cycle and pc==increase_gate:
+            assert memory[pc]==0xC0 and r[0]==memory[0x6E72]
+            assert bool(r[1]&64)==(r[0]==0x3A)
+            increase_gates.append(dict(frame=len(frames),opcode=r[0],rejected=not bool(r[1]&64)))
+        if free_flight_cycle and pc==free_store:
+            assert bytes(memory[pc+i] for i in range(3))==bytes.fromhex('32 72 6E')
+            opcode_stores.append(dict(frame=len(frames),PC=pc,value=r[0]))
         if held_increase and pc==functions['IncreaseGaugeWord']['address']:
             increase_entries.append(dict(frame=len(frames),speed_before=signed(memory[0xA78F]+256*memory[0xA790])))
         if hold_until_limit and pc==0x7699:
@@ -62,7 +84,7 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
             assert memory[pc]==0xF0
             limit_checks.append(dict(frame=len(frames),candidate=r[6]*256+r[7],
                 limit=memory[0x7693]+256*memory[0x7694],rejected=not bool(r[1]&128)))
-        if hold_until_limit and pc==0x769A:
+        if (hold_until_limit or free_flight_cycle) and pc==0x769A:
             # Наблюдение исходной записи слова скорости после принятого кандидата.
             assert memory[pc]==0x22 and memory[pc+1]==0x8F and memory[pc+2]==0xA7
             speed_stores.append(dict(frame=len(frames),value=r[6]*256+r[7]))
@@ -71,19 +93,20 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
             current['events'].append(dict(name=calls[pc],pc=pc,active=active(memory)))
         if pc==0x6E72:
             # Расчёт ожидаемых трёх компонент по уже обработанным управлению и знаковой скорости.
-            assert memory.o7ffd&7==0 and memory[pc]==0x3A
+            assert memory.o7ffd&7==0 and memory[pc] in ((0x3A,0xC9) if free_flight_cycle else (0x3A,))
+            assert memory[pc+1]==0xD8 and memory[pc+2]==0xCB
             word=memory[0xA78F]+256*memory[0xA790]
             coefficients=[memory[address] for address in (0xCBD8,0xCBEE,0xCC09)]
             pairs=[bytes(memory[address+i] for i in range(2)).hex() for address in (0x6E75,0x6E88,0x6E9B)]
             assert pairs==['0000']*3
-            current.update(speed=signed(word),coefficients=coefficients,polarity_pairs=pairs)
+            current.update(speed=signed(word),coefficients=coefficients,polarity_pairs=pairs,motion_opcode=memory[pc])
             expected=[]
             for coefficient in coefficients:
                 a=coefficient-256 if coefficient&128 else coefficient
                 product=0 if coefficient==128 else signed(word)*a
                 value=(abs(product)//128)*(-1 if product<0 else 1)
                 expected.append(value&65535)
-            current['expected_active']=expected
+            current['expected_active']=active(memory) if memory[pc]==0xC9 else expected
         if pc in stores:
             value=r[6]*256+r[7];index=stores[pc]
             assert value==current['expected_active'][index]
@@ -91,28 +114,48 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
         if pc==motion_return:
             current['after_motion']=active(memory)
             assert current['after_motion']==current['expected_active']
-    trace=trace_flight(['--frames',str(completed_count+1)],instruction_observer=observe,save_reports=False,
+    arguments=['--frames',str(completed_count+1)]
+    if free_flight_cycle:arguments.append('--verify-flight-cycle')
+    trace=trace_flight(arguments,instruction_observer=observe,save_reports=False,
                        ports_factory=IncreaseKey if held_increase else Ports)
-    assert trace['reason']=='requested_frame_entries' and len(frames)==completed_count+1
+    assert len(frames)==completed_count+1
+    if free_flight_cycle:assert trace['complete_frame_returns']==completed_count
+    else:assert trace['reason']=='requested_frame_entries'
     completed=frames[:completed_count]
     for index,row in enumerate(completed):
         assert [event['name'] for event in row['events']]==list(names)
-        assert len(row['products'])==3
+        assert len(row['products'])==(0 if row['motion_opcode']==0xC9 else 3)
         assert row['events'][0]['active']==row['events'][1]['active']==row['events'][2]['active']
         if index:assert row['events'][0]['active']==completed[index-1]['after_motion']
     assert completed[0]['events'][0]['active']==[0,0,0]
     assert all(row['coefficients']==[0,0,127] for row in completed)
     if held_increase:
         # Расчёт принятой скорости с исходной строгой границей candidate<136.
-        expected_speeds=[min(20+8*(index+1),132) for index in range(completed_count)]
-        assert [row['speed'] for row in completed]==expected_speeds
-        assert [row['after_motion'] for row in completed]==[[0,0,speed*127//128] for speed in expected_speeds]
+        expected_speeds=([28]+[36]*21+[44,52] if free_flight_cycle else
+                         [min(20+8*(index+1),132) for index in range(completed_count)])
+        assert [row['speed'] for row in completed]==expected_speeds, dict(
+            observed_speeds=[row['speed'] for row in completed],
+            observed_vectors=[row['after_motion'] for row in completed],free_flight_entries=free_flight_entries,
+            increase_entries=increase_entries)
+        if free_flight_cycle:
+            assert [row['motion_opcode'] for row in completed]==[0x3A]+[0xC9]*20+[0x3A]*3
+            assert [row['after_motion'] for row in completed]==[[0,0,27]]*21+[[0,0,35],[0,0,43],[0,0,51]]
+            assert len(increase_gates)==24
+            assert [row['frame'] for row in increase_gates if row['rejected']]==list(range(3,23))
+            assert opcode_stores==[dict(frame=2,PC=free_store,value=0xC9),dict(frame=22,PC=free_store,value=0x3A)]
+            assert [row['frame'] for row in speed_stores]==[1,2,23,24]
+            assert [row['value'] for row in speed_stores]==[28,36,44,52]
+            assert free_flight_entries==[
+                dict(frame=2,delay_before=0,equipment=0xFE,limit=136,opcode_before=0x3A),
+                dict(frame=22,delay_before=0,equipment=0xFE,limit=136,opcode_before=0xC9)]
+        else:
+            assert [row['after_motion'] for row in completed]==[[0,0,speed*127//128] for speed in expected_speeds]
         assert len(increase_entries)==completed_count
         assert [row['speed_before'] for row in increase_entries]==[20]+expected_speeds[:-1]
         assert input_events
     else:assert all(row['speed']==20 and row['after_motion']==[0,0,19] for row in completed)
     report=dict(passed=True,original_disk_sha256=manifest['sha256'],completed_frames=completed_count,
-        original_loader_executed=True,frames=frames,full_motion_products_checked=3*completed_count,
+        original_loader_executed=True,frames=frames,full_motion_products_checked=sum(len(row['products']) for row in completed),
         old_vector_consumed_before_new_control_vector=True,no_scene_or_speed_fixture_writes=True,
         TRDOS_interface_stubbed=True,physical_SI_units_proved=False,real_time_step_proved=False,
         arbitrary_keys_or_full_game_exhausted=False,assembly_executed=False,native_execution=False)
@@ -131,9 +174,19 @@ def trace_boot_motion_frames(*, held_increase=False, hold_until_limit=False):
         name='ActionBootSpeedLimitMotionFrameVerification'
         report.update(first_limit_rejection_frame=15,repeated_rejection_frames=[15,16],
             original_limit_checks=limit_checks,original_speed_stores=speed_stores)
+    if free_flight_cycle:
+        name='ActionBootFreeFlightMotionCycleVerification'
+        report.update(free_flight_handler_entries=free_flight_entries,
+            original_increase_opcode_gate=increase_gates,
+            original_opcode_stores=opcode_stores,original_speed_stores=speed_stores,
+            flight_cycle_checks=trace,
+            source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+            original_command_opcode_stores_observed=True,MotionOpcode_not_overridden_by_observer=True,
+            CommandDelay_not_overridden=True,
+            equipment_not_overridden=True,enabled_frames=list(range(2,22)),disabled_again_frame=22)
     (ROOT/('Tools/Disasm/Reports/'+name+'.json')).write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps(dict(passed=True,completed_frames=completed_count,products=3*completed_count)))
+    print(json.dumps(dict(passed=True,completed_frames=completed_count,products=report['full_motion_products_checked'])))
 
 
 def record_scale_examples():

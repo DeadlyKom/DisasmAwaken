@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "c9ece8986505ea6cf2b975b5aeadae9e3afe30ae76d33150f81a351965c8f6d6",
+  "entry": 28345,
+  "stop_before_LANG": 28531,
+  "profiles": [
+    {
+      "profile": "original_first_word_mismatch",
+      "current_key": "384bf34a",
+      "offer_key": "394b0600",
+      "cases": 3131,
+      "cancelled": 3131,
+      "bit7_created": 496,
+      "quantity_cleared": 31
+    },
+    {
+      "profile": "second_word_mismatch",
+      "current_key": "394bf34a",
+      "offer_key": "394b0600",
+      "cases": 3131,
+      "cancelled": 3131,
+      "bit7_created": 496,
+      "quantity_cleared": 31
+    },
+    {
+      "profile": "matching_words",
+      "current_key": "394b0600",
+      "offer_key": "394b0600",
+      "cases": 3131,
+      "cancelled": 0,
+      "bit7_created": 0,
+      "quantity_cleared": 31
+    }
+  ],
+  "cases": 9393,
+  "original_disk_key_and_required_tonnage_example": {
+    "quantity": 0,
+    "required": 15,
+    "capacity": 100,
+    "caller_H": 255,
+    "caller_D": 75,
+    "result": 241
+  },
+  "H_and_D_generated_by_original_caller": true,
+  "capacity_100_not_200": true,
+  "active_mission_assumed": true,
+  "menu_prefix_full_lifecycle_and_LANG_executed": false,
+  "irq_executed": false,
+  "native_execution": false,
+  "assembly_executed": false,
+  "cargo_bit7_global_gameplay_purpose_proved": false
+}

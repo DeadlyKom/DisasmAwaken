@@ -1,0 +1,149 @@
+{
+  "candidate": null,
+  "counts": {
+    "prepared_bases": 85470,
+    "admitted_bases": 85212,
+    "suspicious_intersections": 3840,
+    "accepted_clipped_edges": 0
+  },
+  "first_filtered_candidate": {
+    "base": [
+      721,
+      553,
+      31088
+    ],
+    "edge": [
+      13,
+      17
+    ],
+    "projected_points": [
+      [
+        11366,
+        674
+      ],
+      [
+        54029,
+        74
+      ]
+    ],
+    "codes": [
+      165,
+      210
+    ],
+    "preliminary_intersections": [
+      {
+        "bound": 255,
+        "translated_first": 382,
+        "numerator": 6666600,
+        "divisor": -22873
+      }
+    ],
+    "clipping_accepted": false,
+    "clipped_bytes": []
+  },
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "CPU_full_model_control": {
+    "passed": true,
+    "cases": 12,
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "original_OBJECT3D_sectors_sha256": "b9491868fcb680b6d6733f528bd70564d053697e32ca28b2f2e0c9c28402b827",
+    "model": "St11",
+    "model_offset": 8530,
+    "model_source_path": "Source/Action/Data/ModelSt11.asm",
+    "original_primitive_offset": 8565,
+    "original_primitive": [
+      163,
+      10,
+      80,
+      60
+    ],
+    "edge_vertex_indices": [
+      16,
+      12
+    ],
+    "derived_edge_vertices": [
+      [
+        254,
+        148,
+        27
+      ],
+      [
+        255,
+        178,
+        178
+      ]
+    ],
+    "prepared_coefficients": [
+      [
+        90,
+        166,
+        0
+      ],
+      [
+        90,
+        90,
+        0
+      ],
+      [
+        0,
+        0,
+        127
+      ]
+    ],
+    "prepared_projection_base": [
+      721,
+      553,
+      31088
+    ],
+    "source_scale_exponent": 5,
+    "projected_point_count": 18,
+    "all_numeric_projected_words_compared": true,
+    "first_rejected_point": null,
+    "first_rejected_reason": null,
+    "first_rejected_local_vertex": null,
+    "entry": 58593,
+    "stop": 58621,
+    "renderer_entered": true,
+    "all_36_skipped_bytes_untouched": true,
+    "all_initial_R_values": false,
+    "queue_observer_CPU_positive_control_accesses": 72,
+    "full_R_or_T_or_general_register_contract_proved": false,
+    "all_RAM_write_multiplicity_proved": false,
+    "full_callers_and_natural_prepared_base_reachability_proved": false,
+    "assembly_executed": false,
+    "irq_executed": false,
+    "native_execution": false,
+    "profile": "accepted_original_St11",
+    "initial_R_values": [
+      0,
+      127,
+      128,
+      255
+    ],
+    "original_copy_groups_projection_and_classifier_executed": true,
+    "original_rejection_branch_taken": false,
+    "original_primitive_renderer_executed": true,
+    "all_projected_vertices_accepted": true
+  },
+  "original_model_vertices_and_primitives_preserved": true,
+  "search_depths": [
+    721,
+    722,
+    736,
+    768,
+    800,
+    896,
+    1024,
+    1536
+  ],
+  "search_preselection": "vertical_intersection_low_byte_120_to_127_after_nonnegative_translation",
+  "only_original_line_edges_checked": true,
+  "numeric_clipping_not_CPU_search": true,
+  "projected_first_boundaries_and_second_wrap_boundaries_sampled": true,
+  "all_bases_or_orientations_exhausted": false,
+  "global_queue_byte_unusedness_proved": false,
+  "full_CPU_register_and_RAM_contract_proved": false,
+  "native_execution": false,
+  "assembly_executed": false
+}

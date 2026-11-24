@@ -55,6 +55,11 @@ Entry:          BIT 7, A
                 ; закрытие прежнего активного элемента, внешний callback может менять несохранённый контекст
                 CALL @Station.CloseActiveItem.Entry
                 ; поиск выбранного обработчика и перенос к концу списка
+                ; callback может удалить выбранный DE, тогда MoveItemToTail использует запасной HL
+                ; подготовленный случай ConfirmShipModelTrade оставляет здесь HL=HandleShipModelAction.Entry при DE=25
+                ; границы [удаление выбранного ключа внутри callback](../../Docs/RepaintChain.md#удаление-выбранного-ключа-внутри-callback)
+                ; этот перенос не того указателя также воспроизведён сочетанием кнопок в CPU-модели после ROM-загрузки
+                ; [исходный ввод](../../Docs/RepaintChain.md#сочетание-кнопок-после-исходной-rom-загрузки)
                 CALL @Station.MoveItemToTail.Entry
                 JP Z, @Station.RepaintItemCore.AlreadyLast                      ; переход, если MoveItemToTail вернул Z, пропустить перерисовку уже последнего обработчика
 

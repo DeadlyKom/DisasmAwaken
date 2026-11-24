@@ -1,0 +1,853 @@
+{
+  "passed": true,
+  "producer_sha256": "fead01717e176e36e0328c94d985f2269ade06c115adc1d84cd8a91210fa2148",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_BASIC_intro_station_boot_and_UI_executed": true,
+  "opening_scenario_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
+  "opening_result_sha256": "9788a608f1a0e0d59a9cd28e900f135a2a9f82c62bc9ae2e84012ea7fc95fa48",
+  "retained_opening_report_sha256": "1777b4be5235919db7f999751050289d2be4f3c81e426cdb302cbfc065aa65f3",
+  "transaction": {
+    "original_ship": 6,
+    "original_money": 2000,
+    "ship_price": 12000,
+    "sale_property": 0,
+    "original_capacity": 50,
+    "selected_row_before_confirm": 0,
+    "final_ship": 255,
+    "final_money": 14000,
+    "final_capacity": 50
+  },
+  "frames": [
+    {
+      "phase": "sale_mode_0",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53597,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 0,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 7,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "sale_mode_1",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53113,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 0,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 7,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "sale_mode_2",
+      "key": 28,
+      "buttons": 253,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253
+      ],
+      "instructions": 71312,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 28,
+      "callback": 31268,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "sale_mode_3",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255
+      ],
+      "instructions": 27025,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "sale_mode_4",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 179212,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "sale_mode_5",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 62184,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_0",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53126,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_1",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 48628,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_2",
+      "key": 25,
+      "buttons": 253,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253
+      ],
+      "instructions": 81711,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_3",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15492,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_4",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 12798,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "select_row_first_5",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15097,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "final_row_hover_0_nudge",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        44,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15687,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "confirm_approach_0",
+      "key": 30,
+      "buttons": 255,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 14204,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "confirm_approach_1",
+      "key": 30,
+      "buttons": 255,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 14076,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "confirm_press_and_hold",
+      "key": 30,
+      "buttons": 253,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253
+      ],
+      "instructions": 46489,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 30,
+      "callback": 31175,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "held_confirm_to_models_0",
+      "key": 25,
+      "buttons": 253,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        253
+      ],
+      "instructions": 8870,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 30,
+      "callback": 31175,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "held_confirm_to_models_1",
+      "key": 25,
+      "buttons": 253,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        253
+      ],
+      "instructions": 13231,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 30,
+      "callback": 31175,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "held_confirm_to_models_2",
+      "key": 25,
+      "buttons": 253,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        253
+      ],
+      "instructions": 14436,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 30,
+      "callback": 31175,
+      "frame_completed": true,
+      "stop_PC": 39553,
+      "stop_SP": 24575
+    },
+    {
+      "phase": "held_confirm_to_models_chord",
+      "key": 25,
+      "buttons": 252,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252
+      ],
+      "instructions": 60335,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512,
+      "frame_completed": false,
+      "stop_PC": 52225,
+      "stop_SP": 24565
+    }
+  ],
+  "setter_entries": [
+    {
+      "frame": 20,
+      "phase": "held_confirm_to_models_chord",
+      "event": 2,
+      "mode": 0,
+      "previous_ship": 6,
+      "writer_PC": 49571,
+      "written_A": 255
+    }
+  ],
+  "callback_calls": [
+    {
+      "frame": 4,
+      "phase": "sale_mode_3",
+      "target": 31268,
+      "index": 28,
+      "SP": 24569,
+      "close_caller_return": 39649,
+      "saved_HL": 1,
+      "saved_DE": 517,
+      "ShipsRow": 255
+    },
+    {
+      "frame": 20,
+      "phase": "held_confirm_to_models_chord",
+      "target": 31175,
+      "index": 30,
+      "SP": 24559,
+      "close_caller_return": 52222,
+      "saved_HL": 26484,
+      "saved_DE": 25,
+      "ShipsRow": 0
+    }
+  ],
+  "held_confirm_to_models": true,
+  "trace_draw_tail_write": false,
+  "trace_draw_tail_read": false,
+  "held_selection_witness": {
+    "active_confirm_reached_from_ports": true,
+    "MainLoop_routes": [
+      {
+        "PC": 39652,
+        "current": 2,
+        "previous": 2,
+        "Carry": false,
+        "Active": 255,
+        "active_key": 30
+      },
+      {
+        "PC": 39652,
+        "current": 2,
+        "previous": 2,
+        "Carry": false,
+        "Active": 255,
+        "active_key": 30
+      },
+      {
+        "PC": 39652,
+        "current": 2,
+        "previous": 2,
+        "Carry": false,
+        "Active": 255,
+        "active_key": 30
+      },
+      {
+        "PC": 39652,
+        "current": 3,
+        "previous": 2,
+        "Carry": false,
+        "Active": 255,
+        "active_key": 30
+      }
+    ],
+    "dispatcher_entries": [
+      {
+        "HL": 26484,
+        "DE": 25,
+        "A": 129,
+        "F": 130
+      },
+      {
+        "HL": 26484,
+        "DE": 25,
+        "A": 129,
+        "F": 130
+      },
+      {
+        "HL": 26484,
+        "DE": 25,
+        "A": 129,
+        "F": 130
+      },
+      {
+        "HL": 26484,
+        "DE": 25,
+        "A": 2,
+        "F": 2
+      }
+    ],
+    "selected_handler_prefixes": [
+      {
+        "PC": 26484,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 52210,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 26484,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 52210,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 26484,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 52210,
+        "A": 129,
+        "F": 130,
+        "Active": 255
+      },
+      {
+        "PC": 26484,
+        "A": 2,
+        "F": 2,
+        "Active": 255
+      },
+      {
+        "PC": 52210,
+        "A": 2,
+        "F": 2,
+        "Active": 255
+      }
+    ],
+    "captured": true,
+    "before_Move": {
+      "PC": 52222,
+      "HL": 26484,
+      "DE": 25,
+      "Active": 0,
+      "ShipsRow": 0,
+      "entries": [
+        {
+          "pointer": 32281,
+          "key": 7
+        },
+        {
+          "pointer": 31412,
+          "key": 2
+        },
+        {
+          "pointer": 31499,
+          "key": 3
+        },
+        {
+          "pointer": 32153,
+          "key": 4
+        },
+        {
+          "pointer": 32181,
+          "key": 5
+        },
+        {
+          "pointer": 32225,
+          "key": 6
+        },
+        {
+          "pointer": 32529,
+          "key": 8
+        },
+        {
+          "pointer": 31390,
+          "key": 9
+        },
+        {
+          "pointer": 32565,
+          "key": 0
+        },
+        {
+          "pointer": 31061,
+          "key": 45
+        },
+        {
+          "pointer": 28298,
+          "key": 10
+        }
+      ]
+    },
+    "after_Move_entries": [
+      {
+        "pointer": 32281,
+        "key": 7
+      },
+      {
+        "pointer": 31412,
+        "key": 2
+      },
+      {
+        "pointer": 31499,
+        "key": 3
+      },
+      {
+        "pointer": 32153,
+        "key": 4
+      },
+      {
+        "pointer": 32181,
+        "key": 5
+      },
+      {
+        "pointer": 32225,
+        "key": 6
+      },
+      {
+        "pointer": 32529,
+        "key": 8
+      },
+      {
+        "pointer": 31390,
+        "key": 9
+      },
+      {
+        "pointer": 32565,
+        "key": 0
+      },
+      {
+        "pointer": 31061,
+        "key": 45
+      },
+      {
+        "pointer": 28298,
+        "key": 10
+      },
+      {
+        "pointer": 26484,
+        "key": 52203
+      }
+    ],
+    "last_opcode": 205,
+    "PC": 52225,
+    "SP": 24565,
+    "HL": 26484,
+    "DE": 25,
+    "AF": [
+      1,
+      0
+    ],
+    "Active": 0,
+    "reproduced_nonoriginal_wrapper": true,
+    "original_input_origin_proved_in_ROM_CPU_model": true,
+    "ordinary_hold_rejected_by_repeat_bit": true,
+    "chord_transition_bypasses_repeat_bit": true,
+    "stopped_before_repaint_draw_chain": true
+  },
+  "departure_after_sale": false,
+  "launch_entries": [],
+  "launch_action_returns": [],
+  "launch_close_returns": [],
+  "launch_dispatches": [],
+  "launch_popup_removals": [],
+  "copied_station_exit_not_entered": true,
+  "additional_original_ISR_entries": 87,
+  "only_mouse_ports_changed_in_added_UI": true,
+  "no_trade_fields_or_CPU_context_assigned": true,
+  "trdos_calls_substituted": false,
+  "all_trade_routes_or_IRQ_schedules_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

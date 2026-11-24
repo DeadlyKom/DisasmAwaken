@@ -1,0 +1,2913 @@
+{
+  "passed": true,
+  "producer_sha256": "9c6616b1ef68e2c1691f9f804e5242efff135a2cea318a64fee03aae6da44dd6",
+  "helper_sha256": "f77c3a239c558ad8d0aedf60d5f3e39d502a1ce1d32ab87a1cdd1847368febfd",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "absolute_memory_decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "helper_registry_sha256": {
+    "Symbols.json": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+    "ModifiedCode.json": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4"
+  },
+  "original_instructions_checked": 50959,
+  "callbacks": [
+    {
+      "key": 2,
+      "installer_call_PC": 31402,
+      "callback": 31406,
+      "callback_owner": "OpenGalaxyNewsPanel",
+      "callback_source": "Source/Station/OpenGalaxyNewsPanel.asm",
+      "explicit_HL_setter_PCs": [
+        31399
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31399,
+          "operation": "LD HL,#7AAE"
+        },
+        {
+          "pc": 31402,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 3,
+      "installer_call_PC": 31424,
+      "callback": 31428,
+      "callback_owner": "OpenMapPanelGroup",
+      "callback_source": "Source/Station/OpenMapPanelGroup.asm",
+      "explicit_HL_setter_PCs": [
+        31421
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31421,
+          "operation": "LD HL,#7AC4"
+        },
+        {
+          "pc": 31424,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 4,
+      "installer_call_PC": 32131,
+      "callback": 32135,
+      "callback_owner": "OpenContractPanels",
+      "callback_source": "Source/Station/OpenContractPanels.asm",
+      "explicit_HL_setter_PCs": [
+        32128
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32128,
+          "operation": "LD HL,#7D87"
+        },
+        {
+          "pc": 32131,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 5,
+      "installer_call_PC": 32165,
+      "callback": 32169,
+      "callback_owner": "OpenTradePanels",
+      "callback_source": "Source/Station/OpenTradePanels.asm",
+      "explicit_HL_setter_PCs": [
+        32162
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32162,
+          "operation": "LD HL,#7DA9"
+        },
+        {
+          "pc": 32165,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 6,
+      "installer_call_PC": 32193,
+      "callback": 32197,
+      "callback_owner": "OpenEquipmentPanels",
+      "callback_source": "Source/Station/OpenEquipmentPanels.asm",
+      "explicit_HL_setter_PCs": [
+        32190
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32190,
+          "operation": "LD HL,#7DC5"
+        },
+        {
+          "pc": 32193,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 7,
+      "installer_call_PC": 32237,
+      "callback": 32241,
+      "callback_owner": "OpenShipPanels",
+      "callback_source": "Source/Station/OpenShipPanels.asm",
+      "explicit_HL_setter_PCs": [
+        32234
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32234,
+          "operation": "LD HL,#7DF1"
+        },
+        {
+          "pc": 32237,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 8,
+      "installer_call_PC": 32342,
+      "callback": 32342,
+      "callback_owner": "PrepareFlightTransition",
+      "callback_source": "Source/Station/PrepareFlightTransition.asm",
+      "explicit_HL_setter_PCs": [],
+      "HL_from_dispatcher_when_no_setter": true,
+      "original_instruction_path": [
+        {
+          "pc": 32342,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 9,
+      "installer_call_PC": 31374,
+      "callback": 31378,
+      "callback_owner": "OpenHelpPanels",
+      "callback_source": "Source/Station/OpenHelpPanels.asm",
+      "explicit_HL_setter_PCs": [
+        31371
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31371,
+          "operation": "LD HL,#7A92"
+        },
+        {
+          "pc": 31374,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 12,
+      "installer_call_PC": 31581,
+      "callback": 31585,
+      "callback_owner": "ToggleStoredMapPoint",
+      "callback_source": "Source/Station/ToggleStoredMapPoint.asm",
+      "explicit_HL_setter_PCs": [
+        31578
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31578,
+          "operation": "LD HL,#7B61"
+        },
+        {
+          "pc": 31581,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 13,
+      "installer_call_PC": 31676,
+      "callback": 31680,
+      "callback_owner": "ToggleSecondaryMapPoint",
+      "callback_source": "Source/Station/ToggleSecondaryMapPoint.asm",
+      "explicit_HL_setter_PCs": [
+        31673
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31673,
+          "operation": "LD HL,#7BC0"
+        },
+        {
+          "pc": 31676,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 14,
+      "installer_call_PC": 31840,
+      "callback": 31844,
+      "callback_owner": "ClearSecondaryMapPoints",
+      "callback_source": "Source/Station/ClearSecondaryMapPoints.asm",
+      "explicit_HL_setter_PCs": [
+        31837
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31837,
+          "operation": "LD HL,#7C64"
+        },
+        {
+          "pc": 31840,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 15,
+      "installer_call_PC": 31882,
+      "callback": 31886,
+      "callback_owner": "CycleStoredMapPoint",
+      "callback_source": "Source/Station/CycleStoredMapPoint.asm",
+      "explicit_HL_setter_PCs": [
+        31879
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31879,
+          "operation": "LD HL,#7C8E"
+        },
+        {
+          "pc": 31882,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 16,
+      "installer_call_PC": 32048,
+      "callback": 32052,
+      "callback_owner": "SelectSecondaryListCursor",
+      "callback_source": "Source/Station/SelectSecondaryListCursor.asm",
+      "explicit_HL_setter_PCs": [
+        32045
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32045,
+          "operation": "LD HL,#7D34"
+        },
+        {
+          "pc": 32048,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 17,
+      "installer_call_PC": 32004,
+      "callback": 32008,
+      "callback_owner": "CenterCurrentMapPoint",
+      "callback_source": "Source/Station/CenterCurrentMapPoint.asm",
+      "explicit_HL_setter_PCs": [
+        32001
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32001,
+          "operation": "LD HL,#7D08"
+        },
+        {
+          "pc": 32004,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 18,
+      "installer_call_PC": 31938,
+      "callback": 31942,
+      "callback_owner": "CenterContractMap",
+      "callback_source": "Source/Station/CenterContractMap.asm",
+      "explicit_HL_setter_PCs": [
+        31935
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31935,
+          "operation": "LD HL,#7CC6"
+        },
+        {
+          "pc": 31938,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 21,
+      "installer_call_PC": 31564,
+      "callback": 31568,
+      "callback_owner": "EmptyFlightCallback",
+      "callback_source": "Source/Station/EmptyFlightCallback.asm",
+      "explicit_HL_setter_PCs": [
+        31561
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31561,
+          "operation": "LD HL,#7B50"
+        },
+        {
+          "pc": 31564,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 28,
+      "installer_call_PC": 31265,
+      "callback": 31268,
+      "callback_owner": "SelectSaleMode",
+      "callback_source": "Source/Station/SelectSaleMode.asm",
+      "explicit_HL_setter_PCs": [
+        31262
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31262,
+          "operation": "LD HL,#7A24"
+        },
+        {
+          "pc": 31265,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 29,
+      "installer_call_PC": 31329,
+      "callback": 31332,
+      "callback_owner": "SelectPurchaseMode",
+      "callback_source": "Source/Station/SelectPurchaseMode.asm",
+      "explicit_HL_setter_PCs": [
+        31326
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31326,
+          "operation": "LD HL,#7A64"
+        },
+        {
+          "pc": 31329,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 30,
+      "installer_call_PC": 31171,
+      "callback": 31175,
+      "callback_owner": "ConfirmShipModelTrade",
+      "callback_source": "Source/Station/ConfirmShipModelTrade.asm",
+      "explicit_HL_setter_PCs": [
+        31168
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31168,
+          "operation": "LD HL,#79C7"
+        },
+        {
+          "pc": 31171,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 33,
+      "installer_call_PC": 43577,
+      "callback": 43581,
+      "callback_owner": "RefreshMissionOfferPanels",
+      "callback_source": "Source/Station/RefreshMissionOfferPanels.asm",
+      "explicit_HL_setter_PCs": [
+        43574
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 43574,
+          "operation": "LD HL,#AA3D"
+        },
+        {
+          "pc": 43577,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 35,
+      "installer_call_PC": 32095,
+      "callback": 32099,
+      "callback_owner": "SellCurrentCargo",
+      "callback_source": "Source/Station/SellCurrentCargo.asm",
+      "explicit_HL_setter_PCs": [
+        32092
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 32092,
+          "operation": "LD HL,#7D63"
+        },
+        {
+          "pc": 32095,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 36,
+      "installer_call_PC": 31537,
+      "callback": 31540,
+      "callback_owner": "SelectEquipmentSale",
+      "callback_source": "Source/Station/SelectEquipmentSale.asm",
+      "explicit_HL_setter_PCs": [
+        31534
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31534,
+          "operation": "LD HL,#7B34"
+        },
+        {
+          "pc": 31537,
+          "operation": "CALL #CC21"
+        }
+      ]
+    },
+    {
+      "key": 37,
+      "installer_call_PC": 31511,
+      "callback": 31514,
+      "callback_owner": "SelectEquipmentPurchase",
+      "callback_source": "Source/Station/SelectEquipmentPurchase.asm",
+      "explicit_HL_setter_PCs": [
+        31508
+      ],
+      "HL_from_dispatcher_when_no_setter": false,
+      "original_instruction_path": [
+        {
+          "pc": 31508,
+          "operation": "LD HL,#7B1A"
+        },
+        {
+          "pc": 31511,
+          "operation": "CALL #CC21"
+        }
+      ]
+    }
+  ],
+  "dispatcher_installer_paths": 23,
+  "active_key_popup_group_exclusion": {
+    "original_interface_file_offset": 37117,
+    "original_interface_bytes_sha256": "ec69b1de104bd4211f0dbb1adcf6ee476f0d90a254c668e965356545debc37e7",
+    "structure_source_sha256": "998a439df749adddef0c95f8f1eba8f94738afb7f6a5a83a56df58b79d47e197",
+    "activation_keys": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      28,
+      29,
+      30,
+      33,
+      35,
+      36,
+      37
+    ],
+    "original_popup_group_keys": [
+      10,
+      40,
+      43,
+      44
+    ],
+    "intersection": [],
+    "original_popup_filter_instructions": [
+      {
+        "address": 40479,
+        "operation": "LD HL,(#9CA6)",
+        "hex": "2aa69c",
+        "slot": 4,
+        "offset": 15903
+      },
+      {
+        "address": 40482,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15906
+      },
+      {
+        "address": 40483,
+        "operation": "LD B,(HL)",
+        "hex": "46",
+        "slot": 4,
+        "offset": 15907
+      },
+      {
+        "address": 40484,
+        "operation": "DEC B",
+        "hex": "05",
+        "slot": 4,
+        "offset": 15908
+      },
+      {
+        "address": 40485,
+        "operation": "RET Z",
+        "hex": "c8",
+        "slot": 4,
+        "offset": 15909
+      },
+      {
+        "address": 40486,
+        "operation": "INC B",
+        "hex": "04",
+        "slot": 4,
+        "offset": 15910
+      },
+      {
+        "address": 40487,
+        "operation": "DEC HL",
+        "hex": "2b",
+        "slot": 4,
+        "offset": 15911
+      },
+      {
+        "address": 40488,
+        "operation": "LD C,(HL)",
+        "hex": "4e",
+        "slot": 4,
+        "offset": 15912
+      },
+      {
+        "address": 40489,
+        "operation": "INC BC",
+        "hex": "03",
+        "slot": 4,
+        "offset": 15913
+      },
+      {
+        "address": 40490,
+        "operation": "LD A,(BC)",
+        "hex": "0a",
+        "slot": 4,
+        "offset": 15914
+      },
+      {
+        "address": 40491,
+        "operation": "INC BC",
+        "hex": "03",
+        "slot": 4,
+        "offset": 15915
+      },
+      {
+        "address": 40492,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 4,
+        "offset": 15916
+      },
+      {
+        "address": 40493,
+        "operation": "LD A,(BC)",
+        "hex": "0a",
+        "slot": 4,
+        "offset": 15917
+      },
+      {
+        "address": 40494,
+        "operation": "LD D,A",
+        "hex": "57",
+        "slot": 4,
+        "offset": 15918
+      },
+      {
+        "address": 40495,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 15919
+      },
+      {
+        "address": 40496,
+        "operation": "LD HL,#FFF0",
+        "hex": "21f0ff",
+        "slot": 4,
+        "offset": 15920
+      },
+      {
+        "address": 40499,
+        "operation": "XOR A",
+        "hex": "af",
+        "slot": 4,
+        "offset": 15923
+      },
+      {
+        "address": 40500,
+        "operation": "SBC HL,DE",
+        "hex": "ed52",
+        "slot": 4,
+        "offset": 15924
+      },
+      {
+        "address": 40502,
+        "operation": "JR Z,#9E40",
+        "hex": "2808",
+        "slot": 4,
+        "offset": 15926
+      },
+      {
+        "address": 40504,
+        "operation": "LD L,E",
+        "hex": "6b",
+        "slot": 4,
+        "offset": 15928
+      },
+      {
+        "address": 40505,
+        "operation": "LD H,D",
+        "hex": "62",
+        "slot": 4,
+        "offset": 15929
+      },
+      {
+        "address": 40506,
+        "operation": "CALL #9EEB",
+        "hex": "cdeb9e",
+        "slot": 4,
+        "offset": 15930
+      },
+      {
+        "address": 40509,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 4,
+        "offset": 15933
+      },
+      {
+        "address": 40510,
+        "operation": "AND #E0",
+        "hex": "e6e0",
+        "slot": 4,
+        "offset": 15934
+      },
+      {
+        "address": 40512,
+        "operation": "CP #20",
+        "hex": "fe20",
+        "slot": 4,
+        "offset": 15936
+      },
+      {
+        "address": 40514,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 15938
+      },
+      {
+        "address": 40515,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15939
+      },
+      {
+        "address": 40516,
+        "operation": "INC HL",
+        "hex": "23",
+        "slot": 4,
+        "offset": 15940
+      },
+      {
+        "address": 40517,
+        "operation": "JP NZ,#9E22",
+        "hex": "c2229e",
+        "slot": 4,
+        "offset": 15941
+      },
+      {
+        "address": 40520,
+        "operation": "CALL #C873",
+        "hex": "cd73c8",
+        "slot": 4,
+        "offset": 15944
+      },
+      {
+        "address": 40523,
+        "operation": "JP #9E1F",
+        "hex": "c31f9e",
+        "slot": 4,
+        "offset": 15947
+      }
+    ],
+    "removal_group_mask": 224,
+    "removal_group_value": 32,
+    "callback_installer_key_survives_popup_cleanup_if_present": true,
+    "assumptions": [
+      "active index belongs to one of these 23 original dispatcher routes",
+      "unique original draw list, intact wrapper indices and sentinel, length at most 46",
+      "original high group bits E0 preserved, low five Flags bits may vary",
+      "valid bank-0 code and fixed-RAM stack, no interfering IRQ or external writers"
+    ],
+    "all_active_index_origins_and_later_removals_exhausted": false,
+    "global_draw_list_bound_proved": false
+  },
+  "active_state_absolute_writer_origins": {
+    "Index_operand": 40574,
+    "Active_operand": 40568,
+    "absolute_Index_writers": [
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 52375,
+          "operation": "LD (#9E7E),DE",
+          "hex": "ed537e9e",
+          "slot": 4,
+          "offset": 27799
+        },
+        "addresses": [
+          40574,
+          40575
+        ]
+      }
+    ],
+    "absolute_Active_writers": [
+      {
+        "region": "StationBoot",
+        "instruction": {
+          "address": 16399,
+          "operation": "LD (#9E78),A",
+          "hex": "32789e",
+          "slot": 4,
+          "offset": 808
+        },
+        "addresses": [
+          40568
+        ]
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 31249,
+          "operation": "LD (#9E78),A",
+          "hex": "32789e",
+          "slot": 4,
+          "offset": 7357
+        },
+        "addresses": [
+          40568
+        ]
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 40583,
+          "operation": "LD (#9E78),A",
+          "hex": "32789e",
+          "slot": 4,
+          "offset": 16007
+        },
+        "addresses": [
+          40568
+        ]
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 52372,
+          "operation": "LD (#9E78),A",
+          "hex": "32789e",
+          "slot": 4,
+          "offset": 27796
+        },
+        "addresses": [
+          40568
+        ]
+      }
+    ],
+    "zero_value_preparations": [
+      {
+        "region": "StationBoot",
+        "instruction": {
+          "address": 16396,
+          "operation": "XOR A",
+          "hex": "af",
+          "slot": 4,
+          "offset": 805
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 31248,
+          "operation": "XOR A",
+          "hex": "af",
+          "slot": 4,
+          "offset": 7356
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 40582,
+          "operation": "XOR A",
+          "hex": "af",
+          "slot": 4,
+          "offset": 16006
+        }
+      }
+    ],
+    "sole_nonzero_Active_absolute_writer_PC": 52372,
+    "nonzero_value": 255,
+    "original_ActivateItem_body": [
+      {
+        "address": 52353,
+        "operation": "CALL #BE38",
+        "hex": "cd38be",
+        "slot": 4,
+        "offset": 27777
+      },
+      {
+        "address": 52356,
+        "operation": "CALL #9E97",
+        "hex": "cd979e",
+        "slot": 4,
+        "offset": 27780
+      },
+      {
+        "address": 52359,
+        "operation": "JR NZ,#CC9F",
+        "hex": "2016",
+        "slot": 4,
+        "offset": 27783
+      },
+      {
+        "address": 52361,
+        "operation": "LD HL,#9A58",
+        "hex": "21589a",
+        "slot": 4,
+        "offset": 27785
+      },
+      {
+        "address": 52364,
+        "operation": "LD (#9E8B),HL",
+        "hex": "228b9e",
+        "slot": 4,
+        "offset": 27788
+      },
+      {
+        "address": 52367,
+        "operation": "CALL #9E77",
+        "hex": "cd779e",
+        "slot": 4,
+        "offset": 27791
+      },
+      {
+        "address": 52370,
+        "operation": "LD A,#FF",
+        "hex": "3eff",
+        "slot": 4,
+        "offset": 27794
+      },
+      {
+        "address": 52372,
+        "operation": "LD (#9E78),A",
+        "hex": "32789e",
+        "slot": 4,
+        "offset": 27796
+      },
+      {
+        "address": 52375,
+        "operation": "LD (#9E7E),DE",
+        "hex": "ed537e9e",
+        "slot": 4,
+        "offset": 27799
+      },
+      {
+        "address": 52379,
+        "operation": "HALT",
+        "hex": "76",
+        "slot": 4,
+        "offset": 27803
+      },
+      {
+        "address": 52380,
+        "operation": "CALL #9EA5",
+        "hex": "cda59e",
+        "slot": 4,
+        "offset": 27804
+      },
+      {
+        "address": 52383,
+        "operation": "LD A,(#9839)",
+        "hex": "3a3998",
+        "slot": 4,
+        "offset": 27807
+      },
+      {
+        "address": 52386,
+        "operation": "RLA",
+        "hex": "17",
+        "slot": 4,
+        "offset": 27810
+      },
+      {
+        "address": 52387,
+        "operation": "LD HL,#0000",
+        "hex": "210000",
+        "slot": 4,
+        "offset": 27811
+      },
+      {
+        "address": 52390,
+        "operation": "LD (#9E8B),HL",
+        "hex": "228b9e",
+        "slot": 4,
+        "offset": 27814
+      },
+      {
+        "address": 52393,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 27817
+      }
+    ],
+    "sole_absolute_Index_writer_follows_Active_FF_without_branch": true,
+    "prerequisites": [
+      "original opcode and operand values, completed normal ActivateItem path",
+      "MoveItemToTail GetItemFrameBit and CloseActiveItem preserve DE under their contracts",
+      "no intervening IRQ NMI external writes or paging change"
+    ],
+    "all_indirect_block_stack_generated_or_unregistered_writers_excluded": false
+  },
+  "known_Flags_writer_CPU_controls": {
+    "CPU_cases": 1280,
+    "original_instruction_steps": 2048,
+    "profiles": [
+      {
+        "start_PC": 32312,
+        "operation_class": "set",
+        "original_Flags_values": 256,
+        "branches": {
+          "write_path": 256,
+          "prohibited_path": 0
+        },
+        "original_instruction_steps": 256
+      },
+      {
+        "start_PC": 32322,
+        "operation_class": "reset",
+        "original_Flags_values": 256,
+        "branches": {
+          "write_path": 256,
+          "prohibited_path": 0
+        },
+        "original_instruction_steps": 256
+      },
+      {
+        "start_PC": 43020,
+        "operation_class": "reset",
+        "original_Flags_values": 256,
+        "branches": {
+          "write_path": 256,
+          "prohibited_path": 0
+        },
+        "original_instruction_steps": 256
+      },
+      {
+        "start_PC": 43039,
+        "operation_class": "set",
+        "original_Flags_values": 256,
+        "branches": {
+          "write_path": 256,
+          "prohibited_path": 0
+        },
+        "original_instruction_steps": 256
+      },
+      {
+        "start_PC": 40620,
+        "operation_class": "toggle_unless_bit4",
+        "original_Flags_values": 256,
+        "branches": {
+          "write_path": 128,
+          "prohibited_path": 128
+        },
+        "original_instruction_steps": 1024
+      }
+    ],
+    "field_fixture_address": 61697,
+    "all_other_RAM_unchanged": true,
+    "bits_7_to_1_preserved": true,
+    "group_E0_preserved": true,
+    "original_local_opcodes_executed": true,
+    "external_renderers_not_executed": true,
+    "actual_game_entry_HL_values_or_global_Flags_invariant_proved": false,
+    "simulator_source_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349"
+  },
+  "draw_list_drop_entry_frontier": {
+    "direct_transfer_count": 32,
+    "direct_sites": [
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 26506,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 2614
+        },
+        "owner": "DropShipDetailPanels",
+        "source": "Source/Station/DropShipDetailPanels.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 26513,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 2621
+        },
+        "owner": "DropShipDetailPanels",
+        "source": "Source/Station/DropShipDetailPanels.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 26520,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 2628
+        },
+        "owner": "DropShipDetailPanels",
+        "source": "Source/Station/DropShipDetailPanels.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 26527,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 2635
+        },
+        "owner": "DropShipDetailPanels",
+        "source": "Source/Station/DropShipDetailPanels.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 26534,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 2642
+        },
+        "owner": "DropShipDetailPanels",
+        "source": "Source/Station/DropShipDetailPanels.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27019,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 3127
+        },
+        "owner": "HandleHelpTextAction",
+        "source": "Source/Station/HandleHelpTextAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27121,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 3229
+        },
+        "owner": "HandleHelpContentsAction",
+        "source": "Source/Station/HandleHelpContentsAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27685,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3793
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27692,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3800
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27699,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3807
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27706,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3814
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27713,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3821
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27720,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3828
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27727,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3835
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27734,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3842
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27741,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3849
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 27748,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 3856
+        },
+        "owner": "HandleMapPanelEvent",
+        "source": "Source/Station/HandleMapPanelEvent.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 28294,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 4402
+        },
+        "owner": "HandleQueuedMessageClick",
+        "source": "Source/Station/HandleQueuedMessageClick.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 28674,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 4782
+        },
+        "owner": "HandleTradePanelClick",
+        "source": "Source/Station/HandleTradePanelClick.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29062,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 5170
+        },
+        "owner": "HandleEquipmentListAction",
+        "source": "Source/Station/HandleEquipmentListAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29069,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 5177
+        },
+        "owner": "HandleEquipmentListAction",
+        "source": "Source/Station/HandleEquipmentListAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29076,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 5184
+        },
+        "owner": "HandleEquipmentListAction",
+        "source": "Source/Station/HandleEquipmentListAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29819,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 5927
+        },
+        "owner": "HandleSaveSlotAction",
+        "source": "Source/Station/HandleSaveSlotAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29956,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 6064
+        },
+        "owner": "HandleLoadSlotAction",
+        "source": "Source/Station/HandleLoadSlotAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 30025,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 6133
+        },
+        "owner": "ActivateContextMenu",
+        "source": "Source/Station/ActivateContextMenu.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 31242,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 7350
+        },
+        "owner": "ConfirmShipModelTrade",
+        "source": "Source/Station/ConfirmShipModelTrade.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 40520,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 15944
+        },
+        "owner": "RemoveOtherPopups",
+        "source": "Source/Station/RemoveOtherPopups.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 42925,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 18349
+        },
+        "owner": "CloseAllItems",
+        "source": "Source/Station/CloseAllItems.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 43632,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 19056
+        },
+        "owner": "HandleMissionGroupAction",
+        "source": "Source/Station/HandleMissionGroupAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 43639,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 19063
+        },
+        "owner": "HandleMissionGroupAction",
+        "source": "Source/Station/HandleMissionGroupAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 43646,
+          "operation": "JP #C873",
+          "hex": "c373c8",
+          "slot": 4,
+          "offset": 19070
+        },
+        "owner": "HandleMissionGroupAction",
+        "source": "Source/Station/HandleMissionGroupAction.asm"
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 51315,
+          "operation": "CALL #CB1C",
+          "hex": "cd1ccb",
+          "slot": 4,
+          "offset": 26739
+        },
+        "owner": "DropItemDraw",
+        "source": "Source/Station/DropItemDraw.asm"
+      }
+    ],
+    "counts_by_owner": {
+      "DropShipDetailPanels": 5,
+      "HandleHelpTextAction": 1,
+      "HandleHelpContentsAction": 1,
+      "HandleMapPanelEvent": 10,
+      "HandleQueuedMessageClick": 1,
+      "HandleTradePanelClick": 1,
+      "HandleEquipmentListAction": 3,
+      "HandleSaveSlotAction": 1,
+      "HandleLoadSlotAction": 1,
+      "ActivateContextMenu": 1,
+      "ConfirmShipModelTrade": 1,
+      "RemoveOtherPopups": 1,
+      "CloseAllItems": 1,
+      "HandleMissionGroupAction": 3,
+      "DropItemDraw": 1
+    },
+    "common_prefix_roots": [
+      {
+        "name": "HandleHelpTextAction",
+        "original_prefix": [
+          {
+            "address": 27003,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 3111
+          },
+          {
+            "address": 27006,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 3114
+          }
+        ],
+        "direct_drop_sites": [
+          27019
+        ]
+      },
+      {
+        "name": "HandleHelpContentsAction",
+        "original_prefix": [
+          {
+            "address": 27104,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 3212
+          },
+          {
+            "address": 27107,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 3215
+          }
+        ],
+        "direct_drop_sites": [
+          27121
+        ]
+      },
+      {
+        "name": "HandleMapPanelEvent",
+        "original_prefix": [
+          {
+            "address": 27661,
+            "operation": "CALL #CBE2",
+            "hex": "cde2cb",
+            "slot": 4,
+            "offset": 3769
+          },
+          {
+            "address": 27664,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 3772
+          }
+        ],
+        "direct_drop_sites": [
+          27685,
+          27692,
+          27699,
+          27706,
+          27713,
+          27720,
+          27727,
+          27734,
+          27741,
+          27748
+        ]
+      },
+      {
+        "name": "HandleQueuedMessageClick",
+        "original_prefix": [
+          {
+            "address": 28290,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 4398
+          },
+          {
+            "address": 28293,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 4401
+          }
+        ],
+        "direct_drop_sites": [
+          28294
+        ]
+      },
+      {
+        "name": "HandleTradePanelClick",
+        "original_prefix": [
+          {
+            "address": 28657,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 4765
+          },
+          {
+            "address": 28660,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 4768
+          }
+        ],
+        "direct_drop_sites": [
+          28674
+        ]
+      },
+      {
+        "name": "HandleEquipmentListAction",
+        "original_prefix": [
+          {
+            "address": 29045,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 5153
+          },
+          {
+            "address": 29048,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 5156
+          }
+        ],
+        "direct_drop_sites": [
+          29062,
+          29069,
+          29076
+        ]
+      },
+      {
+        "name": "HandleSaveSlotAction",
+        "original_prefix": [
+          {
+            "address": 29729,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 5837
+          },
+          {
+            "address": 29732,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 5840
+          }
+        ],
+        "direct_drop_sites": [
+          29819
+        ]
+      },
+      {
+        "name": "HandleLoadSlotAction",
+        "original_prefix": [
+          {
+            "address": 29866,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 5974
+          },
+          {
+            "address": 29869,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 5977
+          }
+        ],
+        "direct_drop_sites": [
+          29956
+        ]
+      },
+      {
+        "name": "ActivateContextMenu",
+        "original_prefix": [
+          {
+            "address": 30012,
+            "operation": "CALL #CBEB",
+            "hex": "cdebcb",
+            "slot": 4,
+            "offset": 6120
+          },
+          {
+            "address": 30015,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 6123
+          }
+        ],
+        "direct_drop_sites": [
+          30025
+        ]
+      },
+      {
+        "name": "HandleMissionGroupAction",
+        "original_prefix": [
+          {
+            "address": 43608,
+            "operation": "CALL #CBE2",
+            "hex": "cde2cb",
+            "slot": 4,
+            "offset": 19032
+          },
+          {
+            "address": 43611,
+            "operation": "RET C",
+            "hex": "d8",
+            "slot": 4,
+            "offset": 19035
+          }
+        ],
+        "direct_drop_sites": [
+          43632,
+          43639,
+          43646
+        ]
+      }
+    ],
+    "direct_drop_sites_in_these_roots": 23,
+    "original_RepaintItemCore_prefix": [
+      {
+        "address": 52210,
+        "operation": "BIT 7,A",
+        "hex": "cb7f",
+        "slot": 4,
+        "offset": 27634
+      },
+      {
+        "address": 52212,
+        "operation": "SCF",
+        "hex": "37",
+        "slot": 4,
+        "offset": 27636
+      },
+      {
+        "address": 52213,
+        "operation": "RET NZ",
+        "hex": "c0",
+        "slot": 4,
+        "offset": 27637
+      },
+      {
+        "address": 52214,
+        "operation": "OR A",
+        "hex": "b7",
+        "slot": 4,
+        "offset": 27638
+      },
+      {
+        "address": 52215,
+        "operation": "PUSH IX",
+        "hex": "dde5",
+        "slot": 4,
+        "offset": 27639
+      },
+      {
+        "address": 52217,
+        "operation": "PUSH DE",
+        "hex": "d5",
+        "slot": 4,
+        "offset": 27641
+      },
+      {
+        "address": 52218,
+        "operation": "PUSH AF",
+        "hex": "f5",
+        "slot": 4,
+        "offset": 27642
+      },
+      {
+        "address": 52219,
+        "operation": "CALL #9E77",
+        "hex": "cd779e",
+        "slot": 4,
+        "offset": 27643
+      },
+      {
+        "address": 52222,
+        "operation": "CALL #BE38",
+        "hex": "cd38be",
+        "slot": 4,
+        "offset": 27646
+      }
+    ],
+    "original_flag_wrapper": [
+      {
+        "address": 52203,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 27627
+      },
+      {
+        "address": 52204,
+        "operation": "LD A,#37",
+        "hex": "3e37",
+        "slot": 4,
+        "offset": 27628
+      },
+      {
+        "address": 52206,
+        "operation": "LD (#CC17),A",
+        "hex": "3217cc",
+        "slot": 4,
+        "offset": 27630
+      },
+      {
+        "address": 52209,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 27633
+      }
+    ],
+    "original_track_wrapper_from_KeepSelector": [
+      {
+        "address": 52194,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 27618
+      },
+      {
+        "address": 52195,
+        "operation": "LD A,#A7",
+        "hex": "3ea7",
+        "slot": 4,
+        "offset": 27619
+      },
+      {
+        "address": 52197,
+        "operation": "LD (#CC17),A",
+        "hex": "3217cc",
+        "slot": 4,
+        "offset": 27621
+      },
+      {
+        "address": 52200,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 4,
+        "offset": 27624
+      },
+      {
+        "address": 52201,
+        "operation": "JR #CBF2",
+        "hex": "1807",
+        "slot": 4,
+        "offset": 27625
+      }
+    ],
+    "CloseMenuOnRow_fallthrough": {
+      "original_body": [
+        {
+          "address": 51294,
+          "operation": "LD A,(#6308)",
+          "hex": "3a0863",
+          "slot": 4,
+          "offset": 26718
+        },
+        {
+          "address": 51297,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26721
+        },
+        {
+          "address": 51299,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26723
+        },
+        {
+          "address": 51301,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26725
+        },
+        {
+          "address": 51303,
+          "operation": "LD C,A",
+          "hex": "4f",
+          "slot": 4,
+          "offset": 26727
+        },
+        {
+          "address": 51304,
+          "operation": "LD A,(#AEC7)",
+          "hex": "3ac7ae",
+          "slot": 4,
+          "offset": 26728
+        },
+        {
+          "address": 51307,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26731
+        },
+        {
+          "address": 51309,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26733
+        },
+        {
+          "address": 51311,
+          "operation": "SRL A",
+          "hex": "cb3f",
+          "slot": 4,
+          "offset": 26735
+        },
+        {
+          "address": 51313,
+          "operation": "CP C",
+          "hex": "b9",
+          "slot": 4,
+          "offset": 26737
+        },
+        {
+          "address": 51314,
+          "operation": "RET NZ",
+          "hex": "c0",
+          "slot": 4,
+          "offset": 26738
+        }
+      ],
+      "continuation_PC": 51315
+    },
+    "grouped_removal_parent_contexts": {
+      "numeric_group_target_sites": [
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 30038,
+            "operation": "JP Z,#A781",
+            "hex": "ca81a7",
+            "slot": 4,
+            "offset": 6146
+          },
+          "owner": "ActivateContextMenu",
+          "source": "Source/Station/ActivateContextMenu.asm",
+          "numeric_target": 42881
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 31245,
+            "operation": "CALL #6780",
+            "hex": "cd8067",
+            "slot": 4,
+            "offset": 7353
+          },
+          "owner": "ConfirmShipModelTrade",
+          "source": "Source/Station/ConfirmShipModelTrade.asm",
+          "numeric_target": 26496
+        },
+        {
+          "region": "Action",
+          "instruction": {
+            "address": 43218,
+            "operation": "CALL #6780",
+            "hex": "cd8067",
+            "slot": 17,
+            "offset": 18642
+          },
+          "owner": "UpdateFrame",
+          "source": "Source/Action/UpdateFrame.asm",
+          "numeric_target": 26496
+        }
+      ],
+      "Station_ship_direct_caller": "ConfirmShipModelTrade",
+      "original_ship_action_fallthrough": [
+        {
+          "address": 26484,
+          "operation": "CALL #CBEB",
+          "hex": "cdebcb",
+          "slot": 4,
+          "offset": 2592
+        },
+        {
+          "address": 26487,
+          "operation": "RET C",
+          "hex": "d8",
+          "slot": 4,
+          "offset": 2595
+        },
+        {
+          "address": 26488,
+          "operation": "DEC A",
+          "hex": "3d",
+          "slot": 4,
+          "offset": 2596
+        },
+        {
+          "address": 26489,
+          "operation": "JR Z,#67AA",
+          "hex": "282f",
+          "slot": 4,
+          "offset": 2597
+        },
+        {
+          "address": 26491,
+          "operation": "CALL #C85E",
+          "hex": "cd5ec8",
+          "slot": 4,
+          "offset": 2599
+        },
+        {
+          "address": 26494,
+          "operation": "JR NZ,#67A9",
+          "hex": "2029",
+          "slot": 4,
+          "offset": 2602
+        }
+      ],
+      "ship_action_continuation_PC": 26496,
+      "original_context_menu_command_prefix": [
+        {
+          "address": 30012,
+          "operation": "CALL #CBEB",
+          "hex": "cdebcb",
+          "slot": 4,
+          "offset": 6120
+        },
+        {
+          "address": 30015,
+          "operation": "RET C",
+          "hex": "d8",
+          "slot": 4,
+          "offset": 6123
+        },
+        {
+          "address": 30016,
+          "operation": "DEC A",
+          "hex": "3d",
+          "slot": 4,
+          "offset": 6124
+        },
+        {
+          "address": 30017,
+          "operation": "JP Z,#7549",
+          "hex": "ca4975",
+          "slot": 4,
+          "offset": 6125
+        },
+        {
+          "address": 30020,
+          "operation": "CALL #C85E",
+          "hex": "cd5ec8",
+          "slot": 4,
+          "offset": 6128
+        },
+        {
+          "address": 30023,
+          "operation": "RET Z",
+          "hex": "c8",
+          "slot": 4,
+          "offset": 6131
+        },
+        {
+          "address": 30024,
+          "operation": "RET",
+          "hex": "c9",
+          "slot": 4,
+          "offset": 6132
+        },
+        {
+          "address": 30025,
+          "operation": "CALL #C873",
+          "hex": "cd73c8",
+          "slot": 4,
+          "offset": 6133
+        },
+        {
+          "address": 30028,
+          "operation": "LD A,(#757A)",
+          "hex": "3a7a75",
+          "slot": 4,
+          "offset": 6136
+        },
+        {
+          "address": 30031,
+          "operation": "INC A",
+          "hex": "3c",
+          "slot": 4,
+          "offset": 6139
+        },
+        {
+          "address": 30032,
+          "operation": "RET Z",
+          "hex": "c8",
+          "slot": 4,
+          "offset": 6140
+        },
+        {
+          "address": 30033,
+          "operation": "DEC A",
+          "hex": "3d",
+          "slot": 4,
+          "offset": 6141
+        },
+        {
+          "address": 30034,
+          "operation": "JP Z,#A770",
+          "hex": "ca70a7",
+          "slot": 4,
+          "offset": 6142
+        },
+        {
+          "address": 30037,
+          "operation": "DEC A",
+          "hex": "3d",
+          "slot": 4,
+          "offset": 6145
+        },
+        {
+          "address": 30038,
+          "operation": "JP Z,#A781",
+          "hex": "ca81a7",
+          "slot": 4,
+          "offset": 6146
+        }
+      ],
+      "CloseAll_command_row": 1,
+      "row_filter_direct_sites": [
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 26491,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 2599
+          },
+          "owner": "HandleShipModelAction",
+          "source": "Source/Station/HandleShipModelAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 26689,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 2797
+          },
+          "owner": "HandleModelPreviewClick",
+          "source": "Source/Station/HandleModelPreviewClick.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 26909,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3017
+          },
+          "owner": "HandleModelDescriptionClick",
+          "source": "Source/Station/HandleModelDescriptionClick.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 27010,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3118
+          },
+          "owner": "HandleHelpTextAction",
+          "source": "Source/Station/HandleHelpTextAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 27112,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3220
+          },
+          "owner": "HandleHelpContentsAction",
+          "source": "Source/Station/HandleHelpContentsAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 27278,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3386
+          },
+          "owner": "HandleEquipmentInfoAction",
+          "source": "Source/Station/HandleEquipmentInfoAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 27380,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3488
+          },
+          "owner": "HandleEnvironmentAction",
+          "source": "Source/Station/HandleEnvironmentAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 27676,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 3784
+          },
+          "owner": "HandleMapPanelEvent",
+          "source": "Source/Station/HandleMapPanelEvent.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 28109,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 4217
+          },
+          "owner": "HandleDecodedMessageClick",
+          "source": "Source/Station/HandleDecodedMessageClick.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 28324,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 4432
+          },
+          "owner": "ProcessMissionAction",
+          "source": "Source/Station/ProcessMissionAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 28459,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 4567
+          },
+          "owner": "ProcessMissionAction",
+          "source": "Source/Station/ProcessMissionAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 28665,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 4773
+          },
+          "owner": "HandleTradePanelClick",
+          "source": "Source/Station/HandleTradePanelClick.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 29053,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 5161
+          },
+          "owner": "HandleEquipmentListAction",
+          "source": "Source/Station/HandleEquipmentListAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 29737,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 5845
+          },
+          "owner": "HandleSaveSlotAction",
+          "source": "Source/Station/HandleSaveSlotAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 29874,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 5982
+          },
+          "owner": "HandleLoadSlotAction",
+          "source": "Source/Station/HandleLoadSlotAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 30020,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 6128
+          },
+          "owner": "ActivateContextMenu",
+          "source": "Source/Station/ActivateContextMenu.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 30116,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 6224
+          },
+          "owner": "HandleGameSettingsAction",
+          "source": "Source/Station/HandleGameSettingsAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 30337,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 6445
+          },
+          "owner": "HandleSystemInfoAction",
+          "source": "Source/Station/HandleSystemInfoAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 30787,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 6895
+          },
+          "owner": "HandleSystemMapAction",
+          "source": "Source/Station/HandleSystemMapAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 31057,
+            "operation": "JP #C85E",
+            "hex": "c35ec8",
+            "slot": 4,
+            "offset": 7165
+          },
+          "owner": "HandleWelcomeAction",
+          "source": "Source/Station/HandleWelcomeAction.asm",
+          "numeric_target": 51294
+        },
+        {
+          "region": "Station",
+          "instruction": {
+            "address": 43616,
+            "operation": "CALL #C85E",
+            "hex": "cd5ec8",
+            "slot": 4,
+            "offset": 19040
+          },
+          "owner": "HandleMissionGroupAction",
+          "source": "Source/Station/HandleMissionGroupAction.asm",
+          "numeric_target": 51294
+        }
+      ],
+      "row_filter_normal_roots": [
+        {
+          "name": "ActivateContextMenu",
+          "original_prefix": [
+            {
+              "address": 30012,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 6120
+            },
+            {
+              "address": 30015,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 6123
+            }
+          ],
+          "row_filter_call_PCs": [
+            30020
+          ]
+        },
+        {
+          "name": "HandleDecodedMessageClick",
+          "original_prefix": [
+            {
+              "address": 28101,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 4209
+            },
+            {
+              "address": 28104,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 4212
+            }
+          ],
+          "row_filter_call_PCs": [
+            28109
+          ]
+        },
+        {
+          "name": "HandleEnvironmentAction",
+          "original_prefix": [
+            {
+              "address": 27372,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 3480
+            },
+            {
+              "address": 27375,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3483
+            }
+          ],
+          "row_filter_call_PCs": [
+            27380
+          ]
+        },
+        {
+          "name": "HandleEquipmentInfoAction",
+          "original_prefix": [
+            {
+              "address": 27270,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 3378
+            },
+            {
+              "address": 27273,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3381
+            }
+          ],
+          "row_filter_call_PCs": [
+            27278
+          ]
+        },
+        {
+          "name": "HandleEquipmentListAction",
+          "original_prefix": [
+            {
+              "address": 29045,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 5153
+            },
+            {
+              "address": 29048,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 5156
+            }
+          ],
+          "row_filter_call_PCs": [
+            29053
+          ]
+        },
+        {
+          "name": "HandleGameSettingsAction",
+          "original_prefix": [
+            {
+              "address": 30108,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 6216
+            },
+            {
+              "address": 30111,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 6219
+            }
+          ],
+          "row_filter_call_PCs": [
+            30116
+          ]
+        },
+        {
+          "name": "HandleHelpContentsAction",
+          "original_prefix": [
+            {
+              "address": 27104,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 3212
+            },
+            {
+              "address": 27107,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3215
+            }
+          ],
+          "row_filter_call_PCs": [
+            27112
+          ]
+        },
+        {
+          "name": "HandleHelpTextAction",
+          "original_prefix": [
+            {
+              "address": 27003,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 3111
+            },
+            {
+              "address": 27006,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3114
+            }
+          ],
+          "row_filter_call_PCs": [
+            27010
+          ]
+        },
+        {
+          "name": "HandleLoadSlotAction",
+          "original_prefix": [
+            {
+              "address": 29866,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 5974
+            },
+            {
+              "address": 29869,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 5977
+            }
+          ],
+          "row_filter_call_PCs": [
+            29874
+          ]
+        },
+        {
+          "name": "HandleMapPanelEvent",
+          "original_prefix": [
+            {
+              "address": 27661,
+              "operation": "CALL #CBE2",
+              "hex": "cde2cb",
+              "slot": 4,
+              "offset": 3769
+            },
+            {
+              "address": 27664,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3772
+            }
+          ],
+          "row_filter_call_PCs": [
+            27676
+          ]
+        },
+        {
+          "name": "HandleMissionGroupAction",
+          "original_prefix": [
+            {
+              "address": 43608,
+              "operation": "CALL #CBE2",
+              "hex": "cde2cb",
+              "slot": 4,
+              "offset": 19032
+            },
+            {
+              "address": 43611,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 19035
+            }
+          ],
+          "row_filter_call_PCs": [
+            43616
+          ]
+        },
+        {
+          "name": "HandleModelDescriptionClick",
+          "original_prefix": [
+            {
+              "address": 26902,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 3010
+            },
+            {
+              "address": 26905,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 3013
+            }
+          ],
+          "row_filter_call_PCs": [
+            26909
+          ]
+        },
+        {
+          "name": "HandleModelPreviewClick",
+          "original_prefix": [
+            {
+              "address": 26682,
+              "operation": "CALL #CBE0",
+              "hex": "cde0cb",
+              "slot": 4,
+              "offset": 2790
+            },
+            {
+              "address": 26685,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 2793
+            }
+          ],
+          "row_filter_call_PCs": [
+            26689
+          ]
+        },
+        {
+          "name": "HandleSaveSlotAction",
+          "original_prefix": [
+            {
+              "address": 29729,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 5837
+            },
+            {
+              "address": 29732,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 5840
+            }
+          ],
+          "row_filter_call_PCs": [
+            29737
+          ]
+        },
+        {
+          "name": "HandleShipModelAction",
+          "original_prefix": [
+            {
+              "address": 26484,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 2592
+            },
+            {
+              "address": 26487,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 2595
+            }
+          ],
+          "row_filter_call_PCs": [
+            26491
+          ]
+        },
+        {
+          "name": "HandleSystemInfoAction",
+          "original_prefix": [
+            {
+              "address": 30329,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 6437
+            },
+            {
+              "address": 30332,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 6440
+            }
+          ],
+          "row_filter_call_PCs": [
+            30337
+          ]
+        },
+        {
+          "name": "HandleSystemMapAction",
+          "original_prefix": [
+            {
+              "address": 30779,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 6887
+            },
+            {
+              "address": 30782,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 6890
+            }
+          ],
+          "row_filter_call_PCs": [
+            30787
+          ]
+        },
+        {
+          "name": "HandleTradePanelClick",
+          "original_prefix": [
+            {
+              "address": 28657,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 4765
+            },
+            {
+              "address": 28660,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 4768
+            }
+          ],
+          "row_filter_call_PCs": [
+            28665
+          ]
+        },
+        {
+          "name": "HandleWelcomeAction",
+          "original_prefix": [
+            {
+              "address": 31051,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 7159
+            },
+            {
+              "address": 31054,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 7162
+            }
+          ],
+          "row_filter_call_PCs": [
+            31057
+          ]
+        },
+        {
+          "name": "ProcessMissionAction",
+          "original_prefix": [
+            {
+              "address": 28316,
+              "operation": "CALL #CBEB",
+              "hex": "cdebcb",
+              "slot": 4,
+              "offset": 4424
+            },
+            {
+              "address": 28319,
+              "operation": "RET C",
+              "hex": "d8",
+              "slot": 4,
+              "offset": 4427
+            }
+          ],
+          "row_filter_call_PCs": [
+            28324,
+            28459
+          ]
+        }
+      ],
+      "row_filter_call_sites": 21,
+      "row_filter_root_count": 20,
+      "full_Track_entry_first_instruction": {
+        "address": 52192,
+        "operation": "RES 7,A",
+        "hex": "cbbf",
+        "slot": 4,
+        "offset": 27616
+      },
+      "phase_alias": {
+        "region": "Action",
+        "source": "Source/Action/UpdateBodyMotion.asm",
+        "target_owner": "UpdateBodyMotion",
+        "original_first_instruction": {
+          "address": 26496,
+          "operation": "LD HL,#8000",
+          "hex": "210080",
+          "slot": 17,
+          "offset": 2493
+        },
+        "same_CPU_address_different_loaded_program": true,
+        "Station_group_call_not_inferred": true
+      },
+      "ship_callback_entry_Active_zero_requires_CloseActiveItem_callback_contract": true,
+      "all_indirect_or_internal_parent_entries_excluded": false
+    },
+    "normal_root_continuation_implies_prior_CloseActiveItem_call": true,
+    "assumptions": [
+      "entry through the listed normal handler Entry, original opcodes and operands",
+      "ordinary balanced child returns, no IRQ NMI or external code modification"
+    ],
+    "Active_zero_without_callback_contract_inferred": false,
+    "internal_entry_origins_all_indirect_transfers_and_full_drop_lifecycle_proved": false
+  },
+  "explicit_callback_paths": 22,
+  "preserved_dispatcher_HL_paths": 1,
+  "Station_absolute_operand_writers": [
+    {
+      "PC": 40592,
+      "operation": "LD (#9E8B),HL",
+      "width": 2
+    },
+    {
+      "PC": 52257,
+      "operation": "LD (#CCA4),HL",
+      "width": 2
+    },
+    {
+      "PC": 52364,
+      "operation": "LD (#9E8B),HL",
+      "width": 2
+    },
+    {
+      "PC": 52390,
+      "operation": "LD (#9E8B),HL",
+      "width": 2
+    }
+  ],
+  "EmptyCallback": 39512,
+  "Callback_operand": 40587,
+  "NextCallback_operand": 52388,
+  "original_route_and_operand_integrity_required": true,
+  "installation_after_normal_return_is_conditional": true,
+  "direct_targets_in_map_close_branch": false,
+  "callback_transitive_effects_and_selected_key_survival_proved": false,
+  "all_indirect_or_block_writers_or_game_states_proved": false,
+  "CPU_execution": true,
+  "CPU_scope": "1280 local original Flags writer fixtures only",
+  "assembly_executed": false,
+  "native_execution": false
+}

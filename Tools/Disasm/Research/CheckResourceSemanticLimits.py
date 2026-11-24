@@ -190,6 +190,43 @@ def inspect_bank_known_load_routes():
     return report
 
 
+def basic_buffer_tail_release_provenance(sources,manifest):
+    """Опубликованная копия подтверждает сохранность, но не прежний смысл буферных байтов."""
+    from zipfile import ZipFile
+    archive_path=ROOT/'Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSDC.zip'
+    archive_hash=hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    assert archive_hash=='64b2ee1805282a7f8f5bbcd5d71b0df3a1c5f46448f424ccaceaa79f403b961c'
+    with ZipFile(archive_path) as archive:
+        scl=archive.read('AWAK_SDC.SCL')
+    assert hashlib.sha256(scl).hexdigest()=='91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d'
+    assert scl[:8]==b'SINCLAIR' and scl[8]==28
+    assert int.from_bytes(scl[-4:],'little')==sum(scl[:-4])
+    header=scl[9:23]
+    assert header[:9]==b'_awaken_B'
+    assert int.from_bytes(header[9:11],'little')==int.from_bytes(header[11:13],'little')==119
+    allocation_start=9+14*scl[8]
+    allocation_length=header[13]*256
+    assert allocation_length==len(sources[3])==11520
+    assert scl[allocation_start:allocation_start+allocation_length]==sources[3]
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+    entry=next(row for row in manifest['entries'] if row['slot']==3)
+    assert disk[entry['offset']:entry['offset']+allocation_length]==sources[3]
+    path=ROOT/'Source/Resources/03_AWAKEN/FirstSectorBufferTail.bin'
+    tail=path.read_bytes()
+    assert len(tail)==112 and tail==sources[3][0x90:0x100]
+    assert tail==scl[allocation_start+0x90:allocation_start+0x100]
+    return dict(archive=archive_path.relative_to(ROOT).as_posix(),archive_sha256=archive_hash,
+        member='AWAK_SDC.SCL',member_sha256=hashlib.sha256(scl).hexdigest(),
+        SCL_entry=0,published_file_key='_awaken_B',logical_bytes=119,
+        physical_file_bytes_matched=allocation_length,physical_file_start=allocation_start,
+        file_range=[0x90,0x100],SCL_range=[allocation_start+0x90,allocation_start+0x100],
+        resource_path=path.relative_to(ROOT).as_posix(),resource_sha256=hashlib.sha256(tail).hexdigest(),
+        published_copy_provenance_established=True,
+        initial_buffer_contents_origin_proved=False,individual_byte_purpose_proved=False,
+        later_game_consumers_excluded=False,assembly_executed=False)
+
+
 def main():
     reports=ROOT/'Tools/Disasm/Reports';raw=(reports/'SourceMap.json').read_bytes();sm=json.loads(raw);groups=[]
     manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -343,6 +380,7 @@ def main():
                 scope='original_tokenized_RUN_through_TRDOS_and_BASIC_to_first_USR',
                 later_disk_sector_reads_excluded=False,source_bytes_provenance_established=False,
                 whole_game_unusedness_proved=False,native_execution=False)
+            groups[-1]['published_copy_provenance']=basic_buffer_tail_release_provenance(sources,manifest)
     assert [g['physical_bytes'] for g in groups]==[89046,408,1200,528,1524,18676,3729,2558,71,42,458,1259,28,256,175,720,252,4,203,336,13,109,8,832,305,4,186,24,5,60,9,10,10,160,91,12,13,16,29,9,112,34,41,2,5,2,2,2,67]
     result=dict(passed=True,method='explicit_separation_of_format_proof_and_game_use_proof',
         source_map_sha256=hashlib.sha256(raw).hexdigest(),groups=groups,

@@ -1,0 +1,343 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "361ea2108f9e24fdaa89f52e0686b3a9c8c3e5a735b3830046a540228443eb61",
+  "IRQ_domain_source_sha256": "336ff029af5b29cbc34f1d857f439a52986c430b3d619035c6cfddb01768f9ff",
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "source_resource": {
+    "slot": 17,
+    "offset": 39521,
+    "length": 672,
+    "path": "Source/Resources/17_ACTION/Unclassified9A61_9D01.bin",
+    "sha256": "f792b7f860bb94e55760c0daa727d58d13ba96276a2b52f29a645c8e08e73ec1",
+    "kind": "unclassified",
+    "origin": null
+  },
+  "CPU_range_end_exclusive": [
+    64097,
+    64769
+  ],
+  "file_offset_range_end_exclusive": [
+    39521,
+    40193
+  ],
+  "intended_upper_bank": 0,
+  "profiles": [
+    {
+      "ROM": "48.rom",
+      "ROM_sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "graph_instructions": 193,
+      "control_states": 194,
+      "checked_bytes": 672,
+      "possible_accesses": [],
+      "left_control": {
+        "address": 64096,
+        "indexed_pcs": [
+          69
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [],
+        "stack_access_possible": false,
+        "access_possible": true
+      },
+      "right_control": {
+        "address": 64769,
+        "indexed_pcs": [
+          767,
+          779
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [],
+        "stack_access_possible": false,
+        "access_possible": true
+      },
+      "stack_range_end_exclusive": [
+        49130,
+        49146
+      ],
+      "all_256_noise_copy_R_values_and_initial_system_IY": true,
+      "indexed_other_indirect_absolute_word_and_stack_checked": true,
+      "original_noise_HALT_stack_and_no_nested_IRQ_required": true
+    },
+    {
+      "ROM": "128-1.rom",
+      "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "graph_instructions": 564,
+      "control_states": 975,
+      "checked_bytes": 672,
+      "possible_accesses": [],
+      "left_control": {
+        "address": 64096,
+        "indexed_pcs": [
+          69
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [],
+        "stack_access_possible": false,
+        "access_possible": true
+      },
+      "right_control": {
+        "address": 64769,
+        "indexed_pcs": [
+          767,
+          779,
+          14448
+        ],
+        "other_indirect_pcs": [],
+        "absolute_pcs": [],
+        "stack_access_possible": false,
+        "access_possible": true
+      },
+      "stack_range_end_exclusive": [
+        49114,
+        49146
+      ],
+      "all_256_noise_copy_R_values_and_initial_system_IY": true,
+      "indexed_other_indirect_absolute_word_and_stack_checked": true,
+      "original_noise_HALT_stack_and_no_nested_IRQ_required": true
+    }
+  ],
+  "resource_still_unclassified": true,
+  "original_absolute_access_inspection": {
+    "instructions_physically_checked": 50959,
+    "absolute_memory_operands_checked": 4315,
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "numeric_overlaps": [
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64074,
+          "operation": "LD (#FA67),HL",
+          "hex": "2267fa",
+          "slot": 21,
+          "offset": 3658
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64103,
+          64104
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Horizontal",
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64077,
+          "operation": "LD (#FA6D),BC",
+          "hex": "ed436dfa",
+          "slot": 21,
+          "offset": 3661
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64109,
+          64110
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Vertical",
+        "gap_written_in_verified_caller_context": false
+      },
+      {
+        "region": "Voxel",
+        "instruction": {
+          "address": 64081,
+          "operation": "LD (#FA6A),DE",
+          "hex": "ed536afa",
+          "slot": 21,
+          "offset": 3665
+        },
+        "mode": "write",
+        "touched_addresses": [
+          64106,
+          64107
+        ],
+        "required_physical_bank": 3,
+        "physical_gap_bank": 0,
+        "target": "VoxelProjectionState.Depth",
+        "gap_written_in_verified_caller_context": false
+      }
+    ],
+    "original_bank_selecting_caller": [
+      {
+        "address": 28182,
+        "operation": "LD A,#13",
+        "hex": "3e13",
+        "slot": 17,
+        "offset": 4179
+      },
+      {
+        "address": 28184,
+        "operation": "CALL #AB1B",
+        "hex": "cd1bab",
+        "slot": 17,
+        "offset": 4181
+      },
+      {
+        "address": 28187,
+        "operation": "EX AF,AF'",
+        "hex": "08",
+        "slot": 17,
+        "offset": 4184
+      },
+      {
+        "address": 28188,
+        "operation": "PUSH IX",
+        "hex": "dde5",
+        "slot": 17,
+        "offset": 4185
+      },
+      {
+        "address": 28190,
+        "operation": "CALL #FA3A",
+        "hex": "cd3afa",
+        "slot": 17,
+        "offset": 4187
+      }
+    ],
+    "original_selector": [
+      {
+        "address": 43803,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 17,
+        "offset": 19227
+      },
+      {
+        "address": 43804,
+        "operation": "LD BC,#7FFD",
+        "hex": "01fd7f",
+        "slot": 17,
+        "offset": 19228
+      },
+      {
+        "address": 43807,
+        "operation": "OUT (C),A",
+        "hex": "ed79",
+        "slot": 17,
+        "offset": 19231
+      },
+      {
+        "address": 43809,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 17,
+        "offset": 19233
+      },
+      {
+        "address": 43810,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 17,
+        "offset": 19234
+      }
+    ],
+    "original_projection_prefix": [
+      {
+        "address": 64058,
+        "operation": "SUB #06",
+        "hex": "d606",
+        "slot": 21,
+        "offset": 3642
+      },
+      {
+        "address": 64060,
+        "operation": "NEG",
+        "hex": "ed44",
+        "slot": 21,
+        "offset": 3644
+      },
+      {
+        "address": 64062,
+        "operation": "LD (#F9FA),A",
+        "hex": "32faf9",
+        "slot": 21,
+        "offset": 3646
+      },
+      {
+        "address": 64065,
+        "operation": "LD (#FA1D),A",
+        "hex": "321dfa",
+        "slot": 21,
+        "offset": 3649
+      },
+      {
+        "address": 64068,
+        "operation": "LD A,C",
+        "hex": "79",
+        "slot": 21,
+        "offset": 3652
+      },
+      {
+        "address": 64069,
+        "operation": "LD C,E",
+        "hex": "4b",
+        "slot": 21,
+        "offset": 3653
+      },
+      {
+        "address": 64070,
+        "operation": "LD E,A",
+        "hex": "5f",
+        "slot": 21,
+        "offset": 3654
+      },
+      {
+        "address": 64071,
+        "operation": "LD A,B",
+        "hex": "78",
+        "slot": 21,
+        "offset": 3655
+      },
+      {
+        "address": 64072,
+        "operation": "LD B,D",
+        "hex": "42",
+        "slot": 21,
+        "offset": 3656
+      },
+      {
+        "address": 64073,
+        "operation": "LD D,A",
+        "hex": "57",
+        "slot": 21,
+        "offset": 3657
+      },
+      {
+        "address": 64074,
+        "operation": "LD (#FA67),HL",
+        "hex": "2267fa",
+        "slot": 21,
+        "offset": 3658
+      },
+      {
+        "address": 64077,
+        "operation": "LD (#FA6D),BC",
+        "hex": "ed436dfa",
+        "slot": 21,
+        "offset": 3661
+      },
+      {
+        "address": 64081,
+        "operation": "LD (#FA6A),DE",
+        "hex": "ed536afa",
+        "slot": 21,
+        "offset": 3665
+      }
+    ],
+    "word_predecessor_and_16bit_wrap_checked": true,
+    "absolute_decoder_source_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+    "assumptions": [
+      "original ResumeVisualEffect path, paging unlocked, valid fixed-RAM stack",
+      "original VOXAL opcodes in bank 3, no IRQ NMI or external paging change"
+    ],
+    "all_computed_block_stack_generated_or_unregistered_accesses_excluded": false
+  },
+  "other_game_consumers_and_writers_or_global_unusedness_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import re
+from pathlib import Path
 from zipfile import ZipFile
 
 from CheckStationFlightCycle import ROOT, payload
@@ -122,9 +123,11 @@ def inspect_literal_record11_aliases():
     canonical = [0xA100 + 0x40 * index + 0x11 for index in range(26)]
     player_alias = 0xA780 + 0x11
     watched = set(canonical) | {player_alias}
-    pointer_starts = watched | {address - 1 for address in watched}
+    upper_watched = {address + 0x4000 for address in watched}
+    all_watched = watched | upper_watched
+    pointer_starts = all_watched | {address - 1 for address in all_watched}
     regions = {'Action', 'ActionBoot', 'Controls', 'ThreeD', 'Voxel'}
-    counts, accesses, pointers = {}, [], []
+    counts, accesses, pointers, upper_accesses, upper_pointers = {}, [], [], [], []
     pair = r'(?:HL|DE|BC|SP|IX|IY)'
     for region in flow:
         if region['name'] not in regions:
@@ -141,22 +144,56 @@ def inspect_literal_record11_aliases():
                 target = int(match[1], 16)
                 word = re.fullmatch(r'LD ' + pair + r',\(#[0-9A-F]{4}\)|LD \(#[0-9A-F]{4}\),' + pair, operation)
                 width = 2 if word else 1
-                touched = watched.intersection(range(target, target + width))
+                touched = all_watched.intersection(range(target, target + width))
                 if touched:
-                    accesses.append(dict(region=region['name'], pc=row['address'], operation=operation,
-                                         width=width, addresses=sorted(touched)))
+                    result = upper_accesses if touched <= upper_watched else accesses
+                    result.append(dict(region=region['name'], pc=row['address'], operation=operation,
+                                       width=width, addresses=sorted(touched)))
             match = re.fullmatch(r'LD ' + pair + r',#([0-9A-F]{4})', operation)
             if match and int(match[1], 16) in pointer_starts:
-                pointers.append(dict(region=region['name'], pc=row['address'], operation=operation))
+                address = int(match[1], 16)
+                result = upper_pointers if address >= 0xC000 else pointers
+                result.append(dict(region=region['name'], pc=row['address'], operation=operation))
     assert set(counts) == regions and sum(counts.values()) == 25702
     assert len(canonical) == 26 and len(watched) == 27
     assert not accesses and not pointers
+    assert not upper_accesses
+    assert [(row['region'],row['pc'],row['operation']) for row in upper_pointers] == [
+        ('Controls',0xE107,'LD DE,#E211'),('Controls',0xE145,'LD DE,#E211')]
+    # Проверка реального ресурса Controls, числовой адрес верхнего окна не определяет физический банк.
+    symbols_path=reports/'Symbols.json';symbols=json.loads(symbols_path.read_bytes())
+    assert symbols['ControlsThreeRowGlyphs.Solid00']==0xE211
+    map_path=reports/'SourceMap.json';mapping=json.loads(map_path.read_bytes())
+    glyphs=[row for row in mapping if row['path']=='Source/Controls/Data/ThreeRowGlyphs.asm']
+    assert len(glyphs)==1
+    glyphs=glyphs[0]
+    assert glyphs['slot']==23 and glyphs['origin']==0xE1B1 and glyphs['length']==192
+    glyph_start=entries[23]['offset']+glyphs['offset']
+    assert sha256(disk[glyph_start:glyph_start+192]).hexdigest()==glyphs['sha256']
+    control={row['address']:row for group in flow if group['name']=='Controls' for row in group['instructions']}
+    for pc,operation in {0xE10A:'JP P,#E110',0xE10D:'LD DE,#E241',0xE110:'CALL #E14E',
+                         0xE148:'JP P,#E14E',0xE14B:'LD DE,#E241'}.items():
+        assert control[pc]['operation']==operation
+    helper=[row for pc,row in control.items() if 0xE14E<=pc<0xE191]
+    assert helper and all(not row['operation'].startswith(('OUT ','CALL ','RST ')) for row in helper)
+    for row in upper_pointers:
+        row.update(pointed_symbol='ControlsThreeRowGlyphs.Solid00',expected_upper_bank=1,
+            source=glyphs['path'],bank2_numeric_alias=0xA211,
+            original_Control_bank1_fetch_helper_and_no_IRQ_required=True,
+            physical_Record_Unknown11_access_in_qualified_context=False,
+            arbitrary_paging_or_copied_code_contexts_excluded=False)
     result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        source_map_sha256=sha256(map_path.read_bytes()).hexdigest(),
+        symbols_sha256=sha256(symbols_path.read_bytes()).hexdigest(),
         control_flow_sha256=sha256(flow_bytes).hexdigest(), original_instruction_counts=counts,
         original_instructions_checked=sum(counts.values()), canonical_Record_Unknown11_addresses=canonical,
         separate_PLAYER_alias_address=player_alias, PLAYER_alias_role_not_assigned_from_record_type=True,
         absolute_byte_and_overlapping_word_accesses=accesses,
         immediate_register_pair_pointers_to_fields_or_previous_byte=pointers,
+        upper_bank2_numeric_alias_addresses=sorted(upper_watched),
+        upper_alias_absolute_byte_and_word_accesses=upper_accesses,
+        upper_alias_immediate_pointer_candidates=upper_pointers,
         word_access_starting_one_byte_before_field_included=True,
         indexed_and_computed_pointer_accesses_not_excluded=True,
         block_stack_and_ROM_accesses_not_excluded=True,
@@ -237,6 +274,11 @@ def main():
         assert original[row['offset']:row['offset'] + len(bytes.fromhex(encoded))] == bytes.fromhex(encoded)
         ownership_operations.append(dict(address=address, operation=operation, hex=encoded))
     report = dict(passed=True, control_flow_sha256=sha256(flow_bytes).hexdigest(),
+                  producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  functions_sha256=sha256((reports / 'Functions.json').read_bytes()).hexdigest(),
+                  original_disk_sha256=companion_regions['original_disk_sha256'],
+                  indexed_source_sha256={path: sha256((ROOT / path).read_bytes()).hexdigest()
+                      for path in sorted({row['path'] for row in companion_regions['indexed_accesses']})},
                   cross_bank_indexed_operand_audit=companion_regions,
                   indexed_object_accesses=rows, excluded_visual_effect_access=0x6DF4,
                   indirect_pickup_reader=indirect + 8, indexed_contexts_audited=True,
@@ -257,6 +299,10 @@ def main():
                   whole_program_indirect_accesses_excluded=False, assembly_executed=False)
     for name in report['original_function_models_used']:
         assert json.loads((reports / name).read_bytes())['passed']
+    report['original_function_model_sha256'] = {
+        name: sha256((reports / name).read_bytes()).hexdigest()
+        for name in report['original_function_models_used']}
+    report['retained_function_models_rerun_in_this_check'] = False
     (reports / 'ActionRecordByte11RolesVerification.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Сверены 25702 инструкции, 14 индексных обращений объекта, два обращения высоты эффекта и косвенный подбор.')

@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "98a160b551fe63b3ee3bf4658ed8549c8ec76f7af16e455a6323cc68b0ec6b4b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "reused_counts_report_sha256": "7a19916556add23dee9ce834bde3b0735a102d743ae04ca6411ed9cf13929c98",
+  "reused_counts_CPU_execution_repeated": false,
+  "clamp_CPU_cases": 1024,
+  "freshness_negative_control": {
+    "counter": 30,
+    "height": 17,
+    "actual_clamped_extent": 104,
+    "market_base": 0,
+    "late_failure_sum": 104,
+    "conditional_speed_address": 38962,
+    "full_hover_or_reachability_executed": false
+  },
+  "absolute_station_ShipsRow_writers": [
+    [
+      26588,
+      "LD (#67D7),A"
+    ],
+    [
+      26604,
+      "LD (#67D7),A"
+    ],
+    [
+      32297,
+      "LD (#67D7),A"
+    ]
+  ],
+  "redraw_FF_store_PC": 26604,
+  "closures": [
+    {
+      "base": 0,
+      "fresh_counter_domain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pixel_extents": [
+        0,
+        8,
+        16,
+        24,
+        32
+      ],
+      "ShipsRow_closure": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        16,
+        24,
+        32,
+        255
+      ],
+      "sums_if_row_is_copied_to_RowOperand": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        16,
+        24,
+        32
+      ],
+      "fixed_point_rounds": 2
+    },
+    {
+      "base": 1,
+      "fresh_counter_domain": [
+        1,
+        2,
+        3
+      ],
+      "pixel_extents": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "ShipsRow_closure": [
+        0,
+        1,
+        2,
+        8,
+        16,
+        24,
+        255
+      ],
+      "sums_if_row_is_copied_to_RowOperand": [
+        1,
+        2,
+        3,
+        9,
+        17,
+        25
+      ],
+      "fixed_point_rounds": 2
+    },
+    {
+      "base": 2,
+      "fresh_counter_domain": [
+        1,
+        2
+      ],
+      "pixel_extents": [
+        0,
+        8,
+        16
+      ],
+      "ShipsRow_closure": [
+        0,
+        1,
+        8,
+        16,
+        255
+      ],
+      "sums_if_row_is_copied_to_RowOperand": [
+        2,
+        3,
+        10,
+        18
+      ],
+      "fixed_point_rounds": 2
+    },
+    {
+      "base": 3,
+      "fresh_counter_domain": [
+        1
+      ],
+      "pixel_extents": [
+        0,
+        8
+      ],
+      "ShipsRow_closure": [
+        0,
+        8,
+        255
+      ],
+      "sums_if_row_is_copied_to_RowOperand": [
+        3,
+        11
+      ],
+      "fixed_point_rounds": 2
+    }
+  ],
+  "induction_uses_documented_UpdateRowHover_and_GetPointerRow_contracts": true,
+  "successful_row_and_late_height_return_included": true,
+  "no_update_preserves_previous_member": true,
+  "all_256_height_bytes_checked": true,
+  "actual_selected_skimmer_or_trade_command_execution": false,
+  "prior_RowOperand_is_not_constrained_by_this_proof": true,
+  "contract_source_sha256": {
+    "DrawModelListPanel.asm": "e07947b3805363e55e4295b14c74d1a878fd12f07c6dcd6bdbe9d1b9c632d56e",
+    "UpdateShipListHover.asm": "05be199784705dc49de572d0950002edcb2599d479d1b4133822a88b2e141f35",
+    "UpdateRowHover.asm": "39b5777156b777589619ed3ebb0f8021b0c80ef6e6dd6913c759fca24f588cbc",
+    "GetPointerRow.asm": "79e92e5489145aafec9d997721688005daf16cf5c741166f0606400baec17f2a",
+    "ClampRowHeight.asm": "643fdd8ae02a50d8639532b6ca6c9ab1071e0b407182411cd472a2edddeb9fda"
+  },
+  "unchanged_category_market_base_and_fresh_counter_required": true,
+  "all_indirect_alias_writes_excluded": false,
+  "IRQ_delivery_or_reentrant_changes_exhausted": false,
+  "speed_field_global_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,549 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "e951f6f750f71eadcb1724d82d858cb82b875f9d9118963d5508156c06343088",
+  "helper_source_sha256": "03cc139278b63af87fa5e709305fa574a8cb9fa83b235a73cfe567db17aa6de6",
+  "input_report_sha256": {
+    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810"
+  },
+  "store_domains": {
+    "57716": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "57721": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "57743": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "57748": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "57770": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "57775": {
+      "range_end_exclusive": [
+        16384,
+        24865
+      ],
+      "proof_family": "three_row_glyph_all_byte_coordinates",
+      "original_Entry_and_opcodes_bank1_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "60535": {
+      "addresses": [
+        60544,
+        60546,
+        60548,
+        60550,
+        60552,
+        60554,
+        60556,
+        60558,
+        60560,
+        60562,
+        60564,
+        60566,
+        60568,
+        60570,
+        60572,
+        60574,
+        60576,
+        60578,
+        60580,
+        60582,
+        60584,
+        60586,
+        60588,
+        60590,
+        60592,
+        60594,
+        60596,
+        60598,
+        60600,
+        60602,
+        60604,
+        60606
+      ],
+      "proof_family": "text_queue_producer",
+      "original_Entry_and_WriteCursor_aligned_in_EC80_ECA0_required": true,
+      "disjoint_saved_frame_original_opcodes_bank1_and_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "60537": {
+      "addresses": [
+        60545,
+        60547,
+        60549,
+        60551,
+        60553,
+        60555,
+        60557,
+        60559,
+        60561,
+        60563,
+        60565,
+        60567,
+        60569,
+        60571,
+        60573,
+        60575,
+        60577,
+        60579,
+        60581,
+        60583,
+        60585,
+        60587,
+        60589,
+        60591,
+        60593,
+        60595,
+        60597,
+        60599,
+        60601,
+        60603,
+        60605,
+        60607
+      ],
+      "proof_family": "text_queue_producer",
+      "original_Entry_and_WriteCursor_aligned_in_EC80_ECA0_required": true,
+      "disjoint_saved_frame_original_opcodes_bank1_and_no_IRQ_required": true,
+      "all_game_callers_and_external_stack_writes_proved": false
+    },
+    "61457": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61471": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61485": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61499": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61513": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61527": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61536": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61546": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61556": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61566": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61576": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "61586": {
+      "range_end_exclusive": [
+        20480,
+        22272
+      ],
+      "proof_family": "six_row_glyph_preserved_L_and_five_INC_H",
+      "initial_H_50_or_51_required": true,
+      "original_Entry_opcodes_bank1_and_no_IRQ_required": true,
+      "arbitrary_direct_HL_and_all_game_callers_proved": false
+    },
+    "60598": {
+      "addresses": [
+        60544,
+        60546,
+        60548,
+        60550,
+        60552,
+        60554,
+        60556,
+        60558,
+        60560,
+        60562,
+        60564,
+        60566,
+        60568,
+        60570,
+        60572,
+        60574,
+        60576
+      ],
+      "proof_family": "queue_consumer_selection_prefix",
+      "ReadCursor_aligned_in_EC7E_EC9E_at_each_queue_fetch_required": true,
+      "original_fetch_prefix_bank1_and_no_IRQ_required": true,
+      "child_print_scroll_effects_and_all_cursor_writer_invariants_proved": false
+    }
+  },
+  "three_row_glyph_proof": {
+    "path": "Source/Controls/OrThreeRowGlyph.asm",
+    "entry": 57678,
+    "entry_only": true,
+    "original_code_sha256": "53c30540feb48c0d432c34436f682183d84f833f24de44ae4548f252fe454426",
+    "original_code_bytes": 99,
+    "own_indirect_store_pcs": [
+      57716,
+      57721,
+      57743,
+      57748,
+      57770,
+      57775
+    ],
+    "coordinate_pairs": 65536,
+    "x_range": [
+      0,
+      255
+    ],
+    "y_range": [
+      0,
+      255
+    ],
+    "distinct_destination_bytes": 8258,
+    "destination_start": 16384,
+    "destination_end_exclusive": 24865,
+    "destination_bank": 5,
+    "arbitrary_Y_does_not_extend_to_bank1": true,
+    "mutated_upper_window_base_probe_detected": true,
+    "source_mask_bytes_do_not_feed_HL_address_updates": true,
+    "related_model_report": "Tools/Disasm/Reports/ControlsThreeRowGlyphVerification.json",
+    "model_report_sha256": "075b2845c909702458f0e8ecd6df39b7235cba1f051b7011c415539c577c4345",
+    "own_stores_do_not_reach_DB01_DB02": true,
+    "original_opcodes_bank1_selection_and_no_interfering_IRQ_required": true,
+    "all_callers_stack_placements_and_interrupt_writes_proved": false
+  },
+  "queue_producer_proof": {
+    "scope": "two_own_queue_stores_with_aligned_initial_WriteCursor_in_EC80_ECA0_without_IRQ",
+    "original_bytes_checked": true,
+    "code_sha256": "4ad0e50d61a092617838067c767cb6d51fdc2e8e705ed86d641c5e7ff079f9f7",
+    "abstract_states": 6339,
+    "cursor_values": 17,
+    "conditions_independently_overapproximated": true,
+    "correct_End_marker_not_required_for_bound": true,
+    "maximum_probes": 16,
+    "own_stores": [
+      {
+        "pc": 60535,
+        "addresses": [
+          60544,
+          60546,
+          60548,
+          60550,
+          60552,
+          60554,
+          60556,
+          60558,
+          60560,
+          60562,
+          60564,
+          60566,
+          60568,
+          60570,
+          60572,
+          60574,
+          60576,
+          60578,
+          60580,
+          60582,
+          60584,
+          60586,
+          60588,
+          60590,
+          60592,
+          60594,
+          60596,
+          60598,
+          60600,
+          60602,
+          60604,
+          60606
+        ]
+      },
+      {
+        "pc": 60537,
+        "addresses": [
+          60545,
+          60547,
+          60549,
+          60551,
+          60553,
+          60555,
+          60557,
+          60559,
+          60561,
+          60563,
+          60565,
+          60567,
+          60569,
+          60571,
+          60573,
+          60575,
+          60577,
+          60579,
+          60581,
+          60583,
+          60585,
+          60587,
+          60589,
+          60591,
+          60593,
+          60595,
+          60597,
+          60599,
+          60601,
+          60603,
+          60605,
+          60607
+        ]
+      }
+    ],
+    "DB01_DB02_not_reached": true,
+    "corrupted_cursor_negative_control_passed": true,
+    "arbitrary_initial_cursor_or_stack_or_IRQ_excluded": false
+  },
+  "glyph_row_writer_offsets": {
+    "61457": 0,
+    "61471": 1,
+    "61485": 2,
+    "61499": 3,
+    "61513": 4,
+    "61527": 5,
+    "61536": 0,
+    "61546": 1,
+    "61556": 2,
+    "61566": 3,
+    "61576": 4,
+    "61586": 5
+  },
+  "glyph_row_CFG_states": 155,
+  "consumer_prefix_CFG_states": 171,
+  "known_glyph_preparing_caller_suffixes": [
+    {
+      "source": "Source/Controls/PrintTextGlyph.asm",
+      "initial_H": 80,
+      "instructions": [
+        {
+          "PC": 61412,
+          "operation": "LD H,#50"
+        },
+        {
+          "PC": 61414,
+          "operation": "LD A,#F4"
+        },
+        {
+          "PC": 61416,
+          "operation": "SRL B"
+        },
+        {
+          "PC": 61418,
+          "operation": "ADD A,B"
+        },
+        {
+          "PC": 61419,
+          "operation": "LD L,A"
+        },
+        {
+          "PC": 61420,
+          "operation": "INC C"
+        },
+        {
+          "PC": 61421,
+          "operation": "LD A,C"
+        },
+        {
+          "PC": 61422,
+          "operation": "LD (#EFD6),A"
+        }
+      ]
+    },
+    {
+      "source": "Source/Controls/DrawCounterNibble.asm",
+      "initial_H": 81,
+      "instructions": [
+        {
+          "PC": 61852,
+          "operation": "LD H,#51"
+        },
+        {
+          "PC": 61854,
+          "operation": "EXX"
+        },
+        {
+          "PC": 61855,
+          "operation": "LD A,C"
+        },
+        {
+          "PC": 61856,
+          "operation": "EXX"
+        },
+        {
+          "PC": 61857,
+          "operation": "LD C,A"
+        },
+        {
+          "PC": 61858,
+          "operation": "SRL A"
+        },
+        {
+          "PC": 61860,
+          "operation": "LD L,A"
+        },
+        {
+          "PC": 61861,
+          "operation": "INC C"
+        },
+        {
+          "PC": 61862,
+          "operation": "CALL #EFF1"
+        },
+        {
+          "PC": 61865,
+          "operation": "EXX"
+        },
+        {
+          "PC": 61866,
+          "operation": "RET"
+        }
+      ]
+    }
+  ],
+  "consumer_slot_addresses": [
+    60544,
+    60546,
+    60548,
+    60550,
+    60552,
+    60554,
+    60556,
+    60558,
+    60560,
+    60562,
+    60564,
+    60566,
+    60568,
+    60570,
+    60572,
+    60574,
+    60576
+  ],
+  "producer_stores": 2,
+  "consumer_stores": 1,
+  "three_row_glyph_stores": 6,
+  "six_row_glyph_stores": 12,
+  "own_prefix_and_selected_destination_conditions_only": true,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,244 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "model": "St11",
+  "model_offset": 8530,
+  "model_source": "Source/Action/Data/ModelSt11.asm",
+  "coefficients": [
+    [
+      90,
+      166,
+      0
+    ],
+    [
+      90,
+      90,
+      0
+    ],
+    [
+      0,
+      0,
+      127
+    ]
+  ],
+  "exponent": 5,
+  "local_vertices": [
+    [
+      0,
+      93,
+      232
+    ],
+    [
+      0,
+      25,
+      164
+    ],
+    [
+      0,
+      163,
+      24
+    ],
+    [
+      0,
+      231,
+      92
+    ],
+    [
+      0,
+      187,
+      187
+    ],
+    [
+      0,
+      69,
+      70
+    ],
+    [
+      29,
+      25,
+      232
+    ],
+    [
+      227,
+      25,
+      232
+    ],
+    [
+      230,
+      6,
+      48
+    ],
+    [
+      230,
+      208,
+      249
+    ],
+    [
+      26,
+      208,
+      249
+    ],
+    [
+      26,
+      6,
+      48
+    ],
+    [
+      255,
+      178,
+      178
+    ],
+    [
+      1,
+      78,
+      79
+    ],
+    [
+      2,
+      108,
+      229
+    ],
+    [
+      0,
+      30,
+      151
+    ],
+    [
+      254,
+      148,
+      27
+    ],
+    [
+      0,
+      226,
+      105
+    ]
+  ],
+  "scaled_depth_terms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    464,
+    -464,
+    -416,
+    -416,
+    416,
+    416,
+    -16,
+    16,
+    32,
+    0,
+    -32,
+    0
+  ],
+  "all_65536_base_words_checked": true,
+  "sign_admitted_intervals": [
+    [
+      464,
+      32303
+    ]
+  ],
+  "analytic_intersection": [
+    464,
+    32303
+  ],
+  "CPU_profiles": [
+    {
+      "base": 0,
+      "reasons": {
+        "first_axis": 8,
+        "accepted": 5,
+        "negative_depth": 5
+      }
+    },
+    {
+      "base": 38,
+      "reasons": {
+        "accepted": 14,
+        "negative_depth": 3,
+        "first_axis": 1
+      }
+    },
+    {
+      "base": 463,
+      "reasons": {
+        "accepted": 17,
+        "negative_depth": 1
+      }
+    },
+    {
+      "base": 464,
+      "reasons": {
+        "accepted": 17,
+        "first_axis": 1
+      }
+    },
+    {
+      "base": 465,
+      "reasons": {
+        "accepted": 17,
+        "first_axis": 1
+      }
+    },
+    {
+      "base": 472,
+      "reasons": {
+        "accepted": 18
+      }
+    },
+    {
+      "base": 32302,
+      "reasons": {
+        "accepted": 18
+      }
+    },
+    {
+      "base": 32303,
+      "reasons": {
+        "accepted": 18
+      }
+    },
+    {
+      "base": 32304,
+      "reasons": {
+        "accepted": 17,
+        "negative_depth": 1
+      }
+    },
+    {
+      "base": 32767,
+      "reasons": {
+        "accepted": 13,
+        "negative_depth": 5
+      }
+    },
+    {
+      "base": 32768,
+      "reasons": {
+        "negative_depth": 13,
+        "accepted": 5
+      }
+    },
+    {
+      "base": 65535,
+      "reasons": {
+        "negative_depth": 13,
+        "accepted": 5
+      }
+    }
+  ],
+  "CPU_vertex_calls": 216,
+  "projector_instructions_verified": 682,
+  "full_banks_and_write_multiplicity_compared": true,
+  "contract_registers_except_R_and_T_compared": true,
+  "full_axis_admission_or_no_marker_proved": false,
+  "original_group_CPU_execution": false,
+  "all_orientations_checked": false,
+  "natural_game_placement_proved": false,
+  "queue_byte_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

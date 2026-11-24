@@ -162,12 +162,15 @@ def read_slice(path, span):
     return data[start:start + size]
 
 
-def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructions_out=None):
+def compare_source(raw, driver=DRIVER, origin=ORIGIN, *, macros=None, instructions_out=None, driver_text=None):
     memory = bytearray(0x10000)
     memory[origin:origin + len(raw)] = raw
     instruction_decoder = decoder(memory)
     symbols = constants()
-    lines = [line for line in source_lines(driver) if line]
+    # Подмена только текста драйвера позволяет проверять ошибочное размещение без записи файлов.
+    driver_lines = (source_lines(driver) if driver_text is None else
+                    [line.partition(';')[0].strip() for line in driver_text.splitlines()])
+    lines = [line for line in driver_lines if line]
     instructions = []
     deferred = []
     covered = 0

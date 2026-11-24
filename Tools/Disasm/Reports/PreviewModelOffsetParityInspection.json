@@ -1,0 +1,326 @@
+{
+  "passed": true,
+  "producer_sha256": "be5c53f729fca4aad0f8259f1afeb0391fadaa0d15881d87e4087926b3e7895e",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_registered_instructions_checked": 50959,
+  "absolute_overlapping_writers": [
+    {
+      "region": "D3D",
+      "PC": 57680,
+      "operation": "LD (#CDC6),A"
+    },
+    {
+      "region": "D3D",
+      "PC": 60655,
+      "operation": "LD (#CEFB),A"
+    },
+    {
+      "region": "D3D",
+      "PC": 60725,
+      "operation": "LD (#CEFB),A"
+    },
+    {
+      "region": "D3D",
+      "PC": 61183,
+      "operation": "LD (#CEFA),DE"
+    }
+  ],
+  "setup_prefix": [
+    {
+      "address": 57669,
+      "operation": "LD A,#00",
+      "hex": "3e00",
+      "slot": 6,
+      "offset": 8517
+    },
+    {
+      "address": 57671,
+      "operation": "ADD A,#00",
+      "hex": "c600",
+      "slot": 6,
+      "offset": 8519
+    },
+    {
+      "address": 57673,
+      "operation": "ADD A,A",
+      "hex": "87",
+      "slot": 6,
+      "offset": 8521
+    },
+    {
+      "address": 57674,
+      "operation": "ADD A,A",
+      "hex": "87",
+      "slot": 6,
+      "offset": 8522
+    },
+    {
+      "address": 57675,
+      "operation": "DEC B",
+      "hex": "05",
+      "slot": 6,
+      "offset": 8523
+    },
+    {
+      "address": 57676,
+      "operation": "JR NZ,#E150",
+      "hex": "2002",
+      "slot": 6,
+      "offset": 8524
+    },
+    {
+      "address": 57678,
+      "operation": "ADD A,#1C",
+      "hex": "c61c",
+      "slot": 6,
+      "offset": 8526
+    },
+    {
+      "address": 57680,
+      "operation": "LD (#CDC6),A",
+      "hex": "32c6cd",
+      "slot": 6,
+      "offset": 8528
+    },
+    {
+      "address": 57683,
+      "operation": "RET",
+      "hex": "c9",
+      "slot": 6,
+      "offset": 8531
+    }
+  ],
+  "object_to_working_copy": [
+    {
+      "address": 60653,
+      "operation": "POP HL",
+      "hex": "e1",
+      "slot": 6,
+      "offset": 11501
+    },
+    {
+      "address": 60654,
+      "operation": "LD A,L",
+      "hex": "7d",
+      "slot": 6,
+      "offset": 11502
+    },
+    {
+      "address": 60655,
+      "operation": "LD (#CEFB),A",
+      "hex": "32fbce",
+      "slot": 6,
+      "offset": 11503
+    }
+  ],
+  "alternate_pointer_add": [
+    {
+      "address": 60723,
+      "operation": "ADD A,#02",
+      "hex": "c602",
+      "slot": 6,
+      "offset": 11571
+    },
+    {
+      "address": 60725,
+      "operation": "LD (#CEFB),A",
+      "hex": "32fbce",
+      "slot": 6,
+      "offset": 11573
+    }
+  ],
+  "word_pack": [
+    {
+      "address": 61159,
+      "operation": "LD HL,(#CEFA)",
+      "hex": "2aface",
+      "slot": 6,
+      "offset": 12007
+    },
+    {
+      "address": 61162,
+      "operation": "PUSH HL",
+      "hex": "e5",
+      "slot": 6,
+      "offset": 12010
+    },
+    {
+      "address": 61163,
+      "operation": "JP #ECAE",
+      "hex": "c3aeec",
+      "slot": 6,
+      "offset": 12011
+    }
+  ],
+  "word_unpack": [
+    {
+      "address": 61177,
+      "operation": "PUSH HL",
+      "hex": "e5",
+      "slot": 6,
+      "offset": 12025
+    },
+    {
+      "address": 61178,
+      "operation": "INC L",
+      "hex": "2c",
+      "slot": 6,
+      "offset": 12026
+    },
+    {
+      "address": 61179,
+      "operation": "LD E,(HL)",
+      "hex": "5e",
+      "slot": 6,
+      "offset": 12027
+    },
+    {
+      "address": 61180,
+      "operation": "INC L",
+      "hex": "2c",
+      "slot": 6,
+      "offset": 12028
+    },
+    {
+      "address": 61181,
+      "operation": "LD D,(HL)",
+      "hex": "56",
+      "slot": 6,
+      "offset": 12029
+    },
+    {
+      "address": 61182,
+      "operation": "INC L",
+      "hex": "2c",
+      "slot": 6,
+      "offset": 12030
+    },
+    {
+      "address": 61183,
+      "operation": "LD (#CEFA),DE",
+      "hex": "ed53face",
+      "slot": 6,
+      "offset": 12031
+    }
+  ],
+  "row_base_special_branch_cases": 131072,
+  "selector_branch_values_checked": 256,
+  "setup_result_values": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184,
+    188,
+    192,
+    196,
+    200,
+    204,
+    208,
+    212,
+    216,
+    220,
+    224,
+    228,
+    232,
+    236,
+    240,
+    244,
+    248,
+    252
+  ],
+  "setup_result_always_multiple_of_four": true,
+  "alternate_pointer_selection_preserves_even_parity": true,
+  "effective_model_number_formula": "(RowOperand + BaseOperand + 7 * special_selector_one) AND 3F",
+  "selected_FF_and_odd_offsets_excluded_under_chain_assumptions": true,
+  "valid_model_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "valid_catalog_offsets": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42
+  ],
+  "catalog_bounds_not_implied_by_parity": true,
+  "assumptions": [
+    "original command bytes except row/base immediate data operands",
+    "normal object and node field alignment and preservation of copied ModelOffset bytes",
+    "no other direct indirect block stack interrupt or external writers during the chain"
+  ],
+  "all_ModelOffset_writers_or_native_index_reachability_exhausted": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

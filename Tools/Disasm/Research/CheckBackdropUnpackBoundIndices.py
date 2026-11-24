@@ -45,6 +45,10 @@ def check():
     assert len(fields) == 92
     sites = (0x9F18, 0x9F9C, 0x9FB5)
     assert [code[pc]['operation'] for pc in sites] == ['LDDR', 'LDIR', 'LDI']
+    scalar_sites = (0x9F3B, 0x9FBC, 0x9FE7, 0x9FE9, 0xA00E)
+    assert [code[pc]['operation'] for pc in scalar_sites] == [
+        'LD (DE),A', 'LD (DE),A', 'LD (HL),E', 'LD (HL),D', 'LD (DE),A']
+    flag_fields = {physical(0xF101 + 16 * index, 0) for index in range(46)}
 
     class Memory(SliceableMemory):
         recording = False
@@ -79,6 +83,8 @@ def check():
     profiles = []
     counts = Counter()
     aggregate_destinations = set()
+    scalar_counts = Counter()
+    scalar_destinations = {pc: set() for pc in scalar_sites}
     for screen in screens:
         start = entries[9]['offset'] + screen['offset']
         allocated = disk[start:start + screen['allocated_size']]
@@ -107,10 +113,26 @@ def check():
         per_site = Counter(pc for pc, _, _, _ in block)
         counts.update(per_site)
         aggregate_destinations.update(address for _, address, _, _ in block)
+        # Проверка скалярных выходных байтов отдельно от LZ-пересылок и CPU-стека.
+        scalar = [(pc, address, point, value) for pc, address, point, value in memory.writes
+                  if pc in scalar_sites]
+        assert all(0xC000 <= address <= 0xDAFF and point[0] == 3
+                   for _, address, point, _ in scalar)
+        assert not flag_fields.intersection(point for _, _, point, _ in scalar)
+        tail = [(pc, address, value) for pc, address, _, value in scalar if pc in (0x9FE7, 0x9FE9)]
+        assert tail == [(0x9FE7 if byte % 2 == 0 else 0x9FE9, 0xDAFA + byte, expected[-6 + byte])
+                        for byte in range(6)]
+        scalar_per_site = Counter(pc for pc, _, _, _ in scalar)
+        scalar_counts.update(scalar_per_site)
+        for pc, address, _, _ in scalar:
+            scalar_destinations[pc].add(address)
         profiles.append(dict(index=screen['index'], packed_size=len(raw), output_size=len(expected),
             relocated_base=base, block_writes_by_PC={f'{pc:04X}': per_site[pc] for pc in sites},
+            scalar_writes_by_PC={f'{pc:04X}': scalar_per_site[pc] for pc in scalar_sites},
+            scalar_tail_six_bytes_match=True, scalar_writes_avoid_interface_Flags=True,
             output_sha256=sha256(expected).hexdigest(), all_bound_indices_preserved=True))
     assert all(counts[pc] > 0 for pc in sites)
+    assert all(scalar_counts[pc] > 0 for pc in scalar_sites)
     # Физическое сравнение назначений со всеми индексами, включая верхние банки 5 и 2.
     for upper in range(8):
         assert not fields.intersection(physical(address, upper) for address in aggregate_destinations)
@@ -126,6 +148,13 @@ def check():
         profiles=profiles, newly_covered_block_sites=list(sites),
         block_writes_by_PC={f'{pc:04X}': counts[pc] for pc in sites},
         block_destination_envelope=[min(aggregate_destinations), max(aggregate_destinations)],
+        newly_covered_scalar_sites=list(scalar_sites),
+        scalar_writes_by_PC={f'{pc:04X}': scalar_counts[pc] for pc in scalar_sites},
+        scalar_destination_domains={f'{pc:04X}': dict(minimum=min(scalar_destinations[pc]),
+            maximum=max(scalar_destinations[pc]), distinct_addresses=len(scalar_destinations[pc]))
+            for pc in scalar_sites},
+        scalar_all_46_interface_Flags_avoided=True,
+        scalar_tail_restore_addresses=list(range(0xDAFA, 0xDB00)),
         physical_index_overlap_for_eight_upper_banks=False, CPU_upper_bank=3,
         source_and_output_C000_required=True, original_16_backdrop_streams_only=True,
         original_call_prefix_executed=True, disk_read_substituted=True,

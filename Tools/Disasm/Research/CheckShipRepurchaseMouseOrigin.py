@@ -1,0 +1,214 @@
+"""Обращения к транспорту при попытке покупки после достигнутой продажи корабля.
+
+Документация: ../../../Docs/StationTransportTradeTables.md#покупка-после-достигнутой-продажи
+Маски: ../../../Docs/PreviewEdgeMaskPages.md#маски-при-попытке-покупки-после-продажи
+"""
+from collections import Counter
+from contextlib import redirect_stdout
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+
+import CheckShipSaleMouseOrigin as sale
+from skoolkit.simutils import PC, SP
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def check():
+    reports = ROOT/'Tools/Disasm/Reports'
+    parent_path = reports/'ShipSaleMouseOriginVerification.json'
+    previous = parent_path.read_bytes()
+    original_loader = sale.opening.check_intro_transition
+    running = active = False
+    events, frames = [], []
+    mask_events = Counter()
+    mask_snapshots = {}
+    state = {}
+    frame_steps = [0]
+
+    def word(memory,address):
+        return memory[address]+256*memory[address+1]
+
+    def loader(*args,**kwargs):
+        original_probe, original_phase = kwargs['cpu_probe'],kwargs['flight_check']
+
+        def probe(cpu):
+            original_probe(cpu)
+            memory = cpu.memory
+
+            class Watched(type(memory)):
+                def __getitem__(self,address):
+                    value = super().__getitem__(address)
+                    if running and active and isinstance(address,int) and 0x9802<=address<=0x9838:
+                        events.append(('read',address,cpu.registers[PC],value))
+                    if running and active and isinstance(address,int) and 0xC000<=address<=0xC1FF and self.o7ffd&7==4:
+                        mask_events['read',address,cpu.registers[PC],value] += 1
+                    return value
+
+                def __setitem__(self,address,value):
+                    if running and active and isinstance(address,int) and 0x9802<=address<=0x9838:
+                        events.append(('write',address,cpu.registers[PC],value))
+                    if running and active and isinstance(address,int) and 0xC000<=address<=0xC1FF and self.o7ffd&7==4:
+                        mask_events['write',address,cpu.registers[PC],value] += 1
+                    return super().__setitem__(address,value)
+
+            memory.__class__ = Watched
+            for opcode,operation in enumerate(tuple(cpu.opcodes)):
+                def execute(operation=operation):
+                    nonlocal running
+                    if active:
+                        frame_steps[0] += 1
+                        assert frame_steps[0]<2000000,('frame_instruction_limit',hex(cpu.registers[PC]))
+                    running = True
+                    try:
+                        operation()
+                    finally:
+                        running = False
+                cpu.opcodes[opcode] = execute
+
+        def phase(cpu,ports,basic,dos,set_rom,*,mark_context):
+            nonlocal active
+            parent = original_phase(cpu,ports,basic,dos,set_rom,mark_context=mark_context)
+            memory,mouse = cpu.memory,cpu.tracer
+            state.update(before_ship=memory[0x9849],before_money=word(memory,0x984E),
+                         before_capacity=memory[0x9851],table_before=bytes(memory[0x9802:0x9839]).hex())
+            assert state['before_ship']==255 and state['before_money']==14000
+            mask_snapshots['before'] = bytes(memory.banks[4][:512])
+            active = True
+
+            def frame(key,buttons,label,model_row=None,nudge=0):
+                assert (cpu.registers[PC],cpu.registers[SP],memory.o7ffd)==(0x9A81,0x5FFF,0x10)
+                cells = []
+                for row in range(24):
+                    for column in range(32):
+                        owner = memory[0x8600+32*row+column]
+                        if owner and word(memory,0x8500+2*(owner-1))==key:
+                            cells.append((column,row))
+                assert cells,('item_not_visible',key,label)
+                if model_row is not None:
+                    y = 8*memory[0xF0FD+16*key+1]+28+8*model_row
+                    cells = [(c,r) for c,r in cells if r==y//8]
+                    assert cells,('row_not_visible',model_row,y,label)
+                column,row = cells[min(len(cells)//2+nudge,len(cells)-1)]
+                x = 8*column+4
+                if model_row is None:
+                    y = 8*row+4
+                mouse.x,mouse.y,mouse.buttons = x//2,(-y//2)&255,buttons
+                mouse.release_after_samples,mouse.button_samples = None,[]
+                # Проверка возврата реального интерфейсного прохода ограничена числом инструкций.
+                frame_steps[0] = 0
+                cpu.run(0x9A81,0x9A81,interrupts=True)
+                assert (cpu.registers[SP],memory.o7ffd)==(0x5FFF,0x10)
+                frames.append(dict(label=label,key=key,buttons=buttons,row=memory[0x67D7],
+                    ship=memory[0x9849],money=word(memory,0x984E),owned_mode=memory[0x79DD]))
+
+            def click(key,label,model_row=None):
+                for index,buttons in enumerate((255,255,253,255,255,255)):
+                    if index and not any(memory[0x8600+i] and word(memory,0x8500+2*(memory[0x8600+i]-1))==key
+                                         for i in range(768)):
+                        break
+                    frame(key,buttons,label+str(index),model_row)
+
+            # После любой сделки исходный обработчик закрывает панели 25..30, открываем их снова мышью.
+            for attempt in range(3):
+                click(7,'reopen_ships_'+str(attempt))
+                if any(memory[0x8600+i] and word(memory,0x8500+2*(memory[0x8600+i]-1))==29
+                       for i in range(768)):
+                    break
+            click(29,'purchase_mode')
+            assert memory[0x79DD]==0 and memory[0x6906]==0
+            click(25,'raise_list',0)
+            for attempt in range(4):
+                frame(25,255,'hover_ship6_'+str(attempt),6,attempt&1)
+                if memory[0x67D7]==6:
+                    break
+            state.update(row_after_attempted_six=memory[0x67D7],
+                hover_rows=memory[0x67D2],panel_height=memory[0xF28D+3],
+                preview_base=memory.banks[4][0x2148],
+                final_attempted_pointer=list(memory[0x6307:0x6309]))
+            assert (state['row_after_attempted_six'],state['hover_rows'],state['preview_base'])==(0,5,1),state
+            click(30,'confirm_purchase')
+            state.update(after_ship=memory[0x9849],after_money=word(memory,0x984E),
+                         after_capacity=memory[0x9851],table_after=bytes(memory[0x9802:0x9839]).hex())
+            active = False
+            mask_snapshots['after'] = bytes(memory.banks[4][:512])
+            return parent
+
+        kwargs.update(cpu_probe=probe,flight_check=phase)
+        return original_loader(*args,**kwargs)
+
+    sale.opening.check_intro_transition = loader
+    try:
+        with redirect_stdout(io.StringIO()):
+            parent = sale.check()
+    finally:
+        sale.opening.check_intro_transition = original_loader
+        parent_path.write_bytes(previous)
+    assert state['after_ship']==255 and state['after_money']==14000 and state['after_capacity']==50,state
+    assert state['table_before']==state['table_after']
+    assert events and not any(row[0]=='write' for row in events)
+    assert Counter(events)==Counter({('read',0x9808,0xC5F5,0xE0):1,
+                                     ('read',0x9809,0xC5F7,0xAB):1})
+    unresolved = {0x9805+5*i for i in range(11)}|{0x9825+5*i for i in range(4)}
+    assert not any(row[1] in unresolved for row in events)
+    # Проверка физических таблиц и достигнутых читателей по исходному TRD.
+    disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']==parent['original_disk_sha256']
+    entries = {e['slot']:e for e in manifest['entries']}
+    assert bytes.fromhex(state['table_before'])==disk[entries[4]['offset']+0x3802:entries[4]['offset']+0x3839]
+    flow = json.loads((reports/'ControlFlow.json').read_bytes())
+    code = {row['address']:row for group in flow if group['name']=='Text' for row in group['instructions']}
+    for _,_,pc,_ in events:
+        row = code[pc]
+        offset = entries[row['slot']]['offset']+row['offset']
+        raw = bytes.fromhex(row['hex'])
+        assert disk[offset:offset+len(raw)]==raw
+    assert parent_path.read_bytes()==previous
+    # Проверка исходных масок и группировка фактических обращений по индексу заполнения.
+    mask_file = entries[6]
+    assert mask_snapshots['before']==disk[mask_file['offset']:mask_file['offset']+512]
+    mask_reads = Counter()
+    mask_readers = Counter()
+    for (mode,address,pc,value),count in mask_events.items():
+        if mode=='read':
+            mask_reads[(address&15)//2] += count
+            mask_readers[pc] += count
+    mask_code = {row['address']:row for group in flow if group['name']=='D3D' for row in group['instructions']}
+    for pc in mask_readers:
+        row = mask_code[pc]
+        offset = entries[row['slot']]['offset']+row['offset']
+        raw = bytes.fromhex(row['hex'])
+        assert disk[offset:offset+len(raw)]==raw
+    mask_result = dict(reads_by_fill_index=dict(sorted(mask_reads.items())),
+        original_reader_instructions_checked=len(mask_readers),
+        reads_by_PC=[dict(PC=pc,operation=mask_code[pc]['operation'],count=n)
+                     for pc,n in sorted(mask_readers.items())],
+        reads=sum(mask_reads.values()),writes=sum(n for (m,a,p,v),n in mask_events.items() if m=='write'),
+        additional_indices_reads=sum(n for index,n in mask_reads.items() if index>=5),
+        full_512_bytes_preserved=mask_snapshots['before']==mask_snapshots['after'],
+        original_mask_bytes_checked=True,scalar_CPU_accesses_only=True,
+        current_bank_4_required=True,host_snapshot_reads_excluded=True,
+        all_other_consumers_or_writers_excluded=False)
+    assert mask_reads==Counter({1:789,2:1762,3:2103})
+    assert mask_result['writes']==0 and mask_result['full_512_bytes_preserved']
+    return dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        original_disk_sha256=parent['original_disk_sha256'],state=state,frames=frames,
+        observed_accesses=[dict(mode=m,address=a,PC=p,value=v,count=n)
+            for (m,a,p,v),n in sorted(Counter(events).items())],
+        unknown_speed_and_skimmer_capacity_not_accessed=True,
+        parent_report_byte_identical=True,physical_table_and_reader_bytes_checked=True,
+        successful_purchase_proved=False,selected_row_before_confirmation=0,
+        preview_mask_accesses=mask_result,
+        only_mouse_inputs_changed=True,CPU_registers_or_trade_fields_not_assigned=True,
+        observation_scope='after_sale_return_through_purchase_UI',
+        full_game_or_all_other_consumers_proved=False,assembly_executed=False,native_execution=False)
+
+
+if __name__=='__main__':
+    result = check()
+    (ROOT/'Tools/Disasm/Reports/ShipRepurchaseMouseOriginVerification.json').write_text(
+        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(passed=True,state=result['state'],accesses=result['observed_accesses'])))

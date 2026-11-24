@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "f8aa0fd3e0e150f4530ab1ff642923b77bc4835b383055c866f5818d2aa9673f",
+  "boundary_source_sha256": "433af0c1d8caac547895a79f0e02b85623d45ad22fbbfda3725adc4bef422cc9",
+  "BASIC_ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "result": {
+    "transition": {
+      "record": 18498,
+      "source_action": 3,
+      "target_action": 28,
+      "extra_bits": 1,
+      "preserved_index": 16,
+      "source_count": 17,
+      "target_count": 16,
+      "BAR_read_offset": 2124,
+      "reads_following_group_header": true,
+      "bytes_interpreted_as_step": "0c0000000101003500faff000000",
+      "loaded_BD": 250,
+      "loaded_frame_address": 255,
+      "loaded_width": 0,
+      "loaded_height": 0
+    },
+    "executed_steps": 263640,
+    "ActionFlags_reads": [
+      {
+        "PC": 18398,
+        "address": 18527,
+        "fixed_address": 18527,
+        "value": 0,
+        "A_before": 0,
+        "A_after_instruction": 0,
+        "next_pixel_store_attempt": {
+          "PC": 18402,
+          "address": 49850,
+          "value": 254,
+          "upper_bank": 0,
+          "ROM_write_ignored": false
+        }
+      },
+      {
+        "PC": 18400,
+        "address": 18610,
+        "fixed_address": 18610,
+        "value": 0,
+        "A_before": 0,
+        "A_after_instruction": 0,
+        "next_pixel_store_attempt": {
+          "PC": 18402,
+          "address": 49891,
+          "value": 0,
+          "upper_bank": 0,
+          "ROM_write_ignored": false
+        }
+      }
+    ],
+    "first_instruction_change": {
+      "writer_PC": 18402,
+      "address": 16384,
+      "fixed_address": 16384,
+      "instruction_PC": 16384,
+      "old": 49,
+      "new": 85
+    },
+    "stop_PC": 18403,
+    "stop_SP": 49150,
+    "changed_instruction_executed": false,
+    "initial_510E_zero_is_fixture": true,
+    "mirror_table_prepared_by_original_code": true,
+    "physical_alias_observer_controls_passed": true,
+    "second_fighter_single_bit_pixel_replays": [
+      {
+        "bit": 0,
+        "source_value": 1,
+        "destination": 49891,
+        "pixel_value": 1,
+        "instructions": 3
+      },
+      {
+        "bit": 1,
+        "source_value": 2,
+        "destination": 49891,
+        "pixel_value": 2,
+        "instructions": 3
+      },
+      {
+        "bit": 2,
+        "source_value": 4,
+        "destination": 49891,
+        "pixel_value": 4,
+        "instructions": 3
+      },
+      {
+        "bit": 3,
+        "source_value": 8,
+        "destination": 49891,
+        "pixel_value": 8,
+        "instructions": 3
+      },
+      {
+        "bit": 4,
+        "source_value": 16,
+        "destination": 49891,
+        "pixel_value": 16,
+        "instructions": 3
+      },
+      {
+        "bit": 5,
+        "source_value": 32,
+        "destination": 49891,
+        "pixel_value": 32,
+        "instructions": 3
+      },
+      {
+        "bit": 6,
+        "source_value": 64,
+        "destination": 49891,
+        "pixel_value": 64,
+        "instructions": 3
+      },
+      {
+        "bit": 7,
+        "source_value": 128,
+        "destination": 49891,
+        "pixel_value": 128,
+        "instructions": 3
+      }
+    ],
+    "replay_only_three_instructions_from_reached_state": true,
+    "independent_flag_meanings_proved": false
+  },
+  "CPU_executed": true,
+  "full_archive_boot_or_Awaken_execution": false,
+  "normal_geometry_or_unused_flag_bits_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

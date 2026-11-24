@@ -51,7 +51,7 @@ for address,field in ((0xC199,0x9849),(0xC1A7,0x984A)):
   ["A' - режим, 0 выбирает FF, любое ненулевое значение индекс SumBank4Index",
    'действует договор SumBank4Index с доступным банком 4 и возвратом LANG 6'],
   ['HL, DE сохранены, BC - B=0, C сумма компонентов банка 4 по модулю 256',
-   'AF - A записан в #'+format(field,'04X')+', он равен C при ненулевом режиме либо FF при нуле',
+   'AF - A записан в '+('CurrentModels.ShipIndex' if address==0xC199 else 'CurrentModels.SkimmerIndex')+', он равен C при ненулевом режиме либо FF при нуле',
    'F от OR режима, Z показывает нулевой режим, а не нулевой записанный индекс',
    "AF' содержит финальную страницу и F банкового OR, HL', DE', BC', IX, IY, I и IFF сохранены",
    'SP обычного возврата равен входному SP+2, переключения банков выполняются даже при нулевом режиме'],
@@ -146,18 +146,18 @@ COMMENTS={
  0xC19E:(['выбор суммы C как записываемого индекса без изменения флагов режима'],None),
  0xC19F:([], 'переход, если режим ненулевой, записать индекс банка 4'),
  0xC1A1:(['выбор кода FF при нулевом режиме'],None),
- 0xC1A3:(['обновление первичного байта выбора без изменения F'],None),
+ 0xC1A3:(['обновление CurrentModels.ShipIndex без изменения F'],None),
  0xC1A7:(['получение индекса банка 4 для вторичного выбора'],None),
  0xC1AA:(['получение режима из альтернативного A'],None),
  0xC1AB:(['проверка ненулевого режима вторичного выбора'],None),
  0xC1AC:(['выбор C как вторичного индекса без пересчёта флагов'],None),
  0xC1AD:([], 'переход, если режим ненулевой, записать вторичный индекс банка 4'),
  0xC1AF:(['выбор FF для нулевого режима вторичного выбора'],None),
- 0xC1B1:(['обновление вторичного байта выбора'],None)}
+ 0xC1B1:(['обновление CurrentModels.SkimmerIndex без изменения F'],None)}
 
 
 def name_operands(region,address,operation):
- if region=='Text' and address in (0xC199,0xC1A7):return operation.replace('CALL #AA1D','CALL @Station.SumBank4Index.Entry')
+ if region=='Text' and address in (0xC199,0xC1A7):return operation.replace('CALL #AA1D','CALL @Station.SumBank4Index.Entry').replace('(#9849)','(@CurrentModels.ShipIndex)').replace('(#984A)','(@CurrentModels.SkimmerIndex)')
  if region=='Text' and address==0xC10E:return operation.replace('CP #0D','CP @TextConst.CarriageReturn')
  if region=='Text' and address==0xC177:return operation.replace('LD DE, #9A1D','LD DE, @ControlOptions.ResourceSelect.RecordCount')
  return operation

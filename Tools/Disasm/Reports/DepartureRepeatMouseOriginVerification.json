@@ -1,0 +1,414 @@
+{
+  "passed": true,
+  "producer_sha256": "bfcc41f4192cb00c878b54ed00de740c0529d361d0161f0c0b31f18ea1367d93",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "target": {
+    "cell": [
+      1,
+      22
+    ],
+    "ports": [
+      6,
+      166
+    ],
+    "pixels": [
+      12,
+      180
+    ]
+  },
+  "UI_frames": [
+    {
+      "buttons": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 15307,
+      "pointer": [
+        20,
+        116
+      ],
+      "location": "background",
+      "actual_button_samples": [
+        255
+      ],
+      "requested_mouse_ports": [
+        10,
+        198
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 253,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 14771,
+      "pointer": [
+        20,
+        116
+      ],
+      "location": "background",
+      "actual_button_samples": [
+        253
+      ],
+      "requested_mouse_ports": [
+        10,
+        198
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 14263,
+      "pointer": [
+        20,
+        116
+      ],
+      "location": "background",
+      "actual_button_samples": [
+        255
+      ],
+      "requested_mouse_ports": [
+        10,
+        198
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 254,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 16471,
+      "pointer": [
+        12,
+        180
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        254
+      ],
+      "requested_mouse_ports": [
+        6,
+        166
+      ],
+      "Item08_geometry": [
+        6,
+        4,
+        20,
+        10
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 254,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 187967,
+      "pointer": [
+        12,
+        180
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "requested_mouse_ports": [
+        6,
+        166
+      ],
+      "Item08_geometry": [
+        6,
+        4,
+        20,
+        10
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 254,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 16661,
+      "pointer": [
+        52,
+        76
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        254
+      ],
+      "requested_mouse_ports": [
+        26,
+        218
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 254,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 162974,
+      "pointer": [
+        52,
+        76
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "requested_mouse_ports": [
+        26,
+        218
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 15690,
+      "pointer": [
+        12,
+        180
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        255
+      ],
+      "requested_mouse_ports": [
+        6,
+        166
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 14006,
+      "pointer": [
+        12,
+        180
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        255
+      ],
+      "requested_mouse_ports": [
+        6,
+        166
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    },
+    {
+      "buttons": 255,
+      "PC": 39553,
+      "SP": 24575,
+      "page": 16,
+      "instructions": 15096,
+      "pointer": [
+        12,
+        180
+      ],
+      "location": "button",
+      "actual_button_samples": [
+        255
+      ],
+      "requested_mouse_ports": [
+        6,
+        166
+      ],
+      "Item08_geometry": [
+        1,
+        21,
+        4,
+        2
+      ],
+      "Active": 0,
+      "active_key": 0,
+      "callback": 39512,
+      "EventCode": 0
+    }
+  ],
+  "repeat_input_profile": true,
+  "missing_ship_profile": false,
+  "preparation": null,
+  "event_handler": 32339,
+  "dispatcher_action_target": 32342,
+  "original_DrawHandler": 32529,
+  "activation_entries": [
+    {
+      "frame": 4,
+      "HL": 32342,
+      "DE": 8,
+      "A": 0,
+      "F": 66,
+      "SP": 24573,
+      "return_word": 39655
+    },
+    {
+      "frame": 6,
+      "HL": 32342,
+      "DE": 8,
+      "A": 0,
+      "F": 66,
+      "SP": 24573,
+      "return_word": 39655
+    }
+  ],
+  "activation_returns": [
+    {
+      "PC": 32345,
+      "A": 2,
+      "F": 129,
+      "Carry": true,
+      "installed_callback": 39512,
+      "next_callback": 32342
+    },
+    {
+      "PC": 32345,
+      "A": 2,
+      "F": 1,
+      "Carry": true,
+      "installed_callback": 39512,
+      "next_callback": 32342
+    }
+  ],
+  "CloseActiveItem_callback_calls": [],
+  "CloseActiveItem_callback_returns": [],
+  "original_station_ISR_entries": 44,
+  "departure": {
+    "PC": 39553,
+    "SP": 24575,
+    "page": 16,
+    "copied_exit_reached": false,
+    "ACTION_loaded": false
+  },
+  "underlying_result_sha256": "96488c74c15217ffe674eda2c2488b5e6729f83b2ec310f97978193551e0fa7d",
+  "dependency_sha256": {
+    "CheckBootBankFileReads.py": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+    "CheckControlsLegacySectorRead.py": "25d37b4be49f52f267f0351994c1aa2f3a5ae696558caf304e3021f800b3cca8"
+  },
+  "ROM_sha256": {
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13"
+  },
+  "UI_RAM_registers_callback_and_stack_not_assigned": true,
+  "trdos_calls_substituted": false,
+  "all_mouse_paths_or_IRQ_schedules_proved": false,
+  "ACTION_bootstrap_or_flight_frames_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

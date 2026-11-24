@@ -64,6 +64,33 @@ def inspect():
     control_entry = entries[23]
     payload = disk[control_entry['offset']:control_entry['offset'] + control_entry['length']]
     spans = [row for row in source_map if row['slot'] == 23]
+    # Различение согласованных адресов старой копии и хранения тех же байтов в окне CONTROL.
+    catalog_origin = control_entry['parameter']
+    header = disk[16 * 23:16 * 24]
+    assert int.from_bytes(header[9:11], 'little') == catalog_origin == 0xDADE
+    legacy = external[0]
+    span = next(row for row in spans if row['path'] == legacy['source'])
+    assert span['origin'] == 0x5E1F and span['offset'] == 0x7F
+    assert legacy['file_offset'] == span['offset'] + legacy['PC'] - span['origin']
+    stored_entry, stored_call = catalog_origin + span['offset'], catalog_origin + legacy['file_offset']
+    image = bytearray(65536)
+    image[catalog_origin:catalog_origin + len(payload)] = payload
+    assert (stored_entry, stored_call) == (0xDB5D, 0xDB77)
+    assert bytes(image[stored_call:stored_call + 3]) == bytes.fromhex('cd87dd')
+    # Абсолютная цель CALL остаётся DD87, сам префикс уже имеет тот же адрес в каталожном размещении.
+    reset = next(row for row in spans if row['path'] == 'Source/Controls/ResetFlightContext.asm')
+    assert reset['origin'] == catalog_origin + reset['offset'] == 0xDD87
+    restored_stack_pc = stored_entry + 0x5E32 - span['origin']
+    assert bytes(image[restored_stack_pc:restored_stack_pc + 3]) == bytes.fromhex('310000')
+    legacy_storage = dict(source=legacy['source'], slot=23, catalog_load_address=catalog_origin,
+        relocated_entry_PC=span['origin'], catalog_storage_entry_PC=stored_entry,
+        relocated_call_PC=legacy['PC'], catalog_storage_call_PC=stored_call,
+        absolute_call_target=0xDD87, original_call_hex='cd87dd',
+        catalog_storage_RestoreStack_PC=restored_stack_pc, initial_RestoreStack_operand=0,
+        callee_address_matches_its_catalog_storage_address=True,
+        same_physical_instruction_not_two_callers=True,
+        catalog_storage_alias_is_not_actual_entry_execution_proof=True,
+        actual_legacy_relocation_and_game_caller_proved=False)
     adjacent = []
     for offset in range(len(payload) - 1):
         value = payload[offset] + 256 * payload[offset + 1]
@@ -101,6 +128,7 @@ def inspect():
         source_map_sha256=sha256(source_map_bytes).hexdigest(),
         original_instructions_physically_checked=checked, prefix_interval=[0xDD87, 0xDE0A],
         reference_categories=dict(categories), prefix_numeric_references=references,
+        legacy_loader_storage_and_relocated_contexts=legacy_storage,
         direct_activation_references=activation, activation_entry_skips_prefix_opcode_store=True,
         control_logical_bytes_scanned=len(payload), control_adjacent_word_candidates=adjacent,
         typed_candidate_scope='both_bytes_within_same_typed_source_span',

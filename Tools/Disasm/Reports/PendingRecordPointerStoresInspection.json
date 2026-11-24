@@ -1,0 +1,6111 @@
+{
+  "passed": true,
+  "producer_sha256": "fd3497350ec26587f97779412df9aceb702c867c8b92886239cb4f71f6d6b110",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "historical_parent_report_sha256": "d2dbcb86771ba75d06d17c76ff2c699175313a8ac18cea98bcd56a98a2f179c0",
+  "parent_producer_sha256": "50d463a90a8d14a3efca42e7bb940815f460d9ecdefae487ce612c12ae5e0193",
+  "old_control_flow_reconstructed_byte_identically": true,
+  "original_scalar_store_sites_physically_rechecked": 151,
+  "fixed_physical_bank": 5,
+  "bank_offset": 9052,
+  "fixed_numeric_addresses": [
+    25436,
+    25437
+  ],
+  "upper_window_aliases_only_if_bank5_selected": [
+    58204,
+    58205
+  ],
+  "conservative_unknown_page_aliases_checked": true,
+  "conditionally_disjoint_sites": [
+    {
+      "region": "ActionBoot",
+      "PC": 24596,
+      "operation": "LD (HL),L",
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          49152
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_initializer_entry_and_no_IRQ_required": true,
+        "block_copy_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24613,
+      "operation": "LD (HL),L",
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          16384
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_initializer_entry_and_no_IRQ_required": true,
+        "block_copy_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24616,
+      "operation": "LD (HL),#38",
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          22528
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_initializer_entry_and_no_IRQ_required": true,
+        "block_copy_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24623,
+      "operation": "LD (HL),#07",
+      "source": "Source/ActionBoot/RelocateBootstrap.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          22912
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_initializer_entry_and_no_IRQ_required": true,
+        "block_copy_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17301,
+      "operation": "LD (HL),A",
+      "source": "Source/ActionBoot/BuildLogarithmTable.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          37120
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_profiles_with_exact_RAM_and_store_PC_address_order",
+        "execution_profiles": 256,
+        "all_initial_flags_covered": true,
+        "original_prepared_entry_fixed_stack_no_IRQ_required": true,
+        "arbitrary_stack_internal_entry_or_all_register_combinations_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17303,
+      "operation": "LD (HL),#F0",
+      "source": "Source/ActionBoot/BuildLogarithmTable.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          37376
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_profiles_with_exact_RAM_and_store_PC_address_order",
+        "execution_profiles": 256,
+        "all_initial_flags_covered": true,
+        "original_prepared_entry_fixed_stack_no_IRQ_required": true,
+        "arbitrary_stack_internal_entry_or_all_register_combinations_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17307,
+      "operation": "LD (HL),D",
+      "source": "Source/ActionBoot/BuildLogarithmTable.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          37121,
+          37122,
+          37123,
+          37124,
+          37125,
+          37126,
+          37127,
+          37128,
+          37129,
+          37130,
+          37131,
+          37132,
+          37133,
+          37134,
+          37135,
+          37136,
+          37137,
+          37138,
+          37139,
+          37140,
+          37141,
+          37142,
+          37143,
+          37144,
+          37145,
+          37146,
+          37147,
+          37148,
+          37149,
+          37150,
+          37151,
+          37152,
+          37153,
+          37154,
+          37155,
+          37156,
+          37157,
+          37158,
+          37159,
+          37160,
+          37161,
+          37162,
+          37163,
+          37164,
+          37165,
+          37166,
+          37167,
+          37168,
+          37169,
+          37170,
+          37171,
+          37172,
+          37173,
+          37174,
+          37175,
+          37176,
+          37177,
+          37178,
+          37179,
+          37180,
+          37181,
+          37182,
+          37183,
+          37184,
+          37185,
+          37186,
+          37187,
+          37188,
+          37189,
+          37190,
+          37191,
+          37192,
+          37193,
+          37194,
+          37195,
+          37196,
+          37197,
+          37198,
+          37199,
+          37200,
+          37201,
+          37202,
+          37203,
+          37204,
+          37205,
+          37206,
+          37207,
+          37208,
+          37209,
+          37210,
+          37211,
+          37212,
+          37213,
+          37214,
+          37215,
+          37216,
+          37217,
+          37218,
+          37219,
+          37220,
+          37221,
+          37222,
+          37223,
+          37224,
+          37225,
+          37226,
+          37227,
+          37228,
+          37229,
+          37230,
+          37231,
+          37232,
+          37233,
+          37234,
+          37235,
+          37236,
+          37237,
+          37238,
+          37239,
+          37240,
+          37241,
+          37242,
+          37243,
+          37244,
+          37245,
+          37246,
+          37247,
+          37248,
+          37249,
+          37250,
+          37251,
+          37252,
+          37253,
+          37254,
+          37255,
+          37256,
+          37257,
+          37258,
+          37259,
+          37260,
+          37261,
+          37262,
+          37263,
+          37264,
+          37265,
+          37266,
+          37267,
+          37268,
+          37269,
+          37270,
+          37271,
+          37272,
+          37273,
+          37274,
+          37275,
+          37276,
+          37277,
+          37278,
+          37279,
+          37280,
+          37281,
+          37282,
+          37283,
+          37284,
+          37285,
+          37286,
+          37287,
+          37288,
+          37289,
+          37290,
+          37291,
+          37292,
+          37293,
+          37294,
+          37295,
+          37296,
+          37297,
+          37298,
+          37299,
+          37300,
+          37301,
+          37302,
+          37303,
+          37304,
+          37305,
+          37306,
+          37307,
+          37308,
+          37309,
+          37310,
+          37311,
+          37312,
+          37313,
+          37314,
+          37315,
+          37316,
+          37317,
+          37318,
+          37319,
+          37320,
+          37321,
+          37322,
+          37323,
+          37324,
+          37325,
+          37326,
+          37327,
+          37328,
+          37329,
+          37330,
+          37331,
+          37332,
+          37333,
+          37334,
+          37335,
+          37336,
+          37337,
+          37338,
+          37339,
+          37340,
+          37341,
+          37342,
+          37343,
+          37344,
+          37345,
+          37346,
+          37347,
+          37348,
+          37349,
+          37350,
+          37351,
+          37352,
+          37353,
+          37354,
+          37355,
+          37356,
+          37357,
+          37358,
+          37359,
+          37360,
+          37361,
+          37362,
+          37363,
+          37364,
+          37365,
+          37366,
+          37367,
+          37368,
+          37369,
+          37370,
+          37371,
+          37372,
+          37373,
+          37374,
+          37375
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_profiles_with_exact_RAM_and_store_PC_address_order",
+        "execution_profiles": 256,
+        "all_initial_flags_covered": true,
+        "original_prepared_entry_fixed_stack_no_IRQ_required": true,
+        "arbitrary_stack_internal_entry_or_all_register_combinations_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17309,
+      "operation": "LD (HL),A",
+      "source": "Source/ActionBoot/BuildLogarithmTable.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          37377,
+          37378,
+          37379,
+          37380,
+          37381,
+          37382,
+          37383,
+          37384,
+          37385,
+          37386,
+          37387,
+          37388,
+          37389,
+          37390,
+          37391,
+          37392,
+          37393,
+          37394,
+          37395,
+          37396,
+          37397,
+          37398,
+          37399,
+          37400,
+          37401,
+          37402,
+          37403,
+          37404,
+          37405,
+          37406,
+          37407,
+          37408,
+          37409,
+          37410,
+          37411,
+          37412,
+          37413,
+          37414,
+          37415,
+          37416,
+          37417,
+          37418,
+          37419,
+          37420,
+          37421,
+          37422,
+          37423,
+          37424,
+          37425,
+          37426,
+          37427,
+          37428,
+          37429,
+          37430,
+          37431,
+          37432,
+          37433,
+          37434,
+          37435,
+          37436,
+          37437,
+          37438,
+          37439,
+          37440,
+          37441,
+          37442,
+          37443,
+          37444,
+          37445,
+          37446,
+          37447,
+          37448,
+          37449,
+          37450,
+          37451,
+          37452,
+          37453,
+          37454,
+          37455,
+          37456,
+          37457,
+          37458,
+          37459,
+          37460,
+          37461,
+          37462,
+          37463,
+          37464,
+          37465,
+          37466,
+          37467,
+          37468,
+          37469,
+          37470,
+          37471,
+          37472,
+          37473,
+          37474,
+          37475,
+          37476,
+          37477,
+          37478,
+          37479,
+          37480,
+          37481,
+          37482,
+          37483,
+          37484,
+          37485,
+          37486,
+          37487,
+          37488,
+          37489,
+          37490,
+          37491,
+          37492,
+          37493,
+          37494,
+          37495,
+          37496,
+          37497,
+          37498,
+          37499,
+          37500,
+          37501,
+          37502,
+          37503,
+          37504,
+          37505,
+          37506,
+          37507,
+          37508,
+          37509,
+          37510,
+          37511,
+          37512,
+          37513,
+          37514,
+          37515,
+          37516,
+          37517,
+          37518,
+          37519,
+          37520,
+          37521,
+          37522,
+          37523,
+          37524,
+          37525,
+          37526,
+          37527,
+          37528,
+          37529,
+          37530,
+          37531,
+          37532,
+          37533,
+          37534,
+          37535,
+          37536,
+          37537,
+          37538,
+          37539,
+          37540,
+          37541,
+          37542,
+          37543,
+          37544,
+          37545,
+          37546,
+          37547,
+          37548,
+          37549,
+          37550,
+          37551,
+          37552,
+          37553,
+          37554,
+          37555,
+          37556,
+          37557,
+          37558,
+          37559,
+          37560,
+          37561,
+          37562,
+          37563,
+          37564,
+          37565,
+          37566,
+          37567,
+          37568,
+          37569,
+          37570,
+          37571,
+          37572,
+          37573,
+          37574,
+          37575,
+          37576,
+          37577,
+          37578,
+          37579,
+          37580,
+          37581,
+          37582,
+          37583,
+          37584,
+          37585,
+          37586,
+          37587,
+          37588,
+          37589,
+          37590,
+          37591,
+          37592,
+          37593,
+          37594,
+          37595,
+          37596,
+          37597,
+          37598,
+          37599,
+          37600,
+          37601,
+          37602,
+          37603,
+          37604,
+          37605,
+          37606,
+          37607,
+          37608,
+          37609,
+          37610,
+          37611,
+          37612,
+          37613,
+          37614,
+          37615,
+          37616,
+          37617,
+          37618,
+          37619,
+          37620,
+          37621,
+          37622,
+          37623,
+          37624,
+          37625,
+          37626,
+          37627,
+          37628,
+          37629,
+          37630,
+          37631
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_profiles_with_exact_RAM_and_store_PC_address_order",
+        "execution_profiles": 256,
+        "all_initial_flags_covered": true,
+        "original_prepared_entry_fixed_stack_no_IRQ_required": true,
+        "arbitrary_stack_internal_entry_or_all_register_combinations_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17368,
+      "operation": "LD (HL),D",
+      "source": "Source/ActionBoot/BuildBitmapTables.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          37888,
+          38144
+        ],
+        "indices_checked": 256,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_generator_entry_and_no_IRQ_required": true,
+        "stack_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17370,
+      "operation": "LD (HL),E",
+      "source": "Source/ActionBoot/BuildBitmapTables.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          38144,
+          38400
+        ],
+        "indices_checked": 256,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_generator_entry_and_no_IRQ_required": true,
+        "stack_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17386,
+      "operation": "LD (HL),A",
+      "source": "Source/ActionBoot/BuildBitmapTables.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          38400,
+          38656
+        ],
+        "indices_checked": 256,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_generator_entry_and_no_IRQ_required": true,
+        "stack_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17389,
+      "operation": "LD (HL),A",
+      "source": "Source/ActionBoot/BuildBitmapTables.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          38656,
+          38912
+        ],
+        "indices_checked": 256,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_generator_entry_and_no_IRQ_required": true,
+        "stack_writes_and_arbitrary_mid_entry_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 24609,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/PrintByteAndScrollBank1.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          15,
+          271,
+          527,
+          783,
+          1039,
+          1295,
+          1551,
+          1807,
+          2063,
+          2319,
+          2575,
+          2831,
+          3087,
+          3343,
+          3599,
+          3855,
+          4111,
+          4367,
+          4623,
+          4879,
+          5135,
+          5391,
+          5647,
+          5903,
+          6159,
+          6415,
+          6671,
+          6927,
+          7183,
+          7439,
+          7695,
+          7951,
+          8207,
+          8463,
+          8719,
+          8975,
+          9231,
+          9487,
+          9743,
+          9999,
+          10255,
+          10511,
+          10767,
+          11023,
+          11279,
+          11535,
+          11791,
+          12047,
+          12303,
+          12559,
+          12815,
+          13071,
+          13327,
+          13583,
+          13839,
+          14095,
+          14351,
+          14607,
+          14863,
+          15119,
+          15375,
+          15631,
+          15887,
+          16143,
+          16399,
+          16655,
+          16911,
+          17167,
+          17423,
+          17679,
+          17935,
+          18191,
+          18447,
+          18703,
+          18959,
+          19215,
+          19471,
+          19727,
+          19983,
+          20239,
+          20495,
+          20751,
+          21007,
+          21263,
+          21519,
+          21775,
+          22031,
+          22287,
+          22543,
+          22799,
+          23055,
+          23311,
+          23567,
+          23823,
+          24079,
+          24335,
+          24591,
+          24847,
+          25103,
+          25359,
+          25615,
+          25871,
+          26127,
+          26383,
+          26639,
+          26895,
+          27151,
+          27407,
+          27663,
+          27919,
+          28175,
+          28431,
+          28687,
+          28943,
+          29199,
+          29455,
+          29711,
+          29967,
+          30223,
+          30479,
+          30735,
+          30991,
+          31247,
+          31503,
+          31759,
+          32015,
+          32271,
+          32527,
+          32783,
+          33039,
+          33295,
+          33551,
+          33807,
+          34063,
+          34319,
+          34575,
+          34831,
+          35087,
+          35343,
+          35599,
+          35855,
+          36111,
+          36367,
+          36623,
+          36879,
+          37135,
+          37391,
+          37647,
+          37903,
+          38159,
+          38415,
+          38671,
+          38927,
+          39183,
+          39439,
+          39695,
+          39951,
+          40207,
+          40463,
+          40719,
+          40975,
+          41231,
+          41487,
+          41743,
+          41999,
+          42255,
+          42511,
+          42767,
+          43023,
+          43279,
+          43535,
+          43791,
+          44047,
+          44303,
+          44559,
+          44815,
+          45071,
+          45327,
+          45583,
+          45839,
+          46095,
+          46351,
+          46607,
+          46863,
+          47119,
+          47375,
+          47631,
+          47887,
+          48143,
+          48399,
+          48655,
+          48911,
+          49167,
+          49423,
+          49679,
+          49935,
+          50191,
+          50447,
+          50703,
+          50959,
+          51215,
+          51471,
+          51727,
+          51983,
+          52239,
+          52495,
+          52751,
+          53007,
+          53263,
+          53519,
+          53775,
+          54031,
+          54287,
+          54543,
+          54799,
+          55055,
+          55311,
+          55567,
+          55823,
+          56079,
+          56335,
+          56591,
+          56847,
+          57103,
+          57359,
+          57615,
+          57871,
+          58127,
+          58383,
+          58639,
+          58895,
+          59151,
+          59407,
+          59663,
+          59919,
+          60175,
+          60431,
+          60687,
+          60943,
+          61199,
+          61455,
+          61711,
+          61967,
+          62223,
+          62479,
+          62735,
+          62991,
+          63247,
+          63503,
+          63759,
+          64015,
+          64271,
+          64527,
+          64783,
+          65039,
+          65295
+        ],
+        "all_256_TextColumn_values_address_checked": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "CONTROL_bank1_word_read_and_opcode_EFD5_0E_preserved_required": true,
+        "original_load_increment_store_sequence_and_no_IRQ_required": true,
+        "ordinary_columns_1_to_24_write_only_ROM": true,
+        "every_column_value_writes_ROM": false,
+        "global_column_opcode_or_child_paging_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 24633,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/PrintByteBank1.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          15,
+          271,
+          527,
+          783,
+          1039,
+          1295,
+          1551,
+          1807,
+          2063,
+          2319,
+          2575,
+          2831,
+          3087,
+          3343,
+          3599,
+          3855,
+          4111,
+          4367,
+          4623,
+          4879,
+          5135,
+          5391,
+          5647,
+          5903,
+          6159,
+          6415,
+          6671,
+          6927,
+          7183,
+          7439,
+          7695,
+          7951,
+          8207,
+          8463,
+          8719,
+          8975,
+          9231,
+          9487,
+          9743,
+          9999,
+          10255,
+          10511,
+          10767,
+          11023,
+          11279,
+          11535,
+          11791,
+          12047,
+          12303,
+          12559,
+          12815,
+          13071,
+          13327,
+          13583,
+          13839,
+          14095,
+          14351,
+          14607,
+          14863,
+          15119,
+          15375,
+          15631,
+          15887,
+          16143,
+          16399,
+          16655,
+          16911,
+          17167,
+          17423,
+          17679,
+          17935,
+          18191,
+          18447,
+          18703,
+          18959,
+          19215,
+          19471,
+          19727,
+          19983,
+          20239,
+          20495,
+          20751,
+          21007,
+          21263,
+          21519,
+          21775,
+          22031,
+          22287,
+          22543,
+          22799,
+          23055,
+          23311,
+          23567,
+          23823,
+          24079,
+          24335,
+          24591,
+          24847,
+          25103,
+          25359,
+          25615,
+          25871,
+          26127,
+          26383,
+          26639,
+          26895,
+          27151,
+          27407,
+          27663,
+          27919,
+          28175,
+          28431,
+          28687,
+          28943,
+          29199,
+          29455,
+          29711,
+          29967,
+          30223,
+          30479,
+          30735,
+          30991,
+          31247,
+          31503,
+          31759,
+          32015,
+          32271,
+          32527,
+          32783,
+          33039,
+          33295,
+          33551,
+          33807,
+          34063,
+          34319,
+          34575,
+          34831,
+          35087,
+          35343,
+          35599,
+          35855,
+          36111,
+          36367,
+          36623,
+          36879,
+          37135,
+          37391,
+          37647,
+          37903,
+          38159,
+          38415,
+          38671,
+          38927,
+          39183,
+          39439,
+          39695,
+          39951,
+          40207,
+          40463,
+          40719,
+          40975,
+          41231,
+          41487,
+          41743,
+          41999,
+          42255,
+          42511,
+          42767,
+          43023,
+          43279,
+          43535,
+          43791,
+          44047,
+          44303,
+          44559,
+          44815,
+          45071,
+          45327,
+          45583,
+          45839,
+          46095,
+          46351,
+          46607,
+          46863,
+          47119,
+          47375,
+          47631,
+          47887,
+          48143,
+          48399,
+          48655,
+          48911,
+          49167,
+          49423,
+          49679,
+          49935,
+          50191,
+          50447,
+          50703,
+          50959,
+          51215,
+          51471,
+          51727,
+          51983,
+          52239,
+          52495,
+          52751,
+          53007,
+          53263,
+          53519,
+          53775,
+          54031,
+          54287,
+          54543,
+          54799,
+          55055,
+          55311,
+          55567,
+          55823,
+          56079,
+          56335,
+          56591,
+          56847,
+          57103,
+          57359,
+          57615,
+          57871,
+          58127,
+          58383,
+          58639,
+          58895,
+          59151,
+          59407,
+          59663,
+          59919,
+          60175,
+          60431,
+          60687,
+          60943,
+          61199,
+          61455,
+          61711,
+          61967,
+          62223,
+          62479,
+          62735,
+          62991,
+          63247,
+          63503,
+          63759,
+          64015,
+          64271,
+          64527,
+          64783,
+          65039,
+          65295
+        ],
+        "all_256_TextColumn_values_address_checked": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "CONTROL_bank1_word_read_and_opcode_EFD5_0E_preserved_required": true,
+        "original_load_increment_store_sequence_and_no_IRQ_required": true,
+        "ordinary_columns_1_to_24_write_only_ROM": true,
+        "every_column_value_writes_ROM": false,
+        "global_column_opcode_or_child_paging_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 24891,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41228,
+          41292,
+          41356,
+          41420,
+          41484,
+          41548,
+          41612,
+          41676,
+          41740,
+          41804,
+          41868,
+          41932,
+          41996,
+          42060,
+          42124,
+          42188,
+          42252,
+          42316,
+          42380,
+          42444,
+          42508,
+          42572,
+          42636,
+          42700,
+          42764,
+          42828,
+          42892,
+          42956,
+          43020,
+          43084,
+          43148,
+          43212,
+          43276,
+          43340,
+          43404,
+          43468,
+          43532,
+          43596,
+          43660,
+          43724,
+          43788,
+          43852,
+          43916,
+          43980,
+          44044,
+          44108,
+          44172,
+          44236,
+          44300,
+          44364,
+          44428,
+          44492,
+          44556,
+          44620,
+          44684,
+          44748,
+          44812,
+          44876,
+          44940,
+          45004,
+          45068,
+          45132,
+          45196,
+          45260,
+          45324,
+          45388,
+          45452,
+          45516,
+          45580,
+          45644,
+          45708,
+          45772,
+          45836,
+          45900,
+          45964,
+          46028,
+          46092,
+          46156,
+          46220,
+          46284,
+          46348,
+          46412,
+          46476,
+          46540,
+          46604,
+          46668,
+          46732,
+          46796,
+          46860,
+          46924,
+          46988,
+          47052,
+          47116,
+          47180,
+          47244,
+          47308,
+          47372,
+          47436,
+          47500,
+          47564,
+          47628,
+          47692,
+          47756,
+          47820,
+          47884,
+          47948,
+          48012,
+          48076,
+          48140,
+          48204,
+          48268,
+          48332,
+          48396,
+          48460,
+          48524,
+          48588,
+          48652,
+          48716,
+          48780,
+          48844,
+          48908,
+          48972,
+          49036,
+          49100,
+          49164,
+          49228,
+          49292,
+          49356,
+          49420,
+          49484,
+          49548,
+          49612,
+          49676,
+          49740,
+          49804,
+          49868,
+          49932,
+          49996,
+          50060,
+          50124,
+          50188,
+          50252,
+          50316,
+          50380,
+          50444,
+          50508,
+          50572,
+          50636,
+          50700,
+          50764,
+          50828,
+          50892,
+          50956,
+          51020,
+          51084,
+          51148,
+          51212,
+          51276,
+          51340,
+          51404,
+          51468,
+          51532,
+          51596,
+          51660,
+          51724,
+          51788,
+          51852,
+          51916,
+          51980,
+          52044,
+          52108,
+          52172,
+          52236,
+          52300,
+          52364,
+          52428,
+          52492,
+          52556,
+          52620,
+          52684,
+          52748,
+          52812,
+          52876,
+          52940,
+          53004,
+          53068,
+          53132,
+          53196,
+          53260,
+          53324,
+          53388,
+          53452,
+          53516,
+          53580,
+          53644,
+          53708,
+          53772,
+          53836,
+          53900,
+          53964,
+          54028,
+          54092,
+          54156,
+          54220,
+          54284,
+          54348,
+          54412,
+          54476,
+          54540,
+          54604,
+          54668,
+          54732,
+          54796,
+          54860,
+          54924,
+          54988,
+          55052,
+          55116,
+          55180,
+          55244,
+          55308,
+          55372,
+          55436,
+          55500,
+          55564,
+          55628,
+          55692,
+          55756,
+          55820,
+          55884,
+          55948,
+          56012,
+          56076,
+          56140,
+          56204,
+          56268,
+          56332,
+          56396,
+          56460,
+          56524,
+          56588,
+          56652,
+          56716,
+          56780,
+          56844,
+          56908,
+          56972,
+          57036,
+          57100,
+          57164,
+          57228,
+          57292,
+          57356,
+          57420,
+          57484,
+          57548
+        ],
+        "record_offset": 12,
+        "all_256_record_indices_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "RecordIYToIndex_preserves_DE_by_exact_instruction_sequence": true,
+        "original_conversion_and_local_path_disjoint_stack_no_IRQ_required": true,
+        "arbitrary_mid_path_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 24898,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41227,
+          41291,
+          41355,
+          41419,
+          41483,
+          41547,
+          41611,
+          41675,
+          41739,
+          41803,
+          41867,
+          41931,
+          41995,
+          42059,
+          42123,
+          42187,
+          42251,
+          42315,
+          42379,
+          42443,
+          42507,
+          42571,
+          42635,
+          42699,
+          42763,
+          42827,
+          42891,
+          42955,
+          43019,
+          43083,
+          43147,
+          43211,
+          43275,
+          43339,
+          43403,
+          43467,
+          43531,
+          43595,
+          43659,
+          43723,
+          43787,
+          43851,
+          43915,
+          43979,
+          44043,
+          44107,
+          44171,
+          44235,
+          44299,
+          44363,
+          44427,
+          44491,
+          44555,
+          44619,
+          44683,
+          44747,
+          44811,
+          44875,
+          44939,
+          45003,
+          45067,
+          45131,
+          45195,
+          45259,
+          45323,
+          45387,
+          45451,
+          45515,
+          45579,
+          45643,
+          45707,
+          45771,
+          45835,
+          45899,
+          45963,
+          46027,
+          46091,
+          46155,
+          46219,
+          46283,
+          46347,
+          46411,
+          46475,
+          46539,
+          46603,
+          46667,
+          46731,
+          46795,
+          46859,
+          46923,
+          46987,
+          47051,
+          47115,
+          47179,
+          47243,
+          47307,
+          47371,
+          47435,
+          47499,
+          47563,
+          47627,
+          47691,
+          47755,
+          47819,
+          47883,
+          47947,
+          48011,
+          48075,
+          48139,
+          48203,
+          48267,
+          48331,
+          48395,
+          48459,
+          48523,
+          48587,
+          48651,
+          48715,
+          48779,
+          48843,
+          48907,
+          48971,
+          49035,
+          49099,
+          49163,
+          49227,
+          49291,
+          49355,
+          49419,
+          49483,
+          49547,
+          49611,
+          49675,
+          49739,
+          49803,
+          49867,
+          49931,
+          49995,
+          50059,
+          50123,
+          50187,
+          50251,
+          50315,
+          50379,
+          50443,
+          50507,
+          50571,
+          50635,
+          50699,
+          50763,
+          50827,
+          50891,
+          50955,
+          51019,
+          51083,
+          51147,
+          51211,
+          51275,
+          51339,
+          51403,
+          51467,
+          51531,
+          51595,
+          51659,
+          51723,
+          51787,
+          51851,
+          51915,
+          51979,
+          52043,
+          52107,
+          52171,
+          52235,
+          52299,
+          52363,
+          52427,
+          52491,
+          52555,
+          52619,
+          52683,
+          52747,
+          52811,
+          52875,
+          52939,
+          53003,
+          53067,
+          53131,
+          53195,
+          53259,
+          53323,
+          53387,
+          53451,
+          53515,
+          53579,
+          53643,
+          53707,
+          53771,
+          53835,
+          53899,
+          53963,
+          54027,
+          54091,
+          54155,
+          54219,
+          54283,
+          54347,
+          54411,
+          54475,
+          54539,
+          54603,
+          54667,
+          54731,
+          54795,
+          54859,
+          54923,
+          54987,
+          55051,
+          55115,
+          55179,
+          55243,
+          55307,
+          55371,
+          55435,
+          55499,
+          55563,
+          55627,
+          55691,
+          55755,
+          55819,
+          55883,
+          55947,
+          56011,
+          56075,
+          56139,
+          56203,
+          56267,
+          56331,
+          56395,
+          56459,
+          56523,
+          56587,
+          56651,
+          56715,
+          56779,
+          56843,
+          56907,
+          56971,
+          57035,
+          57099,
+          57163,
+          57227,
+          57291,
+          57355,
+          57419,
+          57483,
+          57547
+        ],
+        "record_offset": 11,
+        "all_256_record_indices_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "RecordIYToIndex_preserves_DE_by_exact_instruction_sequence": true,
+        "original_conversion_and_local_path_disjoint_stack_no_IRQ_required": true,
+        "arbitrary_mid_path_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 25445,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ApplyPendingRecordLink.asm",
+      "conditional_destination_domain": {
+        "record_base_alignment": 64,
+        "record_offset": 12,
+        "nonzero_aligned_base_values_checked": 1023,
+        "addresses_modulo_64": [
+          12
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "PendingRecord_must_be_64_byte_aligned_original_code_no_IRQ_required": true,
+        "zero_PendingRecord_returns_before_store": true,
+        "all_runtime_PendingRecord_writers_preserve_alignment_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 25449,
+      "operation": "LD (HL),#1A",
+      "source": "Source/Action/ApplyPendingRecordLink.asm",
+      "conditional_destination_domain": {
+        "record_base_alignment": 64,
+        "record_offset": 11,
+        "nonzero_aligned_base_values_checked": 1023,
+        "addresses_modulo_64": [
+          11
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "PendingRecord_must_be_64_byte_aligned_original_code_no_IRQ_required": true,
+        "zero_PendingRecord_returns_before_store": true,
+        "all_runtime_PendingRecord_writers_preserve_alignment_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 25807,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          40988,
+          40998
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "local_first_FE_preservation_cases": 28072,
+        "child_instructions_checked": 62,
+        "original_loop_entry_first_FE_by_A026_disjoint_stack_and_no_external_list_writes_required": true,
+        "these_three_loop_writers_never_replace_first_FE": true,
+        "replacement_FE_can_only_shorten_list": true,
+        "all_runtime_external_marker_writers_exhausted": false,
+        "arbitrary_initial_marker_loss_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 25821,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          40988,
+          40998
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "local_first_FE_preservation_cases": 28072,
+        "child_instructions_checked": 62,
+        "original_loop_entry_first_FE_by_A026_disjoint_stack_and_no_external_list_writes_required": true,
+        "these_three_loop_writers_never_replace_first_FE": true,
+        "replacement_FE_can_only_shorten_list": true,
+        "all_runtime_external_marker_writers_exhausted": false,
+        "arbitrary_initial_marker_loss_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 26710,
+      "operation": "LD (HL),C",
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          39952,
+          39953
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "all_256_Preferred_values_covered": true,
+        "phase_immediate_values_do_not_affect_HL": true,
+        "original_selector_and_local_caller_path_no_IRQ_required": true,
+        "arbitrary_mid_path_entry_or_all_other_callers_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 28870,
+      "operation": "DEC (HL)",
+      "source": "Source/Action/ConsumeMissileStock.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          39954,
+          39955
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "all_256_Preferred_values_covered": true,
+        "caller_706F_selector_return_and_JP_7072_original_code_no_IRQ_required": true,
+        "arbitrary_direct_HL_or_all_other_callers_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29114,
+      "operation": "LD (HL),L",
+      "source": "Source/Action/PrepareHyperJumpRelay.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          22528
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_literal_pointer_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_following_child_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29502,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/RequestAimOrCollectTarget.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41232,
+          41296,
+          41360,
+          41424,
+          41488,
+          41552,
+          41616,
+          41680,
+          41744,
+          41808,
+          41872,
+          41936,
+          42000,
+          42064,
+          42128,
+          42192,
+          42256,
+          42320,
+          42384,
+          42448,
+          42512,
+          42576,
+          42640,
+          42704,
+          42768,
+          42832,
+          42896,
+          42960,
+          43024,
+          43088,
+          43152,
+          43216,
+          43280,
+          43344,
+          43408,
+          43472,
+          43536,
+          43600,
+          43664,
+          43728,
+          43792,
+          43856,
+          43920,
+          43984,
+          44048,
+          44112,
+          44176,
+          44240,
+          44304,
+          44368,
+          44432,
+          44496,
+          44560,
+          44624,
+          44688,
+          44752,
+          44816,
+          44880,
+          44944,
+          45008,
+          45072,
+          45136,
+          45200,
+          45264,
+          45328,
+          45392,
+          45456,
+          45520,
+          45584,
+          45648,
+          45712,
+          45776,
+          45840,
+          45904,
+          45968,
+          46032,
+          46096,
+          46160,
+          46224,
+          46288,
+          46352,
+          46416,
+          46480,
+          46544,
+          46608,
+          46672,
+          46736,
+          46800,
+          46864,
+          46928,
+          46992,
+          47056,
+          47120,
+          47184,
+          47248,
+          47312,
+          47376,
+          47440,
+          47504,
+          47568,
+          47632,
+          47696,
+          47760,
+          47824,
+          47888,
+          47952,
+          48016,
+          48080,
+          48144,
+          48208,
+          48272,
+          48336,
+          48400,
+          48464,
+          48528,
+          48592,
+          48656,
+          48720,
+          48784,
+          48848,
+          48912,
+          48976,
+          49040,
+          49104,
+          49168,
+          49232,
+          49296,
+          49360
+        ],
+        "record_offset": 16,
+        "nonnegative_Target0_and_original_RecordIndexToAddress_path_required": true,
+        "all_128_nonnegative_indices_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_path_entries_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29687,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/RequestAimOrCollectTarget.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          39892,
+          39893,
+          39894,
+          39895,
+          39896,
+          39897,
+          39898,
+          39899,
+          39900,
+          39901,
+          39902,
+          39903,
+          39904,
+          39905,
+          39906,
+          39907,
+          39908,
+          39909,
+          39910,
+          39911,
+          39912,
+          39913,
+          39914,
+          39915,
+          39916,
+          39917,
+          39918,
+          39919,
+          39920,
+          39921,
+          39922,
+          39923,
+          39924,
+          39925,
+          39926,
+          39927,
+          39928,
+          39929,
+          39930,
+          39931,
+          39932,
+          39933,
+          39934,
+          39935,
+          39936,
+          39937,
+          39938,
+          39939,
+          39940,
+          39941,
+          39942,
+          39943,
+          39944,
+          39945,
+          39946,
+          39947,
+          39948,
+          39949,
+          39950,
+          39951,
+          39952,
+          39953,
+          39954,
+          39955,
+          39956,
+          39957,
+          39958,
+          39959,
+          39960,
+          39961,
+          39962,
+          39963,
+          39964,
+          39965,
+          39966,
+          39967,
+          39968,
+          39969,
+          39970,
+          39971,
+          39972,
+          39973,
+          39974,
+          39975,
+          39976,
+          39977,
+          39978,
+          39979,
+          39980,
+          39981,
+          39982,
+          39983,
+          39984,
+          39985,
+          39986,
+          39987,
+          39988,
+          39989,
+          39990,
+          39991,
+          39992,
+          39993,
+          39994,
+          39995,
+          39996,
+          39997,
+          39998,
+          39999,
+          40000,
+          40001,
+          40002,
+          40003,
+          40004,
+          40005,
+          40006,
+          40007,
+          40008,
+          40009,
+          40010,
+          40011,
+          40012,
+          40013,
+          40014,
+          40015,
+          40016,
+          40017,
+          40018,
+          40019,
+          40020,
+          40021,
+          40022,
+          40023,
+          40024,
+          40025,
+          40026,
+          40027,
+          40028,
+          40029,
+          40030,
+          40031,
+          40032,
+          40033,
+          40034,
+          40035,
+          40036,
+          40037,
+          40038,
+          40039,
+          40040,
+          40041,
+          40042,
+          40043,
+          40044,
+          40045,
+          40046,
+          40047,
+          40048,
+          40049,
+          40050,
+          40051,
+          40052,
+          40053,
+          40054,
+          40055,
+          40056,
+          40057,
+          40058,
+          40059,
+          40060,
+          40061,
+          40062,
+          40063,
+          40064,
+          40065,
+          40066,
+          40067,
+          40068,
+          40069,
+          40070,
+          40071,
+          40072,
+          40073,
+          40074,
+          40075,
+          40076,
+          40077,
+          40078,
+          40079,
+          40080,
+          40081,
+          40082,
+          40083,
+          40084,
+          40085,
+          40086,
+          40087,
+          40088,
+          40089,
+          40090,
+          40091,
+          40092,
+          40093,
+          40094,
+          40095,
+          40096,
+          40097,
+          40098,
+          40099,
+          40100,
+          40101,
+          40102,
+          40103,
+          40104,
+          40105,
+          40106,
+          40107,
+          40108,
+          40109,
+          40110,
+          40111,
+          40112,
+          40113,
+          40114,
+          40115,
+          40116,
+          40117,
+          40118,
+          40119,
+          40120,
+          40121,
+          40122,
+          40123,
+          40124,
+          40125,
+          40126,
+          40127,
+          40128,
+          40129,
+          40130,
+          40131,
+          40132,
+          40133,
+          40134,
+          40135,
+          40136,
+          40137,
+          40138,
+          40139,
+          40140,
+          40141,
+          40142,
+          40143,
+          40144,
+          40145,
+          40146,
+          40147
+        ],
+        "all_256_PickupKind_bytes_covered": true,
+        "index_is_byte_not_pair_number": true,
+        "original_D_zero_kind_preservation_and_local_path_required": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_path_entries_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29692,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/RequestAimOrCollectTarget.asm",
+      "conditional_destination_domain": {
+        "record_base_alignment": 64,
+        "record_offset": 0,
+        "addresses_modulo_64": [
+          0
+        ],
+        "all_1024_aligned_bases_address_checked": true,
+        "HL_at_73EB_must_be_aligned_base_and_saved_stack_disjoint": true,
+        "runtime_restored_base_alignment_globally_proved": false,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_path_entries_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29695,
+      "operation": "LD (HL),#80",
+      "source": "Source/Action/RequestAimOrCollectTarget.asm",
+      "conditional_destination_domain": {
+        "record_base_alignment": 64,
+        "record_offset": 1,
+        "addresses_modulo_64": [
+          1
+        ],
+        "all_1024_aligned_bases_address_checked": true,
+        "HL_at_73EB_must_be_aligned_base_and_saved_stack_disjoint": true,
+        "runtime_restored_base_alignment_globally_proved": false,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_path_entries_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29708,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/RequestAimOrCollectTarget.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          42892
+        ],
+        "original_LD_HL_A78C_prefix_required": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_path_entries_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 29982,
+      "operation": "LD (HL),C",
+      "source": "Source/Action/AdvanceBoost.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          39952,
+          39953
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "all_256_Preferred_values_covered": true,
+        "phase_immediate_values_do_not_affect_HL": true,
+        "original_selector_and_local_caller_path_no_IRQ_required": true,
+        "arbitrary_mid_path_entry_or_all_other_callers_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 30137,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/EjectCargo.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          39892,
+          39922
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "possible_first_nonzero_positions": 30,
+        "prefix_entry_at_75A4_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_loop_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 43871,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/UnpackResource.asm",
+      "conditional_destination_domain": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_PANEL_all_eight_upper_banks_all_RAM_compared",
+        "original_PANEL_source_destination_and_fixed_stack_profile_required": true,
+        "legacy_temporary_callers_other_resources_or_corrupted_headers_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 44000,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/UnpackResource.asm",
+      "conditional_destination_domain": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_PANEL_all_eight_upper_banks_all_RAM_compared",
+        "original_PANEL_source_destination_and_fixed_stack_profile_required": true,
+        "legacy_temporary_callers_other_resources_or_corrupted_headers_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 44043,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/UnpackResource.asm",
+      "conditional_destination_domain": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_PANEL_all_eight_upper_banks_all_RAM_compared",
+        "original_PANEL_source_destination_and_fixed_stack_profile_required": true,
+        "legacy_temporary_callers_other_resources_or_corrupted_headers_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 44045,
+      "operation": "LD (HL),D",
+      "source": "Source/Action/UnpackResource.asm",
+      "conditional_destination_domain": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_PANEL_all_eight_upper_banks_all_RAM_compared",
+        "original_PANEL_source_destination_and_fixed_stack_profile_required": true,
+        "legacy_temporary_callers_other_resources_or_corrupted_headers_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 44082,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/UnpackResource.asm",
+      "conditional_destination_domain": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "certificate_kind": "CPU_PANEL_all_eight_upper_banks_all_RAM_compared",
+        "original_PANEL_source_destination_and_fixed_stack_profile_required": true,
+        "legacy_temporary_callers_other_resources_or_corrupted_headers_covered": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49298,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ClipRightToBottomRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 0,
+        "verified_prefix": [
+          {
+            "PC": 49290,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49293,
+            "operation": "BIT 0,(HL)"
+          },
+          {
+            "PC": 49295,
+            "operation": "JP NZ,#C662"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49324,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/ClipBottomToBottomLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 1,
+        "verified_prefix": [
+          {
+            "PC": 49316,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49319,
+            "operation": "BIT 1,(HL)"
+          },
+          {
+            "PC": 49321,
+            "operation": "JP NZ,#C657"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49350,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/ClipTopToTopRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 2,
+        "verified_prefix": [
+          {
+            "PC": 49342,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49345,
+            "operation": "BIT 2,(HL)"
+          },
+          {
+            "PC": 49347,
+            "operation": "JP NZ,#C64C"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49376,
+      "operation": "SET 3,(HL)",
+      "source": "Source/Action/ClipLeftToTopLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 3,
+        "verified_prefix": [
+          {
+            "PC": 49368,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49371,
+            "operation": "BIT 3,(HL)"
+          },
+          {
+            "PC": 49373,
+            "operation": "JP NZ,#C641"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49693,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ClipBottomRightToInside.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 0,
+        "verified_prefix": [
+          {
+            "PC": 49688,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49691,
+            "operation": "BIT 0,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49728,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ClipBottomRightToLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 0,
+        "verified_prefix": [
+          {
+            "PC": 49723,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49726,
+            "operation": "BIT 0,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49750,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ClipBottomRightToBottom.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 0,
+        "verified_prefix": [
+          {
+            "PC": 49742,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49745,
+            "operation": "BIT 0,(HL)"
+          },
+          {
+            "PC": 49747,
+            "operation": "JP NZ,#C662"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49797,
+      "operation": "SET 0,(HL)",
+      "source": "Source/Action/ClipBottomRightToTopLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 0,
+        "verified_prefix": [
+          {
+            "PC": 49792,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49795,
+            "operation": "BIT 0,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49822,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/ClipBottomLeftToInside.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 1,
+        "verified_prefix": [
+          {
+            "PC": 49817,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49820,
+            "operation": "BIT 1,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49862,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/ClipBottomLeftToLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 1,
+        "verified_prefix": [
+          {
+            "PC": 49854,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49857,
+            "operation": "BIT 1,(HL)"
+          },
+          {
+            "PC": 49859,
+            "operation": "JP NZ,#C657"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49889,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/ClipBottomLeftToTop.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 1,
+        "verified_prefix": [
+          {
+            "PC": 49884,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49887,
+            "operation": "BIT 1,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 49920,
+      "operation": "SET 1,(HL)",
+      "source": "Source/Action/ClipBottomLeftToTopRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 1,
+        "verified_prefix": [
+          {
+            "PC": 49915,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 49918,
+            "operation": "BIT 1,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50054,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/ClipTopRightToInside.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 2,
+        "verified_prefix": [
+          {
+            "PC": 50049,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50052,
+            "operation": "BIT 2,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50073,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/ClipTopRightToRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 2,
+        "verified_prefix": [
+          {
+            "PC": 50065,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50068,
+            "operation": "BIT 2,(HL)"
+          },
+          {
+            "PC": 50070,
+            "operation": "JP NZ,#C64C"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50114,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/ClipTopRightToBottom.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 2,
+        "verified_prefix": [
+          {
+            "PC": 50109,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50112,
+            "operation": "BIT 2,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50151,
+      "operation": "SET 2,(HL)",
+      "source": "Source/Action/ClipTopRightToBottomLeft.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 2,
+        "verified_prefix": [
+          {
+            "PC": 50146,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50149,
+            "operation": "BIT 2,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50183,
+      "operation": "SET 3,(HL)",
+      "source": "Source/Action/ClipTopLeftToInside.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 3,
+        "verified_prefix": [
+          {
+            "PC": 50178,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50181,
+            "operation": "BIT 3,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50211,
+      "operation": "SET 3,(HL)",
+      "source": "Source/Action/ClipTopLeftToRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 3,
+        "verified_prefix": [
+          {
+            "PC": 50206,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50209,
+            "operation": "BIT 3,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50270,
+      "operation": "SET 3,(HL)",
+      "source": "Source/Action/ClipTopLeftToBottomRight.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 3,
+        "verified_prefix": [
+          {
+            "PC": 50265,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50268,
+            "operation": "BIT 3,(HL)"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50286,
+      "operation": "SET 3,(HL)",
+      "source": "Source/Action/ClipTopLeftToTop.asm",
+      "conditional_destination_domain": {
+        "address": 52999,
+        "bit_set": 3,
+        "verified_prefix": [
+          {
+            "PC": 50278,
+            "operation": "LD HL,#CF07"
+          },
+          {
+            "PC": 50281,
+            "operation": "BIT 3,(HL)"
+          },
+          {
+            "PC": 50283,
+            "operation": "JP NZ,#C641"
+          }
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "prefix_entry_original_code_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50465,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/AppendTopClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50458,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50461,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50462,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50464,
+            "operation": "XOR A"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50467,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/AppendTopClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50458,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50461,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50462,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50464,
+            "operation": "XOR A"
+          },
+          {
+            "PC": 50465,
+            "operation": "LD (HL),A"
+          },
+          {
+            "PC": 50466,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50483,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/AppendTopClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50477,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50480,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50481,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50485,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/AppendTopClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50477,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50480,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50481,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50483,
+            "operation": "LD (HL),E"
+          },
+          {
+            "PC": 50484,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50538,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/AppendBottomClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50532,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50535,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50536,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50541,
+      "operation": "LD (HL),#5F",
+      "source": "Source/Action/AppendBottomClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50532,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50535,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50536,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50538,
+            "operation": "LD (HL),#00"
+          },
+          {
+            "PC": 50540,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50558,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/AppendBottomClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50552,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50555,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50556,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50560,
+      "operation": "LD (HL),#5F",
+      "source": "Source/Action/AppendBottomClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50552,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50555,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50556,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50558,
+            "operation": "LD (HL),E"
+          },
+          {
+            "PC": 50559,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50616,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50610,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50613,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50614,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50619,
+      "operation": "LD (HL),#5F",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50610,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50613,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50614,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50616,
+            "operation": "LD (HL),#00"
+          },
+          {
+            "PC": 50618,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50634,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50627,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50630,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50631,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50633,
+            "operation": "XOR A"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50636,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50627,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50630,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50631,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50633,
+            "operation": "XOR A"
+          },
+          {
+            "PC": 50634,
+            "operation": "LD (HL),A"
+          },
+          {
+            "PC": 50635,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50650,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50644,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50647,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50648,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50653,
+      "operation": "LD (HL),D",
+      "source": "Source/Action/AppendLeftClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50644,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50647,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50648,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50650,
+            "operation": "LD (HL),#00"
+          },
+          {
+            "PC": 50652,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50708,
+      "operation": "LD (HL),#FF",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50702,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50705,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50706,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50711,
+      "operation": "LD (HL),#5F",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50702,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50705,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50706,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50708,
+            "operation": "LD (HL),#FF"
+          },
+          {
+            "PC": 50710,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50725,
+      "operation": "LD (HL),#FF",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50719,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50722,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50723,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50728,
+      "operation": "LD (HL),#00",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50719,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50722,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50723,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50725,
+            "operation": "LD (HL),#FF"
+          },
+          {
+            "PC": 50727,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50743,
+      "operation": "LD (HL),#FF",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50737,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50740,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50741,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50746,
+      "operation": "LD (HL),D",
+      "source": "Source/Action/AppendRightClipIntersection.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50737,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50740,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50741,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50743,
+            "operation": "LD (HL),#FF"
+          },
+          {
+            "PC": 50745,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50913,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/AppendSecondClipPoint.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50907,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50910,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50911,
+            "operation": "LD H,#90"
+          }
+        ],
+        "low_byte_increments": 0,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 50915,
+      "operation": "LD (HL),D",
+      "source": "Source/Action/AppendSecondClipPoint.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36864,
+          37120
+        ],
+        "verified_prefix": [
+          {
+            "PC": 50907,
+            "operation": "LD A,(#9BA3)"
+          },
+          {
+            "PC": 50910,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 50911,
+            "operation": "LD H,#90"
+          },
+          {
+            "PC": 50913,
+            "operation": "LD (HL),E"
+          },
+          {
+            "PC": 50914,
+            "operation": "INC L"
+          }
+        ],
+        "low_byte_increments": 1,
+        "all_256_OutputSize_values_covered": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_all_caller_reachability_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53698,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53700,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53702,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53704,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53706,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53708,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53710,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53712,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53714,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53716,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53718,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53720,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53722,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53724,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53726,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53728,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53730,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53732,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53734,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53736,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53738,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53740,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53742,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53744,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53746,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53748,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53750,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53752,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53754,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53756,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53768,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53824,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 53845,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          38656
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_prepared_convex_geometry_tables_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_or_global_game_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56313,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/RenderClippedRecords.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          36864,
+          36866,
+          36868,
+          36870,
+          36872,
+          36874,
+          36876,
+          36878,
+          36880,
+          36882,
+          36884,
+          36886,
+          36888,
+          36890,
+          36892,
+          36894,
+          36896,
+          36898,
+          36900,
+          36902,
+          36904,
+          36906,
+          36908,
+          36910,
+          36912,
+          36914,
+          36916,
+          36918,
+          36920,
+          36922,
+          36924,
+          36926,
+          36928,
+          36930,
+          36932,
+          36934,
+          36936,
+          36938,
+          36940,
+          36942,
+          36944,
+          36946,
+          36948,
+          36950,
+          36952,
+          36954,
+          36956,
+          36958,
+          36960,
+          36962,
+          36964,
+          36966,
+          36968,
+          36970,
+          36972,
+          36974,
+          36976,
+          36978,
+          36980,
+          36982,
+          36984,
+          36986,
+          36988,
+          36990,
+          36992,
+          36994,
+          36996,
+          36998,
+          37000,
+          37002,
+          37004,
+          37006,
+          37008,
+          37010,
+          37012,
+          37014,
+          37016,
+          37018,
+          37020,
+          37022,
+          37024,
+          37026,
+          37028,
+          37030,
+          37032,
+          37034,
+          37036,
+          37038,
+          37040,
+          37042,
+          37044,
+          37046,
+          37048,
+          37050,
+          37052,
+          37054,
+          37056,
+          37058,
+          37060,
+          37062,
+          37064,
+          37066,
+          37068,
+          37070,
+          37072,
+          37074,
+          37076,
+          37078,
+          37080,
+          37082,
+          37084,
+          37086,
+          37088,
+          37090,
+          37092,
+          37094,
+          37096,
+          37098,
+          37100,
+          37102,
+          37104,
+          37106,
+          37108,
+          37110,
+          37112,
+          37114,
+          37116,
+          37118
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "DE_and_alternate_DE_dataflow_all_own_branches",
+        "child_CALL_discards_both_known_DE_values": true,
+        "original_entry_code_stack_and_no_IRQ_required": true,
+        "arbitrary_mid_entry_or_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56318,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/RenderClippedRecords.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          36865,
+          36867,
+          36869,
+          36871,
+          36873,
+          36875,
+          36877,
+          36879,
+          36881,
+          36883,
+          36885,
+          36887,
+          36889,
+          36891,
+          36893,
+          36895,
+          36897,
+          36899,
+          36901,
+          36903,
+          36905,
+          36907,
+          36909,
+          36911,
+          36913,
+          36915,
+          36917,
+          36919,
+          36921,
+          36923,
+          36925,
+          36927,
+          36929,
+          36931,
+          36933,
+          36935,
+          36937,
+          36939,
+          36941,
+          36943,
+          36945,
+          36947,
+          36949,
+          36951,
+          36953,
+          36955,
+          36957,
+          36959,
+          36961,
+          36963,
+          36965,
+          36967,
+          36969,
+          36971,
+          36973,
+          36975,
+          36977,
+          36979,
+          36981,
+          36983,
+          36985,
+          36987,
+          36989,
+          36991,
+          36993,
+          36995,
+          36997,
+          36999,
+          37001,
+          37003,
+          37005,
+          37007,
+          37009,
+          37011,
+          37013,
+          37015,
+          37017,
+          37019,
+          37021,
+          37023,
+          37025,
+          37027,
+          37029,
+          37031,
+          37033,
+          37035,
+          37037,
+          37039,
+          37041,
+          37043,
+          37045,
+          37047,
+          37049,
+          37051,
+          37053,
+          37055,
+          37057,
+          37059,
+          37061,
+          37063,
+          37065,
+          37067,
+          37069,
+          37071,
+          37073,
+          37075,
+          37077,
+          37079,
+          37081,
+          37083,
+          37085,
+          37087,
+          37089,
+          37091,
+          37093,
+          37095,
+          37097,
+          37099,
+          37101,
+          37103,
+          37105,
+          37107,
+          37109,
+          37111,
+          37113,
+          37115,
+          37117,
+          37119
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "DE_and_alternate_DE_dataflow_all_own_branches",
+        "child_CALL_discards_both_known_DE_values": true,
+        "original_entry_code_stack_and_no_IRQ_required": true,
+        "arbitrary_mid_entry_or_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56656,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          36864,
+          36866,
+          36868,
+          36870,
+          36872,
+          36874,
+          36876,
+          36878,
+          36880,
+          36882,
+          36884,
+          36886,
+          36888,
+          36890,
+          36892,
+          36894,
+          36896,
+          36898,
+          36900,
+          36902,
+          36904,
+          36906,
+          36908,
+          36910,
+          36912,
+          36914,
+          36916,
+          36918,
+          36920,
+          36922,
+          36924,
+          36926,
+          36928,
+          36930,
+          36932,
+          36934,
+          36936,
+          36938,
+          36940,
+          36942,
+          36944,
+          36946,
+          36948,
+          36950,
+          36952,
+          36954,
+          36956,
+          36958,
+          36960,
+          36962,
+          36964,
+          36966,
+          36968,
+          36970,
+          36972,
+          36974,
+          36976,
+          36978,
+          36980,
+          36982,
+          36984,
+          36986,
+          36988,
+          36990,
+          36992,
+          36994,
+          36996,
+          36998,
+          37000,
+          37002,
+          37004,
+          37006,
+          37008,
+          37010,
+          37012,
+          37014,
+          37016,
+          37018,
+          37020,
+          37022,
+          37024,
+          37026,
+          37028,
+          37030,
+          37032,
+          37034,
+          37036,
+          37038,
+          37040,
+          37042,
+          37044,
+          37046,
+          37048,
+          37050,
+          37052,
+          37054,
+          37056,
+          37058,
+          37060,
+          37062,
+          37064,
+          37066,
+          37068,
+          37070,
+          37072,
+          37074,
+          37076,
+          37078,
+          37080,
+          37082,
+          37084,
+          37086,
+          37088,
+          37090,
+          37092,
+          37094,
+          37096,
+          37098,
+          37100,
+          37102,
+          37104,
+          37106,
+          37108,
+          37110,
+          37112,
+          37114,
+          37116,
+          37118
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "DE_and_alternate_DE_dataflow_all_own_branches",
+        "child_CALL_discards_both_known_DE_values": true,
+        "original_entry_code_stack_and_no_IRQ_required": true,
+        "arbitrary_mid_entry_or_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56661,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/RenderInsideRecords.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          36865,
+          36867,
+          36869,
+          36871,
+          36873,
+          36875,
+          36877,
+          36879,
+          36881,
+          36883,
+          36885,
+          36887,
+          36889,
+          36891,
+          36893,
+          36895,
+          36897,
+          36899,
+          36901,
+          36903,
+          36905,
+          36907,
+          36909,
+          36911,
+          36913,
+          36915,
+          36917,
+          36919,
+          36921,
+          36923,
+          36925,
+          36927,
+          36929,
+          36931,
+          36933,
+          36935,
+          36937,
+          36939,
+          36941,
+          36943,
+          36945,
+          36947,
+          36949,
+          36951,
+          36953,
+          36955,
+          36957,
+          36959,
+          36961,
+          36963,
+          36965,
+          36967,
+          36969,
+          36971,
+          36973,
+          36975,
+          36977,
+          36979,
+          36981,
+          36983,
+          36985,
+          36987,
+          36989,
+          36991,
+          36993,
+          36995,
+          36997,
+          36999,
+          37001,
+          37003,
+          37005,
+          37007,
+          37009,
+          37011,
+          37013,
+          37015,
+          37017,
+          37019,
+          37021,
+          37023,
+          37025,
+          37027,
+          37029,
+          37031,
+          37033,
+          37035,
+          37037,
+          37039,
+          37041,
+          37043,
+          37045,
+          37047,
+          37049,
+          37051,
+          37053,
+          37055,
+          37057,
+          37059,
+          37061,
+          37063,
+          37065,
+          37067,
+          37069,
+          37071,
+          37073,
+          37075,
+          37077,
+          37079,
+          37081,
+          37083,
+          37085,
+          37087,
+          37089,
+          37091,
+          37093,
+          37095,
+          37097,
+          37099,
+          37101,
+          37103,
+          37105,
+          37107,
+          37109,
+          37111,
+          37113,
+          37115,
+          37117,
+          37119
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "DE_and_alternate_DE_dataflow_all_own_branches",
+        "child_CALL_discards_both_known_DE_values": true,
+        "original_entry_code_stack_and_no_IRQ_required": true,
+        "arbitrary_mid_entry_or_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56907,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56911,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56919,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 56947,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57007,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57011,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57019,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57047,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/DrawLinearLine.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          32768,
+          40960
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": false,
+        "excludes_record_ModelOffset": true,
+        "excludes_header_ModelByteOffset": false,
+        "normal_First_0_to_95_profile": {
+          "range_end_exclusive": [
+            32768,
+            35840
+          ],
+          "excludes_ModelOffset_and_ModelByteOffset": true,
+          "runtime_endpoint_bounds_proved": false
+        },
+        "original_line_recurrence_Mode_masks_and_code_no_IRQ_required": true,
+        "both_endpoint_components_are_bytes": true,
+        "equal_DrawPacked_256_iterations_keep_address_high_byte": true,
+        "all_runtime_inputs_modes_or_corrupted_code_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57126,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedVertices.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57166,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedVertices.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57191,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedVertices.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57231,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedVertices.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57256,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedVertices.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 57580,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/RenderSceneFrame.asm",
+      "conditional_destination_domain": {
+        "record_offset": 27,
+        "record_base_alignment": 64,
+        "all_1024_aligned_bases_checked": true,
+        "addresses_modulo_64": [
+          27
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_first_iteration_base_and_step_verified": true,
+        "HL_at_E0E4_must_be_aligned_original_code_no_IRQ_required": true,
+        "all_child_EXX_context_preservation_and_runtime_marker_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 58382,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/FollowProjectedTarget.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          39707,
+          39708,
+          39709
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "DE_and_alternate_DE_dataflow_all_own_branches",
+        "child_CALL_discards_both_known_DE_values": true,
+        "original_entry_code_stack_and_no_IRQ_required": true,
+        "arbitrary_mid_entry_or_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 58458,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36608,
+          36864
+        ],
+        "verified_prefix": [
+          {
+            "PC": 58452,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 58453,
+            "operation": "LD H,#8F"
+          },
+          {
+            "PC": 58455,
+            "operation": "LD A,(#9BA1)"
+          }
+        ],
+        "all_256_free_offset_values_address_bounded": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "indexed_predecessor_stores_and_SP_payload_writes_covered": false,
+        "all_queue_links_termination_or_capacity_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 58479,
+      "operation": "LD (HL),#01",
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36608,
+          36864
+        ],
+        "verified_prefix": [
+          {
+            "PC": 58476,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 58477,
+            "operation": "LD H,#8F"
+          }
+        ],
+        "all_256_free_offset_values_address_bounded": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "indexed_predecessor_stores_and_SP_payload_writes_covered": false,
+        "all_queue_links_termination_or_capacity_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 58500,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36608,
+          36864
+        ],
+        "verified_prefix": [
+          {
+            "PC": 58491,
+            "operation": "LD L,A"
+          },
+          {
+            "PC": 58492,
+            "operation": "LD H,#8F"
+          },
+          {
+            "PC": 58494,
+            "operation": "LD A,(IX+#00)"
+          },
+          {
+            "PC": 58497,
+            "operation": "LD (IX+#00),L"
+          }
+        ],
+        "all_256_free_offset_values_address_bounded": true,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_prefix_and_no_IRQ_required": true,
+        "indexed_predecessor_stores_and_SP_payload_writes_covered": false,
+        "all_queue_links_termination_or_capacity_validity_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 58701,
+      "operation": "DEC (HL)",
+      "source": "Source/Action/ReverseCloseRecordState.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          58631
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "original_local_literal_pointer_prefix_and_no_IRQ_required": true,
+        "arbitrary_mid_prefix_entry_or_following_child_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 59896,
+      "operation": "LD (HL),#FF",
+      "source": "Source/Action/FindNearestListedRecord.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          40988,
+          40998
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "local_first_FE_preservation_cases": 28072,
+        "child_instructions_checked": 62,
+        "original_loop_entry_first_FE_by_A026_disjoint_stack_and_no_external_list_writes_required": true,
+        "these_three_loop_writers_never_replace_first_FE": true,
+        "replacement_FE_can_only_shorten_list": true,
+        "all_runtime_external_marker_writers_exhausted": false,
+        "arbitrary_initial_marker_loss_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60069,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41222,
+          41286,
+          41350,
+          41414,
+          41478,
+          41542,
+          41606,
+          41670,
+          41734,
+          41798,
+          41862,
+          41926,
+          41990,
+          42054,
+          42118,
+          42182,
+          42246,
+          42310,
+          42374,
+          42438,
+          42502,
+          42566,
+          42630,
+          42694,
+          42758
+        ],
+        "record_offset": 6,
+        "constant_value": 184,
+        "writes_ModelOffset": true,
+        "ModelOffset_value": 184,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60076,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41226,
+          41290,
+          41354,
+          41418,
+          41482,
+          41546,
+          41610,
+          41674,
+          41738,
+          41802,
+          41866,
+          41930,
+          41994,
+          42058,
+          42122,
+          42186,
+          42250,
+          42314,
+          42378,
+          42442,
+          42506,
+          42570,
+          42634,
+          42698,
+          42762
+        ],
+        "record_offset": 10,
+        "constant_value": 4,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60080,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41228,
+          41292,
+          41356,
+          41420,
+          41484,
+          41548,
+          41612,
+          41676,
+          41740,
+          41804,
+          41868,
+          41932,
+          41996,
+          42060,
+          42124,
+          42188,
+          42252,
+          42316,
+          42380,
+          42444,
+          42508,
+          42572,
+          42636,
+          42700,
+          42764
+        ],
+        "record_offset": 12,
+        "constant_value": 0,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60088,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41229,
+          41293,
+          41357,
+          41421,
+          41485,
+          41549,
+          41613,
+          41677,
+          41741,
+          41805,
+          41869,
+          41933,
+          41997,
+          42061,
+          42125,
+          42189,
+          42253,
+          42317,
+          42381,
+          42445,
+          42509,
+          42573,
+          42637,
+          42701,
+          42765
+        ],
+        "record_offset": 13,
+        "constant_value": null,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60092,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41230,
+          41294,
+          41358,
+          41422,
+          41486,
+          41550,
+          41614,
+          41678,
+          41742,
+          41806,
+          41870,
+          41934,
+          41998,
+          42062,
+          42126,
+          42190,
+          42254,
+          42318,
+          42382,
+          42446,
+          42510,
+          42574,
+          42638,
+          42702,
+          42766
+        ],
+        "record_offset": 14,
+        "constant_value": null,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60101,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41232,
+          41296,
+          41360,
+          41424,
+          41488,
+          41552,
+          41616,
+          41680,
+          41744,
+          41808,
+          41872,
+          41936,
+          42000,
+          42064,
+          42128,
+          42192,
+          42256,
+          42320,
+          42384,
+          42448,
+          42512,
+          42576,
+          42640,
+          42704,
+          42768
+        ],
+        "record_offset": 16,
+        "constant_value": null,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60106,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41234,
+          41298,
+          41362,
+          41426,
+          41490,
+          41554,
+          41618,
+          41682,
+          41746,
+          41810,
+          41874,
+          41938,
+          42002,
+          42066,
+          42130,
+          42194,
+          42258,
+          42322,
+          42386,
+          42450,
+          42514,
+          42578,
+          42642,
+          42706,
+          42770
+        ],
+        "record_offset": 18,
+        "constant_value": 16,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60108,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41235,
+          41299,
+          41363,
+          41427,
+          41491,
+          41555,
+          41619,
+          41683,
+          41747,
+          41811,
+          41875,
+          41939,
+          42003,
+          42067,
+          42131,
+          42195,
+          42259,
+          42323,
+          42387,
+          42451,
+          42515,
+          42579,
+          42643,
+          42707,
+          42771
+        ],
+        "record_offset": 19,
+        "constant_value": 16,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60112,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41236,
+          41300,
+          41364,
+          41428,
+          41492,
+          41556,
+          41620,
+          41684,
+          41748,
+          41812,
+          41876,
+          41940,
+          42004,
+          42068,
+          42132,
+          42196,
+          42260,
+          42324,
+          42388,
+          42452,
+          42516,
+          42580,
+          42644,
+          42708,
+          42772
+        ],
+        "record_offset": 20,
+        "constant_value": 255,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60114,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41237,
+          41301,
+          41365,
+          41429,
+          41493,
+          41557,
+          41621,
+          41685,
+          41749,
+          41813,
+          41877,
+          41941,
+          42005,
+          42069,
+          42133,
+          42197,
+          42261,
+          42325,
+          42389,
+          42453,
+          42517,
+          42581,
+          42645,
+          42709,
+          42773
+        ],
+        "record_offset": 21,
+        "constant_value": 255,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60117,
+      "operation": "LD (DE),A",
+      "source": "Source/Action/AllocateLargeEffect.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          41238,
+          41302,
+          41366,
+          41430,
+          41494,
+          41558,
+          41622,
+          41686,
+          41750,
+          41814,
+          41878,
+          41942,
+          42006,
+          42070,
+          42134,
+          42198,
+          42262,
+          42326,
+          42390,
+          42454,
+          42518,
+          42582,
+          42646,
+          42710,
+          42774
+        ],
+        "record_offset": 22,
+        "constant_value": 0,
+        "writes_ModelOffset": false,
+        "ModelOffset_value": null,
+        "aligned_normal_slot_at_EA97_original_code_and_no_IRQ_required": true,
+        "global_slot_selection_and_arbitrary_internal_entry_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60491,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/StepFoldedRandom.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          60381,
+          60384,
+          60387,
+          60390,
+          60393,
+          60396,
+          60399,
+          60402,
+          60405,
+          60408,
+          60411,
+          60414,
+          60417,
+          60420,
+          60423
+        ],
+        "state_offset": 2,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "one_of_15_original_wrappers_disjoint_state_stack_original_code_no_IRQ_required": true,
+        "arbitrary_direct_HL_or_modified_wrapper_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60493,
+      "operation": "LD (HL),D",
+      "source": "Source/Action/StepFoldedRandom.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          60380,
+          60383,
+          60386,
+          60389,
+          60392,
+          60395,
+          60398,
+          60401,
+          60404,
+          60407,
+          60410,
+          60413,
+          60416,
+          60419,
+          60422
+        ],
+        "state_offset": 1,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "one_of_15_original_wrappers_disjoint_state_stack_original_code_no_IRQ_required": true,
+        "arbitrary_direct_HL_or_modified_wrapper_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60495,
+      "operation": "LD (HL),E",
+      "source": "Source/Action/StepFoldedRandom.asm",
+      "conditional_destination_domain": {
+        "addresses": [
+          60379,
+          60382,
+          60385,
+          60388,
+          60391,
+          60394,
+          60397,
+          60400,
+          60403,
+          60406,
+          60409,
+          60412,
+          60415,
+          60418,
+          60421
+        ],
+        "state_offset": 0,
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "one_of_15_original_wrappers_disjoint_state_stack_original_code_no_IRQ_required": true,
+        "arbitrary_direct_HL_or_modified_wrapper_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60566,
+      "operation": "LD (HL),A",
+      "source": "Source/Action/ClassifyProjectedPair.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    },
+    {
+      "region": "Action",
+      "PC": 60580,
+      "operation": "LD (HL),C",
+      "source": "Source/Action/ClassifyProjectedPair.asm",
+      "conditional_destination_domain": {
+        "range_end_exclusive": [
+          36352,
+          36608
+        ],
+        "excludes_ModelOffset_and_ModelByteOffset": true,
+        "proof_kind": "H_value_dataflow_all_own_branches",
+        "low_byte_wrap_does_not_change_high_byte": true,
+        "original_entry_code_and_no_IRQ_required": true,
+        "arbitrary_internal_entry_and_external_exit_effects_proved": false
+      },
+      "potentially_touched_numeric_addresses": []
+    }
+  ],
+  "unqualified_sites": [
+    {
+      "region": "Action",
+      "PC": 53696,
+      "operation": "LD (BC),A",
+      "source": "Source/Action/PolygonFillRows.asm"
+    }
+  ],
+  "inherited_parent_entry_input_and_original_opcode_conditions_required": true,
+  "inherited_parent_CPU_certificates_reexecuted": false,
+  "indexed_block_stack_absolute_generated_and_modified_opcode_writes_covered": false,
+  "all_PendingRecord_writers_or_lifetime_preservation_proved": false,
+  "historical_parent_report_preserved": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

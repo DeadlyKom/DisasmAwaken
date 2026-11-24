@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "producer_sha256": "b74ab71fd8d2bb60c0a8f29ba07bdf8341b40b826f2723f7d4400f76a1830afd",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "closure_instruction_positions": 917,
+  "qualified_helper_bodies": [
+    [
+      "Action",
+      "ComputePatchedVector"
+    ],
+    [
+      "Action",
+      "DispatchCloseRecord"
+    ],
+    [
+      "Action",
+      "DivideScaledLogarithmic"
+    ],
+    [
+      "Action",
+      "MultiplySignedScaled"
+    ],
+    [
+      "Action",
+      "QueueTextItemBank1"
+    ],
+    [
+      "Action",
+      "ReadObjectHeaderWord"
+    ],
+    [
+      "Action",
+      "ReverseCloseRecordState"
+    ],
+    [
+      "Action",
+      "ReverseScaledVector"
+    ],
+    [
+      "Action",
+      "SelectMemoryPage"
+    ],
+    [
+      "Action",
+      "TransferToStationLoader"
+    ],
+    [
+      "Controls",
+      "QueueTextItem"
+    ]
+  ],
+  "read_only_EXX_windows": [
+    [
+      57679,
+      57681
+    ],
+    [
+      57683,
+      57685
+    ],
+    [
+      58213,
+      58217
+    ],
+    [
+      58363,
+      58367
+    ],
+    [
+      58634,
+      58636
+    ]
+  ],
+  "cursor_EXX_window": [
+    57570,
+    57582
+  ],
+  "initial_base": 41216,
+  "stride": 64,
+  "required_terminal_marker_address": 42816,
+  "original_terminal_marker_hex": "8080",
+  "captured_bases_under_conditions": [
+    41216,
+    41280,
+    41344,
+    41408,
+    41472,
+    41536,
+    41600,
+    41664,
+    41728,
+    41792,
+    41856,
+    41920,
+    41984,
+    42048,
+    42112,
+    42176,
+    42240,
+    42304,
+    42368,
+    42432,
+    42496,
+    42560,
+    42624,
+    42688,
+    42752
+  ],
+  "registered_absolute_PendingRecord_writers": [
+    25459,
+    58214
+  ],
+  "multiplier_literal_returns": [
+    44884,
+    44898,
+    44917,
+    44939,
+    44954,
+    44974,
+    44996,
+    45011,
+    45031
+  ],
+  "divider_dynamic_JR_targets": {
+    "44819": [
+      44821,
+      44822,
+      44823,
+      44824,
+      44825,
+      44826,
+      44827,
+      44828
+    ],
+    "44846": [
+      44848,
+      44849,
+      44850,
+      44851,
+      44852,
+      44853,
+      44854,
+      44855
+    ]
+  },
+  "rejected_negative_controls": 2,
+  "assumes_original_control_flow_except_verified_numeric_and_JR_patches": true,
+  "assumes_callee_returns_valid_stack_and_preserved_terminal_marker": true,
+  "assumes_no_external_or_mid_instruction_reentry": true,
+  "IRQ_NMI_excluded": true,
+  "captured_HL_and_alternate_BC_preservation_proved_for_this_chain": true,
+  "producer_derived_PendingRecord_cannot_make_own_link_store_touch_688B": true,
+  "all_other_PendingRecord_memory_writers_or_lifetime_preservation_proved": false,
+  "global_count_bound_or_full_game_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

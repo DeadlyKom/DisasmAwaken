@@ -2072,7 +2072,7 @@
                 assert $ == #86E2
                 assert $ == #86E2
                 disp #E6E2
-                include "../Action/FindFilteredRecordOr26.asm"
+                include "../Action/FindFilteredRecordOrPlayer.asm"
                 ent
                 assert $ == #870D
                 disp #E70D

@@ -2,6 +2,8 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "cases": 8960,
+  "source_script_sha256": "c536f050700ed730a685ffdf366e8603b45b3eb8b4aeef588db364aeae32c269",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
   "original_instructions_checked": 50957,
   "profiles": [
     {

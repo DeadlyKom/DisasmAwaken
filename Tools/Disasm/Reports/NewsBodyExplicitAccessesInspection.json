@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "producer_sha256": "6d84dcc360b9cb8e7bf351bd97ffef062b291c3d631fde3f48411d5554f671fb",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "decoder_source_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "original_instruction_positions_checked": 50959,
+  "target_numeric_addresses": [
+    39104,
+    39105,
+    39106,
+    39107,
+    39108,
+    39109,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    55488,
+    55489,
+    55490,
+    55491,
+    55492,
+    55493,
+    56386,
+    56387,
+    56388,
+    56389,
+    56390,
+    56391
+  ],
+  "two_byte_overlaps_and_previous_byte_pointer_starts_checked": true,
+  "numeric_candidates": [
+    {
+      "region": "Station",
+      "PC": 39663,
+      "operation": "LD SP,#9C43",
+      "mode": "immediate_word",
+      "address": 40003,
+      "width": 0,
+      "touched_or_pointed_numeric_addresses": [
+        40003
+      ],
+      "context": "station_ISR_stack_top_numeric_match_to_Action_NEWS_in_other_phase"
+    },
+    {
+      "region": "D3D",
+      "PC": 54677,
+      "operation": "LD (#D8C1),A",
+      "mode": "write",
+      "address": 55489,
+      "width": 1,
+      "touched_or_pointed_numeric_addresses": [
+        55489
+      ],
+      "context": "D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected"
+    },
+    {
+      "region": "D3D",
+      "PC": 55152,
+      "operation": "LD (#D8C1),A",
+      "mode": "write",
+      "address": 55489,
+      "width": 1,
+      "touched_or_pointed_numeric_addresses": [
+        55489
+      ],
+      "context": "D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected"
+    },
+    {
+      "region": "D3D",
+      "PC": 55195,
+      "operation": "LD (#D8C1),A",
+      "mode": "write",
+      "address": 55489,
+      "width": 1,
+      "touched_or_pointed_numeric_addresses": [
+        55489
+      ],
+      "context": "D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected"
+    },
+    {
+      "region": "D3D",
+      "PC": 55234,
+      "operation": "LD (#D8C1),A",
+      "mode": "write",
+      "address": 55489,
+      "width": 1,
+      "touched_or_pointed_numeric_addresses": [
+        55489
+      ],
+      "context": "D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected"
+    },
+    {
+      "region": "D3D",
+      "PC": 55277,
+      "operation": "LD (#D8C1),A",
+      "mode": "write",
+      "address": 55489,
+      "width": 1,
+      "touched_or_pointed_numeric_addresses": [
+        55489
+      ],
+      "context": "D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected"
+    }
+  ],
+  "other_original_explicit_memory_or_immediate_word_uses_found": false,
+  "actual_paging_at_all_D3D_entries_proved": false,
+  "indirect_block_stack_computed_and_bytewise_pointer_uses_exhausted": false,
+  "own_NEWS_algorithm_or_global_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

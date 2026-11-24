@@ -123,11 +123,11 @@ def check_periodic_list_references(flow, memory):
                 indirect_mutations_outside_registered_paths_proved=False)
 
 
-def check_periodic_removal_paths(memory, cpu, symbols, invoke):
+def check_periodic_removal_paths(memory, cpu, symbols, invoke, handlers):
     initial = tuple(bank.copy() for bank in memory.banks), cpu.registers[:]
     registers = cpu.registers
     rows = []
-    for name, key, periodic, selected, removed in (
+    cases = (
         ('HandleSystemMapAction', 20, 0x78D6, 20, (20,)),
         ('HandleModelPreviewClick', 26, 0x68EA, 26, (26,)),
         ('HandleMapPanelEvent', 20, 0x78D6, 11, (11, 20)),
@@ -136,7 +136,13 @@ def check_periodic_removal_paths(memory, cpu, symbols, invoke):
         ('CloseAllItems', 26, 0x68EA, None, (20, 26)),
         ('RemoveOtherPopups', 20, 0x78D6, None, (40,)),
         ('RemoveOtherPopups', 26, 0x68EA, None, (40,)),
-    ):
+    )
+    for name, key, periodic, selected, removed, rotation in (
+            (*case, rotation) for case in cases for rotation in (None, *range(46))):
+        # Интерактивное закрытие требует выбранную панель в конце списка.
+        # Его прежний профиль сохраняется, перестановки проверяют групповые пути.
+        if selected is not None and rotation is not None:
+            continue
         for bank, saved in zip(memory.banks, initial[0]):
             bank[:] = saved
         memory.out7ffd(0x10)
@@ -154,28 +160,77 @@ def check_periodic_removal_paths(memory, cpu, symbols, invoke):
         if name == 'RemoveOtherPopups':
             invoke('RestoreItemBounds', hl=word(memory, 0xF109 + 16 * 40))
             put(memory, 0x9E31, b'\xF0\xFF')
+        # Подготовка всех исходных обёрток в циклическом порядке отделяет
+        # сохранность callback от конкретного порядка, созданного открывателями.
+        if rotation is not None:
+            ordered = handlers[rotation:] + handlers[:rotation]
+            assert len(set(ordered)) == 46
+            put(memory, DRAW_LIST, b''.join(handler.to_bytes(2, 'little')
+                for handler in ordered) + b'\x01\x01')
         before = {index for _, _, index in draw_list(memory)}
+        before_order = [index for _, _, index in draw_list(memory)]
+        # Расчёт ожидаемого удаления использует смысл фильтра и исходные Flags,
+        # независимо от поиска, сдвигов и повторного обхода исполняемого кода.
+        expected_removed = None
+        if rotation is not None:
+            if name == 'DropShipDetailPanels':
+                expected_removed = set(range(26, 31))
+            elif name == 'CloseAllItems':
+                expected_removed = {index for index in before
+                    if memory[0xF101 + 16 * index] & 0xC0 == 0
+                    or memory[0xF101 + 16 * index] & 0x60 == 0x60}
+            else:
+                assert name == 'RemoveOtherPopups'
+                expected_removed = {index for index in before
+                    if memory[0xF101 + 16 * index] & 0xE0 == 0x20}
+        key_position = next(position for position, (_, _, index) in
+            enumerate(draw_list(memory)) if index == key)
         assert {20, 26, *removed} <= before
         memory.reads.clear()
         memory.writes.clear()
         invoke(name, hl=0x5F00, de=selected)
         after = {index for _, _, index in draw_list(memory)}
+        assert len(draw_list(memory)) == len(after) <= 46
         target = word(memory, 0x9A89)
-        assert after <= before and set(removed).isdisjoint(after)
+        assert after <= before and set(removed).isdisjoint(after), (
+            name, key, rotation, sorted(before - after), sorted(set(removed) & after))
+        if expected_removed is not None:
+            assert [index for _, _, index in draw_list(memory)] == [
+                index for index in before_order if index not in expected_removed]
         assert all(address < 0xF4DE for _, address, _ in memory.reads + memory.writes)
         if name == 'RemoveOtherPopups':
             assert {20, 26} <= after and target == periodic
         else:
             assert key not in after and target == symbols['Station.EmptyCallback.Entry']
-        rows.append(dict(entry=name, periodic_key=key, selected=selected, removed=sorted(before - after),
+        rows.append(dict(entry=name, periodic_key=key, selected=selected, rotation=rotation,
+                         periodic_key_position=key_position, removed=sorted(before - after),
                          periodic_before=periodic, periodic_after=target))
+    rotated = []
+    for name, key, periodic, selected, _ in cases:
+        if selected is not None:
+            continue
+        group = [row for row in rows if row['entry'] == name and row['periodic_key'] == key
+                 and row['rotation'] is not None]
+        assert len(group) == 46
+        assert sorted(row['periodic_key_position'] for row in group) == list(range(46))
+        rotated.append(dict(entry=name, periodic_key=key, selected=selected, profiles=46,
+            periodic_key_positions=list(range(46)),
+            observed_removed_key_sets=sorted({tuple(row['removed']) for row in group}),
+            periodic_targets=sorted({row['periodic_after'] for row in group})))
     for bank, saved in zip(memory.banks, initial[0]):
         bank[:] = saved
     memory.out7ffd(0x10)
     registers[:] = initial[1]
     memory.reads.clear()
     memory.writes.clear()
-    return dict(cases=rows, periodic_and_selected_event_context_prepared=True,
+    return dict(cases=[row for row in rows if row['rotation'] is None],
+                rotated_full_list_cases=rotated, rotated_full_list_profiles=230,
+                full_list_results_compared_with_independent_flag_filters=True,
+                surviving_order_and_unique_indices_checked=True,
+                interactive_close_cases_keep_original_selected_last_precondition=True,
+                unique_original_wrappers_and_prepared_event_context=True,
+                all_game_removal_paths_or_callback_lifetime_proved=False,
+                periodic_and_selected_event_context_prepared=True,
                 original_panel_openers_and_close_handlers_executed=True)
 
 
@@ -220,7 +275,37 @@ def check_popup_tail(memory, cpu, handlers, symbols, station, counts=(63, 64)):
                 repeated_original_pointers_supplied=True, normal_game_list_proved=False)
 
 
-def check_unique_list_positions(memory, cpu, handlers, symbols):
+def check_unique_list_positions(memory, cpu, handlers, symbols, flow, functions, station):
+    from skoolkit.simutils import B,C
+    from hashlib import sha256
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entry=next(row for row in manifest['entries'] if row['slot']==4)
+    assert station==disk[entry['offset']:entry['offset']+entry['length']]
+    assert len(memory.banks)==8
+    # Проверка исходных байтов обоих преобразователей списка и согласованности 46 ключей обёрток.
+    checked=0;bodies={}
+    for name in ('MoveItemToTail','RemoveItemDraw'):
+        bodies[name]=[]
+        function=next(row for row in functions if row['region']=='Station' and row['name']==name)
+        for group in flow:
+            if group['name']!='Station':continue
+            for row in group['instructions']:
+                if row['slot']==function['slot'] and function['offset']<=row['offset']<function['end_offset']:
+                    raw=bytes.fromhex(row['hex'])
+                    assert station[row['offset']:row['offset']+len(raw)]==raw
+                    assert bytes(memory[row['address']:row['address']+len(raw)])==raw
+                    bodies[name].append(row)
+                    checked+=1
+    # Проверка уничтожения Candidate после записи найденной обёртки, временный BC сразу заменяется SavedBC.
+    move=bodies['MoveItemToTail'];pattern=['LD H,B','LD L,C','POP BC','POP BC','POP DE','RET']
+    discards=[move[index:index+len(pattern)] for index in range(len(move)-len(pattern)+1)
+              if [row['operation'] for row in move[index:index+len(pattern)]]==pattern]
+    assert len(discards)==1
+    assert bytes(memory[symbols['Station.MoveItemToTail.Entry']:symbols['Station.MoveItemToTail.Entry']+6])==bytes.fromhex('D5C5E52AA69C')
+    assert len(set(handlers))==len(handlers)==46
+    assert all(handler>>8!=1 and word(memory,handler+1)==index for index,handler in enumerate(handlers))
     memory.out7ffd(0x10)
     end = PHYSICAL_LIST_READ_END + 2
     original = bytes(memory[DRAW_LIST:end])
@@ -258,7 +343,120 @@ def check_unique_list_positions(memory, cpu, handlers, symbols):
                 profiles += 1
     put(memory, DRAW_LIST, original)
     assert profiles == 2162
+    ignored_candidate_profiles=0
+    # Проверка найденного индекса с HL=0101, этот аргумент не является обёрткой и должен быть отброшен.
+    for count in range(1,47):
+        items=handlers[:count]
+        encoded=b''.join(handler.to_bytes(2,'little') for handler in (*items,0x0101))
+        raw=encoded+bytes((index*37+11)&255 for index in range(len(original)-len(encoded)))
+        for position in range(count):
+            handler=items[position];first=2*position;next_item=first+2
+            put(memory,DRAW_LIST,raw);put(memory,0x5FFD,b'\xFF\x3F')
+            cpu.registers[:]=initial
+            cpu.registers[PC],cpu.registers[SP]=symbols['Station.MoveItemToTail.Entry'],0x5FFD
+            cpu.registers[D],cpu.registers[E]=0,position
+            cpu.registers[H],cpu.registers[L]=1,1
+            expected=[bank.copy() for bank in memory.banks]
+            shifted=bytearray(raw);shifted[first:first+128]=raw[next_item:next_item+128]
+            marker=2*(count-1)
+            shifted[marker:marker+4]=handler.to_bytes(2,'little')+b'\x01\x01'
+            expected[0][DRAW_LIST-0xC000:DRAW_LIST-0xC000+len(raw)]=shifted
+            saved_BC=(initial[B]<<8)|initial[C]
+            words=(handler,position,DRAW_LIST+next_item,0x0101,saved_BC,position)
+            expected[5][0x1FF1:0x1FFD]=b''.join(value.to_bytes(2,'little') for value in words)
+            memory.reads.clear();memory.writes.clear()
+            run_to(cpu,0x3FFF)
+            assert all(actual==wanted for actual,wanted in zip(memory.banks,expected)),(count,position,'ignored Candidate RAM')
+            assert [value for _,value,_ in draw_list(memory)]==items[:position]+items[position+1:]+[handler]
+            assert (cpu.registers[H]<<8|cpu.registers[L])==handler
+            assert cpu.registers[B:C+1]==initial[B:C+1]
+            assert (cpu.registers[D]<<8|cpu.registers[E])==position
+            assert cpu.registers[SP]==0x5FFF
+            assert all(address<PHYSICAL_LIST_READ_END for _,address,_ in memory.reads+memory.writes)
+            ignored_candidate_profiles+=1
+    assert ignored_candidate_profiles==1081
+    periodic_profiles=[]
+    code={row['address']:row for group in flow if group['name']=='Station' for row in group['instructions']}
+    # Проверка двух исходных вызывающих префиксов, индекс уже присутствует, HL намеренно не содержит указатель обёртки.
+    for entry_pc,index_address,call_pc,handler in ((0x68DD,0x6878,0x68E1,0x6877),
+                                                 (0x78C6,0x788D,0x78CA,0x788C)):
+        continuation=call_pc+3;position=handlers.index(handler)
+        for pc,operation in ((entry_pc,f'LD DE,(#{index_address:04X})'),(call_pc,'CALL #BE38')):
+            row=code[pc];encoded=bytes.fromhex(row['hex'])
+            assert row['operation']==operation and station[row['offset']:row['offset']+len(encoded)]==encoded
+            assert bytes(memory[pc:pc+len(encoded)])==encoded
+        items=handlers
+        raw=b''.join(value.to_bytes(2,'little') for value in (*items,0x0101))
+        raw+=bytes((index*37+11)&255 for index in range(len(original)-len(raw)))
+        first=2*position;next_item=first+2
+        put(memory,DRAW_LIST,raw);put(memory,0x5FFD,b'\xFF\x3F')
+        cpu.registers[:]=initial
+        cpu.registers[PC],cpu.registers[SP]=entry_pc,0x5FFD
+        cpu.registers[H],cpu.registers[L]=1,1
+        expected=[bank.copy() for bank in memory.banks]
+        shifted=bytearray(raw);shifted[first:first+128]=raw[next_item:next_item+128]
+        shifted[90:94]=handler.to_bytes(2,'little')+b'\x01\x01'
+        expected[0][DRAW_LIST-0xC000:DRAW_LIST-0xC000+len(raw)]=shifted
+        words=(handler,position,DRAW_LIST+next_item,0x0101,(initial[B]<<8)|initial[C],position,continuation)
+        expected[5][0x1FEF:0x1FFD]=b''.join(value.to_bytes(2,'little') for value in words)
+        memory.reads.clear();memory.writes.clear()
+        run_to(cpu,continuation)
+        assert all(actual==wanted for actual,wanted in zip(memory.banks,expected)),('periodic Candidate',entry_pc)
+        assert [value for _,value,_ in draw_list(memory)]==items[:position]+items[position+1:]+[handler]
+        assert (cpu.registers[H]<<8|cpu.registers[L])==handler
+        assert (cpu.registers[D]<<8|cpu.registers[E])==position and cpu.registers[SP]==0x5FFD
+        periodic_profiles.append(dict(entry=entry_pc,index_operand=index_address,call=call_pc,
+            input_HL=0x0101,existing_index=position,output_handler=handler,return_PC=continuation,
+            full_eight_bank_RAM_and_fourteen_stack_bytes_compared=True,
+            only_prefix_and_MoveItemToTail_executed=True,full_periodic_refresh_or_index_presence_proved=False))
+    append_profiles=0
+    # Проверка добавления каждого ещё отсутствующего ключа, включая пустой список и заполнение до 46 записей.
+    for count in range(46):
+        items=handlers[:count]
+        encoded=b''.join(handler.to_bytes(2,'little') for handler in (*items,0x0101))
+        raw=encoded+bytes((index*37+11)&255 for index in range(len(original)-len(encoded)))
+        for index in range(count,46):
+            candidate=handlers[index]
+            put(memory,DRAW_LIST,raw)
+            put(memory,0x5FFD,b'\xFF\x3F')
+            cpu.registers[:]=initial
+            cpu.registers[PC],cpu.registers[SP]=symbols['Station.MoveItemToTail.Entry'],0x5FFD
+            cpu.registers[D],cpu.registers[E]=divmod(index,256)
+            cpu.registers[H],cpu.registers[L]=divmod(candidate,256)
+            expected=[bank.copy() for bank in memory.banks]
+            marker=DRAW_LIST+2*count
+            expected[0][marker-0xC000:marker-0xC000+4]=candidate.to_bytes(2,'little')+b'\x01\x01'
+            saved_BC=(initial[B]<<8)|initial[C]
+            expected[5][0x1FF7:0x1FFD]=(candidate.to_bytes(2,'little')+
+                saved_BC.to_bytes(2,'little')+index.to_bytes(2,'little'))
+            memory.reads.clear();memory.writes.clear()
+            run_to(cpu,0x3FFF)
+            assert len(memory.banks)==len(expected) and all(actual==wanted for actual,wanted in zip(memory.banks,expected)),(count,index,
+                [(bank,offset,left,right) for bank,(actual,wanted) in enumerate(zip(memory.banks,expected))
+                 for offset,(left,right) in enumerate(zip(actual,wanted)) if left!=right][:12])
+            assert [handler for _,handler,_ in draw_list(memory)]==items+[candidate]
+            assert cpu.registers[SP]==0x5FFF and cpu.registers[A:A+2]==[1,0]
+            assert (cpu.registers[H]<<8|cpu.registers[L])==candidate
+            assert cpu.registers[B:C+1]==initial[B:C+1]
+            assert (cpu.registers[D]<<8|cpu.registers[E])==index
+            assert not memory.reads and not memory.writes
+            append_profiles+=1
+    assert append_profiles==1081
+    put(memory,DRAW_LIST,original)
     return dict(profiles=profiles, max_original_handlers=len(handlers), every_position_checked=True,
+                source_script_sha256=sha256((ROOT/'Tools/Disasm/Research/CheckStationCombinedDrawTail.py').read_bytes()).hexdigest(),
+                original_disk_sha256=manifest['sha256'],station_payload_sha256=sha256(station).hexdigest(),
+                original_instructions_checked=checked,append_profiles=append_profiles,
+                found_key_ignored_candidate_profiles=ignored_candidate_profiles,ignored_candidate_value=0x0101,
+                found_key_full_eight_bank_RAM_and_twelve_stack_bytes_compared=True,
+                found_candidate_discard_trace=[dict(PC=row['address'],operation=row['operation']) for row in discards[0]],
+                existing_key_periodic_call_prefixes=periodic_profiles,periodic_prefix_instructions_checked=4,
+                append_full_eight_bank_RAM_and_six_stack_bytes_compared=True,
+                append_no_accesses_at_or_above_F472=True,
+                original_wrapper_key_bijection_checked=True,
+                conditional_unique_list_size_bound=46,
+                bound_requires_matching_candidate_only_if_key_absent=True,
+                bound_requires_unique_original_wrapper_list_consistent_keys_and_intact_frames=True,
                 read_end_exclusive=PHYSICAL_LIST_READ_END, all_normal_game_callers_proved=False)
 
 
@@ -406,7 +604,10 @@ def main(popup_boundary_only=False):
                     write_end_exclusive=end - 2)
 
     periodic_references = check_periodic_list_references(flow, memory)
-    periodic_removals = check_periodic_removal_paths(memory, cpu, symbols, invoke)
+    periodic_handlers = [word(memory, 0xF109 + 16 * index) for index in range(46)]
+    assert all(word(memory, handler + 1) == index
+               for index, handler in enumerate(periodic_handlers))
+    periodic_removals = check_periodic_removal_paths(memory, cpu, symbols, invoke, periodic_handlers)
     for name, length, item in zip(OPENERS, LENGTHS, LAST_INDICES):
         invoke(name)
         active = draw_list(memory)
@@ -446,7 +647,7 @@ def main(popup_boundary_only=False):
                   literal_bounds_restore_sources=check_literal_openers(handlers, symbols, flow),
                   list_entry_references=check_list_entry_references(flow, functions),
                   periodic_list_references=periodic_references, periodic_panel_removals=periodic_removals,
-                  unique_list_move_and_remove=check_unique_list_positions(memory, cpu, handlers, symbols),
+                  unique_list_move_and_remove=check_unique_list_positions(memory, cpu, handlers, symbols,flow,functions,station),
                   openers=list(OPENERS), observed_lengths=list(LENGTHS), appended_indices=appended,
                   original_wrappers_requeued_without_duplicate=len(handlers),
                   original_bytes_beyond_previous_boundary=full['read_end_exclusive'] - FIRST,

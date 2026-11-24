@@ -1,5 +1,8 @@
 # State04, ускоренное изменение фаз записи
 
+Происхождение IX из таблицы диспетчера и адреса пяти локальных записей
+проверены в [разборе баз фазовых обработчиков](ActionWideVectorState.md#ix-прямых-фазовых-обработчиков-state04-и-state11).
+
 [StepFastRecordPhases](../Source/Action/StepFastRecordPhases.asm)
 занимает F6AB..F6BC ACTION банка 0. Два отдельных INC увеличивают
 OffsetPhase1 на два, три следующих INC увеличивают OffsetPhase2 на три.

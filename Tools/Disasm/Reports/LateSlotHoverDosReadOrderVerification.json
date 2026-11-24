@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "producer_sha256": "0177db753d676be7fd26871b2ae30545ed522102c71921552f9d08633762ab93",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "dos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "hover_initial": 255,
+  "first_PointerY": 3,
+  "late_PointerY": 43,
+  "hover_result": 40,
+  "filename": "SAVEX   s",
+  "dos_calls": [
+    [
+      10,
+      63
+    ],
+    [
+      8,
+      255
+    ],
+    [
+      5,
+      255
+    ]
+  ],
+  "transfer_requests": [
+    {
+      "track": 0,
+      "sector": 0,
+      "count": 2,
+      "buffer": 38971,
+      "descriptor": "00000000000000000000000000000000"
+    }
+  ],
+  "actual_read_sectors": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "state_equals_original_first_512_disk_bytes": true,
+  "final_MouseOption": 84,
+  "final_map_codes": "4300c0de1a1b044b434f4e54",
+  "same_RAM_and_CPU_used": true,
+  "hover_result_not_replaced_before_action": true,
+  "geometry_owner_late_pointer_and_external_action_frame_prepared": true,
+  "full_event_dispatcher_hardware_mouse_change_or_IRQ_delivery_proved": false,
+  "TRDOS_calls_substituted": false,
+  "disk_image_or_game_sources_modified": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "order_normalization": {
+    "entry": 51707,
+    "stop": 16383,
+    "initial_cursor": 39229,
+    "final_cursor": 39229,
+    "initial_Layout": 84,
+    "final_Layout": 88,
+    "count": 8,
+    "examined_first_bytes": [
+      [
+        39229,
+        86
+      ],
+      [
+        39234,
+        32
+      ],
+      [
+        39239,
+        2
+      ],
+      [
+        39244,
+        67
+      ],
+      [
+        39249,
+        32
+      ],
+      [
+        39254,
+        0
+      ],
+      [
+        39259,
+        68
+      ],
+      [
+        39264,
+        32
+      ],
+      [
+        39269,
+        140
+      ]
+    ],
+    "all_512_state_bytes_compared": true,
+    "loaded_points_and_Layout_not_reassigned": true,
+    "valid_cursor_prepared_before_hover_and_DOS": true,
+    "cursor_not_reassigned_after_DOS": true,
+    "high_bit_6_preserved": true,
+    "local_CPU_frame_and_map_bank_prepared": true,
+    "original_map_file_bytes_checked": true,
+    "full_map_opening_or_IRQ_execution_proved": false
+  }
+}

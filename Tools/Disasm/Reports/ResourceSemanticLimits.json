@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "explicit_separation_of_format_proof_and_game_use_proof",
-  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
   "groups": [
     {
       "name": "bank_screen_strips",
@@ -807,6 +807,32 @@
         "source_bytes_provenance_established": false,
         "whole_game_unusedness_proved": false,
         "native_execution": false
+      },
+      "published_copy_provenance": {
+        "archive": "Tools/Disasm/Research/References/AuthorArchives/ArchiveAwakenSDC.zip",
+        "archive_sha256": "64b2ee1805282a7f8f5bbcd5d71b0df3a1c5f46448f424ccaceaa79f403b961c",
+        "member": "AWAK_SDC.SCL",
+        "member_sha256": "91fda10503122cf25004b396f5678201caae0050c59c3b026d8a744b5dd0810d",
+        "SCL_entry": 0,
+        "published_file_key": "_awaken_B",
+        "logical_bytes": 119,
+        "physical_file_bytes_matched": 11520,
+        "physical_file_start": 401,
+        "file_range": [
+          144,
+          256
+        ],
+        "SCL_range": [
+          545,
+          657
+        ],
+        "resource_path": "Source/Resources/03_AWAKEN/FirstSectorBufferTail.bin",
+        "resource_sha256": "069543c75801b9db759831c2df0645848f88488634c5c654621697ee6ea44b24",
+        "published_copy_provenance_established": true,
+        "initial_buffer_contents_origin_proved": false,
+        "individual_byte_purpose_proved": false,
+        "later_game_consumers_excluded": false,
+        "assembly_executed": false
       }
     },
     {
@@ -910,9 +936,10 @@
     {
       "name": "station_legacy_mission_return_pair",
       "physical_bytes": 2,
-      "ranges": 1,
+      "ranges": 2,
       "source_paths": [
-        "Source/Station/Resources/LegacyMissionReturnPair.bin"
+        "Source/Station/ReturnLegacyMissionAction.asm",
+        "Source/Station/ReturnLegacyMissionSelection.asm"
       ],
       "limit": "два RET соответствуют раскладке WMISS2 перед пустым наведением, штатный вход в текущей версии не установлен",
       "document": "Docs/PassivePanelHovers.md",

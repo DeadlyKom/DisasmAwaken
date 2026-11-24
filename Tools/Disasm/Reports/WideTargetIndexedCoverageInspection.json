@@ -1,0 +1,4317 @@
+{
+  "passed": true,
+  "producer_sha256": "2aa73ae469aa5a3a0f8922e7eca75de6d6a22140abe93caa1fd8a0f738eec081",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_sha256": {
+    "Tools/Disasm/Disk/original.trd": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "Tools/Disasm/Research/InspectWideTargetIndexedStores.py": "39b431bceb075baef119209b50288e3a2f7e32043d5ddf4e531cad30ab4498a8",
+    "Tools/Disasm/Reports/ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Tools/Disasm/Reports/Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "Includes/Structs/Include.inc": "02c9c0c7b58bc5209c7f50e275acd3e6a9063afe70f05425d6caf690001c7ad3",
+    "Tools/Disasm/Research/InspectWideTargetControlBases.py": "b94efe9b0acf8a49ca394bfc238acc20f6ea0c14b88ec76f727b07d1f8198e91",
+    "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
+    "Tools/Disasm/Reports/Symbols.json": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+    "Tools/Disasm/Reports/WideTargetControlBasesInspection.json": "ab132da1d5b7b124e7ee471e245413756ddf2fe62ac6fafe70372f0dd3c24d9f",
+    "Tools/Disasm/Research/InspectWideTargetVoxelBases.py": "05ea81694fb626569986e4d5fef5aad7689972bbca1405f2cd600cf7232c883a",
+    "Tools/Disasm/Reports/WideTargetVoxelBasesInspection.json": "761e1119097ac3ac9b605b2999e5525954f7c80ba79021acaba430ed4b69cb78",
+    "Tools/Disasm/Research/InspectWideTargetMotionBases.py": "f2ca239942e57ae50b51d628a378ec22e3cc2e108b035985c7729d8ceadf36fd",
+    "Tools/Disasm/Reports/WideVectorCountDomainVerification.json": "4cb360311b71ab4f1312535ff117343868b819c44e6ff86cfaa2bc732c9c24e8",
+    "Tools/Disasm/Reports/WideTargetMotionBasesInspection.json": "2fc872de980c40f12c4fec046c14e0d4db3818811a9fa293499f001b4276abd0",
+    "Tools/Disasm/Research/InspectWideTargetChildBases.py": "9f71c81dc3a64cf95fff0dba036973667685d3759b3dde13d8970349e301628a",
+    "Tools/Disasm/Reports/WideTargetChildBasesInspection.json": "27da7516c6022b4a76dab3869e59c365fe9249f9a827f7f1c1591a5a6d2a361a",
+    "Tools/Disasm/Research/InspectWideTargetSpawnIXBases.py": "d0da259a6183f872b1d450bd1089a5c7458794ddef63f733d873048d07bee0c7",
+    "Tools/Disasm/Reports/WideTargetSpawnIXBasesInspection.json": "dce591e83848cd820635e65a90e2656003c2c2c758e6c26bf9df4b1c89bcc19b",
+    "Tools/Disasm/Research/InspectWideTargetEffectIXBases.py": "efeac78d52d7f0b8810e84e463f03f24ce990363fbbba87b4a6210801f62b92a",
+    "Tools/Disasm/Reports/WideTargetEffectIXBasesInspection.json": "324596b528b25c96a7220fa5906e824089ec69442a755bf47b9c6dc53e5ac598",
+    "Tools/Disasm/Research/InspectWideTargetObjectLoopIXBases.py": "59c33d7296a8f497b40455e59134f33126e01de52456023aa195e13d459275fd",
+    "Tools/Disasm/Reports/SourceMap.json": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+    "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json": "354d34b0a0f9c28d418f8c871a2ad8305c4a522906d9ede0eccc82400857551a",
+    "Tools/Disasm/Research/InspectWideTargetSweepIXBases.py": "44cfd92e5e67275c7d9f189d58978a4ce362e111fdfd3e4179322fdb9b4d6a84",
+    "Tools/Disasm/Reports/WideTargetSweepIXBasesInspection.json": "fb8d0d5c6e43b659226d7278360ab0f243577a6bb1b31fc9fb52e9b8a7b2d659",
+    "Tools/Disasm/Research/InspectWideTargetClassIXBases.py": "b9d409bc29d01beca72fdc0665fa4177ade07757845a05484a5e6e74203b946f",
+    "Tools/Disasm/Reports/WideTargetClassIXBasesInspection.json": "54bfc4adf1b33d526b3e0737f2c432de77b8d191e048caf379f1b78adfa35bc9",
+    "Tools/Disasm/Research/InspectWideTargetPhaseTransitionIXBases.py": "d42a270fc2390559c8360ae789a608e3b524e9e1dde8169408d548dcea77cb8d",
+    "Tools/Disasm/Reports/WideTargetPhaseTransitionIXBasesInspection.json": "5ecf19cb9fda9ef335377cefe59930c6c5c38fe46c0913970ab52b86c1dd0b53",
+    "Tools/Disasm/Research/InspectWideTargetRenderQueueIXBases.py": "6c25f5170fdc89db9fa30d9dc540165d23899f3b02b68a9035f9194962f67f44",
+    "Tools/Disasm/VerifySources.py": "84ca4e282f6aa2b95a2f1c28e7996acb56d8ce97b706d9b4a29314438f4b7548",
+    "Tools/Disasm/Reports/WideTargetRenderQueueIXBasesInspection.json": "99c29ac2a61b7763eb94e411f8d69580ee3d20e8ca800f346226cb300076d639",
+    "Tools/Disasm/Research/InspectWideTargetMissileIXBases.py": "a2637f2be70d016dcb76eb80f3f8731d753edaf7abae24c36f3a1f7718535b69",
+    "Tools/Disasm/Reports/WideTargetMissileIXBasesInspection.json": "4222bf3e20b29570576a35350772a4a4d06043f9374516ef2651b2ad7e7d157f",
+    "Tools/Disasm/Research/InspectWideTargetRemainingRecordIXBases.py": "4305cfe7b5174c8bf86fc95e0f4fef0dfe9d29dd259f32330bfabb0771f3ac4d",
+    "Tools/Disasm/Reports/WideTargetRemainingRecordIXBasesInspection.json": "410cfad1bc250962cf79e275afa2fcb888c3400fd54315384fa2b6d6fb8f5954",
+    "Tools/Disasm/Reports/ModifiedCode.json": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "Tools/Disasm/Research/InspectModelOffsetAbsoluteStores.py": "8c7f4505e6ceb8f3ff89640794492f5970a4bd5f5b3453bcfcf51e227c84ff2f",
+    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+    "Tools/Disasm/Reports/SpawnCounterWideIndexContinuationVerification.json": "046b720f9b870bf80fda0f8b5bddb26221f39b917e5578799547c897c12571f1"
+  },
+  "checked_top_level_dependency_edges": [
+    {
+      "report": "census",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "census",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "census",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "census",
+      "field": "structs_sha256",
+      "dependency": "Includes/Structs/Include.inc"
+    },
+    {
+      "report": "Control",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "Control",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "Control",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "Control",
+      "field": "symbols_sha256",
+      "dependency": "Tools/Disasm/Reports/Symbols.json"
+    },
+    {
+      "report": "Voxel",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "Voxel",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "Voxel",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "Voxel",
+      "field": "symbols_sha256",
+      "dependency": "Tools/Disasm/Reports/Symbols.json"
+    },
+    {
+      "report": "Voxel",
+      "field": "effect_pool_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetControlBasesInspection.json"
+    },
+    {
+      "report": "Motion",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "Motion",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "Motion",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "Motion",
+      "field": "count_domain_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideVectorCountDomainVerification.json"
+    },
+    {
+      "report": "Child",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "Child",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "Child",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "Child",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "SpawnIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "SpawnIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "SpawnIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "SpawnIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "SpawnIX",
+      "field": "search_base_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetChildBasesInspection.json"
+    },
+    {
+      "report": "EffectIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "EffectIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "EffectIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "EffectIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "EffectIX",
+      "field": "effect_pool_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetControlBasesInspection.json"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "object_state_table_source_map_sha256",
+      "dependency": "Tools/Disasm/Reports/SourceMap.json"
+    },
+    {
+      "report": "ObjectLoopIX",
+      "field": "callback_IX_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetSpawnIXBasesInspection.json"
+    },
+    {
+      "report": "SweepIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "SweepIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "SweepIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "SweepIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "SweepIX",
+      "field": "dispatch_frame_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json"
+    },
+    {
+      "report": "ClassIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "ClassIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "ClassIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "ClassIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "ClassIX",
+      "field": "source_map_sha256",
+      "dependency": "Tools/Disasm/Reports/SourceMap.json"
+    },
+    {
+      "report": "ClassIX",
+      "field": "spawn_IX_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetSpawnIXBasesInspection.json"
+    },
+    {
+      "report": "PhaseTransitionIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "PhaseTransitionIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "PhaseTransitionIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "PhaseTransitionIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "PhaseTransitionIX",
+      "field": "frame_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "structures_sha256",
+      "dependency": "Includes/Structs/Include.inc"
+    },
+    {
+      "report": "RenderQueueIX",
+      "field": "structure_parser_sha256",
+      "dependency": "Tools/Disasm/VerifySources.py"
+    },
+    {
+      "report": "MissileIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "MissileIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "MissileIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "MissileIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "MissileIX",
+      "field": "frame_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json"
+    },
+    {
+      "report": "RemainingRecordIX",
+      "field": "original_disk_sha256",
+      "dependency": "Tools/Disasm/Disk/original.trd"
+    },
+    {
+      "report": "RemainingRecordIX",
+      "field": "control_flow_sha256",
+      "dependency": "Tools/Disasm/Reports/ControlFlow.json"
+    },
+    {
+      "report": "RemainingRecordIX",
+      "field": "functions_sha256",
+      "dependency": "Tools/Disasm/Reports/Functions.json"
+    },
+    {
+      "report": "RemainingRecordIX",
+      "field": "indexed_census_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetIndexedStoresInspection.json"
+    },
+    {
+      "report": "RemainingRecordIX",
+      "field": "frame_report_sha256",
+      "dependency": "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json"
+    }
+  ],
+  "coverage_positions": 404,
+  "by_index_register": {
+    "IX": 228,
+    "IY": 176
+  },
+  "by_phase": {
+    "ActionBoot": 1,
+    "Action": 376,
+    "Voxel": 18,
+    "Controls": 9
+  },
+  "per_report_unique_positions": {
+    "Control": 10,
+    "Voxel": 18,
+    "Motion": 12,
+    "Child": 143,
+    "SpawnIX": 81,
+    "EffectIX": 11,
+    "ObjectLoopIX": 77,
+    "SweepIX": 3,
+    "ClassIX": 27,
+    "PhaseTransitionIX": 10,
+    "RenderQueueIX": 2,
+    "MissileIX": 3,
+    "RemainingRecordIX": 7
+  },
+  "missing_positions": [],
+  "proof_reports": {
+    "Control": {
+      "path": "Tools/Disasm/Reports/WideTargetControlBasesInspection.json",
+      "assumptions": [
+        "Normal entry through checked setup, preserved code and no IRQ or external register corruption",
+        "Original EXX/AF exchange context and fixed counters, no arbitrary internal entries",
+        "Effect State at A82C remains negative, the eight earlier State bytes may have any sign"
+      ],
+      "false_result_flags": [
+        "normal_completion_of_all_numeric_loops_proved",
+        "all_other_index_bases_or_global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "Voxel": {
+      "path": "Tools/Disasm/Reports/WideTargetVoxelBasesInspection.json",
+      "assumptions": [
+        "Normal Action dispatcher entry with a target among the four original effect-creation entries",
+        "Unlocked paging selects bank 3 and original code remains accessible",
+        "State at A82C remains negative, each earlier State may be zero, positive or negative",
+        "No code/stack/IRQ corruption, input State and stored data may have any byte values"
+      ],
+      "false_result_flags": [
+        "arbitrary_direct_Voxel_entries_or_other_incoming_IY_covered",
+        "all_other_index_bases_or_global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "Motion": {
+      "path": "Tools/Disasm/Reports/WideTargetMotionBasesInspection.json",
+      "assumptions": [
+        "Entry through MoveWideVectors, original loop instructions and branch targets",
+        "688B retains a result of the proven BuildSeededIndices/BuildParameterTables chain",
+        "Accessible stack does not overlap code/state, no IRQ or reentrant AF/AF-prime corruption"
+      ],
+      "false_result_flags": [
+        "later_FindFirstNearWideVector_or_other_memory_stores_covered",
+        "count_preserved_over_all_game_paths_proved",
+        "out_of_contract_profiles_are_reachability_or_CPU_execution_proof",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "Child": {
+      "path": "Tools/Disasm/Reports/WideTargetChildBasesInspection.json",
+      "assumptions": [
+        "Normal entry at E86B for class-9 children or 60E8 for missile, original code and calls, no IRQ or reentrant register corruption",
+        "For additional creators, normal public entries and original Action bank 0",
+        "For selected-target handlers, normal public entries and original child call/return contracts",
+        "For linked overlay, RecordPointer retains PrepareLinkedRecordContext result, or special link 1A selects A780",
+        "Search returns normally, record/stack writes do not corrupt executing code or return frames",
+        "For boost debris, SwapCodePatchWords and ComputePatchedVector honor their existing contracts, saved stack and SavedSP remain intact"
+      ],
+      "false_result_flags": [
+        "marker_arbitrary_indirect_entries_or_external_IY_proved",
+        "arbitrary_internal_entries_covered",
+        "valid_record_pool_membership_proved",
+        "all_other_index_bases_or_global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "SpawnIX": {
+      "path": "Tools/Disasm/Reports/WideTargetSpawnIXBasesInspection.json",
+      "assumptions": [
+        "Normal roots and original branch/opcode layout, bank 0 Action and expected child banks",
+        "Calls return normally, accessible stack and saved frames do not overlap code or records",
+        "SelectWideTargetAndStep and StepRecordTowardWideVector honor existing IX-preserving child contracts",
+        "The two bank-3 callback calls target EC00, unlocked paging and original normal bank-return code",
+        "No IRQ, reentrancy, unregistered code corruption or external internal-entry calls"
+      ],
+      "false_result_flags": [
+        "all_joint_child_inputs_or_actual_opcode_lifetime_reproved",
+        "arbitrary_direct_FinishSpawnRecord_inputs_covered",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "EffectIX": {
+      "path": "Tools/Disasm/Reports/WideTargetEffectIXBasesInspection.json",
+      "assumptions": [
+        "Normal public UpdateVisualEffects entry, original Action bank 0 code",
+        "Terminal State A82C remains negative, an earlier negative State may terminate the walk",
+        "ComputePatchedVector honors its existing IX restoration and IY continuation contract",
+        "ResumeVisualEffect stack restore, rasterizer normal return, and SelectMemoryPage contracts hold",
+        "SavedIX, saved SP and CPU return frames remain intact, no IRQ/reentrancy corruption"
+      ],
+      "false_result_flags": [
+        "child_contracts_reproved_for_all_inputs",
+        "marker_preserved_over_all_game_paths_proved",
+        "all_other_IX_bases_or_global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "ObjectLoopIX": {
+      "path": "Tools/Disasm/Reports/WideTargetObjectLoopIXBasesInspection.json",
+      "assumptions": [
+        "Normal UpdateObjects Entry, original Action bank 0 code and branch targets",
+        "CountClass3LinksUpToTwo and ApplyIndexedDelta return normally without corrupting code or stack",
+        "PrepareLargeEffect and the complete PrepareRecordScale return chain honor existing IX-preserving contracts",
+        "Dispatched handler returns to F85E with the saved IX word/frame intact, arbitrary handler RAM effects not modeled",
+        "For six leaf phase-handler prefixes, original table words and normal dispatch frame entry",
+        "For State05, original EF5A table word, normal frame entry, original closed helper instructions and intact code/stack",
+        "For common prefixes, only the enumerated normal phase-frame roots and original State0B/State12 words",
+        "For State02 local stores, original EF54 table word, normal frame entry and intact original closed-helper/vector-loader instructions",
+        "For State08 local stores, original EF60 word, normal frame entry and intact closed index/approach helper code",
+        "Early text-queue call returns to its original continuation, nonlocal jumps/reentries are excluded",
+        "For State06, unlocked paging, original bank-3 EC00 callback and bank-0 return with intact frames",
+        "For State10 local stores, normal frame entry, no assumptions about the later overlay call",
+        "No IRQ/reentrancy corruption, records, code and temporary stacks do not overlap"
+      ],
+      "false_result_flags": [
+        "arbitrary_direct_NextRecord_or_dispatch_entries_covered",
+        "all_handler_input_states_or_targets_proved",
+        "record_pool_bound_or_termination_proved",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "SweepIX": {
+      "path": "Tools/Disasm/Reports/WideTargetSweepIXBasesInspection.json",
+      "assumptions": [
+        "Normal State0A dispatch-frame entry with aligned owner IX and original code/banks",
+        "Normal child call/return protocol, saved words and code intact, stacks do not overlap records",
+        "PrepareLargeEffect may change all modeled registers, but returns to F4F5 without corrupting saved frame",
+        "No IRQ or reentrancy corruption, pointer constants and opcode layout remain original"
+      ],
+      "false_result_flags": [
+        "effect_IX_preservation_assumed",
+        "concrete_maximum_three_effects_reproved",
+        "all_other_entries_or_effect_child_writes_covered",
+        "global_record_pool_bound_or_termination_proved",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "ClassIX": {
+      "path": "Tools/Disasm/Reports/WideTargetClassIXBasesInspection.json",
+      "assumptions": [
+        "Aligned incoming record IX from the verified spawning exit, original class table/code and Action bank 0",
+        "Normal call/return protocol, intact code and saved return words, no stack/record overlap",
+        "No IRQ, reentrancy or unregistered modification of executing instructions"
+      ],
+      "false_result_flags": [
+        "all_class_code_writers_or_other_class_slots_covered",
+        "arbitrary_internal_entries_or_corrupted_table_targets_covered",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "PhaseTransitionIX": {
+      "path": "Tools/Disasm/Reports/WideTargetPhaseTransitionIXBasesInspection.json",
+      "assumptions": [
+        "Normal entries from the original State02/State03/State0F dispatcher frame",
+        "Original code and banks, normal helper calls/returns and intact saved register/return words",
+        "Records and code do not overlap stacks, no IRQ or reentrancy corruption"
+      ],
+      "false_result_flags": [
+        "unknown_class_dispatch_IX_preservation_assumed",
+        "far_motion_or_other_incoming_IX_paths_covered",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "RenderQueueIX": {
+      "path": "Tools/Disasm/Reports/WideTargetRenderQueueIXBasesInspection.json",
+      "assumptions": [
+        "Normal InsertRenderQueue entry and original instruction layout",
+        "Page immediate E420 remains 8F, Head and FreeOffset immediates may vary",
+        "No IRQ/reentrant IX corruption or overwrite of executing code"
+      ],
+      "false_result_flags": [
+        "valid_link_stride_or_acyclic_queue_required_for_page_invariant",
+        "payload_HL_or_SP_stores_covered",
+        "queue_validity_or_termination_proved",
+        "other_render_node_fields_classified",
+        "arbitrary_internal_entries_covered",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "MissileIX": {
+      "path": "Tools/Disasm/Reports/WideTargetMissileIXBasesInspection.json",
+      "assumptions": [
+        "Normal command entry and original State10 dispatcher-frame entry respectively",
+        "Original code/banks, normal calls and intact saved words, records do not overlap executing code or stack",
+        "The early text-queue call returns normally without corrupting its saved DE word",
+        "No IRQ/reentrant register corruption, pointer constants and original instruction layout intact"
+      ],
+      "false_result_flags": [
+        "record_pool_bounds_or_termination_proved",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    },
+    "RemainingRecordIX": {
+      "path": "Tools/Disasm/Reports/WideTargetRemainingRecordIXBasesInspection.json",
+      "assumptions": [
+        "Normal original State00/State01/State03/State0D/State0F frame entries with aligned current record IX",
+        "Original code/banks, normal helper and math call/return protocols, intact saved stack words",
+        "Records and code do not overlap temporary stacks, no IRQ or reentrancy corruption"
+      ],
+      "false_result_flags": [
+        "other_callers_or_common_offset_tail_covered",
+        "numerical_direction_results_reproved",
+        "global_WideTargetIndex_domain_proved",
+        "CPU_execution",
+        "assembly_executed",
+        "native_execution"
+      ]
+    }
+  },
+  "overlapping_positions": 0,
+  "positions": [
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25113,
+      "source": "Source/Action/StepRandomizedThirdPhase.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25127,
+      "source": "Source/Action/StepRandomizedThirdPhase.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25133,
+      "source": "Source/Action/StepRandomizedThirdPhase.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25139,
+      "source": "Source/Action/StepRandomizedThirdPhase.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25159,
+      "source": "Source/Action/StepRandomizedThirdPhase.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25227,
+      "source": "Source/Action/StepRecordTargetCodes.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25265,
+      "source": "Source/Action/StepRecordTargetCodes.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25275,
+      "source": "Source/Action/EnterTimedPhaseFromMotion.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25284,
+      "source": "Source/Action/EnterTimedPhaseFromMotion.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25287,
+      "source": "Source/Action/EnterTimedPhaseFromMotion.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25636,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25897,
+      "source": "Source/Action/ConfigureClass5Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25914,
+      "source": "Source/Action/ConfigureClass8Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25937,
+      "source": "Source/Action/ConfigureClass2Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25941,
+      "source": "Source/Action/ConfigureClass2Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25954,
+      "source": "Source/Action/ConfigureClass2Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25966,
+      "source": "Source/Action/ConfigureClass7Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25970,
+      "source": "Source/Action/ConfigureClass7Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25979,
+      "source": "Source/Action/ConfigureClass7Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 25987,
+      "source": "Source/Action/ConfigureClass6Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26008,
+      "source": "Source/Action/ConfigureClass1Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26024,
+      "source": "Source/Action/ConfigureClass1Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26037,
+      "source": "Source/Action/ConfigureClass4Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26041,
+      "source": "Source/Action/ConfigureClass4Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26050,
+      "source": "Source/Action/ConfigureClass4Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26061,
+      "source": "Source/Action/ConfigureClass9Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26069,
+      "source": "Source/Action/ConfigureClass9Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26073,
+      "source": "Source/Action/ConfigureClass9Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26086,
+      "source": "Source/Action/ConfigureClass3Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26090,
+      "source": "Source/Action/ConfigureClass3Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26100,
+      "source": "Source/Action/ConfigureClass3Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26121,
+      "source": "Source/Action/ConfigureClass3Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26134,
+      "source": "Source/Action/ConfigureClass0Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26138,
+      "source": "Source/Action/ConfigureClass0Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26147,
+      "source": "Source/Action/ConfigureClass0Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26150,
+      "source": "Source/Action/ConfigureClass0Link.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26161,
+      "source": "Source/Action/CopyRecordLinkOverride.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 26164,
+      "source": "Source/Action/CopyRecordLinkOverride.asm",
+      "proof_reports": [
+        "ClassIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 27992,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28011,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28014,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28033,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28036,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28055,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28058,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28068,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28076,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28095,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 28098,
+      "source": "Source/Action/UpdateVisualEffects.asm",
+      "proof_reports": [
+        "EffectIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 29303,
+      "source": "Source/Action/ActivateAntimissileSystem.asm",
+      "proof_reports": [
+        "MissileIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 29307,
+      "source": "Source/Action/ActivateAntimissileSystem.asm",
+      "proof_reports": [
+        "MissileIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31199,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31203,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31220,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31223,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31234,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31237,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31248,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31251,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31284,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31301,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31310,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31329,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31335,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31339,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31343,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31347,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31351,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31358,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31361,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31382,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31385,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31390,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31393,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31396,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31400,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31413,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31424,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31707,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31734,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31739,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31790,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31793,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31804,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31807,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31818,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31821,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31854,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31907,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31910,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31928,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31931,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31940,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31943,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31946,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31950,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31954,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 31958,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32113,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32116,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32137,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32140,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32161,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32164,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32167,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32193,
+      "source": "Source/Action/ScheduleSpawn.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32212,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32229,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32232,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32236,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32240,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32244,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32251,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32254,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32271,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32277,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32282,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32296,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32300,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32307,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32313,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32319,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32333,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32337,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32341,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32345,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32352,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32378,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32381,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32385,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32389,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 32407,
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "proof_reports": [
+        "SpawnIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 58473,
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "proof_reports": [
+        "RenderQueueIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 58497,
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "proof_reports": [
+        "RenderQueueIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59514,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59692,
+      "source": "Source/Action/CheckLinkedTargetTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59696,
+      "source": "Source/Action/CheckLinkedTargetTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59717,
+      "source": "Source/Action/CheckObjectPhaseTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59720,
+      "source": "Source/Action/CheckObjectPhaseTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59760,
+      "source": "Source/Action/CheckObjectPhaseTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59763,
+      "source": "Source/Action/CheckObjectPhaseTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59767,
+      "source": "Source/Action/CheckObjectPhaseTransition.asm",
+      "proof_reports": [
+        "PhaseTransitionIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 59783,
+      "source": "Source/Action/SelectClass8ForRecord.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61314,
+      "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61321,
+      "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61327,
+      "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61331,
+      "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61343,
+      "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61350,
+      "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61359,
+      "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61388,
+      "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61433,
+      "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61436,
+      "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61557,
+      "source": "Source/Action/SetClass18ObjectState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61605,
+      "source": "Source/Action/UpdateNearVectorPhase.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61624,
+      "source": "Source/Action/UpdateNearVectorPhase.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61684,
+      "source": "Source/Action/StepSelectedWideVector.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61725,
+      "source": "Source/Action/PrepareObjectOffsetTransform.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61742,
+      "source": "Source/Action/PrepareObjectOffsetTransform.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61772,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61776,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61850,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61894,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61906,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 61926,
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62025,
+      "source": "Source/Action/CheckMissileSpawnWindow.asm",
+      "proof_reports": [
+        "MissileIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62109,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62113,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62177,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62221,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62233,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62247,
+      "source": "Source/Action/HandleLinkedPhaseState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62356,
+      "source": "Source/Action/MarkRecordForReuse.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62360,
+      "source": "Source/Action/MarkRecordForReuse.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62364,
+      "source": "Source/Action/MarkRecordForReuse.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62373,
+      "source": "Source/Action/StepTimedPhasePattern.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62382,
+      "source": "Source/Action/StepTimedPhasePattern.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62390,
+      "source": "Source/Action/StepTimedPhasePattern.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62397,
+      "source": "Source/Action/StepTimedPhasePattern.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62401,
+      "source": "Source/Action/StepTimedPhasePattern.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62412,
+      "source": "Source/Action/StepTimedLinkedOverlay.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62420,
+      "source": "Source/Action/StepTimedLinkedOverlay.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62477,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62608,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62613,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62666,
+      "source": "Source/Action/SweepClass17AndPrepareSpawn.asm",
+      "proof_reports": [
+        "SweepIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62724,
+      "source": "Source/Action/SweepClass17AndPrepareSpawn.asm",
+      "proof_reports": [
+        "SweepIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62734,
+      "source": "Source/Action/SweepClass17AndPrepareSpawn.asm",
+      "proof_reports": [
+        "SweepIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62914,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62917,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62935,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62938,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62966,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62969,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62972,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62975,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62978,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62981,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62984,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 62987,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63082,
+      "source": "Source/Action/StepTimedRecordDecay.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63097,
+      "source": "Source/Action/StepTimedRecordDecay.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63111,
+      "source": "Source/Action/StepIdleObjectOffset.asm",
+      "proof_reports": [
+        "RemainingRecordIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63147,
+      "source": "Source/Action/StepFastRecordPhases.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63150,
+      "source": "Source/Action/StepFastRecordPhases.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63153,
+      "source": "Source/Action/StepFastRecordPhases.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63156,
+      "source": "Source/Action/StepFastRecordPhases.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63159,
+      "source": "Source/Action/StepFastRecordPhases.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63173,
+      "source": "Source/Action/AcquireLinkAndApplyOffsets.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63181,
+      "source": "Source/Action/ApplyRecordLocalOffsets.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63264,
+      "source": "Source/Action/StartSmallRecordEffect.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63268,
+      "source": "Source/Action/StartSmallRecordEffect.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63318,
+      "source": "Source/Action/UpdateObjects.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63343,
+      "source": "Source/Action/UpdateObjects.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63352,
+      "source": "Source/Action/UpdateObjects.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63362,
+      "source": "Source/Action/UpdateObjects.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63423,
+      "source": "Source/Action/ResumeAfterRecordEffect.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63455,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63462,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63552,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IX",
+      "PC": 63555,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "proof_reports": [
+        "ObjectLoopIX"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24818,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24821,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24824,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24827,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24830,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24833,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24838,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24842,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24845,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24848,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24851,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24855,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24858,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24861,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24864,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24868,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24871,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24875,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 24879,
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25020,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25023,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25026,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25029,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25032,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25035,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25038,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25042,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25046,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25050,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25054,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25058,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25062,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25067,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25070,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25073,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25076,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25080,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25084,
+      "source": "Source/Action/CreateBoostDebrisRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25682,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25685,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25695,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25698,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25708,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25711,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25714,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25718,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25722,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25726,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25733,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25739,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25745,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25762,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25766,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25769,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25773,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25785,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 25790,
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26850,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26853,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26864,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26867,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26890,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26893,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26904,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26907,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26930,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26933,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26944,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 26947,
+      "source": "Source/Action/UpdateBodyMotion.asm",
+      "proof_reports": [
+        "Motion"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30904,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30907,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30924,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30927,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30947,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30950,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30956,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30962,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30966,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30969,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30972,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30976,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30979,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30982,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30985,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30988,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30991,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30994,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 30997,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31001,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31005,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31009,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31013,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31016,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31019,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 31026,
+      "source": "Source/Action/SpawnAlternate.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59430,
+      "source": "Source/Action/CheckAndToggleLinkedOverlay.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59442,
+      "source": "Source/Action/CheckAndToggleLinkedOverlay.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59535,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59538,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59560,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59563,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59573,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59576,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59586,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59589,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59601,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59604,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59608,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59616,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59623,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59626,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59630,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59634,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59638,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59642,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59646,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59653,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59656,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59660,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59664,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59668,
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 59834,
+      "source": "Source/Action/FindReusableRecord.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 61501,
+      "source": "Source/Action/MarkIYRecordForReuse.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 61505,
+      "source": "Source/Action/MarkIYRecordForReuse.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 61509,
+      "source": "Source/Action/MarkIYRecordForReuse.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 61544,
+      "source": "Source/Action/HandleSelectedRecordProximity.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62490,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62493,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62511,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62514,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62523,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62526,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62539,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62542,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62546,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62550,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62554,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62558,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62562,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62566,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62570,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62574,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62578,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62585,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62589,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62592,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62596,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62600,
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62822,
+      "source": "Source/Action/ApplyPreferredToClass18.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62827,
+      "source": "Source/Action/ApplyPreferredToClass18.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62830,
+      "source": "Source/Action/ApplyPreferredToClass18.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62853,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62860,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 62866,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "Action",
+      "index_register": "IY",
+      "PC": 63020,
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "proof_reports": [
+        "Child"
+      ]
+    },
+    {
+      "phase": "ActionBoot",
+      "index_register": "IX",
+      "PC": 17250,
+      "source": "Source/ActionBoot/BuildExponentialTable.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 56802,
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 56937,
+      "source": "Source/Controls/BuildParameterTables.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 60464,
+      "source": "Source/Controls/InitializeTextWindow.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 60467,
+      "source": "Source/Controls/InitializeTextWindow.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 60470,
+      "source": "Source/Controls/InitializeTextWindow.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IX",
+      "PC": 60473,
+      "source": "Source/Controls/InitializeTextWindow.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IY",
+      "PC": 56772,
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IY",
+      "PC": 56776,
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Controls",
+      "index_register": "IY",
+      "PC": 56780,
+      "source": "Source/Controls/ResetFlightContext.asm",
+      "proof_reports": [
+        "Control"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60480,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60483,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60486,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60489,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60492,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60495,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60499,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60503,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60507,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60510,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60513,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60516,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60519,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60525,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60528,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60531,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60534,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    },
+    {
+      "phase": "Voxel",
+      "index_register": "IY",
+      "PC": 60538,
+      "source": "Source/Voxel/AllocateEffect.asm",
+      "proof_reports": [
+        "Voxel"
+      ]
+    }
+  ],
+  "negative_missing_position_control_rejected": true,
+  "negative_empty_owner_control_rejected": true,
+  "proof_scope": "inventory coverage under the assumptions of each named report",
+  "original_field_writer": {
+    "phase": "Action",
+    "PC": 32193
+  },
+  "retained_conditional_motion_overlap": {
+    "PC": 26947,
+    "bank": 2,
+    "address": 41254,
+    "value": 255,
+    "prepared_count": 128
+  },
+  "all_positions_globally_disjoint": false,
+  "all_recorded_child_algorithms_reexecuted": false,
+  "all_indirect_stack_block_or_generated_writers_covered": false,
+  "global_WideTargetIndex_domain_proved": false,
+  "full_semantic_analysis_complete": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

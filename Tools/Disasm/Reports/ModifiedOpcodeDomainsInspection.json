@@ -3,7 +3,7 @@
   "source_script_sha256": "1907b639cf05ae4b891fec41ed1d7652d66608286766fd2043c1b5c4c5ee0a8f",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
   "original_instructions_checked": 50957,
   "registrations_matching_original_instruction_start": 88,
   "runtime_data_overlay_sites": [
@@ -1221,12 +1221,12 @@
     "unsupported_stream_handlers_external_writes_and_IRQ_exhausted": false
   },
   "music_marker_copy_site_count": 6,
-  "music_model_report_sha256": "4c002eba8680e7a55d48cfa21f47e6ec9c313e03a4effc5bbac51f1abd26f543",
+  "music_model_report_sha256": "97dee8a1efc5eb95c027b5dc6dfdebf8635ed8636d2ed3e9bd473a9439347af0",
   "music_model_reexecuted": false,
   "music_verified_writer_sites": 2,
   "remaining_opcode_start_sites": [],
   "music_tick_entry_site_count": 1,
-  "music_tick_entry_report_sha256": "15ef743d29f14bb2c47437c55c5747996b07c306c22830a96c2285ce4c5699f7",
+  "music_tick_entry_report_sha256": "a11af9e72398b16b9036dc467cf5386d0b594382101297d6b6a97d96a103c18f",
   "music_tick_entry_model_reexecuted": false,
   "all_26_Music_opcode_start_registrations_accounted_for": true,
   "intro_opcode_domains": {

@@ -1,0 +1,470 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "store_domains": {
+    "54871": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 54863,
+      "prefix_end_exclusive": 54899,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "54876": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 54863,
+      "prefix_end_exclusive": 54899,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "54882": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 54863,
+      "prefix_end_exclusive": 54899,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "54896": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 54863,
+      "prefix_end_exclusive": 54899,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55018": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55010,
+      "prefix_end_exclusive": 55046,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55023": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55010,
+      "prefix_end_exclusive": 55046,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55029": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55010,
+      "prefix_end_exclusive": 55046,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55043": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55010,
+      "prefix_end_exclusive": 55046,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55138": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55130,
+      "prefix_end_exclusive": 55155,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55152": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55130,
+      "prefix_end_exclusive": 55155,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55277": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55269,
+      "prefix_end_exclusive": 55294,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55291": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55269,
+      "prefix_end_exclusive": 55294,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55382": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55378,
+      "prefix_end_exclusive": 55405,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55388": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55378,
+      "prefix_end_exclusive": 55405,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55402": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55378,
+      "prefix_end_exclusive": 55405,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55513": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55509,
+      "prefix_end_exclusive": 55536,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55519": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55509,
+      "prefix_end_exclusive": 55536,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    },
+    "55533": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "circle_row_prefix_preserves_H",
+      "prefix_start": 55509,
+      "prefix_end_exclusive": 55536,
+      "H_at_each_row_prefix_inclusive": [
+        128,
+        139
+      ],
+      "L_and_E_unrestricted_bytes": true,
+      "original_bank1_code_no_IRQ_and_disjoint_stack_required": true,
+      "whole_loop_H_invariant_proved": false,
+      "arbitrary_entry_addresses_excluded": true,
+      "FillEvenSpan_PUSH_and_external_stack_writes_included": false
+    }
+  },
+  "source_script_sha256": "20fadb4d1035f657aac95171dd506f1c77733a89c84344ac4e66af248f57b988",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "function_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "row_prefix_proofs": [
+    {
+      "start": 54863,
+      "end_exclusive": 54899,
+      "instructions": 28,
+      "store_PCs": [
+        54871,
+        54876,
+        54882,
+        54896
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    },
+    {
+      "start": 55010,
+      "end_exclusive": 55046,
+      "instructions": 28,
+      "store_PCs": [
+        55018,
+        55023,
+        55029,
+        55043
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    },
+    {
+      "start": 55130,
+      "end_exclusive": 55155,
+      "instructions": 18,
+      "store_PCs": [
+        55138,
+        55152
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    },
+    {
+      "start": 55269,
+      "end_exclusive": 55294,
+      "instructions": 18,
+      "store_PCs": [
+        55277,
+        55291
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    },
+    {
+      "start": 55378,
+      "end_exclusive": 55405,
+      "instructions": 20,
+      "store_PCs": [
+        55382,
+        55388,
+        55402
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    },
+    {
+      "start": 55509,
+      "end_exclusive": 55536,
+      "instructions": 20,
+      "store_PCs": [
+        55513,
+        55519,
+        55533
+      ],
+      "only_L_changed_in_destination_pair": true,
+      "only_forward_parity_branch": true
+    }
+  ],
+  "ReuseByte_alias_CPU_examples": [
+    {
+      "Entry": 54835,
+      "Direction": 0,
+      "HL": 41240,
+      "E": 16,
+      "ReuseByte_writes": [
+        {
+          "PC": 54871,
+          "address": 41240,
+          "value": 171
+        }
+      ],
+      "final_ReuseByte": 171,
+      "stopped_before_FillEvenSpan": true,
+      "normal_input_provenance_proved": false
+    },
+    {
+      "Entry": 55099,
+      "Direction": 0,
+      "HL": 41240,
+      "E": 16,
+      "ReuseByte_writes": [
+        {
+          "PC": 55138,
+          "address": 41240,
+          "value": 171
+        }
+      ],
+      "final_ReuseByte": 171,
+      "stopped_before_FillEvenSpan": true,
+      "normal_input_provenance_proved": false
+    },
+    {
+      "Entry": 55347,
+      "Direction": 0,
+      "HL": 41248,
+      "E": 24,
+      "ReuseByte_writes": [
+        {
+          "PC": 55382,
+          "address": 41240,
+          "value": 128
+        },
+        {
+          "PC": 55388,
+          "address": 41240,
+          "value": 170
+        }
+      ],
+      "final_ReuseByte": 170,
+      "stopped_before_FillEvenSpan": true,
+      "normal_input_provenance_proved": false
+    }
+  ],
+  "CPU_profiles_count": 3,
+  "CPU_executed": true,
+  "source_memory_is_original_slot22": true,
+  "entire_loop_or_generated_PUSH_executed": false,
+  "all_normal_callers_satisfy_row_page_condition_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

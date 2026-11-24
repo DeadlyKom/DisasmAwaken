@@ -1,0 +1,595 @@
+{
+  "passed": true,
+  "producer_sha256": "52846e46d1436c2a9467b52ab6440fd3d74cbb82f82e4defcd7a38114f1fe04f",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archived_source": "awk6.trd:LANG.a",
+  "archived_source_sha256": "5ef72266af912cac2c8764c771ff55b0d736d061ab860c953ffdd6d8783fedb1",
+  "archived_T_PERS_lines": [
+    {
+      "line": 367,
+      "bytes_hex": "545f50455253"
+    },
+    {
+      "line": 368,
+      "bytes_hex": "828a8b2e208f8590918e8d80868589"
+    },
+    {
+      "line": 369,
+      "bytes_hex": "068c05342054414b454e554d"
+    },
+    {
+      "line": 370,
+      "bytes_hex": "068c05200683038b2c745f504552532d31"
+    },
+    {
+      "line": 371,
+      "bytes_hex": "24503331"
+    },
+    {
+      "line": 372,
+      "bytes_hex": "068c05250682038c2c058b"
+    },
+    {
+      "line": 373,
+      "bytes_hex": "068c05a9"
+    },
+    {
+      "line": 374,
+      "bytes_hex": "068c05200683037d2c057e"
+    },
+    {
+      "line": 375,
+      "bytes_hex": "068c0524"
+    }
+  ],
+  "archived_binding_line": 1802,
+  "archived_binding_line_hex": "068c05672270223a0568545f50455253",
+  "archived_machine_sha256": "53fbcc323ec1a0fbc9b872bc18bd50cb39b5be1452d18f026dedbf5058091494",
+  "current_machine_sha256": "dccd2a9c1800630a76da5bbac2ddd0ae3958d4f09bc1dfdd256d5b04dc6d6d99",
+  "profiles": [
+    {
+      "entry": 49527,
+      "end_exclusive": 49537,
+      "archived_base": 39653,
+      "current_base": 39453,
+      "archived_hex": "cdeac611e59a190877c9",
+      "current_hex": "cdeac6111d9a190877c9",
+      "unchanged_bytes": 8
+    },
+    {
+      "entry": 49537,
+      "end_exclusive": 49545,
+      "archived_base": 39703,
+      "current_base": 39454,
+      "archived_hex": "cdeac611179b18f4",
+      "current_hex": "cdeac6111e9a18f4",
+      "unchanged_bytes": 6
+    },
+    {
+      "entry": 49545,
+      "end_exclusive": 49553,
+      "archived_base": 39723,
+      "current_base": 39474,
+      "archived_hex": "cdeac6112b9b18ec",
+      "current_hex": "cdeac611329a18ec",
+      "unchanged_bytes": 6
+    },
+    {
+      "entry": 49553,
+      "end_exclusive": 49561,
+      "archived_base": 39738,
+      "current_base": 39489,
+      "archived_hex": "cdeac6113a9b18e4",
+      "current_hex": "cdeac611419a18e4",
+      "unchanged_bytes": 6
+    }
+  ],
+  "selector_profiles": [
+    {
+      "entry": 49422,
+      "end_exclusive": 49527,
+      "archived_hex": "08b7c8cdeac6e5216cd00100003e5fedb123dde5e5dde1cdeac64ddde5e1dde13ae49ab9c218c123dde5e5dde1cdeac64ddde5e1dde13ae59ab9c218c123dde5e5dde1cdeac64ddde5e1dde1d1d57bb9c218c1d17e23fe0d20fa3ae49aed4be49ae5cd49c83601e1c9",
+      "current_hex": "08b7c8cdeac6e52118cf0100003e5fedb123dde5e5dde1cdeac64ddde5e1dde13a1c9ab9c218c123dde5e5dde1cdeac64ddde5e1dde13a1d9ab9c218c123dde5e5dde1cdeac64ddde5e1dde1d1d57bb9c218c1d17e23fe0d20fa3a1c9aed4b1c9ae5cd49c83601e1c9",
+      "address_word_changes": [
+        {
+          "operand": 49430,
+          "archived_value": 53356,
+          "current_value": 53016
+        },
+        {
+          "operand": 49455,
+          "archived_value": 39652,
+          "current_value": 39452
+        },
+        {
+          "operand": 49477,
+          "archived_value": 39653,
+          "current_value": 39453
+        },
+        {
+          "operand": 49513,
+          "archived_value": 39652,
+          "current_value": 39452
+        },
+        {
+          "operand": 49517,
+          "archived_value": 39652,
+          "current_value": 39452
+        }
+      ],
+      "unchanged_bytes_outside_address_words": 95
+    },
+    {
+      "entry": 50005,
+      "end_exclusive": 50018,
+      "archived_hex": "cdeac6eb3ae49aed4be49a1814",
+      "current_hex": "cdeac6eb3a1c9aed4b1c9a1814",
+      "address_word_changes": [
+        {
+          "operand": 50010,
+          "archived_value": 39652,
+          "current_value": 39452
+        },
+        {
+          "operand": 50014,
+          "archived_value": 39652,
+          "current_value": 39452
+        }
+      ],
+      "unchanged_bytes_outside_address_words": 9
+    },
+    {
+      "entry": 51273,
+      "end_exclusive": 51311,
+      "archived_hex": "3256c8783262c821429b3eff0600c5010000edb1c110f73d0600c5010000edb1c110f72b19c9",
+      "current_hex": "3256c8783262c821499a3eff0600c5010000edb1c110f73d0600c5010000edb1c110f72b19c9",
+      "address_word_changes": [
+        {
+          "operand": 51281,
+          "archived_value": 39746,
+          "current_value": 39497
+        }
+      ],
+      "unchanged_bytes_outside_address_words": 36
+    }
+  ],
+  "archived_PERSONAJ_and_SCENA_references": [
+    {
+      "line": 317,
+      "bytes_hex": "068c05200683037e2c28504552534f4e414a29"
+    },
+    {
+      "line": 330,
+      "bytes_hex": "068c05200683037e2c285343454e4129"
+    },
+    {
+      "line": 355,
+      "bytes_hex": "068c05200683037e2c28504552534f4e414a29"
+    },
+    {
+      "line": 356,
+      "bytes_hex": "068c05200683038a2c285343454e412d3129"
+    },
+    {
+      "line": 666,
+      "bytes_hex": "068c05200683037e2c28504552534f4e414a29"
+    },
+    {
+      "line": 667,
+      "bytes_hex": "068c05200683038a2c285343454e412d3129"
+    }
+  ],
+  "archived_PERSONAJ_address": 39652,
+  "archived_SCENA_address": 39653,
+  "current_GroupCount_address": 39452,
+  "current_RecordCount_address": 39453,
+  "archived_text_search_start": 53356,
+  "current_text_search_start": 53016,
+  "both_text_search_starts_equal_respective_logical_LANG_end": true,
+  "current_allocated_suffix_bytes": 232,
+  "current_allocated_suffix_not_assumed_empty_or_dialogue": true,
+  "p_binding": {
+    "address": 51797,
+    "symbol": 112,
+    "handler": 49527,
+    "unchanged": true
+  },
+  "first_two_archived_bases_distance": 50,
+  "first_two_current_bases_distance": 1,
+  "current_physical_array_length_inferred_from_distance": false,
+  "current_character_or_ABONS_slot_identity_proved": false,
+  "current_ABONS_base": 39331,
+  "current_p_write_base": 39453,
+  "current_p_base_is_not_ABONS": true,
+  "original_MarketScript_p_dispatch": {
+    "script_origin": 51855,
+    "script_length": 1161,
+    "script_bytes_sha256": "12386209f646b5820adfa3ba8b2eed9c7c4c32d0d810f774ada616309b53569f",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "unary_p_literal_candidates": [],
+    "literal_p_dispatch_from_original_MarketScript_excluded": true,
+    "command_path_proof": {
+      "producer_sha256": "658f80c2296bc01f17f667fbfb3ed482c28a2aa0193c1086c033e78e7be39e11",
+      "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+      "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+      "memory_operand_decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+      "method": "physical_command_bindings_and_banked_nonexpression_write_classes",
+      "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+      "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+      "commands": [
+        {
+          "symbol": "?",
+          "address": 51509,
+          "handler": 49209,
+          "source": "Source/Text/TestExpression.asm"
+        },
+        {
+          "symbol": ":",
+          "address": 51512,
+          "handler": 49239,
+          "source": "Source/Text/ApplyCondition.asm"
+        },
+        {
+          "symbol": "{",
+          "address": 51515,
+          "handler": 49365,
+          "source": "Source/Text/BeginBlock.asm"
+        },
+        {
+          "symbol": "}",
+          "address": 51518,
+          "handler": 49368,
+          "source": "Source/Text/EndBlock.asm"
+        },
+        {
+          "symbol": "@",
+          "address": 51521,
+          "handler": 49280,
+          "source": "Source/Text/ApplyInverseCondition.asm"
+        },
+        {
+          "symbol": "+",
+          "address": 51524,
+          "handler": 49296,
+          "source": "Source/Text/ApplyAddFieldOperation.asm"
+        },
+        {
+          "symbol": "-",
+          "address": 51527,
+          "handler": 49308,
+          "source": "Source/Text/ApplyRemoveFieldOperation.asm"
+        },
+        {
+          "symbol": "=",
+          "address": 51530,
+          "handler": 49311,
+          "source": "Source/Text/AssignValue.asm"
+        },
+        {
+          "symbol": ",",
+          "address": 51533,
+          "handler": 49293,
+          "source": "Source/Text/ContinueAfterComma.asm"
+        },
+        {
+          "symbol": "T",
+          "address": 51536,
+          "handler": 49371,
+          "source": "Source/Text/RecomputeTonnage.asm"
+        },
+        {
+          "symbol": "M",
+          "address": 51539,
+          "handler": 49388,
+          "source": "Source/Text/QueueTextAndStopAtLine.asm"
+        },
+        {
+          "symbol": "m",
+          "address": 51542,
+          "handler": 49408,
+          "source": "Source/Text/QueueTextCommand.asm"
+        },
+        {
+          "symbol": "^",
+          "address": 51545,
+          "handler": 49383,
+          "source": "Source/Text/FinishScript.asm"
+        },
+        {
+          "symbol": "#",
+          "address": 51548,
+          "handler": 49419,
+          "source": "Source/Text/ContinueAfterHash.asm"
+        },
+        {
+          "symbol": "W",
+          "address": 51551,
+          "handler": 49411,
+          "source": "Source/Text/RequestFlightTransition.asm"
+        }
+      ],
+      "expression_commands_separately_proved": [
+        "?",
+        "="
+      ],
+      "unary_literal_candidates": [
+        {
+          "offset": 92,
+          "sign": "-",
+          "symbol": "G"
+        },
+        {
+          "offset": 164,
+          "sign": "-",
+          "symbol": "g"
+        },
+        {
+          "offset": 171,
+          "sign": "+",
+          "symbol": "G"
+        },
+        {
+          "offset": 193,
+          "sign": "+",
+          "symbol": "G"
+        },
+        {
+          "offset": 279,
+          "sign": "-",
+          "symbol": "g"
+        },
+        {
+          "offset": 290,
+          "sign": "+",
+          "symbol": "c"
+        },
+        {
+          "offset": 316,
+          "sign": "+",
+          "symbol": "g"
+        },
+        {
+          "offset": 321,
+          "sign": "-",
+          "symbol": "g"
+        },
+        {
+          "offset": 425,
+          "sign": "+",
+          "symbol": "K"
+        },
+        {
+          "offset": 430,
+          "sign": "-",
+          "symbol": "K"
+        },
+        {
+          "offset": 501,
+          "sign": "+",
+          "symbol": "k"
+        },
+        {
+          "offset": 506,
+          "sign": "-",
+          "symbol": "K"
+        },
+        {
+          "offset": 513,
+          "sign": "+",
+          "symbol": "K"
+        },
+        {
+          "offset": 530,
+          "sign": "+",
+          "symbol": "k"
+        },
+        {
+          "offset": 535,
+          "sign": "-",
+          "symbol": "K"
+        },
+        {
+          "offset": 627,
+          "sign": "-",
+          "symbol": "k"
+        },
+        {
+          "offset": 787,
+          "sign": "+",
+          "symbol": "O"
+        },
+        {
+          "offset": 811,
+          "sign": "-",
+          "symbol": "O"
+        },
+        {
+          "offset": 866,
+          "sign": "+",
+          "symbol": "O"
+        },
+        {
+          "offset": 888,
+          "sign": "+",
+          "symbol": "O"
+        },
+        {
+          "offset": 938,
+          "sign": "-",
+          "symbol": "L"
+        }
+      ],
+      "selected_unary_symbols": [
+        "K"
+      ],
+      "active_nonexpression_positions": 308,
+      "message_callback_page0_positions": 124,
+      "message_callback_has_no_paging_IO": true,
+      "external_summaries": [
+        "QueueTextRowForLang_page0_then_restore6",
+        "SumBank4Index_page4_then_restore6"
+      ],
+      "fixed_banked_call_wrappers_verified": true,
+      "bank_driver_ops": [
+        "PUSH BC",
+        "LD C,A",
+        "LD A,(#6306)",
+        "AND #F8",
+        "OR C",
+        "POP BC",
+        "PUSH BC",
+        "LD (#6306),A",
+        "LD BC,#7FFD",
+        "OUT (C),A",
+        "POP BC",
+        "RET"
+      ],
+      "port_output_sites": [
+        {
+          "region": "Station",
+          "PC": 25510,
+          "operation": "OUT (C),A"
+        }
+      ],
+      "constant_paging_call_sites": [
+        {
+          "region": "Station",
+          "PC": 43118,
+          "target": 25494,
+          "literal_A": 16
+        },
+        {
+          "region": "Station",
+          "PC": 43127,
+          "target": 25494,
+          "literal_A": 22
+        },
+        {
+          "region": "Station",
+          "PC": 43551,
+          "target": 25494,
+          "literal_A": 20
+        },
+        {
+          "region": "Station",
+          "PC": 43567,
+          "target": 25494,
+          "literal_A": 22
+        }
+      ],
+      "covered_command_paging_only_through_standard_driver": true,
+      "redecoded_instruction_positions": 487,
+      "non_CPU_stack_language_store_sites": [
+        {
+          "PC": 49156,
+          "address": 49180,
+          "width": 2,
+          "operation": "LD (#C01C),SP"
+        },
+        {
+          "PC": 49161,
+          "address": 49192,
+          "width": 1,
+          "operation": "LD (#C028),A"
+        },
+        {
+          "PC": 49377,
+          "address": 38992,
+          "width": 1,
+          "operation": "LD (#9850),A"
+        },
+        {
+          "PC": 49390,
+          "address": 49192,
+          "width": 1,
+          "operation": "LD (#C028),A"
+        },
+        {
+          "PC": 49413,
+          "address": 39607,
+          "width": 1,
+          "operation": "LD (#9AB7),A"
+        },
+        {
+          "PC": 49571,
+          "address": 38985,
+          "width": 1,
+          "operation": "LD (#9849),A"
+        },
+        {
+          "PC": 51316,
+          "address": 51332,
+          "width": 2,
+          "operation": "LD (#C884),HL"
+        },
+        {
+          "PC": 51383,
+          "address": 51391,
+          "width": 1,
+          "operation": "LD (#C8BF),A"
+        },
+        {
+          "PC": 51417,
+          "address": 51425,
+          "width": 1,
+          "operation": "LD (#C8E1),A"
+        }
+      ],
+      "source_sha256": {
+        "Source/Station/GetItemField.asm": "a7db7bb9870d36883814b37a1ce1904fa9b53d6bf977d68031ee86fb84a1fe44",
+        "Source/Station/MoveItemToTail.asm": "18b178b15df938d75e103e0615c2fddb8d85ad56e824418e40900cfc4761d3bd",
+        "Source/Station/QueueTextRow.asm": "9032499c2f66d813f35751ddf7e1ab8165d151afa57c6011ccadcc8f5bf061c3",
+        "Source/Station/QueueTextRowForLang.asm": "bdfd4cc4bdfe03a05e9f88c4235f1a7af35664d8fc148e84197e754d681f3328",
+        "Source/Station/RestoreItemBounds.asm": "4f0fee90376dee8eb8e04539c2e4898f4511b2ce094dde6b6be3fdeb82851c34",
+        "Source/Station/SelectMemoryPage.asm": "2a5c3166b52b8ac1a14f7c8cdeadf8d12d4124c15e026c0f1e57047491fcfd00",
+        "Source/Station/SelectRamBank.asm": "47cbb79f89ace55b8f486f86696a099c70610494f87c56e6466ada613f5d754b",
+        "Source/Station/SumBank4Index.asm": "d4c96891336c46866ea96dffb166ce996290e7335d9b7f49d7f40b31ebc1a44f",
+        "Source/Text/ApplyAddFieldOperation.asm": "557aa7a768f404832f4406f9e03ed401906c3b3f985eb6de759d3c8e49ebd979",
+        "Source/Text/ApplyCondition.asm": "ef4d86c4e694548ced3a23ec10c888c3fb74e5e4b929c916fa89fec4abe6981b",
+        "Source/Text/ApplyInverseCondition.asm": "ae686b2785a27cc5554c052102b1a22b29fd1bb0d8c527a9084a80b18ea1edf6",
+        "Source/Text/ApplyRemoveFieldOperation.asm": "027c8b34f30400cf3c3f9ef049e027bbc0e6213ad4b62643d3193a8d6289c16c",
+        "Source/Text/BeginBlock.asm": "431926c2acdf9a6d6972cccffc0c20be126d49455a3bbdb5f845527a0f2a7975",
+        "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+        "Source/Text/ContinueAfterComma.asm": "eb95757587cedb2291593c0dac3468d620c0c3ee4a689036fc0d5f6d9139c868",
+        "Source/Text/ContinueAfterHash.asm": "790b9a242f2e3ec0406a83be125f3a064b07e7c5fd1fb4d6acb84d28fc135395",
+        "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
+        "Source/Text/DispatchUnaryField.asm": "1fabd37676609e9a4f816c777ff77059ee7f51a27d41bf9f12959fb4c528f0a3",
+        "Source/Text/EndBlock.asm": "9311fc009d5cfe53b862e41727bfc59c1e017146486aff2ae5d595cd72be4468",
+        "Source/Text/FindToken.asm": "5be98d7c62c894c464d5aafc03a13bd445bbe018b4e10984d83095e1edbe98a7",
+        "Source/Text/FinishScript.asm": "47ae58c967f559ce19a3ab98f7740c4d86de8a215c580a360473bb09197c3d58",
+        "Source/Text/NextCommand.asm": "595069f95bd56be2572311eeb5f4dac971ed91aaac521459a5d7287c50b7e061",
+        "Source/Text/QueueTextAndStopAtLine.asm": "ab9f61698f3f6ec7a6bcaea6e70e8d9877a827685ec6368464b74edaec650a5f",
+        "Source/Text/QueueTextCommand.asm": "dd38f18740357fe175a5de3ba08b0c13c0d6dde398acd5446134b6f6a49ff291",
+        "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
+        "Source/Text/RecomputeTonnage.asm": "3ea17bcb07a60b5d83e985523c0e7d0d84d4d9b3334883f6c2fa9fb2a7282b46",
+        "Source/Text/RequestFlightTransition.asm": "922a17dd40a381c31d341498b0ba346d784bf095394e8363cbcdddc1040c821d",
+        "Source/Text/RunMarketScript.asm": "030fc13643a7c9250ba809e3c8a138eb61857320cad27ef149d4feff97fca93a",
+        "Source/Text/SetPrimarySelection.asm": "804d49688d74fb9abb506963f94f0c23f8dd44dd682d192ff587c9b726a8f6ed",
+        "Source/Text/SkipLine.asm": "7a707537b009751289fa4813d7c9abcdc79854d2de9266380035869a0e601cbc"
+      },
+      "W_handoff_boundary": {
+        "region": "Station",
+        "PC": 32346
+      },
+      "active_language_writes_do_not_touch_script_tables_or_expression_buffers": true,
+      "page0_callback_writes_cannot_touch_physical_LANG_bank6": true,
+      "external_CPU_stack_in_common_RAM_below_C000_required": true,
+      "station_callback_drawlist_records_and_code_contracts_required": true,
+      "bank_shadow_consistent_and_7FFD_unlocked_required": true,
+      "original_opcode_table_and_captured_target_contracts_required": true,
+      "unchanged_literal_command_stream_and_original_entry_positions_required": true,
+      "IRQ_NMI_and_reentrancy_excluded": true,
+      "after_W_handoff_execution_excluded": true,
+      "all_external_writers_and_whole_game_immutability_proved": false,
+      "CPU_execution": false,
+      "assembly_executed": false,
+      "native_execution": false
+    },
+    "direct_entry_other_streams_and_whole_game_excluded": false,
+    "current_character_or_ABONS_slot_identity_proved": false
+  },
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

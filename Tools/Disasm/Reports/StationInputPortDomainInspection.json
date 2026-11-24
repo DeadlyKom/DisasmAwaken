@@ -2,8 +2,40 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
-  "source_script_sha256": "8e7036152b208579d36b2cd802de20b6f85356643be910d826f2a64f8818fe23",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "source_script_sha256": "e6fa613f516875b4442d6c6ccccd26de05a3d789a3db01616282a22cdcdf99ca",
+  "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "source_sha256": {
+    "Source/Station/ApplyPointerInput.asm": "bf81ad2b303b1b39c40e05d9ca928926d49b90af857ce9f72b33e41a8d1fef0d",
+    "Source/Station/ClearInputFlags.asm": "e61f78b76768fc28b8127c21555b844cc284ffae483964440cb34ca09564128e",
+    "Source/Station/CommitPointerInput.asm": "20702e66033ae2e100c7927a260bd09c8479e8dc4de60c1fe02a74b8e78e3cae",
+    "Source/Station/ConfigureMouseButtons.asm": "75493e2df825d1dcda0827218042ab4b5a8b66175f7c23dc3b5ffe0374afbe80",
+    "Source/Station/DecodeMouseButtons.asm": "99c5594e4f3a3dded53883227f9a8628a1623b18b563261a736c05ea3d4e0e56",
+    "Source/Station/DecodeThirdButton.asm": "9ae16395cc95215547ed49126968d060582616f2155e00e800b8ee0205e5ad64",
+    "Source/Station/DrawPointer.asm": "2a10665e25d20da6f4d0d2dd648b51a8f36d70a4d8fde2708df493326a3e7fe6",
+    "Source/Station/GetCellOwner.asm": "3cc7727b311a6cc1cf506003279a2dc451a456c25c6bbfeeb05a7ec5caf5c7f0",
+    "Source/Station/GetItemField.asm": "a7db7bb9870d36883814b37a1ce1904fa9b53d6bf977d68031ee86fb84a1fe44",
+    "Source/Station/GetItemFlags.asm": "c5021d05a74175fdb3750107691ea90dc518f0d41f73841971aeb6a6fecd19f2",
+    "Source/Station/GetLastDraw.asm": "6cb2b332a86500e7d1c69820ef29ea981ad7356472b945a0ab8547a6a7275b79",
+    "Source/Station/GetPointerOwner.asm": "96875c887359222dc5b3a548c04f5c112308c57b4386b315db35627efe5ab0d9",
+    "Source/Station/NoPointerMotion.asm": "a2e5b0d712fc264f271f761711a240bdb56f75329f4f017cd922fc1cef239c47",
+    "Source/Station/PollJoystick.asm": "be261c7922e16015575e97cadfdadd92d71b2d6a5390713614d36d049567854e",
+    "Source/Station/PollKeys.asm": "f2c224dd05379e3890f764cfeee47252d06f6f1ae0a79e60060a655e12745528",
+    "Source/Station/PollMouse.asm": "8e150ee273b9a77aab777f41ba37ba3a09aeb74af0ab0dde6f648e673c1aec85",
+    "Source/Station/ReadMouseMotion.asm": "bdea3d730e3487bbecfbdd9d14879b7851681316c12ca40e0ad178a98f5a7b1f",
+    "Source/Station/RestorePointer.asm": "c64ecbe4290a1930eec339eea42b34b9ed2f8752b01a290612813a480bb0260f",
+    "Source/Station/StepDown.asm": "3f26b63ddab2ebb733d0755f58b86b427672dfa648be31eaa2dff3fbf244a4d9",
+    "Source/Station/StepDownLeft.asm": "061a09bbd08c02e320d8e53bc2f8ecc466e7f8c4248e637e133f118b19195acc",
+    "Source/Station/StepDownRight.asm": "49d20b169024c2fb6e93565af4bb834eb944f7a22a592262fc7613b511baf3d8",
+    "Source/Station/StepLeft.asm": "0f40c201986b631e44eeb895e991fd1834b05dd77ffcbede248def3c1d5f225b",
+    "Source/Station/StepRight.asm": "ab552a51b89cbc42ea6141363b15472b5def39ca472251411c5b03b6631ebc63",
+    "Source/Station/StepUp.asm": "017dd377f6b590c9089f7513c7b281973927a896a60dd4acefda2f46803b24ee",
+    "Source/Station/StepUpLeft.asm": "5211ff5c934fd12e8a86f9c63cb635bfbb7a377bb0014c40b97844acc41e4fac",
+    "Source/Station/StepUpRight.asm": "9f9ec4124957acbae4e3a47308ad39406fc32a65bddae346c3759ec725b6bd46",
+    "Source/Station/TestMotionParameters.asm": "b3113fa47ea50daf583a42238699c96f4473e271ac272e6dd7399dfa767376e4",
+    "Source/Station/UpdatePointer.asm": "e3d9c76c8681ad9b27a079fcda330eb22df700fed71d57080b9d0ce9eb577993"
+  },
   "roots": {
     "ClearInputFlags": 26328,
     "PollJoystick": 26168,
@@ -12,7 +44,7 @@
     "UpdatePointer": 25612,
     "CommitPointerInput": 26323
   },
-  "original_instructions_checked": 566,
+  "original_instructions_checked": 572,
   "reached_pcs": [
     25585,
     25586,
@@ -283,6 +315,12 @@
     26052,
     26054,
     26055,
+    26057,
+    26058,
+    26062,
+    26063,
+    26067,
+    26068,
     26072,
     26075,
     26079,
@@ -581,6 +619,8 @@
     52066,
     52067
   ],
+  "independently_redecoded_instructions": 572,
+  "generated_NOP_instructions_independently_redecoded": 2,
   "direct_call_sites": [
     {
       "pc": 25612,
@@ -628,20 +668,447 @@
   "synthesized_return_setup": 26308,
   "synthesized_return": 26323,
   "OUT_instructions": 0,
+  "generated_mouse_gate": {
+    "writer": 26018,
+    "first": 26055,
+    "last": 26056,
+    "original_hex": "18c5",
+    "generated_hex": "0000",
+    "original_target": 25998,
+    "generated_continuation": 26057,
+    "both_gate_variants_followed": true
+  },
+  "generated_mouse_button_displacements": {
+    "first": [
+      0,
+      5
+    ],
+    "second": [
+      5,
+      0
+    ],
+    "third": [
+      6
+    ]
+  },
   "all_conditional_branches_and_call_continuations_followed": true,
   "RET_targets_not_individually_computed": true,
   "normal_subroutine_returns_assumed": true,
   "explicit_commit_continuation_root_included": true,
   "negative_control_rejected": true,
+  "standard_128K_mapping_required": true,
+  "entry_upper_window_bank": 0,
+  "writable_physical_banks_under_conditions": [
+    0,
+    2,
+    5
+  ],
+  "physical_LANG_bank6_inaccessible_to_child_stores_under_conditions": true,
+  "full_ISR_LANG_preservation_proved": false,
+  "typed_stack_profiles": [
+    {
+      "name": "ClearInputFlags",
+      "entry": 26328,
+      "states": 14,
+      "external_return_sites": [
+        26343
+      ],
+      "stack_write_bytes": [],
+      "deepest_SP": 39979,
+      "SP_after_external_RET": 39981
+    },
+    {
+      "name": "PollJoystick",
+      "entry": 26168,
+      "states": 142,
+      "external_return_sites": [
+        26171,
+        26327
+      ],
+      "stack_write_bytes": [
+        39977,
+        39978
+      ],
+      "deepest_SP": 39977,
+      "SP_after_external_RET": 39981
+    },
+    {
+      "name": "PollKeys",
+      "entry": 26177,
+      "states": 176,
+      "external_return_sites": [
+        26327
+      ],
+      "stack_write_bytes": [
+        39977,
+        39978
+      ],
+      "deepest_SP": 39977,
+      "SP_after_external_RET": 39981
+    },
+    {
+      "name": "PollMouse",
+      "entry": 26023,
+      "states": 90,
+      "external_return_sites": [
+        26026,
+        26167
+      ],
+      "stack_write_bytes": [
+        39975,
+        39976,
+        39977,
+        39978
+      ],
+      "deepest_SP": 39975,
+      "SP_after_external_RET": 39981
+    },
+    {
+      "name": "UpdatePointer",
+      "entry": 25612,
+      "states": 287,
+      "external_return_sites": [
+        25615,
+        25758,
+        25892,
+        25926
+      ],
+      "stack_write_bytes": [
+        39973,
+        39974,
+        39975,
+        39976,
+        39977,
+        39978
+      ],
+      "deepest_SP": 39973,
+      "SP_after_external_RET": 39981
+    }
+  ],
+  "explicit_write_domains": {
+    "fixed_store_sites": [
+      {
+        "PC": 25701,
+        "address": 25779,
+        "width": 2
+      },
+      {
+        "PC": 25739,
+        "address": 39565,
+        "width": 2
+      },
+      {
+        "PC": 25743,
+        "address": 39568,
+        "width": 2
+      },
+      {
+        "PC": 25750,
+        "address": 25779,
+        "width": 2
+      },
+      {
+        "PC": 25794,
+        "address": 25936,
+        "width": 2
+      },
+      {
+        "PC": 25818,
+        "address": 25857,
+        "width": 1
+      },
+      {
+        "PC": 25853,
+        "address": 25928,
+        "width": 1
+      },
+      {
+        "PC": 25932,
+        "address": 25928,
+        "width": 1
+      },
+      {
+        "PC": 26007,
+        "address": 26065,
+        "width": 1
+      },
+      {
+        "PC": 26012,
+        "address": 26060,
+        "width": 1
+      },
+      {
+        "PC": 26018,
+        "address": 26055,
+        "width": 2
+      },
+      {
+        "PC": 26084,
+        "address": 25996,
+        "width": 1
+      },
+      {
+        "PC": 26124,
+        "address": 25997,
+        "width": 1
+      },
+      {
+        "PC": 26162,
+        "address": 25351,
+        "width": 2
+      },
+      {
+        "PC": 26323,
+        "address": 25351,
+        "width": 2
+      }
+    ],
+    "input_field_store_sites": [
+      {
+        "PC": 26036,
+        "destinations": [
+          25989
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26038,
+        "destinations": [
+          25990
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26040,
+        "destinations": [
+          25991
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26042,
+        "destinations": [
+          25992
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26044,
+        "destinations": [
+          25993
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26046,
+        "destinations": [
+          25994
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26048,
+        "destinations": [
+          25995
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26058,
+        "destinations": [
+          25989,
+          25994
+        ],
+        "operation": "RL (IX+#00)"
+      },
+      {
+        "PC": 26063,
+        "destinations": [
+          25989,
+          25994
+        ],
+        "operation": "RL (IX+#05)"
+      },
+      {
+        "PC": 26068,
+        "destinations": [
+          25995
+        ],
+        "operation": "RL (IX+#06)"
+      },
+      {
+        "PC": 26093,
+        "destinations": [
+          25993
+        ],
+        "operation": "LD (IX+#04),#01"
+      },
+      {
+        "PC": 26107,
+        "destinations": [
+          25992
+        ],
+        "operation": "LD (IX+#03),#01"
+      },
+      {
+        "PC": 26135,
+        "destinations": [
+          25990
+        ],
+        "operation": "LD (IX+#01),#01"
+      },
+      {
+        "PC": 26149,
+        "destinations": [
+          25991
+        ],
+        "operation": "LD (IX+#02),#01"
+      },
+      {
+        "PC": 26258,
+        "destinations": [
+          26344
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26265,
+        "destinations": [
+          26345
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26272,
+        "destinations": [
+          26346
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26279,
+        "destinations": [
+          26347
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26286,
+        "destinations": [
+          26348
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26293,
+        "destinations": [
+          26349
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26332,
+        "destinations": [
+          26344
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26334,
+        "destinations": [
+          26345
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26336,
+        "destinations": [
+          26346
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26338,
+        "destinations": [
+          26347
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26340,
+        "destinations": [
+          26348
+        ],
+        "operation": "LD (HL),A"
+      },
+      {
+        "PC": 26342,
+        "destinations": [
+          26349
+        ],
+        "operation": "LD (HL),A"
+      }
+    ],
+    "mouse_IX_base": 25989,
+    "mouse_setup_PC": 26029,
+    "mouse_setup_must_dominate_indexed_stores": true,
+    "fixed_and_input_stores_below_private_stack": true,
+    "pointer_store_sites_requiring_geometry_contract": [
+      {
+        "PC": 25822,
+        "operation": "LDI"
+      },
+      {
+        "PC": 25824,
+        "operation": "LDI"
+      },
+      {
+        "PC": 25872,
+        "operation": "LD (DE),A"
+      },
+      {
+        "PC": 25898,
+        "operation": "LD (DE),A"
+      },
+      {
+        "PC": 25905,
+        "operation": "LD (DE),A"
+      },
+      {
+        "PC": 25947,
+        "operation": "LDI"
+      },
+      {
+        "PC": 25949,
+        "operation": "LDI"
+      }
+    ],
+    "explicit_store_sites_classified": 48,
+    "pointer_geometry_proof": "Tools/Disasm/Reports/PointerIrqWriteDomainsVerification.json",
+    "pointer_geometry_proof_sha256": "8d30c12ff9859d67e59ba9a2504e7e2b7eb411981722be0892ab9fb2e4dddb5b",
+    "all_explicit_stores_preserve_IRQ_context_under_stated_contracts": true,
+    "all_explicit_stores_preserve_IRQ_context_proved": false
+  },
+  "invalid_owner_edge_excluded": {
+    "PC": 25639,
+    "target": 25698,
+    "condition": "H после INC равен нулю"
+  },
+  "invalid_owner_negative_control_rejected": true,
+  "external_entry_SP": 39979,
+  "external_return_word_preserved_by_implicit_stack_stores": true,
+  "IRQ_saved_context_9C2D_9C42_preserved_by_implicit_stack_stores": true,
+  "explicit_data_stores_preserving_stack_frames_required": true,
   "prerequisites": [
     "Банк станции 0 выбран вызывающим ISR",
-    "Исходные инструкции, таблица направлений и слова возврата сохранены",
+    "Исходные инструкции и возвраты сохранены, разрешены только проверенные штатные патчи мыши",
+    "Таблица направлений сохранена",
     "При разрешённом джойстике его выборка имеет нулевые биты 7 и 6",
     "Соблюдены договоры геометрии указателя и допустимости владельца",
     "IRQ/NMI и повторный вход не вмешиваются"
   ],
   "excluded": [
-    "Полный символический CPU-стек и регистровая арифметика",
+    "Значения сохранённых регистров, реальные байты стека и полная регистровая арифметика",
     "Входы JP (HL) при повреждённой таблице или старших битах джойстика",
     "Доказательство непересечения всех записей RAM с кодом",
     "Callback наведения после возврата в основной цикл"

@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "9005c35789134b685d455bafa35c981c3283d7888e9365d5ea5c6e5e32510c1b",
+  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "source_sha256": {
+    "ClampAtLeft.asm": "a3f8d93ef6552a1deb9d10c9f23f338f49d10e07ba9d23558fb4ef177d32c21e",
+    "ClampAtRight.asm": "9e0f8ea1b699828bcd7bb1a8e1da27bc807ca50e3ac987351c20200a2fd7aec1"
+  },
+  "structure_source_sha256": "02c9c0c7b58bc5209c7f50e275acd3e6a9063afe70f05425d6caf690001c7ad3",
+  "source_comparison": [
+    1325,
+    653
+  ],
+  "cases": 409600,
+  "branch_cases": {
+    "left_fixed": 108800,
+    "left_blocked": 96000,
+    "right_blocked": 117504,
+    "right_fixed": 87296
+  },
+  "observed_M1": [
+    175,
+    176,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189
+  ],
+  "physical_step_offset": 2012,
+  "physical_step_hex": "010000fcfffaff080000fefb0d23",
+  "initial_PositionX": 77,
+  "initial_PositionY": 252,
+  "full_candidate_opponent_byte_product_ViewColumn": 29,
+  "all_ViewColumn_values_with_edge_words": [
+    0,
+    1,
+    3,
+    4,
+    22,
+    23,
+    24,
+    127,
+    128,
+    232,
+    233,
+    255
+  ],
+  "entry_SP": 32764,
+  "frame_size": 4,
+  "final_SP": 32768,
+  "stack_write_addresses": [
+    32762,
+    32763,
+    32764,
+    32765
+  ],
+  "common_resume_PC": 17229,
+  "SavedMoveY_and_entry_SP_unchanged_before_resume": true,
+  "prefix_M1": [
+    {
+      "left": false,
+      "position_fixed": false,
+      "view_changed": false,
+      "M1": 16
+    },
+    {
+      "left": false,
+      "position_fixed": true,
+      "view_changed": false,
+      "M1": 26
+    },
+    {
+      "left": false,
+      "position_fixed": true,
+      "view_changed": true,
+      "M1": 29
+    },
+    {
+      "left": true,
+      "position_fixed": false,
+      "view_changed": false,
+      "M1": 16
+    },
+    {
+      "left": true,
+      "position_fixed": true,
+      "view_changed": false,
+      "M1": 25
+    },
+    {
+      "left": true,
+      "position_fixed": true,
+      "view_changed": true,
+      "M1": 28
+    }
+  ],
+  "external_return_preserved": true,
+  "all_registers_except_T_checked": true,
+  "full_RAM_except_four_stack_bytes_checked": true,
+  "exact_nonstack_write_sequence_checked": true,
+  "StepTicks_MoveX_FramePending_unchanged": true,
+  "original_steps_not_modified": true,
+  "full_candidate_opponent_ViewColumn_cartesian_domain_exhausted": false,
+  "branch_entry_and_stack_prepared_by_model": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "post_model_comment_refresh_source_byte_comparison": [
+    1325,
+    653
+  ],
+  "post_model_unrelated_structure_comment_refresh_source_byte_comparison": [
+    1325,
+    653
+  ],
+  "comment_only_structure_refresh": {
+    "previous_source_sha256": "7e9b4919299135f788c90d616b36a4af96f9e311eff1b897bd296d43c22a6502",
+    "unchanged_noncomment_declarations_sha256": "61e4b8d91b68db4ec1e1218550a55fbbc238f6a15020086e0b0ca1f76cf43283",
+    "CPU_reexecuted": false,
+    "reason": "QuantityAndMark accepted factual description, declarations unchanged"
+  }
+}

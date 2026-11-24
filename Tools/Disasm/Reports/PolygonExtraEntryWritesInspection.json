@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "53eb1312d314731a45090745df18c9c01380469f7c5087c4f5731716587627d8",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "regions": [
+    {
+      "region": "Action",
+      "source_slot": 17,
+      "prefix_instructions_physically_checked": 62,
+      "prefix_original_sha256": "d717eba86c2bd5b33e04e7da419199500bc7b6d9479254bb53dfe607d665b91a",
+      "all_BC_single_instruction_CPU_profiles": 65536,
+      "all_field_value_CPU_profiles": 6912,
+      "full_31_store_prefix_CPU_profiles": 28,
+      "ReuseByte_witnesses": [
+        {
+          "BC": 41240,
+          "A": 0,
+          "PC_after": 53697,
+          "ReuseByte": 0
+        },
+        {
+          "BC": 41240,
+          "A": 32,
+          "PC_after": 53697,
+          "ReuseByte": 32
+        },
+        {
+          "BC": 41240,
+          "A": 128,
+          "PC_after": 53697,
+          "ReuseByte": 128
+        },
+        {
+          "BC": 41240,
+          "A": 255,
+          "PC_after": 53697,
+          "ReuseByte": 255
+        }
+      ],
+      "first_store_exact_address": "BC",
+      "first_store_exact_value": "A",
+      "prefix_destination_formula": "(initial_B<<8)|((initial_C+i)&255), i=0..30",
+      "ROM_writes_ignored_by_CPU_model": true,
+      "arbitrary_self_modified_continuation_executed": false,
+      "normal_D1C0_entry_provenance_proved": false
+    },
+    {
+      "region": "ThreeD",
+      "source_slot": 19,
+      "prefix_instructions_physically_checked": 62,
+      "prefix_original_sha256": "d717eba86c2bd5b33e04e7da419199500bc7b6d9479254bb53dfe607d665b91a",
+      "all_BC_single_instruction_CPU_profiles": 65536,
+      "all_field_value_CPU_profiles": 6912,
+      "full_31_store_prefix_CPU_profiles": 28,
+      "ReuseByte_witnesses": [
+        {
+          "BC": 41240,
+          "A": 0,
+          "PC_after": 53697,
+          "ReuseByte": 0
+        },
+        {
+          "BC": 41240,
+          "A": 32,
+          "PC_after": 53697,
+          "ReuseByte": 32
+        },
+        {
+          "BC": 41240,
+          "A": 128,
+          "PC_after": 53697,
+          "ReuseByte": 128
+        },
+        {
+          "BC": 41240,
+          "A": 255,
+          "PC_after": 53697,
+          "ReuseByte": 255
+        }
+      ],
+      "first_store_exact_address": "BC",
+      "first_store_exact_value": "A",
+      "prefix_destination_formula": "(initial_B<<8)|((initial_C+i)&255), i=0..30",
+      "ROM_writes_ignored_by_CPU_model": true,
+      "arbitrary_self_modified_continuation_executed": false,
+      "normal_D1C0_entry_provenance_proved": false
+    }
+  ],
+  "CPU_profiles_count": 144952,
+  "CPU_executed": true,
+  "canonical_fixed_field_addresses": [
+    41240,
+    41304,
+    41368,
+    41432,
+    41496,
+    41560,
+    41624,
+    41688,
+    41752,
+    41816,
+    41880,
+    41944,
+    42008,
+    42072,
+    42136,
+    42200,
+    42264,
+    42328,
+    42392,
+    42456,
+    42520,
+    42584,
+    42648,
+    42712,
+    42776,
+    42840,
+    42904
+  ],
+  "source_memory_is_synthetic_except_original_prefix": true,
+  "exact_numeric_address_relation_proved": true,
+  "conditional_exclusion_certificate_created": false,
+  "global_unused_or_normal_reachability_proved": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

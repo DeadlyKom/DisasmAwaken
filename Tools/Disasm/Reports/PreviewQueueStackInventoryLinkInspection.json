@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "producer_sha256": "d1e52f106d2ac6bf72a7c3772d2bd1c39cbd0879da32bfebb2fa244f5064cd9f",
+  "local_model_sha256": "fcdb72693c8cb205ee72cf022c4fceb0757ab8db198683b223bc0e30d974497b",
+  "historical_report_sha256": "bcafc9163a1ac8006925fd830f7c59e2a9b3fe5470962caee74d644385b7f9db",
+  "historical_report_preserved_byte_identically": true,
+  "station_SP_inventory_sha256": "8dcce1911a0a602fa1379ee51cda8fe749642aeaf4efe0e1b59e4f23891120c0",
+  "preview_SP_roles_sha256": "a080d003602a1e8bf637d8c2a8b82a4849825773d7b8b42779ad3f2df7e6c1a4",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "local_original_instructions_checked": 86,
+  "local_abstract_states": 114,
+  "local_store_sites": 14,
+  "stack_store_sites": 7,
+  "stack_store_domain_inclusive": [
+    50931,
+    51198
+  ],
+  "linked_SP_assignment_PC": 61139,
+  "all_own_store_domains_avoid_46_Flags_and_page_shadow_for_any_upper_bank": true,
+  "original_entry_EE24_opcodes_no_interrupts_or_external_writes_required": true,
+  "unknown_indices_keys_flags_and_cyclic_links_allowed": true,
+  "all_external_continuations_or_global_station_invariant_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

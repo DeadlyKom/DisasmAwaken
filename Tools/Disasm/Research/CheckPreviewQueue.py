@@ -1,4 +1,7 @@
-"""Двухключевая вставка EE24, физическая упаковка четырнадцатибайтовой записи и предел очереди."""
+"""Двухключевая вставка EE24, физическая упаковка четырнадцатибайтовой записи и предел очереди.
+
+Документация: ../../../Docs/PreviewQueue.md
+"""
 from pathlib import Path
 import json,sys,random,collections,struct
 ROOT=Path(__file__).resolve().parents[3]
@@ -384,4 +387,172 @@ def inspect_all_chain_write_domains():
  return report
 
 
-if __name__=='__main__':main()
+def inspect_flags_flow():
+ """Бит одноосного расчёта проходит оба копирования Flags без маскирования."""
+ from hashlib import sha256
+ from PreviewQueueTable import FIELDS as node_fields
+ from PreviewDrawStateTable import FIELDS as state_fields
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entries={row['slot']:row for row in manifest['entries']}
+ flow_bytes=(reports/'ControlFlow.json').read_bytes()
+ flow=json.loads(flow_bytes)
+ code={row['address']:row for group in flow if group['name']=='D3D' for row in group['instructions']}
+ checked=set()
+ # Проверка каждого фрагмента по физическим байтам не подменяет его
+ # совпадением CPU-адреса из другого загруженного банкового модуля.
+ def fragment(start,operations):
+  rows=[];pc=start
+  for operation in operations:
+   row=code[pc];raw=bytes.fromhex(row['hex'])
+   assert row['operation']==operation and row['slot']==6
+   offset=entries[6]['offset']+row['offset']
+   assert disk[offset:offset+len(raw)]==raw
+   checked.add(pc);rows.append(row);pc+=len(raw)
+  return rows
+ seed=fragment(0xECFA,('LD A,(#C220)','LD B,A','LD A,(#C21E)','OR B',
+  'LD A,#01','JR Z,#ED07','XOR A','LD (#CEFA),A'))
+ join=fragment(0xED42,('LD A,B','AND #80','LD HL,#CEFA','OR (HL)','LD (HL),A'))
+ pack=fragment(0xEEE7,('LD HL,(#CEFA)','PUSH HL','JP #ECAE'))
+ unpack=fragment(0xEEF9,('PUSH HL','INC L','LD E,(HL)','INC L','LD D,(HL)',
+  'INC L','LD (#CEFA),DE'))
+ one_axis=fragment(0xEF5E,('LD HL,#CEFA','BIT 0,(HL)','JR Z,#EF92'))
+ compose=fragment(0xD54C,('LD H,#C3','LD IY,#CEFA','BIT 0,(IY+#00)','JR Z,#D560'))
+ # Проверка смежности физических байтов связывает little endian слово
+ # упаковщика с Flags и ModelOffset, а не с произвольно названным заголовком.
+ assert [(name,size) for name,size,_ in node_fields[:3]]==[('Next',1),('Flags',1),('ModelOffset',1)]
+ assert [(name,size) for name,size,_ in state_fields[:2]]==[('Flags',1),('ModelOffset',1)]
+ values=sorted({seed_value|(header&0x80) for seed_value in (0,1) for header in range(256)})
+ assert values==[0,1,0x80,0x81]
+ result=dict(passed=True,method='original_instruction_prefixes_and_typed_word_flow',
+  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
+  structure_source_sha256=sha256((ROOT/'Includes/Structs/Include.inc').read_bytes()).hexdigest(),
+  node_schema_sha256=sha256((ROOT/'Tools/Disasm/Research/PreviewQueueTable.py').read_bytes()).hexdigest(),
+  working_schema_sha256=sha256((ROOT/'Tools/Disasm/Research/PreviewDrawStateTable.py').read_bytes()).hexdigest(),
+  original_instructions_checked=len(checked),orientation_seed=seed,header_join=join,
+  queue_word_pack=pack,queue_word_unpack=unpack,one_axis_test=one_axis,compose_test=compose,
+  queue_Flags_offset=1,queue_ModelOffset_offset=2,working_Flags_address=0xCEFA,
+  pack_requires_SP_equal_node_plus_3_before_final_PUSH=True,
+  unpack_requires_HL_at_valid_node_start_in_page_C7=True,
+  working_ModelOffset_address=0xCEFB,Flags_is_low_byte_in_both_copies=True,
+  bit0_selects_one_axis_model_matrix=True,
+  bit0_enables_quarter_turn_composition_check=True,
+  header_join_values_if_seed_is_0_or_1=values,
+  header_join_equation='old_Flags OR (header_scale_flags AND 80)',
+  intervening_writers_and_whole_build_path_exhausted=False,
+  arbitrary_direct_InsertPreviewQueue_Flags_restricted_to_81=False,
+  bits_6_to_1_global_purpose_established=False,
+  CPU_execution=False,assembly_executed=False,native_execution=False)
+ (reports/'PreviewFlagsFlowInspection.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('Flags bit 0 preserved through queue pack/unpack and used by both matrix consumers')
+ return result
+
+
+def check_permuted_chains():
+ """Переставленные ссылки, ../../../Docs/PreviewQueue.md#вставка-в-переставленные-цепочки."""
+ import itertools
+ from hashlib import sha256
+ reports=ROOT/'Tools/Disasm/Reports'
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(row for row in manifest['entries'] if row['slot']==6)
+ raw=payload(6)
+ assert raw[:entry['length']]==disk[entry['offset']:entry['offset']+entry['length']]
+ flow=json.loads((reports/'ControlFlow.json').read_bytes())
+ code=[row for group in flow if group['name']=='D3D' for row in group['instructions']
+       if 0xEE24<=row['address']<0xEEEE]
+ assert len(code)==86
+ for row in code:
+  value=bytes.fromhex(row['hex'])
+  assert raw[row['offset']:row['offset']+len(value)]==value
+ memory=Memory([0]*65536);memory[0xC000:0xC000+len(raw)]=raw
+ prepared=bytes(memory);cpu=Simulator(memory)
+ initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x2468,'BC':0x369C,
+                       'AF':0xA55A,'IX':0x47AD,'IY':0x58BE},None,False)
+ rng=random.Random(0xC701);by_size=[];total=0;order_digest=sha256();paths=collections.Counter()
+ for count in range(19):
+  # До пяти записей перебираются все перестановки, для больших размеров выборка воспроизводима.
+  if count<=5:
+   orders=list(itertools.permutations(range(count)))
+  else:
+   chosen={tuple(range(count)),tuple(reversed(range(count)))}
+   while len(chosen)<32:
+    order=list(range(count));rng.shuffle(order);chosen.add(tuple(order))
+   orders=sorted(chosen)
+  local=0
+  for order in orders:
+   offsets=[14*index for index in order]
+   order_digest.update(bytes((count,*order)))
+   for position in range(count+1):
+    for selector in (0,128):
+     memory.recording=False
+     memory[:]=prepared
+     pool=bytearray((index*17+13)&255 for index in range(256))
+     for rank,offset in enumerate(offsets):
+      slot=offset//14
+      old_flags=selector|((slot*37+29)&127)
+      key1=(1000 if rank<position else 100)+rank
+      key2=(2000 if rank<position else 50)+rank
+      node=struct.pack('<6B4H',offsets[rank+1] if rank+1<count else 1,
+                       old_flags,4*(slot%11),slot,slot+20,slot+40,
+                       slot+0x1234,slot+0x5678,key1,key2)
+      pool[offset:offset+14]=node
+     memory[0xC700:0xC800]=pool
+     memory[0xCF02]=offsets[0] if count else 1
+     memory[0xCF03]=14*count
+     # Ключи вынуждают выбранную логическую позицию при обоих вариантах сравнения.
+     flags=selector|0x7E
+     for address,value in ((0xDA16,500),(0xEB8D,1000),(0xDAF6,0xABCD),
+                           (0xDA38,0xBCDE),(0xC21E,0x3221),(0xCEFA,0x047E|selector)):
+      memory[address:address+2]=[value&255,value>>8]
+     memory[0xC220]=0x43
+     expected=bytearray(memory)
+     if count<18:
+      free=14*count
+      if position==0:expected[0xCF02]=free
+      else:expected[0xC700+offsets[position-1]]=free
+      following=offsets[position] if position<count else 1
+      expected[0xC700+free:0xC700+free+14]=struct.pack(
+       '<6B4H',following,flags,4,0x21,0x32,0x43,0xABCD,0xBCDE,500,1000)
+      expected[0xCF03]=free+14
+     cpu.registers[:]=initial;cpu.registers[PC]=0xEE24
+     memory.recording=True;memory.writes=[]
+     # Исполняется настоящая вставка до первого внешнего продолжения, без подмены её ветвей.
+     for steps in range(1000):
+      if cpu.registers[PC] in (0xECAE,0xEEEE):break
+      assert 0xEE24<=cpu.registers[PC]<0xEEEE
+      cpu.run()
+     else:raise AssertionError(('instruction_limit',count,order,position,selector))
+     memory.recording=False
+     assert memory==list(expected),(count,order,position,selector,'RAM')
+     assert len(memory.writes)==(0 if count==18 else 17)
+     assert cpu.registers[PC]==(0xEEEE if count==18 else 0xECAE)
+     assert cpu.registers[SP]==(0x7FFE if count==18 else 0xC701+14*count)
+     # В старых узлах могут изменяться только ссылки, весь байт Flags обязан сохраниться.
+     assert all(memory[0xC701+offset]==pool[offset+1] for offset in offsets)
+     paths['full' if count==18 else 'head' if position==0 else 'tail' if position==count else 'middle']+=1
+     total+=1;local+=1
+  by_size.append(dict(nodes=count,physical_link_orders=len(orders),cases=local,
+                      all_permutations=count<=5,all_insertion_positions=True))
+ report=dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],original_instructions_physically_checked=86,
+  cases=total,by_size=by_size,outcomes=dict(paths),orders_sha256=order_digest.hexdigest(),
+  all_RAM_compared=True,old_Flags_whole_bytes_preserved=True,
+  full_queue_writes_nothing=True,final_SP_and_external_continuation_checked=True,
+  successful_insert_byte_writes=17,
+  all_permutations_for_sizes_6_to_18=False,all_flag_and_key_combinations=False,
+  synthetic_valid_chains=True,IRQ_executed=False,assembly_executed=False,native_execution=False)
+ (reports/'PreviewQueuePermutedChainsVerification.json').write_text(
+  json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('Переставленные цепочки очереди:',total,'случаев',dict(paths))
+ return report
+
+
+if __name__=='__main__':
+ if '--inspect-flags' in sys.argv[1:]:inspect_flags_flow()
+ elif '--permuted-chains' in sys.argv[1:]:check_permuted_chains()
+ else:main()

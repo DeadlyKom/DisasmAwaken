@@ -1,5 +1,8 @@
 # Окно создания ракеты
 
+Сохранение IX текущего объекта на пути State10 и при создании
+ребёнка до #F249 проверено в [адресном разборе ракетных путей](ActionWideVectorState.md#ix-противоракетной-команды-и-окна-пуска).
+
 [CheckMissileSpawnWindow](../Source/Action/CheckMissileSpawnWindow.asm) занимает F222..F24E ACTION банка 0. A задаёт младший случайный байт, H старший. Создание разрешено при A=F0, H>=5F, полном ClassCode, отличном от 9, и нулевом MissileDelay.
 
 После всех допусков вызывается [CreateMissileFromCurrentLink](../Source/Action/CreateMissileFromCurrentLink.asm). Сразу после попытки, включая отказ выделения, полный текущий ClassCode выбирает байт по F280+ClassCode. Этот байт записывается в MissileDelay. Создание и обновление MissileDelay не являются одной отменяемой операцией.

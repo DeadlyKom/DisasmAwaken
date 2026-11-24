@@ -1,0 +1,2017 @@
+{
+  "passed": true,
+  "producer_sha256": "5d0f4f2d116c8e271a48c71ba61e2b93188ba259fcc58e9da7b9223e9ae0d67d",
+  "scenario_sha256": "65594d4046faeec6cdfd6e99eb0351962381c510778b450ed9b6a49c410e2c28",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "historical_parent_report_sha256": "a141e4aca8872fbbfbe5326ce10b7a02ed0166da3af7c84c964966fdc8deee60",
+  "parent_result_unchanged": true,
+  "parent_comparison": "current_unobserved_run",
+  "historical_parent_changed_keys": [
+    "symbols_sha256"
+  ],
+  "calls": [
+    {
+      "entry_SP": 24569,
+      "return_PC": 52356,
+      "key": 3,
+      "candidate_HL": 31428,
+      "candidate_index": 12801,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": true,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31499
+    },
+    {
+      "entry_SP": 24567,
+      "return_PC": 40579,
+      "key": 3,
+      "candidate_HL": 1,
+      "candidate_index": 65297,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": true,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31499
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 21,
+      "candidate_HL": 31569,
+      "candidate_index": 21,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31569
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 18,
+      "candidate_HL": 31992,
+      "candidate_index": 18,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31992
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 19,
+      "candidate_HL": 30351,
+      "candidate_index": 19,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 30351
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 12,
+      "candidate_HL": 31656,
+      "candidate_index": 12,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31656
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 13,
+      "candidate_HL": 31774,
+      "candidate_index": 13,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31774
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 14,
+      "candidate_HL": 31870,
+      "candidate_index": 14,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31870
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 15,
+      "candidate_HL": 31926,
+      "candidate_index": 15,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 31926
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 17,
+      "candidate_HL": 32036,
+      "candidate_index": 17,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 32036
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 16,
+      "candidate_HL": 32083,
+      "candidate_index": 16,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 32083
+    },
+    {
+      "entry_SP": 24563,
+      "return_PC": 52150,
+      "key": 11,
+      "candidate_HL": 28072,
+      "candidate_index": 11,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          },
+          {
+            "pointer": 28072,
+            "key": 11
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 28072
+    },
+    {
+      "entry_SP": 24565,
+      "return_PC": 52150,
+      "key": 20,
+      "candidate_HL": 30860,
+      "candidate_index": 20,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          },
+          {
+            "pointer": 28072,
+            "key": 11
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": false,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          },
+          {
+            "pointer": 28072,
+            "key": 11
+          },
+          {
+            "pointer": 30860,
+            "key": 20
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 30860
+    },
+    {
+      "entry_SP": 24571,
+      "return_PC": 30925,
+      "key": 20,
+      "candidate_HL": 35072,
+      "candidate_index": 1542,
+      "before": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          },
+          {
+            "pointer": 28072,
+            "key": 11
+          },
+          {
+            "pointer": 30860,
+            "key": 20
+          }
+        ],
+        "terminator": 257
+      },
+      "key_present": true,
+      "after": {
+        "head": 62430,
+        "entries": [
+          {
+            "pointer": 31499,
+            "key": 3
+          },
+          {
+            "pointer": 31412,
+            "key": 2
+          },
+          {
+            "pointer": 32153,
+            "key": 4
+          },
+          {
+            "pointer": 32181,
+            "key": 5
+          },
+          {
+            "pointer": 32225,
+            "key": 6
+          },
+          {
+            "pointer": 32281,
+            "key": 7
+          },
+          {
+            "pointer": 32529,
+            "key": 8
+          },
+          {
+            "pointer": 31390,
+            "key": 9
+          },
+          {
+            "pointer": 32565,
+            "key": 0
+          },
+          {
+            "pointer": 31061,
+            "key": 45
+          },
+          {
+            "pointer": 31569,
+            "key": 21
+          },
+          {
+            "pointer": 31992,
+            "key": 18
+          },
+          {
+            "pointer": 30351,
+            "key": 19
+          },
+          {
+            "pointer": 31656,
+            "key": 12
+          },
+          {
+            "pointer": 31774,
+            "key": 13
+          },
+          {
+            "pointer": 31870,
+            "key": 14
+          },
+          {
+            "pointer": 31926,
+            "key": 15
+          },
+          {
+            "pointer": 32036,
+            "key": 17
+          },
+          {
+            "pointer": 32083,
+            "key": 16
+          },
+          {
+            "pointer": 28072,
+            "key": 11
+          },
+          {
+            "pointer": 30860,
+            "key": 20
+          }
+        ],
+        "terminator": 257
+      },
+      "returned_HL": 30860
+    }
+  ],
+  "call_count": 14,
+  "observed_maximum_list_length": 21,
+  "absent_key_calls": 11,
+  "inconsistent_absent_key_candidates": 0,
+  "observed_return_PCs": [
+    30925,
+    40579,
+    52150,
+    52356
+  ],
+  "CPU_operations_not_modified": true,
+  "observations_use_direct_physical_bank_reads": true,
+  "scene_and_stack_not_assigned": true,
+  "all_callers_or_future_frames_covered": false,
+  "global_list_length_bound_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

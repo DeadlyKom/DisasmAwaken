@@ -1,0 +1,750 @@
+{
+  "passed": true,
+  "producer_sha256": "e73968299d9e661965b6142a27044778d9fcb299983a56705fd7888664cc5cfa",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "input_sha256": {
+    "ControlFlow": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "Functions": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "ModifiedCode": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4"
+  },
+  "regions": [
+    "D3D",
+    "Help",
+    "Map",
+    "Station",
+    "StationBoot",
+    "StationExit",
+    "Text"
+  ],
+  "original_instructions_checked": 22068,
+  "SP_assignment_sites": 38,
+  "kinds": {
+    "literal_immediate": 6,
+    "modified_immediate": 9,
+    "memory_word": 9,
+    "HL": 13,
+    "relative_step": 1
+  },
+  "region_counts": {
+    "Station": 4,
+    "Text": 3,
+    "Map": 10,
+    "StationExit": 1,
+    "D3D": 20
+  },
+  "sites": [
+    {
+      "region": "Station",
+      "PC": 39663,
+      "operation": "LD SP,#9C43",
+      "slot": 4,
+      "file_offset": 15087,
+      "owners": [
+        {
+          "name": "Interrupt",
+          "path": "Source/Station/Interrupt.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 40003,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Station",
+      "PC": 39948,
+      "operation": "LD SP,#0000",
+      "slot": 4,
+      "file_offset": 15372,
+      "owners": [
+        {
+          "name": "Interrupt",
+          "path": "Source/Station/Interrupt.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "Station",
+          "PC": 39659,
+          "operation": "LD (#9C0D),SP",
+          "target": 39949,
+          "size": 2
+        },
+        {
+          "region": "Station",
+          "PC": 39873,
+          "operation": "LD (#9C0D),HL",
+          "target": 39949,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "Station",
+      "PC": 41119,
+      "operation": "LD SP,#A104",
+      "slot": 4,
+      "file_offset": 16543,
+      "owners": [
+        {
+          "name": "FillWindowBody",
+          "path": "Source/Station/FillWindowBody.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 41220,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Station",
+      "PC": 41152,
+      "operation": "LD SP,#0000",
+      "slot": 4,
+      "file_offset": 16576,
+      "owners": [
+        {
+          "name": "FillWindowBody",
+          "path": "Source/Station/FillWindowBody.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "Station",
+          "PC": 41115,
+          "operation": "LD (#A0C1),SP",
+          "target": 41153,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "Text",
+      "PC": 49164,
+      "operation": "LD SP,(#C01C)",
+      "slot": 5,
+      "file_offset": 12,
+      "owners": [
+        {
+          "name": "NextCommand",
+          "path": "Source/Text/NextCommand.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Text",
+      "PC": 49179,
+      "operation": "LD SP,#0000",
+      "slot": 5,
+      "file_offset": 27,
+      "owners": [
+        {
+          "name": "SkipLine",
+          "path": "Source/Text/SkipLine.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "Text",
+          "PC": 49156,
+          "operation": "LD (#C01C),SP",
+          "target": 49180,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "Text",
+      "PC": 49383,
+      "operation": "LD SP,(#C01C)",
+      "slot": 5,
+      "file_offset": 231,
+      "owners": [
+        {
+          "name": "FinishScript",
+          "path": "Source/Text/FinishScript.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 49526,
+      "operation": "LD SP,#F1FE",
+      "slot": 7,
+      "file_offset": 374,
+      "owners": [
+        {
+          "name": "DrawMapScene",
+          "path": "Source/Map/DrawMapScene.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 61950,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 49709,
+      "operation": "LD SP,#0000",
+      "slot": 7,
+      "file_offset": 557,
+      "owners": [
+        {
+          "name": "DrawMapScene",
+          "path": "Source/Map/DrawMapScene.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "Map",
+          "PC": 49484,
+          "operation": "LD (#C22E),SP",
+          "target": 49710,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "Map",
+      "PC": 50451,
+      "operation": "LD SP,#F200",
+      "slot": 7,
+      "file_offset": 1299,
+      "owners": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 61952,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 50613,
+      "operation": "LD SP,#0000",
+      "slot": 7,
+      "file_offset": 1461,
+      "owners": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "Map",
+          "PC": 50406,
+          "operation": "LD (#C5B6),SP",
+          "target": 50614,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "Map",
+      "PC": 58139,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 8987,
+      "owners": [
+        {
+          "name": "RasterizeArcEdges",
+          "path": "Source/Map/RasterizeArcEdges.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 58311,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 9159,
+      "owners": [
+        {
+          "name": "RasterizeArcEdges",
+          "path": "Source/Map/RasterizeArcEdges.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 58323,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 9171,
+      "owners": [
+        {
+          "name": "RasterizeArcEdges",
+          "path": "Source/Map/RasterizeArcEdges.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 58586,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 9434,
+      "owners": [
+        {
+          "name": "RasterizeArcEdges",
+          "path": "Source/Map/RasterizeArcEdges.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 58790,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 9638,
+      "owners": [
+        {
+          "name": "PreviousRasterRow",
+          "path": "Source/Map/PreviousRasterRow.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "Map",
+      "PC": 58834,
+      "operation": "LD SP,(#DFB4)",
+      "slot": 7,
+      "file_offset": 9682,
+      "owners": [
+        {
+          "name": "NextRasterRow",
+          "path": "Source/Map/NextRasterRow.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "StationExit",
+      "PC": 16962,
+      "operation": "LD SP,#6000",
+      "slot": 4,
+      "file_offset": 8622,
+      "owners": [
+        {
+          "name": "LoadAction",
+          "path": "Source/StationExit/LoadAction.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 24576,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 53885,
+      "operation": "LD SP,#0000",
+      "slot": 6,
+      "file_offset": 4733,
+      "owners": [
+        {
+          "name": "StepPreviewPolygonRow",
+          "path": "Source/D3D/StepPreviewPolygonRow.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "D3D",
+          "PC": 54485,
+          "operation": "LD (#D27E),SP",
+          "target": 53886,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "D3D",
+      "PC": 54489,
+      "operation": "LD SP,#FFE0",
+      "slot": 6,
+      "file_offset": 5337,
+      "owners": [
+        {
+          "name": "FillPreviewPolygon",
+          "path": "Source/D3D/FillPreviewPolygon.asm"
+        }
+      ],
+      "kind": "literal_immediate",
+      "original_immediate": 65504,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 55564,
+      "operation": "LD SP,#C600",
+      "slot": 6,
+      "file_offset": 6412,
+      "owners": [
+        {
+          "name": "ProjectPreviewVertexGroup",
+          "path": "Source/D3D/ProjectPreviewVertexGroup.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 50688,
+      "registered_instruction_writers": [
+        {
+          "region": "D3D",
+          "PC": 55362,
+          "operation": "LD (#D90D),A",
+          "target": 55565,
+          "size": 1
+        },
+        {
+          "region": "D3D",
+          "PC": 55458,
+          "operation": "LD (#D90D),A",
+          "target": 55565,
+          "size": 1
+        },
+        {
+          "region": "D3D",
+          "PC": 55821,
+          "operation": "LD (#D90D),A",
+          "target": 55565,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "region": "D3D",
+      "PC": 55824,
+      "operation": "LD SP,#0000",
+      "slot": 6,
+      "file_offset": 6672,
+      "owners": [
+        {
+          "name": "ProjectPreviewVertexGroup",
+          "path": "Source/D3D/ProjectPreviewVertexGroup.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "D3D",
+          "PC": 55560,
+          "operation": "LD (#DA11),SP",
+          "target": 55825,
+          "size": 2
+        }
+      ]
+    },
+    {
+      "region": "D3D",
+      "PC": 56253,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 7101,
+      "owners": [
+        {
+          "name": "ProjectPreviewVertex",
+          "path": "Source/D3D/ProjectPreviewVertex.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 56268,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 7116,
+      "owners": [
+        {
+          "name": "ProjectPreviewVertex",
+          "path": "Source/D3D/ProjectPreviewVertex.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 56278,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 7126,
+      "owners": [
+        {
+          "name": "ProjectPreviewVertex",
+          "path": "Source/D3D/ProjectPreviewVertex.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60299,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11147,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60318,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11166,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60354,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11202,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60374,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11222,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60411,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11259,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60431,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11279,
+      "owners": [
+        {
+          "name": "TransformPreviewCoords",
+          "path": "Source/D3D/TransformPreviewCoords.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60592,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11440,
+      "owners": [
+        {
+          "name": "BuildPreviewQueue",
+          "path": "Source/D3D/BuildPreviewQueue.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60734,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11582,
+      "owners": [
+        {
+          "name": "BuildPreviewQueue",
+          "path": "Source/D3D/BuildPreviewQueue.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60736,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11584,
+      "owners": [
+        {
+          "name": "BuildPreviewQueue",
+          "path": "Source/D3D/BuildPreviewQueue.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 60770,
+      "operation": "LD SP,(#EEEF)",
+      "slot": 6,
+      "file_offset": 11618,
+      "owners": [
+        {
+          "name": "BuildPreviewQueue",
+          "path": "Source/D3D/BuildPreviewQueue.asm"
+        }
+      ],
+      "kind": "memory_word",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 61139,
+      "operation": "LD SP,HL",
+      "slot": 6,
+      "file_offset": 11987,
+      "owners": [
+        {
+          "name": "InsertPreviewQueue",
+          "path": "Source/D3D/InsertPreviewQueue.asm"
+        }
+      ],
+      "kind": "HL",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 61154,
+      "operation": "INC SP",
+      "slot": 6,
+      "file_offset": 12002,
+      "owners": [
+        {
+          "name": "InsertPreviewQueue",
+          "path": "Source/D3D/InsertPreviewQueue.asm"
+        }
+      ],
+      "kind": "relative_step",
+      "original_immediate": null,
+      "registered_instruction_writers": []
+    },
+    {
+      "region": "D3D",
+      "PC": 61166,
+      "operation": "LD SP,#0000",
+      "slot": 6,
+      "file_offset": 12014,
+      "owners": [
+        {
+          "name": "RestorePreviewStack",
+          "path": "Source/D3D/RestorePreviewStack.asm"
+        }
+      ],
+      "kind": "modified_immediate",
+      "original_immediate": 0,
+      "registered_instruction_writers": [
+        {
+          "region": "D3D",
+          "PC": 60579,
+          "operation": "LD (#EEEF),SP",
+          "target": 61167,
+          "size": 2
+        }
+      ]
+    }
+  ],
+  "D3D_D90C_operand_range_under_only_registered_writers": [
+    50688,
+    50943
+  ],
+  "D3D_D90C_high_byte_preserved_by_registered_writers": true,
+  "every_literal_zero_SP_has_registered_instruction_writer": true,
+  "runtime_values_bank_context_and_global_stack_nonoverlap_proved": false,
+  "memory_word_producers_not_inferred_from_instruction_writers": true,
+  "CALL_RET_RST_PUSH_POP_EX_and_hardware_IRQ_stack_effects_not_in_this_inventory": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

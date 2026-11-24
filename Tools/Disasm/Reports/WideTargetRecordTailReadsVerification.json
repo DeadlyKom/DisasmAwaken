@@ -2,7 +2,7 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_script_sha256": "0b13c2ff93f58585a12c2cc20430be3e6d289b5bb0b5bec289f9cf20fa7407af",
+  "source_script_sha256": "ed564c3a23e87ded6a28f9c823bcd4b137fd63e23c3d31994791ae8a8b6da265",
   "original_instructions_checked": 25,
   "native_cases": 256,
   "original_entry": 61630,
@@ -4122,6 +4122,208 @@
       "Естественная достижимость входов"
     ]
   },
+  "parameter11_coordinate_reads": [
+    {
+      "record": 0,
+      "address": 41233,
+      "index": 126,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 1,
+      "address": 41297,
+      "index": 131,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 2,
+      "address": 41361,
+      "index": 136,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 3,
+      "address": 41425,
+      "index": 142,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 4,
+      "address": 41489,
+      "index": 147,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 5,
+      "address": 41553,
+      "index": 152,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 6,
+      "address": 41617,
+      "index": 158,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 7,
+      "address": 41681,
+      "index": 163,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 8,
+      "address": 41745,
+      "index": 168,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 9,
+      "address": 41809,
+      "index": 174,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 10,
+      "address": 41873,
+      "index": 179,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 11,
+      "address": 41937,
+      "index": 184,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 12,
+      "address": 42001,
+      "index": 190,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 13,
+      "address": 42065,
+      "index": 195,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 14,
+      "address": 42129,
+      "index": 200,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 15,
+      "address": 42193,
+      "index": 206,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 16,
+      "address": 42257,
+      "index": 211,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 17,
+      "address": 42321,
+      "index": 216,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 18,
+      "address": 42385,
+      "index": 222,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 19,
+      "address": 42449,
+      "index": 227,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 20,
+      "address": 42513,
+      "index": 232,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 21,
+      "address": 42577,
+      "index": 238,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    },
+    {
+      "record": 22,
+      "address": 42641,
+      "index": 243,
+      "PC": 32464,
+      "component": 1,
+      "byte_in_component": 2
+    },
+    {
+      "record": 23,
+      "address": 42705,
+      "index": 248,
+      "PC": 32483,
+      "component": 2,
+      "byte_in_component": 2
+    },
+    {
+      "record": 24,
+      "address": 42769,
+      "index": 254,
+      "PC": 32445,
+      "component": 0,
+      "byte_in_component": 2
+    }
+  ],
   "eye_state": {
     "passed": true,
     "physical_bank": 2,

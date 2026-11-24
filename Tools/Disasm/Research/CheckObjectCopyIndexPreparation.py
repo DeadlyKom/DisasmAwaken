@@ -4,6 +4,8 @@
 """
 from hashlib import sha256
 import json
+import argparse
+from pathlib import Path
 
 from CheckIntro import ROOT
 from CheckActionParameterActivation import flat_action
@@ -48,12 +50,14 @@ def record_index_read(memory,simulator):
         original_record_value_provenance_not_proved=True,projection_and_queue_not_executed=True)
 
 
-def queue_header_roundtrip(memory,simulator):
+def queue_header_roundtrip(memory,simulator,full_word=False):
     """Только существующий сериализатор и чтение заголовка, без сортировки и вывода."""
     r=simulator.registers;cases=0
     for offset in range(0,252,14):
-        for index in range(256):
-            node=0x8F00+offset;mode=(index*73+offset)&255
+        for word in range(65536 if full_word else 256):
+            index=word>>8 if full_word else word
+            mode=word&255 if full_word else (index*73+offset)&255
+            node=0x8F00+offset
             initial=bytes((index+17*i)&255 for i in range(14))
             memory[node:node+14]=initial
             memory[0x9B8D:0x9B8F]=[mode,index]
@@ -80,11 +84,12 @@ def queue_header_roundtrip(memory,simulator):
             assert bytes(memory[node:node+14])==expected and r[SP]==node+5
             assert memory[0xBFFC:0xBFFE]==[offset,0x8F]
             cases+=1
-    assert cases==4608
+    assert cases==18*(65536 if full_word else 256)
     return dict(profiles=cases,node_offsets=list(range(0,252,14)),all_ModelByteOffset_values=True,
         header_node_offset=3,ModelByteOffset_node_offset=4,header_preserved_exactly=True,
         poisoned_current_header_replaced_from_node=True,unknown_node_bytes_1_2_preserved=True,
-        all_joint_header_word_values_not_exhausted=True,writer_entry=0xE486,writer_stop=0xE0E2,
+        all_joint_header_word_values_not_exhausted=not full_word,
+        all_ModeBits_ModelByteOffset_pairs_at_all_18_nodes=full_word,writer_entry=0xE486,writer_stop=0xE0E2,
         reader_entry=0xE4B1,reader_stop=0xE4BE,sorting_allocation_and_remaining_reader_not_executed=True)
 
 
@@ -159,4 +164,39 @@ def main():
     print('Индекс: 44800 чтений записи, 65536 выборов, 4608 пар узла, 256 передач, чётность не проверяется.')
 
 
-if __name__=='__main__':main()
+def check_full_header():
+    """Полное слово заголовка на всех штатных позициях узла, без расширения границ исполнения."""
+    reports=ROOT/'Tools/Disasm/Reports'
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    flow_bytes=(reports/'ControlFlow.json').read_bytes()
+    memory=list(flat_action());simulator=Simulator(memory);checked=[]
+    for group in json.loads(flow_bytes):
+        if group['name']!='Action':continue
+        for row in group['instructions']:
+            pc=row['address']
+            if not (0xE486<=pc<0xE4A6 or 0xE4B1<=pc<0xE4BE):continue
+            raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert bytes(memory[pc:pc+len(raw)])==disk[offset:offset+len(raw)]==raw
+            checked.append(dict(PC=pc,hex=row['hex'],operation=row['operation']))
+    assert len(checked)==25
+    proof=queue_header_roundtrip(memory,simulator,full_word=True)
+    result=dict(passed=True,original_disk_sha256=manifest['sha256'],
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        control_flow_sha256=sha256(flow_bytes).hexdigest(),original_instructions=checked,
+        queue_header_roundtrip=proof,full_RAM_and_register_contract_checked=False,
+        full_queue_and_AY_and_rendering_executed=False,
+        IRQ_executed=False,assembly_executed=False,native_execution=False)
+    (reports/'RenderHeaderQueueRoundtripVerification.json').write_text(
+        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('HeaderWord0: '+str(proof['profiles'])+' exact roundtrips, 18 nodes, all 65536 header words.')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--full-header',action='store_true')
+    args=parser.parse_args()
+    if args.full_header:check_full_header()
+    else:main()

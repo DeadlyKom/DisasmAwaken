@@ -1,0 +1,901 @@
+{
+  "passed": true,
+  "producer_sha256": "eb7a3214d72bd0e933510bb33fb4187b7a0a6f25b5e56370fcfe5fcdb3e13153",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "opening_scenario_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
+  "opening_result_sha256": "1caec8a0979fe51844c68531f924cb9eb72788d05cbfe98083d0f0722bf13dc0",
+  "retained_opening_report_sha256": "1777b4be5235919db7f999751050289d2be4f3c81e426cdb302cbfc065aa65f3",
+  "transaction": {
+    "original_ship": 6,
+    "original_money": 2000,
+    "ship_price": 12000,
+    "sale_property": 0,
+    "original_capacity": 50,
+    "selected_row_before_confirm": 0,
+    "final_ship": 255,
+    "final_money": 14000,
+    "final_capacity": 50
+  },
+  "frames": [
+    {
+      "phase": "sale_mode_0",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53597,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 0,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 7,
+      "callback": 39512
+    },
+    {
+      "phase": "sale_mode_1",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53113,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 0,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 7,
+      "callback": 39512
+    },
+    {
+      "phase": "sale_mode_2",
+      "key": 28,
+      "buttons": 253,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253
+      ],
+      "instructions": 71312,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 28,
+      "callback": 31268
+    },
+    {
+      "phase": "sale_mode_3",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255
+      ],
+      "instructions": 27025,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "sale_mode_4",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 179212,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "sale_mode_5",
+      "key": 28,
+      "buttons": 255,
+      "pixels": [
+        4,
+        92
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 62184,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_0",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 53126,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_1",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 48628,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_2",
+      "key": 25,
+      "buttons": 253,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253
+      ],
+      "instructions": 81711,
+      "ShipIndex": 6,
+      "ShipsRow": 255,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_3",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15492,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_4",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 12798,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "select_row_first_5",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        36,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15097,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "final_row_hover_0_nudge",
+      "key": 25,
+      "buttons": 255,
+      "pixels": [
+        44,
+        28
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15687,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "confirm_sale_0",
+      "key": 30,
+      "buttons": 255,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 14204,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "confirm_sale_1",
+      "key": 30,
+      "buttons": 255,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 14076,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 0,
+      "active_key": 28,
+      "callback": 39512
+    },
+    {
+      "phase": "confirm_sale_2",
+      "key": 30,
+      "buttons": 253,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253
+      ],
+      "instructions": 46489,
+      "ShipIndex": 6,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 2000,
+      "Active": 255,
+      "active_key": 30,
+      "callback": 31175
+    },
+    {
+      "phase": "confirm_sale_3",
+      "key": 30,
+      "buttons": 255,
+      "pixels": [
+        4,
+        124
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 54829,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "after_sale_idle",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 190424,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_0",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15203,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_1",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 14960,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_2",
+      "key": 8,
+      "buttons": 253,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        253
+      ],
+      "instructions": 16374,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_3",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "instructions": 178804,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_4",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15154,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_0_5",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15023,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_1_0",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15096,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_1_1",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255
+      ],
+      "instructions": 15170,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 30,
+      "callback": 39512
+    },
+    {
+      "phase": "launch_without_ship_1_2",
+      "key": 8,
+      "buttons": 253,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        253,
+        253,
+        253
+      ],
+      "instructions": 45733,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 255,
+      "active_key": 8,
+      "callback": 32342
+    },
+    {
+      "phase": "launch_without_ship_1_3",
+      "key": 8,
+      "buttons": 255,
+      "pixels": [
+        12,
+        180
+      ],
+      "actual_button_samples": [
+        255,
+        255
+      ],
+      "instructions": 27578,
+      "ShipIndex": 255,
+      "ShipsRow": 0,
+      "OwnedMode": 1,
+      "Selector": 0,
+      "money": 14000,
+      "Active": 0,
+      "active_key": 8,
+      "callback": 39512
+    }
+  ],
+  "setter_entries": [
+    {
+      "frame": 17,
+      "phase": "confirm_sale_3",
+      "event": 2,
+      "mode": 0,
+      "previous_ship": 6,
+      "writer_PC": 49571,
+      "written_A": 255
+    }
+  ],
+  "callback_calls": [
+    {
+      "frame": 4,
+      "phase": "sale_mode_3",
+      "target": 31268,
+      "index": 28,
+      "SP": 24569
+    },
+    {
+      "frame": 17,
+      "phase": "confirm_sale_3",
+      "target": 31175,
+      "index": 30,
+      "SP": 24569
+    },
+    {
+      "frame": 28,
+      "phase": "launch_without_ship_1_3",
+      "target": 32342,
+      "index": 8,
+      "SP": 24569
+    }
+  ],
+  "departure_after_sale": true,
+  "launch_entries": [
+    {
+      "frame": 27,
+      "A": 1,
+      "F": 2,
+      "HL": 32342,
+      "DE": 8,
+      "SP": 24573,
+      "return_word": 39655,
+      "ShipIndex": 255
+    },
+    {
+      "frame": 28,
+      "A": 0,
+      "F": 68,
+      "HL": 32529,
+      "DE": 8,
+      "SP": 24567,
+      "return_word": 40589,
+      "ShipIndex": 255
+    }
+  ],
+  "launch_action_returns": [
+    {
+      "frame": 27,
+      "A": 3,
+      "F": 0,
+      "Carry": false,
+      "next_callback": 32342
+    },
+    {
+      "frame": 28,
+      "A": 2,
+      "F": 129,
+      "Carry": true,
+      "next_callback": 32529
+    }
+  ],
+  "launch_close_returns": [
+    {
+      "frame": 28,
+      "PC": 39649,
+      "SP": 24575,
+      "HL": 1,
+      "DE": 517,
+      "saved_frame": {
+        "SP": 24569,
+        "saved_HL": 1,
+        "saved_DE": 517,
+        "caller_return": 39649
+      },
+      "Item08_geometry": [
+        6,
+        4,
+        20,
+        10
+      ]
+    }
+  ],
+  "launch_dispatches": [
+    {
+      "frame": 21,
+      "key": 8,
+      "before": [
+        9,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        7,
+        0,
+        45,
+        10
+      ],
+      "EventEnabled_before": 1,
+      "handler_transferred": false,
+      "after": [
+        9,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        7,
+        0,
+        45
+      ],
+      "EventEnabled_after": 0
+    },
+    {
+      "frame": 27,
+      "key": 8,
+      "before": [
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        0,
+        45
+      ],
+      "EventEnabled_before": 1,
+      "handler_transferred": true,
+      "after": [
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        0,
+        45
+      ],
+      "EventEnabled_after": 1
+    }
+  ],
+  "launch_popup_removals": [
+    {
+      "frame": 21,
+      "key": 10,
+      "caller_return": 40523,
+      "before": [
+        9,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        7,
+        0,
+        45,
+        10
+      ]
+    }
+  ],
+  "copied_station_exit_not_entered": true,
+  "additional_original_ISR_entries": 133,
+  "only_mouse_ports_changed_in_added_UI": true,
+  "no_trade_fields_or_CPU_context_assigned": true,
+  "trdos_calls_substituted": false,
+  "all_trade_routes_or_IRQ_schedules_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

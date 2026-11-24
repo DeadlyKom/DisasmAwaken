@@ -4,7 +4,10 @@
   "diagnostic_case": 30121,
   "full_verification": false,
   "ordinary_common_tail_executed": true,
+  "exact_R_cases_including_proved_inside_lines": 1,
   "exact_R_on_nonrenderer_cases": 1,
+  "inside_fixed_packet_R_proved": true,
+  "fixed_clipped_packet_R_supported": true,
   "assembly_executed": false,
   "native_execution": false
 }

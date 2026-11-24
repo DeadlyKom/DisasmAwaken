@@ -1,10 +1,10 @@
-"""Четыре физически смежных входных байта проекции, флаги разобраны частично."""
+"""Четыре входных байта проекции, схема флагов ограничена контекстом писателя."""
 import re
 from PreviewSceneTables import render as render_records,parse as parse_records
 
 FIELDS=(('OffsetY',1,'вертикальное числовое смещение до выбора знака'),
     ('OffsetX',1,'горизонтальное числовое смещение до выбора знака'),
-    ('Flags',1,'биты 0 и 1 задают направления, 2 и 3 задают N<=Q по X и Y, верхние биты требуют контекста писателя'),
+    ('Flags',1,'биты 0 и 1 задают направления, 2 и 3 задают N<=Q по X и Y, оба прямых писателя BuildBodyProjection записывают только #00..#0F'),
     ('Radius',1,'радиус, малый рисователь принимает только 2..8'))
 TABLE=('ControlsBodyProjection','Source/Controls/Data/BodyProjection.asm',0x117D,0x1181,
     'FBodyProjection',FIELDS,('Value',))

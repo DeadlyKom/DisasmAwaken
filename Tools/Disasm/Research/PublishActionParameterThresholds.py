@@ -13,7 +13,7 @@ sys.path.insert(0,str(ROOT/'Tools/Disasm'))
 from VerifySources import main as verify
 
 FIELDS=(('Unknown07','Class0RLimit',0x6615,0xAC84,0x70,'поле 07, изменяемый операнд CP аппаратного R в ConfigureClass0Link'),
-        ('Unknown08','RandomLowLimit',0xE6E7,0xAC89,0xA0,'поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOr26'),
+        ('Unknown08','RandomLowLimit',0xE6E7,0xAC89,0xA0,'поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOrPlayer'),
         ('Unknown0A','Class3RLimit',0x65E5,0xAC93,0x06,'поле 0A, изменяемый операнд CP аппаратного R в ConfigureClass3Link'))
 
 
@@ -82,7 +82,7 @@ def main():
          (('R меньше 70','R меньше текущего Class0RLimit'),('F от CP 70','F от CP с Class0RLimit'),
           ('Проверка порога аппаратного R, распределение значений здесь не предполагается.',
            'Проверка текущего Class0RLimit, исходный порог 70 может быть изменён ApplyParameterSet.'))),
-        ('Source/Action/FindFilteredRecordOr26.asm','ActionRandomFilteredRecordFacts.py','FindFilteredRecordOr26',
+        ('Source/Action/FindFilteredRecordOrPlayer.asm','ActionRandomFilteredRecordFacts.py','FindFilteredRecordOrPlayer',
          (('не меньше A0','не меньше текущего RandomLowLimit'),('нового L с A0','нового L с текущим RandomLowLimit'))),
         ('Source/Action/ConfigureClass3Link.asm','ActionAdditionalClassFacts.py','ConfigureClass3Link',
          (('R>=06','R>=Class3RLimit'),('R<06','R<Class3RLimit'),

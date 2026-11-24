@@ -1,0 +1,480 @@
+{
+  "passed": true,
+  "producer_sha256": "0e441120e048c7dc6e1cf46aedc76861339b0177c763a43e4d733c0c8a8793eb",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "source_sha256": {
+    "Source/Station/Interrupt.asm": "bef0255c12c8b08dbf848038409ba4d11aab4baa4400e5928b3c6e92522ebfa3",
+    "Source/Station/SelectRamBank.asm": "47cbb79f89ace55b8f486f86696a099c70610494f87c56e6466ada613f5d754b",
+    "Source/Station/SelectMemoryPage.asm": "2a5c3166b52b8ac1a14f7c8cdeadf8d12d4124c15e026c0f1e57047491fcfd00"
+  },
+  "own_instructions_redecoded": 142,
+  "selector_instructions_redecoded": 12,
+  "abstract_states": 142,
+  "both_conditional_edges_followed": true,
+  "own_fixed_store_sites": [
+    {
+      "PC": 39659,
+      "address": 39949,
+      "width": 2,
+      "operation": "LD (#9C0D),SP"
+    },
+    {
+      "PC": 39721,
+      "address": 39778,
+      "width": 1,
+      "operation": "LD (#9B62),A"
+    },
+    {
+      "PC": 39735,
+      "address": 39794,
+      "width": 1,
+      "operation": "LD (#9B72),A"
+    },
+    {
+      "PC": 39779,
+      "address": 39778,
+      "width": 1,
+      "operation": "LD (#9B62),A"
+    },
+    {
+      "PC": 39808,
+      "address": 39806,
+      "width": 1,
+      "operation": "LD (#9B7E),A"
+    },
+    {
+      "PC": 39815,
+      "address": 39806,
+      "width": 1,
+      "operation": "LD (#9B7E),A"
+    },
+    {
+      "PC": 39824,
+      "address": 38974,
+      "width": 1,
+      "operation": "LD (#983E),A"
+    },
+    {
+      "PC": 39832,
+      "address": 39577,
+      "width": 1,
+      "operation": "LD (#9A99),A"
+    },
+    {
+      "PC": 39841,
+      "address": 38973,
+      "width": 1,
+      "operation": "LD (#983D),A"
+    },
+    {
+      "PC": 39850,
+      "address": 38971,
+      "width": 1,
+      "operation": "LD (#983B),A"
+    },
+    {
+      "PC": 39859,
+      "address": 38972,
+      "width": 1,
+      "operation": "LD (#983C),A"
+    },
+    {
+      "PC": 39873,
+      "address": 39949,
+      "width": 2,
+      "operation": "LD (#9C0D),HL"
+    },
+    {
+      "PC": 39876,
+      "address": 39953,
+      "width": 2,
+      "operation": "LD (#9C11),DE"
+    },
+    {
+      "PC": 39883,
+      "address": 41220,
+      "width": 2,
+      "operation": "LD (#A104),HL"
+    },
+    {
+      "PC": 39889,
+      "address": 41222,
+      "width": 2,
+      "operation": "LD (#A106),HL"
+    },
+    {
+      "PC": 39895,
+      "address": 41224,
+      "width": 2,
+      "operation": "LD (#A108),HL"
+    },
+    {
+      "PC": 39901,
+      "address": 41226,
+      "width": 2,
+      "operation": "LD (#A10A),HL"
+    },
+    {
+      "PC": 39907,
+      "address": 41228,
+      "width": 2,
+      "operation": "LD (#A10C),HL"
+    },
+    {
+      "PC": 39913,
+      "address": 41230,
+      "width": 2,
+      "operation": "LD (#A10E),HL"
+    },
+    {
+      "PC": 39919,
+      "address": 41232,
+      "width": 2,
+      "operation": "LD (#A110),HL"
+    },
+    {
+      "PC": 39925,
+      "address": 41234,
+      "width": 2,
+      "operation": "LD (#A112),HL"
+    },
+    {
+      "PC": 39931,
+      "address": 41236,
+      "width": 2,
+      "operation": "LD (#A114),HL"
+    }
+  ],
+  "own_fixed_byte_addresses": [
+    38971,
+    38972,
+    38973,
+    38974,
+    39577,
+    39778,
+    39794,
+    39806,
+    39949,
+    39950,
+    39953,
+    39954,
+    41220,
+    41221,
+    41222,
+    41223,
+    41224,
+    41225,
+    41226,
+    41227,
+    41228,
+    41229,
+    41230,
+    41231,
+    41232,
+    41233,
+    41234,
+    41235,
+    41236,
+    41237
+  ],
+  "stack_write_sites": [
+    {
+      "PC": 39666,
+      "first": 40001,
+      "last": 40002,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39668,
+      "first": 39999,
+      "last": 40000,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39670,
+      "first": 39997,
+      "last": 39998,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39671,
+      "first": 39995,
+      "last": 39996,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39672,
+      "first": 39993,
+      "last": 39994,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39673,
+      "first": 39991,
+      "last": 39992,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39675,
+      "first": 39989,
+      "last": 39990,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39677,
+      "first": 39987,
+      "last": 39988,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39678,
+      "first": 39985,
+      "last": 39986,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39679,
+      "first": 39983,
+      "last": 39984,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39683,
+      "first": 39981,
+      "last": 39982,
+      "kind": "own_PUSH"
+    },
+    {
+      "PC": 39686,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39686,
+      "first": 39977,
+      "last": 39978,
+      "kind": "selector_temporary_BC"
+    },
+    {
+      "PC": 39689,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39692,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39695,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39698,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39706,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39799,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39799,
+      "first": 39977,
+      "last": 39978,
+      "kind": "selector_temporary_BC"
+    },
+    {
+      "PC": 39802,
+      "first": 39979,
+      "last": 39980,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39863,
+      "first": 39981,
+      "last": 39982,
+      "kind": "own_CALL_return_word"
+    },
+    {
+      "PC": 39863,
+      "first": 39979,
+      "last": 39980,
+      "kind": "selector_temporary_BC"
+    }
+  ],
+  "selector_fixed_store": {
+    "address": 25350,
+    "width": 1,
+    "physical_bank": 5,
+    "bank_offset": 8966
+  },
+  "calls": [
+    {
+      "PC": 39686,
+      "target": 25494,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39689,
+      "target": 26328,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39692,
+      "target": 26168,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39695,
+      "target": 26177,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39698,
+      "target": 26023,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39706,
+      "target": 25612,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39799,
+      "target": 25494,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39802,
+      "target": 56069,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39863,
+      "target": 25503,
+      "SP_before_CALL": 39983,
+      "return_word_first": 39981,
+      "return_word_last": 39982,
+      "child_same_SP_after_return_required": true
+    }
+  ],
+  "music_call_entry_context": {
+    "call_PC": 39802,
+    "entry_PC": 56069,
+    "return_PC": 39805,
+    "shadow_before_selector_required": 16,
+    "selected_page": 19,
+    "AF": 4864,
+    "SP": 39979,
+    "BC": "unchanged_by_selector_or_BFFD_after_mixer_restore_branch",
+    "other_general_registers": "inherited_from_input_pointer_children",
+    "IY": "inherited_from_interrupted_context_if_children_preserve_it",
+    "private_stack_and_saved_context_valid_required": true,
+    "whole_music_frame_independent_of_input_registers_proved": false
+  },
+  "child_write_and_transient_page_domains_not_proved": [
+    {
+      "PC": 39689,
+      "target": 26328,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39692,
+      "target": 26168,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39695,
+      "target": 26177,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39698,
+      "target": 26023,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39706,
+      "target": 25612,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    },
+    {
+      "PC": 39802,
+      "target": 56069,
+      "SP_before_CALL": 39981,
+      "return_word_first": 39979,
+      "return_word_last": 39980,
+      "child_same_SP_after_return_required": true
+    }
+  ],
+  "own_kernel_and_selector_stores_cannot_touch_physical_LANG_bank6": true,
+  "common_physical_banks_2_and_5_may_be_written": true,
+  "standard_128K_common_banks_5_and_2_mapping_required": true,
+  "hardware_PUSH_PC_in_common_RAM_required": true,
+  "interrupted_stack_and_CPU_frames_valid_and_disjoint_required": true,
+  "all_children_return_same_SP_and_preserve_remaining_saved_context_required": true,
+  "nested_IRQ_NMI_and_external_opcode_mutation_excluded": true,
+  "matching_entry_shadow_not_needed_for_own_common_store_exclusion": true,
+  "full_ISR_LANG_preservation_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

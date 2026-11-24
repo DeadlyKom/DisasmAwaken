@@ -73,4 +73,72 @@ def main():
     print(json.dumps(result,indent=2))
 
 
-if __name__=='__main__':main()
+def check_duration():
+    """Полные повторные вызовы на маркере, ../../../Docs/ActionTimedDecayState.md#цикл-счётчика."""
+    flat=flat_action()
+    # Проверка исходных байтов декремента и хвостового освобождения по физическому ACTION.
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    from hashlib import sha256
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entry=next(row for row in manifest['entries'] if row['slot']==17)
+    source=disk[entry['offset']:entry['offset']+entry['length']]
+    assert bytes(flat[0xF66A:0xF67F])==source[0x966A:0x967F]
+    profiles=[];total=0;executed=set()
+    for timer in range(256):
+        banks=[bytearray([0xA0+i]*0x4000) for i in range(8)]
+        for bank,start in ((5,0x4000),(2,0x8000),(0,0xC000)):
+            banks[bank][:]=bytes(flat[start:start+0x4000])
+        memory=RecordedBanks(banks=banks,out7ffd=16)
+        ix=0xA100
+        memory[ix],memory[ix+1],memory[ix+16],memory[ix+17],memory[ix+24]=0x34,0x80,0,timer,0
+        cpu=Simulator(memory)
+        duration=timer or 256
+        # Повторное исполнение исходного обработчика без восстановления счётчика между вызовами.
+        for call in range(1,duration+1):
+            memory.recording=False
+            memory[0xBFFE],memory[0xBFFF]=255,63
+            initial=get_registers({'PC':0xF66A,'SP':0xBFFE,'IX':ix,'AF':0xA501},None,False)
+            cpu.registers[:]=initial
+            expected=[bytearray(bank) for bank in memory.banks]
+            value=(timer-call)&255
+            writes=[(2,(ix+17)&0x3FFF,value)]
+            if call==duration:
+                writes.extend(((2,(ix+1)&0x3FFF,0x80),(2,ix&0x3FFF,0),(2,(ix+24)&0x3FFF,255)))
+            for bank,offset,byte in writes:expected[bank][offset]=byte
+            memory.writes=[];memory.recording=True
+            for _ in range(40):
+                if cpu.registers[24]==0x3FFF:break
+                pc=cpu.registers[24]
+                assert 0xC000<=pc<0xFFFC
+                assert bytes(memory[pc:pc+4])==source[pc-0x6000:pc-0x6000+4]
+                executed.add(pc)
+                cpu.run()
+            else:raise AssertionError('Нет полного возврата State07')
+            memory.recording=False
+            assert memory.banks==expected and Counter(memory.writes)==Counter(writes)
+            assert cpu.registers[12]==0xC000
+            assert memory[ix+24]==(255 if call==duration else 0)
+            total+=1
+        profiles.append(dict(initial=timer,calls_until_release=duration))
+    assert total==32896
+    report=dict(passed=True,profiles=profiles,full_handler_calls=total,
+        executed_original_instruction_positions=sorted(executed),
+        original_disk_sha256=manifest['sha256'],all_initial_counter_values=True,
+        full_banks_and_write_multiplicity_checked=True,full_external_returns=True,
+        fixture_component_high=128,fixture_offset_scale_low=0,
+        call_frames_and_registers_prepared_each_call=True,other_game_updates_executed=False,
+        active_vector_branch_executed=False,full_register_contract_checked=False,
+        assembly_executed=False,native_execution=False)
+    (ROOT/'Tools/Disasm/Reports/ActionTimedDecayDurationVerification.json').write_text(
+        json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Все 256 начальных счётчиков, 32896 полных вызовов, ноль освобождается на вызове 256')
+
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--duration',action='store_true')
+    args=parser.parse_args()
+    if args.duration:check_duration()
+    else:main()

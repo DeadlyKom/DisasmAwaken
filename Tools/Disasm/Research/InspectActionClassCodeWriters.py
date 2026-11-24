@@ -98,7 +98,7 @@ def child_DE_writer(code):
     """Линейная серия после выбора слота, DE изначально указывает начало выровненной записи."""
     pc=0xEA97;offset=0;value=None;writes=[];copies=[]
     bases=[0xA100+64*index for index in range(25)]
-    while pc<0xEACB:
+    while pc<0xEAD6:
         row=code[pc];op=row['operation']
         if op=='LDI':
             copies.append(dict(pc=pc,record_offset=offset));offset+=1
@@ -116,12 +116,21 @@ def child_DE_writer(code):
         elif op=='LD (DE),A':writes.append(dict(pc=pc,record_offset=offset,constant_value=value))
         else:assert op in ('LD C,A','LD B,#00','INC BC'),(pc,op)
         pc+=len(bytes.fromhex(row['hex']))
-    assert pc==0xEACB and [row['record_offset'] for row in copies]==list(range(6))
-    assert writes[-1]==dict(pc=0xEACA,record_offset=0x12,constant_value=0x10)
-    assert all(row['record_offset']<0x12 for row in writes[:-1])
+    assert pc==0xEAD6 and [row['record_offset'] for row in copies]==list(range(6))
+    assert [row['record_offset'] for row in writes]==[6,10,12,13,14,16,18,19,20,21,22]
+    assert writes[6]==dict(pc=0xEACA,record_offset=0x12,constant_value=0x10)
+    assert writes[0]['constant_value']==0xB8
+    model_targets={base+6 for base in bases}
+    for row in writes:
+        row['possible_destinations']=[base+row['record_offset'] for base in bases]
+        hits=sorted(model_targets.intersection(row['possible_destinations']))
+        assert bool(hits)==(row['record_offset']==6)
+        row['ModelOffset_targets_intersected']=hits
     return dict(entry=0xEA97,stop=pc,aligned_game_slots_checked=25,
                 copied_component_bytes=copies,following_pointer_writes=writes,
                 ClassCode_writer=0xEACA,ClassCode_value=0x10,
+                ModelOffset_writer=writes[0]['pc'],ModelOffset_value=0xB8,
+                complete_initialization_pointer_store_count=11,
                 source_bytes_and_R_not_required_for_class_value=True,
                 initial_DE_must_be_aligned_object_slot=True,unchanged_code_and_no_IRQ_required=True)
 
@@ -196,6 +205,48 @@ def fixed_block_domains(codes):
             assert pc==stop
     assert len(output)==26
     return output
+
+
+def object_copy_direct_entries(flow,disk,entries):
+    """Прямые входы в CopyObjectData, числовой станционный псевдоним учитывается отдельно.
+
+    Документация: ../../../Docs/ActionObjectCopy.md#прямые-входы-в-копировщик
+    """
+    calls=[];internal=[];other_contexts=[]
+    for group in flow:
+        for row in group['instructions']:
+            match=re.fullmatch(r'(CALL|JP|JR|DJNZ) (?:(\w+),)?#([0-9A-F]+)',row['operation'])
+            if not match or not 0xAAE2<=int(match[3],16)<0xAB1B:continue
+            raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw
+            item=dict(region=group['name'],pc=row['address'],operation=row['operation'],
+                      target=int(match[3],16),slot=row['slot'],source_offset=row['offset'])
+            if group['name']=='Action' and 0xAAE2<=row['address']<0xAB1B:
+                internal.append(item)
+            elif group['name'] in REGIONS:
+                calls.append(item)
+            else:other_contexts.append(item)
+    assert {(r['region'],r['pc'],r['target'],r['operation']) for r in calls}=={
+        ('Action',0xD5CD,0xAAE2,'CALL #AAE2'),('ThreeD',0xD5CD,0xAAE2,'CALL #AAE2')}, \
+        'Изменился набор прямых входов в CopyObjectData'
+    assert len(calls)==2 and len(internal)==4
+    assert len(other_contexts)==1 and other_contexts[0]['region']=='Station'
+    assert (other_contexts[0]['pc'],other_contexts[0]['target'])==(0xAB5D,0xAB16)
+    # Проверка подготовки L, обе версии передают полный байт без маски чётности.
+    for region in ('Action','ThreeD'):
+        code={r['address']:r for g in flow if g['name']==region for r in g['instructions']}
+        assert [code[pc]['operation'] for pc in (0xD5C9,0xD5CC,0xD5CD)]==[
+            'LD A,(#9B8E)','LD L,A','CALL #AAE2']
+        for pc in (0xD5C9,0xD5CC):
+            row=code[pc];raw=bytes.fromhex(row['hex'])
+            offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw
+    return dict(direct_entries=calls,internal_branches=internal,
+                same_numeric_targets_in_other_contexts=other_contexts,
+                original_ModelByteOffset_address=0x9B8E,index_passed_without_parity_mask=True,
+                direct_mid_procedure_entries_found=False,
+                registered_instructions_only=True,indirect_or_generated_entries_exhausted=False,
+                global_caller_index_invariant_proved=False,assembly_executed=False)
 
 
 def object_copy_domains(code,disk,entries):
@@ -402,6 +453,15 @@ def main():
     fixed_copies=fixed_block_domains(codes)
     temporary_copies=temporary_copy_domains(codes['Controls'])
     object_copies=object_copy_domains(code,disk,entries)
+    object_copies['direct_entry_audit']=object_copy_direct_entries(flow,disk,entries)
+    # Проверка отказа при новом прямом переходе внутрь копировщика.
+    changed_flow=[dict(group,instructions=[dict(row,operation='JP #AAE3')
+        if group['name']=='Action' and row['address']==0x6127 else row
+        for row in group['instructions']]) for group in flow]
+    try:object_copy_direct_entries(changed_flow,disk,entries)
+    except AssertionError as error:
+        assert 'Изменился набор прямых входов' in str(error)
+    else:raise AssertionError('Не обнаружен новый вход в середину CopyObjectData')
     panel_path=reports/'ActionPanelUnpackDomainVerification.json'
     panel_bytes=panel_path.read_bytes();panel=json.loads(panel_bytes)
     assert panel['passed'] and panel['original_disk_sha256']==manifest['sha256']

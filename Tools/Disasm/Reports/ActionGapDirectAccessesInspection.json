@@ -1,0 +1,1441 @@
+{
+  "passed": true,
+  "source_script_sha256": "1035019dd275ae1293fcf326a6ae51101eb0a05f74f44f22eb3ae688b8775316",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "resource_path": "Source/Resources/17_ACTION/Unclassified9F7F_9FDE.bin",
+  "resource_sha256": "8542681424ecba28d65569c3be0d3962837fdf9d6cb770620108a86cf9e8d75f",
+  "slot": 17,
+  "file_offset": 40831,
+  "length": 95,
+  "loaded_address_interval": [
+    65407,
+    65501
+  ],
+  "instructions_physically_checked": 50957,
+  "absolute_LD_positions_checked": 4315,
+  "absolute_access_overlaps": [],
+  "word_predecessor_and_16bit_wrap_checked": true,
+  "immediate_pair_references": [
+    {
+      "region": "Music",
+      "instruction": {
+        "address": 58128,
+        "operation": "LD DE,#FFBF",
+        "hex": "11bfff",
+        "slot": 10,
+        "offset": 2064
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 26472,
+        "operation": "LD BC,#FFD0",
+        "hex": "01d0ff",
+        "slot": 17,
+        "offset": 2469
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 27774,
+        "operation": "LD DE,#FFAA",
+        "hex": "11aaff",
+        "slot": 17,
+        "offset": 3771
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 29516,
+        "operation": "LD BC,#FFCE",
+        "hex": "01ceff",
+        "slot": 17,
+        "offset": 5513
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 29546,
+        "operation": "LD BC,#FFCE",
+        "hex": "01ceff",
+        "slot": 17,
+        "offset": 5543
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 29576,
+        "operation": "LD BC,#FFCE",
+        "hex": "01ceff",
+        "slot": 17,
+        "offset": 5573
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 59314,
+        "operation": "LD HL,#FFB0",
+        "hex": "21b0ff",
+        "slot": 17,
+        "offset": 34738
+      }
+    }
+  ],
+  "music_port_setup": [
+    {
+      "address": 58128,
+      "operation": "LD DE,#FFBF",
+      "hex": "11bfff",
+      "slot": 10,
+      "offset": 2064
+    },
+    {
+      "address": 58131,
+      "operation": "LD BC,#FFFD",
+      "hex": "01fdff",
+      "slot": 10,
+      "offset": 2067
+    },
+    {
+      "address": 58134,
+      "operation": "LD HL,#DC00",
+      "hex": "2100dc",
+      "slot": 10,
+      "offset": 2070
+    },
+    {
+      "address": 58137,
+      "operation": "OUT (C),L",
+      "hex": "ed69",
+      "slot": 10,
+      "offset": 2073
+    },
+    {
+      "address": 58139,
+      "operation": "LD B,E",
+      "hex": "43",
+      "slot": 10,
+      "offset": 2075
+    },
+    {
+      "address": 58140,
+      "operation": "OUTI",
+      "hex": "eda3",
+      "slot": 10,
+      "offset": 2076
+    },
+    {
+      "address": 58142,
+      "operation": "LD B,D",
+      "hex": "42",
+      "slot": 10,
+      "offset": 2078
+    },
+    {
+      "address": 58143,
+      "operation": "OUT (C),L",
+      "hex": "ed69",
+      "slot": 10,
+      "offset": 2079
+    }
+  ],
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "vector_arithmetic_SP_domain": {
+    "bodies": {
+      "ComputePatchedVector": {
+        "path": "Source/Action/ComputePatchedVector.asm",
+        "rows": [
+          {
+            "address": 44867,
+            "operation": "LD (#AFF1),IX",
+            "hex": "dd22f1af",
+            "slot": 17,
+            "offset": 20291
+          },
+          {
+            "address": 44871,
+            "operation": "LD DE,#0000",
+            "hex": "110000",
+            "slot": 17,
+            "offset": 20295
+          },
+          {
+            "address": 44874,
+            "operation": "LD A,(#CB3E)",
+            "hex": "3a3ecb",
+            "slot": 17,
+            "offset": 20298
+          },
+          {
+            "address": 44877,
+            "operation": "LD IX,#AF54",
+            "hex": "dd2154af",
+            "slot": 17,
+            "offset": 20301
+          },
+          {
+            "address": 44881,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20305
+          },
+          {
+            "address": 44884,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20308
+          },
+          {
+            "address": 44885,
+            "operation": "LD DE,#0000",
+            "hex": "110000",
+            "slot": 17,
+            "offset": 20309
+          },
+          {
+            "address": 44888,
+            "operation": "LD A,(#CB54)",
+            "hex": "3a54cb",
+            "slot": 17,
+            "offset": 20312
+          },
+          {
+            "address": 44891,
+            "operation": "LD IX,#AF62",
+            "hex": "dd2162af",
+            "slot": 17,
+            "offset": 20315
+          },
+          {
+            "address": 44895,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20319
+          },
+          {
+            "address": 44898,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20322
+          },
+          {
+            "address": 44900,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20324
+          },
+          {
+            "address": 44903,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20327
+          },
+          {
+            "address": 44904,
+            "operation": "LD DE,#0000",
+            "hex": "110000",
+            "slot": 17,
+            "offset": 20328
+          },
+          {
+            "address": 44907,
+            "operation": "LD A,(#CB6F)",
+            "hex": "3a6fcb",
+            "slot": 17,
+            "offset": 20331
+          },
+          {
+            "address": 44910,
+            "operation": "LD IX,#AF75",
+            "hex": "dd2175af",
+            "slot": 17,
+            "offset": 20334
+          },
+          {
+            "address": 44914,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20338
+          },
+          {
+            "address": 44917,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20341
+          },
+          {
+            "address": 44919,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20343
+          },
+          {
+            "address": 44922,
+            "operation": "LD (#D9B6),HL",
+            "hex": "22b6d9",
+            "slot": 17,
+            "offset": 20346
+          },
+          {
+            "address": 44925,
+            "operation": "LD DE,(#AF48)",
+            "hex": "ed5b48af",
+            "slot": 17,
+            "offset": 20349
+          },
+          {
+            "address": 44929,
+            "operation": "LD A,(#CB8B)",
+            "hex": "3a8bcb",
+            "slot": 17,
+            "offset": 20353
+          },
+          {
+            "address": 44932,
+            "operation": "LD IX,#AF8B",
+            "hex": "dd218baf",
+            "slot": 17,
+            "offset": 20356
+          },
+          {
+            "address": 44936,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20360
+          },
+          {
+            "address": 44939,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20363
+          },
+          {
+            "address": 44940,
+            "operation": "LD DE,(#AF56)",
+            "hex": "ed5b56af",
+            "slot": 17,
+            "offset": 20364
+          },
+          {
+            "address": 44944,
+            "operation": "LD A,(#CBA1)",
+            "hex": "3aa1cb",
+            "slot": 17,
+            "offset": 20368
+          },
+          {
+            "address": 44947,
+            "operation": "LD IX,#AF9A",
+            "hex": "dd219aaf",
+            "slot": 17,
+            "offset": 20371
+          },
+          {
+            "address": 44951,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20375
+          },
+          {
+            "address": 44954,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20378
+          },
+          {
+            "address": 44956,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20380
+          },
+          {
+            "address": 44959,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20383
+          },
+          {
+            "address": 44960,
+            "operation": "LD DE,(#AF69)",
+            "hex": "ed5b69af",
+            "slot": 17,
+            "offset": 20384
+          },
+          {
+            "address": 44964,
+            "operation": "LD A,(#CBBC)",
+            "hex": "3abccb",
+            "slot": 17,
+            "offset": 20388
+          },
+          {
+            "address": 44967,
+            "operation": "LD IX,#AFAE",
+            "hex": "dd21aeaf",
+            "slot": 17,
+            "offset": 20391
+          },
+          {
+            "address": 44971,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20395
+          },
+          {
+            "address": 44974,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20398
+          },
+          {
+            "address": 44976,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20400
+          },
+          {
+            "address": 44979,
+            "operation": "LD (#D7C4),HL",
+            "hex": "22c4d7",
+            "slot": 17,
+            "offset": 20403
+          },
+          {
+            "address": 44982,
+            "operation": "LD DE,(#AF48)",
+            "hex": "ed5b48af",
+            "slot": 17,
+            "offset": 20406
+          },
+          {
+            "address": 44986,
+            "operation": "LD A,(#CBD8)",
+            "hex": "3ad8cb",
+            "slot": 17,
+            "offset": 20410
+          },
+          {
+            "address": 44989,
+            "operation": "LD IX,#AFC4",
+            "hex": "dd21c4af",
+            "slot": 17,
+            "offset": 20413
+          },
+          {
+            "address": 44993,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20417
+          },
+          {
+            "address": 44996,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20420
+          },
+          {
+            "address": 44997,
+            "operation": "LD DE,(#AF56)",
+            "hex": "ed5b56af",
+            "slot": 17,
+            "offset": 20421
+          },
+          {
+            "address": 45001,
+            "operation": "LD A,(#CBEE)",
+            "hex": "3aeecb",
+            "slot": 17,
+            "offset": 20425
+          },
+          {
+            "address": 45004,
+            "operation": "LD IX,#AFD3",
+            "hex": "dd21d3af",
+            "slot": 17,
+            "offset": 20428
+          },
+          {
+            "address": 45008,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20432
+          },
+          {
+            "address": 45011,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20435
+          },
+          {
+            "address": 45013,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20437
+          },
+          {
+            "address": 45016,
+            "operation": "LD SP,HL",
+            "hex": "f9",
+            "slot": 17,
+            "offset": 20440
+          },
+          {
+            "address": 45017,
+            "operation": "LD DE,(#AF69)",
+            "hex": "ed5b69af",
+            "slot": 17,
+            "offset": 20441
+          },
+          {
+            "address": 45021,
+            "operation": "LD A,(#CC09)",
+            "hex": "3a09cc",
+            "slot": 17,
+            "offset": 20445
+          },
+          {
+            "address": 45024,
+            "operation": "LD IX,#AFE7",
+            "hex": "dd21e7af",
+            "slot": 17,
+            "offset": 20448
+          },
+          {
+            "address": 45028,
+            "operation": "JP #D12C",
+            "hex": "c32cd1",
+            "slot": 17,
+            "offset": 20452
+          },
+          {
+            "address": 45031,
+            "operation": "ADC HL,SP",
+            "hex": "ed7a",
+            "slot": 17,
+            "offset": 20455
+          },
+          {
+            "address": 45033,
+            "operation": "JP PE,#AFEF",
+            "hex": "eaefaf",
+            "slot": 17,
+            "offset": 20457
+          },
+          {
+            "address": 45036,
+            "operation": "LD (#D7A2),HL",
+            "hex": "22a2d7",
+            "slot": 17,
+            "offset": 20460
+          },
+          {
+            "address": 45039,
+            "operation": "LD IX,#0000",
+            "hex": "dd210000",
+            "slot": 17,
+            "offset": 20463
+          },
+          {
+            "address": 45043,
+            "operation": "JP (IY)",
+            "hex": "fde9",
+            "slot": 17,
+            "offset": 20467
+          }
+        ]
+      },
+      "MultiplySignedScaled": {
+        "path": "Source/Action/MultiplySignedScaled.asm",
+        "rows": [
+          {
+            "address": 53548,
+            "operation": "LD L,A",
+            "hex": "6f",
+            "slot": 17,
+            "offset": 28972
+          },
+          {
+            "address": 53549,
+            "operation": "XOR D",
+            "hex": "aa",
+            "slot": 17,
+            "offset": 28973
+          },
+          {
+            "address": 53550,
+            "operation": "EX AF,AF'",
+            "hex": "08",
+            "slot": 17,
+            "offset": 28974
+          },
+          {
+            "address": 53551,
+            "operation": "BIT 7,D",
+            "hex": "cb7a",
+            "slot": 17,
+            "offset": 28975
+          },
+          {
+            "address": 53553,
+            "operation": "JR Z,#D13A",
+            "hex": "2807",
+            "slot": 17,
+            "offset": 28977
+          },
+          {
+            "address": 53555,
+            "operation": "LD A,E",
+            "hex": "7b",
+            "slot": 17,
+            "offset": 28979
+          },
+          {
+            "address": 53556,
+            "operation": "CPL",
+            "hex": "2f",
+            "slot": 17,
+            "offset": 28980
+          },
+          {
+            "address": 53557,
+            "operation": "LD E,A",
+            "hex": "5f",
+            "slot": 17,
+            "offset": 28981
+          },
+          {
+            "address": 53558,
+            "operation": "LD A,D",
+            "hex": "7a",
+            "slot": 17,
+            "offset": 28982
+          },
+          {
+            "address": 53559,
+            "operation": "CPL",
+            "hex": "2f",
+            "slot": 17,
+            "offset": 28983
+          },
+          {
+            "address": 53560,
+            "operation": "LD D,A",
+            "hex": "57",
+            "slot": 17,
+            "offset": 28984
+          },
+          {
+            "address": 53561,
+            "operation": "INC DE",
+            "hex": "13",
+            "slot": 17,
+            "offset": 28985
+          },
+          {
+            "address": 53562,
+            "operation": "LD A,L",
+            "hex": "7d",
+            "slot": 17,
+            "offset": 28986
+          },
+          {
+            "address": 53563,
+            "operation": "AND A",
+            "hex": "a7",
+            "slot": 17,
+            "offset": 28987
+          },
+          {
+            "address": 53564,
+            "operation": "JP P,#D141",
+            "hex": "f241d1",
+            "slot": 17,
+            "offset": 28988
+          },
+          {
+            "address": 53567,
+            "operation": "NEG",
+            "hex": "ed44",
+            "slot": 17,
+            "offset": 28991
+          },
+          {
+            "address": 53569,
+            "operation": "LD C,#00",
+            "hex": "0e00",
+            "slot": 17,
+            "offset": 28993
+          },
+          {
+            "address": 53571,
+            "operation": "LD H,C",
+            "hex": "61",
+            "slot": 17,
+            "offset": 28995
+          },
+          {
+            "address": 53572,
+            "operation": "LD L,C",
+            "hex": "69",
+            "slot": 17,
+            "offset": 28996
+          },
+          {
+            "address": 53573,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 28997
+          },
+          {
+            "address": 53574,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 28998
+          },
+          {
+            "address": 53575,
+            "operation": "JR C,#D15E",
+            "hex": "3815",
+            "slot": 17,
+            "offset": 28999
+          },
+          {
+            "address": 53577,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29001
+          },
+          {
+            "address": 53578,
+            "operation": "JR C,#D164",
+            "hex": "3818",
+            "slot": 17,
+            "offset": 29002
+          },
+          {
+            "address": 53580,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29004
+          },
+          {
+            "address": 53581,
+            "operation": "JR C,#D16A",
+            "hex": "381b",
+            "slot": 17,
+            "offset": 29005
+          },
+          {
+            "address": 53583,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29007
+          },
+          {
+            "address": 53584,
+            "operation": "JR C,#D170",
+            "hex": "381e",
+            "slot": 17,
+            "offset": 29008
+          },
+          {
+            "address": 53586,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29010
+          },
+          {
+            "address": 53587,
+            "operation": "JR C,#D176",
+            "hex": "3821",
+            "slot": 17,
+            "offset": 29011
+          },
+          {
+            "address": 53589,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29013
+          },
+          {
+            "address": 53590,
+            "operation": "JR C,#D17C",
+            "hex": "3824",
+            "slot": 17,
+            "offset": 29014
+          },
+          {
+            "address": 53592,
+            "operation": "ADD A,A",
+            "hex": "87",
+            "slot": 17,
+            "offset": 29016
+          },
+          {
+            "address": 53593,
+            "operation": "JR C,#D182",
+            "hex": "3827",
+            "slot": 17,
+            "offset": 29017
+          },
+          {
+            "address": 53595,
+            "operation": "JP #D188",
+            "hex": "c388d1",
+            "slot": 17,
+            "offset": 29019
+          },
+          {
+            "address": 53598,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29022
+          },
+          {
+            "address": 53599,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29023
+          },
+          {
+            "address": 53600,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29024
+          },
+          {
+            "address": 53601,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29025
+          },
+          {
+            "address": 53602,
+            "operation": "JR NC,#D166",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29026
+          },
+          {
+            "address": 53604,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29028
+          },
+          {
+            "address": 53605,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29029
+          },
+          {
+            "address": 53606,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29030
+          },
+          {
+            "address": 53607,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29031
+          },
+          {
+            "address": 53608,
+            "operation": "JR NC,#D16C",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29032
+          },
+          {
+            "address": 53610,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29034
+          },
+          {
+            "address": 53611,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29035
+          },
+          {
+            "address": 53612,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29036
+          },
+          {
+            "address": 53613,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29037
+          },
+          {
+            "address": 53614,
+            "operation": "JR NC,#D172",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29038
+          },
+          {
+            "address": 53616,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29040
+          },
+          {
+            "address": 53617,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29041
+          },
+          {
+            "address": 53618,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29042
+          },
+          {
+            "address": 53619,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29043
+          },
+          {
+            "address": 53620,
+            "operation": "JR NC,#D178",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29044
+          },
+          {
+            "address": 53622,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29046
+          },
+          {
+            "address": 53623,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29047
+          },
+          {
+            "address": 53624,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29048
+          },
+          {
+            "address": 53625,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29049
+          },
+          {
+            "address": 53626,
+            "operation": "JR NC,#D17E",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29050
+          },
+          {
+            "address": 53628,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29052
+          },
+          {
+            "address": 53629,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29053
+          },
+          {
+            "address": 53630,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29054
+          },
+          {
+            "address": 53631,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29055
+          },
+          {
+            "address": 53632,
+            "operation": "JR NC,#D184",
+            "hex": "3002",
+            "slot": 17,
+            "offset": 29056
+          },
+          {
+            "address": 53634,
+            "operation": "ADD HL,DE",
+            "hex": "19",
+            "slot": 17,
+            "offset": 29058
+          },
+          {
+            "address": 53635,
+            "operation": "ADC A,C",
+            "hex": "89",
+            "slot": 17,
+            "offset": 29059
+          },
+          {
+            "address": 53636,
+            "operation": "ADD HL,HL",
+            "hex": "29",
+            "slot": 17,
+            "offset": 29060
+          },
+          {
+            "address": 53637,
+            "operation": "ADC A,A",
+            "hex": "8f",
+            "slot": 17,
+            "offset": 29061
+          },
+          {
+            "address": 53638,
+            "operation": "LD L,H",
+            "hex": "6c",
+            "slot": 17,
+            "offset": 29062
+          },
+          {
+            "address": 53639,
+            "operation": "LD H,A",
+            "hex": "67",
+            "slot": 17,
+            "offset": 29063
+          },
+          {
+            "address": 53640,
+            "operation": "EX AF,AF'",
+            "hex": "08",
+            "slot": 17,
+            "offset": 29064
+          },
+          {
+            "address": 53641,
+            "operation": "JP P,#D192",
+            "hex": "f292d1",
+            "slot": 17,
+            "offset": 29065
+          },
+          {
+            "address": 53644,
+            "operation": "EX DE,HL",
+            "hex": "eb",
+            "slot": 17,
+            "offset": 29068
+          },
+          {
+            "address": 53645,
+            "operation": "LD HL,#0000",
+            "hex": "210000",
+            "slot": 17,
+            "offset": 29069
+          },
+          {
+            "address": 53648,
+            "operation": "SBC HL,DE",
+            "hex": "ed52",
+            "slot": 17,
+            "offset": 29072
+          },
+          {
+            "address": 53650,
+            "operation": "JP (IX)",
+            "hex": "dde9",
+            "slot": 17,
+            "offset": 29074
+          }
+        ]
+      }
+    },
+    "numeric_SP_store_sites": [
+      {
+        "address": 44884,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20308
+      },
+      {
+        "address": 44903,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20327
+      },
+      {
+        "address": 44939,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20363
+      },
+      {
+        "address": 44959,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20383
+      },
+      {
+        "address": 44996,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20420
+      },
+      {
+        "address": 45016,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 20440
+      }
+    ],
+    "numeric_SP_store_count": 6,
+    "checked_instruction_count": 137,
+    "checked_bytes": 282,
+    "original_IX_continuation_setups": [
+      {
+        "PC": 44877,
+        "target": 44884
+      },
+      {
+        "PC": 44891,
+        "target": 44898
+      },
+      {
+        "PC": 44910,
+        "target": 44917
+      },
+      {
+        "PC": 44932,
+        "target": 44939
+      },
+      {
+        "PC": 44947,
+        "target": 44954
+      },
+      {
+        "PC": 44967,
+        "target": 44974
+      },
+      {
+        "PC": 44989,
+        "target": 44996
+      },
+      {
+        "PC": 45004,
+        "target": 45011
+      },
+      {
+        "PC": 45024,
+        "target": 45031
+      }
+    ],
+    "indirect_transfers": [
+      {
+        "address": 45043,
+        "operation": "JP (IY)",
+        "hex": "fde9",
+        "slot": 17,
+        "offset": 20467
+      },
+      {
+        "address": 53650,
+        "operation": "JP (IX)",
+        "hex": "dde9",
+        "slot": 17,
+        "offset": 29074
+      }
+    ],
+    "no_original_SP_based_RAM_access_before_external_continuation": true,
+    "all_data_memory_operands_in_both_bodies_are_absolute": true,
+    "SP_numeric_value_can_overlap_gap_without_dereferencing_it": true,
+    "assumptions": [
+      "normal ComputePatchedVector entry, original opcodes and immediate IX continuations",
+      "multiplier returns through the IX set by its caller, no IRQ/NMI or external modification"
+    ],
+    "scope_ends_before_external_JP_IY_target": true,
+    "external_stack_restoration_not_proved": true,
+    "arithmetic_SP_values_or_all_other_stack_switches_proved": false,
+    "CPU_execution": false
+  },
+  "face_coordinate_SP_domain": {
+    "original_instruction_rows": [
+      {
+        "address": 57292,
+        "operation": "LD H,#8E",
+        "hex": "268e",
+        "slot": 17,
+        "offset": 32716
+      },
+      {
+        "address": 57294,
+        "operation": "LD L,D",
+        "hex": "6a",
+        "slot": 17,
+        "offset": 32718
+      },
+      {
+        "address": 57295,
+        "operation": "LD (#DFE4),SP",
+        "hex": "ed73e4df",
+        "slot": 17,
+        "offset": 32719
+      },
+      {
+        "address": 57299,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 32723
+      },
+      {
+        "address": 57300,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 17,
+        "offset": 32724
+      },
+      {
+        "address": 57301,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32725
+      },
+      {
+        "address": 57302,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 17,
+        "offset": 32726
+      },
+      {
+        "address": 57303,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32727
+      },
+      {
+        "address": 57304,
+        "operation": "LD L,E",
+        "hex": "6b",
+        "slot": 17,
+        "offset": 32728
+      },
+      {
+        "address": 57305,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 32729
+      },
+      {
+        "address": 57306,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 17,
+        "offset": 32730
+      },
+      {
+        "address": 57307,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32731
+      },
+      {
+        "address": 57308,
+        "operation": "POP DE",
+        "hex": "d1",
+        "slot": 17,
+        "offset": 32732
+      },
+      {
+        "address": 57309,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32733
+      },
+      {
+        "address": 57310,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 32734
+      },
+      {
+        "address": 57311,
+        "operation": "LD SP,HL",
+        "hex": "f9",
+        "slot": 17,
+        "offset": 32735
+      },
+      {
+        "address": 57312,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 17,
+        "offset": 32736
+      },
+      {
+        "address": 57313,
+        "operation": "EXX",
+        "hex": "d9",
+        "slot": 17,
+        "offset": 32737
+      },
+      {
+        "address": 57314,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 17,
+        "offset": 32738
+      },
+      {
+        "address": 57315,
+        "operation": "LD SP,#0000",
+        "hex": "310000",
+        "slot": 17,
+        "offset": 32739
+      }
+    ],
+    "SP_load_sites": [
+      57299,
+      57305,
+      57311
+    ],
+    "separable_byte_index_profiles": 768,
+    "byte_read_events": 3072,
+    "combined_read_interval": [
+      36352,
+      36610
+    ],
+    "per_POP": {
+      "DFD4": {
+        "minimum": 36352,
+        "maximum": 36608,
+        "distinct_addresses": 257
+      },
+      "DFD6": {
+        "minimum": 36354,
+        "maximum": 36610,
+        "distinct_addresses": 257
+      },
+      "DFDA": {
+        "minimum": 36352,
+        "maximum": 36608,
+        "distinct_addresses": 257
+      },
+      "DFDC": {
+        "minimum": 36354,
+        "maximum": 36610,
+        "distinct_addresses": 257
+      },
+      "DFE0": {
+        "minimum": 36352,
+        "maximum": 36608,
+        "distinct_addresses": 257
+      },
+      "DFE2": {
+        "minimum": 36354,
+        "maximum": 36610,
+        "distinct_addresses": 257
+      }
+    },
+    "first_two_point_loads_preserve_main_H_8E": true,
+    "last_POP_HL_changes_H_after_last_working_SP_is_already_set": true,
+    "saved_CPU_SP_word_is_restored_at_DFE3": true,
+    "assumptions": [
+      "normal read-points sequence and original instructions",
+      "SavedSP operand is not overwritten except by the original LD (DFE4),SP",
+      "no IRQ/NMI or external register modification during coordinate reads"
+    ],
+    "arbitrary_byte_indices_included": true,
+    "alignment_or_point_count_not_assumed": true,
+    "original_CPU_stack_value_and_post_restore_accesses_proved": false,
+    "CPU_execution": false
+  },
+  "music_FFBF_is_port_high_byte_pair": true,
+  "all_indirect_block_stack_generated_code_or_unknown_phases_exhausted": false,
+  "gap_unused_or_historical_role_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

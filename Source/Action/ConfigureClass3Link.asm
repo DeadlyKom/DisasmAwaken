@@ -80,8 +80,8 @@ TryCode26:      LD A, (@ActionPreferredChanceState.StatusCode)
                 CP @ActionClassSetupConst.HighLimit
                 RET NC                                                          ; выход, если старший байт нового слова Stream8 не меньше 03, оставить LinkedIndex=FF
 
-                ; Запись отдельного кода 1A, это исходный специальный результат, а не доказанный найденный индекс.
-                LD (IX + @FActionRecord.LinkedIndex), @ActionRandomRecordConst.DefaultCode
+                ; Запись индекса PLAYER напрямую, обычная запись списка здесь не ищется.
+                LD (IX + @FActionRecord.LinkedIndex), @ActionRecordIndexConst.PlayerIndex
                 RET
 
                 endmodule

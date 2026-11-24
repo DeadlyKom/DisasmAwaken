@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "producer_sha256": "022bb43391bad00248726e43d1bf6afb6a4d0f2bda7d031c142e1bc3f67e3876",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "registered_instructions_checked": 50959,
+  "all_immediate_references_to_body": [
+    {
+      "region": "Station",
+      "PC": 28342,
+      "operation": "JP NZ,#6F14",
+      "slot": 4,
+      "file_offset": 4450,
+      "source_path": "Source/Station/ProcessMissionAction.asm"
+    },
+    {
+      "region": "Station",
+      "PC": 28371,
+      "operation": "JP #6F14",
+      "slot": 4,
+      "file_offset": 4479,
+      "source_path": "Source/Station/ProcessMissionAction.asm"
+    },
+    {
+      "region": "Station",
+      "PC": 28479,
+      "operation": "JP #6F14",
+      "slot": 4,
+      "file_offset": 4587,
+      "source_path": "Source/Station/ProcessMissionAction.asm"
+    },
+    {
+      "region": "Station",
+      "PC": 28578,
+      "operation": "JP #6F14",
+      "slot": 4,
+      "file_offset": 4686,
+      "source_path": "Source/Station/CancelMission.asm"
+    },
+    {
+      "region": "Action",
+      "PC": 58702,
+      "operation": "CALL #6EDE",
+      "slot": 17,
+      "file_offset": 34126,
+      "source_path": "Source/Action/ReverseCloseRecordState.asm"
+    }
+  ],
+  "Action_direct_CALL_count": 1,
+  "Action_registered_immediate_entries_into_interior": 0,
+  "previous_original_instruction": {
+    "PC": 28381,
+    "operation": "RET"
+  },
+  "caller_in_original_ACTION_upper_window": true,
+  "caller_expected_original_bank": 0,
+  "caller_file_offset_equals_PC_minus_6000": true,
+  "normal_direct_CALL_does_not_change_paging": true,
+  "original_code_placement_and_no_external_paging_required": true,
+  "Station_numeric_targets_have_other_code_owner": true,
+  "indirect_constructed_ROM_or_runtime_modified_entries_exhausted": false,
+  "call_reachability_or_global_function_entry_bank_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

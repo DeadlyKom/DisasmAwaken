@@ -1,0 +1,8617 @@
+{
+  "passed": true,
+  "source_script_sha256": "f9c5389698091bda39f37c680c037045ae9c4aaa4a1dbc86e89467716ea82ec2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "checked_original_prefixes": [
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 24688,
+        "operation": "LD A,R",
+        "hex": "ed5f",
+        "slot": 17,
+        "offset": 685
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 24690,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 687
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 24691,
+        "operation": "LD H,#05",
+        "hex": "2605",
+        "slot": 17,
+        "offset": 688
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 24693,
+        "operation": "LD BC,#0C00",
+        "hex": "01000c",
+        "slot": 17,
+        "offset": 690
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 24696,
+        "operation": "LDIR",
+        "hex": "edb0",
+        "slot": 17,
+        "offset": 693
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 54729,
+        "operation": "LD A,(#9B8E)",
+        "hex": "3a8e9b",
+        "slot": 17,
+        "offset": 30153
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 54732,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 30156
+      }
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 54733,
+        "operation": "CALL #AAE2",
+        "hex": "cde2aa",
+        "slot": 17,
+        "offset": 30157
+      }
+    },
+    {
+      "region": "ThreeD",
+      "instruction": {
+        "address": 54729,
+        "operation": "LD A,(#9B8E)",
+        "hex": "3a8e9b",
+        "slot": 19,
+        "offset": 5577
+      }
+    },
+    {
+      "region": "ThreeD",
+      "instruction": {
+        "address": 54732,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 19,
+        "offset": 5580
+      }
+    },
+    {
+      "region": "ThreeD",
+      "instruction": {
+        "address": 54733,
+        "operation": "CALL #AAE2",
+        "hex": "cde2aa",
+        "slot": 19,
+        "offset": 5581
+      }
+    }
+  ],
+  "registered_direct_copy_entries": [
+    [
+      "Action",
+      54733
+    ],
+    [
+      "ThreeD",
+      54733
+    ]
+  ],
+  "ROMs": [
+    {
+      "name": "48.rom",
+      "sha256": "d55daa439b673b0e3f5897f99ac37ecb45f974d1862b4dadb85dec34af99cb42",
+      "profiles": [
+        {
+          "R": 0,
+          "last_word_source": 4350,
+          "IY": 4158,
+          "indexed_addresses": [
+            4159,
+            4165,
+            4206,
+            4222
+          ]
+        },
+        {
+          "R": 1,
+          "last_word_source": 4351,
+          "IY": 51984,
+          "indexed_addresses": [
+            51985,
+            51991,
+            52032,
+            52048
+          ]
+        },
+        {
+          "R": 2,
+          "last_word_source": 4352,
+          "IY": 22731,
+          "indexed_addresses": [
+            22732,
+            22738,
+            22779,
+            22795
+          ]
+        },
+        {
+          "R": 3,
+          "last_word_source": 4353,
+          "IY": 8280,
+          "indexed_addresses": [
+            8281,
+            8287,
+            8328,
+            8344
+          ]
+        },
+        {
+          "R": 4,
+          "last_word_source": 4354,
+          "IY": 288,
+          "indexed_addresses": [
+            289,
+            295,
+            336,
+            352
+          ]
+        },
+        {
+          "R": 5,
+          "last_word_source": 4355,
+          "IY": 15361,
+          "indexed_addresses": [
+            15362,
+            15368,
+            15409,
+            15425
+          ]
+        },
+        {
+          "R": 6,
+          "last_word_source": 4356,
+          "IY": 64828,
+          "indexed_addresses": [
+            64829,
+            64835,
+            64876,
+            64892
+          ]
+        },
+        {
+          "R": 7,
+          "last_word_source": 4357,
+          "IY": 29181,
+          "indexed_addresses": [
+            29182,
+            29188,
+            29229,
+            29245
+          ]
+        },
+        {
+          "R": 8,
+          "last_word_source": 4358,
+          "IY": 54129,
+          "indexed_addresses": [
+            54130,
+            54136,
+            54177,
+            54193
+          ]
+        },
+        {
+          "R": 9,
+          "last_word_source": 4359,
+          "IY": 4563,
+          "indexed_addresses": [
+            4564,
+            4570,
+            4611,
+            4627
+          ]
+        },
+        {
+          "R": 10,
+          "last_word_source": 4360,
+          "IY": 3345,
+          "indexed_addresses": [
+            3346,
+            3352,
+            3393,
+            3409
+          ]
+        },
+        {
+          "R": 11,
+          "last_word_source": 4361,
+          "IY": 4365,
+          "indexed_addresses": [
+            4366,
+            4372,
+            4413,
+            4429
+          ]
+        },
+        {
+          "R": 12,
+          "last_word_source": 4362,
+          "IY": 6161,
+          "indexed_addresses": [
+            6162,
+            6168,
+            6209,
+            6225
+          ]
+        },
+        {
+          "R": 13,
+          "last_word_source": 4363,
+          "IY": 1560,
+          "indexed_addresses": [
+            1561,
+            1567,
+            1608,
+            1624
+          ]
+        },
+        {
+          "R": 14,
+          "last_word_source": 4364,
+          "IY": 14854,
+          "indexed_addresses": [
+            14855,
+            14861,
+            14902,
+            14918
+          ]
+        },
+        {
+          "R": 15,
+          "last_word_source": 4365,
+          "IY": 3386,
+          "indexed_addresses": [
+            3387,
+            3393,
+            3434,
+            3450
+          ]
+        },
+        {
+          "R": 16,
+          "last_word_source": 4366,
+          "IY": 23565,
+          "indexed_addresses": [
+            23566,
+            23572,
+            23613,
+            23629
+          ]
+        },
+        {
+          "R": 17,
+          "last_word_source": 4367,
+          "IY": 4444,
+          "indexed_addresses": [
+            4445,
+            4451,
+            4492,
+            4508
+          ]
+        },
+        {
+          "R": 18,
+          "last_word_source": 4368,
+          "IY": 43025,
+          "indexed_addresses": [
+            43026,
+            43032,
+            43073,
+            43089
+          ]
+        },
+        {
+          "R": 19,
+          "last_word_source": 4369,
+          "IY": 4264,
+          "indexed_addresses": [
+            4265,
+            4271,
+            4312,
+            4328
+          ]
+        },
+        {
+          "R": 20,
+          "last_word_source": 4370,
+          "IY": 10768,
+          "indexed_addresses": [
+            10769,
+            10775,
+            10816,
+            10832
+          ]
+        },
+        {
+          "R": 21,
+          "last_word_source": 4371,
+          "IY": 20266,
+          "indexed_addresses": [
+            20267,
+            20273,
+            20314,
+            20330
+          ]
+        },
+        {
+          "R": 22,
+          "last_word_source": 4372,
+          "IY": 23631,
+          "indexed_addresses": [
+            23632,
+            23638,
+            23679,
+            23695
+          ]
+        },
+        {
+          "R": 23,
+          "last_word_source": 4373,
+          "IY": 9052,
+          "indexed_addresses": [
+            9053,
+            9059,
+            9100,
+            9116
+          ]
+        },
+        {
+          "R": 24,
+          "last_word_source": 4374,
+          "IY": 8995,
+          "indexed_addresses": [
+            8996,
+            9002,
+            9043,
+            9059
+          ]
+        },
+        {
+          "R": 25,
+          "last_word_source": 4375,
+          "IY": 29475,
+          "indexed_addresses": [
+            29476,
+            29482,
+            29523,
+            29539
+          ]
+        },
+        {
+          "R": 26,
+          "last_word_source": 4376,
+          "IY": 9075,
+          "indexed_addresses": [
+            9076,
+            9082,
+            9123,
+            9139
+          ]
+        },
+        {
+          "R": 27,
+          "last_word_source": 4377,
+          "IY": 29219,
+          "indexed_addresses": [
+            29220,
+            29226,
+            29267,
+            29283
+          ]
+        },
+        {
+          "R": 28,
+          "last_word_source": 4378,
+          "IY": 14194,
+          "indexed_addresses": [
+            14195,
+            14201,
+            14242,
+            14258
+          ]
+        },
+        {
+          "R": 29,
+          "last_word_source": 4379,
+          "IY": 51511,
+          "indexed_addresses": [
+            51512,
+            51518,
+            51559,
+            51575
+          ]
+        },
+        {
+          "R": 30,
+          "last_word_source": 4380,
+          "IY": 52681,
+          "indexed_addresses": [
+            52682,
+            52688,
+            52729,
+            52745
+          ]
+        },
+        {
+          "R": 31,
+          "last_word_source": 4381,
+          "IY": 19917,
+          "indexed_addresses": [
+            19918,
+            19924,
+            19965,
+            19981
+          ]
+        },
+        {
+          "R": 32,
+          "last_word_source": 4382,
+          "IY": 3405,
+          "indexed_addresses": [
+            3406,
+            3412,
+            3453,
+            3469
+          ]
+        },
+        {
+          "R": 33,
+          "last_word_source": 4383,
+          "IY": 64781,
+          "indexed_addresses": [
+            64782,
+            64788,
+            64829,
+            64845
+          ]
+        },
+        {
+          "R": 34,
+          "last_word_source": 4384,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 35,
+          "last_word_source": 4385,
+          "IY": 715,
+          "indexed_addresses": [
+            716,
+            722,
+            763,
+            779
+          ]
+        },
+        {
+          "R": 36,
+          "last_word_source": 4386,
+          "IY": 40450,
+          "indexed_addresses": [
+            40451,
+            40457,
+            40498,
+            40514
+          ]
+        },
+        {
+          "R": 37,
+          "last_word_source": 4387,
+          "IY": 64926,
+          "indexed_addresses": [
+            64927,
+            64933,
+            64974,
+            64990
+          ]
+        },
+        {
+          "R": 38,
+          "last_word_source": 4388,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 39,
+          "last_word_source": 4389,
+          "IY": 715,
+          "indexed_addresses": [
+            716,
+            722,
+            763,
+            779
+          ]
+        },
+        {
+          "R": 40,
+          "last_word_source": 4390,
+          "IY": 44546,
+          "indexed_addresses": [
+            44547,
+            44553,
+            44594,
+            44610
+          ]
+        },
+        {
+          "R": 41,
+          "last_word_source": 4391,
+          "IY": 10926,
+          "indexed_addresses": [
+            10927,
+            10933,
+            10974,
+            10990
+          ]
+        },
+        {
+          "R": 42,
+          "last_word_source": 4392,
+          "IY": 35370,
+          "indexed_addresses": [
+            35371,
+            35377,
+            35418,
+            35434
+          ]
+        },
+        {
+          "R": 43,
+          "last_word_source": 4393,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 44,
+          "last_word_source": 4394,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 45,
+          "last_word_source": 4395,
+          "IY": 10981,
+          "indexed_addresses": [
+            10982,
+            10988,
+            11029,
+            11045
+          ]
+        },
+        {
+          "R": 46,
+          "last_word_source": 4396,
+          "IY": 15658,
+          "indexed_addresses": [
+            15659,
+            15665,
+            15706,
+            15722
+          ]
+        },
+        {
+          "R": 47,
+          "last_word_source": 4397,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 48,
+          "last_word_source": 4398,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 49,
+          "last_word_source": 4399,
+          "IY": 8677,
+          "indexed_addresses": [
+            8678,
+            8684,
+            8725,
+            8741
+          ]
+        },
+        {
+          "R": 50,
+          "last_word_source": 4400,
+          "IY": 26401,
+          "indexed_addresses": [
+            26402,
+            26408,
+            26449,
+            26465
+          ]
+        },
+        {
+          "R": 51,
+          "last_word_source": 4401,
+          "IY": 4455,
+          "indexed_addresses": [
+            4456,
+            4462,
+            4503,
+            4519
+          ]
+        },
+        {
+          "R": 52,
+          "last_word_source": 4402,
+          "IY": 58641,
+          "indexed_addresses": [
+            58642,
+            58648,
+            58689,
+            58705
+          ]
+        },
+        {
+          "R": 53,
+          "last_word_source": 4403,
+          "IY": 60901,
+          "indexed_addresses": [
+            60902,
+            60908,
+            60949,
+            60965
+          ]
+        },
+        {
+          "R": 54,
+          "last_word_source": 4404,
+          "IY": 29677,
+          "indexed_addresses": [
+            29678,
+            29684,
+            29725,
+            29741
+          ]
+        },
+        {
+          "R": 55,
+          "last_word_source": 4405,
+          "IY": 15731,
+          "indexed_addresses": [
+            15732,
+            15738,
+            15779,
+            15795
+          ]
+        },
+        {
+          "R": 56,
+          "last_word_source": 4406,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 57,
+          "last_word_source": 4407,
+          "IY": 10844,
+          "indexed_addresses": [
+            10845,
+            10851,
+            10892,
+            10908
+          ]
+        },
+        {
+          "R": 58,
+          "last_word_source": 4408,
+          "IY": 33322,
+          "indexed_addresses": [
+            33323,
+            33329,
+            33370,
+            33386
+          ]
+        },
+        {
+          "R": 59,
+          "last_word_source": 4409,
+          "IY": 23682,
+          "indexed_addresses": [
+            23683,
+            23689,
+            23730,
+            23746
+          ]
+        },
+        {
+          "R": 60,
+          "last_word_source": 4410,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 61,
+          "last_word_source": 4411,
+          "IY": 14309,
+          "indexed_addresses": [
+            14310,
+            14316,
+            14357,
+            14373
+          ]
+        },
+        {
+          "R": 62,
+          "last_word_source": 4412,
+          "IY": 52535,
+          "indexed_addresses": [
+            52536,
+            52542,
+            52583,
+            52599
+          ]
+        },
+        {
+          "R": 63,
+          "last_word_source": 4413,
+          "IY": 38349,
+          "indexed_addresses": [
+            38350,
+            38356,
+            38397,
+            38413
+          ]
+        },
+        {
+          "R": 64,
+          "last_word_source": 4414,
+          "IY": 4501,
+          "indexed_addresses": [
+            4502,
+            4508,
+            4549,
+            4565
+          ]
+        },
+        {
+          "R": 65,
+          "last_word_source": 4415,
+          "IY": 60177,
+          "indexed_addresses": [
+            60178,
+            60184,
+            60225,
+            60241
+          ]
+        },
+        {
+          "R": 66,
+          "last_word_source": 4416,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 67,
+          "last_word_source": 4417,
+          "IY": 32205,
+          "indexed_addresses": [
+            32206,
+            32212,
+            32253,
+            32269
+          ]
+        },
+        {
+          "R": 68,
+          "last_word_source": 4418,
+          "IY": 6269,
+          "indexed_addresses": [
+            6270,
+            6276,
+            6317,
+            6333
+          ]
+        },
+        {
+          "R": 69,
+          "last_word_source": 4419,
+          "IY": 60184,
+          "indexed_addresses": [
+            60185,
+            60191,
+            60232,
+            60248
+          ]
+        },
+        {
+          "R": 70,
+          "last_word_source": 4420,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 71,
+          "last_word_source": 4421,
+          "IY": 57805,
+          "indexed_addresses": [
+            57806,
+            57812,
+            57853,
+            57869
+          ]
+        },
+        {
+          "R": 72,
+          "last_word_source": 4422,
+          "IY": 6369,
+          "indexed_addresses": [
+            6370,
+            6376,
+            6417,
+            6433
+          ]
+        },
+        {
+          "R": 73,
+          "last_word_source": 4423,
+          "IY": 10776,
+          "indexed_addresses": [
+            10777,
+            10783,
+            10824,
+            10840
+          ]
+        },
+        {
+          "R": 74,
+          "last_word_source": 4424,
+          "IY": 35370,
+          "indexed_addresses": [
+            35371,
+            35377,
+            35418,
+            35434
+          ]
+        },
+        {
+          "R": 75,
+          "last_word_source": 4425,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 76,
+          "last_word_source": 4426,
+          "IY": 58204,
+          "indexed_addresses": [
+            58205,
+            58211,
+            58252,
+            58268
+          ]
+        },
+        {
+          "R": 77,
+          "last_word_source": 4427,
+          "IY": 60387,
+          "indexed_addresses": [
+            60388,
+            60394,
+            60435,
+            60451
+          ]
+        },
+        {
+          "R": 78,
+          "last_word_source": 4428,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 79,
+          "last_word_source": 4429,
+          "IY": 19917,
+          "indexed_addresses": [
+            19918,
+            19924,
+            19965,
+            19981
+          ]
+        },
+        {
+          "R": 80,
+          "last_word_source": 4430,
+          "IY": 3405,
+          "indexed_addresses": [
+            3406,
+            3412,
+            3453,
+            3469
+          ]
+        },
+        {
+          "R": 81,
+          "last_word_source": 4431,
+          "IY": 14861,
+          "indexed_addresses": [
+            14862,
+            14868,
+            14909,
+            14925
+          ]
+        },
+        {
+          "R": 82,
+          "last_word_source": 4432,
+          "IY": 35642,
+          "indexed_addresses": [
+            35643,
+            35649,
+            35690,
+            35706
+          ]
+        },
+        {
+          "R": 83,
+          "last_word_source": 4433,
+          "IY": 23691,
+          "indexed_addresses": [
+            23692,
+            23698,
+            23739,
+            23755
+          ]
+        },
+        {
+          "R": 84,
+          "last_word_source": 4434,
+          "IY": 37468,
+          "indexed_addresses": [
+            37469,
+            37475,
+            37516,
+            37532
+          ]
+        },
+        {
+          "R": 85,
+          "last_word_source": 4435,
+          "IY": 14482,
+          "indexed_addresses": [
+            14483,
+            14489,
+            14530,
+            14546
+          ]
+        },
+        {
+          "R": 86,
+          "last_word_source": 4436,
+          "IY": 9784,
+          "indexed_addresses": [
+            9785,
+            9791,
+            9832,
+            9848
+          ]
+        },
+        {
+          "R": 87,
+          "last_word_source": 4437,
+          "IY": 8230,
+          "indexed_addresses": [
+            8231,
+            8237,
+            8278,
+            8294
+          ]
+        },
+        {
+          "R": 88,
+          "last_word_source": 4438,
+          "IY": 1568,
+          "indexed_addresses": [
+            1569,
+            1575,
+            1616,
+            1632
+          ]
+        },
+        {
+          "R": 89,
+          "last_word_source": 4439,
+          "IY": 31494,
+          "indexed_addresses": [
+            31495,
+            31501,
+            31542,
+            31558
+          ]
+        },
+        {
+          "R": 90,
+          "last_word_source": 4440,
+          "IY": 64891,
+          "indexed_addresses": [
+            64892,
+            64898,
+            64939,
+            64955
+          ]
+        },
+        {
+          "R": 91,
+          "last_word_source": 4441,
+          "IY": 38653,
+          "indexed_addresses": [
+            38654,
+            38660,
+            38701,
+            38717
+          ]
+        },
+        {
+          "R": 92,
+          "last_word_source": 4442,
+          "IY": 20630,
+          "indexed_addresses": [
+            20631,
+            20637,
+            20678,
+            20694
+          ]
+        },
+        {
+          "R": 93,
+          "last_word_source": 4443,
+          "IY": 12368,
+          "indexed_addresses": [
+            12369,
+            12375,
+            12416,
+            12432
+          ]
+        },
+        {
+          "R": 94,
+          "last_word_source": 4444,
+          "IY": 7728,
+          "indexed_addresses": [
+            7729,
+            7735,
+            7776,
+            7792
+          ]
+        },
+        {
+          "R": 95,
+          "last_word_source": 4445,
+          "IY": 15902,
+          "indexed_addresses": [
+            15903,
+            15909,
+            15950,
+            15966
+          ]
+        },
+        {
+          "R": 96,
+          "last_word_source": 4446,
+          "IY": 8254,
+          "indexed_addresses": [
+            8255,
+            8261,
+            8302,
+            8318
+          ]
+        },
+        {
+          "R": 97,
+          "last_word_source": 4447,
+          "IY": 54560,
+          "indexed_addresses": [
+            54561,
+            54567,
+            54608,
+            54624
+          ]
+        },
+        {
+          "R": 98,
+          "last_word_source": 4448,
+          "IY": 52693,
+          "indexed_addresses": [
+            52694,
+            52700,
+            52741,
+            52757
+          ]
+        },
+        {
+          "R": 99,
+          "last_word_source": 4449,
+          "IY": 62669,
+          "indexed_addresses": [
+            62670,
+            62676,
+            62717,
+            62733
+          ]
+        },
+        {
+          "R": 100,
+          "last_word_source": 4450,
+          "IY": 2548,
+          "indexed_addresses": [
+            2549,
+            2555,
+            2596,
+            2612
+          ]
+        },
+        {
+          "R": 101,
+          "last_word_source": 4451,
+          "IY": 53513,
+          "indexed_addresses": [
+            53514,
+            53520,
+            53561,
+            53577
+          ]
+        },
+        {
+          "R": 102,
+          "last_word_source": 4452,
+          "IY": 6353,
+          "indexed_addresses": [
+            6354,
+            6360,
+            6401,
+            6417
+          ]
+        },
+        {
+          "R": 103,
+          "last_word_source": 4453,
+          "IY": 59672,
+          "indexed_addresses": [
+            59673,
+            59679,
+            59720,
+            59736
+          ]
+        },
+        {
+          "R": 104,
+          "last_word_source": 4454,
+          "IY": 5865,
+          "indexed_addresses": [
+            5866,
+            5872,
+            5913,
+            5929
+          ]
+        },
+        {
+          "R": 105,
+          "last_word_source": 4455,
+          "IY": 22,
+          "indexed_addresses": [
+            23,
+            29,
+            70,
+            86
+          ]
+        },
+        {
+          "R": 106,
+          "last_word_source": 4456,
+          "IY": 64768,
+          "indexed_addresses": [
+            64769,
+            64775,
+            64816,
+            64832
+          ]
+        },
+        {
+          "R": 107,
+          "last_word_source": 4457,
+          "IY": 24317,
+          "indexed_addresses": [
+            24318,
+            24324,
+            24365,
+            24381
+          ]
+        },
+        {
+          "R": 108,
+          "last_word_source": 4458,
+          "IY": 65118,
+          "indexed_addresses": [
+            65119,
+            65125,
+            65166,
+            65182
+          ]
+        },
+        {
+          "R": 109,
+          "last_word_source": 4459,
+          "IY": 8702,
+          "indexed_addresses": [
+            8703,
+            8709,
+            8750,
+            8766
+          ]
+        },
+        {
+          "R": 110,
+          "last_word_source": 4460,
+          "IY": 36897,
+          "indexed_addresses": [
+            36898,
+            36904,
+            36945,
+            36961
+          ]
+        },
+        {
+          "R": 111,
+          "last_word_source": 4461,
+          "IY": 6800,
+          "indexed_addresses": [
+            6801,
+            6807,
+            6848,
+            6864
+          ]
+        },
+        {
+          "R": 112,
+          "last_word_source": 4462,
+          "IY": 52506,
+          "indexed_addresses": [
+            52507,
+            52513,
+            52554,
+            52570
+          ]
+        },
+        {
+          "R": 113,
+          "last_word_source": 4463,
+          "IY": 46541,
+          "indexed_addresses": [
+            46542,
+            46548,
+            46589,
+            46605
+          ]
+        },
+        {
+          "R": 114,
+          "last_word_source": 4464,
+          "IY": 949,
+          "indexed_addresses": [
+            950,
+            956,
+            997,
+            1013
+          ]
+        },
+        {
+          "R": 115,
+          "last_word_source": 4465,
+          "IY": 64771,
+          "indexed_addresses": [
+            64772,
+            64778,
+            64819,
+            64835
+          ]
+        },
+        {
+          "R": 116,
+          "last_word_source": 4466,
+          "IY": 14077,
+          "indexed_addresses": [
+            14078,
+            14084,
+            14125,
+            14141
+          ]
+        },
+        {
+          "R": 117,
+          "last_word_source": 4467,
+          "IY": 54,
+          "indexed_addresses": [
+            55,
+            61,
+            102,
+            118
+          ]
+        },
+        {
+          "R": 118,
+          "last_word_source": 4468,
+          "IY": 65280,
+          "indexed_addresses": [
+            65281,
+            65287,
+            65328,
+            65344
+          ]
+        },
+        {
+          "R": 119,
+          "last_word_source": 4469,
+          "IY": 60927,
+          "indexed_addresses": [
+            60928,
+            60934,
+            60975,
+            60991
+          ]
+        },
+        {
+          "R": 120,
+          "last_word_source": 4470,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 121,
+          "last_word_source": 4471,
+          "IY": 35419,
+          "indexed_addresses": [
+            35420,
+            35426,
+            35467,
+            35483
+          ]
+        },
+        {
+          "R": 122,
+          "last_word_source": 4472,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 123,
+          "last_word_source": 4473,
+          "IY": 6236,
+          "indexed_addresses": [
+            6237,
+            6243,
+            6284,
+            6300
+          ]
+        },
+        {
+          "R": 124,
+          "last_word_source": 4474,
+          "IY": 536,
+          "indexed_addresses": [
+            537,
+            543,
+            584,
+            600
+          ]
+        },
+        {
+          "R": 125,
+          "last_word_source": 4475,
+          "IY": 53506,
+          "indexed_addresses": [
+            53507,
+            53513,
+            53554,
+            53570
+          ]
+        },
+        {
+          "R": 126,
+          "last_word_source": 4476,
+          "IY": 57809,
+          "indexed_addresses": [
+            57810,
+            57816,
+            57857,
+            57873
+          ]
+        },
+        {
+          "R": 127,
+          "last_word_source": 4477,
+          "IY": 57825,
+          "indexed_addresses": [
+            57826,
+            57832,
+            57873,
+            57889
+          ]
+        },
+        {
+          "R": 128,
+          "last_word_source": 4478,
+          "IY": 8929,
+          "indexed_addresses": [
+            8930,
+            8936,
+            8977,
+            8993
+          ]
+        },
+        {
+          "R": 129,
+          "last_word_source": 4479,
+          "IY": 15650,
+          "indexed_addresses": [
+            15651,
+            15657,
+            15698,
+            15714
+          ]
+        },
+        {
+          "R": 130,
+          "last_word_source": 4480,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 131,
+          "last_word_source": 4481,
+          "IY": 49500,
+          "indexed_addresses": [
+            49501,
+            49507,
+            49548,
+            49564
+          ]
+        },
+        {
+          "R": 132,
+          "last_word_source": 4482,
+          "IY": 54721,
+          "indexed_addresses": [
+            54722,
+            54728,
+            54769,
+            54785
+          ]
+        },
+        {
+          "R": 133,
+          "last_word_source": 4483,
+          "IY": 52693,
+          "indexed_addresses": [
+            52694,
+            52700,
+            52741,
+            52757
+          ]
+        },
+        {
+          "R": 134,
+          "last_word_source": 4484,
+          "IY": 55757,
+          "indexed_addresses": [
+            55758,
+            55764,
+            55805,
+            55821
+          ]
+        },
+        {
+          "R": 135,
+          "last_word_source": 4485,
+          "IY": 3545,
+          "indexed_addresses": [
+            3546,
+            3552,
+            3593,
+            3609
+          ]
+        },
+        {
+          "R": 136,
+          "last_word_source": 4486,
+          "IY": 57613,
+          "indexed_addresses": [
+            57614,
+            57620,
+            57661,
+            57677
+          ]
+        },
+        {
+          "R": 137,
+          "last_word_source": 4487,
+          "IY": 8929,
+          "indexed_addresses": [
+            8930,
+            8936,
+            8977,
+            8993
+          ]
+        },
+        {
+          "R": 138,
+          "last_word_source": 4488,
+          "IY": 33314,
+          "indexed_addresses": [
+            33315,
+            33321,
+            33362,
+            33378
+          ]
+        },
+        {
+          "R": 139,
+          "last_word_source": 4489,
+          "IY": 23682,
+          "indexed_addresses": [
+            23683,
+            23689,
+            23730,
+            23746
+          ]
+        },
+        {
+          "R": 140,
+          "last_word_source": 4490,
+          "IY": 64860,
+          "indexed_addresses": [
+            64861,
+            64867,
+            64908,
+            64924
+          ]
+        },
+        {
+          "R": 141,
+          "last_word_source": 4491,
+          "IY": 14077,
+          "indexed_addresses": [
+            14078,
+            14084,
+            14125,
+            14141
+          ]
+        },
+        {
+          "R": 142,
+          "last_word_source": 4492,
+          "IY": 9782,
+          "indexed_addresses": [
+            9783,
+            9789,
+            9830,
+            9846
+          ]
+        },
+        {
+          "R": 143,
+          "last_word_source": 4493,
+          "IY": 38,
+          "indexed_addresses": [
+            39,
+            45,
+            86,
+            102
+          ]
+        },
+        {
+          "R": 144,
+          "last_word_source": 4494,
+          "IY": 51456,
+          "indexed_addresses": [
+            51457,
+            51463,
+            51504,
+            51520
+          ]
+        },
+        {
+          "R": 145,
+          "last_word_source": 4495,
+          "IY": 10953,
+          "indexed_addresses": [
+            10954,
+            10960,
+            11001,
+            11017
+          ]
+        },
+        {
+          "R": 146,
+          "last_word_source": 4496,
+          "IY": 24874,
+          "indexed_addresses": [
+            24875,
+            24881,
+            24922,
+            24938
+          ]
+        },
+        {
+          "R": 147,
+          "last_word_source": 4497,
+          "IY": 23649,
+          "indexed_addresses": [
+            23650,
+            23656,
+            23697,
+            23713
+          ]
+        },
+        {
+          "R": 148,
+          "last_word_source": 4498,
+          "IY": 11100,
+          "indexed_addresses": [
+            11101,
+            11107,
+            11148,
+            11164
+          ]
+        },
+        {
+          "R": 149,
+          "last_word_source": 4499,
+          "IY": 42795,
+          "indexed_addresses": [
+            42796,
+            42802,
+            42843,
+            42859
+          ]
+        },
+        {
+          "R": 150,
+          "last_word_source": 4500,
+          "IY": 60839,
+          "indexed_addresses": [
+            60840,
+            60846,
+            60887,
+            60903
+          ]
+        },
+        {
+          "R": 151,
+          "last_word_source": 4501,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 152,
+          "last_word_source": 4502,
+          "IY": 22875,
+          "indexed_addresses": [
+            22876,
+            22882,
+            22923,
+            22939
+          ]
+        },
+        {
+          "R": 153,
+          "last_word_source": 4503,
+          "IY": 23641,
+          "indexed_addresses": [
+            23642,
+            23648,
+            23689,
+            23705
+          ]
+        },
+        {
+          "R": 154,
+          "last_word_source": 4504,
+          "IY": 64860,
+          "indexed_addresses": [
+            64861,
+            64867,
+            64908,
+            64924
+          ]
+        },
+        {
+          "R": 155,
+          "last_word_source": 4505,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 156,
+          "last_word_source": 4506,
+          "IY": 14283,
+          "indexed_addresses": [
+            14284,
+            14290,
+            14331,
+            14347
+          ]
+        },
+        {
+          "R": 157,
+          "last_word_source": 4507,
+          "IY": 28215,
+          "indexed_addresses": [
+            28216,
+            28222,
+            28263,
+            28279
+          ]
+        },
+        {
+          "R": 158,
+          "last_word_source": 4508,
+          "IY": 51310,
+          "indexed_addresses": [
+            51311,
+            51317,
+            51358,
+            51374
+          ]
+        },
+        {
+          "R": 159,
+          "last_word_source": 4509,
+          "IY": 60872,
+          "indexed_addresses": [
+            60873,
+            60879,
+            60920,
+            60936
+          ]
+        },
+        {
+          "R": 160,
+          "last_word_source": 4510,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 161,
+          "last_word_source": 4511,
+          "IY": 24923,
+          "indexed_addresses": [
+            24924,
+            24930,
+            24971,
+            24987
+          ]
+        },
+        {
+          "R": 162,
+          "last_word_source": 4512,
+          "IY": 23649,
+          "indexed_addresses": [
+            23650,
+            23656,
+            23697,
+            23713
+          ]
+        },
+        {
+          "R": 163,
+          "last_word_source": 4513,
+          "IY": 55388,
+          "indexed_addresses": [
+            55389,
+            55395,
+            55436,
+            55452
+          ]
+        },
+        {
+          "R": 164,
+          "last_word_source": 4514,
+          "IY": 10968,
+          "indexed_addresses": [
+            10969,
+            10975,
+            11016,
+            11032
+          ]
+        },
+        {
+          "R": 165,
+          "last_word_source": 4515,
+          "IY": 25386,
+          "indexed_addresses": [
+            25387,
+            25393,
+            25434,
+            25450
+          ]
+        },
+        {
+          "R": 166,
+          "last_word_source": 4516,
+          "IY": 23651,
+          "indexed_addresses": [
+            23652,
+            23658,
+            23699,
+            23715
+          ]
+        },
+        {
+          "R": 167,
+          "last_word_source": 4517,
+          "IY": 51548,
+          "indexed_addresses": [
+            51549,
+            51555,
+            51596,
+            51612
+          ]
+        },
+        {
+          "R": 168,
+          "last_word_source": 4518,
+          "IY": 32457,
+          "indexed_addresses": [
+            32458,
+            32464,
+            32505,
+            32521
+          ]
+        },
+        {
+          "R": 169,
+          "last_word_source": 4519,
+          "IY": 65150,
+          "indexed_addresses": [
+            65151,
+            65157,
+            65198,
+            65214
+          ]
+        },
+        {
+          "R": 170,
+          "last_word_source": 4520,
+          "IY": 3838,
+          "indexed_addresses": [
+            3839,
+            3845,
+            3886,
+            3902
+          ]
+        },
+        {
+          "R": 171,
+          "last_word_source": 4521,
+          "IY": 270,
+          "indexed_addresses": [
+            271,
+            277,
+            318,
+            334
+          ]
+        },
+        {
+          "R": 172,
+          "last_word_source": 4522,
+          "IY": 1537,
+          "indexed_addresses": [
+            1538,
+            1544,
+            1585,
+            1601
+          ]
+        },
+        {
+          "R": 173,
+          "last_word_source": 4523,
+          "IY": 6,
+          "indexed_addresses": [
+            7,
+            13,
+            54,
+            70
+          ]
+        },
+        {
+          "R": 174,
+          "last_word_source": 4524,
+          "IY": 52224,
+          "indexed_addresses": [
+            52225,
+            52231,
+            52272,
+            52288
+          ]
+        },
+        {
+          "R": 175,
+          "last_word_source": 4525,
+          "IY": 59596,
+          "indexed_addresses": [
+            59597,
+            59603,
+            59644,
+            59660
+          ]
+        },
+        {
+          "R": 176,
+          "last_word_source": 4526,
+          "IY": 6632,
+          "indexed_addresses": [
+            6633,
+            6639,
+            6680,
+            6696
+          ]
+        },
+        {
+          "R": 177,
+          "last_word_source": 4527,
+          "IY": 32281,
+          "indexed_addresses": [
+            32282,
+            32288,
+            32329,
+            32345
+          ]
+        },
+        {
+          "R": 178,
+          "last_word_source": 4528,
+          "IY": 9086,
+          "indexed_addresses": [
+            9087,
+            9093,
+            9134,
+            9150
+          ]
+        },
+        {
+          "R": 179,
+          "last_word_source": 4529,
+          "IY": 65059,
+          "indexed_addresses": [
+            65060,
+            65066,
+            65107,
+            65123
+          ]
+        },
+        {
+          "R": 180,
+          "last_word_source": 4530,
+          "IY": 3582,
+          "indexed_addresses": [
+            3583,
+            3589,
+            3630,
+            3646
+          ]
+        },
+        {
+          "R": 181,
+          "last_word_source": 4531,
+          "IY": 8205,
+          "indexed_addresses": [
+            8206,
+            8212,
+            8253,
+            8269
+          ]
+        },
+        {
+          "R": 182,
+          "last_word_source": 4532,
+          "IY": 61728,
+          "indexed_addresses": [
+            61729,
+            61735,
+            61776,
+            61792
+          ]
+        },
+        {
+          "R": 183,
+          "last_word_source": 4533,
+          "IY": 51697,
+          "indexed_addresses": [
+            51698,
+            51704,
+            51745,
+            51761
+          ]
+        },
+        {
+          "R": 184,
+          "last_word_source": 4534,
+          "IY": 62409,
+          "indexed_addresses": [
+            62410,
+            62416,
+            62457,
+            62473
+          ]
+        },
+        {
+          "R": 185,
+          "last_word_source": 4535,
+          "IY": 16115,
+          "indexed_addresses": [
+            16116,
+            16122,
+            16163,
+            16179
+          ]
+        },
+        {
+          "R": 186,
+          "last_word_source": 4536,
+          "IY": 65342,
+          "indexed_addresses": [
+            65343,
+            65349,
+            65390,
+            65406
+          ]
+        },
+        {
+          "R": 187,
+          "last_word_source": 4537,
+          "IY": 60927,
+          "indexed_addresses": [
+            60928,
+            60934,
+            60975,
+            60991
+          ]
+        },
+        {
+          "R": 188,
+          "last_word_source": 4538,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 189,
+          "last_word_source": 4539,
+          "IY": 45659,
+          "indexed_addresses": [
+            45660,
+            45666,
+            45707,
+            45723
+          ]
+        },
+        {
+          "R": 190,
+          "last_word_source": 4540,
+          "IY": 23730,
+          "indexed_addresses": [
+            23731,
+            23737,
+            23778,
+            23794
+          ]
+        },
+        {
+          "R": 191,
+          "last_word_source": 4541,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 192,
+          "last_word_source": 4542,
+          "IY": 60889,
+          "indexed_addresses": [
+            60890,
+            60896,
+            60937,
+            60953
+          ]
+        },
+        {
+          "R": 193,
+          "last_word_source": 4543,
+          "IY": 19437,
+          "indexed_addresses": [
+            19438,
+            19444,
+            19485,
+            19501
+          ]
+        },
+        {
+          "R": 194,
+          "last_word_source": 4544,
+          "IY": 46155,
+          "indexed_addresses": [
+            46156,
+            46162,
+            46203,
+            46219
+          ]
+        },
+        {
+          "R": 195,
+          "last_word_source": 4545,
+          "IY": 23732,
+          "indexed_addresses": [
+            23733,
+            23739,
+            23780,
+            23796
+          ]
+        },
+        {
+          "R": 196,
+          "last_word_source": 4546,
+          "IY": 60764,
+          "indexed_addresses": [
+            60765,
+            60771,
+            60812,
+            60828
+          ]
+        },
+        {
+          "R": 197,
+          "last_word_source": 4547,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 198,
+          "last_word_source": 4548,
+          "IY": 14427,
+          "indexed_addresses": [
+            14428,
+            14434,
+            14475,
+            14491
+          ]
+        },
+        {
+          "R": 199,
+          "last_word_source": 4549,
+          "IY": 23608,
+          "indexed_addresses": [
+            23609,
+            23615,
+            23656,
+            23672
+          ]
+        },
+        {
+          "R": 200,
+          "last_word_source": 4550,
+          "IY": 10844,
+          "indexed_addresses": [
+            10845,
+            10851,
+            10892,
+            10908
+          ]
+        },
+        {
+          "R": 201,
+          "last_word_source": 4551,
+          "IY": 31530,
+          "indexed_addresses": [
+            31531,
+            31537,
+            31578,
+            31594
+          ]
+        },
+        {
+          "R": 202,
+          "last_word_source": 4552,
+          "IY": 23675,
+          "indexed_addresses": [
+            23676,
+            23682,
+            23723,
+            23739
+          ]
+        },
+        {
+          "R": 203,
+          "last_word_source": 4553,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 204,
+          "last_word_source": 4554,
+          "IY": 18393,
+          "indexed_addresses": [
+            18394,
+            18400,
+            18441,
+            18457
+          ]
+        },
+        {
+          "R": 205,
+          "last_word_source": 4555,
+          "IY": 15943,
+          "indexed_addresses": [
+            15944,
+            15950,
+            15991,
+            16007
+          ]
+        },
+        {
+          "R": 206,
+          "last_word_source": 4556,
+          "IY": 1854,
+          "indexed_addresses": [
+            1855,
+            1861,
+            1902,
+            1918
+          ]
+        },
+        {
+          "R": 207,
+          "last_word_source": 4557,
+          "IY": 54023,
+          "indexed_addresses": [
+            54024,
+            54030,
+            54071,
+            54087
+          ]
+        },
+        {
+          "R": 208,
+          "last_word_source": 4558,
+          "IY": 65235,
+          "indexed_addresses": [
+            65236,
+            65242,
+            65283,
+            65299
+          ]
+        },
+        {
+          "R": 209,
+          "last_word_source": 4559,
+          "IY": 16126,
+          "indexed_addresses": [
+            16127,
+            16133,
+            16174,
+            16190
+          ]
+        },
+        {
+          "R": 210,
+          "last_word_source": 4560,
+          "IY": 16190,
+          "indexed_addresses": [
+            16191,
+            16197,
+            16238,
+            16254
+          ]
+        },
+        {
+          "R": 211,
+          "last_word_source": 4561,
+          "IY": 60735,
+          "indexed_addresses": [
+            60736,
+            60742,
+            60783,
+            60799
+          ]
+        },
+        {
+          "R": 212,
+          "last_word_source": 4562,
+          "IY": 18413,
+          "indexed_addresses": [
+            18414,
+            18420,
+            18461,
+            18477
+          ]
+        },
+        {
+          "R": 213,
+          "last_word_source": 4563,
+          "IY": 71,
+          "indexed_addresses": [
+            72,
+            78,
+            119,
+            135
+          ]
+        },
+        {
+          "R": 214,
+          "last_word_source": 4564,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 215,
+          "last_word_source": 4565,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 216,
+          "last_word_source": 4566,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 217,
+          "last_word_source": 4567,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 218,
+          "last_word_source": 4568,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 219,
+          "last_word_source": 4569,
+          "IY": 25088,
+          "indexed_addresses": [
+            25089,
+            25095,
+            25136,
+            25152
+          ]
+        },
+        {
+          "R": 220,
+          "last_word_source": 4570,
+          "IY": 27490,
+          "indexed_addresses": [
+            27491,
+            27497,
+            27538,
+            27554
+          ]
+        },
+        {
+          "R": 221,
+          "last_word_source": 4571,
+          "IY": 13931,
+          "indexed_addresses": [
+            13932,
+            13938,
+            13979,
+            13995
+          ]
+        },
+        {
+          "R": 222,
+          "last_word_source": 4572,
+          "IY": 566,
+          "indexed_addresses": [
+            567,
+            573,
+            614,
+            630
+          ]
+        },
+        {
+          "R": 223,
+          "last_word_source": 4573,
+          "IY": 11010,
+          "indexed_addresses": [
+            11011,
+            11017,
+            11058,
+            11074
+          ]
+        },
+        {
+          "R": 224,
+          "last_word_source": 4574,
+          "IY": 48171,
+          "indexed_addresses": [
+            48172,
+            48178,
+            48219,
+            48235
+          ]
+        },
+        {
+          "R": 225,
+          "last_word_source": 4575,
+          "IY": 8380,
+          "indexed_addresses": [
+            8381,
+            8387,
+            8428,
+            8444
+          ]
+        },
+        {
+          "R": 226,
+          "last_word_source": 4576,
+          "IY": 64032,
+          "indexed_addresses": [
+            64033,
+            64039,
+            64080,
+            64096
+          ]
+        },
+        {
+          "R": 227,
+          "last_word_source": 4577,
+          "IY": 43002,
+          "indexed_addresses": [
+            43003,
+            43009,
+            43050,
+            43066
+          ]
+        },
+        {
+          "R": 228,
+          "last_word_source": 4578,
+          "IY": 60839,
+          "indexed_addresses": [
+            60840,
+            60846,
+            60887,
+            60903
+          ]
+        },
+        {
+          "R": 229,
+          "last_word_source": 4579,
+          "IY": 21229,
+          "indexed_addresses": [
+            21230,
+            21236,
+            21277,
+            21293
+          ]
+        },
+        {
+          "R": 230,
+          "last_word_source": 4580,
+          "IY": 6482,
+          "indexed_addresses": [
+            6483,
+            6489,
+            6530,
+            6546
+          ]
+        },
+        {
+          "R": 231,
+          "last_word_source": 4581,
+          "IY": 8985,
+          "indexed_addresses": [
+            8986,
+            8992,
+            9033,
+            9049
+          ]
+        },
+        {
+          "R": 232,
+          "last_word_source": 4582,
+          "IY": 12323,
+          "indexed_addresses": [
+            12324,
+            12330,
+            12371,
+            12387
+          ]
+        },
+        {
+          "R": 233,
+          "last_word_source": 4583,
+          "IY": 1584,
+          "indexed_addresses": [
+            1585,
+            1591,
+            1632,
+            1648
+          ]
+        },
+        {
+          "R": 234,
+          "last_word_source": 4584,
+          "IY": 13574,
+          "indexed_addresses": [
+            13575,
+            13581,
+            13622,
+            13638
+          ]
+        },
+        {
+          "R": 235,
+          "last_word_source": 4585,
+          "IY": 10293,
+          "indexed_addresses": [
+            10294,
+            10300,
+            10341,
+            10357
+          ]
+        },
+        {
+          "R": 236,
+          "last_word_source": 4586,
+          "IY": 808,
+          "indexed_addresses": [
+            809,
+            815,
+            856,
+            872
+          ]
+        },
+        {
+          "R": 237,
+          "last_word_source": 4587,
+          "IY": 13571,
+          "indexed_addresses": [
+            13572,
+            13578,
+            13619,
+            13635
+          ]
+        },
+        {
+          "R": 238,
+          "last_word_source": 4588,
+          "IY": 10293,
+          "indexed_addresses": [
+            10294,
+            10300,
+            10341,
+            10357
+          ]
+        },
+        {
+          "R": 239,
+          "last_word_source": 4589,
+          "IY": 62248,
+          "indexed_addresses": [
+            62249,
+            62255,
+            62296,
+            62312
+          ]
+        },
+        {
+          "R": 240,
+          "last_word_source": 4590,
+          "IY": 11251,
+          "indexed_addresses": [
+            11252,
+            11258,
+            11299,
+            11315
+          ]
+        },
+        {
+          "R": 241,
+          "last_word_source": 4591,
+          "IY": 55595,
+          "indexed_addresses": [
+            55596,
+            55602,
+            55643,
+            55659
+          ]
+        },
+        {
+          "R": 242,
+          "last_word_source": 4592,
+          "IY": 60889,
+          "indexed_addresses": [
+            60890,
+            60896,
+            60937,
+            60953
+          ]
+        },
+        {
+          "R": 243,
+          "last_word_source": 4593,
+          "IY": 17389,
+          "indexed_addresses": [
+            17390,
+            17396,
+            17437,
+            17453
+          ]
+        },
+        {
+          "R": 244,
+          "last_word_source": 4594,
+          "IY": 46147,
+          "indexed_addresses": [
+            46148,
+            46154,
+            46195,
+            46211
+          ]
+        },
+        {
+          "R": 245,
+          "last_word_source": 4595,
+          "IY": 23732,
+          "indexed_addresses": [
+            23733,
+            23739,
+            23780,
+            23796
+          ]
+        },
+        {
+          "R": 246,
+          "last_word_source": 4596,
+          "IY": 60764,
+          "indexed_addresses": [
+            60765,
+            60771,
+            60812,
+            60828
+          ]
+        },
+        {
+          "R": 247,
+          "last_word_source": 4597,
+          "IY": 21485,
+          "indexed_addresses": [
+            21486,
+            21492,
+            21533,
+            21549
+          ]
+        },
+        {
+          "R": 248,
+          "last_word_source": 4598,
+          "IY": 14419,
+          "indexed_addresses": [
+            14420,
+            14426,
+            14467,
+            14483
+          ]
+        },
+        {
+          "R": 249,
+          "last_word_source": 4599,
+          "IY": 23608,
+          "indexed_addresses": [
+            23609,
+            23615,
+            23656,
+            23672
+          ]
+        },
+        {
+          "R": 250,
+          "last_word_source": 4600,
+          "IY": 8796,
+          "indexed_addresses": [
+            8797,
+            8803,
+            8844,
+            8860
+          ]
+        },
+        {
+          "R": 251,
+          "last_word_source": 4601,
+          "IY": 31522,
+          "indexed_addresses": [
+            31523,
+            31529,
+            31570,
+            31586
+          ]
+        },
+        {
+          "R": 252,
+          "last_word_source": 4602,
+          "IY": 23675,
+          "indexed_addresses": [
+            23676,
+            23682,
+            23723,
+            23739
+          ]
+        },
+        {
+          "R": 253,
+          "last_word_source": 4603,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 254,
+          "last_word_source": 4604,
+          "IY": 1241,
+          "indexed_addresses": [
+            1242,
+            1248,
+            1289,
+            1305
+          ]
+        },
+        {
+          "R": 255,
+          "last_word_source": 4605,
+          "IY": 10244,
+          "indexed_addresses": [
+            10245,
+            10251,
+            10292,
+            10308
+          ]
+        }
+      ]
+    },
+    {
+      "name": "128-0.rom",
+      "sha256": "3ba308f23b9471d13d9ba30c23030059a9ce5d4b317b85b86274b132651d1425",
+      "profiles": [
+        {
+          "R": 0,
+          "last_word_source": 4350,
+          "IY": 200,
+          "indexed_addresses": [
+            201,
+            207,
+            248,
+            264
+          ]
+        },
+        {
+          "R": 1,
+          "last_word_source": 4351,
+          "IY": 48384,
+          "indexed_addresses": [
+            48385,
+            48391,
+            48432,
+            48448
+          ]
+        },
+        {
+          "R": 2,
+          "last_word_source": 4352,
+          "IY": 189,
+          "indexed_addresses": [
+            190,
+            196,
+            237,
+            253
+          ]
+        },
+        {
+          "R": 3,
+          "last_word_source": 4353,
+          "IY": 45568,
+          "indexed_addresses": [
+            45569,
+            45575,
+            45616,
+            45632
+          ]
+        },
+        {
+          "R": 4,
+          "last_word_source": 4354,
+          "IY": 178,
+          "indexed_addresses": [
+            179,
+            185,
+            226,
+            242
+          ]
+        },
+        {
+          "R": 5,
+          "last_word_source": 4355,
+          "IY": 43008,
+          "indexed_addresses": [
+            43009,
+            43015,
+            43056,
+            43072
+          ]
+        },
+        {
+          "R": 6,
+          "last_word_source": 4356,
+          "IY": 168,
+          "indexed_addresses": [
+            169,
+            175,
+            216,
+            232
+          ]
+        },
+        {
+          "R": 7,
+          "last_word_source": 4357,
+          "IY": 40704,
+          "indexed_addresses": [
+            40705,
+            40711,
+            40752,
+            40768
+          ]
+        },
+        {
+          "R": 8,
+          "last_word_source": 4358,
+          "IY": 159,
+          "indexed_addresses": [
+            160,
+            166,
+            207,
+            223
+          ]
+        },
+        {
+          "R": 9,
+          "last_word_source": 4359,
+          "IY": 38400,
+          "indexed_addresses": [
+            38401,
+            38407,
+            38448,
+            38464
+          ]
+        },
+        {
+          "R": 10,
+          "last_word_source": 4360,
+          "IY": 150,
+          "indexed_addresses": [
+            151,
+            157,
+            198,
+            214
+          ]
+        },
+        {
+          "R": 11,
+          "last_word_source": 4361,
+          "IY": 36096,
+          "indexed_addresses": [
+            36097,
+            36103,
+            36144,
+            36160
+          ]
+        },
+        {
+          "R": 12,
+          "last_word_source": 4362,
+          "IY": 141,
+          "indexed_addresses": [
+            142,
+            148,
+            189,
+            205
+          ]
+        },
+        {
+          "R": 13,
+          "last_word_source": 4363,
+          "IY": 34048,
+          "indexed_addresses": [
+            34049,
+            34055,
+            34096,
+            34112
+          ]
+        },
+        {
+          "R": 14,
+          "last_word_source": 4364,
+          "IY": 133,
+          "indexed_addresses": [
+            134,
+            140,
+            181,
+            197
+          ]
+        },
+        {
+          "R": 15,
+          "last_word_source": 4365,
+          "IY": 32256,
+          "indexed_addresses": [
+            32257,
+            32263,
+            32304,
+            32320
+          ]
+        },
+        {
+          "R": 16,
+          "last_word_source": 4366,
+          "IY": 126,
+          "indexed_addresses": [
+            127,
+            133,
+            174,
+            190
+          ]
+        },
+        {
+          "R": 17,
+          "last_word_source": 4367,
+          "IY": 30464,
+          "indexed_addresses": [
+            30465,
+            30471,
+            30512,
+            30528
+          ]
+        },
+        {
+          "R": 18,
+          "last_word_source": 4368,
+          "IY": 119,
+          "indexed_addresses": [
+            120,
+            126,
+            167,
+            183
+          ]
+        },
+        {
+          "R": 19,
+          "last_word_source": 4369,
+          "IY": 28672,
+          "indexed_addresses": [
+            28673,
+            28679,
+            28720,
+            28736
+          ]
+        },
+        {
+          "R": 20,
+          "last_word_source": 4370,
+          "IY": 112,
+          "indexed_addresses": [
+            113,
+            119,
+            160,
+            176
+          ]
+        },
+        {
+          "R": 21,
+          "last_word_source": 4371,
+          "IY": 27136,
+          "indexed_addresses": [
+            27137,
+            27143,
+            27184,
+            27200
+          ]
+        },
+        {
+          "R": 22,
+          "last_word_source": 4372,
+          "IY": 106,
+          "indexed_addresses": [
+            107,
+            113,
+            154,
+            170
+          ]
+        },
+        {
+          "R": 23,
+          "last_word_source": 4373,
+          "IY": 25600,
+          "indexed_addresses": [
+            25601,
+            25607,
+            25648,
+            25664
+          ]
+        },
+        {
+          "R": 24,
+          "last_word_source": 4374,
+          "IY": 100,
+          "indexed_addresses": [
+            101,
+            107,
+            148,
+            164
+          ]
+        },
+        {
+          "R": 25,
+          "last_word_source": 4375,
+          "IY": 24064,
+          "indexed_addresses": [
+            24065,
+            24071,
+            24112,
+            24128
+          ]
+        },
+        {
+          "R": 26,
+          "last_word_source": 4376,
+          "IY": 94,
+          "indexed_addresses": [
+            95,
+            101,
+            142,
+            158
+          ]
+        },
+        {
+          "R": 27,
+          "last_word_source": 4377,
+          "IY": 22784,
+          "indexed_addresses": [
+            22785,
+            22791,
+            22832,
+            22848
+          ]
+        },
+        {
+          "R": 28,
+          "last_word_source": 4378,
+          "IY": 89,
+          "indexed_addresses": [
+            90,
+            96,
+            137,
+            153
+          ]
+        },
+        {
+          "R": 29,
+          "last_word_source": 4379,
+          "IY": 21504,
+          "indexed_addresses": [
+            21505,
+            21511,
+            21552,
+            21568
+          ]
+        },
+        {
+          "R": 30,
+          "last_word_source": 4380,
+          "IY": 84,
+          "indexed_addresses": [
+            85,
+            91,
+            132,
+            148
+          ]
+        },
+        {
+          "R": 31,
+          "last_word_source": 4381,
+          "IY": 20224,
+          "indexed_addresses": [
+            20225,
+            20231,
+            20272,
+            20288
+          ]
+        },
+        {
+          "R": 32,
+          "last_word_source": 4382,
+          "IY": 79,
+          "indexed_addresses": [
+            80,
+            86,
+            127,
+            143
+          ]
+        },
+        {
+          "R": 33,
+          "last_word_source": 4383,
+          "IY": 19200,
+          "indexed_addresses": [
+            19201,
+            19207,
+            19248,
+            19264
+          ]
+        },
+        {
+          "R": 34,
+          "last_word_source": 4384,
+          "IY": 75,
+          "indexed_addresses": [
+            76,
+            82,
+            123,
+            139
+          ]
+        },
+        {
+          "R": 35,
+          "last_word_source": 4385,
+          "IY": 18176,
+          "indexed_addresses": [
+            18177,
+            18183,
+            18224,
+            18240
+          ]
+        },
+        {
+          "R": 36,
+          "last_word_source": 4386,
+          "IY": 71,
+          "indexed_addresses": [
+            72,
+            78,
+            119,
+            135
+          ]
+        },
+        {
+          "R": 37,
+          "last_word_source": 4387,
+          "IY": 17152,
+          "indexed_addresses": [
+            17153,
+            17159,
+            17200,
+            17216
+          ]
+        },
+        {
+          "R": 38,
+          "last_word_source": 4388,
+          "IY": 67,
+          "indexed_addresses": [
+            68,
+            74,
+            115,
+            131
+          ]
+        },
+        {
+          "R": 39,
+          "last_word_source": 4389,
+          "IY": 16128,
+          "indexed_addresses": [
+            16129,
+            16135,
+            16176,
+            16192
+          ]
+        },
+        {
+          "R": 40,
+          "last_word_source": 4390,
+          "IY": 63,
+          "indexed_addresses": [
+            64,
+            70,
+            111,
+            127
+          ]
+        },
+        {
+          "R": 41,
+          "last_word_source": 4391,
+          "IY": 15104,
+          "indexed_addresses": [
+            15105,
+            15111,
+            15152,
+            15168
+          ]
+        },
+        {
+          "R": 42,
+          "last_word_source": 4392,
+          "IY": 59,
+          "indexed_addresses": [
+            60,
+            66,
+            107,
+            123
+          ]
+        },
+        {
+          "R": 43,
+          "last_word_source": 4393,
+          "IY": 14336,
+          "indexed_addresses": [
+            14337,
+            14343,
+            14384,
+            14400
+          ]
+        },
+        {
+          "R": 44,
+          "last_word_source": 4394,
+          "IY": 56,
+          "indexed_addresses": [
+            57,
+            63,
+            104,
+            120
+          ]
+        },
+        {
+          "R": 45,
+          "last_word_source": 4395,
+          "IY": 13568,
+          "indexed_addresses": [
+            13569,
+            13575,
+            13616,
+            13632
+          ]
+        },
+        {
+          "R": 46,
+          "last_word_source": 4396,
+          "IY": 53,
+          "indexed_addresses": [
+            54,
+            60,
+            101,
+            117
+          ]
+        },
+        {
+          "R": 47,
+          "last_word_source": 4397,
+          "IY": 12800,
+          "indexed_addresses": [
+            12801,
+            12807,
+            12848,
+            12864
+          ]
+        },
+        {
+          "R": 48,
+          "last_word_source": 4398,
+          "IY": 50,
+          "indexed_addresses": [
+            51,
+            57,
+            98,
+            114
+          ]
+        },
+        {
+          "R": 49,
+          "last_word_source": 4399,
+          "IY": 12032,
+          "indexed_addresses": [
+            12033,
+            12039,
+            12080,
+            12096
+          ]
+        },
+        {
+          "R": 50,
+          "last_word_source": 4400,
+          "IY": 47,
+          "indexed_addresses": [
+            48,
+            54,
+            95,
+            111
+          ]
+        },
+        {
+          "R": 51,
+          "last_word_source": 4401,
+          "IY": 11520,
+          "indexed_addresses": [
+            11521,
+            11527,
+            11568,
+            11584
+          ]
+        },
+        {
+          "R": 52,
+          "last_word_source": 4402,
+          "IY": 45,
+          "indexed_addresses": [
+            46,
+            52,
+            93,
+            109
+          ]
+        },
+        {
+          "R": 53,
+          "last_word_source": 4403,
+          "IY": 10752,
+          "indexed_addresses": [
+            10753,
+            10759,
+            10800,
+            10816
+          ]
+        },
+        {
+          "R": 54,
+          "last_word_source": 4404,
+          "IY": 42,
+          "indexed_addresses": [
+            43,
+            49,
+            90,
+            106
+          ]
+        },
+        {
+          "R": 55,
+          "last_word_source": 4405,
+          "IY": 10240,
+          "indexed_addresses": [
+            10241,
+            10247,
+            10288,
+            10304
+          ]
+        },
+        {
+          "R": 56,
+          "last_word_source": 4406,
+          "IY": 40,
+          "indexed_addresses": [
+            41,
+            47,
+            88,
+            104
+          ]
+        },
+        {
+          "R": 57,
+          "last_word_source": 4407,
+          "IY": 9472,
+          "indexed_addresses": [
+            9473,
+            9479,
+            9520,
+            9536
+          ]
+        },
+        {
+          "R": 58,
+          "last_word_source": 4408,
+          "IY": 37,
+          "indexed_addresses": [
+            38,
+            44,
+            85,
+            101
+          ]
+        },
+        {
+          "R": 59,
+          "last_word_source": 4409,
+          "IY": 8960,
+          "indexed_addresses": [
+            8961,
+            8967,
+            9008,
+            9024
+          ]
+        },
+        {
+          "R": 60,
+          "last_word_source": 4410,
+          "IY": 35,
+          "indexed_addresses": [
+            36,
+            42,
+            83,
+            99
+          ]
+        },
+        {
+          "R": 61,
+          "last_word_source": 4411,
+          "IY": 8448,
+          "indexed_addresses": [
+            8449,
+            8455,
+            8496,
+            8512
+          ]
+        },
+        {
+          "R": 62,
+          "last_word_source": 4412,
+          "IY": 33,
+          "indexed_addresses": [
+            34,
+            40,
+            81,
+            97
+          ]
+        },
+        {
+          "R": 63,
+          "last_word_source": 4413,
+          "IY": 7936,
+          "indexed_addresses": [
+            7937,
+            7943,
+            7984,
+            8000
+          ]
+        },
+        {
+          "R": 64,
+          "last_word_source": 4414,
+          "IY": 31,
+          "indexed_addresses": [
+            32,
+            38,
+            79,
+            95
+          ]
+        },
+        {
+          "R": 65,
+          "last_word_source": 4415,
+          "IY": 7680,
+          "indexed_addresses": [
+            7681,
+            7687,
+            7728,
+            7744
+          ]
+        },
+        {
+          "R": 66,
+          "last_word_source": 4416,
+          "IY": 30,
+          "indexed_addresses": [
+            31,
+            37,
+            78,
+            94
+          ]
+        },
+        {
+          "R": 67,
+          "last_word_source": 4417,
+          "IY": 7168,
+          "indexed_addresses": [
+            7169,
+            7175,
+            7216,
+            7232
+          ]
+        },
+        {
+          "R": 68,
+          "last_word_source": 4418,
+          "IY": 28,
+          "indexed_addresses": [
+            29,
+            35,
+            76,
+            92
+          ]
+        },
+        {
+          "R": 69,
+          "last_word_source": 4419,
+          "IY": 6656,
+          "indexed_addresses": [
+            6657,
+            6663,
+            6704,
+            6720
+          ]
+        },
+        {
+          "R": 70,
+          "last_word_source": 4420,
+          "IY": 26,
+          "indexed_addresses": [
+            27,
+            33,
+            74,
+            90
+          ]
+        },
+        {
+          "R": 71,
+          "last_word_source": 4421,
+          "IY": 6400,
+          "indexed_addresses": [
+            6401,
+            6407,
+            6448,
+            6464
+          ]
+        },
+        {
+          "R": 72,
+          "last_word_source": 4422,
+          "IY": 25,
+          "indexed_addresses": [
+            26,
+            32,
+            73,
+            89
+          ]
+        },
+        {
+          "R": 73,
+          "last_word_source": 4423,
+          "IY": 6144,
+          "indexed_addresses": [
+            6145,
+            6151,
+            6192,
+            6208
+          ]
+        },
+        {
+          "R": 74,
+          "last_word_source": 4424,
+          "IY": 24,
+          "indexed_addresses": [
+            25,
+            31,
+            72,
+            88
+          ]
+        },
+        {
+          "R": 75,
+          "last_word_source": 4425,
+          "IY": 5632,
+          "indexed_addresses": [
+            5633,
+            5639,
+            5680,
+            5696
+          ]
+        },
+        {
+          "R": 76,
+          "last_word_source": 4426,
+          "IY": 22,
+          "indexed_addresses": [
+            23,
+            29,
+            70,
+            86
+          ]
+        },
+        {
+          "R": 77,
+          "last_word_source": 4427,
+          "IY": 5376,
+          "indexed_addresses": [
+            5377,
+            5383,
+            5424,
+            5440
+          ]
+        },
+        {
+          "R": 78,
+          "last_word_source": 4428,
+          "IY": 21,
+          "indexed_addresses": [
+            22,
+            28,
+            69,
+            85
+          ]
+        },
+        {
+          "R": 79,
+          "last_word_source": 4429,
+          "IY": 5120,
+          "indexed_addresses": [
+            5121,
+            5127,
+            5168,
+            5184
+          ]
+        },
+        {
+          "R": 80,
+          "last_word_source": 4430,
+          "IY": 20,
+          "indexed_addresses": [
+            21,
+            27,
+            68,
+            84
+          ]
+        },
+        {
+          "R": 81,
+          "last_word_source": 4431,
+          "IY": 4864,
+          "indexed_addresses": [
+            4865,
+            4871,
+            4912,
+            4928
+          ]
+        },
+        {
+          "R": 82,
+          "last_word_source": 4432,
+          "IY": 19,
+          "indexed_addresses": [
+            20,
+            26,
+            67,
+            83
+          ]
+        },
+        {
+          "R": 83,
+          "last_word_source": 4433,
+          "IY": 4608,
+          "indexed_addresses": [
+            4609,
+            4615,
+            4656,
+            4672
+          ]
+        },
+        {
+          "R": 84,
+          "last_word_source": 4434,
+          "IY": 18,
+          "indexed_addresses": [
+            19,
+            25,
+            66,
+            82
+          ]
+        },
+        {
+          "R": 85,
+          "last_word_source": 4435,
+          "IY": 4352,
+          "indexed_addresses": [
+            4353,
+            4359,
+            4400,
+            4416
+          ]
+        },
+        {
+          "R": 86,
+          "last_word_source": 4436,
+          "IY": 17,
+          "indexed_addresses": [
+            18,
+            24,
+            65,
+            81
+          ]
+        },
+        {
+          "R": 87,
+          "last_word_source": 4437,
+          "IY": 4096,
+          "indexed_addresses": [
+            4097,
+            4103,
+            4144,
+            4160
+          ]
+        },
+        {
+          "R": 88,
+          "last_word_source": 4438,
+          "IY": 16,
+          "indexed_addresses": [
+            17,
+            23,
+            64,
+            80
+          ]
+        },
+        {
+          "R": 89,
+          "last_word_source": 4439,
+          "IY": 3840,
+          "indexed_addresses": [
+            3841,
+            3847,
+            3888,
+            3904
+          ]
+        },
+        {
+          "R": 90,
+          "last_word_source": 4440,
+          "IY": 15,
+          "indexed_addresses": [
+            16,
+            22,
+            63,
+            79
+          ]
+        },
+        {
+          "R": 91,
+          "last_word_source": 4441,
+          "IY": 3584,
+          "indexed_addresses": [
+            3585,
+            3591,
+            3632,
+            3648
+          ]
+        },
+        {
+          "R": 92,
+          "last_word_source": 4442,
+          "IY": 14,
+          "indexed_addresses": [
+            15,
+            21,
+            62,
+            78
+          ]
+        },
+        {
+          "R": 93,
+          "last_word_source": 4443,
+          "IY": 3328,
+          "indexed_addresses": [
+            3329,
+            3335,
+            3376,
+            3392
+          ]
+        },
+        {
+          "R": 94,
+          "last_word_source": 4444,
+          "IY": 13,
+          "indexed_addresses": [
+            14,
+            20,
+            61,
+            77
+          ]
+        },
+        {
+          "R": 95,
+          "last_word_source": 4445,
+          "IY": 3072,
+          "indexed_addresses": [
+            3073,
+            3079,
+            3120,
+            3136
+          ]
+        },
+        {
+          "R": 96,
+          "last_word_source": 4446,
+          "IY": 12,
+          "indexed_addresses": [
+            13,
+            19,
+            60,
+            76
+          ]
+        },
+        {
+          "R": 97,
+          "last_word_source": 4447,
+          "IY": 3072,
+          "indexed_addresses": [
+            3073,
+            3079,
+            3120,
+            3136
+          ]
+        },
+        {
+          "R": 98,
+          "last_word_source": 4448,
+          "IY": 12,
+          "indexed_addresses": [
+            13,
+            19,
+            60,
+            76
+          ]
+        },
+        {
+          "R": 99,
+          "last_word_source": 4449,
+          "IY": 2816,
+          "indexed_addresses": [
+            2817,
+            2823,
+            2864,
+            2880
+          ]
+        },
+        {
+          "R": 100,
+          "last_word_source": 4450,
+          "IY": 11,
+          "indexed_addresses": [
+            12,
+            18,
+            59,
+            75
+          ]
+        },
+        {
+          "R": 101,
+          "last_word_source": 4451,
+          "IY": 2816,
+          "indexed_addresses": [
+            2817,
+            2823,
+            2864,
+            2880
+          ]
+        },
+        {
+          "R": 102,
+          "last_word_source": 4452,
+          "IY": 11,
+          "indexed_addresses": [
+            12,
+            18,
+            59,
+            75
+          ]
+        },
+        {
+          "R": 103,
+          "last_word_source": 4453,
+          "IY": 2560,
+          "indexed_addresses": [
+            2561,
+            2567,
+            2608,
+            2624
+          ]
+        },
+        {
+          "R": 104,
+          "last_word_source": 4454,
+          "IY": 10,
+          "indexed_addresses": [
+            11,
+            17,
+            58,
+            74
+          ]
+        },
+        {
+          "R": 105,
+          "last_word_source": 4455,
+          "IY": 2304,
+          "indexed_addresses": [
+            2305,
+            2311,
+            2352,
+            2368
+          ]
+        },
+        {
+          "R": 106,
+          "last_word_source": 4456,
+          "IY": 9,
+          "indexed_addresses": [
+            10,
+            16,
+            57,
+            73
+          ]
+        },
+        {
+          "R": 107,
+          "last_word_source": 4457,
+          "IY": 2304,
+          "indexed_addresses": [
+            2305,
+            2311,
+            2352,
+            2368
+          ]
+        },
+        {
+          "R": 108,
+          "last_word_source": 4458,
+          "IY": 9,
+          "indexed_addresses": [
+            10,
+            16,
+            57,
+            73
+          ]
+        },
+        {
+          "R": 109,
+          "last_word_source": 4459,
+          "IY": 2048,
+          "indexed_addresses": [
+            2049,
+            2055,
+            2096,
+            2112
+          ]
+        },
+        {
+          "R": 110,
+          "last_word_source": 4460,
+          "IY": 8,
+          "indexed_addresses": [
+            9,
+            15,
+            56,
+            72
+          ]
+        },
+        {
+          "R": 111,
+          "last_word_source": 4461,
+          "IY": 56576,
+          "indexed_addresses": [
+            56577,
+            56583,
+            56624,
+            56640
+          ]
+        },
+        {
+          "R": 112,
+          "last_word_source": 4462,
+          "IY": 32477,
+          "indexed_addresses": [
+            32478,
+            32484,
+            32525,
+            32541
+          ]
+        },
+        {
+          "R": 113,
+          "last_word_source": 4463,
+          "IY": 382,
+          "indexed_addresses": [
+            383,
+            389,
+            430,
+            446
+          ]
+        },
+        {
+          "R": 114,
+          "last_word_source": 4464,
+          "IY": 46849,
+          "indexed_addresses": [
+            46850,
+            46856,
+            46897,
+            46913
+          ]
+        },
+        {
+          "R": 115,
+          "last_word_source": 4465,
+          "IY": 63671,
+          "indexed_addresses": [
+            63672,
+            63678,
+            63719,
+            63735
+          ]
+        },
+        {
+          "R": 116,
+          "last_word_source": 4466,
+          "IY": 63224,
+          "indexed_addresses": [
+            63225,
+            63231,
+            63272,
+            63288
+          ]
+        },
+        {
+          "R": 117,
+          "last_word_source": 4467,
+          "IY": 37110,
+          "indexed_addresses": [
+            37111,
+            37117,
+            37158,
+            37174
+          ]
+        },
+        {
+          "R": 118,
+          "last_word_source": 4468,
+          "IY": 52624,
+          "indexed_addresses": [
+            52625,
+            52631,
+            52672,
+            52688
+          ]
+        },
+        {
+          "R": 119,
+          "last_word_source": 4469,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 120,
+          "last_word_source": 4470,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 121,
+          "last_word_source": 4471,
+          "IY": 56593,
+          "indexed_addresses": [
+            56594,
+            56600,
+            56641,
+            56657
+          ]
+        },
+        {
+          "R": 122,
+          "last_word_source": 4472,
+          "IY": 32477,
+          "indexed_addresses": [
+            32478,
+            32484,
+            32525,
+            32541
+          ]
+        },
+        {
+          "R": 123,
+          "last_word_source": 4473,
+          "IY": 126,
+          "indexed_addresses": [
+            127,
+            133,
+            174,
+            190
+          ]
+        },
+        {
+          "R": 124,
+          "last_word_source": 4474,
+          "IY": 52480,
+          "indexed_addresses": [
+            52481,
+            52487,
+            52528,
+            52544
+          ]
+        },
+        {
+          "R": 125,
+          "last_word_source": 4475,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 126,
+          "last_word_source": 4476,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 127,
+          "last_word_source": 4477,
+          "IY": 56593,
+          "indexed_addresses": [
+            56594,
+            56600,
+            56641,
+            56657
+          ]
+        },
+        {
+          "R": 128,
+          "last_word_source": 4478,
+          "IY": 32477,
+          "indexed_addresses": [
+            32478,
+            32484,
+            32525,
+            32541
+          ]
+        },
+        {
+          "R": 129,
+          "last_word_source": 4479,
+          "IY": 1150,
+          "indexed_addresses": [
+            1151,
+            1157,
+            1198,
+            1214
+          ]
+        },
+        {
+          "R": 130,
+          "last_word_source": 4480,
+          "IY": 51972,
+          "indexed_addresses": [
+            51973,
+            51979,
+            52020,
+            52036
+          ]
+        },
+        {
+          "R": 131,
+          "last_word_source": 4481,
+          "IY": 42955,
+          "indexed_addresses": [
+            42956,
+            42962,
+            43003,
+            43019
+          ]
+        },
+        {
+          "R": 132,
+          "last_word_source": 4482,
+          "IY": 52135,
+          "indexed_addresses": [
+            52136,
+            52142,
+            52183,
+            52199
+          ]
+        },
+        {
+          "R": 133,
+          "last_word_source": 4483,
+          "IY": 10187,
+          "indexed_addresses": [
+            10188,
+            10194,
+            10235,
+            10251
+          ]
+        },
+        {
+          "R": 134,
+          "last_word_source": 4484,
+          "IY": 52007,
+          "indexed_addresses": [
+            52008,
+            52014,
+            52055,
+            52071
+          ]
+        },
+        {
+          "R": 135,
+          "last_word_source": 4485,
+          "IY": 10187,
+          "indexed_addresses": [
+            10188,
+            10194,
+            10235,
+            10251
+          ]
+        },
+        {
+          "R": 136,
+          "last_word_source": 4486,
+          "IY": 52007,
+          "indexed_addresses": [
+            52008,
+            52014,
+            52055,
+            52071
+          ]
+        },
+        {
+          "R": 137,
+          "last_word_source": 4487,
+          "IY": 10187,
+          "indexed_addresses": [
+            10188,
+            10194,
+            10235,
+            10251
+          ]
+        },
+        {
+          "R": 138,
+          "last_word_source": 4488,
+          "IY": 52519,
+          "indexed_addresses": [
+            52520,
+            52526,
+            52567,
+            52583
+          ]
+        },
+        {
+          "R": 139,
+          "last_word_source": 4489,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 140,
+          "last_word_source": 4490,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 141,
+          "last_word_source": 4491,
+          "IY": 51473,
+          "indexed_addresses": [
+            51474,
+            51480,
+            51521,
+            51537
+          ]
+        },
+        {
+          "R": 142,
+          "last_word_source": 4492,
+          "IY": 56777,
+          "indexed_addresses": [
+            56778,
+            56784,
+            56825,
+            56841
+          ]
+        },
+        {
+          "R": 143,
+          "last_word_source": 4493,
+          "IY": 32477,
+          "indexed_addresses": [
+            32478,
+            32484,
+            32525,
+            32541
+          ]
+        },
+        {
+          "R": 144,
+          "last_word_source": 4494,
+          "IY": 382,
+          "indexed_addresses": [
+            383,
+            389,
+            430,
+            446
+          ]
+        },
+        {
+          "R": 145,
+          "last_word_source": 4495,
+          "IY": 46849,
+          "indexed_addresses": [
+            46850,
+            46856,
+            46897,
+            46913
+          ]
+        },
+        {
+          "R": 146,
+          "last_word_source": 4496,
+          "IY": 63671,
+          "indexed_addresses": [
+            63672,
+            63678,
+            63719,
+            63735
+          ]
+        },
+        {
+          "R": 147,
+          "last_word_source": 4497,
+          "IY": 63224,
+          "indexed_addresses": [
+            63225,
+            63231,
+            63272,
+            63288
+          ]
+        },
+        {
+          "R": 148,
+          "last_word_source": 4498,
+          "IY": 33014,
+          "indexed_addresses": [
+            33015,
+            33021,
+            33062,
+            33078
+          ]
+        },
+        {
+          "R": 149,
+          "last_word_source": 4499,
+          "IY": 52608,
+          "indexed_addresses": [
+            52609,
+            52615,
+            52656,
+            52672
+          ]
+        },
+        {
+          "R": 150,
+          "last_word_source": 4500,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 151,
+          "last_word_source": 4501,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 152,
+          "last_word_source": 4502,
+          "IY": 56593,
+          "indexed_addresses": [
+            56594,
+            56600,
+            56641,
+            56657
+          ]
+        },
+        {
+          "R": 153,
+          "last_word_source": 4503,
+          "IY": 32477,
+          "indexed_addresses": [
+            32478,
+            32484,
+            32525,
+            32541
+          ]
+        },
+        {
+          "R": 154,
+          "last_word_source": 4504,
+          "IY": 126,
+          "indexed_addresses": [
+            127,
+            133,
+            174,
+            190
+          ]
+        },
+        {
+          "R": 155,
+          "last_word_source": 4505,
+          "IY": 52480,
+          "indexed_addresses": [
+            52481,
+            52487,
+            52528,
+            52544
+          ]
+        },
+        {
+          "R": 156,
+          "last_word_source": 4506,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 157,
+          "last_word_source": 4507,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 158,
+          "last_word_source": 4508,
+          "IY": 15889,
+          "indexed_addresses": [
+            15890,
+            15896,
+            15937,
+            15953
+          ]
+        },
+        {
+          "R": 159,
+          "last_word_source": 4509,
+          "IY": 16446,
+          "indexed_addresses": [
+            16447,
+            16453,
+            16494,
+            16510
+          ]
+        },
+        {
+          "R": 160,
+          "last_word_source": 4510,
+          "IY": 52544,
+          "indexed_addresses": [
+            52545,
+            52551,
+            52592,
+            52608
+          ]
+        },
+        {
+          "R": 161,
+          "last_word_source": 4511,
+          "IY": 41933,
+          "indexed_addresses": [
+            41934,
+            41940,
+            41981,
+            41997
+          ]
+        },
+        {
+          "R": 162,
+          "last_word_source": 4512,
+          "IY": 4515,
+          "indexed_addresses": [
+            4516,
+            4522,
+            4563,
+            4579
+          ]
+        },
+        {
+          "R": 163,
+          "last_word_source": 4513,
+          "IY": 51473,
+          "indexed_addresses": [
+            51474,
+            51480,
+            51521,
+            51537
+          ]
+        },
+        {
+          "R": 164,
+          "last_word_source": 4514,
+          "IY": 28617,
+          "indexed_addresses": [
+            28618,
+            28624,
+            28665,
+            28681
+          ]
+        },
+        {
+          "R": 165,
+          "last_word_source": 4515,
+          "IY": 367,
+          "indexed_addresses": [
+            368,
+            374,
+            415,
+            431
+          ]
+        },
+        {
+          "R": 166,
+          "last_word_source": 4516,
+          "IY": 64769,
+          "indexed_addresses": [
+            64770,
+            64776,
+            64817,
+            64833
+          ]
+        },
+        {
+          "R": 167,
+          "last_word_source": 4517,
+          "IY": 65533,
+          "indexed_addresses": [
+            65534,
+            4,
+            45,
+            61
+          ]
+        },
+        {
+          "R": 168,
+          "last_word_source": 4518,
+          "IY": 16127,
+          "indexed_addresses": [
+            16128,
+            16134,
+            16175,
+            16191
+          ]
+        },
+        {
+          "R": 169,
+          "last_word_source": 4519,
+          "IY": 3646,
+          "indexed_addresses": [
+            3647,
+            3653,
+            3694,
+            3710
+          ]
+        },
+        {
+          "R": 170,
+          "last_word_source": 4520,
+          "IY": 60686,
+          "indexed_addresses": [
+            60687,
+            60693,
+            60734,
+            60750
+          ]
+        },
+        {
+          "R": 171,
+          "last_word_source": 4521,
+          "IY": 31213,
+          "indexed_addresses": [
+            31214,
+            31220,
+            31261,
+            31277
+          ]
+        },
+        {
+          "R": 172,
+          "last_word_source": 4522,
+          "IY": 377,
+          "indexed_addresses": [
+            378,
+            384,
+            425,
+            441
+          ]
+        },
+        {
+          "R": 173,
+          "last_word_source": 4523,
+          "IY": 64769,
+          "indexed_addresses": [
+            64770,
+            64776,
+            64817,
+            64833
+          ]
+        },
+        {
+          "R": 174,
+          "last_word_source": 4524,
+          "IY": 49149,
+          "indexed_addresses": [
+            49150,
+            49156,
+            49197,
+            49213
+          ]
+        },
+        {
+          "R": 175,
+          "last_word_source": 4525,
+          "IY": 16063,
+          "indexed_addresses": [
+            16064,
+            16070,
+            16111,
+            16127
+          ]
+        },
+        {
+          "R": 176,
+          "last_word_source": 4526,
+          "IY": 64062,
+          "indexed_addresses": [
+            64063,
+            64069,
+            64110,
+            64126
+          ]
+        },
+        {
+          "R": 177,
+          "last_word_source": 4527,
+          "IY": 60922,
+          "indexed_addresses": [
+            60923,
+            60929,
+            60970,
+            60986
+          ]
+        },
+        {
+          "R": 178,
+          "last_word_source": 4528,
+          "IY": 31213,
+          "indexed_addresses": [
+            31214,
+            31220,
+            31261,
+            31277
+          ]
+        },
+        {
+          "R": 179,
+          "last_word_source": 4529,
+          "IY": 7801,
+          "indexed_addresses": [
+            7802,
+            7808,
+            7849,
+            7865
+          ]
+        },
+        {
+          "R": 180,
+          "last_word_source": 4530,
+          "IY": 798,
+          "indexed_addresses": [
+            799,
+            805,
+            846,
+            862
+          ]
+        },
+        {
+          "R": 181,
+          "last_word_source": 4531,
+          "IY": 7427,
+          "indexed_addresses": [
+            7428,
+            7434,
+            7475,
+            7491
+          ]
+        },
+        {
+          "R": 182,
+          "last_word_source": 4532,
+          "IY": 8221,
+          "indexed_addresses": [
+            8222,
+            8228,
+            8269,
+            8285
+          ]
+        },
+        {
+          "R": 183,
+          "last_word_source": 4533,
+          "IY": 64800,
+          "indexed_addresses": [
+            64801,
+            64807,
+            64848,
+            64864
+          ]
+        },
+        {
+          "R": 184,
+          "last_word_source": 4534,
+          "IY": 253,
+          "indexed_addresses": [
+            254,
+            260,
+            301,
+            317
+          ]
+        },
+        {
+          "R": 185,
+          "last_word_source": 4535,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 186,
+          "last_word_source": 4536,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 187,
+          "last_word_source": 4537,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 188,
+          "last_word_source": 4538,
+          "IY": 32000,
+          "indexed_addresses": [
+            32001,
+            32007,
+            32048,
+            32064
+          ]
+        },
+        {
+          "R": 189,
+          "last_word_source": 4539,
+          "IY": 5757,
+          "indexed_addresses": [
+            5758,
+            5764,
+            5805,
+            5821
+          ]
+        },
+        {
+          "R": 190,
+          "last_word_source": 4540,
+          "IY": 2070,
+          "indexed_addresses": [
+            2071,
+            2077,
+            2118,
+            2134
+          ]
+        },
+        {
+          "R": 191,
+          "last_word_source": 4541,
+          "IY": 7944,
+          "indexed_addresses": [
+            7945,
+            7951,
+            7992,
+            8008
+          ]
+        },
+        {
+          "R": 192,
+          "last_word_source": 4542,
+          "IY": 28447,
+          "indexed_addresses": [
+            28448,
+            28454,
+            28495,
+            28511
+          ]
+        },
+        {
+          "R": 193,
+          "last_word_source": 4543,
+          "IY": 53871,
+          "indexed_addresses": [
+            53872,
+            53878,
+            53919,
+            53935
+          ]
+        },
+        {
+          "R": 194,
+          "last_word_source": 4544,
+          "IY": 51666,
+          "indexed_addresses": [
+            51667,
+            51673,
+            51714,
+            51730
+          ]
+        },
+        {
+          "R": 195,
+          "last_word_source": 4545,
+          "IY": 4553,
+          "indexed_addresses": [
+            4554,
+            4560,
+            4601,
+            4617
+          ]
+        },
+        {
+          "R": 196,
+          "last_word_source": 4546,
+          "IY": 15889,
+          "indexed_addresses": [
+            15890,
+            15896,
+            15937,
+            15953
+          ]
+        },
+        {
+          "R": 197,
+          "last_word_source": 4547,
+          "IY": 65086,
+          "indexed_addresses": [
+            65087,
+            65093,
+            65134,
+            65150
+          ]
+        },
+        {
+          "R": 198,
+          "last_word_source": 4548,
+          "IY": 60926,
+          "indexed_addresses": [
+            60927,
+            60933,
+            60974,
+            60990
+          ]
+        },
+        {
+          "R": 199,
+          "last_word_source": 4549,
+          "IY": 31213,
+          "indexed_addresses": [
+            31214,
+            31220,
+            31261,
+            31277
+          ]
+        },
+        {
+          "R": 200,
+          "last_word_source": 4550,
+          "IY": 6265,
+          "indexed_addresses": [
+            6266,
+            6272,
+            6313,
+            6329
+          ]
+        },
+        {
+          "R": 201,
+          "last_word_source": 4551,
+          "IY": 1560,
+          "indexed_addresses": [
+            1561,
+            1567,
+            1608,
+            1624
+          ]
+        },
+        {
+          "R": 202,
+          "last_word_source": 4552,
+          "IY": 15878,
+          "indexed_addresses": [
+            15879,
+            15885,
+            15926,
+            15942
+          ]
+        },
+        {
+          "R": 203,
+          "last_word_source": 4553,
+          "IY": 64062,
+          "indexed_addresses": [
+            64063,
+            64069,
+            64110,
+            64126
+          ]
+        },
+        {
+          "R": 204,
+          "last_word_source": 4554,
+          "IY": 60922,
+          "indexed_addresses": [
+            60923,
+            60929,
+            60970,
+            60986
+          ]
+        },
+        {
+          "R": 205,
+          "last_word_source": 4555,
+          "IY": 31213,
+          "indexed_addresses": [
+            31214,
+            31220,
+            31261,
+            31277
+          ]
+        },
+        {
+          "R": 206,
+          "last_word_source": 4556,
+          "IY": 6265,
+          "indexed_addresses": [
+            6266,
+            6272,
+            6313,
+            6329
+          ]
+        },
+        {
+          "R": 207,
+          "last_word_source": 4557,
+          "IY": 24,
+          "indexed_addresses": [
+            25,
+            31,
+            72,
+            88
+          ]
+        },
+        {
+          "R": 208,
+          "last_word_source": 4558,
+          "IY": 7680,
+          "indexed_addresses": [
+            7681,
+            7687,
+            7728,
+            7744
+          ]
+        },
+        {
+          "R": 209,
+          "last_word_source": 4559,
+          "IY": 542,
+          "indexed_addresses": [
+            543,
+            549,
+            590,
+            606
+          ]
+        },
+        {
+          "R": 210,
+          "last_word_source": 4560,
+          "IY": 7426,
+          "indexed_addresses": [
+            7427,
+            7433,
+            7474,
+            7490
+          ]
+        },
+        {
+          "R": 211,
+          "last_word_source": 4561,
+          "IY": 8221,
+          "indexed_addresses": [
+            8222,
+            8228,
+            8269,
+            8285
+          ]
+        },
+        {
+          "R": 212,
+          "last_word_source": 4562,
+          "IY": 64800,
+          "indexed_addresses": [
+            64801,
+            64807,
+            64848,
+            64864
+          ]
+        },
+        {
+          "R": 213,
+          "last_word_source": 4563,
+          "IY": 253,
+          "indexed_addresses": [
+            254,
+            260,
+            301,
+            317
+          ]
+        },
+        {
+          "R": 214,
+          "last_word_source": 4564,
+          "IY": 50688,
+          "indexed_addresses": [
+            50689,
+            50695,
+            50736,
+            50752
+          ]
+        },
+        {
+          "R": 215,
+          "last_word_source": 4565,
+          "IY": 198,
+          "indexed_addresses": [
+            199,
+            205,
+            246,
+            262
+          ]
+        },
+        {
+          "R": 216,
+          "last_word_source": 4566,
+          "IY": 32000,
+          "indexed_addresses": [
+            32001,
+            32007,
+            32048,
+            32064
+          ]
+        },
+        {
+          "R": 217,
+          "last_word_source": 4567,
+          "IY": 5501,
+          "indexed_addresses": [
+            5502,
+            5508,
+            5549,
+            5565
+          ]
+        },
+        {
+          "R": 218,
+          "last_word_source": 4568,
+          "IY": 8213,
+          "indexed_addresses": [
+            8214,
+            8220,
+            8261,
+            8277
+          ]
+        },
+        {
+          "R": 219,
+          "last_word_source": 4569,
+          "IY": 58144,
+          "indexed_addresses": [
+            58145,
+            58151,
+            58192,
+            58208
+          ]
+        },
+        {
+          "R": 220,
+          "last_word_source": 4570,
+          "IY": 227,
+          "indexed_addresses": [
+            228,
+            234,
+            275,
+            291
+          ]
+        },
+        {
+          "R": 221,
+          "last_word_source": 4571,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 222,
+          "last_word_source": 4572,
+          "IY": 50688,
+          "indexed_addresses": [
+            50689,
+            50695,
+            50736,
+            50752
+          ]
+        },
+        {
+          "R": 223,
+          "last_word_source": 4573,
+          "IY": 198,
+          "indexed_addresses": [
+            199,
+            205,
+            246,
+            262
+          ]
+        },
+        {
+          "R": 224,
+          "last_word_source": 4574,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 225,
+          "last_word_source": 4575,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 226,
+          "last_word_source": 4576,
+          "IY": 15872,
+          "indexed_addresses": [
+            15873,
+            15879,
+            15920,
+            15936
+          ]
+        },
+        {
+          "R": 227,
+          "last_word_source": 4577,
+          "IY": 65086,
+          "indexed_addresses": [
+            65087,
+            65093,
+            65134,
+            65150
+          ]
+        },
+        {
+          "R": 228,
+          "last_word_source": 4578,
+          "IY": 60926,
+          "indexed_addresses": [
+            60927,
+            60933,
+            60974,
+            60990
+          ]
+        },
+        {
+          "R": 229,
+          "last_word_source": 4579,
+          "IY": 31213,
+          "indexed_addresses": [
+            31214,
+            31220,
+            31261,
+            31277
+          ]
+        },
+        {
+          "R": 230,
+          "last_word_source": 4580,
+          "IY": 7801,
+          "indexed_addresses": [
+            7802,
+            7808,
+            7849,
+            7865
+          ]
+        },
+        {
+          "R": 231,
+          "last_word_source": 4581,
+          "IY": 1566,
+          "indexed_addresses": [
+            1567,
+            1573,
+            1614,
+            1630
+          ]
+        },
+        {
+          "R": 232,
+          "last_word_source": 4582,
+          "IY": 7430,
+          "indexed_addresses": [
+            7431,
+            7437,
+            7478,
+            7494
+          ]
+        },
+        {
+          "R": 233,
+          "last_word_source": 4583,
+          "IY": 8221,
+          "indexed_addresses": [
+            8222,
+            8228,
+            8269,
+            8285
+          ]
+        },
+        {
+          "R": 234,
+          "last_word_source": 4584,
+          "IY": 64800,
+          "indexed_addresses": [
+            64801,
+            64807,
+            64848,
+            64864
+          ]
+        },
+        {
+          "R": 235,
+          "last_word_source": 4585,
+          "IY": 51709,
+          "indexed_addresses": [
+            51710,
+            51716,
+            51757,
+            51773
+          ]
+        },
+        {
+          "R": 236,
+          "last_word_source": 4586,
+          "IY": 8649,
+          "indexed_addresses": [
+            8650,
+            8656,
+            8697,
+            8713
+          ]
+        },
+        {
+          "R": 237,
+          "last_word_source": 4587,
+          "IY": 26145,
+          "indexed_addresses": [
+            26146,
+            26152,
+            26193,
+            26209
+          ]
+        },
+        {
+          "R": 238,
+          "last_word_source": 4588,
+          "IY": 23398,
+          "indexed_addresses": [
+            23399,
+            23405,
+            23446,
+            23462
+          ]
+        },
+        {
+          "R": 239,
+          "last_word_source": 4589,
+          "IY": 52059,
+          "indexed_addresses": [
+            52060,
+            52066,
+            52107,
+            52123
+          ]
+        },
+        {
+          "R": 240,
+          "last_word_source": 4590,
+          "IY": 61131,
+          "indexed_addresses": [
+            61132,
+            61138,
+            61179,
+            61195
+          ]
+        },
+        {
+          "R": 241,
+          "last_word_source": 4591,
+          "IY": 6382,
+          "indexed_addresses": [
+            6383,
+            6389,
+            6430,
+            6446
+          ]
+        },
+        {
+          "R": 242,
+          "last_word_source": 4592,
+          "IY": 4888,
+          "indexed_addresses": [
+            4889,
+            4895,
+            4936,
+            4952
+          ]
+        },
+        {
+          "R": 243,
+          "last_word_source": 4593,
+          "IY": 8467,
+          "indexed_addresses": [
+            8468,
+            8474,
+            8515,
+            8531
+          ]
+        },
+        {
+          "R": 244,
+          "last_word_source": 4594,
+          "IY": 26145,
+          "indexed_addresses": [
+            26146,
+            26152,
+            26193,
+            26209
+          ]
+        },
+        {
+          "R": 245,
+          "last_word_source": 4595,
+          "IY": 23398,
+          "indexed_addresses": [
+            23399,
+            23405,
+            23446,
+            23462
+          ]
+        },
+        {
+          "R": 246,
+          "last_word_source": 4596,
+          "IY": 52059,
+          "indexed_addresses": [
+            52060,
+            52066,
+            52107,
+            52123
+          ]
+        },
+        {
+          "R": 247,
+          "last_word_source": 4597,
+          "IY": 59083,
+          "indexed_addresses": [
+            59084,
+            59090,
+            59131,
+            59147
+          ]
+        },
+        {
+          "R": 248,
+          "last_word_source": 4598,
+          "IY": 6374,
+          "indexed_addresses": [
+            6375,
+            6381,
+            6422,
+            6438
+          ]
+        },
+        {
+          "R": 249,
+          "last_word_source": 4599,
+          "IY": 3096,
+          "indexed_addresses": [
+            3097,
+            3103,
+            3144,
+            3160
+          ]
+        },
+        {
+          "R": 250,
+          "last_word_source": 4600,
+          "IY": 8460,
+          "indexed_addresses": [
+            8461,
+            8467,
+            8508,
+            8524
+          ]
+        },
+        {
+          "R": 251,
+          "last_word_source": 4601,
+          "IY": 26145,
+          "indexed_addresses": [
+            26146,
+            26152,
+            26193,
+            26209
+          ]
+        },
+        {
+          "R": 252,
+          "last_word_source": 4602,
+          "IY": 23398,
+          "indexed_addresses": [
+            23399,
+            23405,
+            23446,
+            23462
+          ]
+        },
+        {
+          "R": 253,
+          "last_word_source": 4603,
+          "IY": 52059,
+          "indexed_addresses": [
+            52060,
+            52066,
+            52107,
+            52123
+          ]
+        },
+        {
+          "R": 254,
+          "last_word_source": 4604,
+          "IY": 65227,
+          "indexed_addresses": [
+            65228,
+            65234,
+            65275,
+            65291
+          ]
+        },
+        {
+          "R": 255,
+          "last_word_source": 4605,
+          "IY": 6398,
+          "indexed_addresses": [
+            6399,
+            6405,
+            6446,
+            6462
+          ]
+        }
+      ]
+    },
+    {
+      "name": "128-1.rom",
+      "sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+      "profiles": [
+        {
+          "R": 0,
+          "last_word_source": 4350,
+          "IY": 4158,
+          "indexed_addresses": [
+            4159,
+            4165,
+            4206,
+            4222
+          ]
+        },
+        {
+          "R": 1,
+          "last_word_source": 4351,
+          "IY": 51984,
+          "indexed_addresses": [
+            51985,
+            51991,
+            52032,
+            52048
+          ]
+        },
+        {
+          "R": 2,
+          "last_word_source": 4352,
+          "IY": 22731,
+          "indexed_addresses": [
+            22732,
+            22738,
+            22779,
+            22795
+          ]
+        },
+        {
+          "R": 3,
+          "last_word_source": 4353,
+          "IY": 8280,
+          "indexed_addresses": [
+            8281,
+            8287,
+            8328,
+            8344
+          ]
+        },
+        {
+          "R": 4,
+          "last_word_source": 4354,
+          "IY": 288,
+          "indexed_addresses": [
+            289,
+            295,
+            336,
+            352
+          ]
+        },
+        {
+          "R": 5,
+          "last_word_source": 4355,
+          "IY": 15361,
+          "indexed_addresses": [
+            15362,
+            15368,
+            15409,
+            15425
+          ]
+        },
+        {
+          "R": 6,
+          "last_word_source": 4356,
+          "IY": 64828,
+          "indexed_addresses": [
+            64829,
+            64835,
+            64876,
+            64892
+          ]
+        },
+        {
+          "R": 7,
+          "last_word_source": 4357,
+          "IY": 29181,
+          "indexed_addresses": [
+            29182,
+            29188,
+            29229,
+            29245
+          ]
+        },
+        {
+          "R": 8,
+          "last_word_source": 4358,
+          "IY": 54129,
+          "indexed_addresses": [
+            54130,
+            54136,
+            54177,
+            54193
+          ]
+        },
+        {
+          "R": 9,
+          "last_word_source": 4359,
+          "IY": 4563,
+          "indexed_addresses": [
+            4564,
+            4570,
+            4611,
+            4627
+          ]
+        },
+        {
+          "R": 10,
+          "last_word_source": 4360,
+          "IY": 3345,
+          "indexed_addresses": [
+            3346,
+            3352,
+            3393,
+            3409
+          ]
+        },
+        {
+          "R": 11,
+          "last_word_source": 4361,
+          "IY": 4365,
+          "indexed_addresses": [
+            4366,
+            4372,
+            4413,
+            4429
+          ]
+        },
+        {
+          "R": 12,
+          "last_word_source": 4362,
+          "IY": 6161,
+          "indexed_addresses": [
+            6162,
+            6168,
+            6209,
+            6225
+          ]
+        },
+        {
+          "R": 13,
+          "last_word_source": 4363,
+          "IY": 1560,
+          "indexed_addresses": [
+            1561,
+            1567,
+            1608,
+            1624
+          ]
+        },
+        {
+          "R": 14,
+          "last_word_source": 4364,
+          "IY": 14854,
+          "indexed_addresses": [
+            14855,
+            14861,
+            14902,
+            14918
+          ]
+        },
+        {
+          "R": 15,
+          "last_word_source": 4365,
+          "IY": 3386,
+          "indexed_addresses": [
+            3387,
+            3393,
+            3434,
+            3450
+          ]
+        },
+        {
+          "R": 16,
+          "last_word_source": 4366,
+          "IY": 23565,
+          "indexed_addresses": [
+            23566,
+            23572,
+            23613,
+            23629
+          ]
+        },
+        {
+          "R": 17,
+          "last_word_source": 4367,
+          "IY": 4444,
+          "indexed_addresses": [
+            4445,
+            4451,
+            4492,
+            4508
+          ]
+        },
+        {
+          "R": 18,
+          "last_word_source": 4368,
+          "IY": 43025,
+          "indexed_addresses": [
+            43026,
+            43032,
+            43073,
+            43089
+          ]
+        },
+        {
+          "R": 19,
+          "last_word_source": 4369,
+          "IY": 4264,
+          "indexed_addresses": [
+            4265,
+            4271,
+            4312,
+            4328
+          ]
+        },
+        {
+          "R": 20,
+          "last_word_source": 4370,
+          "IY": 10768,
+          "indexed_addresses": [
+            10769,
+            10775,
+            10816,
+            10832
+          ]
+        },
+        {
+          "R": 21,
+          "last_word_source": 4371,
+          "IY": 20266,
+          "indexed_addresses": [
+            20267,
+            20273,
+            20314,
+            20330
+          ]
+        },
+        {
+          "R": 22,
+          "last_word_source": 4372,
+          "IY": 23631,
+          "indexed_addresses": [
+            23632,
+            23638,
+            23679,
+            23695
+          ]
+        },
+        {
+          "R": 23,
+          "last_word_source": 4373,
+          "IY": 9052,
+          "indexed_addresses": [
+            9053,
+            9059,
+            9100,
+            9116
+          ]
+        },
+        {
+          "R": 24,
+          "last_word_source": 4374,
+          "IY": 8995,
+          "indexed_addresses": [
+            8996,
+            9002,
+            9043,
+            9059
+          ]
+        },
+        {
+          "R": 25,
+          "last_word_source": 4375,
+          "IY": 29475,
+          "indexed_addresses": [
+            29476,
+            29482,
+            29523,
+            29539
+          ]
+        },
+        {
+          "R": 26,
+          "last_word_source": 4376,
+          "IY": 9075,
+          "indexed_addresses": [
+            9076,
+            9082,
+            9123,
+            9139
+          ]
+        },
+        {
+          "R": 27,
+          "last_word_source": 4377,
+          "IY": 29219,
+          "indexed_addresses": [
+            29220,
+            29226,
+            29267,
+            29283
+          ]
+        },
+        {
+          "R": 28,
+          "last_word_source": 4378,
+          "IY": 14194,
+          "indexed_addresses": [
+            14195,
+            14201,
+            14242,
+            14258
+          ]
+        },
+        {
+          "R": 29,
+          "last_word_source": 4379,
+          "IY": 51511,
+          "indexed_addresses": [
+            51512,
+            51518,
+            51559,
+            51575
+          ]
+        },
+        {
+          "R": 30,
+          "last_word_source": 4380,
+          "IY": 52681,
+          "indexed_addresses": [
+            52682,
+            52688,
+            52729,
+            52745
+          ]
+        },
+        {
+          "R": 31,
+          "last_word_source": 4381,
+          "IY": 19917,
+          "indexed_addresses": [
+            19918,
+            19924,
+            19965,
+            19981
+          ]
+        },
+        {
+          "R": 32,
+          "last_word_source": 4382,
+          "IY": 3405,
+          "indexed_addresses": [
+            3406,
+            3412,
+            3453,
+            3469
+          ]
+        },
+        {
+          "R": 33,
+          "last_word_source": 4383,
+          "IY": 64781,
+          "indexed_addresses": [
+            64782,
+            64788,
+            64829,
+            64845
+          ]
+        },
+        {
+          "R": 34,
+          "last_word_source": 4384,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 35,
+          "last_word_source": 4385,
+          "IY": 715,
+          "indexed_addresses": [
+            716,
+            722,
+            763,
+            779
+          ]
+        },
+        {
+          "R": 36,
+          "last_word_source": 4386,
+          "IY": 40450,
+          "indexed_addresses": [
+            40451,
+            40457,
+            40498,
+            40514
+          ]
+        },
+        {
+          "R": 37,
+          "last_word_source": 4387,
+          "IY": 64926,
+          "indexed_addresses": [
+            64927,
+            64933,
+            64974,
+            64990
+          ]
+        },
+        {
+          "R": 38,
+          "last_word_source": 4388,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 39,
+          "last_word_source": 4389,
+          "IY": 715,
+          "indexed_addresses": [
+            716,
+            722,
+            763,
+            779
+          ]
+        },
+        {
+          "R": 40,
+          "last_word_source": 4390,
+          "IY": 44546,
+          "indexed_addresses": [
+            44547,
+            44553,
+            44594,
+            44610
+          ]
+        },
+        {
+          "R": 41,
+          "last_word_source": 4391,
+          "IY": 10926,
+          "indexed_addresses": [
+            10927,
+            10933,
+            10974,
+            10990
+          ]
+        },
+        {
+          "R": 42,
+          "last_word_source": 4392,
+          "IY": 35370,
+          "indexed_addresses": [
+            35371,
+            35377,
+            35418,
+            35434
+          ]
+        },
+        {
+          "R": 43,
+          "last_word_source": 4393,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 44,
+          "last_word_source": 4394,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 45,
+          "last_word_source": 4395,
+          "IY": 10981,
+          "indexed_addresses": [
+            10982,
+            10988,
+            11029,
+            11045
+          ]
+        },
+        {
+          "R": 46,
+          "last_word_source": 4396,
+          "IY": 15658,
+          "indexed_addresses": [
+            15659,
+            15665,
+            15706,
+            15722
+          ]
+        },
+        {
+          "R": 47,
+          "last_word_source": 4397,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 48,
+          "last_word_source": 4398,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 49,
+          "last_word_source": 4399,
+          "IY": 8677,
+          "indexed_addresses": [
+            8678,
+            8684,
+            8725,
+            8741
+          ]
+        },
+        {
+          "R": 50,
+          "last_word_source": 4400,
+          "IY": 26401,
+          "indexed_addresses": [
+            26402,
+            26408,
+            26449,
+            26465
+          ]
+        },
+        {
+          "R": 51,
+          "last_word_source": 4401,
+          "IY": 4455,
+          "indexed_addresses": [
+            4456,
+            4462,
+            4503,
+            4519
+          ]
+        },
+        {
+          "R": 52,
+          "last_word_source": 4402,
+          "IY": 58641,
+          "indexed_addresses": [
+            58642,
+            58648,
+            58689,
+            58705
+          ]
+        },
+        {
+          "R": 53,
+          "last_word_source": 4403,
+          "IY": 60901,
+          "indexed_addresses": [
+            60902,
+            60908,
+            60949,
+            60965
+          ]
+        },
+        {
+          "R": 54,
+          "last_word_source": 4404,
+          "IY": 29677,
+          "indexed_addresses": [
+            29678,
+            29684,
+            29725,
+            29741
+          ]
+        },
+        {
+          "R": 55,
+          "last_word_source": 4405,
+          "IY": 15731,
+          "indexed_addresses": [
+            15732,
+            15738,
+            15779,
+            15795
+          ]
+        },
+        {
+          "R": 56,
+          "last_word_source": 4406,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 57,
+          "last_word_source": 4407,
+          "IY": 10844,
+          "indexed_addresses": [
+            10845,
+            10851,
+            10892,
+            10908
+          ]
+        },
+        {
+          "R": 58,
+          "last_word_source": 4408,
+          "IY": 33322,
+          "indexed_addresses": [
+            33323,
+            33329,
+            33370,
+            33386
+          ]
+        },
+        {
+          "R": 59,
+          "last_word_source": 4409,
+          "IY": 23682,
+          "indexed_addresses": [
+            23683,
+            23689,
+            23730,
+            23746
+          ]
+        },
+        {
+          "R": 60,
+          "last_word_source": 4410,
+          "IY": 58716,
+          "indexed_addresses": [
+            58717,
+            58723,
+            58764,
+            58780
+          ]
+        },
+        {
+          "R": 61,
+          "last_word_source": 4411,
+          "IY": 14309,
+          "indexed_addresses": [
+            14310,
+            14316,
+            14357,
+            14373
+          ]
+        },
+        {
+          "R": 62,
+          "last_word_source": 4412,
+          "IY": 52535,
+          "indexed_addresses": [
+            52536,
+            52542,
+            52583,
+            52599
+          ]
+        },
+        {
+          "R": 63,
+          "last_word_source": 4413,
+          "IY": 38349,
+          "indexed_addresses": [
+            38350,
+            38356,
+            38397,
+            38413
+          ]
+        },
+        {
+          "R": 64,
+          "last_word_source": 4414,
+          "IY": 4501,
+          "indexed_addresses": [
+            4502,
+            4508,
+            4549,
+            4565
+          ]
+        },
+        {
+          "R": 65,
+          "last_word_source": 4415,
+          "IY": 60177,
+          "indexed_addresses": [
+            60178,
+            60184,
+            60225,
+            60241
+          ]
+        },
+        {
+          "R": 66,
+          "last_word_source": 4416,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 67,
+          "last_word_source": 4417,
+          "IY": 32205,
+          "indexed_addresses": [
+            32206,
+            32212,
+            32253,
+            32269
+          ]
+        },
+        {
+          "R": 68,
+          "last_word_source": 4418,
+          "IY": 6269,
+          "indexed_addresses": [
+            6270,
+            6276,
+            6317,
+            6333
+          ]
+        },
+        {
+          "R": 69,
+          "last_word_source": 4419,
+          "IY": 60184,
+          "indexed_addresses": [
+            60185,
+            60191,
+            60232,
+            60248
+          ]
+        },
+        {
+          "R": 70,
+          "last_word_source": 4420,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 71,
+          "last_word_source": 4421,
+          "IY": 57805,
+          "indexed_addresses": [
+            57806,
+            57812,
+            57853,
+            57869
+          ]
+        },
+        {
+          "R": 72,
+          "last_word_source": 4422,
+          "IY": 6369,
+          "indexed_addresses": [
+            6370,
+            6376,
+            6417,
+            6433
+          ]
+        },
+        {
+          "R": 73,
+          "last_word_source": 4423,
+          "IY": 10776,
+          "indexed_addresses": [
+            10777,
+            10783,
+            10824,
+            10840
+          ]
+        },
+        {
+          "R": 74,
+          "last_word_source": 4424,
+          "IY": 35370,
+          "indexed_addresses": [
+            35371,
+            35377,
+            35418,
+            35434
+          ]
+        },
+        {
+          "R": 75,
+          "last_word_source": 4425,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 76,
+          "last_word_source": 4426,
+          "IY": 58204,
+          "indexed_addresses": [
+            58205,
+            58211,
+            58252,
+            58268
+          ]
+        },
+        {
+          "R": 77,
+          "last_word_source": 4427,
+          "IY": 60387,
+          "indexed_addresses": [
+            60388,
+            60394,
+            60435,
+            60451
+          ]
+        },
+        {
+          "R": 78,
+          "last_word_source": 4428,
+          "IY": 52715,
+          "indexed_addresses": [
+            52716,
+            52722,
+            52763,
+            52779
+          ]
+        },
+        {
+          "R": 79,
+          "last_word_source": 4429,
+          "IY": 19917,
+          "indexed_addresses": [
+            19918,
+            19924,
+            19965,
+            19981
+          ]
+        },
+        {
+          "R": 80,
+          "last_word_source": 4430,
+          "IY": 3405,
+          "indexed_addresses": [
+            3406,
+            3412,
+            3453,
+            3469
+          ]
+        },
+        {
+          "R": 81,
+          "last_word_source": 4431,
+          "IY": 14861,
+          "indexed_addresses": [
+            14862,
+            14868,
+            14909,
+            14925
+          ]
+        },
+        {
+          "R": 82,
+          "last_word_source": 4432,
+          "IY": 35642,
+          "indexed_addresses": [
+            35643,
+            35649,
+            35690,
+            35706
+          ]
+        },
+        {
+          "R": 83,
+          "last_word_source": 4433,
+          "IY": 23691,
+          "indexed_addresses": [
+            23692,
+            23698,
+            23739,
+            23755
+          ]
+        },
+        {
+          "R": 84,
+          "last_word_source": 4434,
+          "IY": 37468,
+          "indexed_addresses": [
+            37469,
+            37475,
+            37516,
+            37532
+          ]
+        },
+        {
+          "R": 85,
+          "last_word_source": 4435,
+          "IY": 14482,
+          "indexed_addresses": [
+            14483,
+            14489,
+            14530,
+            14546
+          ]
+        },
+        {
+          "R": 86,
+          "last_word_source": 4436,
+          "IY": 9784,
+          "indexed_addresses": [
+            9785,
+            9791,
+            9832,
+            9848
+          ]
+        },
+        {
+          "R": 87,
+          "last_word_source": 4437,
+          "IY": 8230,
+          "indexed_addresses": [
+            8231,
+            8237,
+            8278,
+            8294
+          ]
+        },
+        {
+          "R": 88,
+          "last_word_source": 4438,
+          "IY": 1568,
+          "indexed_addresses": [
+            1569,
+            1575,
+            1616,
+            1632
+          ]
+        },
+        {
+          "R": 89,
+          "last_word_source": 4439,
+          "IY": 31494,
+          "indexed_addresses": [
+            31495,
+            31501,
+            31542,
+            31558
+          ]
+        },
+        {
+          "R": 90,
+          "last_word_source": 4440,
+          "IY": 64891,
+          "indexed_addresses": [
+            64892,
+            64898,
+            64939,
+            64955
+          ]
+        },
+        {
+          "R": 91,
+          "last_word_source": 4441,
+          "IY": 38653,
+          "indexed_addresses": [
+            38654,
+            38660,
+            38701,
+            38717
+          ]
+        },
+        {
+          "R": 92,
+          "last_word_source": 4442,
+          "IY": 20630,
+          "indexed_addresses": [
+            20631,
+            20637,
+            20678,
+            20694
+          ]
+        },
+        {
+          "R": 93,
+          "last_word_source": 4443,
+          "IY": 12368,
+          "indexed_addresses": [
+            12369,
+            12375,
+            12416,
+            12432
+          ]
+        },
+        {
+          "R": 94,
+          "last_word_source": 4444,
+          "IY": 7728,
+          "indexed_addresses": [
+            7729,
+            7735,
+            7776,
+            7792
+          ]
+        },
+        {
+          "R": 95,
+          "last_word_source": 4445,
+          "IY": 15902,
+          "indexed_addresses": [
+            15903,
+            15909,
+            15950,
+            15966
+          ]
+        },
+        {
+          "R": 96,
+          "last_word_source": 4446,
+          "IY": 8254,
+          "indexed_addresses": [
+            8255,
+            8261,
+            8302,
+            8318
+          ]
+        },
+        {
+          "R": 97,
+          "last_word_source": 4447,
+          "IY": 54560,
+          "indexed_addresses": [
+            54561,
+            54567,
+            54608,
+            54624
+          ]
+        },
+        {
+          "R": 98,
+          "last_word_source": 4448,
+          "IY": 52693,
+          "indexed_addresses": [
+            52694,
+            52700,
+            52741,
+            52757
+          ]
+        },
+        {
+          "R": 99,
+          "last_word_source": 4449,
+          "IY": 62669,
+          "indexed_addresses": [
+            62670,
+            62676,
+            62717,
+            62733
+          ]
+        },
+        {
+          "R": 100,
+          "last_word_source": 4450,
+          "IY": 2548,
+          "indexed_addresses": [
+            2549,
+            2555,
+            2596,
+            2612
+          ]
+        },
+        {
+          "R": 101,
+          "last_word_source": 4451,
+          "IY": 53513,
+          "indexed_addresses": [
+            53514,
+            53520,
+            53561,
+            53577
+          ]
+        },
+        {
+          "R": 102,
+          "last_word_source": 4452,
+          "IY": 6353,
+          "indexed_addresses": [
+            6354,
+            6360,
+            6401,
+            6417
+          ]
+        },
+        {
+          "R": 103,
+          "last_word_source": 4453,
+          "IY": 59672,
+          "indexed_addresses": [
+            59673,
+            59679,
+            59720,
+            59736
+          ]
+        },
+        {
+          "R": 104,
+          "last_word_source": 4454,
+          "IY": 5865,
+          "indexed_addresses": [
+            5866,
+            5872,
+            5913,
+            5929
+          ]
+        },
+        {
+          "R": 105,
+          "last_word_source": 4455,
+          "IY": 22,
+          "indexed_addresses": [
+            23,
+            29,
+            70,
+            86
+          ]
+        },
+        {
+          "R": 106,
+          "last_word_source": 4456,
+          "IY": 64768,
+          "indexed_addresses": [
+            64769,
+            64775,
+            64816,
+            64832
+          ]
+        },
+        {
+          "R": 107,
+          "last_word_source": 4457,
+          "IY": 24317,
+          "indexed_addresses": [
+            24318,
+            24324,
+            24365,
+            24381
+          ]
+        },
+        {
+          "R": 108,
+          "last_word_source": 4458,
+          "IY": 65118,
+          "indexed_addresses": [
+            65119,
+            65125,
+            65166,
+            65182
+          ]
+        },
+        {
+          "R": 109,
+          "last_word_source": 4459,
+          "IY": 8702,
+          "indexed_addresses": [
+            8703,
+            8709,
+            8750,
+            8766
+          ]
+        },
+        {
+          "R": 110,
+          "last_word_source": 4460,
+          "IY": 36897,
+          "indexed_addresses": [
+            36898,
+            36904,
+            36945,
+            36961
+          ]
+        },
+        {
+          "R": 111,
+          "last_word_source": 4461,
+          "IY": 6800,
+          "indexed_addresses": [
+            6801,
+            6807,
+            6848,
+            6864
+          ]
+        },
+        {
+          "R": 112,
+          "last_word_source": 4462,
+          "IY": 52506,
+          "indexed_addresses": [
+            52507,
+            52513,
+            52554,
+            52570
+          ]
+        },
+        {
+          "R": 113,
+          "last_word_source": 4463,
+          "IY": 46541,
+          "indexed_addresses": [
+            46542,
+            46548,
+            46589,
+            46605
+          ]
+        },
+        {
+          "R": 114,
+          "last_word_source": 4464,
+          "IY": 949,
+          "indexed_addresses": [
+            950,
+            956,
+            997,
+            1013
+          ]
+        },
+        {
+          "R": 115,
+          "last_word_source": 4465,
+          "IY": 64771,
+          "indexed_addresses": [
+            64772,
+            64778,
+            64819,
+            64835
+          ]
+        },
+        {
+          "R": 116,
+          "last_word_source": 4466,
+          "IY": 14077,
+          "indexed_addresses": [
+            14078,
+            14084,
+            14125,
+            14141
+          ]
+        },
+        {
+          "R": 117,
+          "last_word_source": 4467,
+          "IY": 54,
+          "indexed_addresses": [
+            55,
+            61,
+            102,
+            118
+          ]
+        },
+        {
+          "R": 118,
+          "last_word_source": 4468,
+          "IY": 65280,
+          "indexed_addresses": [
+            65281,
+            65287,
+            65328,
+            65344
+          ]
+        },
+        {
+          "R": 119,
+          "last_word_source": 4469,
+          "IY": 60927,
+          "indexed_addresses": [
+            60928,
+            60934,
+            60975,
+            60991
+          ]
+        },
+        {
+          "R": 120,
+          "last_word_source": 4470,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 121,
+          "last_word_source": 4471,
+          "IY": 35419,
+          "indexed_addresses": [
+            35420,
+            35426,
+            35467,
+            35483
+          ]
+        },
+        {
+          "R": 122,
+          "last_word_source": 4472,
+          "IY": 23690,
+          "indexed_addresses": [
+            23691,
+            23697,
+            23738,
+            23754
+          ]
+        },
+        {
+          "R": 123,
+          "last_word_source": 4473,
+          "IY": 6236,
+          "indexed_addresses": [
+            6237,
+            6243,
+            6284,
+            6300
+          ]
+        },
+        {
+          "R": 124,
+          "last_word_source": 4474,
+          "IY": 536,
+          "indexed_addresses": [
+            537,
+            543,
+            584,
+            600
+          ]
+        },
+        {
+          "R": 125,
+          "last_word_source": 4475,
+          "IY": 53506,
+          "indexed_addresses": [
+            53507,
+            53513,
+            53554,
+            53570
+          ]
+        },
+        {
+          "R": 126,
+          "last_word_source": 4476,
+          "IY": 57809,
+          "indexed_addresses": [
+            57810,
+            57816,
+            57857,
+            57873
+          ]
+        },
+        {
+          "R": 127,
+          "last_word_source": 4477,
+          "IY": 57825,
+          "indexed_addresses": [
+            57826,
+            57832,
+            57873,
+            57889
+          ]
+        },
+        {
+          "R": 128,
+          "last_word_source": 4478,
+          "IY": 8929,
+          "indexed_addresses": [
+            8930,
+            8936,
+            8977,
+            8993
+          ]
+        },
+        {
+          "R": 129,
+          "last_word_source": 4479,
+          "IY": 15650,
+          "indexed_addresses": [
+            15651,
+            15657,
+            15698,
+            15714
+          ]
+        },
+        {
+          "R": 130,
+          "last_word_source": 4480,
+          "IY": 23613,
+          "indexed_addresses": [
+            23614,
+            23620,
+            23661,
+            23677
+          ]
+        },
+        {
+          "R": 131,
+          "last_word_source": 4481,
+          "IY": 49500,
+          "indexed_addresses": [
+            49501,
+            49507,
+            49548,
+            49564
+          ]
+        },
+        {
+          "R": 132,
+          "last_word_source": 4482,
+          "IY": 54721,
+          "indexed_addresses": [
+            54722,
+            54728,
+            54769,
+            54785
+          ]
+        },
+        {
+          "R": 133,
+          "last_word_source": 4483,
+          "IY": 52693,
+          "indexed_addresses": [
+            52694,
+            52700,
+            52741,
+            52757
+          ]
+        },
+        {
+          "R": 134,
+          "last_word_source": 4484,
+          "IY": 55757,
+          "indexed_addresses": [
+            55758,
+            55764,
+            55805,
+            55821
+          ]
+        },
+        {
+          "R": 135,
+          "last_word_source": 4485,
+          "IY": 3545,
+          "indexed_addresses": [
+            3546,
+            3552,
+            3593,
+            3609
+          ]
+        },
+        {
+          "R": 136,
+          "last_word_source": 4486,
+          "IY": 57613,
+          "indexed_addresses": [
+            57614,
+            57620,
+            57661,
+            57677
+          ]
+        },
+        {
+          "R": 137,
+          "last_word_source": 4487,
+          "IY": 8929,
+          "indexed_addresses": [
+            8930,
+            8936,
+            8977,
+            8993
+          ]
+        },
+        {
+          "R": 138,
+          "last_word_source": 4488,
+          "IY": 33314,
+          "indexed_addresses": [
+            33315,
+            33321,
+            33362,
+            33378
+          ]
+        },
+        {
+          "R": 139,
+          "last_word_source": 4489,
+          "IY": 23682,
+          "indexed_addresses": [
+            23683,
+            23689,
+            23730,
+            23746
+          ]
+        },
+        {
+          "R": 140,
+          "last_word_source": 4490,
+          "IY": 64860,
+          "indexed_addresses": [
+            64861,
+            64867,
+            64908,
+            64924
+          ]
+        },
+        {
+          "R": 141,
+          "last_word_source": 4491,
+          "IY": 14077,
+          "indexed_addresses": [
+            14078,
+            14084,
+            14125,
+            14141
+          ]
+        },
+        {
+          "R": 142,
+          "last_word_source": 4492,
+          "IY": 9782,
+          "indexed_addresses": [
+            9783,
+            9789,
+            9830,
+            9846
+          ]
+        },
+        {
+          "R": 143,
+          "last_word_source": 4493,
+          "IY": 38,
+          "indexed_addresses": [
+            39,
+            45,
+            86,
+            102
+          ]
+        },
+        {
+          "R": 144,
+          "last_word_source": 4494,
+          "IY": 51456,
+          "indexed_addresses": [
+            51457,
+            51463,
+            51504,
+            51520
+          ]
+        },
+        {
+          "R": 145,
+          "last_word_source": 4495,
+          "IY": 10953,
+          "indexed_addresses": [
+            10954,
+            10960,
+            11001,
+            11017
+          ]
+        },
+        {
+          "R": 146,
+          "last_word_source": 4496,
+          "IY": 24874,
+          "indexed_addresses": [
+            24875,
+            24881,
+            24922,
+            24938
+          ]
+        },
+        {
+          "R": 147,
+          "last_word_source": 4497,
+          "IY": 23649,
+          "indexed_addresses": [
+            23650,
+            23656,
+            23697,
+            23713
+          ]
+        },
+        {
+          "R": 148,
+          "last_word_source": 4498,
+          "IY": 11100,
+          "indexed_addresses": [
+            11101,
+            11107,
+            11148,
+            11164
+          ]
+        },
+        {
+          "R": 149,
+          "last_word_source": 4499,
+          "IY": 42795,
+          "indexed_addresses": [
+            42796,
+            42802,
+            42843,
+            42859
+          ]
+        },
+        {
+          "R": 150,
+          "last_word_source": 4500,
+          "IY": 60839,
+          "indexed_addresses": [
+            60840,
+            60846,
+            60887,
+            60903
+          ]
+        },
+        {
+          "R": 151,
+          "last_word_source": 4501,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 152,
+          "last_word_source": 4502,
+          "IY": 22875,
+          "indexed_addresses": [
+            22876,
+            22882,
+            22923,
+            22939
+          ]
+        },
+        {
+          "R": 153,
+          "last_word_source": 4503,
+          "IY": 23641,
+          "indexed_addresses": [
+            23642,
+            23648,
+            23689,
+            23705
+          ]
+        },
+        {
+          "R": 154,
+          "last_word_source": 4504,
+          "IY": 64860,
+          "indexed_addresses": [
+            64861,
+            64867,
+            64908,
+            64924
+          ]
+        },
+        {
+          "R": 155,
+          "last_word_source": 4505,
+          "IY": 52221,
+          "indexed_addresses": [
+            52222,
+            52228,
+            52269,
+            52285
+          ]
+        },
+        {
+          "R": 156,
+          "last_word_source": 4506,
+          "IY": 14283,
+          "indexed_addresses": [
+            14284,
+            14290,
+            14331,
+            14347
+          ]
+        },
+        {
+          "R": 157,
+          "last_word_source": 4507,
+          "IY": 28215,
+          "indexed_addresses": [
+            28216,
+            28222,
+            28263,
+            28279
+          ]
+        },
+        {
+          "R": 158,
+          "last_word_source": 4508,
+          "IY": 51310,
+          "indexed_addresses": [
+            51311,
+            51317,
+            51358,
+            51374
+          ]
+        },
+        {
+          "R": 159,
+          "last_word_source": 4509,
+          "IY": 60872,
+          "indexed_addresses": [
+            60873,
+            60879,
+            60920,
+            60936
+          ]
+        },
+        {
+          "R": 160,
+          "last_word_source": 4510,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 161,
+          "last_word_source": 4511,
+          "IY": 24923,
+          "indexed_addresses": [
+            24924,
+            24930,
+            24971,
+            24987
+          ]
+        },
+        {
+          "R": 162,
+          "last_word_source": 4512,
+          "IY": 23649,
+          "indexed_addresses": [
+            23650,
+            23656,
+            23697,
+            23713
+          ]
+        },
+        {
+          "R": 163,
+          "last_word_source": 4513,
+          "IY": 55388,
+          "indexed_addresses": [
+            55389,
+            55395,
+            55436,
+            55452
+          ]
+        },
+        {
+          "R": 164,
+          "last_word_source": 4514,
+          "IY": 10968,
+          "indexed_addresses": [
+            10969,
+            10975,
+            11016,
+            11032
+          ]
+        },
+        {
+          "R": 165,
+          "last_word_source": 4515,
+          "IY": 25386,
+          "indexed_addresses": [
+            25387,
+            25393,
+            25434,
+            25450
+          ]
+        },
+        {
+          "R": 166,
+          "last_word_source": 4516,
+          "IY": 23651,
+          "indexed_addresses": [
+            23652,
+            23658,
+            23699,
+            23715
+          ]
+        },
+        {
+          "R": 167,
+          "last_word_source": 4517,
+          "IY": 51548,
+          "indexed_addresses": [
+            51549,
+            51555,
+            51596,
+            51612
+          ]
+        },
+        {
+          "R": 168,
+          "last_word_source": 4518,
+          "IY": 32457,
+          "indexed_addresses": [
+            32458,
+            32464,
+            32505,
+            32521
+          ]
+        },
+        {
+          "R": 169,
+          "last_word_source": 4519,
+          "IY": 65150,
+          "indexed_addresses": [
+            65151,
+            65157,
+            65198,
+            65214
+          ]
+        },
+        {
+          "R": 170,
+          "last_word_source": 4520,
+          "IY": 3838,
+          "indexed_addresses": [
+            3839,
+            3845,
+            3886,
+            3902
+          ]
+        },
+        {
+          "R": 171,
+          "last_word_source": 4521,
+          "IY": 270,
+          "indexed_addresses": [
+            271,
+            277,
+            318,
+            334
+          ]
+        },
+        {
+          "R": 172,
+          "last_word_source": 4522,
+          "IY": 1537,
+          "indexed_addresses": [
+            1538,
+            1544,
+            1585,
+            1601
+          ]
+        },
+        {
+          "R": 173,
+          "last_word_source": 4523,
+          "IY": 6,
+          "indexed_addresses": [
+            7,
+            13,
+            54,
+            70
+          ]
+        },
+        {
+          "R": 174,
+          "last_word_source": 4524,
+          "IY": 52224,
+          "indexed_addresses": [
+            52225,
+            52231,
+            52272,
+            52288
+          ]
+        },
+        {
+          "R": 175,
+          "last_word_source": 4525,
+          "IY": 59596,
+          "indexed_addresses": [
+            59597,
+            59603,
+            59644,
+            59660
+          ]
+        },
+        {
+          "R": 176,
+          "last_word_source": 4526,
+          "IY": 6632,
+          "indexed_addresses": [
+            6633,
+            6639,
+            6680,
+            6696
+          ]
+        },
+        {
+          "R": 177,
+          "last_word_source": 4527,
+          "IY": 32281,
+          "indexed_addresses": [
+            32282,
+            32288,
+            32329,
+            32345
+          ]
+        },
+        {
+          "R": 178,
+          "last_word_source": 4528,
+          "IY": 9086,
+          "indexed_addresses": [
+            9087,
+            9093,
+            9134,
+            9150
+          ]
+        },
+        {
+          "R": 179,
+          "last_word_source": 4529,
+          "IY": 65059,
+          "indexed_addresses": [
+            65060,
+            65066,
+            65107,
+            65123
+          ]
+        },
+        {
+          "R": 180,
+          "last_word_source": 4530,
+          "IY": 3582,
+          "indexed_addresses": [
+            3583,
+            3589,
+            3630,
+            3646
+          ]
+        },
+        {
+          "R": 181,
+          "last_word_source": 4531,
+          "IY": 8205,
+          "indexed_addresses": [
+            8206,
+            8212,
+            8253,
+            8269
+          ]
+        },
+        {
+          "R": 182,
+          "last_word_source": 4532,
+          "IY": 61728,
+          "indexed_addresses": [
+            61729,
+            61735,
+            61776,
+            61792
+          ]
+        },
+        {
+          "R": 183,
+          "last_word_source": 4533,
+          "IY": 51697,
+          "indexed_addresses": [
+            51698,
+            51704,
+            51745,
+            51761
+          ]
+        },
+        {
+          "R": 184,
+          "last_word_source": 4534,
+          "IY": 62409,
+          "indexed_addresses": [
+            62410,
+            62416,
+            62457,
+            62473
+          ]
+        },
+        {
+          "R": 185,
+          "last_word_source": 4535,
+          "IY": 16115,
+          "indexed_addresses": [
+            16116,
+            16122,
+            16163,
+            16179
+          ]
+        },
+        {
+          "R": 186,
+          "last_word_source": 4536,
+          "IY": 65342,
+          "indexed_addresses": [
+            65343,
+            65349,
+            65390,
+            65406
+          ]
+        },
+        {
+          "R": 187,
+          "last_word_source": 4537,
+          "IY": 60927,
+          "indexed_addresses": [
+            60928,
+            60934,
+            60975,
+            60991
+          ]
+        },
+        {
+          "R": 188,
+          "last_word_source": 4538,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 189,
+          "last_word_source": 4539,
+          "IY": 45659,
+          "indexed_addresses": [
+            45660,
+            45666,
+            45707,
+            45723
+          ]
+        },
+        {
+          "R": 190,
+          "last_word_source": 4540,
+          "IY": 23730,
+          "indexed_addresses": [
+            23731,
+            23737,
+            23778,
+            23794
+          ]
+        },
+        {
+          "R": 191,
+          "last_word_source": 4541,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 192,
+          "last_word_source": 4542,
+          "IY": 60889,
+          "indexed_addresses": [
+            60890,
+            60896,
+            60937,
+            60953
+          ]
+        },
+        {
+          "R": 193,
+          "last_word_source": 4543,
+          "IY": 19437,
+          "indexed_addresses": [
+            19438,
+            19444,
+            19485,
+            19501
+          ]
+        },
+        {
+          "R": 194,
+          "last_word_source": 4544,
+          "IY": 46155,
+          "indexed_addresses": [
+            46156,
+            46162,
+            46203,
+            46219
+          ]
+        },
+        {
+          "R": 195,
+          "last_word_source": 4545,
+          "IY": 23732,
+          "indexed_addresses": [
+            23733,
+            23739,
+            23780,
+            23796
+          ]
+        },
+        {
+          "R": 196,
+          "last_word_source": 4546,
+          "IY": 60764,
+          "indexed_addresses": [
+            60765,
+            60771,
+            60812,
+            60828
+          ]
+        },
+        {
+          "R": 197,
+          "last_word_source": 4547,
+          "IY": 23533,
+          "indexed_addresses": [
+            23534,
+            23540,
+            23581,
+            23597
+          ]
+        },
+        {
+          "R": 198,
+          "last_word_source": 4548,
+          "IY": 14427,
+          "indexed_addresses": [
+            14428,
+            14434,
+            14475,
+            14491
+          ]
+        },
+        {
+          "R": 199,
+          "last_word_source": 4549,
+          "IY": 23608,
+          "indexed_addresses": [
+            23609,
+            23615,
+            23656,
+            23672
+          ]
+        },
+        {
+          "R": 200,
+          "last_word_source": 4550,
+          "IY": 10844,
+          "indexed_addresses": [
+            10845,
+            10851,
+            10892,
+            10908
+          ]
+        },
+        {
+          "R": 201,
+          "last_word_source": 4551,
+          "IY": 31530,
+          "indexed_addresses": [
+            31531,
+            31537,
+            31578,
+            31594
+          ]
+        },
+        {
+          "R": 202,
+          "last_word_source": 4552,
+          "IY": 23675,
+          "indexed_addresses": [
+            23676,
+            23682,
+            23723,
+            23739
+          ]
+        },
+        {
+          "R": 203,
+          "last_word_source": 4553,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 204,
+          "last_word_source": 4554,
+          "IY": 18393,
+          "indexed_addresses": [
+            18394,
+            18400,
+            18441,
+            18457
+          ]
+        },
+        {
+          "R": 205,
+          "last_word_source": 4555,
+          "IY": 15943,
+          "indexed_addresses": [
+            15944,
+            15950,
+            15991,
+            16007
+          ]
+        },
+        {
+          "R": 206,
+          "last_word_source": 4556,
+          "IY": 1854,
+          "indexed_addresses": [
+            1855,
+            1861,
+            1902,
+            1918
+          ]
+        },
+        {
+          "R": 207,
+          "last_word_source": 4557,
+          "IY": 54023,
+          "indexed_addresses": [
+            54024,
+            54030,
+            54071,
+            54087
+          ]
+        },
+        {
+          "R": 208,
+          "last_word_source": 4558,
+          "IY": 65235,
+          "indexed_addresses": [
+            65236,
+            65242,
+            65283,
+            65299
+          ]
+        },
+        {
+          "R": 209,
+          "last_word_source": 4559,
+          "IY": 16126,
+          "indexed_addresses": [
+            16127,
+            16133,
+            16174,
+            16190
+          ]
+        },
+        {
+          "R": 210,
+          "last_word_source": 4560,
+          "IY": 16190,
+          "indexed_addresses": [
+            16191,
+            16197,
+            16238,
+            16254
+          ]
+        },
+        {
+          "R": 211,
+          "last_word_source": 4561,
+          "IY": 60735,
+          "indexed_addresses": [
+            60736,
+            60742,
+            60783,
+            60799
+          ]
+        },
+        {
+          "R": 212,
+          "last_word_source": 4562,
+          "IY": 18413,
+          "indexed_addresses": [
+            18414,
+            18420,
+            18461,
+            18477
+          ]
+        },
+        {
+          "R": 213,
+          "last_word_source": 4563,
+          "IY": 71,
+          "indexed_addresses": [
+            72,
+            78,
+            119,
+            135
+          ]
+        },
+        {
+          "R": 214,
+          "last_word_source": 4564,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 215,
+          "last_word_source": 4565,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 216,
+          "last_word_source": 4566,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 217,
+          "last_word_source": 4567,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 218,
+          "last_word_source": 4568,
+          "IY": 0,
+          "indexed_addresses": [
+            1,
+            7,
+            48,
+            64
+          ]
+        },
+        {
+          "R": 219,
+          "last_word_source": 4569,
+          "IY": 25088,
+          "indexed_addresses": [
+            25089,
+            25095,
+            25136,
+            25152
+          ]
+        },
+        {
+          "R": 220,
+          "last_word_source": 4570,
+          "IY": 27490,
+          "indexed_addresses": [
+            27491,
+            27497,
+            27538,
+            27554
+          ]
+        },
+        {
+          "R": 221,
+          "last_word_source": 4571,
+          "IY": 13931,
+          "indexed_addresses": [
+            13932,
+            13938,
+            13979,
+            13995
+          ]
+        },
+        {
+          "R": 222,
+          "last_word_source": 4572,
+          "IY": 566,
+          "indexed_addresses": [
+            567,
+            573,
+            614,
+            630
+          ]
+        },
+        {
+          "R": 223,
+          "last_word_source": 4573,
+          "IY": 11010,
+          "indexed_addresses": [
+            11011,
+            11017,
+            11058,
+            11074
+          ]
+        },
+        {
+          "R": 224,
+          "last_word_source": 4574,
+          "IY": 48171,
+          "indexed_addresses": [
+            48172,
+            48178,
+            48219,
+            48235
+          ]
+        },
+        {
+          "R": 225,
+          "last_word_source": 4575,
+          "IY": 8380,
+          "indexed_addresses": [
+            8381,
+            8387,
+            8428,
+            8444
+          ]
+        },
+        {
+          "R": 226,
+          "last_word_source": 4576,
+          "IY": 64032,
+          "indexed_addresses": [
+            64033,
+            64039,
+            64080,
+            64096
+          ]
+        },
+        {
+          "R": 227,
+          "last_word_source": 4577,
+          "IY": 43002,
+          "indexed_addresses": [
+            43003,
+            43009,
+            43050,
+            43066
+          ]
+        },
+        {
+          "R": 228,
+          "last_word_source": 4578,
+          "IY": 60839,
+          "indexed_addresses": [
+            60840,
+            60846,
+            60887,
+            60903
+          ]
+        },
+        {
+          "R": 229,
+          "last_word_source": 4579,
+          "IY": 21229,
+          "indexed_addresses": [
+            21230,
+            21236,
+            21277,
+            21293
+          ]
+        },
+        {
+          "R": 230,
+          "last_word_source": 4580,
+          "IY": 6482,
+          "indexed_addresses": [
+            6483,
+            6489,
+            6530,
+            6546
+          ]
+        },
+        {
+          "R": 231,
+          "last_word_source": 4581,
+          "IY": 8985,
+          "indexed_addresses": [
+            8986,
+            8992,
+            9033,
+            9049
+          ]
+        },
+        {
+          "R": 232,
+          "last_word_source": 4582,
+          "IY": 12323,
+          "indexed_addresses": [
+            12324,
+            12330,
+            12371,
+            12387
+          ]
+        },
+        {
+          "R": 233,
+          "last_word_source": 4583,
+          "IY": 1584,
+          "indexed_addresses": [
+            1585,
+            1591,
+            1632,
+            1648
+          ]
+        },
+        {
+          "R": 234,
+          "last_word_source": 4584,
+          "IY": 13574,
+          "indexed_addresses": [
+            13575,
+            13581,
+            13622,
+            13638
+          ]
+        },
+        {
+          "R": 235,
+          "last_word_source": 4585,
+          "IY": 10293,
+          "indexed_addresses": [
+            10294,
+            10300,
+            10341,
+            10357
+          ]
+        },
+        {
+          "R": 236,
+          "last_word_source": 4586,
+          "IY": 808,
+          "indexed_addresses": [
+            809,
+            815,
+            856,
+            872
+          ]
+        },
+        {
+          "R": 237,
+          "last_word_source": 4587,
+          "IY": 13571,
+          "indexed_addresses": [
+            13572,
+            13578,
+            13619,
+            13635
+          ]
+        },
+        {
+          "R": 238,
+          "last_word_source": 4588,
+          "IY": 10293,
+          "indexed_addresses": [
+            10294,
+            10300,
+            10341,
+            10357
+          ]
+        },
+        {
+          "R": 239,
+          "last_word_source": 4589,
+          "IY": 62248,
+          "indexed_addresses": [
+            62249,
+            62255,
+            62296,
+            62312
+          ]
+        },
+        {
+          "R": 240,
+          "last_word_source": 4590,
+          "IY": 11251,
+          "indexed_addresses": [
+            11252,
+            11258,
+            11299,
+            11315
+          ]
+        },
+        {
+          "R": 241,
+          "last_word_source": 4591,
+          "IY": 55595,
+          "indexed_addresses": [
+            55596,
+            55602,
+            55643,
+            55659
+          ]
+        },
+        {
+          "R": 242,
+          "last_word_source": 4592,
+          "IY": 60889,
+          "indexed_addresses": [
+            60890,
+            60896,
+            60937,
+            60953
+          ]
+        },
+        {
+          "R": 243,
+          "last_word_source": 4593,
+          "IY": 17389,
+          "indexed_addresses": [
+            17390,
+            17396,
+            17437,
+            17453
+          ]
+        },
+        {
+          "R": 244,
+          "last_word_source": 4594,
+          "IY": 46147,
+          "indexed_addresses": [
+            46148,
+            46154,
+            46195,
+            46211
+          ]
+        },
+        {
+          "R": 245,
+          "last_word_source": 4595,
+          "IY": 23732,
+          "indexed_addresses": [
+            23733,
+            23739,
+            23780,
+            23796
+          ]
+        },
+        {
+          "R": 246,
+          "last_word_source": 4596,
+          "IY": 60764,
+          "indexed_addresses": [
+            60765,
+            60771,
+            60812,
+            60828
+          ]
+        },
+        {
+          "R": 247,
+          "last_word_source": 4597,
+          "IY": 21485,
+          "indexed_addresses": [
+            21486,
+            21492,
+            21533,
+            21549
+          ]
+        },
+        {
+          "R": 248,
+          "last_word_source": 4598,
+          "IY": 14419,
+          "indexed_addresses": [
+            14420,
+            14426,
+            14467,
+            14483
+          ]
+        },
+        {
+          "R": 249,
+          "last_word_source": 4599,
+          "IY": 23608,
+          "indexed_addresses": [
+            23609,
+            23615,
+            23656,
+            23672
+          ]
+        },
+        {
+          "R": 250,
+          "last_word_source": 4600,
+          "IY": 8796,
+          "indexed_addresses": [
+            8797,
+            8803,
+            8844,
+            8860
+          ]
+        },
+        {
+          "R": 251,
+          "last_word_source": 4601,
+          "IY": 31522,
+          "indexed_addresses": [
+            31523,
+            31529,
+            31570,
+            31586
+          ]
+        },
+        {
+          "R": 252,
+          "last_word_source": 4602,
+          "IY": 23675,
+          "indexed_addresses": [
+            23676,
+            23682,
+            23723,
+            23739
+          ]
+        },
+        {
+          "R": 253,
+          "last_word_source": 4603,
+          "IY": 55644,
+          "indexed_addresses": [
+            55645,
+            55651,
+            55692,
+            55708
+          ]
+        },
+        {
+          "R": 254,
+          "last_word_source": 4604,
+          "IY": 1241,
+          "indexed_addresses": [
+            1242,
+            1248,
+            1289,
+            1305
+          ]
+        },
+        {
+          "R": 255,
+          "last_word_source": 4605,
+          "IY": 10244,
+          "indexed_addresses": [
+            10245,
+            10251,
+            10292,
+            10308
+          ]
+        }
+      ]
+    }
+  ],
+  "offsets": [
+    1,
+    7,
+    48,
+    64
+  ],
+  "checked_indexed_addresses": 3072,
+  "record_fields_checked": 52,
+  "field_overlaps": [],
+  "CPU_execution": false,
+  "assumptions": [
+    "IY equals the last two bytes of the 3072-byte ROM noise copy",
+    "source ROM and both last raster bytes remain unchanged until the viewport copy",
+    "only the four named IY displacements, not every ROM memory access"
+  ],
+  "known_tail_alias_95_A72C_control_checked": true,
+  "original_noise_R_is_not_a_direct_OBJECT3D_index": true,
+  "other_ROM_accesses_IRQ_paths_or_native_state_exhausted": false,
+  "global_model_parity_or_target_index_bound_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

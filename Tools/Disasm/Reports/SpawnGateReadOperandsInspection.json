@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "producer_sha256": "0cb93c2fcebb7927b57be299226922cc7c8eef9300b2e2b0b65e98c4b0626850",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 18,
+  "XOR_byte_values_checked": 256,
+  "generated_opcodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    201
+  ],
+  "initial_opcode": 62,
+  "profiles": [
+    {
+      "opcode": 1,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        3
+      ],
+      "distinct_decoded_operations": 256,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 2,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": "BC"
+    },
+    {
+      "opcode": 3,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 4,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 5,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 6,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        2
+      ],
+      "distinct_decoded_operations": 256,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 7,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 62,
+      "generated": false,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        2
+      ],
+      "distinct_decoded_operations": 256,
+      "non_opcode_data_read_addresses": [],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    },
+    {
+      "opcode": 201,
+      "generated": true,
+      "counter_operand_values_checked": 256,
+      "instruction_lengths": [
+        1
+      ],
+      "distinct_decoded_operations": 1,
+      "non_opcode_data_read_addresses": [
+        "SP",
+        "(SP+1) AND FFFF"
+      ],
+      "non_stack_data_read": false,
+      "data_write_address": null
+    }
+  ],
+  "decoded_cases": 2304,
+  "LD_A_indirect_BC_opcode_0A_generated": false,
+  "all_admitted_gate_modes_have_no_non_stack_data_reads": true,
+  "opcode_01_consumes_counter_byte_and_following_DEC_A_opcode": true,
+  "possible_write_through_BC_only_opcode": 2,
+  "assumptions": [
+    "Фактический opcode допуска является исходным 3E или результатом проверенной свёртки",
+    "Байт по 7B62 сохраняет исходный opcode DEC A",
+    "Стек RET не пересекается с ограничителями шаблонов"
+  ],
+  "code_fetches_are_not_classified_as_indirect_data_reads": true,
+  "other_opcode_writers_exhausted": false,
+  "later_schedule_reads_exhausted": false,
+  "global_Unknown00_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,1152 @@
+{
+  "passed": true,
+  "producer_sha256": "59c33d7296a8f497b40455e59134f33126e01de52456023aa195e13d459275fd",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "indexed_census_sha256": "7687b915224851c3dc670ffc5670121deb3ab9b09bc4c6dc4b6338a96dd09b36",
+  "checked_original_instructions": 1342,
+  "CFG_states": 137,
+  "qualified_sites": [
+    {
+      "phase": "Action",
+      "PC": 61557,
+      "source": "Source/Action/SetClass18ObjectState.asm",
+      "original_hex": "dd360a0a",
+      "operation": "LD (IX+#0A),#0A",
+      "index_register": "IX",
+      "signed_displacement": 10,
+      "address_residue_if_base_aligned": 10,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63318,
+      "source": "Source/Action/UpdateObjects.asm",
+      "original_hex": "dd7713",
+      "operation": "LD (IX+#13),A",
+      "index_register": "IX",
+      "signed_displacement": 19,
+      "address_residue_if_base_aligned": 19,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63343,
+      "source": "Source/Action/UpdateObjects.asm",
+      "original_hex": "dd770d",
+      "operation": "LD (IX+#0D),A",
+      "index_register": "IX",
+      "signed_displacement": 13,
+      "address_residue_if_base_aligned": 13,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63352,
+      "source": "Source/Action/UpdateObjects.asm",
+      "original_hex": "dd360a0b",
+      "operation": "LD (IX+#0A),#0B",
+      "index_register": "IX",
+      "signed_displacement": 10,
+      "address_residue_if_base_aligned": 10,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63362,
+      "source": "Source/Action/UpdateObjects.asm",
+      "original_hex": "dd7716",
+      "operation": "LD (IX+#16),A",
+      "index_register": "IX",
+      "signed_displacement": 22,
+      "address_residue_if_base_aligned": 22,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63423,
+      "source": "Source/Action/ResumeAfterRecordEffect.asm",
+      "original_hex": "dd360c00",
+      "operation": "LD (IX+#0C),#00",
+      "index_register": "IX",
+      "signed_displacement": 12,
+      "address_residue_if_base_aligned": 12,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63455,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "original_hex": "dd360a05",
+      "operation": "LD (IX+#0A),#05",
+      "index_register": "IX",
+      "signed_displacement": 10,
+      "address_residue_if_base_aligned": 10,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63462,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "original_hex": "dd7713",
+      "operation": "LD (IX+#13),A",
+      "index_register": "IX",
+      "signed_displacement": 19,
+      "address_residue_if_base_aligned": 19,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63552,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "original_hex": "dd770a",
+      "operation": "LD (IX+#0A),A",
+      "index_register": "IX",
+      "signed_displacement": 10,
+      "address_residue_if_base_aligned": 10,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    },
+    {
+      "phase": "Action",
+      "PC": 63555,
+      "source": "Source/Action/DispatchObjectState.asm",
+      "original_hex": "dd360c00",
+      "operation": "LD (IX+#0C),#00",
+      "index_register": "IX",
+      "signed_displacement": 12,
+      "address_residue_if_base_aligned": 12,
+      "may_hit_WideTargetIndex_if_base_aligned": false
+    }
+  ],
+  "count": 10,
+  "loop_original_instruction_count": 245,
+  "phase_handlers": [
+    {
+      "name": "StepFastRecordPhases",
+      "StateCode": 4,
+      "table_address": 61272,
+      "original_word": "abf6",
+      "entry": 63147,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 63147,
+          "source": "Source/Action/StepFastRecordPhases.asm",
+          "original_hex": "dd3408",
+          "operation": "INC (IX+#08)",
+          "index_register": "IX",
+          "signed_displacement": 8,
+          "address_residue_if_base_aligned": 8,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63150,
+          "source": "Source/Action/StepFastRecordPhases.asm",
+          "original_hex": "dd3408",
+          "operation": "INC (IX+#08)",
+          "index_register": "IX",
+          "signed_displacement": 8,
+          "address_residue_if_base_aligned": 8,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63153,
+          "source": "Source/Action/StepFastRecordPhases.asm",
+          "original_hex": "dd3409",
+          "operation": "INC (IX+#09)",
+          "index_register": "IX",
+          "signed_displacement": 9,
+          "address_residue_if_base_aligned": 9,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63156,
+          "source": "Source/Action/StepFastRecordPhases.asm",
+          "original_hex": "dd3409",
+          "operation": "INC (IX+#09)",
+          "index_register": "IX",
+          "signed_displacement": 9,
+          "address_residue_if_base_aligned": 9,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63159,
+          "source": "Source/Action/StepFastRecordPhases.asm",
+          "original_hex": "dd3409",
+          "operation": "INC (IX+#09)",
+          "index_register": "IX",
+          "signed_displacement": 9,
+          "address_residue_if_base_aligned": 9,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 5,
+      "tail_exit": 63181,
+      "tail_exits": [
+        63181
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    },
+    {
+      "name": "StepTimedPhasePattern",
+      "StateCode": 17,
+      "table_address": 61298,
+      "original_word": "a1f3",
+      "entry": 62369,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 62373,
+          "source": "Source/Action/StepTimedPhasePattern.asm",
+          "original_hex": "dd7717",
+          "operation": "LD (IX+#17),A",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 62382,
+          "source": "Source/Action/StepTimedPhasePattern.asm",
+          "original_hex": "dd7708",
+          "operation": "LD (IX+#08),A",
+          "index_register": "IX",
+          "signed_displacement": 8,
+          "address_residue_if_base_aligned": 8,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 62390,
+          "source": "Source/Action/StepTimedPhasePattern.asm",
+          "original_hex": "dd7709",
+          "operation": "LD (IX+#09),A",
+          "index_register": "IX",
+          "signed_displacement": 9,
+          "address_residue_if_base_aligned": 9,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 62397,
+          "source": "Source/Action/StepTimedPhasePattern.asm",
+          "original_hex": "dd361746",
+          "operation": "LD (IX+#17),#46",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 62401,
+          "source": "Source/Action/StepTimedPhasePattern.asm",
+          "original_hex": "dd360a10",
+          "operation": "LD (IX+#0A),#10",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 5,
+      "tail_exit": 61688,
+      "tail_exits": [
+        61688
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    },
+    {
+      "name": "StepTimedRecordDecay",
+      "StateCode": 7,
+      "table_address": 61278,
+      "original_word": "6af6",
+      "entry": 63082,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 63082,
+          "source": "Source/Action/StepTimedRecordDecay.asm",
+          "original_hex": "dd3511",
+          "operation": "DEC (IX+#11)",
+          "index_register": "IX",
+          "signed_displacement": 17,
+          "address_residue_if_base_aligned": 17,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63097,
+          "source": "Source/Action/StepTimedRecordDecay.asm",
+          "original_hex": "dd7710",
+          "operation": "LD (IX+#10),A",
+          "index_register": "IX",
+          "signed_displacement": 16,
+          "address_residue_if_base_aligned": 16,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 2,
+      "tail_exit": null,
+      "tail_exits": [
+        61688,
+        62356
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    },
+    {
+      "name": "AdvanceObjectPhaseWait",
+      "StateCode": 19,
+      "table_address": 61302,
+      "original_word": "b5ef",
+      "entry": 61365,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 61388,
+          "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+          "original_hex": "dd7724",
+          "operation": "LD (IX+#24),A",
+          "index_register": "IX",
+          "signed_displacement": 36,
+          "address_residue_if_base_aligned": 36,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61433,
+          "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+          "original_hex": "dd770a",
+          "operation": "LD (IX+#0A),A",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61436,
+          "source": "Source/Action/AdvanceObjectPhaseWait.asm",
+          "original_hex": "dd362400",
+          "operation": "LD (IX+#24),#00",
+          "index_register": "IX",
+          "signed_displacement": 36,
+          "address_residue_if_base_aligned": 36,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 3,
+      "tail_exit": 61688,
+      "tail_exits": [
+        61688
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    },
+    {
+      "name": "AdvanceObjectOffsetRise",
+      "StateCode": 20,
+      "table_address": 61304,
+      "original_word": "7def",
+      "entry": 61309,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 61314,
+          "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+          "original_hex": "dd7707",
+          "operation": "LD (IX+#07),A",
+          "index_register": "IX",
+          "signed_displacement": 7,
+          "address_residue_if_base_aligned": 7,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61321,
+          "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+          "original_hex": "dd7717",
+          "operation": "LD (IX+#17),A",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61327,
+          "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+          "original_hex": "dd360a15",
+          "operation": "LD (IX+#0A),#15",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61331,
+          "source": "Source/Action/AdvanceObjectOffsetRise.asm",
+          "original_hex": "dd36171e",
+          "operation": "LD (IX+#17),#1E",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 4,
+      "tail_exit": 61688,
+      "tail_exits": [
+        61688
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    },
+    {
+      "name": "AdvanceObjectOffsetFall",
+      "StateCode": 21,
+      "table_address": 61306,
+      "original_word": "9aef",
+      "entry": 61338,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 61343,
+          "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+          "original_hex": "dd7707",
+          "operation": "LD (IX+#07),A",
+          "index_register": "IX",
+          "signed_displacement": 7,
+          "address_residue_if_base_aligned": 7,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61350,
+          "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+          "original_hex": "dd7717",
+          "operation": "LD (IX+#17),A",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 61359,
+          "source": "Source/Action/AdvanceObjectOffsetFall.asm",
+          "original_hex": "dd770a",
+          "operation": "LD (IX+#0A),A",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 3,
+      "tail_exit": 61688,
+      "tail_exits": [
+        61688
+      ],
+      "tail_instructions_covered": false,
+      "no_local_calls_or_IX_mutations": true
+    }
+  ],
+  "phase_handler_positions": 22,
+  "object_state_table_source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "release_tail": {
+    "entry": 62356,
+    "caller_StateCode": 7,
+    "qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 62356,
+        "source": "Source/Action/MarkRecordForReuse.asm",
+        "original_hex": "dd360180",
+        "operation": "LD (IX+#01),#80",
+        "index_register": "IX",
+        "signed_displacement": 1,
+        "address_residue_if_base_aligned": 1,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62360,
+        "source": "Source/Action/MarkRecordForReuse.asm",
+        "original_hex": "dd360000",
+        "operation": "LD (IX+#00),#00",
+        "index_register": "IX",
+        "signed_displacement": 0,
+        "address_residue_if_base_aligned": 0,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62364,
+        "source": "Source/Action/MarkRecordForReuse.asm",
+        "original_hex": "dd3618ff",
+        "operation": "LD (IX+#18),#FF",
+        "index_register": "IX",
+        "signed_displacement": 24,
+        "address_residue_if_base_aligned": 24,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "count": 3,
+    "additional_verified_StateCode": 8,
+    "additional_verified_call": 63017,
+    "all_other_callers_covered": false
+  },
+  "total_local_loop_and_phase_positions": 35,
+  "linked_phase_state": {
+    "StateCode": 5,
+    "table_address": 61274,
+    "entry": 62089,
+    "original_word": "89f2",
+    "local_CFG_states": 89,
+    "local_qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 62109,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd360a0e",
+        "operation": "LD (IX+#0A),#0E",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62113,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd770b",
+        "operation": "LD (IX+#0B),A",
+        "index_register": "IX",
+        "signed_displacement": 11,
+        "address_residue_if_base_aligned": 11,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62177,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd360a06",
+        "operation": "LD (IX+#0A),#06",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62221,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd360a0f",
+        "operation": "LD (IX+#0A),#0F",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62233,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd360bff",
+        "operation": "LD (IX+#0B),#FF",
+        "index_register": "IX",
+        "signed_displacement": 11,
+        "address_residue_if_base_aligned": 11,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62247,
+        "source": "Source/Action/HandleLinkedPhaseState.asm",
+        "original_hex": "dd7714",
+        "operation": "LD (IX+#14),A",
+        "index_register": "IX",
+        "signed_displacement": 20,
+        "address_residue_if_base_aligned": 20,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "helper_qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 25113,
+        "source": "Source/Action/StepRandomizedThirdPhase.asm",
+        "original_hex": "dd7717",
+        "operation": "LD (IX+#17),A",
+        "index_register": "IX",
+        "signed_displacement": 23,
+        "address_residue_if_base_aligned": 23,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 25127,
+        "source": "Source/Action/StepRandomizedThirdPhase.asm",
+        "original_hex": "dd7717",
+        "operation": "LD (IX+#17),A",
+        "index_register": "IX",
+        "signed_displacement": 23,
+        "address_residue_if_base_aligned": 23,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 25133,
+        "source": "Source/Action/StepRandomizedThirdPhase.asm",
+        "original_hex": "dd3509",
+        "operation": "DEC (IX+#09)",
+        "index_register": "IX",
+        "signed_displacement": 9,
+        "address_residue_if_base_aligned": 9,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 25139,
+        "source": "Source/Action/StepRandomizedThirdPhase.asm",
+        "original_hex": "dd3409",
+        "operation": "INC (IX+#09)",
+        "index_register": "IX",
+        "signed_displacement": 9,
+        "address_residue_if_base_aligned": 9,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 25159,
+        "source": "Source/Action/StepRandomizedThirdPhase.asm",
+        "original_hex": "dd7717",
+        "operation": "LD (IX+#17),A",
+        "index_register": "IX",
+        "signed_displacement": 23,
+        "address_residue_if_base_aligned": 23,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 25636,
+        "source": "Source/Action/CreateCargoAndUpdateList.asm",
+        "original_hex": "dd7718",
+        "operation": "LD (IX+#18),A",
+        "index_register": "IX",
+        "signed_displacement": 24,
+        "address_residue_if_base_aligned": 24,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 59514,
+        "source": "Source/Action/SpawnLinkedClass9Records.asm",
+        "original_hex": "ddcb18d6",
+        "operation": "SET 2,(IX+#18)",
+        "index_register": "IX",
+        "signed_displacement": 24,
+        "address_residue_if_base_aligned": 24,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "helper_names": [
+      "CheckCandidateListReady",
+      "CheckCandidateListClass",
+      "FindNearestListedRecord",
+      "RecordIndexToAddress",
+      "MaxRecordDeltaHigh",
+      "CreateCargoAndUpdateList",
+      "FindReusableRecord",
+      "RecordAddressToIndex",
+      "PrepareLinkedRecordContext",
+      "SpawnClass9ForClass8",
+      "SpawnLinkedClass9Records",
+      "NextRandomWord11",
+      "StepRandomizedThirdPhase",
+      "NextRandomWord0",
+      "StepFoldedRandom"
+    ],
+    "reachable_helper_instruction_positions": 440,
+    "helper_call_to_random_phase": 62264,
+    "unknown_IX_after_class_dispatch": true,
+    "unknown_class_dispatch_path_has_no_later_local_stores": true,
+    "tail_exits": [
+      61688,
+      61953,
+      62031,
+      63165
+    ],
+    "indirect_tail": 62150,
+    "indirect_tail_targets_or_reentries_covered": false
+  },
+  "common_phase_prefixes": {
+    "additional_state_words": [
+      {
+        "StateCode": 11,
+        "table_address": 61286,
+        "entry": 62448,
+        "original_word": "f0f3"
+      },
+      {
+        "StateCode": 18,
+        "table_address": 61300,
+        "entry": 63165,
+        "original_word": "bdf6"
+      }
+    ],
+    "normal_roots": [
+      63147,
+      62369,
+      63082,
+      61365,
+      61309,
+      61338,
+      62448,
+      63165
+    ],
+    "reachable_instruction_positions": 200,
+    "additional_qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 61725,
+        "source": "Source/Action/PrepareObjectOffsetTransform.asm",
+        "original_hex": "dd7710",
+        "operation": "LD (IX+#10),A",
+        "index_register": "IX",
+        "signed_displacement": 16,
+        "address_residue_if_base_aligned": 16,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61742,
+        "source": "Source/Action/PrepareObjectOffsetTransform.asm",
+        "original_hex": "dd362400",
+        "operation": "LD (IX+#24),#00",
+        "index_register": "IX",
+        "signed_displacement": 36,
+        "address_residue_if_base_aligned": 36,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62477,
+        "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "original_hex": "dd360a09",
+        "operation": "LD (IX+#0A),#09",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62608,
+        "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "original_hex": "dd7716",
+        "operation": "LD (IX+#16),A",
+        "index_register": "IX",
+        "signed_displacement": 22,
+        "address_residue_if_base_aligned": 22,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62613,
+        "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "original_hex": "dd360a09",
+        "operation": "LD (IX+#0A),#09",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 63173,
+        "source": "Source/Action/AcquireLinkAndApplyOffsets.asm",
+        "original_hex": "dd770b",
+        "operation": "LD (IX+#0B),A",
+        "index_register": "IX",
+        "signed_displacement": 11,
+        "address_residue_if_base_aligned": 11,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 63181,
+        "source": "Source/Action/ApplyRecordLocalOffsets.asm",
+        "original_hex": "dd3407",
+        "operation": "INC (IX+#07)",
+        "index_register": "IX",
+        "signed_displacement": 7,
+        "address_residue_if_base_aligned": 7,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "additional_count": 7,
+    "boundary": 27910,
+    "inherited_all_other_calls_from_closed_IX_preserving_helpers": true,
+    "classifier_IX_preservation_checked": true,
+    "every_other_incoming_path_or_compute_tail_covered": false
+  },
+  "linked_target_prefix": {
+    "StateCode": 2,
+    "table_address": 61268,
+    "entry": 61752,
+    "original_word": "38f1",
+    "qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 61772,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd360a0e",
+        "operation": "LD (IX+#0A),#0E",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61776,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd770b",
+        "operation": "LD (IX+#0B),A",
+        "index_register": "IX",
+        "signed_displacement": 11,
+        "address_residue_if_base_aligned": 11,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61850,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd360a06",
+        "operation": "LD (IX+#0A),#06",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61894,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd360a0f",
+        "operation": "LD (IX+#0A),#0F",
+        "index_register": "IX",
+        "signed_displacement": 10,
+        "address_residue_if_base_aligned": 10,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61906,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd360bff",
+        "operation": "LD (IX+#0B),#FF",
+        "index_register": "IX",
+        "signed_displacement": 11,
+        "address_residue_if_base_aligned": 11,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 61926,
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "original_hex": "dd7714",
+        "operation": "LD (IX+#14),A",
+        "index_register": "IX",
+        "signed_displacement": 20,
+        "address_residue_if_base_aligned": 20,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "count": 6,
+    "local_CFG_states": 84,
+    "boundary_before_motion": 61953,
+    "other_direct_boundaries": [
+      61688,
+      61980,
+      62031,
+      63165
+    ],
+    "indirect_tail": 61813,
+    "vector_loader_has_no_IX_mutations_or_calls": true,
+    "IX_forgotten_after_class_dispatch": true,
+    "later_motion_overlay_or_indirect_reentries_covered": false
+  },
+  "arrival_prefix": {
+    "StateCode": 8,
+    "table_address": 61280,
+    "entry": 62847,
+    "original_word": "7ff5",
+    "qualified_sites": [
+      {
+        "phase": "Action",
+        "PC": 62914,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7500",
+        "operation": "LD (IX+#00),L",
+        "index_register": "IX",
+        "signed_displacement": 0,
+        "address_residue_if_base_aligned": 0,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62917,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7401",
+        "operation": "LD (IX+#01),H",
+        "index_register": "IX",
+        "signed_displacement": 1,
+        "address_residue_if_base_aligned": 1,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62935,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7502",
+        "operation": "LD (IX+#02),L",
+        "index_register": "IX",
+        "signed_displacement": 2,
+        "address_residue_if_base_aligned": 2,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62938,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7403",
+        "operation": "LD (IX+#03),H",
+        "index_register": "IX",
+        "signed_displacement": 3,
+        "address_residue_if_base_aligned": 3,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62966,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7504",
+        "operation": "LD (IX+#04),L",
+        "index_register": "IX",
+        "signed_displacement": 4,
+        "address_residue_if_base_aligned": 4,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62969,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd7405",
+        "operation": "LD (IX+#05),H",
+        "index_register": "IX",
+        "signed_displacement": 5,
+        "address_residue_if_base_aligned": 5,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62972,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3407",
+        "operation": "INC (IX+#07)",
+        "index_register": "IX",
+        "signed_displacement": 7,
+        "address_residue_if_base_aligned": 7,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62975,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3408",
+        "operation": "INC (IX+#08)",
+        "index_register": "IX",
+        "signed_displacement": 8,
+        "address_residue_if_base_aligned": 8,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62978,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3408",
+        "operation": "INC (IX+#08)",
+        "index_register": "IX",
+        "signed_displacement": 8,
+        "address_residue_if_base_aligned": 8,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62981,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3409",
+        "operation": "INC (IX+#09)",
+        "index_register": "IX",
+        "signed_displacement": 9,
+        "address_residue_if_base_aligned": 9,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62984,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3409",
+        "operation": "INC (IX+#09)",
+        "index_register": "IX",
+        "signed_displacement": 9,
+        "address_residue_if_base_aligned": 9,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      },
+      {
+        "phase": "Action",
+        "PC": 62987,
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "original_hex": "dd3409",
+        "operation": "INC (IX+#09)",
+        "index_register": "IX",
+        "signed_displacement": 9,
+        "address_residue_if_base_aligned": 9,
+        "may_hit_WideTargetIndex_if_base_aligned": false
+      }
+    ],
+    "count": 12,
+    "local_CFG_states": 75,
+    "main_boundary": 63024,
+    "effect_boundary": 63070,
+    "IX_forgotten_after_text_queue_call": true,
+    "release_call_F629_IX_aligned": true,
+    "effect_target_IX_replacement_and_later_returns_covered": false
+  },
+  "effect_prefixes": [
+    {
+      "StateCode": 6,
+      "name": "StartSmallRecordEffect",
+      "table_address": 61276,
+      "original_word": "ecf6",
+      "entry": 63212,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 63264,
+          "source": "Source/Action/StartSmallRecordEffect.asm",
+          "original_hex": "dd360a07",
+          "operation": "LD (IX+#0A),#07",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 63268,
+          "source": "Source/Action/StartSmallRecordEffect.asm",
+          "original_hex": "dd361112",
+          "operation": "LD (IX+#11),#12",
+          "index_register": "IX",
+          "signed_displacement": 17,
+          "address_residue_if_base_aligned": 17,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 2,
+      "CFG_positions": 24,
+      "boundaries": [],
+      "bank_callback_preservation_required": true,
+      "render_overlay_call_executed_or_assumed": false
+    },
+    {
+      "StateCode": 16,
+      "name": "StepTimedLinkedOverlay",
+      "table_address": 61296,
+      "original_word": "c8f3",
+      "entry": 62408,
+      "qualified_sites": [
+        {
+          "phase": "Action",
+          "PC": 62412,
+          "source": "Source/Action/StepTimedLinkedOverlay.asm",
+          "original_hex": "dd7717",
+          "operation": "LD (IX+#17),A",
+          "index_register": "IX",
+          "signed_displacement": 23,
+          "address_residue_if_base_aligned": 23,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        },
+        {
+          "phase": "Action",
+          "PC": 62420,
+          "source": "Source/Action/StepTimedLinkedOverlay.asm",
+          "original_hex": "dd770a",
+          "operation": "LD (IX+#0A),A",
+          "index_register": "IX",
+          "signed_displacement": 10,
+          "address_residue_if_base_aligned": 10,
+          "may_hit_WideTargetIndex_if_base_aligned": false
+        }
+      ],
+      "count": 2,
+      "CFG_positions": 7,
+      "boundaries": [
+        62426,
+        61688
+      ],
+      "bank_callback_preservation_required": false,
+      "render_overlay_call_executed_or_assumed": false
+    }
+  ],
+  "effect_prefix_positions": 4,
+  "callback_IX_report_sha256": "dce591e83848cd820635e65a90e2656003c2c2c758e6c26bf9df4b1c89bcc19b",
+  "total_distinct_qualified_IX_positions": 77,
+  "normal_root": 63273,
+  "stride": 64,
+  "aligned_bases_exhausted": 1024,
+  "abstract_handler_return": {
+    "dispatch": 63581,
+    "resume": 63582,
+    "saved_IX_required_intact": true,
+    "handler_entry_IX_aligned": true,
+    "handler_instructions_executed": false,
+    "handler_IX_may_change": true
+  },
+  "assumptions": [
+    "Normal UpdateObjects Entry, original Action bank 0 code and branch targets",
+    "CountClass3LinksUpToTwo and ApplyIndexedDelta return normally without corrupting code or stack",
+    "PrepareLargeEffect and the complete PrepareRecordScale return chain honor existing IX-preserving contracts",
+    "Dispatched handler returns to F85E with the saved IX word/frame intact, arbitrary handler RAM effects not modeled",
+    "For six leaf phase-handler prefixes, original table words and normal dispatch frame entry",
+    "For State05, original EF5A table word, normal frame entry, original closed helper instructions and intact code/stack",
+    "For common prefixes, only the enumerated normal phase-frame roots and original State0B/State12 words",
+    "For State02 local stores, original EF54 table word, normal frame entry and intact original closed-helper/vector-loader instructions",
+    "For State08 local stores, original EF60 word, normal frame entry and intact closed index/approach helper code",
+    "Early text-queue call returns to its original continuation, nonlocal jumps/reentries are excluded",
+    "For State06, unlocked paging, original bank-3 EC00 callback and bank-0 return with intact frames",
+    "For State10 local stores, normal frame entry, no assumptions about the later overlay call",
+    "No IRQ/reentrancy corruption, records, code and temporary stacks do not overlap"
+  ],
+  "arbitrary_direct_NextRecord_or_dispatch_entries_covered": false,
+  "all_handler_input_states_or_targets_proved": false,
+  "record_pool_bound_or_termination_proved": false,
+  "global_WideTargetIndex_domain_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

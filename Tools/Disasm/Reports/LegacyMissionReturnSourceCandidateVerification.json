@@ -1,0 +1,45 @@
+{
+  "current_descriptor_audit": {
+    "start": 43650,
+    "end_exclusive": 43652,
+    "physical_interface_records": 46,
+    "contract_hover_entry": 43605,
+    "contract_action_entry": 43608,
+    "contract_ret": 43652,
+    "physical_hover_action_or_draw_targets": 0,
+    "registered_direct_branch_targets": 0,
+    "dynamic_indirect_targets_exhausted": false
+  },
+  "original_action_exit_profiles": {
+    "AA81": 129,
+    "AA7E": 127,
+    "AA5B": 256
+  },
+  "separately_forced_ret_profiles": 131072,
+  "current_normal_entry_to_either_ret_proved": false,
+  "native_execution": false,
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archive_disk": "awk6.trd",
+  "archive_event": "WMISS2",
+  "archive_hover": "WMISS2C",
+  "archive_draw": "WMISS2_",
+  "archive_two_returns_before_hover": true,
+  "archive_second_return_label": "F_S5",
+  "passed": true,
+  "candidate_files": {
+    "Tools/Disasm/Research/Candidates/StationLegacyMissionReturns/ReturnLegacyMissionAction.asm": "d9b971a56ab69f74d90f0c1417cf668a4c8f455297ab8cee299e7b0db374121a",
+    "Tools/Disasm/Research/Candidates/StationLegacyMissionReturns/ReturnLegacyMissionSelection.asm": "a6e264f005444cb2954e199f8472066ce49b062daf7c792459752c79b438b753",
+    "Tools/Disasm/Research/Candidates/StationLegacyMissionReturns/Include.inc": "7da4eb4d08fa3a3b262ccbebe32918d45c1125a44b660ea92b8402cf8609e25d"
+  },
+  "candidate_contains_two_original_RET_instructions": true,
+  "production_still_uses_original_INCBIN": true,
+  "assembly_executed": false,
+  "original_resource_sha256": "2b83fca8dcc615080d0630d4b7eb699c924b6911b1ade02d557f0dabcf70e9ed",
+  "proof_source_sha256": {
+    "ClassifyStationLegacyMissionReturns.py": "756cdf68de1611beed10ba8c7f220833c93f1501a75c3e25879221ca57b3b849",
+    "CheckPassivePanelHovers.py": "978d5be53891d5ef791c9ea7b969ef35c9c7179d464d3f2e7b92dc66c7d4f86a",
+    "CheckMissionPanelActions.py": "6223d1b31f40ab8ed99bfdd605abe8d545a5be7c55901ed6abfb72778e1f3a7e",
+    "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03"
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32"
+}

@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "49821a6efb2bd9967fbf1f9aa21aefc23fe995aca819bd5e107e693d7844cd5b",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_instructions_checked": 36,
+  "abstract_control_states": 32,
+  "calls": {
+    "43754": {
+      "value": 20,
+      "selected_bank": 4
+    },
+    "43799": {
+      "value": 16,
+      "selected_bank": 0
+    }
+  },
+  "accesses": {
+    "43748": {
+      "kind": "pointer_table_read",
+      "CPU_range_end_exclusive": [
+        40448,
+        40704
+      ],
+      "possible_physical_RAM_banks": [
+        2
+      ]
+    },
+    "43750": {
+      "kind": "pointer_table_read",
+      "CPU_range_end_exclusive": [
+        40448,
+        40704
+      ],
+      "possible_physical_RAM_banks": [
+        2
+      ]
+    },
+    "43760": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43762": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43764": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43779": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43768": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43781": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43770": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43772": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43774": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43795": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    },
+    "43790": {
+      "kind": "stream_read_and_optional_copy",
+      "selected_bank": 4,
+      "arbitrary_HL_DE": true,
+      "possible_physical_RAM_banks": [
+        2,
+        4,
+        5
+      ],
+      "ROM_possible": true
+    }
+  },
+  "excluded_physical_bank": 0,
+  "excluded_CPU_range_end_exclusive": [
+    64097,
+    64769
+  ],
+  "entry_SP_inclusive": [
+    16388,
+    49150
+  ],
+  "stack_depth_below_entry_SP": 4,
+  "assumptions": [
+    "entry #AAE2 with bank 0 selected and #7FFD paging unlocked",
+    "original instructions, control flow and saved stack frame preserved",
+    "no interrupt or external paging change during the procedure",
+    "stack frame in fixed RAM, disjoint from mutable data and executed code"
+  ],
+  "even_index_or_bounded_stream_required": false,
+  "stream_termination_proved": false,
+  "existing_bank_2_ReuseByte_alias_examples_remain_valid": true,
+  "global_unusedness_proved": false,
+  "CPU_executed": false,
+  "assembly_executed": false
+}

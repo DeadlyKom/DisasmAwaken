@@ -14,6 +14,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150211,
       "current_source_path": "Source/Map/Resources/MarkerSelected.asm",
       "current_source_sha256": "64c9c1066cf68ea6aa554f6092700b3b5f015dd77a67fad88005a418e98e2bf5",
       "current_initializer_bytes_matched": true
@@ -31,6 +32,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150339,
       "current_source_path": "Source/Map/Resources/MarkerSecondary.asm",
       "current_source_sha256": "fa99c4cc0a47c799b48ec9f6d42c7bfe10d031d56a7b151f7ab6c0e0c94cc181",
       "current_initializer_bytes_matched": true
@@ -48,6 +50,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150467,
       "current_source_path": "Source/Map/Resources/MarkerActiveAux.asm",
       "current_source_sha256": "53a593a4014ac7d1c48bec7e7e1cbcee7d5c1e67b84f76ca21dc1e9cbf494125",
       "current_initializer_bytes_matched": true
@@ -65,6 +68,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150595,
       "current_source_path": "Source/Map/Resources/MarkerCursor.asm",
       "current_source_sha256": "9821a79cddb50b7a6f8a178af3ad532ae13052b329df931dbc9cbc22bbc9926f",
       "current_initializer_bytes_matched": true
@@ -82,6 +86,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150723,
       "current_source_path": "Source/Map/Resources/MarkerPrimary.asm",
       "current_source_sha256": "3ee91848b948974e19bb84a4f551dc6dd061451adb5a761ae73b21548c53d8c3",
       "current_initializer_bytes_matched": true
@@ -99,6 +104,7 @@
         "authored_pair_lines": 64,
         "compiled_source": "awk6.trd:KARTA.C"
       },
+      "original_disk_offset": 150851,
       "current_source_path": "Source/Map/Resources/MarkerStored.asm",
       "current_source_sha256": "bb120d19bfc9e88ad557fe8d63bc67059ed4a14e2924f2c85bc8b6a9f7628ba2",
       "current_initializer_bytes_matched": true
@@ -114,10 +120,22 @@
   "source_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "all_authored_DB_bytes_matched": true,
   "exact_archived_compiled_marker_block_matched": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_KARTA_payload": {
+    "slot": 7,
+    "disk_offset": 146688,
+    "logical_length": 11776,
+    "allocated_length": 11776,
+    "directory_header_hex": "4b415254412020204300c0002e2e0d23",
+    "extracted_sector_payload_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+    "whole_allocated_payload_matches_original": true
+  },
+  "altered_extracted_marker_byte_rejected": true,
+  "source_script_sha256": "0ba2cb81d931f653e595dc1b7e83c5a7534dd23eca2ffcef585cc12293f0a558",
   "current_initializer_bytes_checked": 768,
   "current_phase_records_checked": 48,
   "current_structure_path": "Includes/Structs/Include.inc",
-  "current_structure_sha256": "c862930d52f4c2cf74b0aa57174b20cced44cf2618bdef168345d8f5e3c43456",
+  "current_structure_sha256": "1d0292694deaa7b2e7e1f8001f980bd2c334b51b738c6e14680686d55ea9b1ee",
   "current_structure_fields": [
     "Row0Left",
     "Row0Right",

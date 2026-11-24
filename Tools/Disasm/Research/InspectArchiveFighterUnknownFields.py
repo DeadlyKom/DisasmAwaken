@@ -2,6 +2,7 @@
 # Документация [байты записей бойцов](../../../Docs/FighterAssets.md#два-неизвестных-байта-предыдущих-размеров)
 from hashlib import sha256
 import json
+from pathlib import Path
 import re
 
 from CheckArchiveEngineSource import ARCHIVE, DISK_OFFSET, DRIVER, ORIGIN, PHYSICAL_SIZE, ROOT, compare_source
@@ -1266,11 +1267,11 @@ def check_view_coordinate_writers():
     return report
 
 
-def check_preserved_index_boundaries():
+def check_preserved_index_boundaries(*, keyboard_ports=False, boundary_observer=None, initial_memory=None):
     """Смена прыжковой группы по реальным правилам ввода при каждом её исходном индексе."""
     from CheckMusic import Simulator, get_registers
     from FighterAssetData import original
-    from skoolkit.simutils import SP
+    from skoolkit.simutils import SP, PC
 
     raw = (ARCHIVE / '46_ENGINE.C.sectors.bin').read_bytes()
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -1282,27 +1283,69 @@ def check_preserved_index_boundaries():
     assert bar == disk[0x77600:0x77600 + 0xC04]
     pointers = [int.from_bytes(bar[2 * action:2 * action + 2], 'little') for action in range(36)]
     cases = bad_cases = 0
+    keyboard_reads = []
+    keyboard_scans = 0
     boundaries, progressions = [], []
     for base in (0x4842, 0x4895):
         for source_action, primary in ((3, 1), (7, 5), (8, 9)):
-            memory = [0] * 65536
-            memory[ORIGIN:ORIGIN + len(raw)] = raw
-            memory[0xC000:0xC000 + len(bar)] = bar
-            memory[0xD000:0xD000 + len(bar)] = bar
-            memory[0x503E:0x5040] = [0xD7, 0]
-            memory[0x4A57:0x4A59] = [29, 0x77]
+            if initial_memory is None:
+                memory = [0] * 65536
+                memory[ORIGIN:ORIGIN + len(raw)] = raw
+                memory[0xC000:0xC000 + len(bar)] = bar
+                memory[0xD000:0xD000 + len(bar)] = bar
+                memory[0x503E:0x5040] = [0xD7, 0]
+                memory[0x4A57:0x4A59] = [29, 0x77]
+            else:
+                assert len(initial_memory) == 65536 and keyboard_ports
+                memory = list(initial_memory)
+                assert bytes(memory[0xC000:0xC000 + len(bar)]) == bar
+                assert bytes(memory[0xD000:0xD000 + len(bar)]) == bar
+                assert memory[0x503E:0x5040] == [0xD7, 0]
+            return_stack = 0xBFFE if initial_memory is None else 0x5FFE
             cpu = Simulator(memory)
 
+            class KeyboardPorts:
+                pressed = {}
+
+                def read_port(self, registers, port):
+                    value = 255 ^ self.pressed.get(port, 0)
+                    keyboard_reads.append(dict(record=base, PC=registers[PC], port=port, value=value))
+                    return value
+
+            ports = KeyboardPorts()
+            if keyboard_ports:
+                cpu.set_tracer(ports)
+
             def call(pc, record=base):
-                memory[0xBFFE:0xC000] = [255, 63]
-                cpu.registers[:] = get_registers({'PC': pc, 'SP': 0xBFFE, 'IX': record}, None, False)
+                memory[return_stack:return_stack + 2] = [255, 63]
+                cpu.registers[:] = get_registers({'PC': pc, 'SP': return_stack, 'IX': record}, None, False)
                 cpu.run(start=pc, stop=0x3FFF)
-                assert cpu.registers[SP] == 0xC000
+                assert cpu.registers[SP] == return_stack + 2
+
+            def scan(primary_bits, extra_bits):
+                nonlocal keyboard_scans
+                # Выбор нажатых клавиш по исходным физическим тройкам порт, маска текущей стороны бойца.
+                pressed = {}
+                for offset, bits, size in ((0x2D if memory[base] else 0x1E, primary_bits, 5),
+                                           (0x3C, extra_bits, 4)):
+                    for index in range(size):
+                        if bits & (1 << index):
+                            address = base + offset + 3 * index
+                            port = memory[address] | (memory[address + 1] << 8)
+                            pressed[port] = pressed.get(port, 0) | memory[address + 2]
+                ports.pressed = pressed
+                call(0x4439)
+                assert memory[base + 0x49] == primary_bits
+                assert memory[base + 0x4A] == extra_bits
+                keyboard_scans += 1
 
             # Подготовка обеих исходных стоек и выбор прыжка через настоящее правило основной группы.
             for record in (0x4842, 0x4895):
                 call(0x427B, record)
-            memory[base + 0x49] = primary
+            if keyboard_ports:
+                scan(primary, 0)
+            else:
+                memory[base + 0x49] = primary
             call(0x448B)
             assert memory[base + 5] == source_action
             call(0x41F8)
@@ -1330,7 +1373,11 @@ def check_preserved_index_boundaries():
             for index, snapshot in sorted(snapshots.items()):
                 for extra in (1, 2, 4, 8):
                     memory[:] = snapshot
-                    memory[base + 0x49], memory[base + 0x4A], memory[base + 0x4E] = 0, extra, 0
+                    if keyboard_ports:
+                        assert memory[base + 0x49] == memory[base + 0x4A] == memory[base + 0x4E] == 0
+                        scan(0, extra)
+                    else:
+                        memory[base + 0x49], memory[base + 0x4A], memory[base + 0x4E] = 0, extra, 0
                     call(0x448B)
                     target = memory[base + 5]
                     assert 0x1C <= target <= 0x21
@@ -1356,23 +1403,34 @@ def check_preserved_index_boundaries():
                             bytes_interpreted_as_step=row.hex(), loaded_BD=row[9],
                             loaded_frame_address=int.from_bytes(row[10:12], 'little'),
                             loaded_width=row[12], loaded_height=row[13]))
+                        if boundary_observer is not None:
+                            boundary_observer(memory, boundaries[-1])
                     cases += 1
     assert cases == 344 and bad_cases == 24
     assert {row['target_action'] for row in boundaries} == set(range(0x1C, 0x22))
     assert all(row['preserved_index'] == row['target_count'] and row['reads_following_group_header'] for row in boundaries)
     report = dict(passed=True, original_engine_sha256=sha256(raw).hexdigest(),
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_BAR_sha256=sha256(bar).hexdigest(), original_instructions_checked=count,
         source_progressions=progressions, transition_cases=cases,
         out_of_group_cases=bad_cases, in_group_cases=cases - bad_cases, boundary_cases=boundaries,
         actual_select_advance_and_apply_chain_executed=True, source_frame_indices_reached_by_original_animation=True,
         original_base_positions_and_idle_other_fighter_used=True,
         other_fighter_animation_advanced=False, screen_rendering_executed=False,
-        input_accumulators_supplied_by_model=True, keyboard_port_scan_executed=False,
+        input_accumulators_supplied_by_model=not keyboard_ports, keyboard_port_scan_executed=keyboard_ports,
+        keyboard_scan_count=keyboard_scans, keyboard_reads=keyboard_reads,
+        PreviousExtra_not_reassigned_in_keyboard_profile=keyboard_ports,
         global_StepIndex_less_than_StepCount_invariant_refuted_in_this_profile=True,
         subsequent_invalid_geometry_render_or_selector_executed=False,
         DOS_executed=False, IRQ_executed=False, full_game_boot_to_boundary_proved=False,
         original_behavior_preserved=True, assembly_executed=False, native_execution=False)
-    (ROOT / 'Tools/Disasm/Reports/ArchivePreservedFrameIndexBoundaryVerification.json').write_text(
+    report.update(initial_memory_supplied=initial_memory is not None,
+        initial_memory_sha256=sha256(bytes(initial_memory)).hexdigest() if initial_memory is not None else None,
+        call_return_word_address=return_stack)
+    report_name = 'ArchivePreservedFrameKeyboardBoundaryVerification' if keyboard_ports else 'ArchivePreservedFrameIndexBoundaryVerification'
+    if initial_memory is not None:
+        report_name = 'ArchivePreservedFrameBootMemoryKeyboardBoundaryVerification'
+    (ROOT / ('Tools/Disasm/Reports/' + report_name + '.json')).write_text(
         json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('344 перехода по исходным правилам, 24 случая сохранения индекса за пределами новой группы.')
     return report

@@ -1,0 +1,333 @@
+{
+  "passed": true,
+  "cases": 96,
+  "original_templates": 16,
+  "initial_free_byte11_values": [
+    0,
+    85,
+    255
+  ],
+  "initial_R_profiles": [
+    0,
+    128
+  ],
+  "producer_sha256": "7f5b952497307ab310cd0d6d9cc777879b66d201ca73baafd6bd6e5b87e9b1a6",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "physical_resource_sha256": {
+    "17": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+    "20": "17c876d1b34cef75cc60df001765f97780cd23ca3734807f6e3738da5d808693",
+    "21": "81311afc3bc747a58f9f3c498f575b7ac936d5207c7c301c70de1892ce5094e4",
+    "22": "0e9c04176dfd9adfa0e8eb45a4208c25bf37f4e488755d512cb5fe39a79f34f5",
+    "23": "8e31f13c9cc5918027921b658df6fedc3357ccb67b76c0cd3c37c4c8851a77ed",
+    "24": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42"
+  },
+  "dependency_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckClass12State09Byte11.py": "bf2623a454bf25fa1301cd8c0ed5ad051aa5f40156336df4daea9875dfb38a30",
+    "CheckControlsWordRandom.py": "2138ed5191d58d26f06ffb62b82f948b77a97ce1a62151c39f06a69cbb86b034"
+  },
+  "profiles": [
+    {
+      "template_index": 0,
+      "control": 3,
+      "initial_R": 0,
+      "selected_pointer": 30729,
+      "creator_instructions": 305,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "ca1c138daa6d6ccb034d4402755178a51a2789dbf514a0f0cc7f7b40d9f31bbc"
+    },
+    {
+      "template_index": 0,
+      "control": 3,
+      "initial_R": 128,
+      "selected_pointer": 30729,
+      "creator_instructions": 305,
+      "UpdateObjects_instructions": 573,
+      "final_result_sha256": "efeec5268571c796529f8fa118a4c901776e4bcc1e75c54a9f538173d36f1bd1"
+    },
+    {
+      "template_index": 1,
+      "control": 1,
+      "initial_R": 0,
+      "selected_pointer": 30779,
+      "creator_instructions": 241,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "d3433a8fcbc074583c402ed36cda1cb06cac2a61e502270a12492c1e14d582f7"
+    },
+    {
+      "template_index": 1,
+      "control": 1,
+      "initial_R": 128,
+      "selected_pointer": 30779,
+      "creator_instructions": 241,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "4f49a2251e1d78a46bf4fd9456463cc7d0829d7c64d2b7ec271c917711e62848"
+    },
+    {
+      "template_index": 2,
+      "control": 16,
+      "initial_R": 0,
+      "selected_pointer": 30769,
+      "creator_instructions": 721,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "e61ac804cdce2a7ad22b2777dd1e76448c67b0660c868173bccb9ea10e9fea58"
+    },
+    {
+      "template_index": 2,
+      "control": 16,
+      "initial_R": 128,
+      "selected_pointer": 30769,
+      "creator_instructions": 721,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "64733b0c7ffa2b95a158e83bdcb504a8d596eb8490d2dacf52ccd962a5f8c5a0"
+    },
+    {
+      "template_index": 3,
+      "control": 56,
+      "initial_R": 0,
+      "selected_pointer": 30679,
+      "creator_instructions": 2001,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "48edd1367b3a2e19ac51d3504b9ad14b2c58af24a6195b1071cc2e084456c025"
+    },
+    {
+      "template_index": 3,
+      "control": 56,
+      "initial_R": 128,
+      "selected_pointer": 30679,
+      "creator_instructions": 2001,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "1084d48b6770d0b91c19345762f9d2d351878965c66f67111722a9138b62efb1"
+    },
+    {
+      "template_index": 4,
+      "control": 2,
+      "initial_R": 0,
+      "selected_pointer": 30659,
+      "creator_instructions": 273,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "8668bf7132616bfcbc05ba1b0421db1417547708418749c8d12dc3dbc734e68d"
+    },
+    {
+      "template_index": 4,
+      "control": 2,
+      "initial_R": 128,
+      "selected_pointer": 30659,
+      "creator_instructions": 273,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "cc40fb8871c3e69279bff5efa0abee55c10502069f7c84b36114d95248ae0641"
+    },
+    {
+      "template_index": 5,
+      "control": 22,
+      "initial_R": 0,
+      "selected_pointer": 30649,
+      "creator_instructions": 913,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "da8d114e97ed6e1d50791cbddaced1680aaf6ded0667a57bf0b440e77be554da"
+    },
+    {
+      "template_index": 5,
+      "control": 22,
+      "initial_R": 128,
+      "selected_pointer": 30649,
+      "creator_instructions": 913,
+      "UpdateObjects_instructions": 573,
+      "final_result_sha256": "2f2ebf71fd9e66da873b5698b0259a9c3dbfa2d8010c6ee4b9e393c35e879eea"
+    },
+    {
+      "template_index": 6,
+      "control": 23,
+      "initial_R": 0,
+      "selected_pointer": 30699,
+      "creator_instructions": 945,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "48839d721861b7c709c47bb266bfb86f084133b11e2de26d8bac09aebd78831d"
+    },
+    {
+      "template_index": 6,
+      "control": 23,
+      "initial_R": 128,
+      "selected_pointer": 30699,
+      "creator_instructions": 945,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "6194329f35f130fcb491abfcb1e536f6866abe8f66bbbf344cb45ef8edda3e0a"
+    },
+    {
+      "template_index": 7,
+      "control": 58,
+      "initial_R": 0,
+      "selected_pointer": 30689,
+      "creator_instructions": 2065,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "c10ccf2b37cd77199e26bbbf4e379c9dfd879ef0e6fe81a0d6e869794c3e3fc2"
+    },
+    {
+      "template_index": 7,
+      "control": 58,
+      "initial_R": 128,
+      "selected_pointer": 30689,
+      "creator_instructions": 2065,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "0915beff4e3434d16d91653e2f3936bdebdc367dc19169ae0ad48f0c8f616078"
+    },
+    {
+      "template_index": 8,
+      "control": 29,
+      "initial_R": 0,
+      "selected_pointer": 30749,
+      "creator_instructions": 1137,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "7fc270b23683ae4f0cb702151bc784cc721cc826fd98cbcbe0121d1ee4021f2c"
+    },
+    {
+      "template_index": 8,
+      "control": 29,
+      "initial_R": 128,
+      "selected_pointer": 30749,
+      "creator_instructions": 1137,
+      "UpdateObjects_instructions": 573,
+      "final_result_sha256": "2a86c53f0741d64f8fb6dcd9ba338b0455c4eb67f1e358d284baa738b7f9880e"
+    },
+    {
+      "template_index": 9,
+      "control": 10,
+      "initial_R": 0,
+      "selected_pointer": 30709,
+      "creator_instructions": 529,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "f77acd35e67b357e2257a18be066a73d41271a966fafdd2a78ad159d70dfed59"
+    },
+    {
+      "template_index": 9,
+      "control": 10,
+      "initial_R": 128,
+      "selected_pointer": 30709,
+      "creator_instructions": 529,
+      "UpdateObjects_instructions": 573,
+      "final_result_sha256": "4fc905005627ee43d9364f1d6afaedaeb54a77fd59ffa3bb65ec794091fa7245"
+    },
+    {
+      "template_index": 10,
+      "control": 9,
+      "initial_R": 0,
+      "selected_pointer": 30719,
+      "creator_instructions": 497,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "49defe17281bd956ebe56d1aad2c7ba73a129550d4b7093a35da011f6e18e2d7"
+    },
+    {
+      "template_index": 10,
+      "control": 9,
+      "initial_R": 128,
+      "selected_pointer": 30719,
+      "creator_instructions": 497,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "fa269ff881cc1e690707a4bb561c2350cf78174b42e28a439c19db659122fe17"
+    },
+    {
+      "template_index": 11,
+      "control": 0,
+      "initial_R": 0,
+      "selected_pointer": 30799,
+      "creator_instructions": 210,
+      "UpdateObjects_instructions": 502,
+      "final_result_sha256": "12ed351712d46591d1b304a2dc6588d2aa79860b88225602db42f1b818687f28"
+    },
+    {
+      "template_index": 11,
+      "control": 0,
+      "initial_R": 128,
+      "selected_pointer": 30799,
+      "creator_instructions": 210,
+      "UpdateObjects_instructions": 502,
+      "final_result_sha256": "53e713ff9aea9c458b1ba7f3302e0c3a4d6b9861744a6a2de285ec81163c3672"
+    },
+    {
+      "template_index": 12,
+      "control": 53,
+      "initial_R": 0,
+      "selected_pointer": 30759,
+      "creator_instructions": 1905,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "899209bdc63d20c058afb8e6aab2ab2ffa74a0a5b8a184c140e6a4581873f9fd"
+    },
+    {
+      "template_index": 12,
+      "control": 53,
+      "initial_R": 128,
+      "selected_pointer": 30759,
+      "creator_instructions": 1905,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "96cfecb6729f83270dff93e4ebf9a9e3b5a1655a7a470a2290e0d6a65ba60718"
+    },
+    {
+      "template_index": 13,
+      "control": 5,
+      "initial_R": 0,
+      "selected_pointer": 30669,
+      "creator_instructions": 369,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "f71e8a8117e6f8b8625785291b6e4d6b16725cae7b14418a3dc729b7c325561c"
+    },
+    {
+      "template_index": 13,
+      "control": 5,
+      "initial_R": 128,
+      "selected_pointer": 30669,
+      "creator_instructions": 369,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "e55947f20aea529b23efbfe9626641777fe5971043c61acb7b905692816bed6e"
+    },
+    {
+      "template_index": 14,
+      "control": 13,
+      "initial_R": 0,
+      "selected_pointer": 30789,
+      "creator_instructions": 625,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "7e40cdaf5a13a9318f428caf4d50e20328b4b5a2f27a92093f1c3da3567c2665"
+    },
+    {
+      "template_index": 14,
+      "control": 13,
+      "initial_R": 128,
+      "selected_pointer": 30789,
+      "creator_instructions": 625,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "9bd0aee65d681a7bac631334d0b1633102d175917ebb8de2cb3a49537066ee93"
+    },
+    {
+      "template_index": 15,
+      "control": 35,
+      "initial_R": 0,
+      "selected_pointer": 30739,
+      "creator_instructions": 1329,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "9e3cd4f27bd32bccd41f21a5d3765cd79da92a5860e0dc4446c87c87be22f43f"
+    },
+    {
+      "template_index": 15,
+      "control": 35,
+      "initial_R": 128,
+      "selected_pointer": 30739,
+      "creator_instructions": 1329,
+      "UpdateObjects_instructions": 505,
+      "final_result_sha256": "ecdb8b7766a90f96ff87801424c748db878683cd82b727d0a452967236280650"
+    }
+  ],
+  "real_banked_template_selection": true,
+  "creator_parent_byte11_writes_zero": true,
+  "creator_and_first_UpdateObjects_byte11_reads": 0,
+  "first_UpdateObjects_parent_state_link_counter": [
+    11,
+    0,
+    2
+  ],
+  "all_eight_banks_and_registers_equal_without_normalization": true,
+  "prepared_initial_list_camera_and_seed": true,
+  "continuous_main_game_loop": false,
+  "all_camera_positions_registers_seeds_or_IRQ_exhausted": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,935 @@
+{
+  "passed": true,
+  "producer_sha256": "1283222553fc08a0ef37da33494e6bcf6dce8147b1a5aa16e6cca157f91cc526",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instruction_positions_checked": 50959,
+  "functions": [
+    {
+      "name": "LoadLegacyPackedBlock",
+      "file_offset": 127,
+      "end_offset": 173,
+      "assumed_worker_entry": 24095,
+      "loaded_CONTROL_address": 56157
+    },
+    {
+      "name": "ReadLegacySectors",
+      "file_offset": 173,
+      "end_offset": 306,
+      "assumed_worker_entry": 24141,
+      "loaded_CONTROL_address": 56203
+    },
+    {
+      "name": "WriteLegacyDiskPort",
+      "file_offset": 306,
+      "end_offset": 310,
+      "assumed_worker_entry": 24274,
+      "loaded_CONTROL_address": 56336
+    },
+    {
+      "name": "CallLegacyDosRom",
+      "file_offset": 310,
+      "end_offset": 315,
+      "assumed_worker_entry": 24278,
+      "loaded_CONTROL_address": 56340
+    }
+  ],
+  "registered_internal_direct_edges": [
+    {
+      "region": "Controls",
+      "PC": 24104,
+      "operation": "CALL #5E4D",
+      "target": 24141
+    },
+    {
+      "region": "Controls",
+      "PC": 24146,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24153,
+      "operation": "CALL #5ED6",
+      "target": 24278
+    },
+    {
+      "region": "Controls",
+      "PC": 24170,
+      "operation": "JR NZ,#5E6E",
+      "target": 24174
+    },
+    {
+      "region": "Controls",
+      "PC": 24177,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24185,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24191,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24200,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24209,
+      "operation": "CALL #5ED6",
+      "target": 24278
+    },
+    {
+      "region": "Controls",
+      "PC": 24227,
+      "operation": "CALL #5ED6",
+      "target": 24278
+    },
+    {
+      "region": "Controls",
+      "PC": 24236,
+      "operation": "JR NZ,#5E83",
+      "target": 24195
+    },
+    {
+      "region": "Controls",
+      "PC": 24244,
+      "operation": "JR C,#5ECD",
+      "target": 24269
+    },
+    {
+      "region": "Controls",
+      "PC": 24251,
+      "operation": "JR NZ,#5ECD",
+      "target": 24269
+    },
+    {
+      "region": "Controls",
+      "PC": 24258,
+      "operation": "CALL #5ED2",
+      "target": 24274
+    },
+    {
+      "region": "Controls",
+      "PC": 24265,
+      "operation": "CALL #5ED6",
+      "target": 24278
+    },
+    {
+      "region": "Controls",
+      "PC": 24270,
+      "operation": "JP NZ,#5E61",
+      "target": 24161
+    }
+  ],
+  "registered_external_direct_edges": [],
+  "external_absolute_memory_references": [
+    {
+      "region": "ActionBoot",
+      "PC": 16999,
+      "operation": "LD (#5E20),HL",
+      "mode": "write",
+      "addresses": [
+        24096,
+        24097
+      ]
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17002,
+      "operation": "LD (#5E23),A",
+      "mode": "write",
+      "addresses": [
+        24099
+      ]
+    },
+    {
+      "region": "Controls",
+      "PC": 56032,
+      "operation": "LD (#5E33),SP",
+      "mode": "write",
+      "addresses": [
+        24115,
+        24116
+      ]
+    }
+  ],
+  "preceding_physical_instruction": {
+    "PC": 56154,
+    "operation": "JP #6000"
+  },
+  "numeric_branches_into_loaded_CONTROL_range": [
+    {
+      "region": "Station",
+      "PC": 44123,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Station",
+      "PC": 44132,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 55542,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 55573,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 55604,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 55635,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56168,
+      "operation": "JR Z,#DB71",
+      "target": 56177,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56179,
+      "operation": "JR Z,#DB7C",
+      "target": 56188,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56208,
+      "operation": "JP C,#DBAB",
+      "target": 56235,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56212,
+      "operation": "JP C,#DBB5",
+      "target": 56245,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56216,
+      "operation": "JP C,#DBBF",
+      "target": 56255,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56220,
+      "operation": "JP C,#DBC9",
+      "target": 56265,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56224,
+      "operation": "JP C,#DBD3",
+      "target": 56275,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56228,
+      "operation": "JP C,#DBDD",
+      "target": 56285,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56232,
+      "operation": "JP #DBE7",
+      "target": 56295,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56243,
+      "operation": "JR NC,#DBB9",
+      "target": 56249,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56253,
+      "operation": "JR NC,#DBC3",
+      "target": 56259,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56263,
+      "operation": "JR NC,#DBCD",
+      "target": 56269,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56273,
+      "operation": "JR NC,#DBD7",
+      "target": 56279,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56283,
+      "operation": "JR NC,#DBE1",
+      "target": 56289,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56293,
+      "operation": "JR NC,#DBEB",
+      "target": 56299,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56303,
+      "operation": "JR NC,#DBF5",
+      "target": 56309,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56313,
+      "operation": "JR NC,#DBFF",
+      "target": 56319,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56323,
+      "operation": "JR NC,#DC09",
+      "target": 56329,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 56333,
+      "operation": "JR NC,#DC13",
+      "target": 56339,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 59386,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Map",
+      "PC": 59399,
+      "operation": "CALL #DB63",
+      "target": 56163,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Music",
+      "PC": 56072,
+      "operation": "JR #DB7C",
+      "target": 56188,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Music",
+      "PC": 56201,
+      "operation": "JR NZ,#DB7F",
+      "target": 56191,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 55221,
+      "operation": "JP M,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 55581,
+      "operation": "JP NC,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 55590,
+      "operation": "JP NC,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 55865,
+      "operation": "JP #DB8D",
+      "target": 56205,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 55964,
+      "operation": "JP #DB87",
+      "target": 56199,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56034,
+      "operation": "JP #DB5D",
+      "target": 56157,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56041,
+      "operation": "JP #DB64",
+      "target": 56164,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56048,
+      "operation": "JP #DB6B",
+      "target": 56171,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56055,
+      "operation": "JP #DB72",
+      "target": 56178,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56062,
+      "operation": "JP #DB79",
+      "target": 56185,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56069,
+      "operation": "JP #DB80",
+      "target": 56192,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56078,
+      "operation": "JP NC,#DBB3",
+      "target": 56243,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56087,
+      "operation": "JP NC,#DBB3",
+      "target": 56243,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56159,
+      "operation": "JR NC,#DB62",
+      "target": 56162,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56166,
+      "operation": "JR NC,#DB69",
+      "target": 56169,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56173,
+      "operation": "JR NC,#DB70",
+      "target": 56176,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56180,
+      "operation": "JR NC,#DB77",
+      "target": 56183,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56187,
+      "operation": "JR NC,#DB7E",
+      "target": 56190,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56194,
+      "operation": "JR NC,#DB85",
+      "target": 56197,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56201,
+      "operation": "JR NC,#DB8C",
+      "target": 56204,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56210,
+      "operation": "JP M,#DB9F",
+      "target": 56223,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56265,
+      "operation": "JP P,#DC14",
+      "target": 56340,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56296,
+      "operation": "JR NZ,#DC0B",
+      "target": 56331,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56322,
+      "operation": "JP NZ,#DBF5",
+      "target": 56309,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56328,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56337,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56350,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 56538,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 58618,
+      "operation": "CALL #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "Action",
+      "PC": 60264,
+      "operation": "JP NZ,#DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55221,
+      "operation": "JP M,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55581,
+      "operation": "JP NC,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55590,
+      "operation": "JP NC,#DBA8",
+      "target": 56232,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55865,
+      "operation": "JP #DB8D",
+      "target": 56205,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 55964,
+      "operation": "JP #DB87",
+      "target": 56199,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56034,
+      "operation": "JP #DB5D",
+      "target": 56157,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56041,
+      "operation": "JP #DB64",
+      "target": 56164,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56048,
+      "operation": "JP #DB6B",
+      "target": 56171,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56055,
+      "operation": "JP #DB72",
+      "target": 56178,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56062,
+      "operation": "JP #DB79",
+      "target": 56185,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56069,
+      "operation": "JP #DB80",
+      "target": 56192,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56078,
+      "operation": "JP NC,#DBB3",
+      "target": 56243,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56087,
+      "operation": "JP NC,#DBB3",
+      "target": 56243,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56159,
+      "operation": "JR NC,#DB62",
+      "target": 56162,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56166,
+      "operation": "JR NC,#DB69",
+      "target": 56169,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56173,
+      "operation": "JR NC,#DB70",
+      "target": 56176,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56180,
+      "operation": "JR NC,#DB77",
+      "target": 56183,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56187,
+      "operation": "JR NC,#DB7E",
+      "target": 56190,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56194,
+      "operation": "JR NC,#DB85",
+      "target": 56197,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56201,
+      "operation": "JR NC,#DB8C",
+      "target": 56204,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56210,
+      "operation": "JP M,#DB9F",
+      "target": 56223,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56265,
+      "operation": "JP P,#DC14",
+      "target": 56340,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56296,
+      "operation": "JR NZ,#DC0B",
+      "target": 56331,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56322,
+      "operation": "JP NZ,#DBF5",
+      "target": 56309,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56328,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56337,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56350,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 56538,
+      "operation": "JP #DBBD",
+      "target": 56253,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 55366,
+      "operation": "CALL #DBD9",
+      "target": 56281,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 55462,
+      "operation": "CALL #DBD9",
+      "target": 56281,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 55849,
+      "operation": "JP M,#DBC4",
+      "target": 56260,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 55894,
+      "operation": "JP NC,#DBC4",
+      "target": 56260,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 55904,
+      "operation": "JP NC,#DBC4",
+      "target": 56260,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56084,
+      "operation": "JP NC,#DBCF",
+      "target": 56271,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56094,
+      "operation": "JP NC,#DBCF",
+      "target": 56271,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56159,
+      "operation": "JR NC,#DB62",
+      "target": 56162,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56166,
+      "operation": "JR NC,#DB69",
+      "target": 56169,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56173,
+      "operation": "JR NC,#DB70",
+      "target": 56176,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56180,
+      "operation": "JR NC,#DB77",
+      "target": 56183,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56187,
+      "operation": "JR NC,#DB7E",
+      "target": 56190,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56194,
+      "operation": "JR NC,#DB85",
+      "target": 56197,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56201,
+      "operation": "JR NC,#DB8C",
+      "target": 56204,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56208,
+      "operation": "JR NC,#DB93",
+      "target": 56211,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56218,
+      "operation": "JP P,#DBA4",
+      "target": 56228,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56372,
+      "operation": "JP #DBE9",
+      "target": 56297,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56381,
+      "operation": "JP #DBE9",
+      "target": 56297,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56394,
+      "operation": "JP #DBE9",
+      "target": 56297,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 56582,
+      "operation": "JP #DBE9",
+      "target": 56297,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    },
+    {
+      "region": "D3D",
+      "PC": 61266,
+      "operation": "CALL #DBE9",
+      "target": 56297,
+      "runtime_source_and_paging_context_not_inferred_from_numeric_match": true
+    }
+  ],
+  "actual_worker_relocation_and_runtime_bank_of_numeric_matches_proved": false,
+  "indirect_generated_return_or_modified_code_entries_exhausted": false,
+  "global_unreachability_or_new_unused_classification_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

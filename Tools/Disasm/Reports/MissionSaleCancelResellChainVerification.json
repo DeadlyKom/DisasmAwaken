@@ -1,0 +1,240 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "b82f1e0b053d27bedf9c444ab92899d49f8823ff8eebf97ef17fd6c27cecfc2c",
+  "helper_source_sha256": {
+    "CheckMissionActionFlow.py": "2b8411dd4a90961418ba392e7dede113a00e716370ccfd2aa2bcf157526ae7a2",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "CheckInsetFrame.py": "bc7713d43ac9c286e709b5e7998f92e338657580fc0d9c8e75c2982091a6bb63"
+  },
+  "same_memory_object": true,
+  "states": [
+    {
+      "stage": "initial",
+      "active": 0,
+      "quantity": 0,
+      "used_tonnage": 13,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 2000,
+      "current_key": "384bf34a",
+      "offer_key": "394b0600",
+      "required": 15
+    },
+    {
+      "stage": "accepted",
+      "active": 1,
+      "quantity": 15,
+      "used_tonnage": 28,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 2000,
+      "current_key": "384bf34a",
+      "offer_key": "394b0600",
+      "required": 15
+    },
+    {
+      "stage": "sold",
+      "active": 1,
+      "quantity": 0,
+      "used_tonnage": 13,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 2075,
+      "current_key": "384bf34a",
+      "offer_key": "394b0600",
+      "required": 15
+    },
+    {
+      "stage": "cancelled",
+      "active": 0,
+      "quantity": 241,
+      "used_tonnage": 126,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 1075,
+      "current_key": "384bf34a",
+      "offer_key": "384bddfa",
+      "required": 23
+    },
+    {
+      "stage": "after_sale_retry_1",
+      "active": 0,
+      "quantity": 128,
+      "used_tonnage": 13,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 2280,
+      "current_key": "384bf34a",
+      "offer_key": "384bddfa",
+      "required": 23
+    },
+    {
+      "stage": "after_sale_retry_2",
+      "active": 0,
+      "quantity": 128,
+      "used_tonnage": 13,
+      "capacity": 50,
+      "CargoRow": 0,
+      "money": 2920,
+      "current_key": "384bf34a",
+      "offer_key": "384bddfa",
+      "required": 23
+    }
+  ],
+  "execution": [
+    {
+      "stage": "accept",
+      "entry": 28316,
+      "instructions_or_halt_wakeups": 74813,
+      "explicit_halt_wakeups": 2,
+      "LANG_entries": 0,
+      "cancel_H_D": null,
+      "trade_events": [],
+      "owned_marks": [],
+      "unknown_context_reads": [],
+      "unknown_context_writes": []
+    },
+    {
+      "stage": "sell_callback",
+      "entry": 32099,
+      "instructions_or_halt_wakeups": 84528,
+      "explicit_halt_wakeups": 1,
+      "LANG_entries": 1,
+      "cancel_H_D": null,
+      "trade_events": [
+        11
+      ],
+      "owned_marks": [],
+      "unknown_context_reads": [],
+      "unknown_context_writes": []
+    },
+    {
+      "stage": "cancel",
+      "entry": 28316,
+      "instructions_or_halt_wakeups": 91323,
+      "explicit_halt_wakeups": 4,
+      "LANG_entries": 1,
+      "cancel_H_D": [
+        255,
+        75
+      ],
+      "trade_events": [],
+      "owned_marks": [],
+      "unknown_context_reads": [],
+      "unknown_context_writes": []
+    },
+    {
+      "stage": "retry_sale_after_cancel_1",
+      "entry": 32099,
+      "instructions_or_halt_wakeups": 84281,
+      "explicit_halt_wakeups": 1,
+      "LANG_entries": 1,
+      "cancel_H_D": null,
+      "trade_events": [
+        11
+      ],
+      "owned_marks": [
+        {
+          "quantity_address": 38994,
+          "quantity": 128,
+          "cursor_x": 134,
+          "cursor_y": 32,
+          "pixel_x": 169,
+          "pixel_y": 107,
+          "glyph_hex": "0000007070700000",
+          "glyph_return_AF": 69,
+          "full_bitmap_matches_independent_single_glyph_XOR": true
+        }
+      ],
+      "unknown_context_reads": [],
+      "unknown_context_writes": []
+    },
+    {
+      "stage": "retry_sale_after_cancel_2",
+      "entry": 32099,
+      "instructions_or_halt_wakeups": 84279,
+      "explicit_halt_wakeups": 1,
+      "LANG_entries": 1,
+      "cancel_H_D": null,
+      "trade_events": [
+        11
+      ],
+      "owned_marks": [
+        {
+          "quantity_address": 38994,
+          "quantity": 128,
+          "cursor_x": 134,
+          "cursor_y": 32,
+          "pixel_x": 169,
+          "pixel_y": 107,
+          "glyph_hex": "0000007070700000",
+          "glyph_return_AF": 69,
+          "full_bitmap_matches_independent_single_glyph_XOR": true
+        }
+      ],
+      "unknown_context_reads": [],
+      "unknown_context_writes": []
+    }
+  ],
+  "mission_active_cargo_and_used_tonnage_not_reassigned_after_initialization": true,
+  "initial_mission_active_cargo_and_keys_from_original_station": true,
+  "original_UsedTonnage_13_and_Capacity_50_preserved_at_start": true,
+  "action_entries_UI_row_graphics_tables_market_price_skimmer_and_money_prepared": true,
+  "sale_callback_sets_event_and_pages_and_executes_full_redraw": true,
+  "sale_callback_entry_forced_not_mouse_selected": true,
+  "full_mission_action_and_real_LANG_and_drawers_executed": true,
+  "resell_after_cancel": true,
+  "resale_results": [
+    {
+      "number": 1,
+      "quantity_before": 241,
+      "money_before": 1075,
+      "stock_before": 25,
+      "price": 5,
+      "quantity_after": 128,
+      "money_after": 2280,
+      "stock_after": 127,
+      "expected_stock": 127,
+      "CargoRow_before": 0,
+      "CargoRow_after": 0,
+      "sale_skipped_before_LANG": false
+    },
+    {
+      "number": 2,
+      "quantity_before": 128,
+      "money_before": 2280,
+      "stock_before": 127,
+      "price": 5,
+      "quantity_after": 128,
+      "money_after": 2920,
+      "stock_after": 127,
+      "expected_stock": 127,
+      "CargoRow_before": 0,
+      "CargoRow_after": 0,
+      "sale_skipped_before_LANG": false
+    }
+  ],
+  "retry_sale_after_redraw": false,
+  "LANG_script_bytes_after_A8F_unchanged": true,
+  "independent_full_bitmap_oracle": false,
+  "post_cancel_trade_panel_owned_FE_matches_independent_single_glyph_bitmap": true,
+  "unknown_context_bytes": {
+    "addresses": [
+      39175,
+      39177
+    ],
+    "bank": 2,
+    "scalar_slice_and_same_value_store_observer_controls_passed": true,
+    "executed_stages": 5,
+    "accesses_in_executed_stages": 0,
+    "values_preserved": true,
+    "globally_unused_proved": false
+  },
+  "IRQ_executed": false,
+  "HALT_wakeups_explicit": true,
+  "native_execution": false,
+  "assembly_executed": false,
+  "cargo_bit7_global_gameplay_purpose_proved": false
+}

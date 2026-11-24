@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "producer_sha256": "124e7e1e488da284d4a16438e6e72a9ea2272e890ee1ed446ae500e98917af34",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "retained_CPU_report_sha256": "c4dd2b94315b64265336d5b73cc6bf16299c21d936730ab6fabe4f6427bfc039",
+  "fixed_physical_code_bank": 5,
+  "prefix_interval_end_exclusive": [
+    32174,
+    32196
+  ],
+  "original_instructions": [
+    {
+      "PC": 32174,
+      "operation": "LD A,L",
+      "original_hex": "7d"
+    },
+    {
+      "PC": 32175,
+      "operation": "AND #07",
+      "original_hex": "e607"
+    },
+    {
+      "PC": 32177,
+      "operation": "LD L,A",
+      "original_hex": "6f"
+    },
+    {
+      "PC": 32178,
+      "operation": "LD A,(#688B)",
+      "original_hex": "3a8b68"
+    },
+    {
+      "PC": 32181,
+      "operation": "OR A",
+      "original_hex": "b7"
+    },
+    {
+      "PC": 32182,
+      "operation": "JR Z,#7DD4",
+      "original_hex": "281c"
+    },
+    {
+      "PC": 32184,
+      "operation": "LD H,A",
+      "original_hex": "67"
+    },
+    {
+      "PC": 32185,
+      "operation": "LD A,L",
+      "original_hex": "7d"
+    },
+    {
+      "PC": 32186,
+      "operation": "CP H",
+      "original_hex": "bc"
+    },
+    {
+      "PC": 32187,
+      "operation": "JR C,#7DC1",
+      "original_hex": "3804"
+    },
+    {
+      "PC": 32189,
+      "operation": "SRL A",
+      "original_hex": "cb3f"
+    },
+    {
+      "PC": 32191,
+      "operation": "JR #7DBA",
+      "original_hex": "18f9"
+    },
+    {
+      "PC": 32193,
+      "operation": "LD (IX+#26),A",
+      "original_hex": "dd7726"
+    }
+  ],
+  "all_registered_phase_overlaps": [],
+  "indexed_store_PC": 32193,
+  "indexed_store_displacement": 38,
+  "retained_written_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "retained_no_write_cases": 256,
+  "retained_write_cases": 65280,
+  "zero_count_preserves_old_index": true,
+  "retained_CPU_profiles_reexecuted": false,
+  "unregistered_indirect_block_stack_and_external_code_writers_exhausted": false,
+  "active_record_base_and_all_other_index_writers_proved": false,
+  "global_WideTargetIndex_domain_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

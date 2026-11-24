@@ -1,0 +1,1932 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "67040b7f68a7f424351035df8b45795ec36e529615440d6c0bf050eefe4776b0",
+  "resource_observer_report": "Tools/Disasm/Reports/StationPreviewMouseStackVerification.json",
+  "resource_observer_report_sha256": "a383649c42a0d74225b8d095ef39e59c05c1c4e0a598d48403e61b870cdf3a5f",
+  "pointer_source": "Source/D3D/Data/PreviewModelPointers.asm",
+  "pointer_source_sha256": "3c96febcfbcfc0f062b2a3f22c647d016a91ef0178cdfe3ed970e077ddb845df",
+  "pointer_schema_sha256": "ad3c22acc78587e4ded8dc75240316ea2dfc95fa4227d33cb8a9bb30b1d20586",
+  "baseline_station_frames": 7,
+  "input_frames": [
+    {
+      "stage": 1,
+      "mouse": [
+        48,
+        168,
+        255
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 0,
+      "model": 0,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 2,
+      "mouse": [
+        48,
+        168,
+        253
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 0,
+      "model": 0,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 3,
+      "mouse": [
+        48,
+        168,
+        255
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 0,
+      "model": 0,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 4,
+      "mouse": [
+        48,
+        168,
+        255
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 1264,
+      "extra_mask_reads": 0,
+      "header_writes": 26
+    },
+    {
+      "stage": 5,
+      "mouse": [
+        48,
+        168,
+        255
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 608,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 6,
+      "mouse": [
+        48,
+        168,
+        255
+      ],
+      "pointer": [
+        96,
+        176
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 619,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 7,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 619,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 8,
+      "mouse": [
+        12,
+        242,
+        253
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 628,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 9,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 0,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 10,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 0,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 11,
+      "mouse": [
+        12,
+        242,
+        253
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 0,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 12,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 581,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 13,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 569,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 14,
+      "mouse": [
+        12,
+        242,
+        255
+      ],
+      "pointer": [
+        24,
+        28
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 692,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 15,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 602,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 16,
+      "mouse": [
+        12,
+        238,
+        253
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 541,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 17,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 1,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 18,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 1,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 19,
+      "mouse": [
+        12,
+        238,
+        253
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 1,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 4,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 20,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 353,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 21,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 374,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 22,
+      "mouse": [
+        12,
+        238,
+        255
+      ],
+      "pointer": [
+        24,
+        36
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 459,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 23,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 398,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 24,
+      "mouse": [
+        12,
+        234,
+        253
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 405,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 25,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 2,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 26,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 2,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 27,
+      "mouse": [
+        12,
+        234,
+        253
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 2,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 8,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 28,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 513,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 29,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 504,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 30,
+      "mouse": [
+        12,
+        234,
+        255
+      ],
+      "pointer": [
+        24,
+        44
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 491,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 31,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 531,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 32,
+      "mouse": [
+        12,
+        230,
+        253
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 536,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 33,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 3,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 34,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 3,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 35,
+      "mouse": [
+        12,
+        230,
+        253
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 3,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 12,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 36,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 709,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 37,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 817,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 38,
+      "mouse": [
+        12,
+        230,
+        255
+      ],
+      "pointer": [
+        24,
+        52
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 825,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 39,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 692,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 40,
+      "mouse": [
+        12,
+        226,
+        253
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 730,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 41,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 4,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 42,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 4,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 43,
+      "mouse": [
+        12,
+        226,
+        253
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 4,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 4,
+      "base": 1,
+      "model": 16,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 44,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 4,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 545,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 45,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 4,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 523,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 46,
+      "mouse": [
+        12,
+        226,
+        255
+      ],
+      "pointer": [
+        24,
+        60
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 4,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 537,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 47,
+      "mouse": [
+        10,
+        212,
+        255
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 0,
+      "ship_index": 6,
+      "row": 4,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 553,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 48,
+      "mouse": [
+        10,
+        212,
+        253
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 1,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 593,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 49,
+      "mouse": [
+        10,
+        212,
+        255
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 1,
+      "ship_index": 6,
+      "row": 0,
+      "base": 1,
+      "model": 20,
+      "SP": 24575,
+      "mask_reads": 0,
+      "extra_mask_reads": 0,
+      "header_writes": 0
+    },
+    {
+      "stage": 50,
+      "mouse": [
+        10,
+        212,
+        255
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 1,
+      "ship_index": 6,
+      "row": 0,
+      "base": 6,
+      "model": 24,
+      "SP": 24575,
+      "mask_reads": 447,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 51,
+      "mouse": [
+        10,
+        212,
+        255
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 1,
+      "ship_index": 6,
+      "row": 0,
+      "base": 6,
+      "model": 24,
+      "SP": 24575,
+      "mask_reads": 437,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    },
+    {
+      "stage": 52,
+      "mouse": [
+        10,
+        212,
+        255
+      ],
+      "pointer": [
+        20,
+        88
+      ],
+      "hover": 255,
+      "selector": 0,
+      "owned_mode": 1,
+      "ship_index": 6,
+      "row": 0,
+      "base": 6,
+      "model": 24,
+      "SP": 24575,
+      "mask_reads": 406,
+      "extra_mask_reads": 0,
+      "header_writes": 13
+    }
+  ],
+  "selected": [
+    {
+      "row": 0,
+      "base": 1,
+      "model": 4,
+      "name": "Sofist",
+      "pointer": [
+        24,
+        28
+      ],
+      "apply_stage": 11,
+      "next_render_stage": 12
+    },
+    {
+      "row": 1,
+      "base": 1,
+      "model": 8,
+      "name": "Memfis",
+      "pointer": [
+        24,
+        36
+      ],
+      "apply_stage": 19,
+      "next_render_stage": 20
+    },
+    {
+      "row": 2,
+      "base": 1,
+      "model": 12,
+      "name": "Firs",
+      "pointer": [
+        24,
+        44
+      ],
+      "apply_stage": 27,
+      "next_render_stage": 28
+    },
+    {
+      "row": 3,
+      "base": 1,
+      "model": 16,
+      "name": "Orsan",
+      "pointer": [
+        24,
+        52
+      ],
+      "apply_stage": 35,
+      "next_render_stage": 36
+    },
+    {
+      "row": 4,
+      "base": 1,
+      "model": 20,
+      "name": "Baros",
+      "pointer": [
+        24,
+        60
+      ],
+      "apply_stage": 43,
+      "next_render_stage": 44
+    }
+  ],
+  "owned_view": {
+    "button_index": 28,
+    "pointer": [
+      20,
+      88
+    ],
+    "ship_index": 6,
+    "model": 24,
+    "name": "Karen",
+    "final_owned_mode": 1,
+    "first_owned_render_stage": 50,
+    "ship_index_unchanged": true
+  },
+  "trade_confirmation_reached": false,
+  "choice_entries": [
+    {
+      "stage": 11,
+      "hover": 0,
+      "previous_row": 0,
+      "SP": 24573
+    },
+    {
+      "stage": 19,
+      "hover": 1,
+      "previous_row": 0,
+      "SP": 24573
+    },
+    {
+      "stage": 27,
+      "hover": 2,
+      "previous_row": 1,
+      "SP": 24573
+    },
+    {
+      "stage": 35,
+      "hover": 3,
+      "previous_row": 2,
+      "SP": 24573
+    },
+    {
+      "stage": 43,
+      "hover": 4,
+      "previous_row": 3,
+      "SP": 24573
+    }
+  ],
+  "preview_frame_entries": [
+    {
+      "stage": 4,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24567
+    },
+    {
+      "stage": 4,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 5,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 6,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 7,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 8,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 12,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 13,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 14,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 15,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 16,
+      "model": 4,
+      "row": 0,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 20,
+      "model": 8,
+      "row": 1,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 21,
+      "model": 8,
+      "row": 1,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 22,
+      "model": 8,
+      "row": 1,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 23,
+      "model": 8,
+      "row": 1,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 24,
+      "model": 8,
+      "row": 1,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 28,
+      "model": 12,
+      "row": 2,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 29,
+      "model": 12,
+      "row": 2,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 30,
+      "model": 12,
+      "row": 2,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 31,
+      "model": 12,
+      "row": 2,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 32,
+      "model": 12,
+      "row": 2,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 36,
+      "model": 16,
+      "row": 3,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 37,
+      "model": 16,
+      "row": 3,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 38,
+      "model": 16,
+      "row": 3,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 39,
+      "model": 16,
+      "row": 3,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 40,
+      "model": 16,
+      "row": 3,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 44,
+      "model": 20,
+      "row": 4,
+      "base": 1,
+      "SP": 24569
+    },
+    {
+      "stage": 45,
+      "model": 20,
+      "row": 4,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 46,
+      "model": 20,
+      "row": 4,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 47,
+      "model": 20,
+      "row": 4,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 48,
+      "model": 20,
+      "row": 4,
+      "base": 1,
+      "SP": 24571
+    },
+    {
+      "stage": 50,
+      "model": 24,
+      "row": 0,
+      "base": 6,
+      "SP": 24569
+    },
+    {
+      "stage": 51,
+      "model": 24,
+      "row": 0,
+      "base": 6,
+      "SP": 24571
+    },
+    {
+      "stage": 52,
+      "model": 24,
+      "row": 0,
+      "base": 6,
+      "SP": 24571
+    }
+  ],
+  "geometry_pointer_reads": [
+    {
+      "stage": 4,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 4,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 5,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 6,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 7,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 8,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 12,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 13,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 14,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 15,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 16,
+      "model": 4,
+      "pointer_offset": 6,
+      "geometry": 62144,
+      "SP": 53256
+    },
+    {
+      "stage": 20,
+      "model": 8,
+      "pointer_offset": 10,
+      "geometry": 61686,
+      "SP": 53260
+    },
+    {
+      "stage": 21,
+      "model": 8,
+      "pointer_offset": 10,
+      "geometry": 61686,
+      "SP": 53260
+    },
+    {
+      "stage": 22,
+      "model": 8,
+      "pointer_offset": 10,
+      "geometry": 61686,
+      "SP": 53260
+    },
+    {
+      "stage": 23,
+      "model": 8,
+      "pointer_offset": 10,
+      "geometry": 61686,
+      "SP": 53260
+    },
+    {
+      "stage": 24,
+      "model": 8,
+      "pointer_offset": 10,
+      "geometry": 61686,
+      "SP": 53260
+    },
+    {
+      "stage": 28,
+      "model": 12,
+      "pointer_offset": 14,
+      "geometry": 62065,
+      "SP": 53264
+    },
+    {
+      "stage": 29,
+      "model": 12,
+      "pointer_offset": 14,
+      "geometry": 62065,
+      "SP": 53264
+    },
+    {
+      "stage": 30,
+      "model": 12,
+      "pointer_offset": 14,
+      "geometry": 62065,
+      "SP": 53264
+    },
+    {
+      "stage": 31,
+      "model": 12,
+      "pointer_offset": 14,
+      "geometry": 62065,
+      "SP": 53264
+    },
+    {
+      "stage": 32,
+      "model": 12,
+      "pointer_offset": 14,
+      "geometry": 62065,
+      "SP": 53264
+    },
+    {
+      "stage": 36,
+      "model": 16,
+      "pointer_offset": 18,
+      "geometry": 61526,
+      "SP": 53268
+    },
+    {
+      "stage": 37,
+      "model": 16,
+      "pointer_offset": 18,
+      "geometry": 61526,
+      "SP": 53268
+    },
+    {
+      "stage": 38,
+      "model": 16,
+      "pointer_offset": 18,
+      "geometry": 61526,
+      "SP": 53268
+    },
+    {
+      "stage": 39,
+      "model": 16,
+      "pointer_offset": 18,
+      "geometry": 61526,
+      "SP": 53268
+    },
+    {
+      "stage": 40,
+      "model": 16,
+      "pointer_offset": 18,
+      "geometry": 61526,
+      "SP": 53268
+    },
+    {
+      "stage": 44,
+      "model": 20,
+      "pointer_offset": 22,
+      "geometry": 61942,
+      "SP": 53272
+    },
+    {
+      "stage": 45,
+      "model": 20,
+      "pointer_offset": 22,
+      "geometry": 61942,
+      "SP": 53272
+    },
+    {
+      "stage": 46,
+      "model": 20,
+      "pointer_offset": 22,
+      "geometry": 61942,
+      "SP": 53272
+    },
+    {
+      "stage": 47,
+      "model": 20,
+      "pointer_offset": 22,
+      "geometry": 61942,
+      "SP": 53272
+    },
+    {
+      "stage": 48,
+      "model": 20,
+      "pointer_offset": 22,
+      "geometry": 61942,
+      "SP": 53272
+    },
+    {
+      "stage": 50,
+      "model": 24,
+      "pointer_offset": 26,
+      "geometry": 61795,
+      "SP": 53276
+    },
+    {
+      "stage": 51,
+      "model": 24,
+      "pointer_offset": 26,
+      "geometry": 61795,
+      "SP": 53276
+    },
+    {
+      "stage": 52,
+      "model": 24,
+      "pointer_offset": 26,
+      "geometry": 61795,
+      "SP": 53276
+    }
+  ],
+  "original_ship_geometry_pointers": [
+    61526,
+    61686,
+    61795,
+    61942,
+    62065,
+    62144
+  ],
+  "observed_geometry_pointers": [
+    61526,
+    61686,
+    61795,
+    61942,
+    62065,
+    62144
+  ],
+  "all_original_ship_geometry_pointers_observed": true,
+  "fill_modes": [
+    {
+      "model": 4,
+      "mode": 1,
+      "calls": 22
+    },
+    {
+      "model": 4,
+      "mode": 2,
+      "calls": 32
+    },
+    {
+      "model": 4,
+      "mode": 3,
+      "calls": 46
+    },
+    {
+      "model": 8,
+      "mode": 1,
+      "calls": 10
+    },
+    {
+      "model": 8,
+      "mode": 2,
+      "calls": 11
+    },
+    {
+      "model": 8,
+      "mode": 3,
+      "calls": 10
+    },
+    {
+      "model": 12,
+      "mode": 1,
+      "calls": 6
+    },
+    {
+      "model": 12,
+      "mode": 2,
+      "calls": 5
+    },
+    {
+      "model": 12,
+      "mode": 3,
+      "calls": 10
+    },
+    {
+      "model": 16,
+      "mode": 1,
+      "calls": 13
+    },
+    {
+      "model": 16,
+      "mode": 2,
+      "calls": 20
+    },
+    {
+      "model": 16,
+      "mode": 3,
+      "calls": 23
+    },
+    {
+      "model": 16,
+      "mode": 4,
+      "calls": 5
+    },
+    {
+      "model": 20,
+      "mode": 1,
+      "calls": 10
+    },
+    {
+      "model": 20,
+      "mode": 2,
+      "calls": 6
+    },
+    {
+      "model": 20,
+      "mode": 3,
+      "calls": 8
+    },
+    {
+      "model": 20,
+      "mode": 4,
+      "calls": 10
+    },
+    {
+      "model": 24,
+      "mode": 1,
+      "calls": 9
+    },
+    {
+      "model": 24,
+      "mode": 2,
+      "calls": 3
+    },
+    {
+      "model": 24,
+      "mode": 3,
+      "calls": 3
+    }
+  ],
+  "resource_totals": {
+    "mask_reads": 19101,
+    "extra_mask_reads": 0,
+    "mask_writes": 0,
+    "header_writes": 442
+  },
+  "only_mouse_ports_changed": true,
+  "game_RAM_or_registers_assigned": false,
+  "selector_zero_at_all_input_frame_returns": true,
+  "trdos_calls_substituted": false,
+  "interrupts_enabled_in_station_run": true,
+  "all_eleven_models_or_other_markets_proved": false,
+  "all_IRQ_schedules_or_mask_unusedness_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

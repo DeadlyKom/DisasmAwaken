@@ -10,6 +10,8 @@ from CheckRowHighlight import make_context
 from CheckScreenUpdate import PortTrace,put
 from CheckActionParameterActivation import RecordedBanks
 from ReferenceControlsPointRespawn import refresh
+from CheckEquipmentTradeMode import (ProtectedDrawMemory,draw_list_protection,
+ snapshot_draw_protection,prepare_original_draw_list)
 
 
 def check_disabled(banks,initial):
@@ -26,9 +28,24 @@ def check_disabled(banks,initial):
 
 
 def main():
- manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'));_,_,banks=make_context();banks=[bytearray(b) for b in banks]
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_text('utf-8'));station,_,banks=make_context();banks=[bytearray(b) for b in banks]
  entry=next(e for e in manifest['entries'] if e['slot']==5);lang=(ROOT/(entry['path']+'.sectors.bin')).read_bytes();banks[6][:len(lang)]=lang
- memory=SliceableMemory(banks=[b.copy() for b in banks],out7ffd=0x10);sim=Simulator(memory)
+ memory=ProtectedDrawMemory(banks=[b.copy() for b in banks],out7ffd=0x10);sim=Simulator(memory)
+ pointers,protected_addresses,_=draw_list_protection(station)
+ immutable_addresses=protected_addresses
+ immutable={(5 if address<0x8000 else 2 if address<0xC000 else 0,address&0x3FFF) for address in immutable_addresses}
+ pointer_to_key={pointer:key for key,pointer in enumerate(pointers)}
+ list_profiles=[]
+ def actual_list():
+  keys=[]
+  for index in range(47):
+   pointer=memory[0xF3DE+2*index]+256*memory[0xF3DF+2*index]
+   if pointer>>8==1:return keys
+   assert pointer in pointer_to_key
+   key=pointer_to_key[pointer]
+   assert memory[pointer+1]+256*memory[pointer+2]==key
+   keys.append(key)
+  raise AssertionError('Не найден ограничитель списка исходных обёрток')
  initial=get_registers({'SP':0x7FFE,'HL':0x1357,'DE':0x247A,'BC':0x36C9,'AF':0x5A5C,
   'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
  cases=completed=wakeups=0;max_steps=0;branches={};results=[]
@@ -48,11 +65,24 @@ def main():
   put(memory,0x983F,bytes([0x38,0x4B,0xF3,0x4A]));put(memory,0x98B0,bytes([0x38 if same else 0x39,0x4B,0xF3,0x4A]))
   memory[0x99A3]=active;memory[0x99A4]=guard;memory[0x9852]=quantity;memory[0x98BE]=required
   put(memory,0x984E,credits.to_bytes(2,'little'));put(memory,0x98BC,reward.to_bytes(2,'little'));put(memory,0x7FFE,[255,63])
+  # Подготовка согласованного полного списка, все индексные слова связываются с исходными обёртками.
+  rotation=cases%46;prepare_original_draw_list(memory,pointers,rotation)
+  expected_order=list(range(rotation,46))+list(range(rotation));list_operations=[]
+  before_immutable=snapshot_draw_protection(memory,immutable)
+  memory.protected=immutable;memory.protected_writes=[];memory.watch=True
   sim.registers[:]=initial;r=sim.registers;r[PC]=0xAA85;trace=PortTrace(sim);sim.set_tracer(trace)
   entries=offers=scripts=halts=0;completion_states=[];script_return_ix=None;finish_script_ix=None
   for steps in range(700000):
    pc=r[PC]
    if pc==0x3FFF:break
+   # Проверка предыдущего переноса перед следующей операцией, перемещение сообщения учитывается в порядке списка.
+   if pc in (0xBE38,0xCB1C):
+    assert memory.o7ffd&7==0 and actual_list()==expected_order
+    key=r[4]*256+r[5]
+    assert key in expected_order
+    expected_order.remove(key)
+    if pc==0xBE38:expected_order.append(key)
+    list_operations.append(dict(PC=pc,key=key,operation='move_to_tail' if pc==0xBE38 else 'remove'))
    if pc==0xC089:
     assert memory[pc]==0x76;r[PC]+=1;halts+=1;continue
    if pc==0xAA85:entries+=1;completion_states.append((memory[0x99A3],memory[0x99A4]))
@@ -62,6 +92,13 @@ def main():
    if pc==0xAB2D:script_return_ix=r[8]*256+r[9]
    sim.opcodes[memory[pc]]()
   else:raise AssertionError(('instruction_limit',name,hex(r[PC]),r[SP],memory.o7ffd,entries))
+  memory.watch=False
+  assert not memory.protected_writes and snapshot_draw_protection(memory,immutable)==before_immutable
+  assert actual_list()==expected_order and len(expected_order)==len(set(expected_order))==46
+  assert not list_operations
+  list_profiles.append(dict(branch=name,status_width=width,credits=credits,reward=reward,
+   initial_rotation=rotation,operations=list_operations,final_key_order=expected_order.copy(),
+   immutable_write_attempts=len(memory.protected_writes)))
   success=name=='complete';expected_credits=65000 if credits+reward>65535 else credits+reward
   assert int.from_bytes(bytes(memory[0x984E:0x9850]),'little')==(expected_credits if success else credits),(name,credits,reward)
   assert memory[0x9852]==(quantity-required if success else quantity)
@@ -73,7 +110,23 @@ def main():
    assert script_return_ix is not None and finish_script_ix==script_return_ix==r[8]*256+r[9],(script_return_ix,finish_script_ix,r[8:10])
   branches[name]=branches.get(name,0)+1;completed+=success;cases+=1;wakeups+=halts;max_steps=max(max_steps,steps)
   results.append(dict(branch=name,status_width=width,credits=credits,reward=reward,final_credits=int.from_bytes(bytes(memory[0x984E:0x9850]),'little'),quantity=quantity,halt_wakeups=halts))
- report=dict(passed=True,disabled_entry=check_disabled(banks,initial),final_ix_matches_real_finish_script=True,cases=cases,completed=completed,branches=branches,max_instructions=max_steps,
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ for slot,data in ((4,station),(5,lang)):
+  source_entry=next(row for row in manifest['entries'] if row['slot']==slot)
+  assert data==disk[source_entry['offset']:source_entry['offset']+source_entry['allocated_length']]
+ list_proof=dict(CPU_cases=len(list_profiles),completed_cases=completed,initial_original_keys=46,
+  final_original_keys=46,immutable_physical_bytes=len(immutable),profiles=list_profiles,
+  immutable_absolute_addresses=sorted(immutable_addresses),immutable_write_attempts=0,
+  every_list_operation_entry_and_final_order_checked=True,
+  full_LANG_reward_generator_and_recursive_draw_executed=True,
+  all_UI_lifecycles_or_arbitrary_interrupt_schedules_proved=False)
+ report=dict(passed=True,producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  original_disk_sha256=manifest['sha256'],station_sha256=hashlib.sha256(station).hexdigest(),
+  language_allocated_payload_sha256=hashlib.sha256(lang).hexdigest(),
+  shared_protection_source_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Research/CheckEquipmentTradeMode.py').read_bytes()).hexdigest(),
+  control_flow_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()).hexdigest(),
+  full_draw_list_completion_verification=list_proof,disabled_entry=check_disabled(banks,initial),final_ix_matches_real_finish_script=True,cases=cases,completed=completed,branches=branches,max_instructions=max_steps,
   halt_fixture_wakeups=wakeups,recursive_draw_count_on_completion=2,results=results,
   method='complete_original_DrawMissionConditions_caption_printing_system_name_script_reward_offer_and_recursive_redraw',
   model_rom_sha256=hashlib.sha256(bytes(memory.roms[1])).hexdigest(),emulator_rom_match_verified=False,

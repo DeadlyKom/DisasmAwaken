@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "cases": 10240,
+  "phase_profiles": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      63,
+      0
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      65,
+      0
+    ],
+    [
+      0,
+      127,
+      0
+    ],
+    [
+      0,
+      128,
+      0
+    ],
+    [
+      0,
+      129,
+      0
+    ],
+    [
+      0,
+      191,
+      0
+    ],
+    [
+      0,
+      192,
+      0
+    ],
+    [
+      0,
+      193,
+      0
+    ],
+    [
+      0,
+      255,
+      0
+    ],
+    [
+      1,
+      78,
+      126
+    ],
+    [
+      63,
+      252,
+      64
+    ],
+    [
+      64,
+      69,
+      63
+    ],
+    [
+      127,
+      60,
+      0
+    ],
+    [
+      128,
+      133,
+      255
+    ],
+    [
+      191,
+      124,
+      192
+    ],
+    [
+      192,
+      197,
+      191
+    ],
+    [
+      255,
+      188,
+      128
+    ]
+  ],
+  "all_256_mode_bytes": true,
+  "identical_bit0_pairs_share_all_registers_RAM_and_write_sequence": true,
+  "RAM_comparison_excludes_only_input_ModeBits_upper_bits": true,
+  "instruction_copies_Action_ThreeD_identical": true,
+  "entry_points": [
+    51611,
+    52003
+  ],
+  "bit0_positive_control_distinguished_profiles": 40,
+  "producer_sha256": "497e991cf32f24b4d5d54c2b763c42984769074eddda388664db6491d3b7acce",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "dependency_sha256": {
+    "Tools/Disasm/Research/CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349"
+  },
+  "selected_phases_and_original_numeric_immediates_only": true,
+  "CPU_execution": true,
+  "all_numeric_inputs_exhausted": false,
+  "other_consumers_or_global_upper_bit_nonuse_proved": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -21,11 +21,18 @@ def inspect(*, continue_dispatch=False):
     offset = entries[17]['offset']
     assert source == disk[offset:offset + 0xA000]
     parameter_writes = []
+    wide_target_writes = []
+    wide_target_fields = {0xA126 + 64 * index: index for index in range(26)}
 
     class ThresholdStorage(RecordTailStorage):
         startup_registers = None
 
         def __setitem__(self, address, value):
+            if (self.recording and self.registers is not None and isinstance(address, int)
+                    and address in wide_target_fields):
+                wide_target_writes.append(dict(pc=self.registers[PC], address=address,
+                    record_index=wide_target_fields[address], value=value,
+                    source_address=self.registers[H]*256+self.registers[L], page=self.o7ffd))
             if (isinstance(address, int) and address in (0xF798, 0xF79C)
                     and self.o7ffd & 7 == 0 and self.startup_registers is not None):
                 parameter_writes.append(dict(pc=self.startup_registers[PC], address=address, value=value))
@@ -67,6 +74,16 @@ def inspect(*, continue_dispatch=False):
     assert memory.written == memory.targets and not memory.old_reads
     assert memory.link_write['pc'] == 0xAB0E and memory.link_write['value'] == 0x28
     assert ports.writes == [(0x7FFD, 0x14), (0x7FFD, 0x10)]
+    # Проверка всех перекрытых полей индекса по независимым смещениям полного потока.
+    expected_fields=[address for address in wide_target_fields if 0x9F1C<=address<0xA1A8]
+    assert expected_fields==[0xA126,0xA166,0xA1A6]
+    assert [row['address'] for row in wide_target_writes]==expected_fields
+    for row in wide_target_writes:
+        relative=row['address']-0x9F1C
+        assert row['value']==expected_copy[relative]==memory[row['address']]
+        assert row['source_address']==pointer+relative
+        assert row['page']==0x14 and row['pc']==0xAB0E
+    copy_wide_target_writes=list(wide_target_writes)
     memory.startup_registers = None
     fields = dict(LinkFlags=memory[0xA10C], LinkedIndex=memory[0xA10B],
                   ClassCode=memory[0xA112], EffectReserve=memory[0xA113],
@@ -124,6 +141,9 @@ def inspect(*, continue_dispatch=False):
         forced_copy_L=0x8F, copy_source=pointer, copy_bytes=len(expected_copy),
         all_copy_bytes_compared=True, copy_return_SP=copy.registers[SP], copy_write=memory.link_write,
         copied_record_fields=fields, reader_entry=0xF759, executed_PC_path=path,
+        copied_WideTargetIndex_writes=copy_wide_target_writes,
+        WideTargetIndex_values_not_replaced=True,
+        WideTargetIndex_consumers_not_executed=True,
         threshold=threshold, threshold_initialization_writes=parameter_writes,
         executed_modified_operand_bytes=modified_bytes,
         subtraction_result=probe.registers[A], final_F=probe.registers[F],

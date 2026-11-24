@@ -1,0 +1,423 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "b16e3cfacc54e3552af29d23fe00deb7330fd8cf81fe0a2eaa02d2a2441ed8b5",
+  "table_source_sha256": "7e2bef48807b1585b98c5576d8a9a0204aaa25b69d95bc8796d7b1e423add448",
+  "symbol_registry_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "actual_instance_names_and_symbol_addresses_checked": 46,
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "initial_flag_rows": [
+    {
+      "index": 0,
+      "instance": "InterfaceItems.Item00",
+      "CPU_address": 61697,
+      "file_offset": 37121,
+      "value": 128
+    },
+    {
+      "index": 1,
+      "instance": "InterfaceItems.Item01",
+      "CPU_address": 61713,
+      "file_offset": 37137,
+      "value": 128
+    },
+    {
+      "index": 2,
+      "instance": "InterfaceItems.Item02",
+      "CPU_address": 61729,
+      "file_offset": 37153,
+      "value": 64
+    },
+    {
+      "index": 3,
+      "instance": "InterfaceItems.Item03",
+      "CPU_address": 61745,
+      "file_offset": 37169,
+      "value": 64
+    },
+    {
+      "index": 4,
+      "instance": "InterfaceItems.Item04",
+      "CPU_address": 61761,
+      "file_offset": 37185,
+      "value": 64
+    },
+    {
+      "index": 5,
+      "instance": "InterfaceItems.Item05",
+      "CPU_address": 61777,
+      "file_offset": 37201,
+      "value": 64
+    },
+    {
+      "index": 6,
+      "instance": "InterfaceItems.Item06",
+      "CPU_address": 61793,
+      "file_offset": 37217,
+      "value": 64
+    },
+    {
+      "index": 7,
+      "instance": "InterfaceItems.Item07",
+      "CPU_address": 61809,
+      "file_offset": 37233,
+      "value": 64
+    },
+    {
+      "index": 8,
+      "instance": "InterfaceItems.Item08",
+      "CPU_address": 61825,
+      "file_offset": 37249,
+      "value": 64
+    },
+    {
+      "index": 9,
+      "instance": "InterfaceItems.Item09",
+      "CPU_address": 61841,
+      "file_offset": 37265,
+      "value": 64
+    },
+    {
+      "index": 10,
+      "instance": "InterfaceItems.Item10",
+      "CPU_address": 61857,
+      "file_offset": 37281,
+      "value": 33
+    },
+    {
+      "index": 11,
+      "instance": "InterfaceItems.Item11",
+      "CPU_address": 61873,
+      "file_offset": 37297,
+      "value": 1
+    },
+    {
+      "index": 12,
+      "instance": "InterfaceItems.Item12",
+      "CPU_address": 61889,
+      "file_offset": 37313,
+      "value": 96
+    },
+    {
+      "index": 13,
+      "instance": "InterfaceItems.Item13",
+      "CPU_address": 61905,
+      "file_offset": 37329,
+      "value": 96
+    },
+    {
+      "index": 14,
+      "instance": "InterfaceItems.Item14",
+      "CPU_address": 61921,
+      "file_offset": 37345,
+      "value": 96
+    },
+    {
+      "index": 15,
+      "instance": "InterfaceItems.Item15",
+      "CPU_address": 61937,
+      "file_offset": 37361,
+      "value": 96
+    },
+    {
+      "index": 16,
+      "instance": "InterfaceItems.Item16",
+      "CPU_address": 61953,
+      "file_offset": 37377,
+      "value": 96
+    },
+    {
+      "index": 17,
+      "instance": "InterfaceItems.Item17",
+      "CPU_address": 61969,
+      "file_offset": 37393,
+      "value": 96
+    },
+    {
+      "index": 18,
+      "instance": "InterfaceItems.Item18",
+      "CPU_address": 61985,
+      "file_offset": 37409,
+      "value": 96
+    },
+    {
+      "index": 19,
+      "instance": "InterfaceItems.Item19",
+      "CPU_address": 62001,
+      "file_offset": 37425,
+      "value": 1
+    },
+    {
+      "index": 20,
+      "instance": "InterfaceItems.Item20",
+      "CPU_address": 62017,
+      "file_offset": 37441,
+      "value": 2
+    },
+    {
+      "index": 21,
+      "instance": "InterfaceItems.Item21",
+      "CPU_address": 62033,
+      "file_offset": 37457,
+      "value": 96
+    },
+    {
+      "index": 22,
+      "instance": "InterfaceItems.Item22",
+      "CPU_address": 62049,
+      "file_offset": 37473,
+      "value": 1
+    },
+    {
+      "index": 23,
+      "instance": "InterfaceItems.Item23",
+      "CPU_address": 62065,
+      "file_offset": 37489,
+      "value": 1
+    },
+    {
+      "index": 24,
+      "instance": "InterfaceItems.Item24",
+      "CPU_address": 62081,
+      "file_offset": 37505,
+      "value": 1
+    },
+    {
+      "index": 25,
+      "instance": "InterfaceItems.Item25",
+      "CPU_address": 62097,
+      "file_offset": 37521,
+      "value": 1
+    },
+    {
+      "index": 26,
+      "instance": "InterfaceItems.Item26",
+      "CPU_address": 62113,
+      "file_offset": 37537,
+      "value": 1
+    },
+    {
+      "index": 27,
+      "instance": "InterfaceItems.Item27",
+      "CPU_address": 62129,
+      "file_offset": 37553,
+      "value": 1
+    },
+    {
+      "index": 28,
+      "instance": "InterfaceItems.Item28",
+      "CPU_address": 62145,
+      "file_offset": 37569,
+      "value": 112
+    },
+    {
+      "index": 29,
+      "instance": "InterfaceItems.Item29",
+      "CPU_address": 62161,
+      "file_offset": 37585,
+      "value": 113
+    },
+    {
+      "index": 30,
+      "instance": "InterfaceItems.Item30",
+      "CPU_address": 62177,
+      "file_offset": 37601,
+      "value": 96
+    },
+    {
+      "index": 31,
+      "instance": "InterfaceItems.Item31",
+      "CPU_address": 62193,
+      "file_offset": 37617,
+      "value": 1
+    },
+    {
+      "index": 32,
+      "instance": "InterfaceItems.Item32",
+      "CPU_address": 62209,
+      "file_offset": 37633,
+      "value": 1
+    },
+    {
+      "index": 33,
+      "instance": "InterfaceItems.Item33",
+      "CPU_address": 62225,
+      "file_offset": 37649,
+      "value": 96
+    },
+    {
+      "index": 34,
+      "instance": "InterfaceItems.Item34",
+      "CPU_address": 62241,
+      "file_offset": 37665,
+      "value": 1
+    },
+    {
+      "index": 35,
+      "instance": "InterfaceItems.Item35",
+      "CPU_address": 62257,
+      "file_offset": 37681,
+      "value": 96
+    },
+    {
+      "index": 36,
+      "instance": "InterfaceItems.Item36",
+      "CPU_address": 62273,
+      "file_offset": 37697,
+      "value": 112
+    },
+    {
+      "index": 37,
+      "instance": "InterfaceItems.Item37",
+      "CPU_address": 62289,
+      "file_offset": 37713,
+      "value": 113
+    },
+    {
+      "index": 38,
+      "instance": "InterfaceItems.Item38",
+      "CPU_address": 62305,
+      "file_offset": 37729,
+      "value": 1
+    },
+    {
+      "index": 39,
+      "instance": "InterfaceItems.Item39",
+      "CPU_address": 62321,
+      "file_offset": 37745,
+      "value": 1
+    },
+    {
+      "index": 40,
+      "instance": "InterfaceItems.Item40",
+      "CPU_address": 62337,
+      "file_offset": 37761,
+      "value": 38
+    },
+    {
+      "index": 41,
+      "instance": "InterfaceItems.Item41",
+      "CPU_address": 62353,
+      "file_offset": 37777,
+      "value": 1
+    },
+    {
+      "index": 42,
+      "instance": "InterfaceItems.Item42",
+      "CPU_address": 62369,
+      "file_offset": 37793,
+      "value": 1
+    },
+    {
+      "index": 43,
+      "instance": "InterfaceItems.Item43",
+      "CPU_address": 62385,
+      "file_offset": 37809,
+      "value": 38
+    },
+    {
+      "index": 44,
+      "instance": "InterfaceItems.Item44",
+      "CPU_address": 62401,
+      "file_offset": 37825,
+      "value": 38
+    },
+    {
+      "index": 45,
+      "instance": "InterfaceItems.Item45",
+      "CPU_address": 62417,
+      "file_offset": 37841,
+      "value": 3
+    }
+  ],
+  "initial_value_counts_hex": {
+    "01": 15,
+    "02": 1,
+    "03": 1,
+    "21": 1,
+    "26": 3,
+    "40": 8,
+    "60": 11,
+    "70": 2,
+    "71": 2,
+    "80": 2
+  },
+  "all_46_initial_bit3_values_zero": true,
+  "original_writer_and_XOR_instructions": [
+    {
+      "address": 32312,
+      "slot": 4,
+      "offset": 8420,
+      "operation": "SET 0,(HL)",
+      "hex": "cbc6"
+    },
+    {
+      "address": 32322,
+      "slot": 4,
+      "offset": 8430,
+      "operation": "RES 0,(HL)",
+      "hex": "cb86"
+    },
+    {
+      "address": 40625,
+      "slot": 4,
+      "offset": 16049,
+      "operation": "XOR #01",
+      "hex": "ee01"
+    },
+    {
+      "address": 40627,
+      "slot": 4,
+      "offset": 16051,
+      "operation": "LD (HL),A",
+      "hex": "77"
+    },
+    {
+      "address": 43020,
+      "slot": 4,
+      "offset": 18444,
+      "operation": "RES 0,(HL)",
+      "hex": "cb86"
+    },
+    {
+      "address": 43039,
+      "slot": 4,
+      "offset": 18463,
+      "operation": "SET 0,(HL)",
+      "hex": "cbc6"
+    }
+  ],
+  "local_store_sites": 5,
+  "store_transforms": [
+    "value OR 1",
+    "value AND FE",
+    "value XOR 1"
+  ],
+  "transform_bit3_preservation_cases": 768,
+  "local_value_closure": [
+    0,
+    1,
+    2,
+    3,
+    32,
+    33,
+    38,
+    39,
+    64,
+    65,
+    96,
+    97,
+    112,
+    113,
+    128,
+    129
+  ],
+  "closure_is_overapproximation_ignoring_writer_gates_and_item_selection": true,
+  "full_called_procedures_and_alias_writes_excluded": false,
+  "block_stack_IRQ_and_generated_writes_excluded": false,
+  "original_bit3_global_invariance_proved": false,
+  "bit3_game_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,393 @@
+{
+  "passed": true,
+  "producer_sha256": "bc797fe3e20aa90123870475725196bfb978acfdee8eda9791247627cd699ed3",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "instruction_positions_physically_checked": 11928,
+  "explicit_SP_setters": [
+    {
+      "region": "Station",
+      "PC": 39663,
+      "operation": "LD SP,#9C43"
+    },
+    {
+      "region": "Station",
+      "PC": 39948,
+      "operation": "LD SP,#0000"
+    },
+    {
+      "region": "Station",
+      "PC": 41119,
+      "operation": "LD SP,#A104"
+    },
+    {
+      "region": "Station",
+      "PC": 41152,
+      "operation": "LD SP,#0000"
+    }
+  ],
+  "SP_capture_stores": [
+    {
+      "PC": 39659,
+      "operation": "LD (#9C0D),SP"
+    },
+    {
+      "PC": 41115,
+      "operation": "LD (#A0C1),SP"
+    }
+  ],
+  "own_EX_SP_positions_conditionally_covered": 13,
+  "functions": [
+    {
+      "source": "Source/Station/DrawCaptionItem.asm",
+      "entry": 49799,
+      "symbolic_states": 47,
+      "exchanges": [
+        {
+          "PC": 49820,
+          "SP_offset": -10,
+          "write_offsets": [
+            -10,
+            -9
+          ]
+        },
+        {
+          "PC": 49824,
+          "SP_offset": -10,
+          "write_offsets": [
+            -10,
+            -9
+          ]
+        }
+      ],
+      "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+        16394,
+        49160
+      ],
+      "calls_assumed_to_return_with_previous_SP": [
+        {
+          "PC": 49807,
+          "operation": "CALL #9EED"
+        },
+        {
+          "PC": 49817,
+          "operation": "CALL #C233"
+        },
+        {
+          "PC": 49821,
+          "operation": "CALL #BEAE"
+        },
+        {
+          "PC": 49828,
+          "operation": "CALL #C084"
+        },
+        {
+          "PC": 49836,
+          "operation": "CALL #A390"
+        },
+        {
+          "PC": 49843,
+          "operation": "CALL #BD08"
+        }
+      ],
+      "local_tail_boundaries": []
+    },
+    {
+      "source": "Source/Station/DrawCenteredItem.asm",
+      "entry": 49887,
+      "symbolic_states": 42,
+      "exchanges": [
+        {
+          "PC": 49911,
+          "SP_offset": -8,
+          "write_offsets": [
+            -8,
+            -7
+          ]
+        },
+        {
+          "PC": 49915,
+          "SP_offset": -8,
+          "write_offsets": [
+            -8,
+            -7
+          ]
+        }
+      ],
+      "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+        16392,
+        49158
+      ],
+      "calls_assumed_to_return_with_previous_SP": [
+        {
+          "PC": 49897,
+          "operation": "CALL #9EED"
+        },
+        {
+          "PC": 49908,
+          "operation": "CALL #C34B"
+        },
+        {
+          "PC": 49912,
+          "operation": "CALL #BEAE"
+        },
+        {
+          "PC": 49920,
+          "operation": "CALL #C39E"
+        },
+        {
+          "PC": 49927,
+          "operation": "CALL #A390"
+        },
+        {
+          "PC": 49953,
+          "operation": "CALL #BDCA"
+        }
+      ],
+      "local_tail_boundaries": [
+        {
+          "PC": 49940,
+          "target": 49977
+        },
+        {
+          "PC": 49956,
+          "target": 49957
+        }
+      ]
+    },
+    {
+      "source": "Source/Station/RegisterAndFillItem.asm",
+      "entry": 49069,
+      "symbolic_states": 44,
+      "exchanges": [
+        {
+          "PC": 49133,
+          "SP_offset": -2,
+          "write_offsets": [
+            -2,
+            -1
+          ]
+        }
+      ],
+      "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+        16386,
+        49152
+      ],
+      "calls_assumed_to_return_with_previous_SP": [
+        {
+          "PC": 49071,
+          "operation": "CALL #9EED"
+        },
+        {
+          "PC": 49082,
+          "operation": "CALL #C039"
+        },
+        {
+          "PC": 49134,
+          "operation": "CALL #BEAE"
+        }
+      ],
+      "local_tail_boundaries": [
+        {
+          "PC": 49138,
+          "target": 50726
+        }
+      ]
+    },
+    {
+      "source": "Source/Station/ResizeGeometry.asm",
+      "entry": 51743,
+      "symbolic_states": 148,
+      "exchanges": [
+        {
+          "PC": 51940,
+          "SP_offset": 0,
+          "write_offsets": [
+            0,
+            1
+          ]
+        },
+        {
+          "PC": 51942,
+          "SP_offset": 2,
+          "write_offsets": [
+            2,
+            3
+          ]
+        }
+      ],
+      "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+        16384,
+        49148
+      ],
+      "calls_assumed_to_return_with_previous_SP": [
+        {
+          "PC": 51749,
+          "operation": "CALL #63C3"
+        },
+        {
+          "PC": 51764,
+          "operation": "CALL #C4BE"
+        },
+        {
+          "PC": 51777,
+          "operation": "CALL #9C43"
+        },
+        {
+          "PC": 51783,
+          "operation": "CALL #63F1"
+        },
+        {
+          "PC": 51926,
+          "operation": "CALL #C4BE"
+        },
+        {
+          "PC": 51931,
+          "operation": "CALL #9C43"
+        }
+      ],
+      "local_tail_boundaries": [
+        {
+          "PC": 51747,
+          "target": 51733
+        },
+        {
+          "PC": 51993,
+          "target": 51716
+        }
+      ]
+    },
+    {
+      "source": "Source/Station/TrackItemGeometry.asm",
+      "entry": 51324,
+      "symbolic_states": 239,
+      "exchanges": [
+        {
+          "PC": 51438,
+          "SP_offset": -14,
+          "write_offsets": [
+            -14,
+            -13
+          ]
+        },
+        {
+          "PC": 51453,
+          "SP_offset": -14,
+          "write_offsets": [
+            -14,
+            -13
+          ]
+        },
+        {
+          "PC": 51458,
+          "SP_offset": -14,
+          "write_offsets": [
+            -14,
+            -13
+          ]
+        },
+        {
+          "PC": 51462,
+          "SP_offset": -14,
+          "write_offsets": [
+            -14,
+            -13
+          ]
+        },
+        {
+          "PC": 51652,
+          "SP_offset": -14,
+          "write_offsets": [
+            -14,
+            -13
+          ]
+        },
+        {
+          "PC": 51654,
+          "SP_offset": -12,
+          "write_offsets": [
+            -12,
+            -11
+          ]
+        }
+      ],
+      "sufficient_entry_SP_interval_for_own_exchanges_in_fixed_RAM": [
+        16398,
+        49162
+      ],
+      "calls_assumed_to_return_with_previous_SP": [
+        {
+          "PC": 51341,
+          "operation": "CALL #9D96"
+        },
+        {
+          "PC": 51363,
+          "operation": "CALL #9EED"
+        },
+        {
+          "PC": 51488,
+          "operation": "CALL #63C3"
+        },
+        {
+          "PC": 51525,
+          "operation": "CALL #C4BE"
+        },
+        {
+          "PC": 51538,
+          "operation": "CALL #9C43"
+        },
+        {
+          "PC": 51544,
+          "operation": "CALL #63F1"
+        },
+        {
+          "PC": 51638,
+          "operation": "CALL #C4BE"
+        },
+        {
+          "PC": 51643,
+          "operation": "CALL #9C43"
+        }
+      ],
+      "local_tail_boundaries": [
+        {
+          "PC": 51345,
+          "target": 51735
+        },
+        {
+          "PC": 51358,
+          "target": 51735
+        },
+        {
+          "PC": 51467,
+          "target": 51735
+        },
+        {
+          "PC": 51477,
+          "target": 51743
+        },
+        {
+          "PC": 51485,
+          "target": 51733
+        },
+        {
+          "PC": 51713,
+          "target": 51716
+        }
+      ]
+    }
+  ],
+  "initial_entry_only_not_all_internal_entries": true,
+  "callee_normal_SP_return_is_a_precondition_not_reproved_here": true,
+  "original_commands_and_noninterfering_stack_frames_are_preconditions": true,
+  "other_writers_of_saved_SP_operands_exhausted": false,
+  "entry_SP_intervals_not_all_actual_callers_proved": true,
+  "no_game_memory_or_stack_placement_assigned": true,
+  "IRQ_NMI_and_callee_stack_writes_excluded_from_this_local_proof": true,
+  "global_Flags_stack_exclusion_proved": false,
+  "bit3_role_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

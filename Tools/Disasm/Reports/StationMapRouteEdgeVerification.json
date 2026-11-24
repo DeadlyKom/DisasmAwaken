@@ -1,0 +1,1639 @@
+{
+  "passed": true,
+  "producer_sha256": "65594d4046faeec6cdfd6e99eb0351962381c510778b450ed9b6a49c410e2c28",
+  "loader_harness_sha256": "e5a4a7b7e387ed036509bb2dbabdddb17f5f46d39f6727a09ef98742438b455c",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "basic_rom": "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/resources/128-1.rom",
+  "basic_rom_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+  "trdos_rom": "Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom",
+  "trdos_rom_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "underlying_result_sha256": "477624ee9281e9858f7471da1bea199eff36ba263550eca603307b88fcb6a104",
+  "baseline_station_frames": 7,
+  "add_route_point_profile": true,
+  "second_route_point_profile": true,
+  "fill_route_profile": false,
+  "capacity_selections": [],
+  "capacity_additions": [],
+  "capacity_limit_attempt": {},
+  "input_frames": [
+    {
+      "stage": 1,
+      "buttons": 255,
+      "instructions": 15417,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 0,
+      "scene_calls": 0
+    },
+    {
+      "stage": 2,
+      "buttons": 253,
+      "instructions": 44440,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 0,
+      "scene_calls": 0
+    },
+    {
+      "stage": 3,
+      "buttons": 255,
+      "instructions": 31496,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 0,
+      "scene_calls": 0
+    },
+    {
+      "stage": 4,
+      "buttons": 255,
+      "instructions": 373226,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 1,
+      "scene_calls": 1
+    },
+    {
+      "stage": 5,
+      "buttons": 255,
+      "instructions": 4455,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 1,
+      "scene_calls": 1
+    },
+    {
+      "stage": 6,
+      "buttons": 255,
+      "instructions": 15018,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        32,
+        160
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 1,
+      "scene_calls": 1
+    },
+    {
+      "stage": 7,
+      "buttons": 255,
+      "instructions": 15680,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 1,
+      "scene_calls": 1
+    },
+    {
+      "stage": 8,
+      "buttons": 253,
+      "instructions": 45249,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 1,
+      "scene_calls": 1
+    },
+    {
+      "stage": 9,
+      "buttons": 255,
+      "instructions": 184527,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 51758,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 53676,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 39280,
+          "PC": 51764,
+          "count": 1
+        }
+      ],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 2,
+      "scene_calls": 2
+    },
+    {
+      "stage": 10,
+      "buttons": 255,
+      "instructions": 27984,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 2,
+      "scene_calls": 2
+    },
+    {
+      "stage": 11,
+      "buttons": 255,
+      "instructions": 4422,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 2,
+      "scene_calls": 2
+    },
+    {
+      "stage": 12,
+      "buttons": 255,
+      "instructions": 15241,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 2,
+      "scene_calls": 2
+    },
+    {
+      "stage": 13,
+      "buttons": 255,
+      "instructions": 16919,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 2,
+      "scene_calls": 2
+    },
+    {
+      "stage": 14,
+      "buttons": 253,
+      "instructions": 245130,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 53676,
+          "count": 2
+        }
+      ],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 15,
+      "buttons": 255,
+      "instructions": 8056,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 16,
+      "buttons": 255,
+      "instructions": 15071,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 17,
+      "buttons": 255,
+      "instructions": 15166,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 18,
+      "buttons": 255,
+      "instructions": 15018,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        120,
+        40
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 19,
+      "buttons": 255,
+      "instructions": 15681,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 20,
+      "buttons": 253,
+      "instructions": 45237,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 33,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 4,
+      "scene_calls": 4
+    },
+    {
+      "stage": 21,
+      "buttons": 255,
+      "instructions": 181075,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 33,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "Layout_accesses": [
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 51758,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 53676,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 53751,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 53756,
+          "count": 1
+        },
+        {
+          "operation": "read",
+          "address": 39280,
+          "PC": 54326,
+          "count": 1
+        },
+        {
+          "operation": "write",
+          "address": 39280,
+          "PC": 51764,
+          "count": 1
+        }
+      ],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 5,
+      "scene_calls": 5
+    },
+    {
+      "stage": 22,
+      "buttons": 255,
+      "instructions": 28210,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 5,
+      "scene_calls": 5
+    },
+    {
+      "stage": 23,
+      "buttons": 255,
+      "instructions": 3794,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 5,
+      "scene_calls": 5
+    },
+    {
+      "stage": 24,
+      "buttons": 255,
+      "instructions": 15117,
+      "SP": 24575,
+      "page": 16,
+      "pointer": [
+        148,
+        128
+      ],
+      "Layout_before": 34,
+      "Layout_after": 34,
+      "selected_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "secondary_first_point": [
+        56,
+        75,
+        243,
+        74,
+        0
+      ],
+      "secondary_second_point": [
+        56,
+        75,
+        195,
+        54,
+        0
+      ],
+      "Layout_accesses": [],
+      "marker_tail_accesses": 0,
+      "marker_tail_bytes_preserved": true,
+      "panel_calls": 5,
+      "scene_calls": 5
+    }
+  ],
+  "observed_entries": [
+    {
+      "stage": 4,
+      "name": "DrawMapPanelContents",
+      "PC": 27992,
+      "SP": 24569,
+      "return_address": 40225
+    },
+    {
+      "stage": 4,
+      "name": "DrawMapScene",
+      "PC": 49152,
+      "SP": 24567,
+      "return_address": 28059
+    },
+    {
+      "stage": 8,
+      "name": "HandleSecondaryPointToggle",
+      "PC": 31673,
+      "SP": 24573,
+      "return_address": 39655
+    },
+    {
+      "stage": 9,
+      "name": "ToggleSecondaryMapPoint",
+      "PC": 31680,
+      "SP": 24567,
+      "return_address": 40589
+    },
+    {
+      "stage": 9,
+      "name": "RefreshSecondaryPointOrder",
+      "PC": 51707,
+      "SP": 24565,
+      "return_address": 31826
+    },
+    {
+      "stage": 9,
+      "name": "DrawMapPanelContents",
+      "PC": 27992,
+      "SP": 24565,
+      "return_address": 31652
+    },
+    {
+      "stage": 9,
+      "name": "DrawMapScene",
+      "PC": 49152,
+      "SP": 24563,
+      "return_address": 28059
+    },
+    {
+      "stage": 9,
+      "name": "DrawMapPointChain",
+      "PC": 53676,
+      "SP": 24561,
+      "return_address": 49483
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapPanelContents",
+      "PC": 27992,
+      "SP": 24563,
+      "return_address": 52236
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapScene",
+      "PC": 49152,
+      "SP": 24561,
+      "return_address": 28059
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapPointChain",
+      "PC": 53676,
+      "SP": 24559,
+      "return_address": 49483
+    },
+    {
+      "stage": 14,
+      "name": "SelectMapPointAndRefresh",
+      "PC": 27917,
+      "SP": 24573,
+      "return_address": 39655
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapPanelContents",
+      "PC": 27992,
+      "SP": 24571,
+      "return_address": 27948
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapScene",
+      "PC": 49152,
+      "SP": 24569,
+      "return_address": 28059
+    },
+    {
+      "stage": 14,
+      "name": "DrawMapPointChain",
+      "PC": 53676,
+      "SP": 24567,
+      "return_address": 49483
+    },
+    {
+      "stage": 20,
+      "name": "HandleSecondaryPointToggle",
+      "PC": 31673,
+      "SP": 24573,
+      "return_address": 39655
+    },
+    {
+      "stage": 21,
+      "name": "ToggleSecondaryMapPoint",
+      "PC": 31680,
+      "SP": 24567,
+      "return_address": 40589
+    },
+    {
+      "stage": 21,
+      "name": "RefreshSecondaryPointOrder",
+      "PC": 51707,
+      "SP": 24565,
+      "return_address": 31826
+    },
+    {
+      "stage": 21,
+      "name": "DrawMapPanelContents",
+      "PC": 27992,
+      "SP": 24565,
+      "return_address": 31652
+    },
+    {
+      "stage": 21,
+      "name": "DrawMapScene",
+      "PC": 49152,
+      "SP": 24563,
+      "return_address": 28059
+    },
+    {
+      "stage": 21,
+      "name": "DrawMapPointChain",
+      "PC": 53676,
+      "SP": 24561,
+      "return_address": 49483
+    },
+    {
+      "stage": 21,
+      "name": "RasterizeMapLine",
+      "PC": 53998,
+      "SP": 24555,
+      "return_address": 53923,
+      "Start": [
+        76,
+        48
+      ],
+      "Finish": [
+        28,
+        28
+      ],
+      "Mode": [
+        169,
+        56
+      ],
+      "MaskOffset": 32
+    }
+  ],
+  "observed_scene_CALL_sites": [
+    {
+      "stage": 4,
+      "SP": 24569
+    },
+    {
+      "stage": 9,
+      "SP": 24565
+    },
+    {
+      "stage": 14,
+      "SP": 24563
+    },
+    {
+      "stage": 14,
+      "SP": 24571
+    },
+    {
+      "stage": 21,
+      "SP": 24565
+    }
+  ],
+  "final_station": {
+    "PC": 39553,
+    "SP": 24575,
+    "page": 16,
+    "map_button_geometry": [
+      2,
+      19,
+      4,
+      2
+    ],
+    "reached_visible_points": [
+      {
+        "index": 0,
+        "X": 53,
+        "Y": 53,
+        "sector_word_address": 61976
+      },
+      {
+        "index": 1,
+        "X": 28,
+        "Y": 28,
+        "sector_word_address": 62004
+      },
+      {
+        "index": 2,
+        "X": 83,
+        "Y": 42,
+        "sector_word_address": 62010
+      },
+      {
+        "index": 3,
+        "X": 19,
+        "Y": 58,
+        "sector_word_address": 62024
+      },
+      {
+        "index": 4,
+        "X": 51,
+        "Y": 62,
+        "sector_word_address": 62042
+      },
+      {
+        "index": 5,
+        "X": 38,
+        "Y": 24,
+        "sector_word_address": 62050
+      },
+      {
+        "index": 6,
+        "X": 76,
+        "Y": 48,
+        "sector_word_address": 62070
+      },
+      {
+        "index": 7,
+        "X": 27,
+        "Y": 16,
+        "sector_word_address": 62096
+      },
+      {
+        "index": 8,
+        "X": 67,
+        "Y": 59,
+        "sector_word_address": 62114
+      },
+      {
+        "index": 9,
+        "X": 82,
+        "Y": 21,
+        "sector_word_address": 62118
+      },
+      {
+        "index": 10,
+        "X": 3,
+        "Y": 36,
+        "sector_word_address": 62136
+      },
+      {
+        "index": 11,
+        "X": 79,
+        "Y": 88,
+        "sector_word_address": 62154
+      },
+      {
+        "index": 12,
+        "X": 20,
+        "Y": 5,
+        "sector_word_address": 62158
+      },
+      {
+        "index": 13,
+        "X": 41,
+        "Y": 79,
+        "sector_word_address": 62168
+      },
+      {
+        "index": 14,
+        "X": 75,
+        "Y": 92,
+        "sector_word_address": 62176
+      },
+      {
+        "index": 15,
+        "X": 14,
+        "Y": 95,
+        "sector_word_address": 62182
+      },
+      {
+        "index": 16,
+        "X": 88,
+        "Y": 66,
+        "sector_word_address": 62194
+      },
+      {
+        "index": 17,
+        "X": 68,
+        "Y": 83,
+        "sector_word_address": 62202
+      },
+      {
+        "index": 18,
+        "X": 110,
+        "Y": 0,
+        "sector_word_address": 62214
+      },
+      {
+        "index": 19,
+        "X": 113,
+        "Y": 5,
+        "sector_word_address": 62258
+      },
+      {
+        "index": 20,
+        "X": 120,
+        "Y": 52,
+        "sector_word_address": 62260
+      },
+      {
+        "index": 21,
+        "X": 109,
+        "Y": 5,
+        "sector_word_address": 62276
+      },
+      {
+        "index": 22,
+        "X": 105,
+        "Y": 37,
+        "sector_word_address": 62328
+      },
+      {
+        "index": 23,
+        "X": 90,
+        "Y": 87,
+        "sector_word_address": 62358
+      },
+      {
+        "index": 24,
+        "X": 144,
+        "Y": 44,
+        "sector_word_address": 62368
+      },
+      {
+        "index": 25,
+        "X": 150,
+        "Y": 40,
+        "sector_word_address": 62374
+      },
+      {
+        "index": 26,
+        "X": 117,
+        "Y": 55,
+        "sector_word_address": 62394
+      },
+      {
+        "index": 27,
+        "X": 104,
+        "Y": 48,
+        "sector_word_address": 62410
+      },
+      {
+        "index": 28,
+        "X": 117,
+        "Y": 90,
+        "sector_word_address": 62444
+      }
+    ],
+    "reached_viewport_size": [
+      152,
+      96
+    ],
+    "visible_points_read_from_physical_bank": 1
+  },
+  "secondary_chain_CALL_decisions": [
+    {
+      "stage": 4,
+      "secondary_first_byte": 255,
+      "Z": false,
+      "next_PC": 49483
+    },
+    {
+      "stage": 9,
+      "secondary_first_byte": 56,
+      "Z": true,
+      "next_PC": 53676
+    },
+    {
+      "stage": 14,
+      "secondary_first_byte": 56,
+      "Z": true,
+      "next_PC": 53676
+    },
+    {
+      "stage": 14,
+      "secondary_first_byte": 56,
+      "Z": true,
+      "next_PC": 53676
+    },
+    {
+      "stage": 21,
+      "secondary_first_byte": 56,
+      "Z": true,
+      "next_PC": 53676
+    }
+  ],
+  "observed_panel_SP": 24569,
+  "observed_scene_SP": 24567,
+  "observed_panel_scene_call_envelope": [
+    24543,
+    24568
+  ],
+  "fixed_stack_summary_scope": "first map opening call only, additional entries retain their own SP values",
+  "reached_line_pixel_verification": [
+    {
+      "stage": 21,
+      "CPU_steps": 619,
+      "SP": 24555,
+      "returned_SP": 24557,
+      "return_address": 53923,
+      "screen_origin": [
+        96,
+        16
+      ],
+      "pixel_operations": 48,
+      "changed_bitmap_bytes": 25,
+      "changed_bitmap_bits": 48,
+      "compared_bitmap_bytes": 6144,
+      "compared_attribute_bytes": 768,
+      "before_sha256": "b28f3508b74473391000d0efd0d2068bd39cab60bbbf3208363cf7c35bada2b8",
+      "after_sha256": "1a797656d176e00b80dfaa6af1fb4c881cb115e79aaad76be41d326cf7bff6ef",
+      "expected_sha256": "1a797656d176e00b80dfaa6af1fb4c881cb115e79aaad76be41d326cf7bff6ef",
+      "ISR_entries": 0,
+      "exact_full_screen_match": true,
+      "attributes_preserved": true
+    }
+  ],
+  "line_oracle_sha256": "1db5a34a351e0d79dc2b4c2378a3d13541a268ebc95573fc1b1cf473c7ff38cb",
+  "line_screen_snapshots_are_read_only_observations": true,
+  "envelope_uses_separate_conditional_symbolic_stack_contract": true,
+  "mouse_ports": {
+    "open_map": {
+      "X": 16,
+      "Y": 176,
+      "buttons": [
+        255,
+        253,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    "route_toggle": {
+      "X": 74,
+      "Y": 192,
+      "buttons": [
+        255,
+        253,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    "second_selection": {
+      "X": 60,
+      "Y": 236
+    }
+  },
+  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "marker_tail_CPU_addresses": [
+    52689,
+    52690,
+    52705,
+    52706,
+    52721,
+    52722,
+    52737,
+    52738,
+    52753,
+    52754,
+    52769,
+    52770,
+    52785,
+    52786,
+    52801,
+    52802,
+    52817,
+    52818,
+    52833,
+    52834,
+    52849,
+    52850,
+    52865,
+    52866,
+    52881,
+    52882,
+    52897,
+    52898,
+    52913,
+    52914,
+    52929,
+    52930,
+    52945,
+    52946,
+    52961,
+    52962,
+    52977,
+    52978,
+    52993,
+    52994,
+    53009,
+    53010,
+    53025,
+    53026,
+    53041,
+    53042,
+    53057,
+    53058,
+    53073,
+    53074,
+    53089,
+    53090,
+    53105,
+    53106,
+    53121,
+    53122,
+    53137,
+    53138,
+    53153,
+    53154,
+    53169,
+    53170,
+    53185,
+    53186,
+    53201,
+    53202,
+    53217,
+    53218,
+    53233,
+    53234,
+    53249,
+    53250,
+    53265,
+    53266,
+    53281,
+    53282,
+    53297,
+    53298,
+    53313,
+    53314,
+    53329,
+    53330,
+    53345,
+    53346,
+    53361,
+    53362,
+    53377,
+    53378,
+    53393,
+    53394,
+    53409,
+    53410,
+    53425,
+    53426,
+    53441,
+    53442
+  ],
+  "physical_marker_tail_bank": 1,
+  "Layout_CPU_addresses": [
+    39280,
+    55664
+  ],
+  "physical_Layout_bank": 2,
+  "physical_access_observer_controls": {
+    "separate_memory": true,
+    "unchanged_value_writes_detected": true,
+    "wrong_upper_banks_excluded": true,
+    "all_RAM_preserved": true,
+    "profiles": [
+      {
+        "upper_bank": 0,
+        "isolated_CPU_operations": 196,
+        "observed_reads": 1,
+        "observed_writes": 1
+      },
+      {
+        "upper_bank": 1,
+        "isolated_CPU_operations": 196,
+        "observed_reads": 97,
+        "observed_writes": 97
+      },
+      {
+        "upper_bank": 2,
+        "isolated_CPU_operations": 196,
+        "observed_reads": 2,
+        "observed_writes": 2
+      }
+    ]
+  },
+  "observer_active_only_during_CPU_steps": true,
+  "direct_host_writes_to_bank_arrays_not_observed": true,
+  "all_marker_tail_readers_or_writers_proved": false,
+  "input_ports_only_changed": true,
+  "SP_or_callback_or_map_items_not_assigned_by_observer": true,
+  "trdos_calls_substituted": false,
+  "all_map_callers_or_IRQ_schedules_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

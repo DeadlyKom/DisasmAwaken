@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "db633fbc21db3897e12727edfb9c01a975202955c822eb951c8eac00850cdcdc",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "CPU_cases": 1536,
+  "original_copy_fragments_executed": 9216,
+  "values_per_byte": 256,
+  "body_bytes": 6,
+  "field_map": [
+    {
+      "field": "EndHour",
+      "byte_in_field": 0,
+      "station_address": 39104,
+      "action_address": 40002,
+      "buffer_address": 16517,
+      "context_offset": 133
+    },
+    {
+      "field": "SystemWord0",
+      "byte_in_field": 0,
+      "station_address": 39105,
+      "action_address": 40003,
+      "buffer_address": 16518,
+      "context_offset": 134
+    },
+    {
+      "field": "SystemWord0",
+      "byte_in_field": 1,
+      "station_address": 39106,
+      "action_address": 40004,
+      "buffer_address": 16519,
+      "context_offset": 135
+    },
+    {
+      "field": "SystemWord1",
+      "byte_in_field": 0,
+      "station_address": 39107,
+      "action_address": 40005,
+      "buffer_address": 16520,
+      "context_offset": 136
+    },
+    {
+      "field": "SystemWord1",
+      "byte_in_field": 1,
+      "station_address": 39108,
+      "action_address": 40006,
+      "buffer_address": 16521,
+      "context_offset": 137
+    },
+    {
+      "field": "PlanetIndex",
+      "byte_in_field": 0,
+      "station_address": 39109,
+      "action_address": 40007,
+      "buffer_address": 16522,
+      "context_offset": 138
+    }
+  ],
+  "stages": [
+    {
+      "region": "Station",
+      "start": 32423,
+      "end_exclusive": 32434,
+      "bank": 0,
+      "source": 38971,
+      "destination": 16384,
+      "length": 512,
+      "hex": "213b98110040010002edb0"
+    },
+    {
+      "region": "StationExit",
+      "start": 16951,
+      "end_exclusive": 16962,
+      "bank": 0,
+      "source": 16384,
+      "destination": 39869,
+      "length": 512,
+      "hex": "21004011bd9b010002edb0"
+    },
+    {
+      "region": "Action",
+      "start": 16917,
+      "end_exclusive": 16928,
+      "bank": 0,
+      "source": 39869,
+      "destination": 16384,
+      "length": 481,
+      "hex": "21bd9b11004001e101edb0"
+    },
+    {
+      "region": "Action",
+      "start": 16949,
+      "end_exclusive": 16960,
+      "bank": 0,
+      "source": 16384,
+      "destination": 39869,
+      "length": 481,
+      "hex": "21004011bd9b01e101edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 56576,
+      "end_exclusive": 56587,
+      "bank": 1,
+      "source": 39869,
+      "destination": 16384,
+      "length": 512,
+      "hex": "21bd9b110040010002edb0"
+    },
+    {
+      "region": "Controls",
+      "start": 16928,
+      "end_exclusive": 16939,
+      "bank": 1,
+      "source": 16384,
+      "destination": 38971,
+      "length": 481,
+      "hex": "210040113b9801e101edb0"
+    }
+  ],
+  "each_full_destination_compared": true,
+  "SP_BC_HL_DE_at_each_fragment_boundary_compared": true,
+  "final_481_bytes_match_initial": true,
+  "CPU_executed": true,
+  "synthetic_context_between_copy_fragments": true,
+  "actual_disk_loads_full_callers_or_flight_between_fragments_executed": false,
+  "complete_48_bit_product_exhausted": false,
+  "semantic_NEWS_consumers_proved": false,
+  "flags_R_T_and_write_multiplicity_independently_compared": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

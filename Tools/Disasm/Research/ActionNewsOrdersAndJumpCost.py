@@ -4,10 +4,10 @@ from PreviewSceneTables import parse as parse_records, render as render_records
 
 NEWS_FIELDS = (
     ('MessageIndex', 1, 'сохраняемый селектор расшифровки, копируется из MissionOffer.MessageIndex и возвращается станции'),
-    ('EndHour', 1, 'копия FStationNewsTransfer.EndHour, полётное применение неизвестно'),
-    ('SystemWord0', 2, 'копия FStationNewsTransfer.SystemWord0, полётное применение неизвестно'),
-    ('SystemWord1', 2, 'копия FStationNewsTransfer.SystemWord1, полётное применение неизвестно'),
-    ('PlanetIndex', 1, 'копия FStationNewsTransfer.PlanetIndex, полётное применение неизвестно'),
+    ('EndHour', 1, 'копия FStationNewsTransfer.EndHour, применение в NEWS неизвестно'),
+    ('SystemWord0', 2, 'копия FStationNewsTransfer.SystemWord0, применение в NEWS неизвестно'),
+    ('SystemWord1', 2, 'копия FStationNewsTransfer.SystemWord1, применение в NEWS неизвестно'),
+    ('PlanetIndex', 1, 'копия FStationNewsTransfer.PlanetIndex, применение в NEWS неизвестно'),
 )
 ORDER_FIELDS = (('Marker', 1, 'исходное значение FF из записи ORDER, проверка маркера не найдена'),) + tuple(
     (f'Byte{offset:02d}', 1, f'байт тела по смещению {offset}, игровое назначение не доказано')
@@ -55,7 +55,9 @@ def render(source, origin, table):
     text = text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)',
                         '[исходные записи и стоимость гиперперехода](../../../Docs/' + DOCUMENT + '.md)')
     text = text.replace('assert $ == #9C41\n', 'assert $ == #9C41\n'
-                        '                ; При вылете первый байт получает MissionOffer.MessageIndex, шесть следующих приходят из #98C0..#98C5.\n')
+                        '                ; При вылете первый байт получает MissionOffer.MessageIndex, шесть следующих приходят из #98C0..#98C5.\n'
+                        '                ; При подставленном SeedIndex от 24 широкий обход пишет 9C41..9C46, от 25 также PlanetIndex по 9C47.\n'
+                        '                ; [Условные записи UpdateBodyMotion и границы модели](../../../Docs/StationNewsTransfer.md#условные-записи-широкого-обхода)\n')
     text = text.replace('исходная физическая запись Order3\n', 'исходная физическая запись Order3\n'
                         '                ; При вылете этот интервал заполняют количества вторичного оснащения и два соседних байта станции.\n'
                         '                ; Соответствие [полей при обратном переносе](../../../Docs/StationOrderCompatibleSlots.md#четвёртая-запись-и-обратный-перенос).\n')

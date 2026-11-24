@@ -1068,6 +1068,8 @@ LostText        equ #F248                                                       
 InitialComp2    equ #0190                                                       ; третье входное слово, единицы ещё неизвестны
 FallbackParam   equ #000A                                                       ; EffectReserve при поле Fallback
 PreferredParam  equ #0032                                                       ; EffectReserve при поле Preferred
+ParamSelectBit  equ #03                                                         ; номер бита ReuseByte, выбирающего начальный EffectReserve ракеты
+ParamSelectMask equ #08                                                         ; маска выбора PreferredParam вместо FallbackParam по ReuseByte
 MissileClass    equ #0011                                                       ; ClassCode создаваемой записи
 PlayerIndex     equ #001A                                                       ; совместимое имя индекса стрелявшего PLAYER
                 assert PlayerIndex == @ActionRecordIndexConst.PlayerIndex
@@ -1400,7 +1402,7 @@ Class14         equ #0E                                                         
                 ; Числовые пороги исходного выбора записи по потоку 10
                 module ActionRandomRecordConst
 Threshold       equ #A0                                                         ; граница младшего байта нового слова
-DefaultCode     equ #1A                                                         ; отдельный исходный результат без поиска
+DefaultCode     equ #1A                                                         ; индекс PLAYER, возвращаемый без поиска обычных записей
 ClassZero       equ #00                                                         ; исключённый нулевой класс
 Class18         equ #12                                                         ; отдельный разрешённый класс 18
 ClassLimit      equ #10                                                         ; первая запрещённая граница после классов 1..15
@@ -1704,6 +1706,12 @@ SpecialLink     equ #1A                                                         
                 assert SpecialLink == @ActionRecordIndexConst.PlayerIndex
 FixedMiddle     equ #FFB0                                                       ; исходное второе выходное слово особого контекста
 FixedLast       equ #FFFF                                                       ; исходное третье выходное слово особого контекста
+                endmodule
+
+
+                ; Числовой ограничитель после восьмибайтовых строк шаблона
+                module ActionSpawnTemplateConst
+EndCode         equ #80                                                         ; точное значение старшего байта ограничителя, остальные значения продолжают цикл
                 endmodule
 
 

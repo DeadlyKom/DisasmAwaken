@@ -1,5 +1,8 @@
 # State11, таймер и два фазовых шага
 
+Происхождение IX из таблицы диспетчера и адреса пяти локальных записей
+проверены в [разборе баз фазовых обработчиков](ActionWideVectorState.md#ix-прямых-фазовых-обработчиков-state04-и-state11).
+
 [StepTimedPhasePattern](../Source/Action/StepTimedPhasePattern.asm)
 занимает F3A1..F3C7 ACTION банка 0. PhaseMoveTimer уменьшается на один
 по модулю 256 и записывается обратно. EX AF, AF' сохраняет этот результат

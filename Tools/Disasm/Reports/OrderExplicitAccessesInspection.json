@@ -1,0 +1,677 @@
+{
+  "passed": true,
+  "producer_sha256": "2a410a38ecdf304dcd5bf2124a312082d4d3708c0f70155fa51343eb506f4d57",
+  "decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instructions_checked": 50959,
+  "numeric_candidates": [
+    {
+      "region": "Intro",
+      "PC": 27842,
+      "operation": "LD DE,#9900",
+      "mode": "immediate_word",
+      "address": 39168,
+      "width": 0,
+      "numeric_addresses": [
+        39168
+      ],
+      "context": "Intro_lookup_effect_other_phase"
+    },
+    {
+      "region": "Station",
+      "PC": 29716,
+      "operation": "LD HL,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Text",
+      "PC": 49660,
+      "operation": "LD DE,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Text",
+      "PC": 50593,
+      "operation": "LD HL,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Text",
+      "PC": 50604,
+      "operation": "LD DE,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Text",
+      "PC": 50619,
+      "operation": "LD DE,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Text",
+      "PC": 51404,
+      "operation": "LD DE,#98F6",
+      "mode": "immediate_word",
+      "address": 39158,
+      "width": 0,
+      "numeric_addresses": [
+        39158
+      ],
+      "context": "station_SecondaryEquipmentData_Quantities_pointer"
+    },
+    {
+      "region": "Map",
+      "PC": 50191,
+      "operation": "LD IX,#9905",
+      "mode": "immediate_word",
+      "address": 39173,
+      "width": 0,
+      "numeric_addresses": [
+        39173
+      ],
+      "context": "pointer_before_StoredMapPointsA_first_record_not_dereferenced_here"
+    },
+    {
+      "region": "Map",
+      "PC": 53481,
+      "operation": "LD (#D8EE),A",
+      "mode": "write",
+      "address": 55534,
+      "width": 1,
+      "numeric_addresses": [
+        55534
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55533,
+      "target_instruction": "LD BC,#0000",
+      "original_overlay_bank": 1
+    },
+    {
+      "region": "Controls",
+      "PC": 55528,
+      "operation": "LD (#D8EF),A",
+      "mode": "write",
+      "address": 55535,
+      "width": 1,
+      "numeric_addresses": [
+        55535
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55534,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 1
+    },
+    {
+      "region": "Controls",
+      "PC": 55540,
+      "operation": "LD (#D900),A",
+      "mode": "write",
+      "address": 55552,
+      "width": 1,
+      "numeric_addresses": [
+        55552
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55551,
+      "target_instruction": "JR #D8FF",
+      "original_overlay_bank": 1
+    },
+    {
+      "region": "D3D",
+      "PC": 54727,
+      "operation": "LD (#D8D9),A",
+      "mode": "write",
+      "address": 55513,
+      "width": 1,
+      "numeric_addresses": [
+        55513
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55512,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 54777,
+      "operation": "LD (#D8F1),A",
+      "mode": "write",
+      "address": 55537,
+      "width": 1,
+      "numeric_addresses": [
+        55537
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55536,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 54836,
+      "operation": "LD (#D8D1),A",
+      "mode": "write",
+      "address": 55505,
+      "width": 1,
+      "numeric_addresses": [
+        55505
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55504,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 54889,
+      "operation": "LD (#D8E9),A",
+      "mode": "write",
+      "address": 55529,
+      "width": 1,
+      "numeric_addresses": [
+        55529
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55528,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 54942,
+      "operation": "LD (#D901),A",
+      "mode": "write",
+      "address": 55553,
+      "width": 1,
+      "numeric_addresses": [
+        55553
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55552,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55002,
+      "operation": "LD (#D8C9),A",
+      "mode": "write",
+      "address": 55497,
+      "width": 1,
+      "numeric_addresses": [
+        55497
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55496,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55049,
+      "operation": "LD (#D8E1),A",
+      "mode": "write",
+      "address": 55521,
+      "width": 1,
+      "numeric_addresses": [
+        55521
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55520,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55096,
+      "operation": "LD (#D8F9),A",
+      "mode": "write",
+      "address": 55545,
+      "width": 1,
+      "numeric_addresses": [
+        55545
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55544,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55103,
+      "operation": "LD (#D8C9),A",
+      "mode": "write",
+      "address": 55497,
+      "width": 1,
+      "numeric_addresses": [
+        55497
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55496,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55109,
+      "operation": "LD (#D8E1),A",
+      "mode": "write",
+      "address": 55521,
+      "width": 1,
+      "numeric_addresses": [
+        55521
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55520,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55115,
+      "operation": "LD (#D8F9),A",
+      "mode": "write",
+      "address": 55545,
+      "width": 1,
+      "numeric_addresses": [
+        55545
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55544,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55122,
+      "operation": "LD (#D8C9),A",
+      "mode": "write",
+      "address": 55497,
+      "width": 1,
+      "numeric_addresses": [
+        55497
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55496,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55128,
+      "operation": "LD (#D8E1),A",
+      "mode": "write",
+      "address": 55521,
+      "width": 1,
+      "numeric_addresses": [
+        55521
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55520,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55134,
+      "operation": "LD (#D8F9),A",
+      "mode": "write",
+      "address": 55545,
+      "width": 1,
+      "numeric_addresses": [
+        55545
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55544,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55158,
+      "operation": "LD (#D8D9),A",
+      "mode": "write",
+      "address": 55513,
+      "width": 1,
+      "numeric_addresses": [
+        55513
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55512,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55164,
+      "operation": "LD (#D8F1),A",
+      "mode": "write",
+      "address": 55537,
+      "width": 1,
+      "numeric_addresses": [
+        55537
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55536,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55172,
+      "operation": "LD (#D8D1),A",
+      "mode": "write",
+      "address": 55505,
+      "width": 1,
+      "numeric_addresses": [
+        55505
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55504,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55180,
+      "operation": "LD (#D8E9),A",
+      "mode": "write",
+      "address": 55529,
+      "width": 1,
+      "numeric_addresses": [
+        55529
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55528,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55188,
+      "operation": "LD (#D901),A",
+      "mode": "write",
+      "address": 55553,
+      "width": 1,
+      "numeric_addresses": [
+        55553
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55552,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55201,
+      "operation": "LD (#D8D9),A",
+      "mode": "write",
+      "address": 55513,
+      "width": 1,
+      "numeric_addresses": [
+        55513
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55512,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55207,
+      "operation": "LD (#D8F1),A",
+      "mode": "write",
+      "address": 55537,
+      "width": 1,
+      "numeric_addresses": [
+        55537
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55536,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55213,
+      "operation": "LD (#D8D1),A",
+      "mode": "write",
+      "address": 55505,
+      "width": 1,
+      "numeric_addresses": [
+        55505
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55504,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55219,
+      "operation": "LD (#D8E9),A",
+      "mode": "write",
+      "address": 55529,
+      "width": 1,
+      "numeric_addresses": [
+        55529
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55528,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55225,
+      "operation": "LD (#D901),A",
+      "mode": "write",
+      "address": 55553,
+      "width": 1,
+      "numeric_addresses": [
+        55553
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55552,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55242,
+      "operation": "LD (#D8D9),A",
+      "mode": "write",
+      "address": 55513,
+      "width": 1,
+      "numeric_addresses": [
+        55513
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55512,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55250,
+      "operation": "LD (#D8F1),A",
+      "mode": "write",
+      "address": 55537,
+      "width": 1,
+      "numeric_addresses": [
+        55537
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55536,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55256,
+      "operation": "LD (#D8D1),A",
+      "mode": "write",
+      "address": 55505,
+      "width": 1,
+      "numeric_addresses": [
+        55505
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55504,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55262,
+      "operation": "LD (#D8E9),A",
+      "mode": "write",
+      "address": 55529,
+      "width": 1,
+      "numeric_addresses": [
+        55529
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55528,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55268,
+      "operation": "LD (#D901),A",
+      "mode": "write",
+      "address": 55553,
+      "width": 1,
+      "numeric_addresses": [
+        55553
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55552,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55285,
+      "operation": "LD (#D8D9),A",
+      "mode": "write",
+      "address": 55513,
+      "width": 1,
+      "numeric_addresses": [
+        55513
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55512,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55293,
+      "operation": "LD (#D8F1),A",
+      "mode": "write",
+      "address": 55537,
+      "width": 1,
+      "numeric_addresses": [
+        55537
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55536,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55301,
+      "operation": "LD (#D8D1),A",
+      "mode": "write",
+      "address": 55505,
+      "width": 1,
+      "numeric_addresses": [
+        55505
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55504,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55309,
+      "operation": "LD (#D8E9),A",
+      "mode": "write",
+      "address": 55529,
+      "width": 1,
+      "numeric_addresses": [
+        55529
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55528,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    },
+    {
+      "region": "D3D",
+      "PC": 55317,
+      "operation": "LD (#D901),A",
+      "mode": "write",
+      "address": 55553,
+      "width": 1,
+      "numeric_addresses": [
+        55553
+      ],
+      "context": "original_overlay_instruction_operand",
+      "target_instruction_PC": 55552,
+      "target_instruction": "LD A,#00",
+      "original_overlay_bank": 4
+    }
+  ],
+  "counts_by_region": {
+    "Intro": 1,
+    "Station": 1,
+    "Text": 5,
+    "Map": 2,
+    "Controls": 2,
+    "D3D": 34
+  },
+  "two_byte_overlaps_and_previous_byte_pointer_starts_checked": true,
+  "original_Action_explicit_operands_to_ORDER_or_aliases_found": false,
+  "actual_paging_at_overlay_writers_proved": false,
+  "indirect_block_stack_bytewise_and_computed_references_exhausted": false,
+  "own_ORDER_algorithm_or_global_unusedness_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

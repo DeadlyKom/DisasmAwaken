@@ -2,7 +2,8 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "instructions_physically_checked": 25702,
-  "source_script_sha256": "766ef9d126380b52c91e916a28fcd7669893f8130a8d960b94d86774a49ab2f7",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "source_script_sha256": "5293af88e24245bc191cab8ea646387f137270a9d389aa297eeeb85842e28578",
   "registered_direct_callers": [
     {
       "region": "ActionBoot",
@@ -36,6 +37,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            0
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            0
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            0
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            0
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            0
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -51,6 +100,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            1
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            1
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            1
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            1
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            1
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -65,6 +162,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            2
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            2
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            2
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            2
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            2
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 255,
       "direction_opcode_writes": [
@@ -86,6 +231,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            3
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            3
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            3
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            3
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            3
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -101,6 +294,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            4
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            4
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            4
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            4
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            4
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -116,6 +357,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            5
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            5
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            5
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            5
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            5
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -131,6 +420,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            6
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            6
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            6
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            6
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            6
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],
@@ -146,6 +483,54 @@
       },
       "ClassCode_writes": 0,
       "wide_vector_count_writes": 0,
+      "ModelOffset_and_ModelByteOffset_writes": 0,
+      "pointer_store_sites": [
+        {
+          "PC": 43871,
+          "executed_stores": 522,
+          "physical_banks": [
+            7
+          ],
+          "minimum_bank_offset": 0,
+          "maximum_bank_offset": 6785
+        },
+        {
+          "PC": 44000,
+          "executed_stores": 30,
+          "physical_banks": [
+            7
+          ],
+          "minimum_bank_offset": 2208,
+          "maximum_bank_offset": 5917
+        },
+        {
+          "PC": 44043,
+          "executed_stores": 3,
+          "physical_banks": [
+            7
+          ],
+          "minimum_bank_offset": 6906,
+          "maximum_bank_offset": 6910
+        },
+        {
+          "PC": 44045,
+          "executed_stores": 3,
+          "physical_banks": [
+            7
+          ],
+          "minimum_bank_offset": 6907,
+          "maximum_bank_offset": 6911
+        },
+        {
+          "PC": 44082,
+          "executed_stores": 26,
+          "physical_banks": [
+            7
+          ],
+          "minimum_bank_offset": 3058,
+          "maximum_bank_offset": 3839
+        }
+      ],
       "direction_opcode_before": 0,
       "direction_opcode_after": 0,
       "direction_opcode_writes": [],

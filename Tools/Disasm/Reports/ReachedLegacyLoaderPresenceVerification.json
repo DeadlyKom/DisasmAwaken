@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "producer_sha256": "1a9f2e96f7eced7c2b08d8d30cf332cb4bfeb0f2a2109e2214a6137adc3d858b",
+  "parent_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+  "historical_parent_report_sha256": "552314884dbe098614fc64a37bfd839a817db0cb275a512cf01d2f57c3ef7021",
+  "parent_result_unchanged": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "fixed_signature_bytes": 183,
+  "ignored_mutable_addresses": [
+    24096,
+    24097,
+    24099,
+    24115,
+    24116
+  ],
+  "worker_spans": {
+    "LoadLegacyPackedBlock": [
+      24095,
+      24141
+    ],
+    "ReadLegacySectors": [
+      24141,
+      24274
+    ],
+    "WriteLegacyDiskPort": [
+      24274,
+      24278
+    ],
+    "CallLegacyDosRom": [
+      24278,
+      24283
+    ]
+  },
+  "presence_observation": {
+    "minimum_total_mismatches": 179,
+    "minimum_fragment_mismatches": {
+      "LoadLegacyPackedBlock": 39,
+      "ReadLegacySectors": 131,
+      "WriteLegacyDiskPort": 4,
+      "CallLegacyDosRom": 5
+    },
+    "fixed_byte_CPU_writes": 5961,
+    "mutable_byte_CPU_writes": 274,
+    "matched_fragment_CPU_steps": {},
+    "candidate_fragment_CPU_steps": {}
+  },
+  "observer_controls": [
+    {
+      "upper_alias": false,
+      "CPU_writes": 183,
+      "full_copy_detected": true
+    },
+    {
+      "upper_alias": true,
+      "CPU_writes": 183,
+      "full_copy_detected": true
+    }
+  ],
+  "completed_flight_frames": 256,
+  "upper_alias_writes_and_hardware_PC_push_included": true,
+  "direct_host_bank_array_writes_not_observed": true,
+  "other_game_paths_or_global_legacy_unreachability_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

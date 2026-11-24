@@ -1,9 +1,11 @@
-"""Условные чтения станционного ORDER пятибайтовыми торговыми читателями.
+"""Условные чтения станционного ORDER торговыми и грузовыми читателями.
 
 Документация: ../../../Docs/StationOrderCompatibleSlots.md#условные-чтения-торговыми-обработчиками
 """
 from hashlib import sha256
+import argparse
 import json
+from pathlib import Path
 import re
 
 from CheckIntro import ROOT
@@ -26,7 +28,7 @@ class ObservedMemory(list):
         super().__setitem__(address, value)
 
 
-def main():
+def main(*, with_cargo_pairs=False):
     reports = ROOT / 'Tools/Disasm/Reports'
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -109,7 +111,83 @@ def main():
     memory[0x98C6] = value
     memory.watching = False
     assert memory.order_reads == [0x98C6] and memory.writes == [(0x98C6, value)]
+    cargo_pairs = None
+    if with_cargo_pairs:
+        text_code = {row['address']: row for group in flow if group['name'] == 'Text'
+                     for row in group['instructions']}
+        load = next(row for pc, row in text_code.items()
+                    if 0xC31A <= pc < 0xC323 and row['operation'] == 'LD E,(HL)')
+        memory = ObservedMemory(flat)
+        cpu = Simulator(memory)
+        # Положительный контроль исходной байтовой загрузки по каждому из 48 адресов.
+        for address in range(0x98C6, 0x98F6):
+            cpu.registers[:] = get_registers({'PC': load['address'], 'HL': address}, None, False)
+            memory.order_reads, memory.writes = [], []
+            memory.watching = True
+            try:
+                cpu.run()
+            finally:
+                memory.watching = False
+            assert memory.order_reads == [address] and memory.writes == []
+        pair_cases, pair_coverage, pair_visited = [], set(), set()
+        for slot, name, context in profiles:
+            for address in range(0x98C6, 0x98F6):
+                memory[:] = flat
+                memory[0x983B:0x9A3B] = context
+                index, field = divmod(address - 0x9852, 2)
+                prefix = str(index + 1).encode('ascii')
+                suffix = b'.c' if field else b'!'
+                stream = prefix + suffix + b'\r'
+                memory[0xB000:0xB000 + len(stream)] = stream
+                memory[0x7FFE:0x8000] = [255, 63]
+                expected = memory[address]
+                cpu.registers[:] = get_registers({'PC': 0xC30A, 'SP': 0x7FFE,
+                    'IX': 0xB000, 'IY': 0x5C3A}, None, False)
+                memory.order_reads, memory.writes = [], []
+                memory.watching = True
+                try:
+                    for steps in range(2000):
+                        pc = cpu.registers[PC]
+                        if pc == 0x3FFF:
+                            break
+                        assert pc in text_code
+                        raw = bytearray.fromhex(text_code[pc]['hex'])
+                        # ParseFieldSuffix штатно меняет только DefaultTarget, ожидаемые два байта учитываются после записи CPU.
+                        written_target = {a: v for a, v in memory.writes if a in (0xC804, 0xC805)}
+                        for byte in range(len(raw)):
+                            if pc + byte in written_target:
+                                assert written_target[pc + byte] == {0xC804: 0x1A, 0xC805: 0xC3}[pc + byte]
+                                raw[byte] = written_target[pc + byte]
+                        assert bytes(memory[pc:pc + len(raw)]) == raw
+                        pair_visited.add(pc)
+                        cpu.run()
+                    else:
+                        raise AssertionError(('Грузовой читатель не вернулся', slot, address))
+                finally:
+                    memory.watching = False
+                assert memory.order_reads == [address]
+                assert cpu.registers[D] * 256 + cpu.registers[E] == expected
+                assert cpu.registers[H] * 256 + cpu.registers[L] == address
+                assert cpu.registers[SP] == 0x8000
+                assert cpu.registers[8] * 256 + cpu.registers[9] == 0xB000 + len(prefix) + (2 if field else 0)
+                assert [(a, v) for a, v in memory.writes if not 0x7FF6 <= a < 0x7FFE] == [
+                    (0xC804, 0x1A), (0xC805, 0xC3)]
+                assert memory[0x983B:0x9A3B] == list(context)
+                pair_coverage.add(address)
+                pair_cases.append(dict(slot=slot, name=name, address=address,
+                    input_stream_hex=stream.hex(), explicit_one_based_index=index + 1,
+                    price_suffix=bool(field), result=expected, instruction_steps=steps))
+        assert len(pair_cases) == 336 and pair_coverage == set(range(0x98C6, 0x98F6))
+        cargo_pairs = dict(entry=0xC30A, cases=pair_cases, conditionally_read_bytes=len(pair_coverage),
+            covered_addresses=sorted(pair_coverage), own_positive_CPU_load_controls=48,
+            explicit_one_based_indices=[59, 82], executed_instruction_positions=sorted(pair_visited),
+            real_decimal_parser_and_suffix_dispatch_executed=True,
+            exact_ORDER_read_and_non_stack_write_sequences_checked=True,
+            only_DefaultTarget_C804_C805_exempted_in_executed_Text_code=True,
+            complete_SAVE_context_preserved=True, in_game_index_source_proved=False)
     report = dict(passed=True, original_disk_sha256=manifest['sha256'], cases=cases,
+                  source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  control_flow_sha256=sha256((reports / 'ControlFlow.json').read_bytes()).hexdigest(),
                   original_instructions_checked=checked, profiles=summaries, witnesses=witnesses,
                   order_start=0x98C6, order_end_exclusive=0x98F6, conditionally_read_bytes=len(coverage),
                   addresses_not_read_by_these_five_readers=sorted(excluded),
@@ -121,10 +199,19 @@ def main():
                   delivery_field_purposes_proved=False, arbitrary_other_consumers_exhausted=False,
                   all_initial_flags_exhausted=False, full_RAM_all_registers_compared=False,
                   DOS_executed=False, IRQ_executed=False, assembly_executed=False, native_execution=False)
-    (reports / 'OrderTradeReaderAliasesVerification.json').write_text(
+    if cargo_pairs is not None:
+        report['cargo_pair_reader_aliases'] = cargo_pairs
+    name = ('OrderCargoReaderAliasesVerification.json' if with_cargo_pairs
+            else 'OrderTradeReaderAliasesVerification.json')
+    (reports / name).write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('ORDER: 8960 сценариев, условные чтения 38 из 48 байтов, назначения полей не присваивались.')
+    if cargo_pairs is not None:
+        print('Грузовые читатели: 336 сценариев, все 48 байтов ORDER читаются с явными индексами 59..82.')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cargo-pair-readers', action='store_true')
+    args = parser.parse_args()
+    main(with_cargo_pairs=args.cargo_pair_readers)

@@ -1,0 +1,875 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "fc412b55b8f9939549b554381f09a4a2fd8b9f2005ccfa9d33074bc7cc0c26c4",
+  "helper_source_sha256": "6e5fea4e6d91c73c6a57364e545e64070c85cef274ac7bdb5c50efed3d283d7d",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "store_domains": {
+    "52918": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52920": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52922": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52924": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52926": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52928": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52930": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52932": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52934": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52936": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52938": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52940": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52942": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52944": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52946": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52948": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52950": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52952": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52954": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52956": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52958": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52960": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52962": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52964": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52966": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52968": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52970": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52972": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52974": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52976": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "52978": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "fixed_H_backward_byte_fill",
+      "initial_H_between_80_and_8B_required": true,
+      "original_selected_pair_entry_and_unmodified_code_required": true,
+      "disjoint_saved_HL_and_return_frame_and_no_IRQ_required": true,
+      "all_callers_produce_raster_H_proved": false,
+      "arbitrary_direct_HL_excluded": false
+    },
+    "54715": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54717": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54719": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54721": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54723": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54725": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54727": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54729": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54731": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54733": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54735": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54737": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54739": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54741": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54743": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54745": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54747": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54749": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54751": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54753": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54755": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54757": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54759": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54761": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54763": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54765": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54767": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54769": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54771": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "54773": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "prepared_interior_rows",
+      "valid_wrapper_or_direction_entry_required": true,
+      "initial_y_between_0_and_95_required": true,
+      "count_is_byte_including_zero": true,
+      "original_code_and_disjoint_six_byte_stack_frame_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    }
+  },
+  "backward_fill_store_sites": 31,
+  "interior_row_store_sites": 30,
+  "backward_fill_byte_address_cases": 95232,
+  "backward_fill_distinct_addresses": 3072,
+  "backward_fill_even_entry_addresses": [
+    52919,
+    52923,
+    52927,
+    52931,
+    52935,
+    52939,
+    52943,
+    52947,
+    52951,
+    52955,
+    52959,
+    52963,
+    52967,
+    52971,
+    52975
+  ],
+  "backward_fill31_conditional_direct_entry": 52917,
+  "arbitrary_H_counterexample": {
+    "entry": 52917,
+    "HL": 41241,
+    "A": 128,
+    "first_write_PC": 52918,
+    "destination": 41240,
+    "value": 128,
+    "mathematical_prefix_control_not_CPU_execution": true
+  },
+  "interior_rows_proof": {
+    "passed": true,
+    "method": "original_layout_and_complete_row_count_address_domains",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "original_code_sha256": "6a2780c2d87dc43ec45aef36a33c314ada38f3c43739262c5638be42c599732e",
+    "original_instruction_count": 118,
+    "original_code_bytes": 160,
+    "full_wrapper_entries": [
+      53768,
+      53777
+    ],
+    "direct_direction_entries": [
+      54666,
+      54677
+    ],
+    "preparation_entry_without_RAM_writes": 54651,
+    "domains": {
+      "own_raster_store_pcs": [
+        54715,
+        54717,
+        54719,
+        54721,
+        54723,
+        54725,
+        54727,
+        54729,
+        54731,
+        54733,
+        54735,
+        54737,
+        54739,
+        54741,
+        54743,
+        54745,
+        54747,
+        54749,
+        54751,
+        54753,
+        54755,
+        54757,
+        54759,
+        54761,
+        54763,
+        54765,
+        54767,
+        54769,
+        54771,
+        54773
+      ],
+      "code_patch_addresses": [
+        54709,
+        54710,
+        54784,
+        54785
+      ],
+      "stack_byte_depths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "initial_H": 4
+    },
+    "all_start_row_and_count_pairs_both_directions": 49152,
+    "raster_destination_count": 2880,
+    "raster_address_minimum": 32769,
+    "raster_address_maximum": 35838,
+    "raster_physical_bank": 2,
+    "code_patch_physical_bank": 1,
+    "raster_and_code_patch_destinations_disjoint_from_DB01_DB02": true,
+    "zero_count_still_writes_four_code_bytes_and_six_stack_bytes": true,
+    "initial_H_7_probe_reaches_DB01_DB02": true,
+    "unsupported_layout_mutations_rejected": [
+      "DEC_L_replaced_by_INC_H",
+      "conditional_boundary_replaced_by_JR"
+    ],
+    "stack_overlap_input_SP": [
+      56066,
+      56067,
+      56068,
+      56069,
+      56070,
+      56071,
+      56072
+    ],
+    "required_preconditions": [
+      "A=0..95 и B=0..255 при входе через обёртку или выбор направления",
+      "банк 1 содержит исходный CONTROL, исходные команды не меняются извне",
+      "код, растр и шесть байтов рамки с внешним возвратом доступны и не перекрываются",
+      "IRQ, NMI и иные внешние писатели не вмешиваются"
+    ],
+    "arbitrary_direct_PrepareRows_and_FillRow_entries_proved": false,
+    "all_game_callers_and_stack_placements_proved": false,
+    "all_temporary_module_length_writers_excluded": false,
+    "full_CPU_register_execution_or_bus_timing_simulated": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

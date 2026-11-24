@@ -1,5 +1,8 @@
 # State10, таймер и связанный сегмент
 
+Адреса двух локальных записей до вызовов подготовки и рисования
+проверены в [разборе баз эффектных путей](ActionWideVectorState.md#ix-локальных-записей-state06-и-state10).
+
 [StepTimedLinkedOverlay](../Source/Action/StepTimedLinkedOverlay.asm) занимает F3C8..F3EF ACTION банка 0. PhaseMoveTimer уменьшается по модулю 256. Только исходная единица даёт ноль и приводит к записи StateCode из полного TimedResumeCode. Исходный ноль превращается в FF и продолжает обычный путь. Достоверность будущего кода состояния здесь не проверяется.
 
 При ненулевом новом таймере [PrepareLinkedRecordContext](../Source/Action/PrepareLinkedRecordContext.asm) выбирает связанную запись и сохраняет Components текущей. Если он вернул Z, обработчик сразу продолжает общий F0F8. Иначе обновляется отдельный поток 0.

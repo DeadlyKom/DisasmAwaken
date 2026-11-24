@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "producer_sha256": "dc684643ec2c6293d177a10be064bc0d2d922974f8643fbc37027098c4f621b2",
+  "dependencies_sha256": {
+    "Tools/Disasm/Research/CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "Tools/Disasm/Research/CheckMusic.py": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462",
+    "Tools/Disasm/Research/CheckInsetFrame.py": "bc7713d43ac9c286e709b5e7998f92e338657580fc0d9c8e75c2982091a6bb63",
+    "Tools/Disasm/InspectZ80.py": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349"
+  },
+  "source_sha256": {
+    "Source/Station/DrawPointer.asm": "2a10665e25d20da6f4d0d2dd648b51a8f36d70a4d8fde2708df493326a3e7fe6",
+    "Source/Station/RestorePointer.asm": "c64ecbe4290a1930eec339eea42b34b9ed2f8752b01a290612813a480bb0260f"
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "coordinate_shape_cases": 147456,
+  "shapes": [
+    24576,
+    24832,
+    25088
+  ],
+  "draw_entry": 25750,
+  "draw_SP": 39979,
+  "draw_return_PC": 39709,
+  "restore_entry": 25927,
+  "restore_SP": 39977,
+  "restore_return_PC": 25619,
+  "sites": [
+    {
+      "PC": 25822,
+      "writes": 1158144,
+      "first": 25973,
+      "last": 25987,
+      "distinct_addresses": 8
+    },
+    {
+      "PC": 25824,
+      "writes": 1158144,
+      "first": 25974,
+      "last": 25988,
+      "distinct_addresses": 8
+    },
+    {
+      "PC": 25872,
+      "writes": 36192,
+      "first": 16415,
+      "last": 22527,
+      "distinct_addresses": 192
+    },
+    {
+      "PC": 25898,
+      "writes": 1121952,
+      "first": 16384,
+      "last": 22526,
+      "distinct_addresses": 5952
+    },
+    {
+      "PC": 25905,
+      "writes": 1121952,
+      "first": 16385,
+      "last": 22527,
+      "distinct_addresses": 5952
+    },
+    {
+      "PC": 25947,
+      "writes": 1158144,
+      "first": 16384,
+      "last": 22527,
+      "distinct_addresses": 6144
+    },
+    {
+      "PC": 25949,
+      "writes": 1158144,
+      "first": 16385,
+      "last": 22528,
+      "distinct_addresses": 6144
+    }
+  ],
+  "instruction_variants_decoded": 7180,
+  "all_seven_store_sites_checked": true,
+  "saved_IRQ_context_bytes_checked": 22,
+  "normal_external_returns_preserved": true,
+  "screen_restored_including_first_attribute": true,
+  "correct_original_screen_tables_and_valid_saved_background_required": true,
+  "entry_after_owner_and_shape_selection": true,
+  "full_UpdatePointer_or_IRQ_executed": false,
+  "arbitrary_corrupt_tables_or_saved_state_excluded": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

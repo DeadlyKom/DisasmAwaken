@@ -203,8 +203,84 @@ def cargo_completion_byte_pairs():
  print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
+def cancel_caller_keys():
+ """От сравнения ключей до записи груза, без подстановки H и D на входе отмены."""
+ reports=ROOT/'Tools/Disasm/Reports'
+ disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+ manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+ assert hashlib.sha256(disk).hexdigest()==manifest['sha256']
+ entry=next(e for e in manifest['entries'] if e['slot']==4)
+ payload=disk[entry['offset']:entry['offset']+entry['length']]
+ _,_,banks=make_context()
+ memory=bytearray(65536)
+ memory[0x4000:0x8000]=bytes(banks[5]);memory[0x8000:0xC000]=bytes(banks[2])
+ flow=json.loads((reports/'ControlFlow.json').read_bytes())
+ code={r['address']:r for g in flow if g['name']=='Station' for r in g['instructions']}
+ sim=Simulator(memory)
+ original_current=payload[0x383F:0x3843]
+ original_offer=payload[0x38B0:0x38B4]
+ assert original_current.hex()=='384bf34a' and original_offer.hex()=='394b0600'
+ assert payload[0x38BE]==15
+ profiles=(('original_first_word_mismatch',original_current,original_offer),
+  ('second_word_mismatch',original_offer[:2]+original_current[2:],original_offer),
+  ('matching_words',original_offer,original_offer))
+ results=[];original_example=None
+ # Проверка всех количеств в пределах вместимости 100 и всех штатных требований генератора 1..31.
+ for name,current,offer in profiles:
+  counts=dict(cases=0,cancelled=0,bit7_created=0,quantity_cleared=0)
+  for quantity in range(101):
+   for required in range(1,32):
+    memory[0x983F:0x9843]=current;memory[0x98B0:0x98B4]=offer
+    memory[0x9850:0x9854]=bytes([quantity,100,quantity,0x0A])
+    memory[0x98BE]=required;memory[0x99A3]=1
+    sim.registers[:]=get_registers({'SP':0x7FFE,'HL':0x1234,'DE':0xABCD,'AF':0x5A01},None,False)
+    sim.registers[PC]=0x6EB9;cancel_context=None
+    for _ in range(40):
+     pc=sim.registers[PC]
+     if pc in (0x6F14,0x6F73):break
+     instruction=code[pc];raw=bytes.fromhex(instruction['hex'])
+     assert payload[instruction['offset']:instruction['offset']+len(raw)]==raw
+     assert bytes(memory[pc:pc+len(raw)])==raw
+     if pc==0x6F5D:cancel_context=[sim.registers[H],sim.registers[D]]
+     sim.run()
+    else:raise AssertionError(('instruction_limit',name))
+    # Расчёт ожидаемого H из последнего несовпавшего слова, D из соответствующего слова предложения.
+    if current==offer:
+     expected=quantity
+     assert pc==0x6F14 and cancel_context is None and memory[0x99A3]==1
+    else:
+     word=0 if current[:2]!=offer[:2] else 2
+     left=int.from_bytes(current[word:word+2],'little');right=int.from_bytes(offer[word:word+2],'little')
+     high_left=((left-right)&65535)>>8;high_right=right>>8
+     assert cancel_context==[high_left,high_right]
+     expected=0 if high_left*256+quantity<high_right*256+required else (quantity-required)&255
+     assert pc==0x6F73 and memory[0x99A3]==0
+     counts['cancelled']+=1
+    assert memory[0x9852]==expected and memory[0x9851]==100
+    assert sim.registers[SP]==0x7FFE
+    counts['cases']+=1;counts['bit7_created']+=bool(expected&128)
+    counts['quantity_cleared']+=expected==0
+    if name=='original_first_word_mismatch' and quantity==0 and required==15:
+     original_example=dict(quantity=quantity,required=required,capacity=100,
+      caller_H=cancel_context[0],caller_D=cancel_context[1],result=expected)
+  results.append(dict(profile=name,current_key=current.hex(),offer_key=offer.hex(),**counts))
+ assert original_example==dict(quantity=0,required=15,capacity=100,caller_H=255,caller_D=75,result=241)
+ assert results[0]['bit7_created']>0 and results[1]['bit7_created']>0 and results[2]['bit7_created']==0
+ report=dict(passed=True,original_disk_sha256=manifest['sha256'],
+  source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  entry=0x6EB9,stop_before_LANG=0x6F73,profiles=results,cases=sum(r['cases'] for r in results),
+  original_disk_key_and_required_tonnage_example=original_example,
+  H_and_D_generated_by_original_caller=True,capacity_100_not_200=True,
+  active_mission_assumed=True,menu_prefix_full_lifecycle_and_LANG_executed=False,
+  irq_executed=False,native_execution=False,assembly_executed=False,
+  cargo_bit7_global_gameplay_purpose_proved=False)
+ (reports/'MissionCancelCallerKeysVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+ print(json.dumps(dict(passed=True,cases=report['cases'],profiles=results,example=original_example),ensure_ascii=False))
+
+
 if __name__=='__main__':
  if sys.argv[1:]==['--cargo-byte-pairs']:cargo_byte_pairs()
  elif sys.argv[1:]==['--cargo-completion-byte-pairs']:cargo_completion_byte_pairs()
+ elif sys.argv[1:]==['--cancel-caller-keys']:cancel_caller_keys()
  elif not sys.argv[1:]:main()
- else:raise SystemExit('Usage: CheckMissionActionArithmetic.py [--cargo-byte-pairs | --cargo-completion-byte-pairs]')
+ else:raise SystemExit('Usage: CheckMissionActionArithmetic.py [--cargo-byte-pairs | --cargo-completion-byte-pairs | --cancel-caller-keys]')

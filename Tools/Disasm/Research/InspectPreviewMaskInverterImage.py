@@ -1,6 +1,7 @@
 """Проверка принадлежности текущих пар области значений авторского INVTAB3D.
 
 Документация: ../../../Docs/PreviewEdgeMaskPages.md#возможность-получить-текущие-пары-преобразователем
+Краевые формулы: ../../../Docs/PreviewEdgeMaskPages.md#проверка-каждого-дополнительного-поля-and
 """
 from hashlib import sha256
 import json
@@ -58,6 +59,39 @@ def inspect():
     assert len(incompatible) == 31
     assert all(row['fill_mode'] in (5, 6, 7) for row in incompatible)
     assert not any(current[o] & current[o + 1] for o in range(0, 512, 2) if o % 16 < 10)
+    # Проверка обычной геометрической формулы и отдельный контрпример для каждого дополнительного поля AND.
+    edge_fields = []
+    regular_checked = 0
+    for side, side_offset in (('Left', 0), ('Right', 16)):
+        for mode in range(8):
+            mismatches = []
+            outside_witness = None
+            for parity in range(2):
+                for phase in range(8):
+                    offset = parity * 256 + phase * 32 + side_offset + mode * 2
+                    keep, pattern = current[offset:offset + 2]
+                    geometric = ((255 << (8 - phase)) & 255) if side == 'Left' else 255 >> phase
+                    if mode < 5:
+                        assert keep == geometric
+                        regular_checked += 1
+                        continue
+                    if keep != geometric:
+                        mismatches.append(dict(address=0xC000+offset,field=names[0xC000+offset],
+                            parity=parity,phase=phase,actual_AND=keep,regular_AND=geometric))
+                    # Расчёт изменения вне полуинтервала, два крайних старых байта дают полный критерий сохранения каждого бита.
+                    for old in (0, 255):
+                        value = (old & keep) | pattern
+                        changed = (old ^ value) & geometric
+                        if changed and outside_witness is None:
+                            outside_witness = dict(address=0xC000+offset,field=names[0xC000+offset],
+                                parity=parity,phase=phase,AND=keep,OR=pattern,regular_AND=geometric,
+                                old=old,result=value,changed_outside_mask=changed)
+            if mode >= 5:
+                assert mismatches and outside_witness is not None
+                edge_fields.append(dict(field=side+'And'+str(mode),physical_values_checked=16,
+                    mismatches=len(mismatches),coincident_values=16-len(mismatches),
+                    first_mismatch=mismatches[0],pair_outside_change_witness=outside_witness))
+    assert regular_checked == 160 and sum(row['mismatches'] for row in edge_fields) == 91
     report = dict(passed=True, method='complete_byte_pair_transform_image_enumeration',
         archive_sha256=archive_hash, inverter_source_sha256=sha256(source['content']).hexdigest(),
         inverter_source=dict(member=source['member'], slot=source['slot'], lines=lines),
@@ -68,6 +102,10 @@ def inspect():
         output_criterion='K AND OrNew == 0',
         preimage_count='0 if K AND OrNew != 0 else 2**popcount(K)',
         physical_current_pairs_checked=256, regular_pairs_compatible=160,
+        regular_AND_values_checked=regular_checked, additional_AND_field_families=edge_fields,
+        additional_AND_values_checked=96,additional_AND_regular_formula_mismatches=91,
+        additional_AND_regular_formula_coincidences=5,
+        outside_change_scope='literal single-byte AND/OR operation, not a complete polygon CPU execution',
         additional_pairs_compatible=65, additional_pairs_incompatible=31,
         incompatible_pairs=incompatible,
         current_full_block_cannot_be_unmodified_complete_utility_output=True,

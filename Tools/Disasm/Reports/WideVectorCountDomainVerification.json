@@ -2,7 +2,7 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
   "source_script_sha256": "7a31bdfbf8ddb869d3125fc7291042b571d04c96f91e2ca1b2a799e4d9db7b34",
   "procedure_instructions_checked": 115,
   "builder_instructions_checked": 91,

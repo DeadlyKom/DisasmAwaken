@@ -1,0 +1,465 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "5f5f018215ef503297ede07427bd3ddd03bbec6bb8fdf48bb1f6fc2c9dfc5788",
+  "helper_source_sha256": {
+    "InspectTemporaryModuleReferences.py": "03cc139278b63af87fa5e709305fa574a8cb9fa83b235a73cfe567db17aa6de6",
+    "CheckControlsParameterStoreBounds.py": "86d7bbbd19c23c116ab8c40c1a44aa25dad56584bc9f3be5bd2d2d65512c3757"
+  },
+  "input_report_sha256": {
+    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "Symbols.json": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e"
+  },
+  "checked_Control_instructions": 5632,
+  "Controls_nonindexed_store_sites": 201,
+  "buffer_point_store_sites": 21,
+  "parameter_row_store_sites": 2,
+  "store_domains": {
+    "51927": {
+      "range_end_exclusive": [
+        50432,
+        50502
+      ],
+      "proof_family": "buffer_points_initialization",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "51930": {
+      "range_end_exclusive": [
+        50432,
+        50502
+      ],
+      "proof_family": "buffer_points_initialization",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "51960": {
+      "range_end_exclusive": [
+        32768,
+        35840
+      ],
+      "proof_family": "buffer_points_drawing",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52012": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52029": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52040": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52085": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52102": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52113": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52165": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52183": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52196": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52240": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52258": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52271": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52531": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52533": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52734": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52736": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52746": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "52749": {
+      "range_end_exclusive": [
+        50432,
+        50688
+      ],
+      "proof_family": "buffer_points_update",
+      "original_entry_opcodes_and_mutable_operands_required": true,
+      "bank1_original_tables_disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "56968": {
+      "addresses": [
+        31639,
+        31645,
+        31651,
+        31657,
+        31663,
+        31669,
+        31675,
+        31681,
+        31687
+      ],
+      "proof_family": "parameter_table_rows",
+      "Entry_and_BuildSeededIndices_return_original_code_coefficients_and_bank1_required": true,
+      "disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    },
+    "56979": {
+      "addresses": [
+        31639,
+        31645,
+        31651,
+        31657,
+        31663,
+        31669,
+        31675,
+        31681,
+        31687
+      ],
+      "proof_family": "parameter_table_rows",
+      "Entry_and_BuildSeededIndices_return_original_code_coefficients_and_bank1_required": true,
+      "disjoint_temporary_stack_and_no_IRQ_required": true,
+      "all_game_callers_satisfy_preconditions_proved": false
+    }
+  },
+  "point_proofs": {
+    "scope": "own_indirect_stores_under_documented_procedure_preconditions",
+    "initialization": {
+      "code": {
+        "path": "Source/Controls/InitializeBufferPoints.asm",
+        "start": 51891,
+        "bytes": 48,
+        "sha256": "eb2e662a87b6b67fbe9178fabed369850b6c9486d303d8134447f80403de330a"
+      },
+      "helper": {
+        "path": "Source/Controls/NextBufferRandom.asm",
+        "start": 51853,
+        "bytes": 38,
+        "sha256": "debbcab7ed6a2b5da5c08d8890ae18e76b99b68d3c6bcc0c5df9b149e6c77c13"
+      },
+      "indirect_store_pcs": [
+        51927,
+        51930
+      ],
+      "destination_start": 50432,
+      "destination_end_exclusive": 50502,
+      "HL_preserved_by_generator_EXX_pair": true,
+      "low_byte_increments_only": true,
+      "explicit_generator_seed_store_and_stack_are_separate": true
+    },
+    "drawing": {
+      "code": {
+        "path": "Source/Controls/XorBufferPoints.asm",
+        "start": 51939,
+        "bytes": 29,
+        "sha256": "34df47e0e265be05227f39b0b7637ffbe83827c1a2072084cbb5c4b92b339488"
+      },
+      "indirect_store_pcs": [
+        51960
+      ],
+      "y_range": [
+        0,
+        95
+      ],
+      "x_range": [
+        0,
+        255
+      ],
+      "destination_start": 32768,
+      "destination_end_exclusive": 35840,
+      "coordinate_pairs_calculated": 24576,
+      "bitmap_table_pages": [
+        148,
+        149,
+        150,
+        151
+      ],
+      "low_byte_sum_does_not_carry": true,
+      "destination_disjoint_from_tables_and_points": true
+    },
+    "update": {
+      "code": {
+        "path": "Source/Controls/UpdateBufferPoints.asm",
+        "start": 51968,
+        "bytes": 790,
+        "sha256": "6a2a41f8edc240427f84cdce0dc079514c1ef79c931805da443790da839a01aa"
+      },
+      "helper_code": [
+        {
+          "path": "Source/Controls/RespawnPointIndexPos.asm",
+          "start": 52758,
+          "bytes": 71,
+          "sha256": "c31169ed6cff5e8a8ff472e676c03b1a1c2588a0a1cfe64526b08123b0eff744",
+          "only_memory_store": {
+            "address": 52759,
+            "bytes": 1,
+            "role": "phase operand"
+          }
+        },
+        {
+          "path": "Source/Controls/RespawnPointIndexNeg.asm",
+          "start": 52829,
+          "bytes": 71,
+          "sha256": "5a5462b22595d8b0d83885e70e96104e22dcd3b27d06086d5f2c34e9fbbd17bb",
+          "only_memory_store": {
+            "address": 52830,
+            "bytes": 1,
+            "role": "phase operand"
+          }
+        }
+      ],
+      "high_byte_provenance": {
+        "states_checked": 498,
+        "own_indirect_store_pcs": [
+          52012,
+          52029,
+          52040,
+          52085,
+          52102,
+          52113,
+          52165,
+          52183,
+          52196,
+          52240,
+          52258,
+          52271,
+          52531,
+          52533,
+          52734,
+          52736,
+          52746,
+          52749
+        ],
+        "call_operand_binding_values": {
+          "CD31": [
+            52758,
+            52829
+          ],
+          "CDFC": [
+            52758,
+            52829
+          ]
+        },
+        "all_condition_outcomes_explored": true,
+        "initial_main_and_alternate_HL_unknown": true,
+        "H_at_every_reachable_indirect_store": 197,
+        "arithmetic_affecting_H_widened_to_unknown": true,
+        "entry_only": true,
+        "CPU_execution_or_flag_model": false,
+        "arbitrary_changed_opcodes_or_call_targets_supported": false,
+        "unsafe_pointer_page_negative_controls_rejected": 3
+      },
+      "destination_start": 50432,
+      "destination_end_exclusive": 50688,
+      "supported_dynamic_respawn_targets": [
+        52758,
+        52829
+      ],
+      "exact_70_byte_bound_not_claimed_by_high_byte_proof": true
+    },
+    "required_bitmap_tables": "ActionBoot.BuildBitmapTables original results",
+    "required_stack": "temporary CALL words in common RAM",
+    "required_code": "original opcodes and documented mutable operands, bank1 selected, no interfering IRQ",
+    "related_model_report": "Tools/Disasm/Reports/ControlsBufferPointsVerification.json",
+    "bitmap_model_report_sha256": "4068390af0bd7e57ff5d1f91e3fe5dac0d57efff1c8d254fab1bd20f64123df9",
+    "own_indirect_stores_do_not_reach_DB01_DB02": true,
+    "all_callers_satisfy_preconditions_proved": false,
+    "hardware_interrupt_writes_proved": false
+  },
+  "parameter_counter_and_pointer_proof": {
+    "parameter_addresses": [
+      39844,
+      39845,
+      39846,
+      39847,
+      39848,
+      39849,
+      39850,
+      39851,
+      39852,
+      39853,
+      39854,
+      39855,
+      39856,
+      39857,
+      39858
+    ],
+    "first_row_address": 31639,
+    "other_row_addresses": [
+      31645,
+      31651,
+      31657,
+      31663,
+      31669,
+      31675,
+      31681,
+      31687
+    ],
+    "coefficient_shift_mask_addresses": [
+      57190,
+      57193,
+      57196,
+      57199,
+      57202,
+      57205,
+      57208,
+      57211,
+      57214,
+      57217,
+      57220,
+      57223,
+      57226,
+      57229,
+      57232
+    ],
+    "field_count": 15,
+    "extra_rows": 8,
+    "row_stride": 6,
+    "field_counter_isolated_in_alternate_AF": true,
+    "row_counter_and_row_stride_in_different_EXX_sets": true
+  },
+  "parameter_IX_store_is_separate_indexed_category": true,
+  "scalar_store_domain_does_not_cover_child_stack_or_all_other_effects": true,
+  "CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

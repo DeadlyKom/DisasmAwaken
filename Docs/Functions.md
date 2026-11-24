@@ -957,7 +957,7 @@
 | #E6BE | [Action.RecordIYToIndex](../Source/Action/RecordIYToIndex.asm) | Расчёт байтового кода записи по IY с сохранением HL |
 | #E6C7 | [Action.RecordAddressToIndex](../Source/Action/RecordAddressToIndex.asm) | Расчёт байтового кода записи по HL, младшие шесть битов смещения не участвуют в коде |
 | #E6D1 | [Action.NextActiveRecord](../Source/Action/NextActiveRecord.asm) | Переход по шагу BC к следующей записи с байтом 1 не равным 80 либо к маркеру конца |
-| #E6E2 | [Action.FindFilteredRecordOr26](../Source/Action/FindFilteredRecordOr26.asm) | Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18 |
+| #E6E2 | [Action.FindFilteredRecordOrPlayer](../Source/Action/FindFilteredRecordOrPlayer.asm) | Выбор кода 26 по потоку 10 либо поиск активного класса 1..15 или 18 |
 | #E70D | [Action.FindRecordExcept6And7](../Source/Action/FindRecordExcept6And7.asm) | Поиск первой активной записи с классом вне пары 6 и 7 |
 | #E729 | [Action.FindRecordClass6Or7](../Source/Action/FindRecordClass6Or7.asm) | Поиск первой активной записи с классом 6 либо 7 |
 | #E745 | [Action.FindRecordClass5Or14](../Source/Action/FindRecordClass5Or14.asm) | Поиск первой активной записи с классом 5 либо 14 |

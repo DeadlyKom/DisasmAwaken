@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "producer_sha256": "9e42bc332ad557ad7ece8cecfff14c6621adb3298080581bf2baf9ef2444614b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_positions_physically_checked": 44,
+  "local_positions": 42,
+  "render_call": 43133,
+  "render_return": 43136,
+  "gate_closing_store": 43141,
+  "consumer_call": 43240,
+  "consumer_return": 43243,
+  "calls_assumed_to_return_normally": [
+    {
+      "PC": 43136,
+      "operation": "CALL #6C8F"
+    },
+    {
+      "PC": 43208,
+      "operation": "CALL #F729"
+    },
+    {
+      "PC": 43215,
+      "operation": "CALL #66D2"
+    },
+    {
+      "PC": 43218,
+      "operation": "CALL #6780"
+    },
+    {
+      "PC": 43221,
+      "operation": "CALL #6D38"
+    },
+    {
+      "PC": 43224,
+      "operation": "CALL #6E6C"
+    },
+    {
+      "PC": 43229,
+      "operation": "CALL #AB1B"
+    },
+    {
+      "PC": 43232,
+      "operation": "CALL #CB00"
+    },
+    {
+      "PC": 43237,
+      "operation": "CALL #AB1B"
+    }
+  ],
+  "local_forward_edges": [
+    [
+      43136,
+      43139
+    ],
+    [
+      43139,
+      43141
+    ],
+    [
+      43141,
+      43144
+    ],
+    [
+      43144,
+      43147
+    ],
+    [
+      43147,
+      43149
+    ],
+    [
+      43149,
+      43152
+    ],
+    [
+      43152,
+      43155
+    ],
+    [
+      43155,
+      43157
+    ],
+    [
+      43157,
+      43160
+    ],
+    [
+      43160,
+      43163
+    ],
+    [
+      43163,
+      43164
+    ],
+    [
+      43164,
+      43186
+    ],
+    [
+      43164,
+      43166
+    ],
+    [
+      43166,
+      43167
+    ],
+    [
+      43167,
+      43170
+    ],
+    [
+      43170,
+      43173
+    ],
+    [
+      43173,
+      43175
+    ],
+    [
+      43175,
+      43178
+    ],
+    [
+      43178,
+      43181
+    ],
+    [
+      43181,
+      43183
+    ],
+    [
+      43183,
+      43186
+    ],
+    [
+      43186,
+      43188
+    ],
+    [
+      43188,
+      43190
+    ],
+    [
+      43190,
+      43193
+    ],
+    [
+      43193,
+      43208
+    ],
+    [
+      43193,
+      43195
+    ],
+    [
+      43195,
+      43197
+    ],
+    [
+      43197,
+      43199
+    ],
+    [
+      43199,
+      43208
+    ],
+    [
+      43199,
+      43201
+    ],
+    [
+      43201,
+      43202
+    ],
+    [
+      43202,
+      43205
+    ],
+    [
+      43205,
+      43208
+    ],
+    [
+      43208,
+      43211
+    ],
+    [
+      43211,
+      43212
+    ],
+    [
+      43212,
+      43215
+    ],
+    [
+      43215,
+      43218
+    ],
+    [
+      43218,
+      43221
+    ],
+    [
+      43221,
+      43224
+    ],
+    [
+      43224,
+      43227
+    ],
+    [
+      43227,
+      43229
+    ],
+    [
+      43229,
+      43232
+    ],
+    [
+      43232,
+      43235
+    ],
+    [
+      43235,
+      43237
+    ],
+    [
+      43237,
+      43240
+    ]
+  ],
+  "early_noise_exits": [
+    {
+      "PC": 43149,
+      "operation": "JP NC,#6054",
+      "target": 24660
+    },
+    {
+      "PC": 43157,
+      "operation": "JP NC,#6054",
+      "target": 24660
+    },
+    {
+      "PC": 43175,
+      "operation": "JP C,#6054",
+      "target": 24660
+    }
+  ],
+  "direct_local_return_or_backedge_before_consumer": false,
+  "all_paths_end_at_consumer_or_noise_if_children_return": true,
+  "child_nonlocal_exits_or_pointer_memory_preservation_proved": false,
+  "entire_frame_or_next_frame_executed": false,
+  "CPU_execution": false,
+  "IRQ_NMI_covered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

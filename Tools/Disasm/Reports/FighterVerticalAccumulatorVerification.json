@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "83ddf3f99c4601b0a2359fed2e702a2ab4ba6ea2084c05505143b3c62f27edea",
+  "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "documented_source_sha256": "cfa0846e083bb889f0abd8c5cb30bb01a1db84cf577c279fa6ceea47184f097d",
+  "constant_source_sha256": "14f25e278804d1e7f058196144d08151e7427c67694b9a3ee52f3d4334d5b035",
+  "source_comparison": [
+    1325,
+    653
+  ],
+  "cases": 970752,
+  "paths": {
+    "below_threshold": 509952,
+    "raw_written": 84410,
+    "raw_retained": 138318,
+    "limit_written": 96536,
+    "limit_retained": 141536
+  },
+  "full_DrawY_FrameHeight_domain_previous_values": [
+    0,
+    11,
+    89,
+    255
+  ],
+  "full_DrawY_FrameHeight_domain_limit": 11,
+  "full_bottom_previous_domain_limits": [
+    0,
+    11,
+    89,
+    255
+  ],
+  "full_raw_candidate_limit_domain_previous_values": [
+    0,
+    11,
+    89,
+    255
+  ],
+  "state_addresses": [
+    18498,
+    18581
+  ],
+  "MaxVertical_high_prepared": 213,
+  "old_VerticalOffset_varies_by_case": true,
+  "all_registers_including_T_R_I_IFF_IM_checked": true,
+  "independent_full_AF_formula": true,
+  "exact_CPU_write_sequence_checked": true,
+  "Carry_set_iff_no_VerticalOffset_write": true,
+  "same_value_write_observer_control": true,
+  "final_full_RAM_checked": true,
+  "own_stack_and_port_writes": 0,
+  "branch_costs": [
+    {
+      "path": "below_threshold",
+      "M1": 8,
+      "base_cycles": 64
+    },
+    {
+      "path": "limit_retained",
+      "M1": 15,
+      "base_cycles": 111
+    },
+    {
+      "path": "limit_written",
+      "M1": 18,
+      "base_cycles": 132
+    },
+    {
+      "path": "raw_retained",
+      "M1": 14,
+      "base_cycles": 109
+    },
+    {
+      "path": "raw_written",
+      "M1": 17,
+      "base_cycles": 130
+    }
+  ],
+  "full_DrawY_FrameHeight_previous_limit_AF_R_cartesian_domain_exhausted": false,
+  "contention_IRQ_and_NMI_excluded": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "post_model_constant_file_expansion_source_byte_comparison": [
+    1325,
+    653
+  ]
+}

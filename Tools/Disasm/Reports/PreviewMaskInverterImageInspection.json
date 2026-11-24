@@ -26,7 +26,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "current_masks_sha256": "7ae89428b4648b74f67375ce064ada4981eca2e9a4c5bcdba3f40c337490d733",
   "source_path": "Source/D3D/Data/PreviewEdgeMasks.asm",
-  "source_sha256": "c87471fac16c3dc3a973977cedf6e90f72f1763c621b8eb9631afed3bb1b016c",
+  "source_sha256": "bc48fe1f87f1df276da1e7d10a22ddcc5364bf21128ba5b15c3a6caf08d3644e",
   "input_pairs_enumerated": 65536,
   "output_pairs_classified": 65536,
   "transform": "(K, O) -> (K, (O XOR FF) AND (K XOR FF))",
@@ -34,6 +34,169 @@
   "preimage_count": "0 if K AND OrNew != 0 else 2**popcount(K)",
   "physical_current_pairs_checked": 256,
   "regular_pairs_compatible": 160,
+  "regular_AND_values_checked": 160,
+  "additional_AND_field_families": [
+    {
+      "field": "LeftAnd5",
+      "physical_values_checked": 16,
+      "mismatches": 15,
+      "coincident_values": 1,
+      "first_mismatch": {
+        "address": 49162,
+        "field": "PreviewEdgeMasks.Even0.LeftAnd5",
+        "parity": 0,
+        "phase": 0,
+        "actual_AND": 144,
+        "regular_AND": 0
+      },
+      "pair_outside_change_witness": {
+        "address": 49226,
+        "field": "PreviewEdgeMasks.Even2.LeftAnd5",
+        "parity": 0,
+        "phase": 2,
+        "AND": 172,
+        "OR": 117,
+        "regular_AND": 192,
+        "old": 0,
+        "result": 117,
+        "changed_outside_mask": 64
+      }
+    },
+    {
+      "field": "LeftAnd6",
+      "physical_values_checked": 16,
+      "mismatches": 13,
+      "coincident_values": 3,
+      "first_mismatch": {
+        "address": 49196,
+        "field": "PreviewEdgeMasks.Even1.LeftAnd6",
+        "parity": 0,
+        "phase": 1,
+        "actual_AND": 0,
+        "regular_AND": 128
+      },
+      "pair_outside_change_witness": {
+        "address": 49196,
+        "field": "PreviewEdgeMasks.Even1.LeftAnd6",
+        "parity": 0,
+        "phase": 1,
+        "AND": 0,
+        "OR": 64,
+        "regular_AND": 128,
+        "old": 255,
+        "result": 64,
+        "changed_outside_mask": 128
+      }
+    },
+    {
+      "field": "LeftAnd7",
+      "physical_values_checked": 16,
+      "mismatches": 15,
+      "coincident_values": 1,
+      "first_mismatch": {
+        "address": 49166,
+        "field": "PreviewEdgeMasks.Even0.LeftAnd7",
+        "parity": 0,
+        "phase": 0,
+        "actual_AND": 168,
+        "regular_AND": 0
+      },
+      "pair_outside_change_witness": {
+        "address": 49230,
+        "field": "PreviewEdgeMasks.Even2.LeftAnd7",
+        "parity": 0,
+        "phase": 2,
+        "AND": 172,
+        "OR": 156,
+        "regular_AND": 192,
+        "old": 0,
+        "result": 156,
+        "changed_outside_mask": 128
+      }
+    },
+    {
+      "field": "RightAnd5",
+      "physical_values_checked": 16,
+      "mismatches": 16,
+      "coincident_values": 0,
+      "first_mismatch": {
+        "address": 49178,
+        "field": "PreviewEdgeMasks.Even0.RightAnd5",
+        "parity": 0,
+        "phase": 0,
+        "actual_AND": 20,
+        "regular_AND": 255
+      },
+      "pair_outside_change_witness": {
+        "address": 49178,
+        "field": "PreviewEdgeMasks.Even0.RightAnd5",
+        "parity": 0,
+        "phase": 0,
+        "AND": 20,
+        "OR": 119,
+        "regular_AND": 255,
+        "old": 0,
+        "result": 119,
+        "changed_outside_mask": 119
+      }
+    },
+    {
+      "field": "RightAnd6",
+      "physical_values_checked": 16,
+      "mismatches": 16,
+      "coincident_values": 0,
+      "first_mismatch": {
+        "address": 49180,
+        "field": "PreviewEdgeMasks.Even0.RightAnd6",
+        "parity": 0,
+        "phase": 0,
+        "actual_AND": 0,
+        "regular_AND": 255
+      },
+      "pair_outside_change_witness": {
+        "address": 49180,
+        "field": "PreviewEdgeMasks.Even0.RightAnd6",
+        "parity": 0,
+        "phase": 0,
+        "AND": 0,
+        "OR": 64,
+        "regular_AND": 255,
+        "old": 0,
+        "result": 64,
+        "changed_outside_mask": 64
+      }
+    },
+    {
+      "field": "RightAnd7",
+      "physical_values_checked": 16,
+      "mismatches": 16,
+      "coincident_values": 0,
+      "first_mismatch": {
+        "address": 49182,
+        "field": "PreviewEdgeMasks.Even0.RightAnd7",
+        "parity": 0,
+        "phase": 0,
+        "actual_AND": 176,
+        "regular_AND": 255
+      },
+      "pair_outside_change_witness": {
+        "address": 49182,
+        "field": "PreviewEdgeMasks.Even0.RightAnd7",
+        "parity": 0,
+        "phase": 0,
+        "AND": 176,
+        "OR": 100,
+        "regular_AND": 255,
+        "old": 0,
+        "result": 100,
+        "changed_outside_mask": 100
+      }
+    }
+  ],
+  "additional_AND_values_checked": 96,
+  "additional_AND_regular_formula_mismatches": 91,
+  "additional_AND_regular_formula_coincidences": 5,
+  "outside_change_scope": "literal single-byte AND/OR operation, not a complete polygon CPU execution",
   "additional_pairs_compatible": 65,
   "additional_pairs_incompatible": 31,
   "incompatible_pairs": [

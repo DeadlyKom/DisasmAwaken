@@ -4,6 +4,117 @@
   "tied_candidate_comparisons": 4901,
   "all_count_bytes": true,
   "all_origin_words": true,
+  "source_script_sha256": "1ec28372c3ba7dd583f6fe4fbf4caf9af3d40b18c17af02ec8d35016f4dfb676",
+  "original_cursor_domains": {
+    "method": "conditional_inductive_cursor_domains_from_original_wrapper_and_child_contracts",
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+    "original_instructions_checked": 234,
+    "domains": [
+      {
+        "variant": 0,
+        "path_start": 51919,
+        "path_end": 52023,
+        "cursor_operand": 50890,
+        "initial_cursor": 51959,
+        "cursor_values": 53,
+        "registered_writer": 50905,
+        "reset_instruction": 50897,
+        "read_interval": [
+          51919,
+          52024
+        ]
+      },
+      {
+        "variant": 1,
+        "path_start": 51838,
+        "path_end": 51918,
+        "cursor_operand": 50919,
+        "initial_cursor": 51866,
+        "cursor_values": 41,
+        "registered_writer": 50934,
+        "reset_instruction": 50926,
+        "read_interval": [
+          51838,
+          51919
+        ]
+      },
+      {
+        "variant": 2,
+        "path_start": 51781,
+        "path_end": 51837,
+        "cursor_operand": 50948,
+        "initial_cursor": 51793,
+        "cursor_values": 29,
+        "registered_writer": 50963,
+        "reset_instruction": 50955,
+        "read_interval": [
+          51781,
+          51838
+        ]
+      },
+      {
+        "variant": 3,
+        "path_start": 52024,
+        "path_end": 52152,
+        "cursor_operand": 50977,
+        "initial_cursor": 52084,
+        "cursor_values": 65,
+        "registered_writer": 50992,
+        "reset_instruction": 50984,
+        "read_interval": [
+          52024,
+          52153
+        ]
+      },
+      {
+        "variant": 4,
+        "path_start": 52153,
+        "path_end": 52305,
+        "cursor_operand": 51006,
+        "initial_cursor": 52253,
+        "cursor_values": 77,
+        "registered_writer": 51021,
+        "reset_instruction": 51013,
+        "read_interval": [
+          52153,
+          52306
+        ]
+      },
+      {
+        "variant": 5,
+        "path_start": 52306,
+        "path_end": 52482,
+        "cursor_operand": 51035,
+        "initial_cursor": 52306,
+        "cursor_values": 89,
+        "registered_writer": 51050,
+        "reset_instruction": 51042,
+        "read_interval": [
+          52306,
+          52483
+        ]
+      }
+    ],
+    "cursor_values": 354,
+    "coordinate_read_cells": 703,
+    "coordinate_read_interval": [
+      51781,
+      52483
+    ],
+    "marker_tail_overlaps": [],
+    "End_and_next_physical_byte_included": true,
+    "assumptions": [
+      "original cursor initializers and only the six registered wrapper writers",
+      "original path bytes and End tests",
+      "XorVariantPhase returns HL advanced by two on both draw and skip paths",
+      "ordinary stacks and raster writes do not overlap paths cursor operands or code",
+      "no IRQ NMI or external writes during the relevant calls"
+    ],
+    "arbitrary_direct_HL_or_corrupted_cursors_excluded": false,
+    "global_marker_tail_unused_proved": false
+  },
   "method": "original_C5E8_C653_SumSquares8_exact_minimum_variant_registers_flags_and_source_points",
   "count_zero_or_above_six_processes_six": true,
   "word_carries_in_target_preserved": true,

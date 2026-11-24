@@ -136,6 +136,8 @@ CheckMarker:    LD A, L
                 AND A
                 JP M, @Action.ReadRenderQueue.Entry                             ; переход, если бит 7 младшего байта маркера установлен
 
+                ; После успешной вставки SP ещё указывает на узел+3, EXX и ADD стек не используют.
+                ; Следующая LD SP,HL заменяет временный стек адресом очередной записи до её чтения.
 AdvanceRecord:  EXX
                 ADD HL, BC
                 ; Чтение текущей записи через SP после установки маркера в ViewPosition.X.High.
@@ -193,6 +195,10 @@ CheckDepth:     CP #70
                 LD (@ActionRenderPhases.Value.Phase0), A
                 POP HL
                 LD (@ActionRenderPhases.Value.Phase1), HL
+                ; Формирование режима из первой и третьей фаз, Phase1 не ограничивается.
+                ; ModeBits целиком заменяется на 1 при двух нулевых фазах либо на 0, прежние биты не сохраняются.
+                ; На границе записи A содержит режим, F=#44, B содержит Phase2.
+                ; Проверка [производитель ModeBits](../../Docs/ActionRenderHeaderPhysicalData.md#производитель-modebits)
                 LD A, (@ActionRenderPhases.Value.Phase2)
                 LD B, A
                 LD A, (@ActionRenderPhases.Value.Phase0)

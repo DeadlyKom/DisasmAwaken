@@ -694,7 +694,7 @@ Template        equ #CD82                                                       
 
                 module ShipPanelState
 PreviewIndex    equ #6878                                                       ; изменяемое слово индекса FInterfaceItem в LD HL рисователя просмотра
-Selector        equ #6906                                                       ; полный селектор корабельных панелей, назначение всех категорий ещё неизвестно
+Selector        equ #6906                                                       ; 0 корабли, 1 скимеры, при 2..FF станционный и D3D выборы наборов расходятся
 PendingRedraw   equ #68EB                                                       ; ненулевой операнд периодического входа запрашивает обновление списка и панелей
 OwnedMode       equ #79DD                                                       ; полный режим, 0 покупка, любое ненулевое значение продажа
                 endmodule
@@ -1387,12 +1387,12 @@ ThirdGaugeStep  equ #A8B5                                                       
 SpawnLowLimit   equ #7B6B                                                       ; поле 06, начальный порог младшего байта потока 0 в ScheduleSpawn
 SpawnBiasBase   equ #6874                                                       ; поле 06, база последующего пересчёта SpawnLowLimit в UpdateBodyMotion
 Class0RLimit    equ #6615                                                       ; поле 07, изменяемый операнд CP аппаратного R в ConfigureClass0Link
-RandomLowLimit  equ #E6E7                                                       ; поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOr26
+RandomLowLimit  equ #E6E7                                                       ; поле 08, изменяемый операнд CP младшего байта Stream10 в FindFilteredRecordOrPlayer
 LinkedRLimit    equ #E823                                                       ; поле 09, порог R обратной связи в CheckAndToggleLinkedOverlay
 Class3RLimit    equ #65E5                                                       ; поле 0A, изменяемый операнд CP аппаратного R в ConfigureClass3Link
 SavedLowLimit   equ #79A4                                                       ; поле 0B, нижний предел младшего байта сохранённого слова с верхним байтом 23
-SpawnValueMask  equ #7E07                                                       ; поле 0C, маска OR кандидата Unknown13 в обоих создателях, адрес изменяемого операнда 7E07
-SpawnValueCap   equ #7E09                                                       ; поле 0D, исключённый верхний предел Unknown13, ноль даёт FF, адрес изменяемого операнда 7E09
+SpawnValueMask  equ #7E07                                                       ; поле 0C, маска OR кандидата EffectReserve в обоих создателях, адрес изменяемого операнда 7E07
+SpawnValueCap   equ #7E09                                                       ; поле 0D, исключённый верхний предел EffectReserve, ноль даёт FF, адрес изменяемого операнда 7E09
 SpawnField11    equ #7DE4                                                       ; поле 0E, значение Unknown11 после непересекающихся случайных масок, адрес изменяемого операнда 7DE4
                 endmodule
 
@@ -1482,7 +1482,7 @@ SavedSP         equ #AD08                                                       
                 endmodule
 
 
-                ; Существующий непосредственный байт инициализации Unknown13
+                ; Существующий непосредственный байт инициализации EffectReserve
                 module ActionMissileCreateState
 InitParameter   equ #612E                                                       ; четвёртый байт LD (IY+d),n, память не выделяется
                 endmodule
@@ -1884,7 +1884,7 @@ ClassTable      equ #64F0                                                       
 
                 ; Существующие операнды и состояние, память не выделяется
                 module ActionPreferredChanceState
-StatusCode      equ #9BCD                                                       ; полётный статус для проверки порога поиска
+StatusCode      equ #9BCD                                                       ; полётный полицейский статус, для особой опоры сравнивается с #50
                 assert StatusCode == @ActionFlightStatus.Value.Code
                 endmodule
 
@@ -2118,7 +2118,7 @@ LinkRLimit      equ #E823                                                       
 
                 ; Существующий операнд общего создателя, память не выделяется
                 module ActionClass17SpawnState
-InitialParam    equ #612E                                                       ; начальный Unknown13, записывается до поиска слота
+InitialParam    equ #612E                                                       ; начальный EffectReserve, записывается до поиска слота
                 endmodule
 
 

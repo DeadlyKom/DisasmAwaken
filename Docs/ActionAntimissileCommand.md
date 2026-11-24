@@ -1,5 +1,8 @@
 # Противоракетная команда 722E
 
+Происхождение IX двух писателей LinkFlags из указателя обхода
+проверено в [адресном разборе ракетных путей](ActionWideVectorState.md#ix-противоракетной-команды-и-окна-пуска).
+
 [Исполняемый исходник ActivateAntimissileSystem](../Source/Action/ActivateAntimissileSystem.asm).
 [Факты и договор](../Tools/Disasm/Research/ActionAntimissileCommandFacts.py).
 [Независимая композиционная модель](../Tools/Disasm/Research/ReferenceActionAntimissileCommand.py).

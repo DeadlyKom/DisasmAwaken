@@ -1,6 +1,7 @@
 """Статический разбор прямых чтений D18C, отдельно от Direction по D18B."""
 from hashlib import sha256
 import json
+from pathlib import Path
 from zipfile import ZipFile
 import ast
 import re
@@ -77,8 +78,124 @@ def absolute_and_logical_domain(flow, original):
         IRQ_executed=False, assembly_executed=False, native_execution=False)
 
 
+def normalized_dependency_path(code, original, start, a_site, f_site):
+    """Непрерывный путь до устранения зависимости A и F, без предположения о пропущенном коде."""
+    address, trace, a_dependent, flag_mask = start, [], False, 0
+    for _ in range(12):
+        row = code[address]
+        operation = row['operation']
+        raw = bytes.fromhex(row['hex'])
+        assert row['slot'] == 22 and original[row['offset']:row['offset'] + len(raw)] == raw
+        trace.append(dict(PC=address, operation=operation, original_hex=raw.hex()))
+        # Проверка источника полного Mode и зависимых разрядов логического F, Carry после AND равен нулю.
+        if address == start:
+            assert operation == 'LD A,(#D18C)'
+            a_dependent = True
+        elif address == start + 3:
+            assert operation == 'AND A' and a_dependent
+            flag_mask = 0xEC
+        elif address == a_site:
+            assert operation in ('LD A,E', 'LD A,L', 'LD A,B', 'LD A,C', 'LD A,(#D17F)')
+            a_dependent = False
+        elif address == f_site:
+            assert not a_dependent
+            # Расчёт оставшейся зависимости F, INC и BIT сохраняют только уже независимый Carry.
+            if operation in ('INC A', 'BIT 1,A'):
+                flag_mask &= 1
+            else:
+                assert operation in ('AND #1F', 'SUB L', 'OR #1F', 'SLL C', 'AND #E0')
+                flag_mask = 0
+            assert flag_mask == 0
+            return dict(read=start, instructions=trace, instruction_occurrences=len(trace),
+                A_and_all_F_bits_independent_at=f_site,
+                Mode_dependent_F_mask_after_AND=0xEC, Carry_after_AND_is_constant_zero=True,
+                no_data_store_stack_operation_or_conditional_control_before_normalization=True)
+        else:
+            # Проверка всего промежутка, разрешены только независимые загрузки B/C и безусловный переход.
+            assert operation in ('LD B,#00', 'LD B,#FF', 'LD C,#00') or re.fullmatch(r'JP #[0-9A-F]{4}', operation)
+        if operation.startswith('JP #'):
+            address = int(operation[4:], 16)
+        else:
+            address += len(raw)
+    raise AssertionError(('normalization_path_did_not_terminate', start, f_site))
+
+
+def direct_incoming_flag_routes(flow,code,original):
+    """Все зарегистрированные прямые рёбра в подготовители и левые половины, с контекстом области."""
+    manifest=json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
+    disk=(ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
+    assert sha256(disk).hexdigest()==manifest['sha256']
+    entries={row['slot']:row for row in manifest['entries']}
+    targets={0xD208,0xD211,0xD4E4,0xD1B6,0xD1CB,0xD209,0xD212,0xD4F9}
+    incoming=[];checked=0
+    # Проверка всех исходных инструкций до поиска, совпадение адреса другой области не считается вызовом CONTROL.
+    for group in flow:
+        for row in group['instructions']:
+            raw=bytes.fromhex(row['hex']);offset=entries[row['slot']]['offset']+row['offset']
+            assert disk[offset:offset+len(raw)]==raw;checked+=1
+            match=re.fullmatch(r'(CALL|JP|JR|DJNZ) (?:(\w+),)?#([0-9A-F]+)',row['operation'])
+            if match and int(match[3],16) in targets:
+                incoming.append(dict(region=group['name'],PC=row['address'],operation=row['operation'],
+                    target=int(match[3],16),slot=row['slot'],file_offset=row['offset'],disk_offset=offset))
+    controls=[row for row in incoming if row['region']=='Controls']
+    assert [row['PC'] for row in controls]==[0xD35C,0xD36A,0xD377,0xD385,0xD3AE,0xD3BC,0xD3C5,
+        0xD3D3,0xD3F8,0xD3FB,0xD3FE,0xD401,0xD47E,0xD481]
+    numeric=[row for row in incoming if row['region']!='Controls']
+    assert [(row['region'],row['PC'],row['target']) for row in numeric]==[
+        ('Action',0xD25A,0xD209),('Action',0xD260,0xD211),
+        ('ThreeD',0xD25A,0xD209),('ThreeD',0xD260,0xD211)]
+    function_bytes=(ROOT/'Tools/Disasm/Reports/Functions.json').read_bytes()
+    functions=json.loads(function_bytes)
+    for row in numeric:
+        owners=[f for f in functions if f['region']==row['region'] and f['slot']==row['slot']
+                and f['offset']<=row['file_offset']<f['end_offset']]
+        assert len(owners)==1 and owners[0]['name']=='PolygonFillRows'
+        row['owner_source']=owners[0]['path']
+        row['same_numeric_target_not_CONTROL_circle_call']=True
+    def sequence(pc,operations):
+        trace=[]
+        for operation in operations:
+            row=code[pc];raw=bytes.fromhex(row['hex'])
+            assert row['slot']==22 and row['operation']==operation
+            assert original[row['offset']:row['offset']+len(raw)]==raw
+            trace.append(dict(PC=pc,operation=operation));pc+=len(raw)
+        return trace
+    # Проверка четырёх вызовов половин после полного обновления состояния и новой геометрической проверки BIT.
+    independent=[]
+    for call,target in ((0xD36A,0xD1CB),(0xD385,0xD1B6),(0xD3BC,0xD1B6),(0xD3D3,0xD1CB)):
+        trace=sequence(call-11,['CALL #D56C','CALL #D57B','LD A,(#D17F)','BIT 0,A',f'CALL Z,#{target:04X}'])
+        independent.append(dict(call=call,target=target,geometry_BIT_at=call-2,trace=trace,
+            inherited_Mode_flags_replaced_before_call=True))
+    mask_loader=sequence(0xD57B,['LD A,(#D18C)','AND A','LD A,L','AND #E0','OR #01',
+        'LD E,A','LD C,#FF','LD B,#00','RET'])
+    # Проверка парного углового вызова, первая половина возвращает сохранённый BIT-F для второго условия.
+    corner=sequence(0xD473,['LD A,(#D18C)','AND A','LD B,#00','LD A,(#D17F)',
+        'BIT 1,A','CALL NZ,#D1B6','CALL Z,#D1CB'])
+    from CheckCircleModePrefixDataflow import half_AF_stack_routes
+    half_returns=half_AF_stack_routes(code,original)
+    assert half_returns['passed'] and half_returns['all_eight_SavedAF_exits_immediately_RET']
+    return dict(instructions_physically_checked=checked,original_disk_sha256=manifest['sha256'],
+        control_flow_sha256=sha256((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()).hexdigest(),
+        functions_registry_sha256=sha256(function_bytes).hexdigest(),
+        direct_edges=incoming,CONTROL_edges=len(controls),
+        numeric_other_region_edges=numeric,full_width_half_call_flag_sources=independent,
+        full_width_mask_loader_trace=mask_loader,mask_loader_Carry_is_zero=True,
+        corner_pair_trace=corner,corner_Mode_Carry_zero_before_BIT=True,
+        corner_other_F_bits_replaced_by_geometry_BIT=True,
+        corner_second_condition_requires_first_half_SavedAF_return_contract=True,
+        only_direct_left_half_edges_with_Mode_seeded_SavedAF=[0xD3FB,0xD401],
+        registered_direct_edges_into_three_Mode_read_interiors=[],
+        half_saved_AF_return_certificate=half_returns,
+        half_saved_AF_checker_sha256=sha256((Path(__file__).parent/'CheckCircleModePrefixDataflow.py').read_bytes()).hexdigest(),
+        other_geometry_registers_independent_of_Mode_required=True,
+        original_code_valid_frames_nonoverlap_no_IRQ_required=True,
+        indirect_entries_and_all_external_flag_consumers_excluded=False,
+        global_graphical_intent_proved=False,CPU_execution=False)
+
+
 def returned_flag_paths(code, original):
     """Проверка продолжений трёх чтений, не теряющих флаги внутри помощника."""
+    from CheckCircleModePrefixDataflow import returned_mode_flags
     def sequence(start, operations):
         address = start
         for operation in operations:
@@ -109,6 +226,55 @@ def returned_flag_paths(code, original):
                         ['LD (#D18B),A', 'LD A,(#D18C)', 'AND A', 'JP #D73B'])
         assert read in code
     sequence(0xD73B, ['LD A,L', 'AND #1F', 'CP #20'])
+    # Проверка полных участков, на которых логический F доходит до своего сохранения либо RET.
+    retained = []
+    slices = {
+        0xD209: ['LD A,(#D18C)', 'AND A', 'LD A,C', 'JP #D58A',
+            'LD HL,#FFE0', 'LD (#D5B5),HL', 'LD HL,#3880', 'JR #D59E',
+            'LD (#D600),HL', 'PUSH DE', 'PUSH AF'],
+        0xD212: ['LD A,(#D18C)', 'AND A', 'LD A,C', 'JP #D595',
+            'LD HL,#0020', 'LD (#D5B5),HL', 'LD HL,#308C',
+            'LD (#D600),HL', 'PUSH DE', 'PUSH AF'],
+        0xD4F9: ['LD A,(#D18C)', 'AND A', 'LD A,B', 'LD B,#00', 'RET'],
+    }
+    for start, operations in slices.items():
+        address, trace = start, []
+        for operation in operations:
+            row = code[address]
+            raw = bytes.fromhex(row['hex'])
+            assert row['operation'] == operation and row['slot'] == 22
+            assert original[row['offset']:row['offset'] + len(raw)] == raw
+            trace.append(dict(PC=address, operation=operation, original_hex=raw.hex()))
+            # Проверка отсутствия иной команды изменения F или чтения условий между AND и границей.
+            assert operation == 'AND A' or operation.startswith(('LD ', 'JP #', 'JR #', 'PUSH ')) or operation == 'RET'
+            address = int(operation.split('#')[1], 16) if operation.startswith(('JP #', 'JR #')) else address + len(raw)
+        assert trace[-1]['PC'] == (0xD500 if start == 0xD4F9 else 0xD5A2)
+        retained.append(dict(read=start, instructions=trace,
+            logical_Mode_F_preserved_to_boundary=True, conditional_branch_before_boundary=False,
+            A_replaced_from='B' if start == 0xD4F9 else 'C',
+            boundary='RET' if start == 0xD4F9 else 'PUSH AF'))
+    # Проверка первого условного перехода заливки, сохранённый F остаётся в рамке, рабочий F заменяется.
+    prefix = ['LD L,A', 'LD H,#04'] + ['ADD HL,HL'] * 5 + [
+        'LD DE,#001F', 'ADD HL,DE', 'PUSH BC', 'DEC B', 'INC B', 'JR Z,#D605']
+    address, mask, prefix_trace = 0xD5A3, 0xEC, []
+    for operation in prefix:
+        row = code[address]
+        raw = bytes.fromhex(row['hex'])
+        assert row['slot'] == 22 and row['operation'] == operation
+        assert original[row['offset']:row['offset'] + len(raw)] == raw
+        if operation.startswith('ADD HL,'):
+            mask &= 0xC4
+        elif operation in ('DEC B', 'INC B'):
+            mask &= 1
+        elif operation == 'JR Z,#D605':
+            assert mask == 0 and address == 0xD5B2
+        prefix_trace.append(dict(PC=address, operation=operation, remaining_Mode_F_mask=mask))
+        address += len(raw)
+    # Повторное использование полного проверочного разбора цикла и реальной рамки, без дублирования его правил.
+    strip_certificate = returned_mode_flags(code, original)
+    assert strip_certificate['saved_AF_at'] == 0xD5A2
+    assert strip_certificate['final_AF_restored_at'] == 0xD606
+    assert strip_certificate['row_pixels_and_control_independent_of_Mode_under_preconditions']
     return dict(
         method='contiguous_instruction_sequences_checked_against_original_CONTROL0',
         full_width_calls=[dict(call=site, target=target, following_call=site + 3)
@@ -119,6 +285,13 @@ def returned_flag_paths(code, original):
         left_half_saved_af_sites=[0xD1B6, 0xD1CB],
         left_half_internal_flags_replaced_at=0xD73C,
         left_half_saved_flags_remain_part_of_return_contract=True,
+        retained_logical_F_continuous_paths=retained,
+        full_width_first_condition_prefix=prefix_trace,
+        full_width_working_F_independent_before_first_condition_at=0xD5B0,
+        saved_F_in_stack_frame_not_erased_by_working_flag_normalization=True,
+        full_strip_dependency_certificate=strip_certificate,
+        full_strip_dependency_checker_sha256=sha256(
+            (Path(__file__).parent / 'CheckCircleModePrefixDataflow.py').read_bytes()).hexdigest(),
         callers_beyond_circle_dispatch_proved=False,
         whole_raster_mode_independence_proved=False)
 
@@ -136,6 +309,24 @@ def archived_provenance(instructions, current):
     assert source.count(b'SEDETECT\x06\x84\x05g\x06\x830\r') == 1
     assert source.count(b'\x03~,(SEDETECT)') == 15
     assert source.count(b'(SEDETECT),\x05~') == 2
+    # Поиск точного авторского имени во всех распознанных исходниках сохраняет
+    # исходные строки, но не приписывает имени графическое назначение.
+    from InspectUnresolvedAuthorSymbols import inspect_all
+    search = inspect_all(['SEDETECT'])
+    mentions = search['text_mentions']
+    assert len(mentions) == 18
+    assert all(row['member'] == 'awk1.trd' and row['source'] == 'STARHSUNa'
+               for row in mentions)
+    assert not search['structured_storm_inspection']['mentions']
+    name_search = dict(
+        method=search['method'], archive_sha256=search['archive_sha256'],
+        text_source_entries=search['text_source_entries'],
+        structured_source_entries=search['structured_source_entries'],
+        text_mentions=mentions, structured_mentions=[],
+        search_script_sha256=sha256((Path(__file__).parent /
+            'InspectUnresolvedAuthorSymbols.py').read_bytes()).hexdigest(),
+        exact_name_search_does_not_exclude_other_names_or_numeric_accesses=True,
+        original_graphical_intent_established=False)
     start, end, delta = 0xD18D, 0xD9DE, 0x535
     candidate = bytearray(old[start - 0xC000 + delta:end - 0xC000 + delta])
     expected = current[start - 0xC000:end - 0xC000]
@@ -168,6 +359,7 @@ def archived_provenance(instructions, current):
         operand_delta=delta, delta_equals_removed_effect_bytes=True,
         normalized_block_sha256=sha256(candidate).hexdigest(),
         archived_named_reads=15, archived_named_writes=2,
+        exact_author_name_search=name_search,
         identifier_expansion_or_graphical_intent_proved=False)
 
 
@@ -280,6 +472,8 @@ def main():
         rows.append(dict(read=address, category='dependency_replaced_in_known_path',
                          a_replaced_at=a_site, flags_normalized_at=f_site,
                          flags_operation=f_op,
+                         continuous_dependency_path=normalized_dependency_path(
+                             code, original, address, a_site, f_site),
                          note='INC сохраняет Carry, но AND A перед ним уже делает Carry=0' if address == 0xD52A else ''))
     assert [code[a]['operation'] for a in (0xD4FC, 0xD4FD, 0xD4FE, 0xD500)] == [
         'AND A', 'LD A,B', 'LD B,#00', 'RET']
@@ -293,12 +487,14 @@ def main():
                          row_entry=branch, save_af_at=0xD5A2))
     assert len(rows) == 15
     report = dict(passed=True, method='static_instruction_and_manual_dependency_classification',
+        source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         source_control0_sha256=sha256(original).hexdigest(), mode_address=0xD18C,
         separate_direction_address=0xD18B, direct_reads=sorted(rows, key=lambda row: row['read']),
         direct_writers=[dict(address=0xD221, value=0), dict(address=0xD22F, value=1)],
         writer_entry_contexts=writer_entry_contexts(code, original),
         archived_provenance=archived_provenance(instructions, original),
         returned_flag_paths=returned_flag_paths(code, original),
+        direct_incoming_flag_routes=direct_incoming_flag_routes(flow,code,original),
         known_action_return_paths=known_action_return_paths(flow),
         absolute_and_logical_domain=absolute_and_logical_domain(flow, original),
         full_interprocedural_dataflow_proved=False, indirect_accesses_excluded=False,

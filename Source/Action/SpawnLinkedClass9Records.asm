@@ -105,6 +105,11 @@ StoreModel:     LD (IY + @FActionRecord.ModelOffset), C
                 AND @ActionChildSpawnConst.Phase2Mask
                 LD (IY + @FActionRecord.OffsetPhase2), A
                 ; Заполнение параметра состояния, начального состояния, сохранённого состояния и полного класса ребёнка.
+                ; InitialParam11 равен #28, это не доказанный таймер сорока кадров.
+                ; У созданного State02 байт читается как порог после выравнивания фаз, в проверенной цепочке на 49-м вызове.
+                ; Проверка [путь от создателя до чтения порога](../../Docs/ActionChildSpawn.md#49-вызовов-state02-до-порога)
+                ; В проверенном цикле State0E и State0D до освобождения за 46 обходов байт сохраняется без чтения.
+                ; Ограничения [жизненный цикл созданного объекта](../../Docs/ActionChildSpawn.md#освобождение-после-46-обходов)
                 LD (IY + @FActionRecord.Unknown11), @ActionChildSpawnConst.InitialParam11
                 LD (IY + @FActionRecord.StateCode), #02
                 LD (IY + @FActionRecord.SavedStateCode), @ActionChildSpawnConst.SavedState

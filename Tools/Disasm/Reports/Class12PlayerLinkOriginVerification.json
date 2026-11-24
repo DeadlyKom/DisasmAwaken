@@ -1,0 +1,1466 @@
+{
+  "passed": true,
+  "cases": 96,
+  "profiles": [
+    {
+      "StatusCode": 0,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 0,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 79,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 80,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 95,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 96,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 127,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 128,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 227,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 228,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 253,
+      "new_Stream2_low": 0,
+      "seed_word": 59,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 227,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 228,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 253,
+      "new_Stream2_low": 39,
+      "seed_word": 49,
+      "stream_called": true,
+      "selected_index": 26,
+      "linked_access": {
+        "call": 6,
+        "index": 26,
+        "calculated_address": 42880,
+        "read_address": 42881,
+        "read_value": 0
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 227,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 228,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 253,
+      "new_Stream2_low": 40,
+      "seed_word": 851,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 227,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": false,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 228,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    },
+    {
+      "StatusCode": 255,
+      "initial_R": 253,
+      "new_Stream2_low": 255,
+      "seed_word": 112,
+      "stream_called": true,
+      "selected_index": 0,
+      "linked_access": {
+        "call": 6,
+        "index": 0,
+        "calculated_address": 41216,
+        "read_address": 41217,
+        "read_value": 1
+      }
+    }
+  ],
+  "PLAYER_cases": 24,
+  "fallback_record0_cases": 72,
+  "producer_sha256": "536052c7cebad5028a2a513a910bc9cff09f94f2e655c10f77318070c619c50b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ACTION_sha256": "63f2ac2717bb7f630b25ec3cb92671e5f78f2174f36d7370d1bae39baf3fc39a",
+  "dependency_sha256": {
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+    "CheckClass12State09Byte11.py": "bf2623a454bf25fa1301cd8c0ed5ad051aa5f40156336df4daea9875dfb38a30",
+    "ReferenceActionFoldedRandom.py": "29f4d4760d52bedced7a089e35818413196e535b9445f2dee145a1285d709bb4"
+  },
+  "actual_Stream2_generator_executed_when_R_allows": true,
+  "parent_link_not_assigned_between_handlers": true,
+  "original_PLAYER_bytes_retained": true,
+  "child_LinkedIndex_copied_from_original_selection": true,
+  "prepared_initial_list_status_and_random_state": true,
+  "other_records_or_created_child_not_updated_between_parent_calls": true,
+  "full_UpdateObjects_or_main_loop_executed": false,
+  "IRQ_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

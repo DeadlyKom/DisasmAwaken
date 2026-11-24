@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "ece445bc731566148c6983b1a65f833a75e83f652946c67d64e178977e6268cf",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "original_prefix_instructions_checked": 90,
+  "CPU_profiles_count": 546,
+  "CPU_executed": true,
+  "count_profiles": [
+    9,
+    10,
+    11
+  ],
+  "raw_component_values": [
+    -32768,
+    -32767,
+    -4,
+    -1,
+    0,
+    1,
+    3,
+    4,
+    32766,
+    32767
+  ],
+  "word_patterns": [
+    0,
+    255,
+    65536,
+    8388607,
+    2147483648,
+    4294967295
+  ],
+  "paired_equal_EyeY_examples": [
+    {
+      "count": 10,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 1,
+      "EyeY_after": 65280,
+      "W1_before": 16777216,
+      "W2_before": 0,
+      "W1_after": 16777215,
+      "W2_after": 4294967295,
+      "W3_before": 0,
+      "W3_after": 0,
+      "StpA_before": 0,
+      "StpA_after": 255,
+      "StpB_before": 0,
+      "StpB_after": 0,
+      "StpG_before": 0,
+      "StpG_after": 0,
+      "instructions": 546
+    },
+    {
+      "count": 10,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 1,
+      "EyeY_after": 65281,
+      "W1_before": 16777217,
+      "W2_before": 0,
+      "W1_after": 16777216,
+      "W2_after": 4294967295,
+      "W3_before": 0,
+      "W3_after": 0,
+      "StpA_before": 0,
+      "StpA_after": 255,
+      "StpB_before": 0,
+      "StpB_after": 0,
+      "StpG_before": 0,
+      "StpG_after": 0,
+      "instructions": 546
+    }
+  ],
+  "all_flat_RAM_compared": true,
+  "paired_equal_StpA_examples": [
+    {
+      "count": 10,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 0,
+      "EyeY_after": 65535,
+      "W1_before": 0,
+      "W2_before": 0,
+      "W1_after": 4294967295,
+      "W2_after": 4294967295,
+      "W3_before": 0,
+      "W3_after": 0,
+      "StpA_before": 0,
+      "StpA_after": 255,
+      "StpB_before": 0,
+      "StpB_after": 0,
+      "StpG_before": 0,
+      "StpG_after": 0,
+      "instructions": 546
+    },
+    {
+      "count": 10,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 256,
+      "EyeY_after": 255,
+      "W1_before": 0,
+      "W2_before": 1,
+      "W1_after": 4294967295,
+      "W2_after": 0,
+      "W3_before": 0,
+      "W3_after": 0,
+      "StpA_before": 0,
+      "StpA_after": 0,
+      "StpB_before": 0,
+      "StpB_after": 0,
+      "StpG_before": 0,
+      "StpG_after": 0,
+      "instructions": 546
+    }
+  ],
+  "paired_equal_StpG_examples": [
+    {
+      "count": 11,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 0,
+      "EyeY_after": 65535,
+      "W1_before": 0,
+      "W2_before": 0,
+      "W1_after": 4294967295,
+      "W2_after": 4294967295,
+      "W3_before": 256,
+      "W3_after": 255,
+      "StpA_before": 0,
+      "StpA_after": 255,
+      "StpB_before": 0,
+      "StpB_after": 255,
+      "StpG_before": 1,
+      "StpG_after": 0,
+      "instructions": 597
+    },
+    {
+      "count": 11,
+      "axis_deltas": [
+        1,
+        1,
+        1
+      ],
+      "EyeY_before": 0,
+      "EyeY_after": 65535,
+      "W1_before": 0,
+      "W2_before": 0,
+      "W1_after": 4294967295,
+      "W2_after": 4294967295,
+      "W3_before": 257,
+      "W3_after": 256,
+      "StpA_before": 0,
+      "StpA_after": 255,
+      "StpB_before": 1,
+      "StpB_after": 0,
+      "StpG_before": 1,
+      "StpG_after": 1,
+      "instructions": 597
+    }
+  ],
+  "SP_and_final_IY_checked": true,
+  "full_registers_flags_R_T_and_write_multiplicity_compared": false,
+  "counter_motion_words_and_vector_values_synthetic": true,
+  "normal_count_provenance_or_historical_eye_role_proved": false,
+  "historical_STP_role_proved": false,
+  "stopped_before_search_CALL_6950": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

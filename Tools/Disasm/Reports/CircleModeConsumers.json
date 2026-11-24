@@ -1,6 +1,7 @@
 {
   "passed": true,
   "method": "static_instruction_and_manual_dependency_classification",
+  "source_script_sha256": "813a836f97aff80c34790ad61e5b5321b7bb015d85851adca0a5fc0432dc96cb",
   "source_control0_sha256": "0e9c04176dfd9adfa0e8eb45a4208c25bf37f4e488755d512cb5fe39a79f34f5",
   "mode_address": 53644,
   "separate_direction_address": 53643,
@@ -11,6 +12,41 @@
       "a_replaced_at": 55347,
       "flags_normalized_at": 55348,
       "flags_operation": "AND #1F",
+      "continuous_dependency_path": {
+        "read": 53659,
+        "instructions": [
+          {
+            "PC": 53659,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53662,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53663,
+            "operation": "JP #D833",
+            "original_hex": "c333d8"
+          },
+          {
+            "PC": 55347,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 55348,
+            "operation": "AND #1F",
+            "original_hex": "e61f"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 55348,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -19,6 +55,41 @@
       "a_replaced_at": 55347,
       "flags_normalized_at": 55348,
       "flags_operation": "AND #1F",
+      "continuous_dependency_path": {
+        "read": 53679,
+        "instructions": [
+          {
+            "PC": 53679,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53682,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53683,
+            "operation": "JP #D833",
+            "original_hex": "c333d8"
+          },
+          {
+            "PC": 55347,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 55348,
+            "operation": "AND #1F",
+            "original_hex": "e61f"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 55348,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -27,6 +98,41 @@
       "a_replaced_at": 55099,
       "flags_normalized_at": 55100,
       "flags_operation": "AND #1F",
+      "continuous_dependency_path": {
+        "read": 53700,
+        "instructions": [
+          {
+            "PC": 53700,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53703,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53704,
+            "operation": "JP #D73B",
+            "original_hex": "c33bd7"
+          },
+          {
+            "PC": 55099,
+            "operation": "LD A,L",
+            "original_hex": "7d"
+          },
+          {
+            "PC": 55100,
+            "operation": "AND #1F",
+            "original_hex": "e61f"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 55100,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -35,6 +141,41 @@
       "a_replaced_at": 55099,
       "flags_normalized_at": 55100,
       "flags_operation": "AND #1F",
+      "continuous_dependency_path": {
+        "read": 53720,
+        "instructions": [
+          {
+            "PC": 53720,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53723,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53724,
+            "operation": "JP #D73B",
+            "original_hex": "c33bd7"
+          },
+          {
+            "PC": 55099,
+            "operation": "LD A,L",
+            "original_hex": "7d"
+          },
+          {
+            "PC": 55100,
+            "operation": "AND #1F",
+            "original_hex": "e61f"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 55100,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -43,6 +184,41 @@
       "a_replaced_at": 54835,
       "flags_normalized_at": 54836,
       "flags_operation": "SUB L",
+      "continuous_dependency_path": {
+        "read": 53741,
+        "instructions": [
+          {
+            "PC": 53741,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53744,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53745,
+            "operation": "JP #D633",
+            "original_hex": "c333d6"
+          },
+          {
+            "PC": 54835,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 54836,
+            "operation": "SUB L",
+            "original_hex": "95"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 54836,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -51,6 +227,41 @@
       "a_replaced_at": 54835,
       "flags_normalized_at": 54836,
       "flags_operation": "SUB L",
+      "continuous_dependency_path": {
+        "read": 53761,
+        "instructions": [
+          {
+            "PC": 53761,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53764,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53765,
+            "operation": "JP #D633",
+            "original_hex": "c333d6"
+          },
+          {
+            "PC": 54835,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 54836,
+            "operation": "SUB L",
+            "original_hex": "95"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 54836,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -71,6 +282,36 @@
       "a_replaced_at": 54337,
       "flags_normalized_at": 54338,
       "flags_operation": "AND #1F",
+      "continuous_dependency_path": {
+        "read": 54333,
+        "instructions": [
+          {
+            "PC": 54333,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54336,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54337,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 54338,
+            "operation": "AND #1F",
+            "original_hex": "e61f"
+          }
+        ],
+        "instruction_occurrences": 4,
+        "A_and_all_F_bits_independent_at": 54338,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -79,6 +320,41 @@
       "a_replaced_at": 54393,
       "flags_normalized_at": 54396,
       "flags_operation": "BIT 1,A",
+      "continuous_dependency_path": {
+        "read": 54387,
+        "instructions": [
+          {
+            "PC": 54387,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54390,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54391,
+            "operation": "LD B,#00",
+            "original_hex": "0600"
+          },
+          {
+            "PC": 54393,
+            "operation": "LD A,(#D17F)",
+            "original_hex": "3a7fd1"
+          },
+          {
+            "PC": 54396,
+            "operation": "BIT 1,A",
+            "original_hex": "cb4f"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 54396,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -87,6 +363,36 @@
       "a_replaced_at": 54493,
       "flags_normalized_at": 54494,
       "flags_operation": "OR #1F",
+      "continuous_dependency_path": {
+        "read": 54489,
+        "instructions": [
+          {
+            "PC": 54489,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54492,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54493,
+            "operation": "LD A,E",
+            "original_hex": "7b"
+          },
+          {
+            "PC": 54494,
+            "operation": "OR #1F",
+            "original_hex": "f61f"
+          }
+        ],
+        "instruction_occurrences": 4,
+        "A_and_all_F_bits_independent_at": 54494,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -100,6 +406,41 @@
       "a_replaced_at": 54574,
       "flags_normalized_at": 54577,
       "flags_operation": "INC A",
+      "continuous_dependency_path": {
+        "read": 54570,
+        "instructions": [
+          {
+            "PC": 54570,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54573,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54574,
+            "operation": "LD A,B",
+            "original_hex": "78"
+          },
+          {
+            "PC": 54575,
+            "operation": "LD B,#FF",
+            "original_hex": "06ff"
+          },
+          {
+            "PC": 54577,
+            "operation": "INC A",
+            "original_hex": "3c"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 54577,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": "INC сохраняет Carry, но AND A перед ним уже делает Carry=0"
     },
     {
@@ -108,6 +449,41 @@
       "a_replaced_at": 54623,
       "flags_normalized_at": 54626,
       "flags_operation": "SLL C",
+      "continuous_dependency_path": {
+        "read": 54619,
+        "instructions": [
+          {
+            "PC": 54619,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54622,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54623,
+            "operation": "LD A,C",
+            "original_hex": "79"
+          },
+          {
+            "PC": 54624,
+            "operation": "LD C,#00",
+            "original_hex": "0e00"
+          },
+          {
+            "PC": 54626,
+            "operation": "SLL C",
+            "original_hex": "cb31"
+          }
+        ],
+        "instruction_occurrences": 5,
+        "A_and_all_F_bits_independent_at": 54626,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     },
     {
@@ -116,6 +492,36 @@
       "a_replaced_at": 54655,
       "flags_normalized_at": 54656,
       "flags_operation": "AND #E0",
+      "continuous_dependency_path": {
+        "read": 54651,
+        "instructions": [
+          {
+            "PC": 54651,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54654,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54655,
+            "operation": "LD A,L",
+            "original_hex": "7d"
+          },
+          {
+            "PC": 54656,
+            "operation": "AND #E0",
+            "original_hex": "e6e0"
+          }
+        ],
+        "instruction_occurrences": 4,
+        "A_and_all_F_bits_independent_at": 54656,
+        "Mode_dependent_F_mask_after_AND": 236,
+        "Carry_after_AND_is_constant_zero": true,
+        "no_data_store_stack_operation_or_conditional_control_before_normalization": true
+      },
       "note": ""
     }
   ],
@@ -173,6 +579,306 @@
     "normalized_block_sha256": "0200151d55c7f49b891b665994ba1c5a730bfe5618257c20b7939e07f6bceff2",
     "archived_named_reads": 15,
     "archived_named_writes": 2,
+    "exact_author_name_search": {
+      "method": "recognized_text_and_structured_STORM_symbol_search",
+      "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+      "text_source_entries": 129,
+      "structured_source_entries": 31,
+      "text_mentions": [
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1050,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "534544455445435406840567068330",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "4c3836323706870567068330",
+            "4c3836323806870567068330",
+            "534544455445435406840567068330",
+            "",
+            "4c38363242"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1061,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05200683037e2c233031",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38434638"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1072,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c052a0682057e",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38434638"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1083,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05200683037e2c233031",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38424638"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1094,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c052a0682057e",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38424638"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1105,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05200683037e2c233031",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38414637"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1116,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c052a0682057e",
+            "068c05200683284c38363238292c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c053306834c38414637"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1120,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c053306834c38414637",
+            "4c3836423806870520068303782c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c05200683037e2c0578"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1125,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c053306834c38413337",
+            "4c3836433406870520068303782c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c05200683037e2c0578"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1133,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683285345444554454354292c057e",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05ac",
+            "068c052a0682057e",
+            "068c05200683285345444554454354292c057e",
+            "068c053306834c38364539",
+            "244a313806880534204c46423332"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1139,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683285345444554454354292c057e",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05ac",
+            "068c05200683037e2c233031",
+            "068c05200683285345444554454354292c057e",
+            "4c3836453906870534204c38364545",
+            "068c0524"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1407,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c0520068303782c4252582d31",
+            "4c3838454506870534204c38394434",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "fe46494c4c4544"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1437,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c052b0683233031",
+            "068c05200683037a2c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "fe46494c4c4544"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1487,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c052706820579",
+            "068c0534204c38394434",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "fe46494c4c4544"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1507,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c05200683037a2c057e",
+            "068c0520068303772c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c05200683037e2c0577"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1538,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c0529068237",
+            "068c0520068303772c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c05200683037e2c0577"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1569,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "068c05200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c0557",
+            "068c0520068303782c057e",
+            "068c05200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "068c05200683037e2c0578"
+          ]
+        },
+        {
+          "member": "awk1.trd",
+          "slot": 39,
+          "source": "STARHSUNa",
+          "line": 1589,
+          "identifier": "SEDETECT",
+          "raw_line_hex": "4c38413235068705200683037e2c28534544455445435429",
+          "text_match_not_automatically_instruction": true,
+          "context_hex": [
+            "068c054a",
+            "068c0524",
+            "4c38413235068705200683037e2c28534544455445435429",
+            "068c05290682057e",
+            "fe46494c4c4544"
+          ]
+        }
+      ],
+      "structured_mentions": [],
+      "search_script_sha256": "58903574bb4906038c052b4eb3144dcbff65466ea3e2860d7d004b74be7ae8d1",
+      "exact_name_search_does_not_exclude_other_names_or_numeric_accesses": true,
+      "original_graphical_intent_established": false
+    },
     "identifier_expansion_or_graphical_intent_proved": false
   },
   "returned_flag_paths": {
@@ -211,8 +917,977 @@
     ],
     "left_half_internal_flags_replaced_at": 55100,
     "left_half_saved_flags_remain_part_of_return_contract": true,
+    "retained_logical_F_continuous_paths": [
+      {
+        "read": 53769,
+        "instructions": [
+          {
+            "PC": 53769,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53772,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53773,
+            "operation": "LD A,C",
+            "original_hex": "79"
+          },
+          {
+            "PC": 53774,
+            "operation": "JP #D58A",
+            "original_hex": "c38ad5"
+          },
+          {
+            "PC": 54666,
+            "operation": "LD HL,#FFE0",
+            "original_hex": "21e0ff"
+          },
+          {
+            "PC": 54669,
+            "operation": "LD (#D5B5),HL",
+            "original_hex": "22b5d5"
+          },
+          {
+            "PC": 54672,
+            "operation": "LD HL,#3880",
+            "original_hex": "218038"
+          },
+          {
+            "PC": 54675,
+            "operation": "JR #D59E",
+            "original_hex": "1809"
+          },
+          {
+            "PC": 54686,
+            "operation": "LD (#D600),HL",
+            "original_hex": "2200d6"
+          },
+          {
+            "PC": 54689,
+            "operation": "PUSH DE",
+            "original_hex": "d5"
+          },
+          {
+            "PC": 54690,
+            "operation": "PUSH AF",
+            "original_hex": "f5"
+          }
+        ],
+        "logical_Mode_F_preserved_to_boundary": true,
+        "conditional_branch_before_boundary": false,
+        "A_replaced_from": "C",
+        "boundary": "PUSH AF"
+      },
+      {
+        "read": 53778,
+        "instructions": [
+          {
+            "PC": 53778,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 53781,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 53782,
+            "operation": "LD A,C",
+            "original_hex": "79"
+          },
+          {
+            "PC": 53783,
+            "operation": "JP #D595",
+            "original_hex": "c395d5"
+          },
+          {
+            "PC": 54677,
+            "operation": "LD HL,#0020",
+            "original_hex": "212000"
+          },
+          {
+            "PC": 54680,
+            "operation": "LD (#D5B5),HL",
+            "original_hex": "22b5d5"
+          },
+          {
+            "PC": 54683,
+            "operation": "LD HL,#308C",
+            "original_hex": "218c30"
+          },
+          {
+            "PC": 54686,
+            "operation": "LD (#D600),HL",
+            "original_hex": "2200d6"
+          },
+          {
+            "PC": 54689,
+            "operation": "PUSH DE",
+            "original_hex": "d5"
+          },
+          {
+            "PC": 54690,
+            "operation": "PUSH AF",
+            "original_hex": "f5"
+          }
+        ],
+        "logical_Mode_F_preserved_to_boundary": true,
+        "conditional_branch_before_boundary": false,
+        "A_replaced_from": "C",
+        "boundary": "PUSH AF"
+      },
+      {
+        "read": 54521,
+        "instructions": [
+          {
+            "PC": 54521,
+            "operation": "LD A,(#D18C)",
+            "original_hex": "3a8cd1"
+          },
+          {
+            "PC": 54524,
+            "operation": "AND A",
+            "original_hex": "a7"
+          },
+          {
+            "PC": 54525,
+            "operation": "LD A,B",
+            "original_hex": "78"
+          },
+          {
+            "PC": 54526,
+            "operation": "LD B,#00",
+            "original_hex": "0600"
+          },
+          {
+            "PC": 54528,
+            "operation": "RET",
+            "original_hex": "c9"
+          }
+        ],
+        "logical_Mode_F_preserved_to_boundary": true,
+        "conditional_branch_before_boundary": false,
+        "A_replaced_from": "B",
+        "boundary": "RET"
+      }
+    ],
+    "full_width_first_condition_prefix": [
+      {
+        "PC": 54691,
+        "operation": "LD L,A",
+        "remaining_Mode_F_mask": 236
+      },
+      {
+        "PC": 54692,
+        "operation": "LD H,#04",
+        "remaining_Mode_F_mask": 236
+      },
+      {
+        "PC": 54694,
+        "operation": "ADD HL,HL",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54695,
+        "operation": "ADD HL,HL",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54696,
+        "operation": "ADD HL,HL",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54697,
+        "operation": "ADD HL,HL",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54698,
+        "operation": "ADD HL,HL",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54699,
+        "operation": "LD DE,#001F",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54702,
+        "operation": "ADD HL,DE",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54703,
+        "operation": "PUSH BC",
+        "remaining_Mode_F_mask": 196
+      },
+      {
+        "PC": 54704,
+        "operation": "DEC B",
+        "remaining_Mode_F_mask": 0
+      },
+      {
+        "PC": 54705,
+        "operation": "INC B",
+        "remaining_Mode_F_mask": 0
+      },
+      {
+        "PC": 54706,
+        "operation": "JR Z,#D605",
+        "remaining_Mode_F_mask": 0
+      }
+    ],
+    "full_width_working_F_independent_before_first_condition_at": 54704,
+    "saved_F_in_stack_frame_not_erased_by_working_flag_normalization": true,
+    "full_strip_dependency_certificate": {
+      "row_wrappers": [
+        [
+          53768,
+          53769,
+          53772,
+          53773,
+          53774
+        ],
+        [
+          53777,
+          53778,
+          53781,
+          53782,
+          53783
+        ]
+      ],
+      "row_setup": [
+        54686,
+        54689,
+        54690,
+        54691,
+        54692,
+        54694,
+        54695,
+        54696,
+        54697,
+        54698,
+        54699,
+        54702,
+        54703,
+        54704,
+        54705,
+        54706
+      ],
+      "row_body_and_restore": [
+        54708,
+        54711,
+        54712,
+        54714,
+        54715,
+        54716,
+        54717,
+        54718,
+        54719,
+        54720,
+        54721,
+        54722,
+        54723,
+        54724,
+        54725,
+        54726,
+        54727,
+        54728,
+        54729,
+        54730,
+        54731,
+        54732,
+        54733,
+        54734,
+        54735,
+        54736,
+        54737,
+        54738,
+        54739,
+        54740,
+        54741,
+        54742,
+        54743,
+        54744,
+        54745,
+        54746,
+        54747,
+        54748,
+        54749,
+        54750,
+        54751,
+        54752,
+        54753,
+        54754,
+        54755,
+        54756,
+        54757,
+        54758,
+        54759,
+        54760,
+        54761,
+        54762,
+        54763,
+        54764,
+        54765,
+        54766,
+        54767,
+        54768,
+        54769,
+        54770,
+        54771,
+        54772,
+        54773,
+        54774,
+        54775,
+        54776,
+        54778,
+        54780,
+        54782,
+        54783,
+        54785,
+        54787,
+        54789,
+        54790,
+        54791,
+        54792
+      ],
+      "saved_AF_at": 54690,
+      "computation_F_dependency_killed_at": 54704,
+      "first_row_conditional_at": 54706,
+      "final_AF_restored_at": 54790,
+      "final_flags_are_AND_Mode": true,
+      "nonoverlapping_stack_and_raster_required": true,
+      "valid_rows_0_to_95_required": true,
+      "stack_frame_disjoint_from_code_required": true,
+      "physical_frame": {
+        "name": "FInteriorRowsFrame",
+        "bytes": 8,
+        "base_relative_to_entry_SP": -6,
+        "fields": [
+          {
+            "name": "SavedBC",
+            "offset": 0,
+            "bytes": 2
+          },
+          {
+            "name": "SavedAF",
+            "offset": 2,
+            "bytes": 2
+          },
+          {
+            "name": "SavedDE",
+            "offset": 4,
+            "bytes": 2
+          },
+          {
+            "name": "CallerReturn",
+            "offset": 6,
+            "bytes": 2
+          }
+        ]
+      },
+      "row_pixels_and_control_independent_of_Mode_under_preconditions": true,
+      "left_setup_return_sequence": [
+        54521,
+        54524,
+        54525,
+        54526,
+        54528
+      ],
+      "left_setup_A_independent_but_F_dependent": true,
+      "whole_circle_independence_proved": false
+    },
+    "full_strip_dependency_checker_sha256": "0f80eb2dd7dcb7025fc506ee4bf2dee6c7d004be5955df6702ba6b2015d62bc7",
     "callers_beyond_circle_dispatch_proved": false,
     "whole_raster_mode_independence_proved": false
+  },
+  "direct_incoming_flag_routes": {
+    "instructions_physically_checked": 50957,
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "functions_registry_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "direct_edges": [
+      {
+        "region": "Action",
+        "PC": 53850,
+        "operation": "JP #D209",
+        "target": 53769,
+        "slot": 17,
+        "file_offset": 29274,
+        "disk_offset": 265562,
+        "owner_source": "Source/Action/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "Action",
+        "PC": 53856,
+        "operation": "JP #D211",
+        "target": 53777,
+        "slot": 17,
+        "file_offset": 29280,
+        "disk_offset": 265568,
+        "owner_source": "Source/Action/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "ThreeD",
+        "PC": 53850,
+        "operation": "JP #D209",
+        "target": 53769,
+        "slot": 19,
+        "file_offset": 4698,
+        "disk_offset": 289370,
+        "owner_source": "Source/ThreeD/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "ThreeD",
+        "PC": 53856,
+        "operation": "JP #D211",
+        "target": 53777,
+        "slot": 19,
+        "file_offset": 4704,
+        "disk_offset": 289376,
+        "owner_source": "Source/ThreeD/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "Controls",
+        "PC": 54108,
+        "operation": "CALL #D208",
+        "target": 53768,
+        "slot": 22,
+        "file_offset": 4956,
+        "disk_offset": 313180
+      },
+      {
+        "region": "Controls",
+        "PC": 54122,
+        "operation": "CALL Z,#D1CB",
+        "target": 53707,
+        "slot": 22,
+        "file_offset": 4970,
+        "disk_offset": 313194
+      },
+      {
+        "region": "Controls",
+        "PC": 54135,
+        "operation": "CALL #D211",
+        "target": 53777,
+        "slot": 22,
+        "file_offset": 4983,
+        "disk_offset": 313207
+      },
+      {
+        "region": "Controls",
+        "PC": 54149,
+        "operation": "CALL Z,#D1B6",
+        "target": 53686,
+        "slot": 22,
+        "file_offset": 4997,
+        "disk_offset": 313221
+      },
+      {
+        "region": "Controls",
+        "PC": 54190,
+        "operation": "CALL #D211",
+        "target": 53777,
+        "slot": 22,
+        "file_offset": 5038,
+        "disk_offset": 313262
+      },
+      {
+        "region": "Controls",
+        "PC": 54204,
+        "operation": "CALL Z,#D1B6",
+        "target": 53686,
+        "slot": 22,
+        "file_offset": 5052,
+        "disk_offset": 313276
+      },
+      {
+        "region": "Controls",
+        "PC": 54213,
+        "operation": "CALL #D208",
+        "target": 53768,
+        "slot": 22,
+        "file_offset": 5061,
+        "disk_offset": 313285
+      },
+      {
+        "region": "Controls",
+        "PC": 54227,
+        "operation": "CALL Z,#D1CB",
+        "target": 53707,
+        "slot": 22,
+        "file_offset": 5075,
+        "disk_offset": 313299
+      },
+      {
+        "region": "Controls",
+        "PC": 54264,
+        "operation": "CALL #D4E4",
+        "target": 54500,
+        "slot": 22,
+        "file_offset": 5112,
+        "disk_offset": 313336
+      },
+      {
+        "region": "Controls",
+        "PC": 54267,
+        "operation": "CALL #D1B6",
+        "target": 53686,
+        "slot": 22,
+        "file_offset": 5115,
+        "disk_offset": 313339
+      },
+      {
+        "region": "Controls",
+        "PC": 54270,
+        "operation": "CALL #D4E4",
+        "target": 54500,
+        "slot": 22,
+        "file_offset": 5118,
+        "disk_offset": 313342
+      },
+      {
+        "region": "Controls",
+        "PC": 54273,
+        "operation": "JP #D1CB",
+        "target": 53707,
+        "slot": 22,
+        "file_offset": 5121,
+        "disk_offset": 313345
+      },
+      {
+        "region": "Controls",
+        "PC": 54398,
+        "operation": "CALL NZ,#D1B6",
+        "target": 53686,
+        "slot": 22,
+        "file_offset": 5246,
+        "disk_offset": 313470
+      },
+      {
+        "region": "Controls",
+        "PC": 54401,
+        "operation": "CALL Z,#D1CB",
+        "target": 53707,
+        "slot": 22,
+        "file_offset": 5249,
+        "disk_offset": 313473
+      }
+    ],
+    "CONTROL_edges": 14,
+    "numeric_other_region_edges": [
+      {
+        "region": "Action",
+        "PC": 53850,
+        "operation": "JP #D209",
+        "target": 53769,
+        "slot": 17,
+        "file_offset": 29274,
+        "disk_offset": 265562,
+        "owner_source": "Source/Action/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "Action",
+        "PC": 53856,
+        "operation": "JP #D211",
+        "target": 53777,
+        "slot": 17,
+        "file_offset": 29280,
+        "disk_offset": 265568,
+        "owner_source": "Source/Action/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "ThreeD",
+        "PC": 53850,
+        "operation": "JP #D209",
+        "target": 53769,
+        "slot": 19,
+        "file_offset": 4698,
+        "disk_offset": 289370,
+        "owner_source": "Source/ThreeD/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      },
+      {
+        "region": "ThreeD",
+        "PC": 53856,
+        "operation": "JP #D211",
+        "target": 53777,
+        "slot": 19,
+        "file_offset": 4704,
+        "disk_offset": 289376,
+        "owner_source": "Source/ThreeD/PolygonFillRows.asm",
+        "same_numeric_target_not_CONTROL_circle_call": true
+      }
+    ],
+    "full_width_half_call_flag_sources": [
+      {
+        "call": 54122,
+        "target": 53707,
+        "geometry_BIT_at": 54120,
+        "trace": [
+          {
+            "PC": 54111,
+            "operation": "CALL #D56C"
+          },
+          {
+            "PC": 54114,
+            "operation": "CALL #D57B"
+          },
+          {
+            "PC": 54117,
+            "operation": "LD A,(#D17F)"
+          },
+          {
+            "PC": 54120,
+            "operation": "BIT 0,A"
+          },
+          {
+            "PC": 54122,
+            "operation": "CALL Z,#D1CB"
+          }
+        ],
+        "inherited_Mode_flags_replaced_before_call": true
+      },
+      {
+        "call": 54149,
+        "target": 53686,
+        "geometry_BIT_at": 54147,
+        "trace": [
+          {
+            "PC": 54138,
+            "operation": "CALL #D56C"
+          },
+          {
+            "PC": 54141,
+            "operation": "CALL #D57B"
+          },
+          {
+            "PC": 54144,
+            "operation": "LD A,(#D17F)"
+          },
+          {
+            "PC": 54147,
+            "operation": "BIT 0,A"
+          },
+          {
+            "PC": 54149,
+            "operation": "CALL Z,#D1B6"
+          }
+        ],
+        "inherited_Mode_flags_replaced_before_call": true
+      },
+      {
+        "call": 54204,
+        "target": 53686,
+        "geometry_BIT_at": 54202,
+        "trace": [
+          {
+            "PC": 54193,
+            "operation": "CALL #D56C"
+          },
+          {
+            "PC": 54196,
+            "operation": "CALL #D57B"
+          },
+          {
+            "PC": 54199,
+            "operation": "LD A,(#D17F)"
+          },
+          {
+            "PC": 54202,
+            "operation": "BIT 0,A"
+          },
+          {
+            "PC": 54204,
+            "operation": "CALL Z,#D1B6"
+          }
+        ],
+        "inherited_Mode_flags_replaced_before_call": true
+      },
+      {
+        "call": 54227,
+        "target": 53707,
+        "geometry_BIT_at": 54225,
+        "trace": [
+          {
+            "PC": 54216,
+            "operation": "CALL #D56C"
+          },
+          {
+            "PC": 54219,
+            "operation": "CALL #D57B"
+          },
+          {
+            "PC": 54222,
+            "operation": "LD A,(#D17F)"
+          },
+          {
+            "PC": 54225,
+            "operation": "BIT 0,A"
+          },
+          {
+            "PC": 54227,
+            "operation": "CALL Z,#D1CB"
+          }
+        ],
+        "inherited_Mode_flags_replaced_before_call": true
+      }
+    ],
+    "full_width_mask_loader_trace": [
+      {
+        "PC": 54651,
+        "operation": "LD A,(#D18C)"
+      },
+      {
+        "PC": 54654,
+        "operation": "AND A"
+      },
+      {
+        "PC": 54655,
+        "operation": "LD A,L"
+      },
+      {
+        "PC": 54656,
+        "operation": "AND #E0"
+      },
+      {
+        "PC": 54658,
+        "operation": "OR #01"
+      },
+      {
+        "PC": 54660,
+        "operation": "LD E,A"
+      },
+      {
+        "PC": 54661,
+        "operation": "LD C,#FF"
+      },
+      {
+        "PC": 54663,
+        "operation": "LD B,#00"
+      },
+      {
+        "PC": 54665,
+        "operation": "RET"
+      }
+    ],
+    "mask_loader_Carry_is_zero": true,
+    "corner_pair_trace": [
+      {
+        "PC": 54387,
+        "operation": "LD A,(#D18C)"
+      },
+      {
+        "PC": 54390,
+        "operation": "AND A"
+      },
+      {
+        "PC": 54391,
+        "operation": "LD B,#00"
+      },
+      {
+        "PC": 54393,
+        "operation": "LD A,(#D17F)"
+      },
+      {
+        "PC": 54396,
+        "operation": "BIT 1,A"
+      },
+      {
+        "PC": 54398,
+        "operation": "CALL NZ,#D1B6"
+      },
+      {
+        "PC": 54401,
+        "operation": "CALL Z,#D1CB"
+      }
+    ],
+    "corner_Mode_Carry_zero_before_BIT": true,
+    "corner_other_F_bits_replaced_by_geometry_BIT": true,
+    "corner_second_condition_requires_first_half_SavedAF_return_contract": true,
+    "only_direct_left_half_edges_with_Mode_seeded_SavedAF": [
+      54267,
+      54273
+    ],
+    "registered_direct_edges_into_three_Mode_read_interiors": [],
+    "half_saved_AF_return_certificate": {
+      "passed": true,
+      "range": [
+        54835,
+        55643
+      ],
+      "all_POP_AF_sites": [
+        54857,
+        54965,
+        55058,
+        55124,
+        55232,
+        55306,
+        55372,
+        55472,
+        55548,
+        55609,
+        55614,
+        55636,
+        55641
+      ],
+      "early_SavedAF_exits": [
+        [
+          54857,
+          54858
+        ],
+        [
+          55124,
+          55125
+        ],
+        [
+          55372,
+          55373
+        ]
+      ],
+      "restored_SP_SavedAF_exits": [
+        [
+          54961,
+          54965,
+          54966
+        ],
+        [
+          55228,
+          55232,
+          55233
+        ],
+        [
+          55468,
+          55472,
+          55473
+        ],
+        [
+          55610,
+          55614,
+          55615
+        ],
+        [
+          55637,
+          55641,
+          55642
+        ]
+      ],
+      "SavedSP_writer_sites": [
+        54859,
+        55126,
+        55374
+      ],
+      "continued_SP_restore_routes": [
+        [
+          55079,
+          55082,
+          55083,
+          55087
+        ],
+        [
+          55327,
+          55330,
+          55331,
+          55335
+        ],
+        [
+          55569,
+          55572,
+          55573,
+          55577
+        ]
+      ],
+      "continuation_Z_depends_on_Direction_not_SavedAF": true,
+      "raster_pattern_AF_loads": [
+        [
+          55053,
+          55054,
+          55056,
+          55057,
+          55058,
+          55059,
+          55060
+        ],
+        [
+          55301,
+          55302,
+          55304,
+          55305,
+          55306,
+          55307,
+          55308
+        ],
+        [
+          55543,
+          55544,
+          55546,
+          55547,
+          55548,
+          55549,
+          55550
+        ]
+      ],
+      "pattern_A_and_F_both_equal_IXL": true,
+      "discarded_CALL_return_loads": [
+        [
+          55609,
+          55610,
+          55614,
+          55615
+        ],
+        [
+          55636,
+          55637,
+          55641,
+          55642
+        ]
+      ],
+      "all_eight_SavedAF_exits_immediately_RET": true,
+      "caller_frame_contract_and_nonoverlap_required": true,
+      "frame_fields": [
+        {
+          "name": "Temporary0",
+          "offset": 0,
+          "bytes": 2
+        },
+        {
+          "name": "Temporary1",
+          "offset": 2,
+          "bytes": 2
+        },
+        {
+          "name": "SavedAF",
+          "offset": 4,
+          "bytes": 2
+        },
+        {
+          "name": "CallerReturn",
+          "offset": 6,
+          "bytes": 2
+        }
+      ],
+      "arbitrary_external_flag_consumers_excluded": false,
+      "whole_circle_independence_proved": false
+    },
+    "half_saved_AF_checker_sha256": "0f80eb2dd7dcb7025fc506ee4bf2dee6c7d004be5955df6702ba6b2015d62bc7",
+    "other_geometry_registers_independent_of_Mode_required": true,
+    "original_code_valid_frames_nonoverlap_no_IRQ_required": true,
+    "indirect_entries_and_all_external_flag_consumers_excluded": false,
+    "global_graphical_intent_proved": false,
+    "CPU_execution": false
   },
   "known_action_return_paths": {
     "method": "known_current_ACTION_continuations_checked_against_original_bytes",

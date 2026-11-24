@@ -1,0 +1,2016 @@
+{
+  "passed": true,
+  "producer_sha256": "f74810a2d69afb7ab8a58d0788bf6a1acc8d601e87164be076e5e251143cdf34",
+  "parent_producer_sha256": "56e9c8a38c5d20180bcb12e6f079976cf38f377971405016315f935728aad5d4",
+  "historical_parent_report_sha256": "2035614676720c655eeea63e1a92b75aa79575b0a0055d829f4ff44ec25469e6",
+  "old_control_flow_reconstructed_byte_identically": true,
+  "all_68_original_block_sites_rechecked": true,
+  "historical_parent_report_preserved": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "ordinary_sites_checked": 64,
+  "ordinary_destination_rows": [
+    {
+      "region": "ActionBoot",
+      "PC": 24597,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          49153,
+          56064
+        ],
+        "HL": 49152,
+        "DE": 49153,
+        "BC": 6911,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 1,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true,
+        "if_bank2_selected_fixed_RAM_alias_range_end_exclusive": [
+          32769,
+          39680
+        ],
+        "unlocked_7FFD_selects_bank7_otherwise_initial_locked_bank": true
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24614,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16385,
+          22529
+        ],
+        "HL": 16384,
+        "DE": 16385,
+        "BC": 6144,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24621,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          22529,
+          22913
+        ],
+        "HL": 22528,
+        "DE": 22529,
+        "BC": 384,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24628,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          22913,
+          23296
+        ],
+        "HL": 22912,
+        "DE": 22913,
+        "BC": 383,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 24640,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16896,
+          17402
+        ],
+        "HL": 24643,
+        "DE": 16896,
+        "BC": 506,
+        "proof_family": "linear_bootstrap_EXX_and_previous_LDIR_poststate",
+        "Entry": 24576,
+        "active_register_set": 0,
+        "original_Entry_code_no_IRQ_and_disjoint_stack_required": true,
+        "source_destination_accessible_and_self_modification_excluded": true,
+        "direct_entry_after_prefix_excluded": true,
+        "OUT_7FFD_effect_not_emulated": true
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16906,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          24576,
+          32655
+        ],
+        "DE": 24576,
+        "BC": 8079,
+        "prefix_start": 16900,
+        "original_contiguous_prefix": [
+          [
+            16900,
+            "LD DE,#6000"
+          ],
+          [
+            16903,
+            "LD BC,#1F8F"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16927,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16918,
+        "original_contiguous_prefix": [
+          [
+            16918,
+            "LD HL,#42F4"
+          ],
+          [
+            16921,
+            "LD DE,#5CDD"
+          ],
+          [
+            16924,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16960,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16951,
+        "original_contiguous_prefix": [
+          [
+            16951,
+            "LD HL,#42D9"
+          ],
+          [
+            16954,
+            "LD DE,#5CDD"
+          ],
+          [
+            16957,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 16974,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16965,
+        "original_contiguous_prefix": [
+          [
+            16965,
+            "LD HL,#42D0"
+          ],
+          [
+            16968,
+            "LD DE,#5CDD"
+          ],
+          [
+            16971,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17034,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 17025,
+        "original_contiguous_prefix": [
+          [
+            17025,
+            "LD HL,#42FD"
+          ],
+          [
+            17028,
+            "LD DE,#5CDD"
+          ],
+          [
+            17031,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "ActionBoot",
+      "PC": 17073,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 17067,
+        "original_contiguous_prefix": [
+          [
+            17067,
+            "LD DE,#5CDD"
+          ],
+          [
+            17070,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 24696,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          32768,
+          35840
+        ],
+        "DE": 32768,
+        "BC": 3072,
+        "prefix_start": 24685,
+        "original_contiguous_prefix": [
+          [
+            24685,
+            "LD DE,#8000"
+          ],
+          [
+            24688,
+            "LD A,R"
+          ],
+          [
+            24690,
+            "LD L,A"
+          ],
+          [
+            24691,
+            "LD H,#05"
+          ],
+          [
+            24693,
+            "LD BC,#0C00"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27252,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39710,
+          39711
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 0,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 0,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27254,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39711,
+          39712
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 1,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 1,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27256,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39712,
+          39713
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 2,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 2,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27258,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39713,
+          39714
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 3,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 3,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27260,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39714,
+          39715
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 4,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 4,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27262,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39715,
+          39716
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 5,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 5,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27264,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39716,
+          39717
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 6,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 6,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27266,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39717,
+          39718
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 7,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 7,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27268,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39718,
+          39719
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27246,
+        "ordinal": 8,
+        "source_kind": "fixed_9B6F",
+        "source_offset": 8,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27653,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39710,
+          39711
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 0,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 0,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27655,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39711,
+          39712
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 1,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 1,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27657,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39712,
+          39713
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 2,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 2,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27660,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39713,
+          39714
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 3,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 4,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27662,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39714,
+          39715
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 4,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 5,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27664,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39715,
+          39716
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 5,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 6,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27667,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39716,
+          39717
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 6,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 8,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27669,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39717,
+          39718
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 7,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 9,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 27671,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39718,
+          39719
+        ],
+        "proof_family": "component_prefix_independent_single_LDI",
+        "prefix_start": 27650,
+        "ordinal": 8,
+        "source_kind": "HL_at_prefix_entry",
+        "source_offset": 10,
+        "input_BC_unrestricted_and_each_LDI_copies_one_byte": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "original_contiguous_prefix_code_no_IRQ_and_accessible_RAM_required": true,
+        "direct_mid_prefix_entry_and_stack_aliases_excluded": true
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 29115,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "DE": 22529,
+        "BC": 767,
+        "prefix_start": 29105,
+        "original_contiguous_prefix": [
+          [
+            29105,
+            "LD HL,#5800"
+          ],
+          [
+            29108,
+            "LD DE,#5801"
+          ],
+          [
+            29111,
+            "LD BC,#02FF"
+          ],
+          [
+            29114,
+            "LD (HL),L"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 29126,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16896,
+          16995
+        ],
+        "DE": 16896,
+        "BC": 99,
+        "prefix_start": 29117,
+        "original_contiguous_prefix": [
+          [
+            29117,
+            "LD HL,#71CB"
+          ],
+          [
+            29120,
+            "LD DE,#4200"
+          ],
+          [
+            29123,
+            "LD BC,#0063"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 16926,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16384,
+          16865
+        ],
+        "DE": 16384,
+        "BC": 481,
+        "prefix_start": 16917,
+        "original_contiguous_prefix": [
+          [
+            16917,
+            "LD HL,#9BBD"
+          ],
+          [
+            16920,
+            "LD DE,#4000"
+          ],
+          [
+            16923,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 16937,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16928,
+        "original_contiguous_prefix": [
+          [
+            16928,
+            "LD HL,#425A"
+          ],
+          [
+            16931,
+            "LD DE,#5CDD"
+          ],
+          [
+            16934,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 16958,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [
+        39883,
+        39884
+      ],
+      "certificate": {
+        "range_end_exclusive": [
+          39869,
+          40350
+        ],
+        "DE": 39869,
+        "BC": 481,
+        "prefix_start": 16949,
+        "original_contiguous_prefix": [
+          [
+            16949,
+            "LD HL,#4000"
+          ],
+          [
+            16952,
+            "LD DE,#9BBD"
+          ],
+          [
+            16955,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43068,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16384,
+          23296
+        ],
+        "DE": 16384,
+        "BC": 6912,
+        "prefix_start": 43059,
+        "original_contiguous_prefix": [
+          [
+            43059,
+            "LD HL,#C000"
+          ],
+          [
+            43062,
+            "LD DE,#4000"
+          ],
+          [
+            43065,
+            "LD BC,#1B00"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43760,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40732,
+          40733
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 1,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43762,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40733,
+          40734
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 1,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43768,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40734,
+          40791
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43770,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40735,
+          40792
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43772,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40736,
+          40793
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43774,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40737,
+          40794
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 15,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43779,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40734,
+          40795
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 12,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43790,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40739,
+          40969
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 230,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43795,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          40735,
+          40970
+        ],
+        "proof_family": "original_OBJECT3D_even_pointer_streams",
+        "distinct_destinations": 68,
+        "original_pointer_table_sha256": "905ff3b911b5c3a907e0c51bb32f9af7de5e333715c0be049fc675e0e71e4945",
+        "original_OBJECT3D_sha256": "aa178af5ddd0e59cdbf77a84b9760a9a3e9858a4b3746df8e40199f16e893b42",
+        "original_Entry_even_index_original_bank4_and_unlocked_paging_required": true,
+        "original_code_streams_disjoint_stack_and_no_IRQ_required": true,
+        "incoming_BC_does_not_bound_total_stream": true,
+        "variable_LDIR_count_between_2_and_16": true,
+        "odd_indices_modified_streams_and_arbitrary_internal_entries_excluded": true,
+        "all_game_callers_preserve_even_index_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43836,
+      "operation": "LDDR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 0,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 1,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 2,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 3,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 4,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 5,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 6,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          },
+          {
+            "PC": 43836,
+            "executed_writes": 1462,
+            "physical_bank": 7,
+            "minimum_bank_offset": 5450,
+            "maximum_bank_offset": 6911
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43968,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 0,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 1,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 2,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 3,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 4,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 5,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 6,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          },
+          {
+            "PC": 43968,
+            "executed_writes": 6298,
+            "physical_bank": 7,
+            "minimum_bank_offset": 1,
+            "maximum_bank_offset": 6905
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 43993,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "virtual_range_end_exclusive": [
+          49152,
+          56064
+        ],
+        "tested_upper_banks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "proof_family": "PANEL_three_block_PCs_physical_CPU_writes",
+        "PANEL_sha256": "3167092b4b6eff22b2d1e32c3b2e026c3ac1fe264f03337c6486a69f707d05b0",
+        "source": 49152,
+        "destination": 49152,
+        "block_profiles": [
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 0,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 1,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 2,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 3,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 4,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 5,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 6,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          },
+          {
+            "PC": 43993,
+            "executed_writes": 30,
+            "physical_bank": 7,
+            "minimum_bank_offset": 2207,
+            "maximum_bank_offset": 5916
+          }
+        ],
+        "original_PANEL_original_unpacker_fixed_stack_no_IRQ_required": true,
+        "bank2_alias_range_end_exclusive": [
+          32768,
+          39680
+        ],
+        "other_resources_legacy_or_temporary_callers_proved": false,
+        "DOS_or_whole_game_execution_included": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60055,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41216,
+          41280,
+          41344,
+          41408,
+          41472,
+          41536,
+          41600,
+          41664,
+          41728,
+          41792,
+          41856,
+          41920,
+          41984,
+          42048,
+          42112,
+          42176,
+          42240,
+          42304,
+          42368,
+          42432,
+          42496,
+          42560,
+          42624,
+          42688,
+          42752
+        ],
+        "record_offset": 0,
+        "field_path": "Components.Component0.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60057,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41217,
+          41281,
+          41345,
+          41409,
+          41473,
+          41537,
+          41601,
+          41665,
+          41729,
+          41793,
+          41857,
+          41921,
+          41985,
+          42049,
+          42113,
+          42177,
+          42241,
+          42305,
+          42369,
+          42433,
+          42497,
+          42561,
+          42625,
+          42689,
+          42753
+        ],
+        "record_offset": 1,
+        "field_path": "Components.Component0.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60059,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41218,
+          41282,
+          41346,
+          41410,
+          41474,
+          41538,
+          41602,
+          41666,
+          41730,
+          41794,
+          41858,
+          41922,
+          41986,
+          42050,
+          42114,
+          42178,
+          42242,
+          42306,
+          42370,
+          42434,
+          42498,
+          42562,
+          42626,
+          42690,
+          42754
+        ],
+        "record_offset": 2,
+        "field_path": "Components.Component1.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60061,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41219,
+          41283,
+          41347,
+          41411,
+          41475,
+          41539,
+          41603,
+          41667,
+          41731,
+          41795,
+          41859,
+          41923,
+          41987,
+          42051,
+          42115,
+          42179,
+          42243,
+          42307,
+          42371,
+          42435,
+          42499,
+          42563,
+          42627,
+          42691,
+          42755
+        ],
+        "record_offset": 3,
+        "field_path": "Components.Component1.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60063,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41220,
+          41284,
+          41348,
+          41412,
+          41476,
+          41540,
+          41604,
+          41668,
+          41732,
+          41796,
+          41860,
+          41924,
+          41988,
+          42052,
+          42116,
+          42180,
+          42244,
+          42308,
+          42372,
+          42436,
+          42500,
+          42564,
+          42628,
+          42692,
+          42756
+        ],
+        "record_offset": 4,
+        "field_path": "Components.Component2.Low",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Action",
+      "PC": 60065,
+      "operation": "LDI",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "addresses": [
+          41221,
+          41285,
+          41349,
+          41413,
+          41477,
+          41541,
+          41605,
+          41669,
+          41733,
+          41797,
+          41861,
+          41925,
+          41989,
+          42053,
+          42117,
+          42181,
+          42245,
+          42309,
+          42373,
+          42437,
+          42501,
+          42565,
+          42629,
+          42693,
+          42757
+        ],
+        "record_offset": 5,
+        "field_path": "Components.Component2.High",
+        "proof_family": "large_effect_child_DE_cursor",
+        "source_argument": "IX+record_offset",
+        "input_BC_does_not_limit_single_LDI": true,
+        "aligned_game_slots": 25,
+        "actual_selected_slot_in_A100_to_A700_step_40_required": true,
+        "original_prefix_and_child_initialization_code_no_IRQ_required": true,
+        "source_overlap_may_change_values_but_not_destination": true,
+        "global_slot_selection_mid_prefix_entries_and_stack_writes_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56484,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16384,
+          16640
+        ],
+        "DE": 16384,
+        "BC": 256,
+        "prefix_start": 56475,
+        "original_contiguous_prefix": [
+          [
+            56475,
+            "LD HL,#DCA9"
+          ],
+          [
+            56478,
+            "LD DE,#4000"
+          ],
+          [
+            56481,
+            "LD BC,#0100"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 16418,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16409,
+        "original_contiguous_prefix": [
+          [
+            16409,
+            "LD HL,#4031"
+          ],
+          [
+            16412,
+            "LD DE,#5CDD"
+          ],
+          [
+            16415,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56557,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          22529,
+          23296
+        ],
+        "DE": 22529,
+        "BC": 767,
+        "prefix_start": 56547,
+        "original_contiguous_prefix": [
+          [
+            56547,
+            "LD HL,#5800"
+          ],
+          [
+            56550,
+            "LD DE,#5801"
+          ],
+          [
+            56553,
+            "LD BC,#02FF"
+          ],
+          [
+            56556,
+            "LD (HL),L"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56585,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16384,
+          16896
+        ],
+        "DE": 16384,
+        "BC": 512,
+        "prefix_start": 56576,
+        "original_contiguous_prefix": [
+          [
+            56576,
+            "LD HL,#9BBD"
+          ],
+          [
+            56579,
+            "LD DE,#4000"
+          ],
+          [
+            56582,
+            "LD BC,#0200"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56597,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          16896,
+          17152
+        ],
+        "DE": 16896,
+        "BC": 256,
+        "prefix_start": 56587,
+        "original_contiguous_prefix": [
+          [
+            56587,
+            "LD HL,#DD23"
+          ],
+          [
+            56590,
+            "LD DE,#4200"
+          ],
+          [
+            56593,
+            "PUSH DE"
+          ],
+          [
+            56594,
+            "LD BC,#0100"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 16916,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "DE": 23773,
+        "BC": 9,
+        "prefix_start": 16907,
+        "original_contiguous_prefix": [
+          [
+            16907,
+            "LD HL,#4231"
+          ],
+          [
+            16910,
+            "LD DE,#5CDD"
+          ],
+          [
+            16913,
+            "LD BC,#0009"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 16937,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          38971,
+          39452
+        ],
+        "DE": 38971,
+        "BC": 481,
+        "prefix_start": 16928,
+        "original_contiguous_prefix": [
+          [
+            16928,
+            "LD HL,#4000"
+          ],
+          [
+            16931,
+            "LD DE,#983B"
+          ],
+          [
+            16934,
+            "LD BC,#01E1"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "Controls",
+      "PC": 56749,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "range_end_exclusive": [
+          39719,
+          39791
+        ],
+        "DE": 39719,
+        "BC": 72,
+        "prefix_start": 56743,
+        "original_contiguous_prefix": [
+          [
+            56743,
+            "LD DE,#9B27"
+          ],
+          [
+            56746,
+            "LD BC,#0048"
+          ]
+        ],
+        "actual_entry_through_prefix_required": true,
+        "source_destination_and_code_accessible_required": true,
+        "stack_aliases_and_direct_entry_at_LDIR_excluded": true,
+        "all_normal_callers_and_modified_operands_proved": false
+      }
+    },
+    {
+      "region": "StationExit",
+      "PC": 16939,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [],
+      "certificate": {
+        "prefix_start": 16930,
+        "HL": 16968,
+        "DE": 23773,
+        "BC": 9,
+        "range_end_exclusive": [
+          23773,
+          23782
+        ],
+        "original_prefix_entry_required": true
+      }
+    },
+    {
+      "region": "StationExit",
+      "PC": 16960,
+      "operation": "LDIR",
+      "potentially_touched_numeric_addresses": [
+        39883,
+        39884
+      ],
+      "certificate": {
+        "prefix_start": 16951,
+        "HL": 16384,
+        "DE": 39869,
+        "BC": 512,
+        "range_end_exclusive": [
+          39869,
+          40381
+        ],
+        "original_prefix_entry_required": true
+      }
+    }
+  ],
+  "ordinary_sites_excluding_index_destinations": 62,
+  "overlapping_ordinary_sites": [
+    {
+      "region": "Action",
+      "PC": 16958,
+      "length": 481
+    },
+    {
+      "region": "StationExit",
+      "PC": 16960,
+      "length": 512
+    }
+  ],
+  "inactive_temporary_wrapper_sites_not_reclassified": [
+    56053,
+    56072,
+    56083,
+    56091,
+    56123,
+    56152
+  ],
+  "ordinary_certificates_are_conditions_not_global_reachability": true,
+  "odd_model_indices_stack_generated_scalar_and_DMA_writes_exhausted": false,
+  "CPU_execution": false,
+  "inherited_CPU_evidence_scope": "8_original_PANEL_profiles_in_historical_parent",
+  "assembly_executed": false,
+  "native_execution": false
+}

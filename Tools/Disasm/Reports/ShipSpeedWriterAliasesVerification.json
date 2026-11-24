@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "producer_sha256": "cf9b10816ff9216a74865f271fc7823caac13ed70ab153e19233b43ceae56021",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+  "Text_instructions_checked": 1325,
+  "imported_helpers_sha256": {
+    "CheckIndexedWriters.py": "ccc69be2d44069048b088bc717858c8b99a10c9fd5dafa226216bbf3955c556c",
+    "CheckGeometryReturnEntries.py": "d1fb8a53d96fe14462fa900d1e1aa801f92ce18130ae30ef1851b2ee10ea2330"
+  },
+  "profiles": [
+    {
+      "record": 0,
+      "target": 38917,
+      "selector_number": 65296,
+      "original_byte": 130,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 1,
+      "target": 38922,
+      "selector_number": 65301,
+      "original_byte": 120,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 2,
+      "target": 38927,
+      "selector_number": 65306,
+      "original_byte": 140,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 3,
+      "target": 38932,
+      "selector_number": 65311,
+      "original_byte": 110,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 4,
+      "target": 38937,
+      "selector_number": 65316,
+      "original_byte": 90,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 5,
+      "target": 38942,
+      "selector_number": 65321,
+      "original_byte": 100,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    },
+    {
+      "record": 6,
+      "target": 38947,
+      "selector_number": 65326,
+      "original_byte": 70,
+      "captured_values": 256,
+      "current_marker_variants_per_capture": 2
+    }
+  ],
+  "factory_cases": 1792,
+  "arithmetic_invocations": 50176,
+  "original_factory_reader_and_store_executed": true,
+  "factory_does_not_write_target": true,
+  "exact_Invoke_RAM_write_sequence_checked": true,
+  "captured_operand_and_current_marker_distinguished": true,
+  "all_256_initial_field_values_checked": true,
+  "explicit_numeric_text_stack_and_fixed_LANG_window_prepared": true,
+  "token_dispatch_and_original_game_path_executed": false,
+  "native_large_index_reachability_or_speed_units_proved": false,
+  "global_nonuse_or_all_writers_proved": false,
+  "interrupts_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

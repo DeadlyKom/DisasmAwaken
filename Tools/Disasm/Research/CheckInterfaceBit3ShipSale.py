@@ -1,0 +1,195 @@
+"""Парное исполнение продажи с изменением только бита 3 исходных Flags.
+
+Документация: ../../../Docs/ItemToggle.md#бит-3-в-парном-исполнении-продажи
+"""
+from contextlib import redirect_stdout
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+
+import CheckShipSaleMouseOrigin as sale
+from skoolkit.simutils import PC, SP, A, F
+
+
+ROOT = Path(__file__).resolve().parents[3]
+REPORTS = ROOT / 'Tools/Disasm/Reports'
+FLAGS = tuple(0x3101 + 16 * index for index in range(46))
+CACHE = 0x0A20
+SAVED_AF = (0x1C3D, 0x1C3E)
+
+
+def compare(left, right):
+    # На каждой границе сравниваются все регистры и физические банки.
+    assert left['registers'] == right['registers'], 'Различаются регистры CPU'
+    assert left['page'] == right['page'], 'Различается порт страниц'
+    differences = []
+    unexpected = []
+    for bank, (before, after) in enumerate(zip(left['banks'], right['banks'])):
+        for offset, (a, b) in enumerate(zip(before, after)):
+            if a == b:
+                continue
+            difference = dict(bank=bank, offset=offset, baseline=a, bit3_set=b)
+            differences.append(difference)
+            flag_copy = bank == 0 and (offset in FLAGS or offset == CACHE) and a ^ b == 8
+            # Остаток AF допускается только после наблюдённого PUSH и точного POP.
+            restored_AF_residue = (bank == 2 and offset in SAVED_AF
+                                   and left['last_restored_AF'] is not None
+                                   and right['last_restored_AF'] is not None)
+            if not (flag_copy or restored_AF_residue):
+                unexpected.append(difference)
+    assert all(left['banks'][0][offset] ^ right['banks'][0][offset] == 8 for offset in FLAGS)
+    assert left['banks'][5][:0x1B00] == right['banks'][5][:0x1B00]
+    return dict(PC=left['registers'][PC], page=left['page'],
+                registers_sha256=sha256(json.dumps(left['registers']).encode()).hexdigest(),
+                screen_sha256=sha256(left['banks'][5][:0x1B00]).hexdigest(),
+                baseline_bank_sha256=[sha256(bank).hexdigest() for bank in left['banks']],
+                bit3_set_bank_sha256=[sha256(bank).hexdigest() for bank in right['banks']],
+                baseline_last_restored_AF=left['last_restored_AF'],
+                bit3_set_last_restored_AF=right['last_restored_AF'],
+                actual_differences=differences, unexpected_differences=unexpected)
+
+
+def check():
+    opening = sale.opening
+    original_loader = opening.check_intro_transition
+    retained = {name: (REPORTS / name).read_bytes() for name in (
+        'ShipSaleMouseOriginVerification.json', 'ShipCallbackFirstPressChordVerification.json')}
+    variants = []
+    try:
+        for mask in (0, 8):
+            snapshots = []
+            watched_writes = []
+            AF_saves = []
+            pending_AF = None
+            last_restored_AF = None
+            initial_flags = []
+            active = False
+
+            def capture(cpu):
+                assert pending_AF is None, 'Граница кадра внутри сохранения AF обработчиком IRQ'
+                if last_restored_AF is not None:
+                    assert (cpu.memory.banks[2][0x1C3D] +
+                            256 * cpu.memory.banks[2][0x1C3E]) == last_restored_AF
+                snapshots.append(dict(registers=list(cpu.registers), page=cpu.memory.o7ffd,
+                                      last_restored_AF=last_restored_AF,
+                                      banks=tuple(bytes(bank) for bank in cpu.memory.banks)))
+
+            def loader(*args, **kwargs):
+                original_probe = kwargs['cpu_probe']
+                original_phase = kwargs['flight_check']
+
+                def probe(cpu):
+                    original_probe(cpu)
+                    for opcode, original in enumerate(tuple(cpu.opcodes)):
+                        def execute(original=original):
+                            nonlocal pending_AF, last_restored_AF
+                            # Наблюдатель ничего не меняет в состоянии исполняемой машины.
+                            if active and cpu.registers[PC] == 0x9A81 and cpu.memory.o7ffd & 7 == 0:
+                                capture(cpu)
+                            pc, sp = cpu.registers[PC], cpu.registers[SP]
+                            before = bytes(cpu.memory.banks[2][0x1C3D:0x1C3F])
+                            if active and pc == 0x9AF6:
+                                # Исходный PUSH AF создаёт слово SavedAF собственного стека IRQ.
+                                assert sp == 0x9C3F and cpu.memory[pc] == 0xF5
+                                assert pending_AF is None
+                                pending_AF = 256 * cpu.registers[A] + cpu.registers[F]
+                            if active and pc == 0x9C07:
+                                # Исходный POP AF должен вернуть именно сохранённую пару.
+                                assert sp == 0x9C3D and cpu.memory[pc] == 0xF1
+                                assert pending_AF == int.from_bytes(before, 'little')
+                            original()
+                            after = bytes(cpu.memory.banks[2][0x1C3D:0x1C3F])
+                            if active and before != after:
+                                assert pc == 0x9AF6
+                                watched_writes.append(dict(PC=pc, SP=sp,
+                                                           before=before.hex(), after=after.hex(),
+                                                           boundary_index=len(snapshots)))
+                            if active and pc == 0x9AF6:
+                                assert int.from_bytes(after, 'little') == pending_AF
+                            if active and pc == 0x9C07:
+                                assert 256 * cpu.registers[A] + cpu.registers[F] == pending_AF
+                                last_restored_AF = pending_AF
+                                AF_saves.append(dict(boundary_index=len(snapshots),
+                                                     saved_and_restored_AF=pending_AF))
+                                pending_AF = None
+                        cpu.opcodes[opcode] = execute
+
+                def phase(cpu, *phase_args, **phase_kwargs):
+                    nonlocal active
+                    assert cpu.memory.o7ffd & 7 == 0
+                    # Варьируется только бит 3 полей уже загруженной исходной таблицы.
+                    for offset in FLAGS:
+                        address = 0xC000 + offset
+                        value = cpu.memory[address]
+                        assert value & 8 == 0
+                        initial_flags.append(value)
+                        cpu.memory[address] = value | mask
+                    active = True
+                    result = original_phase(cpu, *phase_args, **phase_kwargs)
+                    capture(cpu)
+                    active = False
+                    return result
+
+                kwargs.update(cpu_probe=probe, flight_check=phase)
+                return original_loader(*args, **kwargs)
+
+            opening.check_intro_transition = loader
+            with redirect_stdout(io.StringIO()):
+                result = sale.check()
+            variants.append(dict(mask=mask, snapshots=snapshots, initial_flags=initial_flags,
+                                 watched_writes=watched_writes,
+                                 AF_saves=AF_saves,
+                                 transaction=result['transaction'], frames=result['frames'],
+                                 original_disk_sha256=result['original_disk_sha256']))
+    finally:
+        opening.check_intro_transition = original_loader
+        # Результаты исходного сценария не подменяются результатами изменённой RAM.
+        for name, data in retained.items():
+            (REPORTS / name).write_bytes(data)
+
+    baseline, changed = variants
+    assert baseline['initial_flags'] == changed['initial_flags']
+    assert baseline['transaction'] == changed['transaction']
+    assert baseline['frames'] == changed['frames']
+    assert baseline['original_disk_sha256'] == changed['original_disk_sha256']
+    assert len(baseline['snapshots']) == len(changed['snapshots']) > 1
+    boundaries = [compare(left, right) for left, right in zip(
+        baseline['snapshots'], changed['snapshots'])]
+    for name, data in retained.items():
+        assert (REPORTS / name).read_bytes() == data
+    report = dict(passed=not any(row['unexpected_differences'] for row in boundaries),
+                  producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  dependency_sha256={Path(module.__file__).name:
+                      sha256(Path(module.__file__).read_bytes()).hexdigest()
+                      for module in (sale, opening)},
+                  original_disk_sha256=baseline['original_disk_sha256'],
+                  varied_RAM_flag_addresses=[0xC000 + offset for offset in FLAGS],
+                  original_flag_values=baseline['initial_flags'],
+                  cached_flag_address=0xCA20, permitted_difference_mask=8,
+                  compared_boundaries=len(boundaries), boundaries=boundaries,
+                  watched_physical_address=dict(bank=2, offset=0x1C3D, CPU_address=0x9C3D),
+                  baseline_watched_writes=baseline['watched_writes'],
+                  bit3_set_watched_writes=changed['watched_writes'],
+                  baseline_IRQ_AF_saves=baseline['AF_saves'],
+                  bit3_set_IRQ_AF_saves=changed['AF_saves'],
+                  IRQ_saved_AF_residue_separately_accounted=True,
+                  transaction=baseline['transaction'], sale_frames=baseline['frames'],
+                  full_registers_equal_at_every_boundary=True,
+                  all_eight_banks_compared_at_every_boundary=True,
+                  screens_equal_at_every_boundary=True,
+                  original_scenario_reports_restored=True,
+                  deliberate_RAM_data_variation=True, trdos_calls_substituted=False,
+                  all_inputs_or_intermediate_instruction_states_proved=False,
+                  global_bit3_unused_proved=False,
+                  assembly_executed=False, native_execution=False)
+    (REPORTS / 'InterfaceBit3ShipSaleVerification.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('Бит 3 Flags, продажа: границ', len(boundaries),
+          'кадров продажи', len(baseline['frames']), 'регистры и экран совпадают',
+          'необъяснённых различий', sum(len(row['unexpected_differences']) for row in boundaries))
+    return report
+
+
+if __name__ == '__main__':
+    check()

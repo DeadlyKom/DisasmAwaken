@@ -29,6 +29,98 @@ def destination(raw):
     return register, value if value < 128 else value - 256, cursor + 1
 
 
+def linked_index_sources(sites, flow):
+    """Источники всех исходных IX/IY-записей #0B, без предположения о базе."""
+    code = {row['address']: row for group in flow if group['name'] == 'Action'
+            for row in group['instructions']}
+    groups = {
+        'record_filter_result': (0x6562, 0x657B, 0x65C2, 0x65F4, 0x6623),
+        'candidate_list_or_retained_choice': (0xE930, 0xF150, 0xF2A1, 0xF6C5),
+        'parent_LinkedIndex': (0xE905,),
+        'parent_Phase0OrLink': (0xF47D,),
+        'converted_record_address': (0xE832, 0xF592),
+        'LinkOverride_except_FF': (0x6631,),
+        'zero_after_XOR': (0x6117, 0x7900),
+    }
+    kinds = {pc: kind for kind, pcs in groups.items() for pc in pcs}
+    expected_prefixes = {
+        0x6562: (0x655E, ('CALL #E729', 'RET Z', 'LD (IX+#0B),A')),
+        0x657B: (0x6577, ('CALL #E70D', 'RET Z', 'LD (IX+#0B),A')),
+        0x65C2: (0x65BE, ('CALL #E745', 'RET Z', 'LD (IX+#0B),A')),
+        0x65F4: (0x65F0, ('CALL #E745', 'RET Z', 'LD (IX+#0B),A')),
+        0x6623: (0x661F, ('CALL #E6E2', 'RET Z', 'LD (IX+#0B),A')),
+        0xE930: (0xE929, ('CALL #E9C2', 'LD (IX+#0A),#0E', 'LD (IX+#0B),A')),
+        0xF150: (0xF149, ('CALL #E9C2', 'LD (IX+#0A),#0E', 'LD (IX+#0B),A')),
+        0xF2A1: (0xF29A, ('CALL #E9C2', 'LD (IX+#0A),#0E', 'LD (IX+#0B),A')),
+        0xF6C5: (0xF6C2, ('CALL #E9C2', 'LD (IX+#0B),A')),
+        0xE905: (0xE902, ('LD A,(IX+#0B)', 'LD (IY+#0B),A')),
+        0xF47D: (0xF476, ('LD A,(IX+#0D)', 'LD (IY+#15),#FF', 'LD (IY+#0B),A')),
+        0xE832: (0xE82D, ('POP HL', 'CALL #E6C7', 'POP HL', 'LD (IY+#0B),A')),
+        0xF592: (0xF58F, ('CALL #E6B5', 'LD (IY+#0B),A')),
+    }
+    rows = []
+    for site in sites:
+        if site['displacement'] != 0x0B:
+            continue
+        pc = site['PC']
+        source = (ROOT / site['source']).read_text(encoding='utf-8')
+        if pc == 0x6943:
+            assert 'FActionWideVector.Component2.Byte3' in source
+            rows.append(dict(PC=pc, source=site['source'], operation=site['operation'],
+                field='FActionWideVector.Component2.Byte3', value_source='H',
+                LinkedIndex_writer=False))
+            continue
+        assert 'FActionRecord.LinkedIndex' in source
+        literal = re.fullmatch(r'LD \((?:IX|IY)\+#0B\),#([0-9A-F]{2})', site['operation'])
+        kind = 'literal' if literal else kinds[pc]
+        row = dict(PC=pc, source=site['source'], operation=site['operation'],
+            field='FActionRecord.LinkedIndex', LinkedIndex_writer=True, value_source=kind)
+        if pc in expected_prefixes:
+            cursor, expected = expected_prefixes[pc]
+            prefix = []
+            for operation in expected:
+                instruction = code[cursor]
+                assert instruction['operation'] == operation
+                prefix.append(instruction)
+                cursor += len(bytes.fromhex(instruction['hex']))
+            assert prefix[-1]['address'] == pc
+            row['value_source_prefix'] = prefix
+        if literal:
+            value = int(literal[1], 16)
+            assert value in (0x1A, 0xFF)
+            row['value'] = value
+        elif kind == 'zero_after_XOR':
+            # Проверка непрерывного пути от XOR A допускает только загрузки,
+            # сохраняющие A, поэтому ноль не выводится из одного имени функции.
+            sequence = sorted((r for address, r in code.items() if address <= pc),
+                              key=lambda r: r['address'])
+            zero = max(i for i, r in enumerate(sequence) if r['operation'] == 'XOR A')
+            prefix = sequence[zero:]
+            for prior, following in zip(prefix, prefix[1:]):
+                assert prior['address'] + len(bytes.fromhex(prior['hex'])) == following['address']
+            assert all(r['operation'].startswith('LD ') and not r['operation'].startswith('LD A,')
+                       for r in prefix[1:])
+            row.update(value=0, zero_prefix=prefix)
+        elif kind == 'LinkOverride_except_FF':
+            expected = ('LD A,(IX+#15)', 'INC A', 'RET Z', 'DEC A', 'LD (IX+#0B),A')
+            addresses = (0x662B, 0x662E, 0x662F, 0x6630, 0x6631)
+            assert tuple(code[address]['operation'] for address in addresses) == expected
+            row.update(source_byte_offset=0x15, accepted_source_range=[0, 254],
+                index_range_check_present=False,
+                prefix=[code[address] for address in addresses])
+        rows.append(row)
+    assert len(rows) == 29 and sum(row['LinkedIndex_writer'] for row in rows) == 28
+    assert sum(row['value_source'] == 'literal' for row in rows) == 12
+    assert {row['PC'] for row in rows if row['value_source'] not in ('literal', 'H')} == set(kinds)
+    return dict(indexed_offset_0B_sites=29, record_LinkedIndex_sites=28,
+        independent_wide_vector_site=0x6943,
+        value_source_counts=dict(sorted(Counter(row['value_source'] for row in rows
+            if row['LinkedIndex_writer']).items())), sites=rows,
+        domain_00_to_1A_or_FF_preserved_by_all_writers_proved=False,
+        indirect_word_block_stack_or_generated_writers_exhausted=False,
+        IX_IY_runtime_base_provenance_not_assumed=True)
+
+
 def inspect():
     reports = ROOT / 'Tools/Disasm/Reports'
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
@@ -82,7 +174,8 @@ def inspect():
         indexed_store_count=len(sites), owner_count=59,
         displacement_counts=dict(sorted(Counter(row['displacement'] for row in sites).items())),
         registered_mutable_displacement_site_count=sum(bool(row['registered_displacement_writers']) for row in sites),
-        sites=sites, raw_and_textual_write_decoders_agree=True, decoder_controls=8,
+        sites=sites, linked_index_value_sources=linked_index_sources(sites, flow),
+        raw_and_textual_write_decoders_agree=True, decoder_controls=8,
         original_displacements_27_to_3F_absent=True,
         IX_IY_record_base_provenance_not_assumed=True,
         all_runtime_displacement_or_opcode_writers_exhausted=False,

@@ -63,6 +63,123 @@
   "complete_document_present": false,
   "assembly_executed": false,
   "native_execution": false,
+  "source_script_sha256": "e4911e27df2eaef138b230a91028629f88b7e5102fd255fad4d86733356b7604",
+  "order_description_size_mismatch": {
+    "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+    "member": "awk6.trd",
+    "source": "DATA_M  a",
+    "source_sha256": "3fa64e86ce68bf92757fff2e2384a3c681e9537ccb105c20f0a39cc4dc9fe3bf",
+    "source_lines": [
+      {
+        "line": 877,
+        "raw_hex": "4f52444552",
+        "text": "ORDER"
+      },
+      {
+        "line": 878,
+        "raw_hex": "068c05670683234646",
+        "text": "\u0006М\u0005g\u0006Г#FF"
+      },
+      {
+        "line": 879,
+        "raw_hex": "068c056906833135",
+        "text": "\u0006М\u0005i\u0006Г15"
+      },
+      {
+        "line": 880,
+        "raw_hex": "068c05670683234646",
+        "text": "\u0006М\u0005g\u0006Г#FF"
+      },
+      {
+        "line": 881,
+        "raw_hex": "068c056906833135",
+        "text": "\u0006М\u0005i\u0006Г15"
+      },
+      {
+        "line": 882,
+        "raw_hex": "068c05670683234646",
+        "text": "\u0006М\u0005g\u0006Г#FF"
+      },
+      {
+        "line": 883,
+        "raw_hex": "068c056906833135",
+        "text": "\u0006М\u0005i\u0006Г15"
+      },
+      {
+        "line": 884,
+        "raw_hex": "068c05670683234646",
+        "text": "\u0006М\u0005g\u0006Г#FF"
+      },
+      {
+        "line": 885,
+        "raw_hex": "068c056906833135",
+        "text": "\u0006М\u0005i\u0006Г15"
+      },
+      {
+        "line": 886,
+        "raw_hex": "84808d8d9b85208e208c88919188208f8e20848e919280828a85",
+        "text": "ДАННЫЕ О МИССИ ПО ДОСТАВКЕ"
+      },
+      {
+        "line": 887,
+        "raw_hex": "84808d8d9b85208a93848020848e9192808288929c28325729",
+        "text": "ДАННЫЕ КУДА ДОСТАВИТЬ(2W)"
+      },
+      {
+        "line": 888,
+        "raw_hex": "84808d8d9b85208290858c858d882028325729208a20918a8e8b9c8a8820848e9192808288929c",
+        "text": "ДАННЫЕ ВРЕМЕНИ (2W) К СКОЛЬКИ ДОСТАВИТЬ"
+      },
+      {
+        "line": 889,
+        "raw_hex": "84808d8d9b85208290858c2e202832572920828e20918a8e8b9c8a8e209183858d8590888b88",
+        "text": "ДАННЫЕ ВРЕМ. (2W) ВО СКОЛЬКО СГЕНЕРИЛИ"
+      },
+      {
+        "line": 890,
+        "raw_hex": "84858d9c838820285729",
+        "text": "ДЕНЬГИ (W)"
+      },
+      {
+        "line": 891,
+        "raw_hex": "828591202842292c85918b882081889220373d312c928e208c8891889f2082879f9280",
+        "text": "ВЕС (B),ЕСЛИ БИТ 7=1,ТО МИСИЯ ВЗЯТА"
+      },
+      {
+        "line": 892,
+        "raw_hex": "88208e928a808793208d85208f8e848b85868892",
+        "text": "И ОТКАЗУ НЕ ПОДЛЕЖИТ"
+      },
+      {
+        "line": 893,
+        "raw_hex": "8d8e8c8590208f8b808d85929b20284229",
+        "text": "НОМЕР ПЛАНЕТЫ (B)"
+      },
+      {
+        "line": 894,
+        "raw_hex": "85918b88208f8590829b892081808992203d2023464620928e208d8592208e9084859080",
+        "text": "ЕСЛИ ПЕРВЫЙ БАЙТ = #FF ТО НЕТ ОРДЕРА"
+      }
+    ],
+    "declared_records": 4,
+    "declared_record_bytes": 16,
+    "actual_current_record_bytes": 16,
+    "current_file_offset": 15432,
+    "current_physical_bytes_sha256": "099eef74b197487ae6e9d0a0f3cc678d7a0863f1c5a04e1c97bec0e51e7cfc01",
+    "full_archive_description_body_widths": [
+      4,
+      4,
+      4,
+      2,
+      1,
+      1
+    ],
+    "full_archive_description_bytes_with_marker": 17,
+    "embedded_note_ends_mid_weight_comment": true,
+    "archived_planet_byte_is_beyond_declared_record_if_fields_are_sequential": true,
+    "current_field_offsets_or_marker_semantics_proved": false,
+    "original_record_size_or_game_code_modified": false
+  },
   "historical_inspection_preserved": true,
   "current_source_kind": "binary_resource"
 }

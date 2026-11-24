@@ -1,0 +1,1647 @@
+{
+  "passed": true,
+  "producer_sha256": "5c1aa2e02ca74091cfca83c3ef4dbb8a5490fb10993c567f970815b230009fb1",
+  "parent_sha256": "374da3702616785eeb80caf67fe6452f2b491c1e62972f19b89bcbf8932b7946",
+  "historical_parent_report_sha256": "552314884dbe098614fc64a37bfd839a817db0cb275a512cf01d2f57c3ef7021",
+  "parent_result_unchanged": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "underlying_result_sha256": "3fc8b06e0e631a74d334569b59ccbbd57efaf51ab74fc0e24b646f3338ac4ba1",
+  "station_addresses": [
+    39172,
+    39173,
+    39175,
+    39177
+  ],
+  "flight_addresses": [
+    40070,
+    40071,
+    40073,
+    40075
+  ],
+  "physical_bank": 2,
+  "phase_snapshots": [
+    {
+      "phase": "station",
+      "PC": 39553,
+      "station": [
+        80,
+        255,
+        0,
+        0
+      ],
+      "flight": [
+        7,
+        7,
+        177,
+        58
+      ]
+    },
+    {
+      "phase": "departure",
+      "PC": 16896,
+      "station": [
+        80,
+        255,
+        0,
+        0
+      ],
+      "flight": [
+        7,
+        7,
+        177,
+        58
+      ]
+    },
+    {
+      "phase": "flight",
+      "PC": 43102,
+      "station": [
+        13,
+        16,
+        22,
+        28
+      ],
+      "flight": [
+        80,
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "flight_end",
+      "PC": 43102,
+      "station": [
+        13,
+        16,
+        22,
+        28
+      ],
+      "flight": [
+        80,
+        255,
+        0,
+        0
+      ]
+    }
+  ],
+  "accesses": [
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 26445,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 26445,
+      "value": 129,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 26464,
+      "value": 31,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 26594,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27434,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27436,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27438,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27440,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 27456,
+      "value": 69,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 26445,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 26445,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 26464,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 26586,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 26592,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27434,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27436,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27438,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27440,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 27456,
+      "value": 71,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 26445,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 26445,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 26464,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 26586,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 26592,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27434,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27436,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27438,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27440,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 27456,
+      "value": 74,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 26445,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 26445,
+      "value": 132,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 26464,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 26586,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 26592,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27434,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27436,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27438,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27440,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 27456,
+      "value": 80,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 26445,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 26445,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 26464,
+      "value": 9,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40070,
+      "PC": 27456,
+      "value": 74,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 26445,
+      "value": 3,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 26445,
+      "value": 131,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 26464,
+      "value": 49,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 26586,
+      "value": 34,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 26586,
+      "value": 228,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40071,
+      "PC": 27456,
+      "value": 76,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26445,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26445,
+      "value": 132,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26464,
+      "value": 54,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26586,
+      "value": 34,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26586,
+      "value": 227,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 26586,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40073,
+      "PC": 27456,
+      "value": 81,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 25894,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 26445,
+      "value": 5,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 26445,
+      "value": 133,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 26464,
+      "value": 59,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 26586,
+      "value": 34,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 26586,
+      "value": 228,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "read",
+      "address": 40075,
+      "PC": 27456,
+      "value": 84,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 16364,
+      "value": 80,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 26188,
+      "value": 31,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 26426,
+      "value": 1,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 26426,
+      "value": 129,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 26596,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 27171,
+      "value": 235,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 27444,
+      "value": 69,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39172,
+      "PC": 28063,
+      "value": 162,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 16364,
+      "value": 255,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 26192,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 26426,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 26426,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 26598,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 27171,
+      "value": 134,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 27444,
+      "value": 71,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39173,
+      "PC": 28063,
+      "value": 236,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 16364,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 26192,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 26426,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 26426,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 26598,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 27171,
+      "value": 217,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 27444,
+      "value": 74,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39175,
+      "PC": 28063,
+      "value": 235,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 16364,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 26192,
+      "value": 41,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 26426,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 26426,
+      "value": 132,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 26598,
+      "value": 255,
+      "count": 4
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 27171,
+      "value": 44,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 27444,
+      "value": 80,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 39177,
+      "PC": 28063,
+      "value": 234,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 16364,
+      "value": 7,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 26188,
+      "value": 9,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 26445,
+      "value": 2,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 26445,
+      "value": 130,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 26566,
+      "value": 59,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 26566,
+      "value": 60,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 27171,
+      "value": 134,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 27456,
+      "value": 74,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40070,
+      "PC": 28063,
+      "value": 166,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 16364,
+      "value": 7,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 26192,
+      "value": 49,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 26445,
+      "value": 3,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 26445,
+      "value": 131,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 26570,
+      "value": 34,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 26570,
+      "value": 228,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 27171,
+      "value": 44,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 27456,
+      "value": 76,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40071,
+      "PC": 28063,
+      "value": 240,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 16364,
+      "value": 177,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 26192,
+      "value": 54,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 26445,
+      "value": 4,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 26445,
+      "value": 132,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 26598,
+      "value": 34,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 26598,
+      "value": 227,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 27171,
+      "value": 134,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 27456,
+      "value": 81,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40073,
+      "PC": 28063,
+      "value": 239,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 16364,
+      "value": 58,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 25947,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 26192,
+      "value": 59,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 26445,
+      "value": 5,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 26445,
+      "value": 133,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 26570,
+      "value": 34,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 26570,
+      "value": 228,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 27163,
+      "value": 255,
+      "count": 2
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 27171,
+      "value": 217,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 27456,
+      "value": 84,
+      "count": 1
+    },
+    {
+      "phase": "before_station",
+      "mode": "write",
+      "address": 40075,
+      "PC": 28063,
+      "value": 239,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 39172,
+      "PC": 16364,
+      "value": 13,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 39173,
+      "PC": 16364,
+      "value": 16,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 39175,
+      "PC": 16364,
+      "value": 22,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 39177,
+      "PC": 16364,
+      "value": 28,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40070,
+      "PC": 16364,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40070,
+      "PC": 16960,
+      "value": 80,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40071,
+      "PC": 16364,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40071,
+      "PC": 16960,
+      "value": 255,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40073,
+      "PC": 16364,
+      "value": 100,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40073,
+      "PC": 16960,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40075,
+      "PC": 16364,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "departure",
+      "mode": "write",
+      "address": 40075,
+      "PC": 16960,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "flight",
+      "mode": "read",
+      "address": 39172,
+      "PC": 45150,
+      "value": 13,
+      "count": 11
+    },
+    {
+      "phase": "flight",
+      "mode": "read",
+      "address": 39172,
+      "PC": 45156,
+      "value": 13,
+      "count": 15
+    },
+    {
+      "phase": "flight",
+      "mode": "read",
+      "address": 39172,
+      "PC": 51685,
+      "value": 13,
+      "count": 2
+    },
+    {
+      "phase": "flight",
+      "mode": "read",
+      "address": 39175,
+      "PC": 31622,
+      "value": 22,
+      "count": 3
+    },
+    {
+      "phase": "station",
+      "mode": "read",
+      "address": 39172,
+      "PC": 32432,
+      "value": 80,
+      "count": 1
+    },
+    {
+      "phase": "station",
+      "mode": "read",
+      "address": 39173,
+      "PC": 32432,
+      "value": 255,
+      "count": 1
+    },
+    {
+      "phase": "station",
+      "mode": "read",
+      "address": 39175,
+      "PC": 32432,
+      "value": 0,
+      "count": 1
+    },
+    {
+      "phase": "station",
+      "mode": "read",
+      "address": 39177,
+      "PC": 32432,
+      "value": 0,
+      "count": 1
+    }
+  ],
+  "completed_flight_frames": 256,
+  "station_phase_begins_at_loader_callback_after_baseline_frames": true,
+  "observer_controls": {
+    "separate_memory": true,
+    "reads_and_unchanged_value_writes": 16
+  },
+  "transferred_unknown_bytes_preserved": true,
+  "no_flight_CPU_access_to_transferred_unknown_bytes": true,
+  "phase_totals": [
+    {
+      "phase": "before_station",
+      "reads": 120,
+      "writes": 110
+    },
+    {
+      "phase": "station",
+      "reads": 4,
+      "writes": 0
+    },
+    {
+      "phase": "departure",
+      "reads": 0,
+      "writes": 12
+    },
+    {
+      "phase": "flight",
+      "reads": 31,
+      "writes": 0
+    }
+  ],
+  "scene_stack_and_PC_not_assigned": true,
+  "metadata_reads_excluded": true,
+  "normal_ROM_loader_and_mouse_departure": true,
+  "original_field_purpose_or_global_nonuse_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

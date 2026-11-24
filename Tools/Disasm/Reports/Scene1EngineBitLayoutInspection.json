@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "fd063c1bca775a410015e7f49c8391873bd07caa5df808bb04fd54bfc81d5b8e",
+  "plane_decoder_sha256": "e06510e82fba8bde346c2b417295ec5ddc918d5bde68822688c338c3549eb26f",
+  "reused_consumer_report": "Tools/Disasm/Reports/Scene1ArchiveConsumerVerification.json",
+  "reused_consumer_report_sha256": "261d14ab5c0fa61e002d71ba486d50623ea4608ef6af0cd9808b6b876720aa99",
+  "original_ENGINE_source_comparison": [
+    1325,
+    653
+  ],
+  "scene_record_address": 19019,
+  "pitch_bytes": 92,
+  "useful_width_bytes": 90,
+  "source_rows": 203,
+  "linear_useful_width_bits": 720,
+  "linear_pitch_bits": 736,
+  "study_plane_width": 368,
+  "study_plane_consumed_width": 360,
+  "camera_windows": 708,
+  "distinct_source_bytes": 18270,
+  "selected_pixel_bits_checked": 146160,
+  "row_trailing_bytes": 2,
+  "trailing_bytes_not_read_by_ShowViewport": 406,
+  "screen_bit_formula": "offset=92*(ViewY+191-y)+ViewX+(x//8), mask=0x80>>(x&7)",
+  "plane_formula": "p=(ViewX+(x//8))&1, plane_x=8*((ViewX+(x//8))//2)+(x&7)",
+  "middle_screen_rows": [
+    15,
+    24
+  ],
+  "middle_screen_byte_columns": [
+    15,
+    16
+  ],
+  "trailing_bytes_globally_unused_proved": false,
+  "SourceRows_all_consumers_proved": false,
+  "CPU_consumer_reexecuted": false,
+  "runtime_palette_or_temporal_combination_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

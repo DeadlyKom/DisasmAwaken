@@ -1,0 +1,244 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "script_sha256": "1fc12894cae75378fe0bf4611a4613ea367307561f8681d78cd6b75a56b172d8",
+  "LANG_sha256": "92f1f656d150b82844697329625d4fea9607f9a62181e8558091f6594e4a27b1",
+  "profiles": [
+    {
+      "default_index": 143,
+      "target": 39280,
+      "before": [
+        5,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "after": [
+        4,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39280,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    },
+    {
+      "default_index": 144,
+      "target": 39282,
+      "before": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "after": [
+        42,
+        0,
+        4,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39282,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    },
+    {
+      "default_index": 145,
+      "target": 39284,
+      "before": [
+        42,
+        0,
+        5,
+        10,
+        5,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "after": [
+        42,
+        0,
+        5,
+        10,
+        4,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39284,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    },
+    {
+      "default_index": 146,
+      "target": 39286,
+      "before": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        5,
+        30,
+        35,
+        40,
+        45
+      ],
+      "after": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        4,
+        30,
+        35,
+        40,
+        45
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39286,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    },
+    {
+      "default_index": 147,
+      "target": 39288,
+      "before": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        5,
+        40,
+        45
+      ],
+      "after": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        4,
+        40,
+        45
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39288,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    },
+    {
+      "default_index": 148,
+      "target": 39290,
+      "before": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        5
+      ],
+      "after": [
+        42,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        4
+      ],
+      "writes": [
+        {
+          "PC": 50868,
+          "address": 39290,
+          "value": 4
+        }
+      ],
+      "instructions": 7073
+    }
+  ],
+  "original_interpreter_and_original_event10_script_executed": true,
+  "desired_order_value_not_written_by_fixture_after_entry": true,
+  "index_and_initial_target_prepared": true,
+  "normal_UI_reachability_of_indices_proved": false,
+  "odd_order_addresses_reachable_by_this_default_g_writer": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

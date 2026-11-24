@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "59428f6f90df814297c5575a45ba9bb01482dbf11f707cd25b653227a5c206f7",
+  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "CPU_cases": 4096,
+  "entry": 51758,
+  "exit": 16383,
+  "instructions_redecoded": 14,
+  "count_domain": [
+    0,
+    255
+  ],
+  "old_upper_nibbles": 16,
+  "old_lower_nibble_irrelevant_by_original_AND_F0": true,
+  "effective_consumer_count": "N = B & 15",
+  "consumer_prefix": "Order[k] = 5*k, 0 <= k < N",
+  "exact_full_64K_and_all_write_events_checked": true,
+  "count_collection_and_backward_cursor_search_executed": false,
+  "excludes_malformed_prefix_immediately_after_this_suffix": true,
+  "proves_physical_capacity_or_safe_overflow": false,
+  "proves_no_other_writers_or_global_dispatch_safety": false,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

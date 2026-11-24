@@ -2,6 +2,17 @@
   "passed": true,
   "original_pairs": 81,
   "valid_dispatch_cases": 81,
+  "producer_sha256": "2c8b2bd0b843584d0642c6844729764d1c8ae479c3dc6f055f9705892c6c57b7",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_payload_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "dependencies_sha256": {
+    "Tools/Disasm/Research/CheckClipSegment.py": "551f25e4edfca0122acfd917cccc8050e349ecc0408cdd253b63988b1ffdde56",
+    "Tools/Disasm/Research/CheckInitialZeroTailAccesses.py": "04b6ff1afeb751992d034586df7e4ea28b97c1756064d1a90f35ddea4ca35087",
+    "Tools/Disasm/Research/CheckStationFlightCycle.py": "17dc3e7fe6f4c21c295c71034c739c538d2b845e56b15c5a6dbea6172f45d75b",
+    "Source/Map/DispatchMapClipEdge.asm": "5d906302cfde66ed73ea20cf8c3f0e5c7a43476517d21cf4a8f8b1d6212424e8",
+    "Source/Map/Data/ClipCornerState.asm": "3c569365af58623623632138cef15089a713d6c36b319c7591f46561be96a1e6"
+  },
+  "original_target_report_sha256": "d797da19ea19eb18ec42600d0ee6b06222845b634cdca1611b3bf96b516035e1",
   "effective_indices": [
     0,
     16,
@@ -78,6 +89,25 @@
     170
   ],
   "all_index_reads": 256,
+  "SeenFlags_table_alias": {
+    "address": 56889,
+    "table_index": 57,
+    "low_reader_PC": 54482,
+    "high_reader_PC": 54484,
+    "high_address": 57145,
+    "original_high_byte": 0,
+    "cases": 256,
+    "distinct_targets": 256,
+    "first_target": 0,
+    "last_target": 255,
+    "original_byte_preserved_by_dispatch": true,
+    "all_eight_bits_affect_computed_target": true,
+    "target_index_absent_from_valid_73_indices": true,
+    "first_raw_ClipCodes": 195,
+    "second_raw_ClipCodes": 105,
+    "handler_jump_executed": false,
+    "original_game_reachability_proved": false
+  },
   "bank": "KARTA",
   "low_page": 56832,
   "high_page": 57088,

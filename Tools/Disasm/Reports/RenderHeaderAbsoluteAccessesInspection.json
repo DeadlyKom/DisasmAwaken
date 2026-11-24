@@ -1,0 +1,324 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+  "input_report_sha256": {
+    "ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "Functions.json": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4"
+  },
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "checked_instructions_by_phase": {
+    "Basic": 10,
+    "Intro": 1166,
+    "IntroTemplates": 52,
+    "IntroUnpack": 164,
+    "StationBoot": 304,
+    "Station": 11624,
+    "Text": 1325,
+    "Map": 4636,
+    "Help": 65,
+    "Music": 1381,
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632,
+    "Final": 317,
+    "FinalTemplates": 61,
+    "StationExit": 28,
+    "StationFinalExit": 38,
+    "D3D": 4086
+  },
+  "checked_instructions": 50959,
+  "pointer_consumers": [
+    {
+      "region": "Action",
+      "HL_load": 51611,
+      "HL_bit0_read": 51614,
+      "HL_high_byte_replaced_on_short_path": 51624,
+      "HL_high_byte_replaced_on_general_path": 51666,
+      "IY_load": 52005,
+      "IY_bit0_reads": [
+        52009,
+        52045,
+        52122,
+        52199,
+        52283,
+        52363,
+        52443,
+        52506
+      ],
+      "composition_instructions": 527,
+      "IY_preserved_after_load_in_entire_composition": true,
+      "composition_has_no_calls_or_external_jumps": true
+    },
+    {
+      "region": "ThreeD",
+      "HL_load": 51611,
+      "HL_bit0_read": 51614,
+      "HL_high_byte_replaced_on_short_path": 51624,
+      "HL_high_byte_replaced_on_general_path": 51666,
+      "IY_load": 52005,
+      "IY_bit0_reads": [
+        52009,
+        52045,
+        52122,
+        52199,
+        52283,
+        52363,
+        52443,
+        52506
+      ],
+      "composition_instructions": 527,
+      "IY_preserved_after_load_in_entire_composition": true,
+      "composition_has_no_calls_or_external_jumps": true
+    }
+  ],
+  "pointer_consumer_source_sha256": {
+    "Source/Action/BuildRenderCoefficients.asm": "21b87b6fcf0da8679cb7c1665f586586c7779ceba9a62f448886be744247e662",
+    "Source/Action/ComposeRenderMatrix.asm": "42c1be9a171fdedfcd790a4a008163e3eb5f3f501d1daede7b017eeaf33e8709",
+    "Source/ThreeD/BuildRenderCoefficients.asm": "d38bddd25de27807f132a26e2ce89d44461495b4980b65a10d810f08acf1ed4f",
+    "Source/ThreeD/ComposeRenderMatrix.asm": "666c5a70012d613d2dbf936c9f0123cb66c74ed7d7e3c543e82d61f7d4efa5a3"
+  },
+  "known_pointer_bit0_tests": 18,
+  "known_pointer_other_memory_instructions_before_replacement": 0,
+  "decoder_controls": 12,
+  "sites": 12,
+  "counts_by_mode": {
+    "immediate_word": 4,
+    "read": 4,
+    "write": 4
+  },
+  "counts_by_phase": {
+    "Action": 9,
+    "ThreeD": 3
+  },
+  "accesses": [
+    {
+      "region": "Action",
+      "PC": 51611,
+      "slot": 17,
+      "file_offset": 27035,
+      "hex": "218d9b",
+      "operation": "LD HL,#9B8D",
+      "source": "Source/Action/BuildRenderCoefficients.asm",
+      "mode": "immediate_word",
+      "encoded_address": 39821,
+      "width": 0,
+      "touched_header_addresses": [],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 52005,
+      "slot": 17,
+      "file_offset": 27429,
+      "hex": "fd218d9b",
+      "operation": "LD IY,#9B8D",
+      "source": "Source/Action/ComposeRenderMatrix.asm",
+      "mode": "immediate_word",
+      "encoded_address": 39821,
+      "width": 0,
+      "touched_header_addresses": [],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 54729,
+      "slot": 17,
+      "file_offset": 30153,
+      "hex": "3a8e9b",
+      "operation": "LD A,(#9B8E)",
+      "source": "Source/Action/TransformObjectVertices.asm",
+      "mode": "read",
+      "encoded_address": 39822,
+      "width": 1,
+      "touched_header_addresses": [
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 57642,
+      "slot": 17,
+      "file_offset": 33066,
+      "hex": "328e9b",
+      "operation": "LD (#9B8E),A",
+      "source": "Source/Action/RenderSceneFrame.asm",
+      "mode": "write",
+      "encoded_address": 39822,
+      "width": 1,
+      "touched_header_addresses": [
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 57666,
+      "slot": 17,
+      "file_offset": 33090,
+      "hex": "328d9b",
+      "operation": "LD (#9B8D),A",
+      "source": "Source/Action/RenderSceneFrame.asm",
+      "mode": "write",
+      "encoded_address": 39821,
+      "width": 1,
+      "touched_header_addresses": [
+        39821
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 57767,
+      "slot": 17,
+      "file_offset": 33191,
+      "hex": "3a8e9b",
+      "operation": "LD A,(#9B8E)",
+      "source": "Source/Action/RenderSceneFrame.asm",
+      "mode": "read",
+      "encoded_address": 39822,
+      "width": 1,
+      "touched_header_addresses": [
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 57775,
+      "slot": 17,
+      "file_offset": 33199,
+      "hex": "328e9b",
+      "operation": "LD (#9B8E),A",
+      "source": "Source/Action/RenderSceneFrame.asm",
+      "mode": "write",
+      "encoded_address": 39822,
+      "width": 1,
+      "touched_header_addresses": [
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 58527,
+      "slot": 17,
+      "file_offset": 33951,
+      "hex": "2a8d9b",
+      "operation": "LD HL,(#9B8D)",
+      "source": "Source/Action/InsertRenderQueue.asm",
+      "mode": "read",
+      "encoded_address": 39821,
+      "width": 2,
+      "touched_header_addresses": [
+        39821,
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "Action",
+      "PC": 58555,
+      "slot": 17,
+      "file_offset": 33979,
+      "hex": "228d9b",
+      "operation": "LD (#9B8D),HL",
+      "source": "Source/Action/ReadRenderQueue.asm",
+      "mode": "write",
+      "encoded_address": 39821,
+      "width": 2,
+      "touched_header_addresses": [
+        39821,
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 51611,
+      "slot": 19,
+      "file_offset": 2459,
+      "hex": "218d9b",
+      "operation": "LD HL,#9B8D",
+      "source": "Source/ThreeD/BuildRenderCoefficients.asm",
+      "mode": "immediate_word",
+      "encoded_address": 39821,
+      "width": 0,
+      "touched_header_addresses": [],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 52005,
+      "slot": 19,
+      "file_offset": 2853,
+      "hex": "fd218d9b",
+      "operation": "LD IY,#9B8D",
+      "source": "Source/ThreeD/ComposeRenderMatrix.asm",
+      "mode": "immediate_word",
+      "encoded_address": 39821,
+      "width": 0,
+      "touched_header_addresses": [],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    },
+    {
+      "region": "ThreeD",
+      "PC": 54729,
+      "slot": 19,
+      "file_offset": 5577,
+      "hex": "3a8e9b",
+      "operation": "LD A,(#9B8E)",
+      "source": "Source/ThreeD/TransformObjectVertices.asm",
+      "mode": "read",
+      "encoded_address": 39822,
+      "width": 1,
+      "touched_header_addresses": [
+        39822
+      ],
+      "source_header_alias_used": true,
+      "runtime_preparation_context_required": true
+    }
+  ],
+  "explicit_memory_operands_and_immediate_words_only": true,
+  "immediate_word_is_not_memory_access_proof": true,
+  "preceding_word_overlap_included": true,
+  "modified_operands_and_indirect_block_stack_generated_accesses_exhausted": false,
+  "unrelated_phase_address_match_is_not_header_identity": true,
+  "upper_mode_bits_globally_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

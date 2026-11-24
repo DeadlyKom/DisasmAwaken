@@ -1,0 +1,196 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_allocated_bytes": 16128,
+  "D3D_allocated_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_script_sha256": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+  "observer_positive_read_controls": 16384,
+  "observer_positive_same_value_write_controls": 16384,
+  "probe_instructions": [
+    {
+      "pc": 25390,
+      "operation": "LD A,(HL)"
+    },
+    {
+      "pc": 25434,
+      "operation": "LD (HL),A"
+    }
+  ],
+  "bank4_bytes_preserved_per_profile": 16384,
+  "profiles": [
+    {
+      "mode": 0,
+      "steps": 380,
+      "music_calls": 0,
+      "initialization_steps": 0,
+      "bank4_reads": 0,
+      "bank4_writes": 0,
+      "paging_outs": [
+        16,
+        20
+      ]
+    },
+    {
+      "mode": 129,
+      "steps": 650,
+      "music_calls": 1,
+      "initialization_steps": 566,
+      "bank4_reads": 0,
+      "bank4_writes": 0,
+      "paging_outs": [
+        16,
+        19,
+        20
+      ]
+    }
+  ],
+  "original_page": 20,
+  "hardware_return_PC": 20480,
+  "hardware_stack_word_at": 32766,
+  "supplied_input_bits": 0,
+  "pointer_owner": 0,
+  "pointer_update_blocked": false,
+  "hardware_PUSH_PC_supplied": true,
+  "hardware_IM2_entry_or_IRQ_timing_executed": false,
+  "later_music_ticks_checked": true,
+  "music_sequence": {
+    "calls": 5377,
+    "CPU_steps": 4065712,
+    "position_list_loop_verified": true,
+    "positions": [
+      {
+        "tick": 0,
+        "next_position_pointer": 59338
+      },
+      {
+        "tick": 192,
+        "next_position_pointer": 59339
+      },
+      {
+        "tick": 384,
+        "next_position_pointer": 59340
+      },
+      {
+        "tick": 576,
+        "next_position_pointer": 59341
+      },
+      {
+        "tick": 768,
+        "next_position_pointer": 59342
+      },
+      {
+        "tick": 960,
+        "next_position_pointer": 59343
+      },
+      {
+        "tick": 1152,
+        "next_position_pointer": 59344
+      },
+      {
+        "tick": 1344,
+        "next_position_pointer": 59345
+      },
+      {
+        "tick": 1536,
+        "next_position_pointer": 59346
+      },
+      {
+        "tick": 1728,
+        "next_position_pointer": 59347
+      },
+      {
+        "tick": 1920,
+        "next_position_pointer": 59348
+      },
+      {
+        "tick": 2112,
+        "next_position_pointer": 59349
+      },
+      {
+        "tick": 2304,
+        "next_position_pointer": 59350
+      },
+      {
+        "tick": 2496,
+        "next_position_pointer": 59351
+      },
+      {
+        "tick": 2688,
+        "next_position_pointer": 59352
+      },
+      {
+        "tick": 2880,
+        "next_position_pointer": 59353
+      },
+      {
+        "tick": 3072,
+        "next_position_pointer": 59354
+      },
+      {
+        "tick": 3264,
+        "next_position_pointer": 59355
+      },
+      {
+        "tick": 3456,
+        "next_position_pointer": 59356
+      },
+      {
+        "tick": 3648,
+        "next_position_pointer": 59357
+      },
+      {
+        "tick": 3840,
+        "next_position_pointer": 59358
+      },
+      {
+        "tick": 4032,
+        "next_position_pointer": 59359
+      },
+      {
+        "tick": 4224,
+        "next_position_pointer": 59360
+      },
+      {
+        "tick": 4416,
+        "next_position_pointer": 59361
+      },
+      {
+        "tick": 4608,
+        "next_position_pointer": 59362
+      },
+      {
+        "tick": 4800,
+        "next_position_pointer": 59363
+      },
+      {
+        "tick": 4992,
+        "next_position_pointer": 59364
+      },
+      {
+        "tick": 5184,
+        "next_position_pointer": 59365
+      },
+      {
+        "tick": 5376,
+        "next_position_pointer": 59342
+      }
+    ],
+    "initial_150_AY_frames_match_isolated_player": true,
+    "AY_register_frames_sha256": "c59c69f35e2b604e635de0d177b430877691af409d5a997970f16a70caa884fa",
+    "bank4_reads": 0,
+    "bank4_writes": 0,
+    "physical_bank4_bytes_preserved_after_every_ISR": 16384,
+    "music_state_and_AY_preserved_between_calls": true,
+    "only_PC_SP_IFF_and_hardware_return_word_supplied_between_calls": true,
+    "foreground_code_between_ISR_calls_executed": false,
+    "real_audio_test": false,
+    "isolated_music_report": "Tools/Disasm/Reports/MusicVerification.json",
+    "isolated_music_report_sha256": "c38e9ff1e7447478793a2e04cd096f41e1f1841a25f460bc9b85eafa7394ec09"
+  },
+  "arbitrary_owner_callbacks_or_all_input_states_checked": false,
+  "whole_D3D_frame_executed": false,
+  "global_resource_unusedness_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "producer_sha256": "0f4691d3f79de686ab6cf479e4b0cc4161ed972798761f6199ed0a401ac3e12d",
+  "dependencies_sha256": {
+    "Tools/Disasm/Research/InspectMusicRuntimeFlow.py": "87d4c5992de4dcb05eeab946b83a49811c5c81c3e6452fab3c75bef5c48051e7",
+    "Tools/Disasm/Research/MusicInputDependencies.py": "8e0762522604e9740c01433dbb6efc3c8bd99808b326c7cedb2328a7e90e13f7",
+    "Tools/Disasm/Research/CheckMusic.py": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462",
+    "Tools/Disasm/InspectZ80.py": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+    "Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simutils.py": "117aafb9b3b694432b2a32510ab7fd7c81fa27a6dbae7d7f6b8cc1330219ec31"
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_sha256": "7123daa920c078f50f61a0f6f0a7b9f139218bbb9d730ae5aafa3c3a49808f1d",
+  "last_tick_index": 9984,
+  "executed_ticks": 9985,
+  "executed_instructions": 4130961,
+  "first_repeated_boundary_tick": 5376,
+  "next_equal_boundary_tick": 9984,
+  "period_ticks": 4608,
+  "loop_boundary_ticks": [
+    5376,
+    9984
+  ],
+  "boundary_counters": [
+    {
+      "tick": 5376,
+      "R": 41,
+      "T": 17475309
+    },
+    {
+      "tick": 9984,
+      "R": 18,
+      "T": 32608043
+    }
+  ],
+  "compared_RAM_bytes": 65536,
+  "compared_register_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29
+  ],
+  "excluded_register_indices": [
+    15,
+    25
+  ],
+  "every_executed_instruction_decoded": true,
+  "executed_instruction_variants": 3789,
+  "no_R_read_or_input_or_interrupt_enable_in_executed_prefix": true,
+  "all_actual_port_events_checked": true,
+  "port_counts": {
+    "48893": 109835,
+    "49149": 20676,
+    "65533": 130511
+  },
+  "no_7FFD_decode_in_prefix_and_repeating_cycle": true,
+  "recurrence_scope": "deterministic_flat_Simulator_with_same_external_call_frame",
+  "external_memory_writes_and_IRQ_NMI_excluded": true,
+  "hardware_or_full_station_IRQ_preservation_proved": false,
+  "input_register_dependency_check_enabled": false,
+  "music_call_SP": 49150,
+  "music_return_PC": 16383,
+  "general_register_inputs_and_common_RAM_symbolically_unknown": false,
+  "unloaded_upper_window_prefix_C000_DAFF_symbolically_unknown": false,
+  "upper_window_writes_control_flow_addresses_and_OUT_independent_of_them": false,
+  "arbitrary_other_music_memory_states_proved": false,
+  "dependency_instructions_checked": 0,
+  "dependency_negative_controls_rejected": 0,
+  "dependency_write_addresses": [],
+  "dependency_common_RAM_write_addresses": [],
+  "assembly_executed": false,
+  "native_execution": false
+}

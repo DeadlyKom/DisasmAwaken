@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "initial_geometry": [
+        0,
+        0,
+        25,
+        19
+      ],
+      "initial_pointer": [
+        0,
+        144
+      ],
+      "flags": 1,
+      "input_frames": [
+        [
+          128,
+          104
+        ]
+      ],
+      "action": "resize",
+      "minimum": 3,
+      "final_geometry": [
+        0,
+        0,
+        25,
+        23
+      ],
+      "final_pointer": [
+        0,
+        176
+      ],
+      "modeled_wakeups": 2
+    },
+    {
+      "initial_geometry": [
+        0,
+        0,
+        25,
+        19
+      ],
+      "initial_pointer": [
+        0,
+        144
+      ],
+      "flags": 3,
+      "input_frames": [
+        [
+          128,
+          104
+        ]
+      ],
+      "action": "none",
+      "minimum": 3,
+      "final_geometry": [
+        0,
+        0,
+        25,
+        19
+      ],
+      "final_pointer": [
+        0,
+        144
+      ],
+      "modeled_wakeups": 0
+    }
+  ],
+  "full_tracker_executed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_script_sha256": "a43d61c9b44f9650fca919971f9e6af0b624dee2cbe272226f7988808d37ae78",
+  "source_sha256": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
+  "initial_active_geometry_from_original_saved_fields": true,
+  "original_record_tail_preserved_except_control_flags": true,
+  "original_record_all_intermediate_writes_checked": true,
+  "bitmap_and_attributes_restored": true,
+  "registers_and_stack_checked": true,
+  "selected_record_writer_cases": [
+    {
+      "pc": 51946,
+      "offset": 2,
+      "cases": 1
+    },
+    {
+      "pc": 51948,
+      "offset": 3,
+      "cases": 1
+    }
+  ],
+  "initial_owner_and_pointer_prepared": true,
+  "input_frames_prepared": true,
+  "hardware_IRQ_and_HALT_wakeup_executed": false,
+  "subsequent_trade_redraw_hover_or_script_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}
