@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_script_sha256": "982e9a967f29a22f7e21a907df1713598121e8cd45f31b6230923ba1cd115b00",
+  "source_script_sha256": "e710ae8f8a29444f2877257266bc0d20b60f8109fca255a77aa2b51c4bf26001",
   "centered_frame_bit3_dependency_frontier": {
     "original_instruction_rows": [
       {
@@ -547,7 +547,7 @@
     ],
     "covered_site_count": 5,
     "evidence_report": "Tools/Disasm/Reports/BackdropUnpackBoundIndicesVerification.json",
-    "evidence_report_sha256": "8cf913a34632b06655c5ed45aa4735786492c2376215109e4dd72aee46564960",
+    "evidence_report_sha256": "6519436c05c5509fe940623fe06454e8619383424b73132cbbeb35ad7d13ffb9",
     "original_backdrop_profiles": 16,
     "per_site": {
       "9F3B": {
@@ -602,9 +602,9 @@
     "all_destination_claims_retain_their_preconditions": true,
     "global_Flags_invariant_or_bit3_role_proved": false
   },
-  "functions_sha256": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "station_potential_store_census": {
-    "instruction_positions_decoded": 11926,
+    "instruction_positions_decoded": 11928,
     "opcode_classification_controls": 38,
     "independent_mnemonic_write_form_crosscheck_for_every_position": true,
     "potential_store_site_counts": {
@@ -20714,9 +20714,9 @@
     "covered_site_count": 330,
     "kernel_functions": 30,
     "producer_report": "Tools/Disasm/Reports/GlyphPixelWriteDomainInspection.json",
-    "producer_report_sha256": "e3b5748d04a68cb9c5aee8ab0e7b363f88823f8138c64a083c265c98b597e7fa",
+    "producer_report_sha256": "ca76b0661edc6886d7f2422999e090b70f881464a32debcd75ff0aa05c8db33f",
     "producer_source_sha256": "c4230846c1802e35ab5ebd3721aed3aa0422d98ee4b17415203c4cd6eab65abc",
-    "producer_symbols_sha256": "45c2f86a74e3095675a4246a805e816d31f2579688e7385292bb0e9d1144212e",
+    "producer_symbols_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
     "current_producer_recomputed_and_matched_saved_report": true,
     "physical_origins": 47360,
     "physical_routes": 128,
@@ -27757,7 +27757,7 @@
       39278
     ],
     "producer_report": "Tools/Disasm/Reports/SecondaryPointEditBoundsInspection.json",
-    "producer_report_sha256": "51056496e20aecf6cf326dc88cbec652dc1841cb128da30ae434a3928a8607d9",
+    "producer_report_sha256": "697c95cc9b86086a6424eb66b3af648a88eecab1076739c740c5ee6e6cab4476",
     "producer_source_sha256": "aaa7328bdd46ed46416fb2f0f6c6c8668641a24d263c57b0e60e287fd72838a2",
     "assumptions": [
       "Cursor and found record select one of ten aligned physical slots",
@@ -34202,8 +34202,8 @@
   },
   "remaining_indirect_data_sites_after_draw_list_opcode": 54,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "original_instructions_physically_checked": 50957,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_instructions_physically_checked": 50959,
   "direct_accessor_calls": [
     {
       "region": "StationBoot",
@@ -34851,7 +34851,7 @@
     }
   ],
   "sole_absolute_overlap_is_Action_Component1_high_byte_in_separate_program_phase": true,
-  "fixed_block_report_sha256": "5c367e7be8976000d0ec7b87c612ffc742d7b0d0119573719e6b72524107e514",
+  "fixed_block_report_sha256": "73f8b143498a3cc5208b940071f8a4f0fbe11a85728dd48f8cc871852a04dde6",
   "fixed_LDIR_sites_disjoint_from_flags_for_original_setups": [
     {
       "region": "StationBoot",
@@ -35615,7 +35615,7 @@
   "reused_conditional_block_domains": [
     {
       "report": "SecondaryBlockIndexWritesInspection.json",
-      "report_sha256": "f4cdbf998afe1b6443f73109b52dac9400551e253099661cafcf0ebd2f8a8674",
+      "report_sha256": "e2c44212570df94790ccd59b081d947c6e9aacc04bfab3e011703c6c0a186669",
       "sites": [
         31744,
         31810
@@ -35636,7 +35636,7 @@
     },
     {
       "report": "RebuildBlockIndexWritesInspection.json",
-      "report_sha256": "02d61282b775cb4889d74d0975933051fa6a7d8735ed7c3a41e659ee6dd59899",
+      "report_sha256": "e495c7992d0ffd2ad80c42842afce21d8f27b2a1539b86b618197ceb72dfb4bb",
       "sites": [
         40175,
         40194
@@ -35657,7 +35657,7 @@
     },
     {
       "report": "ListShiftBoundIndicesInspection.json",
-      "report_sha256": "373dbdb2f4f49901b3008c18edc5a0d18c0e33db22f906ed58ccdd683c68cdaf",
+      "report_sha256": "ac1b4082f9918f9dc6a5175f4539516315bc2fe249262e569f9191a2a79c6a1a",
       "sites": [
         48734,
         52040
@@ -35678,7 +35678,7 @@
     },
     {
       "report": "PointerBlockIndexWritesVerification.json",
-      "report_sha256": "f95bb5bbac7fb7eae86375dd67d3c0ab7e74ad0ac30a5f038def66579c36fca8",
+      "report_sha256": "6fcdda0adaf1bcc2b43f5e81fdec5e210150b5462baaf687c6ca557a68f3d283",
       "sites": [
         25822,
         25824,
@@ -35706,7 +35706,7 @@
     },
     {
       "report": "WindowIconBoundIndicesVerification.json",
-      "report_sha256": "bfeeeb45e3ce9efd1227b35f4e8cf9ee071a283d4d099a005bf566c57d9c0263",
+      "report_sha256": "6070b6393ad7b386a9a2d8d382ddcbccfae2916571a181237d606b0a308fd7a6",
       "sites": [
         41019,
         41021,
@@ -35729,7 +35729,7 @@
     },
     {
       "report": "BackdropUnpackBoundIndicesVerification.json",
-      "report_sha256": "8cf913a34632b06655c5ed45aa4735786492c2376215109e4dd72aee46564960",
+      "report_sha256": "6519436c05c5509fe940623fe06454e8619383424b73132cbbeb35ad7d13ffb9",
       "sites": [
         40728,
         40860,
@@ -36779,9 +36779,36 @@
     "actual_caller_coordinate_bounds_proved": false,
     "globally_unused_proved": false
   },
-  "icon_entry_reference_source_map_sha256": "636d9a1ae2e3b5034db0e8d8b301e80c7440fceff31235c428317d0cd7420a95",
+  "icon_entry_reference_source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
   "parent_window_icon_CPU_profile_retained_as_BC_zero_source_9000_not_rerun": true,
   "block_sites_with_excluded_flags_destination": 296,
+  "final_indirect_data_partition": {
+    "total_registered_sites": 733,
+    "conditionally_classified_sites": 733,
+    "unclassified_sites": 0,
+    "historical_remaining_counts_above_are_intermediate": true,
+    "caller_pointer_stack_and_opcode_conditions_not_globally_proved": true
+  },
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
   "remaining_block_sites_without_this_exclusion": [],
   "all_registered_block_sites_conditionally_accounted_for": true,
   "cached_flags_address": 51744,

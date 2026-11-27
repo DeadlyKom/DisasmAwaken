@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "52846e46d1436c2a9467b52ab6440fd3d74cbb82f82e4defcd7a38114f1fe04f",
+  "producer_sha256": "90800c5f232196f339ccd9afc8004c93a86a9748718e3307a696bf817c948520",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "archived_source": "awk6.trd:LANG.a",
@@ -538,7 +538,7 @@
       ],
       "source_sha256": {
         "Source/Station/GetItemField.asm": "a7db7bb9870d36883814b37a1ce1904fa9b53d6bf977d68031ee86fb84a1fe44",
-        "Source/Station/MoveItemToTail.asm": "18b178b15df938d75e103e0615c2fddb8d85ad56e824418e40900cfc4761d3bd",
+        "Source/Station/MoveItemToTail.asm": "f6173ef9b072f80b988d65c43a25a0c973dd0df7e412c7122150da96b0526b55",
         "Source/Station/QueueTextRow.asm": "9032499c2f66d813f35751ddf7e1ab8165d151afa57c6011ccadcc8f5bf061c3",
         "Source/Station/QueueTextRowForLang.asm": "bdfd4cc4bdfe03a05e9f88c4235f1a7af35664d8fc148e84197e754d681f3328",
         "Source/Station/RestoreItemBounds.asm": "4f0fee90376dee8eb8e04539c2e4898f4511b2ce094dde6b6be3fdeb82851c34",
@@ -550,7 +550,7 @@
         "Source/Text/ApplyInverseCondition.asm": "ae686b2785a27cc5554c052102b1a22b29fd1bb0d8c527a9084a80b18ea1edf6",
         "Source/Text/ApplyRemoveFieldOperation.asm": "027c8b34f30400cf3c3f9ef049e027bbc0e6213ad4b62643d3193a8d6289c16c",
         "Source/Text/BeginBlock.asm": "431926c2acdf9a6d6972cccffc0c20be126d49455a3bbdb5f845527a0f2a7975",
-        "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+        "Source/Text/ComputeWeightedLoad.asm": "a4e3940d4613bc9c1db8254344d270f14078769a98509a27fd918bad5060c7d0",
         "Source/Text/ContinueAfterComma.asm": "eb95757587cedb2291593c0dac3468d620c0c3ee4a689036fc0d5f6d9139c868",
         "Source/Text/ContinueAfterHash.asm": "790b9a242f2e3ec0406a83be125f3a064b07e7c5fd1fb4d6acb84d28fc135395",
         "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
@@ -562,8 +562,8 @@
         "Source/Text/QueueTextAndStopAtLine.asm": "ab9f61698f3f6ec7a6bcaea6e70e8d9877a827685ec6368464b74edaec650a5f",
         "Source/Text/QueueTextCommand.asm": "dd38f18740357fe175a5de3ba08b0c13c0d6dde398acd5446134b6f6a49ff291",
         "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
-        "Source/Text/RecomputeTonnage.asm": "3ea17bcb07a60b5d83e985523c0e7d0d84d4d9b3334883f6c2fa9fb2a7282b46",
-        "Source/Text/RequestFlightTransition.asm": "922a17dd40a381c31d341498b0ba346d784bf095394e8363cbcdddc1040c821d",
+        "Source/Text/RecomputeTonnage.asm": "8eb042c3960b9463a795762bd9b149edeebbbfb153e04983c833ca0ab3aaccd2",
+        "Source/Text/RequestFlightTransition.asm": "c5fcf1f1fc2b1daeb57ea4607c07f103135b8e1b4adf0893ac21e1cbcb063f90",
         "Source/Text/RunMarketScript.asm": "030fc13643a7c9250ba809e3c8a138eb61857320cad27ef149d4feff97fca93a",
         "Source/Text/SetPrimarySelection.asm": "804d49688d74fb9abb506963f94f0c23f8dd44dd682d192ff587c9b726a8f6ed",
         "Source/Text/SkipLine.asm": "7a707537b009751289fa4813d7c9abcdc79854d2de9266380035869a0e601cbc"
@@ -588,6 +588,1040 @@
     },
     "direct_entry_other_streams_and_whole_game_excluded": false,
     "current_character_or_ABONS_slot_identity_proved": false
+  },
+  "current_initial_script_entry_calls": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "original_instructions_checked": 50959,
+    "initial_Text_prefix_hex": "dd218fcaed731cc0af3228c0",
+    "initial_script_IX": 51855,
+    "inspected_target_interval": [
+      49152,
+      49164
+    ],
+    "direct_numeric_candidates": [
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 28056,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 4164
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 28541,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 4649
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 28748,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 4856
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29179,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 5287
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 29634,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 5742
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 31221,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 7329
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 39545,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 14969
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 39598,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 15022
+        }
+      },
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 43818,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 19242
+        }
+      },
+      {
+        "region": "Map",
+        "instruction": {
+          "address": 49160,
+          "operation": "JR NZ,#C00C",
+          "hex": "2002",
+          "slot": 7,
+          "offset": 8
+        }
+      },
+      {
+        "region": "Action",
+        "instruction": {
+          "address": 56331,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 17,
+          "offset": 31755
+        }
+      },
+      {
+        "region": "ThreeD",
+        "instruction": {
+          "address": 56331,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 19,
+          "offset": 7179
+        }
+      }
+    ],
+    "station_LANG_calls": [
+      {
+        "call": {
+          "address": 28541,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 4649
+        },
+        "page_argument": {
+          "address": 28531,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 4639
+        },
+        "selector_call": {
+          "address": 28533,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 4641
+        },
+        "intervening_instructions": [
+          {
+            "address": 28536,
+            "operation": "LD A,#11",
+            "hex": "3e11",
+            "slot": 4,
+            "offset": 4644
+          },
+          {
+            "address": 28538,
+            "operation": "LD (#983A),A",
+            "hex": "323a98",
+            "slot": 4,
+            "offset": 4646
+          }
+        ],
+        "owner": {
+          "region": "Station",
+          "name": "CancelMission",
+          "address": 28509,
+          "slot": 4,
+          "offset": 4617,
+          "description": "Расторжение миссии на сохранённом кадре, пересчёт загрузки и денежный штраф",
+          "semantic_status": "described",
+          "end_offset": 4705,
+          "path": "Source/Station/CancelMission.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 28748,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 4856
+        },
+        "page_argument": {
+          "address": 28743,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 4851
+        },
+        "selector_call": {
+          "address": 28745,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 4853
+        },
+        "intervening_instructions": [],
+        "owner": {
+          "region": "Station",
+          "name": "RunTradeEventAndRedraw",
+          "address": 28740,
+          "slot": 4,
+          "offset": 4848,
+          "description": "Запись торгового кода события, запуск LANG и обновление статуса и торговой панели",
+          "semantic_status": "described",
+          "end_offset": 4877,
+          "path": "Source/Station/RunTradeEventAndRedraw.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 29179,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 5287
+        },
+        "page_argument": {
+          "address": 29174,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 5282
+        },
+        "selector_call": {
+          "address": 29176,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 5284
+        },
+        "intervening_instructions": [],
+        "owner": {
+          "region": "Station",
+          "name": "HandleEquipmentListAction",
+          "address": 29045,
+          "slot": 4,
+          "offset": 5153,
+          "end_offset": 5308,
+          "description": "Выбор описания либо подтверждение сделки оснащения, закрытие группы и прокрутка списка",
+          "semantic_status": "described",
+          "path": "Source/Station/HandleEquipmentListAction.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 29634,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 5742
+        },
+        "page_argument": {
+          "address": 29629,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 5737
+        },
+        "selector_call": {
+          "address": 29631,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 5739
+        },
+        "intervening_instructions": [],
+        "owner": {
+          "region": "Station",
+          "name": "SelectSecondaryRow",
+          "address": 29574,
+          "slot": 4,
+          "offset": 5682,
+          "end_offset": 5763,
+          "description": "Выбор описания либо отправка события 7 или 8 для второго списка",
+          "semantic_status": "described",
+          "path": "Source/Station/SelectSecondaryRow.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 31221,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 7329
+        },
+        "page_argument": {
+          "address": 31216,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 7324
+        },
+        "selector_call": {
+          "address": 31218,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 7326
+        },
+        "intervening_instructions": [],
+        "owner": {
+          "region": "Station",
+          "name": "ConfirmShipModelTrade",
+          "address": 31175,
+          "slot": 4,
+          "offset": 7283,
+          "description": "Передача выбранной модели событию LANG и закрытие списка с пятью связанными панелями",
+          "semantic_status": "described",
+          "end_offset": 7361,
+          "path": "Source/Station/ConfirmShipModelTrade.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 39545,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 14969
+        },
+        "page_argument": {
+          "address": 39535,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 14959
+        },
+        "selector_call": {
+          "address": 39537,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 14961
+        },
+        "intervening_instructions": [
+          {
+            "address": 39540,
+            "operation": "LD A,#0F",
+            "hex": "3e0f",
+            "slot": 4,
+            "offset": 14964
+          },
+          {
+            "address": 39542,
+            "operation": "LD (#983A),A",
+            "hex": "323a98",
+            "slot": 4,
+            "offset": 14966
+          }
+        ],
+        "owner": {
+          "region": "Station",
+          "name": "MainLoop",
+          "address": 39513,
+          "slot": 4,
+          "offset": 14937,
+          "description": "Цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий",
+          "semantic_status": "described",
+          "end_offset": 15082,
+          "path": "Source/Station/MainLoop.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 39598,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 15022
+        },
+        "page_argument": {
+          "address": 39588,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 15012
+        },
+        "selector_call": {
+          "address": 39590,
+          "operation": "CALL #6396",
+          "hex": "cd9663",
+          "slot": 4,
+          "offset": 15014
+        },
+        "intervening_instructions": [
+          {
+            "address": 39593,
+            "operation": "LD A,#10",
+            "hex": "3e10",
+            "slot": 4,
+            "offset": 15017
+          },
+          {
+            "address": 39595,
+            "operation": "LD (#983A),A",
+            "hex": "323a98",
+            "slot": 4,
+            "offset": 15019
+          }
+        ],
+        "owner": {
+          "region": "Station",
+          "name": "MainLoop",
+          "address": 39513,
+          "slot": 4,
+          "offset": 14937,
+          "description": "Цикл станции, начальный и периодический сценарии, сравнение кодов ввода и событий",
+          "semantic_status": "described",
+          "end_offset": 15082,
+          "path": "Source/Station/MainLoop.asm"
+        },
+        "requested_physical_bank": 6
+      },
+      {
+        "call": {
+          "address": 43818,
+          "operation": "CALL #C000",
+          "hex": "cd00c0",
+          "slot": 4,
+          "offset": 19242
+        },
+        "page_argument": {
+          "address": 43808,
+          "operation": "LD A,#16",
+          "hex": "3e16",
+          "slot": 4,
+          "offset": 19232
+        },
+        "selector_call": {
+          "address": 43810,
+          "operation": "CALL #639F",
+          "hex": "cd9f63",
+          "slot": 4,
+          "offset": 19234
+        },
+        "intervening_instructions": [
+          {
+            "address": 43813,
+            "operation": "LD A,#11",
+            "hex": "3e11",
+            "slot": 4,
+            "offset": 19237
+          },
+          {
+            "address": 43815,
+            "operation": "LD (#983A),A",
+            "hex": "323a98",
+            "slot": 4,
+            "offset": 19239
+          }
+        ],
+        "owner": {
+          "region": "Station",
+          "name": "DrawMissionConditions",
+          "address": 43653,
+          "slot": 4,
+          "offset": 19077,
+          "description": "Вывод условий миссии и однократное завершение с наградой при достижении цели",
+          "semantic_status": "described",
+          "end_offset": 19302,
+          "path": "Source/Station/DrawMissionConditions.asm"
+        },
+        "requested_physical_bank": 6
+      }
+    ],
+    "page_selector_instructions": [
+      {
+        "address": 25494,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 1602
+      },
+      {
+        "address": 25495,
+        "operation": "LD C,A",
+        "hex": "4f",
+        "slot": 4,
+        "offset": 1603
+      },
+      {
+        "address": 25496,
+        "operation": "LD A,(#6306)",
+        "hex": "3a0663",
+        "slot": 4,
+        "offset": 1604
+      },
+      {
+        "address": 25499,
+        "operation": "AND #F8",
+        "hex": "e6f8",
+        "slot": 4,
+        "offset": 1607
+      },
+      {
+        "address": 25501,
+        "operation": "OR C",
+        "hex": "b1",
+        "slot": 4,
+        "offset": 1609
+      },
+      {
+        "address": 25502,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 1610
+      },
+      {
+        "address": 25503,
+        "operation": "PUSH BC",
+        "hex": "c5",
+        "slot": 4,
+        "offset": 1611
+      },
+      {
+        "address": 25504,
+        "operation": "LD (#6306),A",
+        "hex": "320663",
+        "slot": 4,
+        "offset": 1612
+      },
+      {
+        "address": 25507,
+        "operation": "LD BC,#7FFD",
+        "hex": "01fd7f",
+        "slot": 4,
+        "offset": 1615
+      },
+      {
+        "address": 25510,
+        "operation": "OUT (C),A",
+        "hex": "ed79",
+        "slot": 4,
+        "offset": 1618
+      },
+      {
+        "address": 25512,
+        "operation": "POP BC",
+        "hex": "c1",
+        "slot": 4,
+        "offset": 1620
+      },
+      {
+        "address": 25513,
+        "operation": "RET",
+        "hex": "c9",
+        "slot": 4,
+        "offset": 1621
+      }
+    ],
+    "all_eight_page_argument_values": 22,
+    "all_eight_entries_select_same_original_script": true,
+    "original_LANG_in_bank_6_unlocked_paging_intact_selectors_and_normal_return_required": true,
+    "IRQ_NMI_or_external_paging_between_selection_and_call_excluded": true,
+    "non_LANG_numeric_candidates_not_assumed_to_be_Text_entries": true,
+    "all_middle_entries_indirect_transfers_and_modified_operands_exhausted": false,
+    "CPU_execution": false
+  },
+  "current_p_handler_literal_words": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "constant_HL_prefixes": {
+      "method": "constant_only_straight_line_HL_prefixes",
+      "candidates": [],
+      "supported_instruction_positions": 16588,
+      "register_pair_loads": true,
+      "split_high_low_byte_loads": true,
+      "byte_register_copies": true,
+      "INC_DEC_pairs": true,
+      "ADD_HL_pairs": true,
+      "EX_DE_HL": true,
+      "XOR_A_zero": true,
+      "byte_INC_DEC_and_immediate_A_ALU": true,
+      "RRCA_RLCA_without_input_Carry": true,
+      "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+      "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+      "memory_reads_and_stack_values_not_propagated": true,
+      "branch_joins_and_cross_call_values_not_propagated": true,
+      "self_modified_runtime_operands_not_modelled": true,
+      "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+      "all_computed_pointers_excluded": false
+    },
+    "prefix_classifier_sha256": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67",
+    "screens_registry_sha256": "f5ff6d2e83819d3329ba455516410e945bf687c92c9c0d3591ac21e4ade0fb5c",
+    "decoded_screens_registry_sha256": "333b8d7649fcda51a993d6158db6dc8c50244ad5c91b4b2d4b7ad2d255a8b706",
+    "explicit_original_machine_operands_C177": [],
+    "whole_TRD_word_matches": [
+      42130,
+      45202,
+      129110,
+      173922
+    ],
+    "archived_matches": [
+      {
+        "disk_offset": 42130,
+        "deleted_slot": 0,
+        "file_offset": 38034,
+        "archive_stream_start": 40192,
+        "packed_end_exclusive": 43080,
+        "allocated_end_exclusive": 43264,
+        "membership": "hr21_packed_input",
+        "decoded_path": "Tools/Disasm/Extracted/Deleted/00_Article_09D00.unpacked.bin",
+        "decoded_sha256": "22c5c5c9fac4c8b905e2f547574b7337f901ec4626ee0db74ebc6ffcf4b41535",
+        "decoded_bytes": 4574,
+        "qualified_as_current_LANG_pointer": false
+      },
+      {
+        "disk_offset": 45202,
+        "deleted_slot": 0,
+        "file_offset": 41106,
+        "archive_stream_start": 43264,
+        "packed_end_exclusive": 45135,
+        "allocated_end_exclusive": 45312,
+        "membership": "allocated_sector_suffix_after_hr21",
+        "decoded_path": "Tools/Disasm/Extracted/Deleted/00_Article_0A900.unpacked.bin",
+        "decoded_sha256": "f2ead2224b1b86624defbb110ce9013ec92c43da69f3a11c7b46e9fab6177ebd",
+        "decoded_bytes": 2684,
+        "qualified_as_current_LANG_pointer": false
+      }
+    ],
+    "actual_p_binding": {
+      "disk_offset": 129109,
+      "slot": 5,
+      "file_offset": 2645,
+      "bytes_hex": "7077c1",
+      "symbol": "p",
+      "handler": 49527,
+      "source": "Source/Text/Data/TokenBindings.asm"
+    },
+    "packed_screen_match": {
+      "disk_offset": 173922,
+      "slot": 9,
+      "screen_index": 3,
+      "screen_file_offset": 8960,
+      "within_screen_offset": 354,
+      "source": "Source/Screens/Station/Screen03.asm",
+      "packed_sha256": "22305683a46f466dc7da34caca91c9594a7e305133b1b403ee43431c375c1d9c",
+      "unpacked_sha256": "36fefbc9e13cbb06411d04bca740284d0be1412dd52e8adb93fae5d861ffc050",
+      "membership": "HR_packed_input",
+      "qualified_as_current_LANG_pointer": false
+    },
+    "decoder_sha256": {
+      "CheckDeletedArticleLoader.py": "8c85acdfe33b8c01a78502bd819518453d56b126f315e4037b096e05fc955664",
+      "PackedResourceCodec.py": "0283c4507dcc9c0e8bbee1be3d57dc9c0a71a2a486b5395360b11067837f90a4"
+    },
+    "split_computed_relocated_modified_or_other_decoded_words_exhausted": false,
+    "current_character_entities_established": false,
+    "CPU_execution": false
+  },
+  "split_DE_BC_marker_and_character_text_links": {
+    "method": "constant_DE_BC_prefixes_with_original_context_qualification",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "results": {
+      "marker_keys_and_codes": {
+        "DE": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "DE",
+          "permutation": {
+            "H": "D",
+            "L": "E",
+            "D": "H",
+            "E": "L",
+            "HL": "DE",
+            "DE": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        },
+        "BC": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "BC",
+          "permutation": {
+            "H": "B",
+            "L": "C",
+            "B": "H",
+            "C": "L",
+            "HL": "BC",
+            "BC": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        }
+      },
+      "p_handler_entry": {
+        "DE": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "DE",
+          "permutation": {
+            "H": "D",
+            "L": "E",
+            "D": "H",
+            "E": "L",
+            "HL": "DE",
+            "DE": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        },
+        "BC": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "BC",
+          "permutation": {
+            "H": "B",
+            "L": "C",
+            "B": "H",
+            "C": "L",
+            "HL": "BC",
+            "BC": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        }
+      },
+      "character_text": {
+        "DE": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [
+            {
+              "region": "Controls",
+              "value": 57777,
+              "instruction_prefix": [
+                {
+                  "address": 57534,
+                  "operation": "LD DE,#E1B1"
+                }
+              ]
+            },
+            {
+              "region": "Controls",
+              "value": 57825,
+              "instruction_prefix": [
+                {
+                  "address": 57540,
+                  "operation": "LD DE,#E1E1"
+                }
+              ]
+            },
+            {
+              "region": "Controls",
+              "value": 57873,
+              "instruction_prefix": [
+                {
+                  "address": 57607,
+                  "operation": "LD DE,#E211"
+                }
+              ]
+            },
+            {
+              "region": "Controls",
+              "value": 57921,
+              "instruction_prefix": [
+                {
+                  "address": 57613,
+                  "operation": "LD DE,#E241"
+                }
+              ]
+            },
+            {
+              "region": "Controls",
+              "value": 57873,
+              "instruction_prefix": [
+                {
+                  "address": 57669,
+                  "operation": "LD DE,#E211"
+                }
+              ]
+            },
+            {
+              "region": "Controls",
+              "value": 57921,
+              "instruction_prefix": [
+                {
+                  "address": 57675,
+                  "operation": "LD DE,#E241"
+                }
+              ]
+            },
+            {
+              "region": "D3D",
+              "value": 57826,
+              "instruction_prefix": [
+                {
+                  "address": 57821,
+                  "operation": "LD DE,#E1E2"
+                }
+              ]
+            }
+          ],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "DE",
+          "permutation": {
+            "H": "D",
+            "L": "E",
+            "D": "H",
+            "E": "L",
+            "HL": "DE",
+            "DE": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        },
+        "BC": {
+          "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+          "candidates": [],
+          "supported_instruction_positions": 15111,
+          "register_pair_loads": true,
+          "split_high_low_byte_loads": true,
+          "byte_register_copies": true,
+          "INC_DEC_pairs": true,
+          "ADD_HL_pairs": false,
+          "EX_DE_HL": false,
+          "XOR_A_zero": true,
+          "byte_INC_DEC_and_immediate_A_ALU": true,
+          "RRCA_RLCA_without_input_Carry": true,
+          "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+          "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+          "memory_reads_and_stack_values_not_propagated": true,
+          "branch_joins_and_cross_call_values_not_propagated": true,
+          "self_modified_runtime_operands_not_modelled": true,
+          "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+          "all_computed_pointers_excluded": false,
+          "observed_original_pair": "BC",
+          "permutation": {
+            "H": "B",
+            "L": "C",
+            "B": "H",
+            "C": "L",
+            "HL": "BC",
+            "BC": "HL"
+          },
+          "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+          "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+          "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+          "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+        }
+      }
+    },
+    "qualified_numeric_matches": [
+      {
+        "region": "Controls",
+        "PC": 57534,
+        "pair": "DE",
+        "value": 57777,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "Controls",
+        "PC": 57540,
+        "pair": "DE",
+        "value": 57825,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "Controls",
+        "PC": 57607,
+        "pair": "DE",
+        "value": 57873,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "Controls",
+        "PC": 57613,
+        "pair": "DE",
+        "value": 57921,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "Controls",
+        "PC": 57669,
+        "pair": "DE",
+        "value": 57873,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "Controls",
+        "PC": 57675,
+        "pair": "DE",
+        "value": 57921,
+        "owner_source": "Source/Controls/UpdateGlyphIndicators.asm",
+        "target_source": "Source/Controls/Data/ThreeRowGlyphs.asm",
+        "original_slot": 23,
+        "station_character_text_reference": false
+      },
+      {
+        "region": "D3D",
+        "PC": 57821,
+        "pair": "DE",
+        "value": 57826,
+        "owner_source": "Source/D3D/ClipPreviewPolygon.asm",
+        "target_source": "Source/D3D/ClipPreviewPolygon.asm",
+        "original_slot": 6,
+        "station_character_text_reference": false
+      }
+    ],
+    "adapter_sha256": "28a8ca78800a48366cc51cf4ebf263e074399c58d799d1910343f4c5c4119ae4",
+    "CPU_controls_report_sha256": "a2d50997000bb09f7157c501ac7ae852a1b59f609beb4d4b2040eb9b7774c8e1",
+    "CPU_controls_reexecuted_here": false,
+    "marker_identity_link_found": false,
+    "all_computed_or_runtime_modified_pointers_exhausted": false,
+    "CPU_execution": false
   },
   "CPU_execution": false,
   "assembly_executed": false,

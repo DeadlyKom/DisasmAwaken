@@ -78,10 +78,10 @@ def walk(code, root, stop=None, clip_targets=()):
             assert saved is not None, ('Чтение RasterStack до записи', root, pc)
             restored_at.setdefault(pc, set()).add(2 - 2 * len(saved))
             pending.append((following, saved, saved, saved_cpu))
-        elif pc == 0xC14C and operation == 'LD (#C22E),SP':
+        elif (pc, operation) in ((0xC14C, 'LD (#C22E),SP'), (0xC4E6, 'LD (#C5B6),SP')):
             assert stack == (('return', 0x3FFF),)
             pending.append((following, stack, saved, True))
-        elif pc == 0xC14B and operation == 'HALT':
+        elif pc in (0xC14B, 0xC4E5) and operation == 'HALT':
             # Продолжение требует внешнего пробуждения с сохранением контекста, сам IRQ этим обходом не исполняется.
             pending.append((following, stack, saved, saved_cpu))
         elif match := re.fullmatch(r'LD \(#([0-9A-F]+)\),SP', operation):
@@ -101,7 +101,7 @@ def walk(code, root, stop=None, clip_targets=()):
     assert exits == ({0} if stop is not None else {2})
     return dict(root=root, states=len(seen), visited_pcs=len({state[0] for state in seen}),
                 SP_offset_interval=[min(offsets), max(offsets)],
-                stack_write_offset_interval=[min(writes), max(writes)],
+                stack_write_offset_interval=[min(writes), max(writes)] if writes else [],
                 return_SP_offsets=sorted(exits),
                 original_CPU_SP_saved_at_boundaries=sorted(cpu_save_at_boundaries),
                 RasterStack_writers=[dict(PC=pc, offsets=sorted(values))

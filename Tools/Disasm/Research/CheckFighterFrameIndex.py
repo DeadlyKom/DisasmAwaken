@@ -28,7 +28,7 @@ def inspect():
         memory.recording=False
         for field,value in ((6,loaded),(15,index)):
             memory[state+field]=value;expected_memory[state+field]=value
-        entry={'mirror':0x4262,'right':0x424E,'left':0x4258}[kind]
+        entry={'mirror':0x4262,'back':0x424E,'forward':0x4258}[kind]
         input_a=(cases*73)&255 if new_a is None else new_a
         input_bc=(cases*109)&65535 if bc is None else bc
         initial=get_registers(dict(PC=entry,SP=0x7FFE,HL=0x1357,DE=0x247A,
@@ -45,7 +45,7 @@ def inspect():
         else:raise AssertionError('Отражение индекса не вернулось')
         memory.recording=False
         wanted=initial.copy()
-        reflected=kind=='mirror' or loaded==({'right':1,'left':2}.get(kind))
+        reflected=kind=='mirror' or loaded==({'back':1,'forward':2}.get(kind))
         if kind!='mirror':wanted[3]=input_a
         if reflected:
             value=(9-index)&255;short=value<9
@@ -55,7 +55,7 @@ def inspect():
             if kind!='mirror':m1+=5;cycles+=42
             path=kind+('_computed' if short else '_clamped')
         else:
-            wanted[A]=input_a;wanted[F]=cp_flags(loaded,1 if kind=='right' else 2)
+            wanted[A]=input_a;wanted[F]=cp_flags(loaded,1 if kind=='back' else 2)
             m1,cycles=7,51;path=kind+'_unchanged_B'
         wanted[R]=(initial[R]&128)|((initial[R]+m1)&127)
         wanted[T]=initial[T]+cycles;wanted[SP],wanted[PC]=0x8000,0x3FFF
@@ -67,14 +67,14 @@ def inspect():
     for state,index,c in product((0x4842,0x4895),range(256),range(256)):
         run('mirror',state,index,0,bc=0xA500|c)
     # Все загруженные действия и индексы на обоих направляющих входах.
-    for kind,state,loaded,index in product(('right','left'),(0x4842,0x4895),range(256),range(256)):
+    for kind,state,loaded,index in product(('back','forward'),(0x4842,0x4895),range(256),range(256)):
         run(kind,state,index,loaded)
     # Все пары входного A и B, с вызовом отражения и без него.
-    for kind,state,new_a,b,reflect in product(('right','left'),(0x4842,0x4895),range(256),range(256),(False,True)):
-        expected=1 if kind=='right' else 2
+    for kind,state,new_a,b,reflect in product(('back','forward'),(0x4842,0x4895),range(256),range(256),(False,True)):
+        expected=1 if kind=='back' else 2
         run(kind,state,(new_a*73+b*19)&255,expected if reflect else 255,new_a=new_a,bc=(b<<8)|0xC9)
     assert cases==917504 and bytes(memory)==expected_memory
-    sources=tuple('Source/ArchiveEngine/'+name+'.asm' for name in ('MirrorFrameIndex','ResumeRightAction','ResumeLeftAction'))
+    sources=tuple('Source/ArchiveEngine/'+name+'.asm' for name in ('MirrorFrameIndex','ResumeWalkBack','ResumeWalkFwd'))
     return dict(passed=True,cases=cases,paths=dict(paths),original_disk_sha256=manifest['sha256'],
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         helper_source_sha256=sha256((ROOT/'Tools/Disasm/Research/CheckFighterRepeatFlags.py').read_bytes()).hexdigest(),

@@ -1,0 +1,951 @@
+{
+  "passed": true,
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "source": {
+    "member": "awk6.trd",
+    "slot": 53,
+    "name": "OBJECT  a",
+    "bytes": 6023,
+    "disk_offset": 421632,
+    "sha256": "18080d1d06ba52061082bcb6e13112a8d39b2d01b8a94671a76a57beb36ac25c"
+  },
+  "source_script_sha256": "0590054f5b9679eabc32868fe344479b11400a43ec27b104fdb924d436429017",
+  "current_structure_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
+  "legend_rows": [
+    {
+      "line": 2,
+      "raw_hex": "fe57494e444f5753",
+      "escaped_cp866": "■WINDOWS"
+    },
+    {
+      "line": 3,
+      "raw_hex": "",
+      "escaped_cp866": ""
+    },
+    {
+      "line": 4,
+      "raw_hex": "9192809293912081808992208e819a858a9280",
+      "escaped_cp866": "СТАТУС БАЙТ ОБЪЕКТА"
+    },
+    {
+      "line": 5,
+      "raw_hex": "fe254f4f5946584d534e",
+      "escaped_cp866": "■%OOYFXMSN"
+    },
+    {
+      "line": 6,
+      "raw_hex": "fe4f4f2d92888f208e819a858a92803a",
+      "escaped_cp866": "■OO-ТИП ОБЪЕКТА:"
+    },
+    {
+      "line": 7,
+      "raw_hex": "fe068330302d8e8a8d8e2c30312d8a8d8e8f8a802c31302d8b888d889f",
+      "escaped_cp866": "■\\x06Г00-ОКНО,01-КНОПКА,10-ЛИНИЯ"
+    },
+    {
+      "line": 8,
+      "raw_hex": "fe4e2d8e8a8d8e",
+      "escaped_cp866": "■N-ОКНО"
+    },
+    {
+      "line": 9,
+      "raw_hex": "fe0682312d8b888d889f209120888c858d858c2c302d818587208b888d8888",
+      "escaped_cp866": "■\\x06В1-ЛИНИЯ С ИМЕНЕМ,0-БЕЗ ЛИНИИ"
+    },
+    {
+      "line": 10,
+      "raw_hex": "fe4e2d8a8d8e8f8a80",
+      "escaped_cp866": "■N-КНОПКА"
+    },
+    {
+      "line": 11,
+      "raw_hex": "fe0682302d8d858d80868092802c312d8d8086809280",
+      "escaped_cp866": "■\\x06В0-НЕНАЖАТА,1-НАЖАТА"
+    },
+    {
+      "line": 12,
+      "raw_hex": "fe592d8e8a8d8e",
+      "escaped_cp866": "■Y-ОКНО"
+    },
+    {
+      "line": 13,
+      "raw_hex": "fe0682312d8193848592209384808b9f92919f208e838d858c208f8e208e818e9f8c",
+      "escaped_cp866": "■\\x06В1-БУДЕТ УДАЛЯТСЯ ОГНЕМ ПО ОБОЯМ"
+    },
+    {
+      "line": 14,
+      "raw_hex": "fe592d8a8d8e8a80",
+      "escaped_cp866": "■Y-КНОКА"
+    },
+    {
+      "line": 15,
+      "raw_hex": "fe0682302d918e90928890938592919f20828d88872091928e8b80",
+      "escaped_cp866": "■\\x06В0-СОРТИРУЕТСЯ ВНИЗ СТОЛА"
+    },
+    {
+      "line": 16,
+      "raw_hex": "fe462d8a8d8e8f8a80",
+      "escaped_cp866": "■F-КНОПКА"
+    },
+    {
+      "line": 17,
+      "raw_hex": "fe0682312d8a8d8e8f8a8020912094888a918096888589",
+      "escaped_cp866": "■\\x06В1-КНОПКА С ФИКСАЦИЕЙ"
+    },
+    {
+      "line": 18,
+      "raw_hex": "fe532d8e8a8d8e2c208a8d8e8f8a80",
+      "escaped_cp866": "■S-ОКНО, КНОПКА"
+    },
+    {
+      "line": 19,
+      "raw_hex": "fe0682312d8d85208c8e868592208c858d9f929c209080878c8590",
+      "escaped_cp866": "■\\x06В1-НЕ МОЖЕТ МЕНЯТЬ РАЗМЕР"
+    },
+    {
+      "line": 20,
+      "raw_hex": "fe039a2d8e8a8d8e2c208a8d8e8f8a80",
+      "escaped_cp866": "■\\x03Ъ-ОКНО, КНОПКА"
+    },
+    {
+      "line": 21,
+      "raw_hex": "fe0682312d8d85208c8e868592208482888380929c919f",
+      "escaped_cp866": "■\\x06В1-НЕ МОЖЕТ ДВИГАТЬСЯ"
+    },
+    {
+      "line": 22,
+      "raw_hex": "",
+      "escaped_cp866": ""
+    },
+    {
+      "line": 23,
+      "raw_hex": "fe2003772c05778f8e8b8e86858d888520582c2059",
+      "escaped_cp866": "■ \\x03w,\\x05wПОЛОЖЕНИЕ X, Y"
+    },
+    {
+      "line": 24,
+      "raw_hex": "fe2003772c05779080878c85909b068353582c5359",
+      "escaped_cp866": "■ \\x03w,\\x05wРАЗМЕРЫ\\x06ГSX,SY"
+    },
+    {
+      "line": 25,
+      "raw_hex": "fe20057706829192809293912081808992",
+      "escaped_cp866": "■ \\x05w\\x06ВСТАТУС БАЙТ"
+    },
+    {
+      "line": 26,
+      "raw_hex": "fe20057706828d8e8c859020888c858d88208e8a8d8020888b88208a8d8e8f8a88",
+      "escaped_cp866": "■ \\x05w\\x06ВНОМЕР ИМЕНИ ОКНА ИЛИ КНОПКИ"
+    },
+    {
+      "line": 27,
+      "raw_hex": "fe205706838084908591208f908e96858493909b208e819080818e928a88",
+      "escaped_cp866": "■ W\\x06ГАДРЕС ПРОЦЕДУРЫ ОБРАБОТКИ"
+    },
+    {
+      "line": 28,
+      "raw_hex": "fe2003772c05779192808d848090928d9b85208a8e8e9084888d80929b208f8e8b8e86858d889f",
+      "escaped_cp866": "■ \\x03w,\\x05wСТАНДАРТНЫЕ КООРДИНАТЫ ПОЛОЖЕНИЯ"
+    },
+    {
+      "line": 29,
+      "raw_hex": "fe205706838084908591208f908e96858493909b20829b828e8480208e819a858a9280",
+      "escaped_cp866": "■ W\\x06ГАДРЕС ПРОЦЕДУРЫ ВЫВОДА ОБЪЕКТА"
+    },
+    {
+      "line": 30,
+      "raw_hex": "fe20570683908587859082",
+      "escaped_cp866": "■ W\\x06ГРЕЗЕРВ"
+    }
+  ],
+  "literal_bit_positions": [
+    {
+      "bit": 7,
+      "archive_letter": "O"
+    },
+    {
+      "bit": 6,
+      "archive_letter": "O"
+    },
+    {
+      "bit": 5,
+      "archive_letter": "Y"
+    },
+    {
+      "bit": 4,
+      "archive_letter": "F"
+    },
+    {
+      "bit": 3,
+      "archive_letter": "X"
+    },
+    {
+      "bit": 2,
+      "archive_letter": "M"
+    },
+    {
+      "bit": 1,
+      "archive_letter": "S"
+    },
+    {
+      "bit": 0,
+      "archive_letter": "N"
+    }
+  ],
+  "explicit_ASCII_description_headings": [
+    {
+      "line": 6,
+      "literal": "OO"
+    },
+    {
+      "line": 8,
+      "literal": "N"
+    },
+    {
+      "line": 10,
+      "literal": "N"
+    },
+    {
+      "line": 12,
+      "literal": "Y"
+    },
+    {
+      "line": 14,
+      "literal": "Y"
+    },
+    {
+      "line": 16,
+      "literal": "F"
+    },
+    {
+      "line": 18,
+      "literal": "S"
+    }
+  ],
+  "explicit_ASCII_X_heading_present": false,
+  "encoded_heading_line": 20,
+  "encoded_heading_hex": "039a",
+  "encoded_heading_decoded": true,
+  "encoded_heading_text": "M",
+  "encoded_heading_export_correspondence": {
+    "encoded_hex": "039a",
+    "corresponding_text": "M",
+    "matched_noncomment_branches": 50,
+    "pairs": [
+      {
+        "name": "XR1",
+        "encoded_source": {
+          "member": "awk4.trd",
+          "slot": 55,
+          "name": "XR1     a",
+          "bytes": 7092,
+          "sha256": "827477e5486fbc6926adb82108399babe7a9932fd73489b3d0c81a2d6d9dd370"
+        },
+        "plain_source": {
+          "member": "awk4.trd",
+          "slot": 38,
+          "name": "XR1     C",
+          "bytes": 10591,
+          "sha256": "d372e2382c0e8e4459bcb16debc3825ceadaab389347e0d8ea7824c9a9f0932a"
+        },
+        "matched_branches": 12,
+        "rows": [
+          {
+            "encoded": {
+              "line": 168,
+              "target": "La293",
+              "raw_hex": "06880533039a2c4c613239333b056f4341525320574552452052454e4445524544"
+            },
+            "plain": {
+              "line": 176,
+              "target": "La293",
+              "raw_hex": "20202020202020204a50204d2c4c613239333b4946204341525320574552452052454e4445524544",
+              "text": "        JP M,La293;IF CARS WERE RENDERED"
+            }
+          },
+          {
+            "encoded": {
+              "line": 259,
+              "target": "L9efc",
+              "raw_hex": "0688052b037e3a0533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 267,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204f5220413a4a50204d2c4c39656663",
+              "text": "        OR A:JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 299,
+              "target": "La121",
+              "raw_hex": "4c6131306106830533039a2c4c61313231"
+            },
+            "plain": {
+              "line": 307,
+              "target": "La121",
+              "raw_hex": "4c613130612020204a50204d2c4c61313231",
+              "text": "La10a   JP M,La121"
+            }
+          },
+          {
+            "encoded": {
+              "line": 308,
+              "target": "La121",
+              "raw_hex": "4c6131316506830533039a2c4c61313231"
+            },
+            "plain": {
+              "line": 316,
+              "target": "La121",
+              "raw_hex": "4c613131652020204a50204d2c4c61313231",
+              "text": "La11e   JP M,La121"
+            }
+          },
+          {
+            "encoded": {
+              "line": 328,
+              "target": "L9efc",
+              "raw_hex": "0688052b037e3a0526038c2c038b3a0533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 335,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204f5220413a41444320484c2c44453a4a50204d2c4c39656663",
+              "text": "        OR A:ADC HL,DE:JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 369,
+              "target": "L9efc",
+              "raw_hex": "06880533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 376,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204a50204d2c4c39656663",
+              "text": "        JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 372,
+              "target": "L9efc",
+              "raw_hex": "06880533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 379,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204a50204d2c4c39656663",
+              "text": "        JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 419,
+              "target": "L9efc",
+              "raw_hex": "06880533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 426,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204a50204d2c4c39656663",
+              "text": "        JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 422,
+              "target": "L9efc",
+              "raw_hex": "06880533039a2c4c39656663"
+            },
+            "plain": {
+              "line": 429,
+              "target": "L9efc",
+              "raw_hex": "20202020202020204a50204d2c4c39656663",
+              "text": "        JP M,L9efc"
+            }
+          },
+          {
+            "encoded": {
+              "line": 461,
+              "target": "La238",
+              "raw_hex": "06880533039a2c4c61323338"
+            },
+            "plain": {
+              "line": 468,
+              "target": "La238",
+              "raw_hex": "20202020202020204a50204d2c4c61323338",
+              "text": "        JP M,La238"
+            }
+          },
+          {
+            "encoded": {
+              "line": 478,
+              "target": "La260",
+              "raw_hex": "06880533039a2c4c61323630"
+            },
+            "plain": {
+              "line": 485,
+              "target": "La260",
+              "raw_hex": "20202020202020204a50204d2c4c61323630",
+              "text": "        JP M,La260"
+            }
+          },
+          {
+            "encoded": {
+              "line": 574,
+              "target": "VOXOBJ",
+              "raw_hex": "06880533039a2c564f584f424a"
+            },
+            "plain": {
+              "line": 581,
+              "target": "VOXOBJ",
+              "raw_hex": "20202020202020204a50204d2c564f584f424a",
+              "text": "        JP M,VOXOBJ"
+            }
+          }
+        ]
+      },
+      {
+        "name": "XCLP",
+        "encoded_source": {
+          "member": "awk4.trd",
+          "slot": 56,
+          "name": "XCLP    a",
+          "bytes": 13097,
+          "sha256": "4b4f358eab7cf83507d8443c48bb747e869f57c3cc35f93f7df759b1a5604b99"
+        },
+        "plain_source": {
+          "member": "awk4.trd",
+          "slot": 37,
+          "name": "XCLP    C",
+          "bytes": 20889,
+          "sha256": "c399a9dfa9e92e7d9bb8b754af6e3da75a6f8928e4b852ba124c4ff8e4dd85e8"
+        },
+        "matched_branches": 38,
+        "rows": [
+          {
+            "encoded": {
+              "line": 77,
+              "target": "Lcda7",
+              "raw_hex": "06880533039a2c4c63646137"
+            },
+            "plain": {
+              "line": 78,
+              "target": "Lcda7",
+              "raw_hex": "20202020202020204a50204d2c4c63646137",
+              "text": "        JP M,Lcda7"
+            }
+          },
+          {
+            "encoded": {
+              "line": 87,
+              "target": "Lcdd0",
+              "raw_hex": "06880533039a2c4c63646430"
+            },
+            "plain": {
+              "line": 88,
+              "target": "Lcdd0",
+              "raw_hex": "20202020202020204a50204d2c4c63646430",
+              "text": "        JP M,Lcdd0"
+            }
+          },
+          {
+            "encoded": {
+              "line": 97,
+              "target": "Lcdf9",
+              "raw_hex": "06880533039a2c4c63646639"
+            },
+            "plain": {
+              "line": 98,
+              "target": "Lcdf9",
+              "raw_hex": "20202020202020204a50204d2c4c63646639",
+              "text": "        JP M,Lcdf9"
+            }
+          },
+          {
+            "encoded": {
+              "line": 107,
+              "target": "Lcd7e",
+              "raw_hex": "06880533039a2c4c63643765"
+            },
+            "plain": {
+              "line": 108,
+              "target": "Lcd7e",
+              "raw_hex": "20202020202020204a50204d2c4c63643765",
+              "text": "        JP M,Lcd7e"
+            }
+          },
+          {
+            "encoded": {
+              "line": 127,
+              "target": "Lc99b",
+              "raw_hex": "06880533039a2c4c63393962"
+            },
+            "plain": {
+              "line": 128,
+              "target": "Lc99b",
+              "raw_hex": "20202020202020204a50204d2c4c63393962",
+              "text": "        JP M,Lc99b"
+            }
+          },
+          {
+            "encoded": {
+              "line": 135,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 136,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 139,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 140,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 144,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 145,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 154,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 155,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 160,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 161,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 175,
+              "target": "Lca27",
+              "raw_hex": "06880533039a2c4c63613237"
+            },
+            "plain": {
+              "line": 176,
+              "target": "Lca27",
+              "raw_hex": "20202020202020204a50204d2c4c63613237",
+              "text": "        JP M,Lca27"
+            }
+          },
+          {
+            "encoded": {
+              "line": 185,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 186,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 195,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 196,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 202,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 203,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 209,
+              "target": "Lca8b",
+              "raw_hex": "06880533039a2c4c63613862"
+            },
+            "plain": {
+              "line": 210,
+              "target": "Lca8b",
+              "raw_hex": "20202020202020204a50204d2c4c63613862",
+              "text": "        JP M,Lca8b"
+            }
+          },
+          {
+            "encoded": {
+              "line": 218,
+              "target": "Lcc13",
+              "raw_hex": "06880533039a2c4c63633133"
+            },
+            "plain": {
+              "line": 219,
+              "target": "Lcc13",
+              "raw_hex": "20202020202020204a50204d2c4c63633133",
+              "text": "        JP M,Lcc13"
+            }
+          },
+          {
+            "encoded": {
+              "line": 231,
+              "target": "Lcad0",
+              "raw_hex": "06880533039a2c4c63616430"
+            },
+            "plain": {
+              "line": 232,
+              "target": "Lcad0",
+              "raw_hex": "20202020202020204a50204d2c4c63616430",
+              "text": "        JP M,Lcad0"
+            }
+          },
+          {
+            "encoded": {
+              "line": 249,
+              "target": "Lc9a4",
+              "raw_hex": "06880533039a2c4c63396134"
+            },
+            "plain": {
+              "line": 250,
+              "target": "Lc9a4",
+              "raw_hex": "20202020202020204a50204d2c4c63396134",
+              "text": "        JP M,Lc9a4"
+            }
+          },
+          {
+            "encoded": {
+              "line": 256,
+              "target": "Lc9bd",
+              "raw_hex": "06880533039a2c4c63396264"
+            },
+            "plain": {
+              "line": 257,
+              "target": "Lc9bd",
+              "raw_hex": "20202020202020204a50204d2c4c63396264",
+              "text": "        JP M,Lc9bd"
+            }
+          },
+          {
+            "encoded": {
+              "line": 265,
+              "target": "Lcaaa",
+              "raw_hex": "06880533039a2c4c63616161"
+            },
+            "plain": {
+              "line": 266,
+              "target": "Lcaaa",
+              "raw_hex": "20202020202020204a50204d2c4c63616161",
+              "text": "        JP M,Lcaaa"
+            }
+          },
+          {
+            "encoded": {
+              "line": 275,
+              "target": "Lca36",
+              "raw_hex": "06880533039a2c4c63613336"
+            },
+            "plain": {
+              "line": 276,
+              "target": "Lca36",
+              "raw_hex": "20202020202020204a50204d2c4c63613336",
+              "text": "        JP M,Lca36"
+            }
+          },
+          {
+            "encoded": {
+              "line": 290,
+              "target": "Lcb71",
+              "raw_hex": "06880533039a2c4c63623731"
+            },
+            "plain": {
+              "line": 291,
+              "target": "Lcb71",
+              "raw_hex": "20202020202020204a50204d2c4c63623731",
+              "text": "        JP M,Lcb71"
+            }
+          },
+          {
+            "encoded": {
+              "line": 301,
+              "target": "Lca67",
+              "raw_hex": "06880533039a2c4c63613637"
+            },
+            "plain": {
+              "line": 302,
+              "target": "Lca67",
+              "raw_hex": "20202020202020204a50204d2c4c63613637",
+              "text": "        JP M,Lca67"
+            }
+          },
+          {
+            "encoded": {
+              "line": 320,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 321,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 328,
+              "target": "Lcbd8",
+              "raw_hex": "06880533039a2c4c63626438"
+            },
+            "plain": {
+              "line": 329,
+              "target": "Lcbd8",
+              "raw_hex": "20202020202020204a50204d2c4c63626438",
+              "text": "        JP M,Lcbd8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 337,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 338,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 347,
+              "target": "Lcc94",
+              "raw_hex": "06880533039a2c4c63633934"
+            },
+            "plain": {
+              "line": 348,
+              "target": "Lcc94",
+              "raw_hex": "20202020202020204a50204d2c4c63633934",
+              "text": "        JP M,Lcc94"
+            }
+          },
+          {
+            "encoded": {
+              "line": 362,
+              "target": "Lcbb1",
+              "raw_hex": "06880533039a2c4c63626231"
+            },
+            "plain": {
+              "line": 363,
+              "target": "Lcbb1",
+              "raw_hex": "20202020202020204a50204d2c4c63626231",
+              "text": "        JP M,Lcbb1"
+            }
+          },
+          {
+            "encoded": {
+              "line": 369,
+              "target": "Lcc52",
+              "raw_hex": "06880533039a2c4c63633532"
+            },
+            "plain": {
+              "line": 370,
+              "target": "Lcc52",
+              "raw_hex": "20202020202020204a50204d2c4c63633532",
+              "text": "        JP M,Lcc52"
+            }
+          },
+          {
+            "encoded": {
+              "line": 382,
+              "target": "Lcbe4",
+              "raw_hex": "06880533039a2c4c63626534"
+            },
+            "plain": {
+              "line": 383,
+              "target": "Lcbe4",
+              "raw_hex": "20202020202020204a50204d2c4c63626534",
+              "text": "        JP M,Lcbe4"
+            }
+          },
+          {
+            "encoded": {
+              "line": 389,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 390,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 394,
+              "target": "Lcb2b",
+              "raw_hex": "06880533039a2c4c63623262"
+            },
+            "plain": {
+              "line": 395,
+              "target": "Lcb2b",
+              "raw_hex": "20202020202020204a50204d2c4c63623262",
+              "text": "        JP M,Lcb2b"
+            }
+          },
+          {
+            "encoded": {
+              "line": 404,
+              "target": "Lccb3",
+              "raw_hex": "06880533039a2c4c63636233"
+            },
+            "plain": {
+              "line": 405,
+              "target": "Lccb3",
+              "raw_hex": "20202020202020204a50204d2c4c63636233",
+              "text": "        JP M,Lccb3"
+            }
+          },
+          {
+            "encoded": {
+              "line": 413,
+              "target": "Lcec8",
+              "raw_hex": "06880533039a2c4c63656338"
+            },
+            "plain": {
+              "line": 414,
+              "target": "Lcec8",
+              "raw_hex": "20202020202020204a50204d2c4c63656338",
+              "text": "        JP M,Lcec8"
+            }
+          },
+          {
+            "encoded": {
+              "line": 418,
+              "target": "Lc9db",
+              "raw_hex": "06880533039a2c4c63396462"
+            },
+            "plain": {
+              "line": 419,
+              "target": "Lc9db",
+              "raw_hex": "20202020202020204a50204d2c4c63396462",
+              "text": "        JP M,Lc9db"
+            }
+          },
+          {
+            "encoded": {
+              "line": 425,
+              "target": "Lc9ed",
+              "raw_hex": "06880533039a2c4c63396564"
+            },
+            "plain": {
+              "line": 426,
+              "target": "Lc9ed",
+              "raw_hex": "20202020202020204a50204d2c4c63396564",
+              "text": "        JP M,Lc9ed"
+            }
+          },
+          {
+            "encoded": {
+              "line": 588,
+              "target": "Io1",
+              "raw_hex": "06880533039a2c496f31"
+            },
+            "plain": {
+              "line": 589,
+              "target": "Io1",
+              "raw_hex": "20202020202020204a50204d2c496f31",
+              "text": "        JP M,Io1"
+            }
+          },
+          {
+            "encoded": {
+              "line": 641,
+              "target": "Io4",
+              "raw_hex": "06880533039a2c496f34"
+            },
+            "plain": {
+              "line": 642,
+              "target": "Io4",
+              "raw_hex": "20202020202020204a50204d2c496f34",
+              "text": "        JP M,Io4"
+            }
+          }
+        ]
+      }
+    ],
+    "whole_editor_format_decoded": false,
+    "editor_or_assembler_executed": false
+  },
+  "legend_description_heading_sequence": [
+    "OO",
+    "N",
+    "N",
+    "Y",
+    "Y",
+    "F",
+    "S",
+    "M"
+  ],
+  "X_description_heading_in_lines_6_to_21": false,
+  "absence_of_X_explanation_elsewhere_proved": false,
+  "archive_letter_X_is_current_game_bit3_name_proved": false,
+  "current_record_bytes": 16,
+  "current_flags_offset": 4,
+  "current_bit3_purpose_proved": false,
+  "current_bit3_unused_proved": false,
+  "archived_legend_is_current_binary_specification": false,
+  "game_instructions_or_resources_modified": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

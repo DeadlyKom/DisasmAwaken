@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "cases": 448,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "df819b4956e360819f95588af5bc59fd44dcba06401d1f9e6656b88c41e60d6b",
+  "source_game_file_sha256": "94bb547372945ea42ba83f234319f68b13368291505ea3c3302db1af98417051",
+  "draw_game_file_sha256": "bcbe6cc5214132e7d10e88cd6ce97e7cfd514f7f75158568e6e9295c0f67dc8c",
+  "original_engine_sha256": "1b1d805b25354eb6ca30eac45d07b8d4a24006bfb09526dd369cd4d896257bc3",
+  "sprite_profiles": 56,
+  "helpers_sha256": {
+    "CheckFighterArchiveConsumer.py": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
+    "CheckTimerGlyphContract.py": "4dd31c624d19612b5c4379bebf08f5be4d5a18a503e31fad15171cd86bcca19e",
+    "CheckBankStripArchiveConsumer.py": "ac8c2ccde53fc3fe0927e039743b8dcaf2eeaa0702b581c79578f81f0e5cc2bf",
+    "FighterAssetData.py": "0b61860efda72210514d35b823165e95e85370b369732549f2d006946b79cdbf"
+  },
+  "second_sprite_index": "(first_index+17)%56",
+  "orientation_pairs": 4,
+  "Seconds_profiles": [
+    0,
+    153
+  ],
+  "alternate_pair_changed_cases": {
+    "HL": 336,
+    "DE": 336,
+    "BC": 336
+  },
+  "M1_formula": "902+M1_DrawSecond+M1_DrawFirst",
+  "measured_T_range": [
+    42515,
+    184041
+  ],
+  "T_not_independently_predicted": true,
+  "all_register_cells_except_T_compared": true,
+  "scene_pixels_saved_timer_background_both_fighter_records_page_sequence_compared": true,
+  "full_all_physical_memory_and_stack_byte_oracle_not_claimed": true,
+  "all_physical_RAM_except_eight_temporary_stack_bytes_checked": true,
+  "exact_nonstack_write_sequence_checked": true,
+  "maximum_temporary_stack_depth": 8,
+  "final_temporary_return_word": 16497,
+  "individual_draw_returns_checked": 896,
+  "individual_draw_maximum_depth": 6,
+  "individual_all_registers_except_T_and_nonstack_write_sequences_checked": true,
+  "prepared_overlapping_origin_for_both_fighters": true,
+  "selector": "Pentagon only",
+  "all_game_input_positions_and_IRQ_profiles_not_covered": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

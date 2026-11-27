@@ -3,7 +3,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "1ca5dbd35c03257d7acc51b36fd8e4c3c6fbf12bc92afa29cf63972dfff19a46",
   "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
-  "documented_source_sha256": "031b3ea0fe5b378de0df1cfdb7aaef86e14dcde6dc570719c337f7bf8b95dbb4",
+  "documented_source_sha256": "76efc9d0dd2a68c73d5f16f4cba00f9f1142414d44f031adf9750475b131a6f3",
   "constant_source_sha256": "14f25e278804d1e7f058196144d08151e7427c67694b9a3ee52f3d4334d5b035",
   "source_comparison": [
     1325,
@@ -1327,9 +1327,5 @@
   "full_Request_TurnPending_AF_R_hardware_cartesian_domain_exhausted": false,
   "contention_IRQ_and_NMI_excluded": true,
   "assembly_executed": false,
-  "native_execution": false,
-  "post_model_comment_refresh_source_byte_comparison": [
-    1325,
-    653
-  ]
+  "native_execution": false
 }

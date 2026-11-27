@@ -1,0 +1,750 @@
+{
+  "passed": true,
+  "producer_sha256": "01f9eac63c4b60587f6860e984672a1a968d40ff283e0361bcebec3034ebcf42",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "product_domain_report_sha256": "a4177a454ecd4da3fdba28a629b1960f652542f6ffa88353cafdfbe5f66120b2",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "decoder_wrapper_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "RET_PCs": [
+    54564,
+    54577,
+    54590,
+    54603
+  ],
+  "original_direct_D3D_CALL_sites": 56,
+  "no_own_SP_change_nested_frame_or_memory_store_before_RET": true,
+  "direct_CALL_initializes_return_word_before_RET": true,
+  "CPU_cases": [
+    {
+      "helper": 54552,
+      "CALL_PC": 61377,
+      "initial_SP": 24575,
+      "frame_addresses": [
+        24573,
+        24574
+      ],
+      "original_frame_bytes": [
+        0,
+        0
+      ],
+      "written_return_bytes": [
+        196,
+        239
+      ],
+      "RET_reads": [
+        [
+          54564,
+          24573,
+          196
+        ],
+        [
+          54564,
+          24574,
+          239
+        ]
+      ],
+      "CALL_writes": [
+        [
+          61377,
+          24573,
+          196
+        ],
+        [
+          61377,
+          24574,
+          239
+        ]
+      ],
+      "C500_overlap": [],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54552,
+      "CALL_PC": 61377,
+      "initial_SP": 50433,
+      "frame_addresses": [
+        50431,
+        50432
+      ],
+      "original_frame_bytes": [
+        253,
+        0
+      ],
+      "written_return_bytes": [
+        196,
+        239
+      ],
+      "RET_reads": [
+        [
+          54564,
+          50431,
+          196
+        ],
+        [
+          54564,
+          50432,
+          239
+        ]
+      ],
+      "CALL_writes": [
+        [
+          61377,
+          50431,
+          196
+        ],
+        [
+          61377,
+          50432,
+          239
+        ]
+      ],
+      "C500_overlap": [
+        50432
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54552,
+      "CALL_PC": 61377,
+      "initial_SP": 50434,
+      "frame_addresses": [
+        50432,
+        50433
+      ],
+      "original_frame_bytes": [
+        0,
+        32
+      ],
+      "written_return_bytes": [
+        196,
+        239
+      ],
+      "RET_reads": [
+        [
+          54564,
+          50432,
+          196
+        ],
+        [
+          54564,
+          50433,
+          239
+        ]
+      ],
+      "CALL_writes": [
+        [
+          61377,
+          50432,
+          196
+        ],
+        [
+          61377,
+          50433,
+          239
+        ]
+      ],
+      "C500_overlap": [
+        50432,
+        50433
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54552,
+      "CALL_PC": 61377,
+      "initial_SP": 50689,
+      "frame_addresses": [
+        50687,
+        50688
+      ],
+      "original_frame_bytes": [
+        255,
+        0
+      ],
+      "written_return_bytes": [
+        196,
+        239
+      ],
+      "RET_reads": [
+        [
+          54564,
+          50687,
+          196
+        ],
+        [
+          54564,
+          50688,
+          239
+        ]
+      ],
+      "CALL_writes": [
+        [
+          61377,
+          50687,
+          196
+        ],
+        [
+          61377,
+          50688,
+          239
+        ]
+      ],
+      "C500_overlap": [
+        50687
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54565,
+      "CALL_PC": 54632,
+      "initial_SP": 24575,
+      "frame_addresses": [
+        24573,
+        24574
+      ],
+      "original_frame_bytes": [
+        0,
+        0
+      ],
+      "written_return_bytes": [
+        107,
+        213
+      ],
+      "RET_reads": [
+        [
+          54577,
+          24573,
+          107
+        ],
+        [
+          54577,
+          24574,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54632,
+          24573,
+          107
+        ],
+        [
+          54632,
+          24574,
+          213
+        ]
+      ],
+      "C500_overlap": [],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54565,
+      "CALL_PC": 54632,
+      "initial_SP": 50433,
+      "frame_addresses": [
+        50431,
+        50432
+      ],
+      "original_frame_bytes": [
+        253,
+        0
+      ],
+      "written_return_bytes": [
+        107,
+        213
+      ],
+      "RET_reads": [
+        [
+          54577,
+          50431,
+          107
+        ],
+        [
+          54577,
+          50432,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54632,
+          50431,
+          107
+        ],
+        [
+          54632,
+          50432,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54565,
+      "CALL_PC": 54632,
+      "initial_SP": 50434,
+      "frame_addresses": [
+        50432,
+        50433
+      ],
+      "original_frame_bytes": [
+        0,
+        32
+      ],
+      "written_return_bytes": [
+        107,
+        213
+      ],
+      "RET_reads": [
+        [
+          54577,
+          50432,
+          107
+        ],
+        [
+          54577,
+          50433,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54632,
+          50432,
+          107
+        ],
+        [
+          54632,
+          50433,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432,
+        50433
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54565,
+      "CALL_PC": 54632,
+      "initial_SP": 50689,
+      "frame_addresses": [
+        50687,
+        50688
+      ],
+      "original_frame_bytes": [
+        255,
+        0
+      ],
+      "written_return_bytes": [
+        107,
+        213
+      ],
+      "RET_reads": [
+        [
+          54577,
+          50687,
+          107
+        ],
+        [
+          54577,
+          50688,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54632,
+          50687,
+          107
+        ],
+        [
+          54632,
+          50688,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50687
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54578,
+      "CALL_PC": 54645,
+      "initial_SP": 24575,
+      "frame_addresses": [
+        24573,
+        24574
+      ],
+      "original_frame_bytes": [
+        0,
+        0
+      ],
+      "written_return_bytes": [
+        120,
+        213
+      ],
+      "RET_reads": [
+        [
+          54590,
+          24573,
+          120
+        ],
+        [
+          54590,
+          24574,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54645,
+          24573,
+          120
+        ],
+        [
+          54645,
+          24574,
+          213
+        ]
+      ],
+      "C500_overlap": [],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54578,
+      "CALL_PC": 54645,
+      "initial_SP": 50433,
+      "frame_addresses": [
+        50431,
+        50432
+      ],
+      "original_frame_bytes": [
+        253,
+        0
+      ],
+      "written_return_bytes": [
+        120,
+        213
+      ],
+      "RET_reads": [
+        [
+          54590,
+          50431,
+          120
+        ],
+        [
+          54590,
+          50432,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54645,
+          50431,
+          120
+        ],
+        [
+          54645,
+          50432,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54578,
+      "CALL_PC": 54645,
+      "initial_SP": 50434,
+      "frame_addresses": [
+        50432,
+        50433
+      ],
+      "original_frame_bytes": [
+        0,
+        32
+      ],
+      "written_return_bytes": [
+        120,
+        213
+      ],
+      "RET_reads": [
+        [
+          54590,
+          50432,
+          120
+        ],
+        [
+          54590,
+          50433,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54645,
+          50432,
+          120
+        ],
+        [
+          54645,
+          50433,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432,
+        50433
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54578,
+      "CALL_PC": 54645,
+      "initial_SP": 50689,
+      "frame_addresses": [
+        50687,
+        50688
+      ],
+      "original_frame_bytes": [
+        255,
+        0
+      ],
+      "written_return_bytes": [
+        120,
+        213
+      ],
+      "RET_reads": [
+        [
+          54590,
+          50687,
+          120
+        ],
+        [
+          54590,
+          50688,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54645,
+          50687,
+          120
+        ],
+        [
+          54645,
+          50688,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50687
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54591,
+      "CALL_PC": 54663,
+      "initial_SP": 24575,
+      "frame_addresses": [
+        24573,
+        24574
+      ],
+      "original_frame_bytes": [
+        0,
+        0
+      ],
+      "written_return_bytes": [
+        138,
+        213
+      ],
+      "RET_reads": [
+        [
+          54603,
+          24573,
+          138
+        ],
+        [
+          54603,
+          24574,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54663,
+          24573,
+          138
+        ],
+        [
+          54663,
+          24574,
+          213
+        ]
+      ],
+      "C500_overlap": [],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54591,
+      "CALL_PC": 54663,
+      "initial_SP": 50433,
+      "frame_addresses": [
+        50431,
+        50432
+      ],
+      "original_frame_bytes": [
+        253,
+        0
+      ],
+      "written_return_bytes": [
+        138,
+        213
+      ],
+      "RET_reads": [
+        [
+          54603,
+          50431,
+          138
+        ],
+        [
+          54603,
+          50432,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54663,
+          50431,
+          138
+        ],
+        [
+          54663,
+          50432,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54591,
+      "CALL_PC": 54663,
+      "initial_SP": 50434,
+      "frame_addresses": [
+        50432,
+        50433
+      ],
+      "original_frame_bytes": [
+        0,
+        32
+      ],
+      "written_return_bytes": [
+        138,
+        213
+      ],
+      "RET_reads": [
+        [
+          54603,
+          50432,
+          138
+        ],
+        [
+          54603,
+          50433,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54663,
+          50432,
+          138
+        ],
+        [
+          54663,
+          50433,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50432,
+        50433
+      ],
+      "CPU_steps": 12
+    },
+    {
+      "helper": 54591,
+      "CALL_PC": 54663,
+      "initial_SP": 50689,
+      "frame_addresses": [
+        50687,
+        50688
+      ],
+      "original_frame_bytes": [
+        255,
+        0
+      ],
+      "written_return_bytes": [
+        138,
+        213
+      ],
+      "RET_reads": [
+        [
+          54603,
+          50687,
+          138
+        ],
+        [
+          54603,
+          50688,
+          213
+        ]
+      ],
+      "CALL_writes": [
+        [
+          54663,
+          50687,
+          138
+        ],
+        [
+          54663,
+          50688,
+          213
+        ]
+      ],
+      "C500_overlap": [
+        50687
+      ],
+      "CPU_steps": 12
+    }
+  ],
+  "prepared_CPU_cases": 16,
+  "prepared_C500_alias_cases": 12,
+  "source_bytes_overwritten_before_RET_read_in_prepared_alias_cases": true,
+  "C500_address_exclusion_proved": false,
+  "actual_game_caller_SP_values_proved": false,
+  "uninterrupted_direct_CALL_then_original_helper_required": true,
+  "arbitrary_entries_external_frame_mutation_or_IRQ_not_proved": true,
+  "CPU_execution": true,
+  "CPU_scope": "prepared direct CALL and 11-instruction helper only",
+  "flat_64K_D3D_context": true,
+  "physical_bank_switching_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

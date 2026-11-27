@@ -1,0 +1,1192 @@
+{
+  "passed": true,
+  "method": "original_ACTION_index_displacement_11_inventory",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "producer_sha256": "28a8ca78800a48366cc51cf4ebf263e074399c58d799d1910343f4c5c4119ae4",
+  "owner_source_sha256": {
+    "Source/Action/CreateLinkedMissileRecord.asm": "287033fe9eb4aa59f3eabf9b15b26529069a021c9eece79ca9b9a97a871177ae",
+    "Source/Action/CreateCargoAndUpdateList.asm": "03c8022336e5087911b9c5aa2edd6f5126af061f64aeb632ae31d4ddf60e3686",
+    "Source/Action/ResumeVisualEffect.asm": "b295080b4fa71e397dbf1e9db281e14655c64e8e9281aaf7b7fb5ee28bb617b5",
+    "Source/Action/SpawnAlternate.asm": "900f3e3be7ed9f38121fc73e4c691a489837e3691cefcf664feebf36eb89ab39",
+    "Source/Action/FinishSpawnRecord.asm": "7e1a694632bfc0c1b28bd8fe51e87aebc3f3c7214e63cd0587cdd568614c3744",
+    "Source/Action/SpawnLinkedClass9Records.asm": "4881473926d6edd42324a12919b0f50381db727954e027df96d2acf4cedb3e82",
+    "Source/Action/HandleLinkedTargetState.asm": "e7b126eb3db358d041760c4a7e7addfe92fe61f338d13fb0f458b5980b86efee",
+    "Source/Action/StepTimedLinkedOverlay.asm": "4e04c95cd2d101691d74f1266e79c9ba238250b88b83b7e982b8c90921e24088",
+    "Source/Action/SpawnPeriodicClass3Record.asm": "5e86425162157029f36abd2be03a5ba774da9a3c669dfdf32a2ed34d49bad242",
+    "Source/Action/ApproachTargetRecordAndResolve.asm": "139f42e21d33cb6a0ec5f68621a1d9941b3123c6da138bb924933f5f800505f9",
+    "Source/Action/StepTimedRecordDecay.asm": "4151bde1629dc66cd7731ce2cac01d03a8b75c0746f81a35612ebf0bb183b54e",
+    "Source/Action/StartSmallRecordEffect.asm": "7347e1977e976e2e70548810c53ff8d0b998c6f263324a0c855dd3656cc25249",
+    "Source/Voxel/AllocateEffect.asm": "c43cd2e6f14efe78976b7917c03b50106674a6816af280ad87fc37c144e2cccf"
+  },
+  "original_ACTION_instructions_checked": 12040,
+  "explicit_index_sites": 15,
+  "object_record_sites": 14,
+  "absolute_and_constant_field_address_inspection": {
+    "original_instructions_checked": 50959,
+    "watched_field_addresses": [
+      41233,
+      41297,
+      41361,
+      41425,
+      41489,
+      41553,
+      41617,
+      41681,
+      41745,
+      41809,
+      41873,
+      41937,
+      42001,
+      42065,
+      42129,
+      42193,
+      42257,
+      42321,
+      42385,
+      42449,
+      42513,
+      42577,
+      42641,
+      42705,
+      42769,
+      42833
+    ],
+    "absolute_and_immediate_candidates": [
+      {
+        "region": "Station",
+        "instruction": {
+          "address": 39919,
+          "operation": "LD (#A110),HL",
+          "hex": "2210a1",
+          "slot": 4,
+          "offset": 15343
+        },
+        "mode": "write",
+        "operand_address": 41232,
+        "width": 2,
+        "watched_addresses": [
+          41233
+        ],
+        "value_setup": {
+          "address": 39916,
+          "operation": "LD HL,#A0B2",
+          "hex": "21b2a0",
+          "slot": 4,
+          "offset": 15340
+        },
+        "station_target_source": {
+          "slot": 4,
+          "offset": 16642,
+          "length": 20,
+          "kind": "typed_data",
+          "path": "Source/Station/Data/WindowFillChain.asm",
+          "origin": 41218,
+          "sha256": "9b2959ee12176d41a43b4ee8b39b995326aeff5be6f8cfafbe134c3cd937cf2f"
+        },
+        "station_target_field": "FWindowReturnChain.Row7",
+        "station_word_value": 41138,
+        "phase": "Station_Interrupt_and_WindowFillChain_not_loaded_Action_object_record",
+        "station_interrupt_code_and_Station_data_phase_required": true,
+        "asynchronous_execution_during_phase_replacement_excluded": false
+      }
+    ],
+    "constant_HL_prefixes": {
+      "method": "constant_only_straight_line_HL_prefixes",
+      "candidates": [],
+      "supported_instruction_positions": 16588,
+      "register_pair_loads": true,
+      "split_high_low_byte_loads": true,
+      "byte_register_copies": true,
+      "INC_DEC_pairs": true,
+      "ADD_HL_pairs": true,
+      "EX_DE_HL": true,
+      "XOR_A_zero": true,
+      "byte_INC_DEC_and_immediate_A_ALU": true,
+      "RRCA_RLCA_without_input_Carry": true,
+      "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+      "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+      "memory_reads_and_stack_values_not_propagated": true,
+      "branch_joins_and_cross_call_values_not_propagated": true,
+      "self_modified_runtime_operands_not_modelled": true,
+      "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+      "all_computed_pointers_excluded": false
+    },
+    "constant_DE_BC_prefixes": {
+      "DE": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "DE",
+        "permutation": {
+          "H": "D",
+          "L": "E",
+          "D": "H",
+          "E": "L",
+          "HL": "DE",
+          "DE": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      },
+      "BC": {
+        "method": "constant_only_straight_line_pair_prefixes_by_register_permutation",
+        "candidates": [],
+        "supported_instruction_positions": 15111,
+        "register_pair_loads": true,
+        "split_high_low_byte_loads": true,
+        "byte_register_copies": true,
+        "INC_DEC_pairs": true,
+        "ADD_HL_pairs": false,
+        "EX_DE_HL": false,
+        "XOR_A_zero": true,
+        "byte_INC_DEC_and_immediate_A_ALU": true,
+        "RRCA_RLCA_without_input_Carry": true,
+        "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+        "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+        "memory_reads_and_stack_values_not_propagated": true,
+        "branch_joins_and_cross_call_values_not_propagated": true,
+        "self_modified_runtime_operands_not_modelled": true,
+        "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+        "all_computed_pointers_excluded": false,
+        "observed_original_pair": "BC",
+        "permutation": {
+          "H": "B",
+          "L": "C",
+          "B": "H",
+          "C": "L",
+          "HL": "BC",
+          "BC": "HL"
+        },
+        "instruction_lengths_addresses_and_function_boundaries_preserved": true,
+        "transformed_operations_are_abstract_not_redecoded_CPU_bytes": true,
+        "unsupported_permuted_ADD_or_EX_forms_reset_all_facts": true,
+        "supported_subset_does_not_cover_all_Z80_pair_arithmetic": true
+      }
+    },
+    "original_CPU_pair_controls": [
+      {
+        "pair": "DE",
+        "name": "split",
+        "original_bytes_hex": "16A11E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "DE",
+        "name": "copy_A",
+        "original_bytes_hex": "3EA1571E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 3
+      },
+      {
+        "pair": "DE",
+        "name": "increment",
+        "original_bytes_hex": "1110A113",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "DE",
+        "name": "decrement",
+        "original_bytes_hex": "1112A11B",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "DE",
+        "name": "call_cuts_facts",
+        "original_bytes_hex": "16A1CD10601E11",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 4
+      },
+      {
+        "pair": "DE",
+        "name": "branch_cuts_facts",
+        "original_bytes_hex": "16A118001E11",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 3
+      },
+      {
+        "pair": "DE",
+        "name": "RAM_not_propagated",
+        "original_bytes_hex": "ED5B1060",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 1
+      },
+      {
+        "pair": "DE",
+        "name": "EX_not_inferred",
+        "original_bytes_hex": "2111A1EB",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "DE",
+        "name": "carry_not_inferred",
+        "original_bytes_hex": "16A13E1037CE005F",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 5
+      },
+      {
+        "pair": "DE",
+        "name": "hex_literal_not_renamed",
+        "original_bytes_hex": "16DE1E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 56849,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "BC",
+        "name": "split",
+        "original_bytes_hex": "06A10E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "BC",
+        "name": "copy_A",
+        "original_bytes_hex": "3EA1470E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 3
+      },
+      {
+        "pair": "BC",
+        "name": "increment",
+        "original_bytes_hex": "0110A103",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "BC",
+        "name": "decrement",
+        "original_bytes_hex": "0112A10B",
+        "predicted_candidate": true,
+        "final_CPU_value": 41233,
+        "CPU_steps": 2
+      },
+      {
+        "pair": "BC",
+        "name": "call_cuts_facts",
+        "original_bytes_hex": "06A1CD10600E11",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 4
+      },
+      {
+        "pair": "BC",
+        "name": "branch_cuts_facts",
+        "original_bytes_hex": "06A118000E11",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 3
+      },
+      {
+        "pair": "BC",
+        "name": "RAM_not_propagated",
+        "original_bytes_hex": "ED4B1060",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 1
+      },
+      {
+        "pair": "BC",
+        "name": "carry_not_inferred",
+        "original_bytes_hex": "06A13E1037CE004F",
+        "predicted_candidate": false,
+        "final_CPU_value": 41233,
+        "CPU_steps": 5
+      },
+      {
+        "pair": "BC",
+        "name": "hex_literal_not_renamed",
+        "original_bytes_hex": "06BC0E11",
+        "predicted_candidate": true,
+        "final_CPU_value": 48145,
+        "CPU_steps": 2
+      }
+    ],
+    "CPU_execution_scope": "synthetic_pair_controls_only_not_game_paths",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "station_interrupt_source_sha256": "bef0255c12c8b08dbf848038409ba4d11aab4baa4400e5928b3c6e92522ebfa3",
+    "target_source_sha256": "91f0d27c6ce4241b35cf834e433703a5db056c506d4d7d6d390cc05625108a4b",
+    "classifier_sha256": {
+      "InspectRenderHeaderAbsoluteAccesses.py": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
+      "CheckMapCharacterTextIdentity.py": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67"
+    },
+    "original_Action_absolute_operand_to_field_found": false,
+    "all_indexed_computed_block_stack_or_generated_accesses_exhausted": false,
+    "global_Unknown11_role_complete": false,
+    "CPU_execution": true
+  },
+  "other_structure_sites": 1,
+  "counts_by_kind": {
+    "write": 8,
+    "other_structure_read": 1,
+    "write_in_locally_unreachable_block": 1,
+    "read": 4,
+    "read_modify_write": 1
+  },
+  "sites": [
+    {
+      "pc": 24868,
+      "operation": "LD (IY+#11),A",
+      "original_hex": "fd7711",
+      "slot": 17,
+      "offset": 865,
+      "function": "CreateLinkedMissileRecord",
+      "source": "Source/Action/CreateLinkedMissileRecord.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "признак происхождения ракеты из альтернативного A",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 25766,
+      "operation": "LD (IY+#11),A",
+      "original_hex": "fd7711",
+      "slot": 17,
+      "offset": 1763,
+      "function": "CreateCargoAndUpdateList",
+      "source": "Source/Action/CreateCargoAndUpdateList.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "количество подбора создаваемого груза",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 28148,
+      "operation": "LD H,(IX+#11)",
+      "original_hex": "dd6611",
+      "slot": 17,
+      "offset": 4145,
+      "function": "ResumeVisualEffect",
+      "source": "Source/Action/ResumeVisualEffect.asm",
+      "field": "FVisualEffect.FrameHeight",
+      "kind": "other_structure_read",
+      "local_role": "FrameHeight записи FVisualEffect",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 30991,
+      "operation": "LD (IY+#11),A",
+      "original_hex": "fd7711",
+      "slot": 17,
+      "offset": 6988,
+      "function": "SpawnAlternate",
+      "source": "Source/Action/SpawnAlternate.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "нулевая инициализация шаблонного родителя класса 12",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 31329,
+      "operation": "LD (IX+#11),A",
+      "original_hex": "dd7711",
+      "slot": 17,
+      "offset": 7326,
+      "function": "SpawnAlternate",
+      "source": "Source/Action/SpawnAlternate.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "подстановка SpawnField11 без случайной добавки на этой ветви",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 32229,
+      "operation": "LD (IX+#11),A",
+      "original_hex": "dd7711",
+      "slot": 17,
+      "offset": 8226,
+      "function": "FinishSpawnRecord",
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "параметр создаваемой записи из случайных масок и SpawnField11",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 32341,
+      "operation": "LD (IX+#11),#6E",
+      "original_hex": "dd36116e",
+      "slot": 17,
+      "offset": 8338,
+      "function": "FinishSpawnRecord",
+      "source": "Source/Action/FinishSpawnRecord.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write_in_locally_unreachable_block",
+      "local_role": "константа 6E после несовместимых проверок классов 6 и 7",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 59626,
+      "operation": "LD (IY+#11),#28",
+      "original_hex": "fd361128",
+      "slot": 17,
+      "offset": 35050,
+      "function": "SpawnLinkedClass9Records",
+      "source": "Source/Action/SpawnLinkedClass9Records.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "начальный параметр 28 создаваемой связанной записи",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 61970,
+      "operation": "CP (IX+#11)",
+      "original_hex": "ddbe11",
+      "slot": 17,
+      "offset": 37394,
+      "function": "HandleLinkedTargetState",
+      "source": "Source/Action/HandleLinkedTargetState.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "read",
+      "local_role": "порог сравнения для выбора связанной атаки",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 62436,
+      "operation": "CP (IX+#11)",
+      "original_hex": "ddbe11",
+      "slot": 17,
+      "offset": 37860,
+      "function": "StepTimedLinkedOverlay",
+      "source": "Source/Action/StepTimedLinkedOverlay.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "read",
+      "local_role": "порог сравнения при шаге связанного состояния",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 62558,
+      "operation": "LD (IY+#11),#46",
+      "original_hex": "fd361146",
+      "slot": 17,
+      "offset": 37982,
+      "function": "SpawnPeriodicClass3Record",
+      "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "начальный порог 46 создаваемого ребёнка класса 3",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 62879,
+      "operation": "LD A,(IX+#11)",
+      "original_hex": "dd7e11",
+      "slot": 17,
+      "offset": 38303,
+      "function": "ApproachTargetRecordAndResolve",
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "read",
+      "local_role": "ненулевой признак разрешает уведомление о потерянной цели",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 63024,
+      "operation": "LD A,(IX+#11)",
+      "original_hex": "dd7e11",
+      "slot": 17,
+      "offset": 38448,
+      "function": "ApproachTargetRecordAndResolve",
+      "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "read",
+      "local_role": "ненулевой признак разрешает уведомление о поражении и учёт класса",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 63082,
+      "operation": "DEC (IX+#11)",
+      "original_hex": "dd3511",
+      "slot": 17,
+      "offset": 38506,
+      "function": "StepTimedRecordDecay",
+      "source": "Source/Action/StepTimedRecordDecay.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "read_modify_write",
+      "local_role": "уменьшение таймера затухания State07",
+      "entry_and_index_pointer_contract_required": true
+    },
+    {
+      "pc": 63268,
+      "operation": "LD (IX+#11),#12",
+      "original_hex": "dd361112",
+      "slot": 17,
+      "offset": 38692,
+      "function": "StartSmallRecordEffect",
+      "source": "Source/Action/StartSmallRecordEffect.asm",
+      "field": "FActionRecord.Unknown11",
+      "kind": "write",
+      "local_role": "таймер 12 при переводе родителя в State07",
+      "entry_and_index_pointer_contract_required": true
+    }
+  ],
+  "flight_phase_displacement_11": {
+    "instructions_checked": {
+      "ActionBoot": 260,
+      "Action": 12040,
+      "ThreeD": 4319,
+      "Voxel": 3451,
+      "Controls": 5632
+    },
+    "sites": [
+      {
+        "region": "Action",
+        "PC": 24868,
+        "slot": 17,
+        "file_offset": 865,
+        "hex": "fd7711",
+        "operation": "LD (IY+#11),A",
+        "source": "Source/Action/CreateLinkedMissileRecord.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 24870,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 25766,
+        "slot": 17,
+        "file_offset": 1763,
+        "hex": "fd7711",
+        "operation": "LD (IY+#11),A",
+        "source": "Source/Action/CreateCargoAndUpdateList.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 25768,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 28148,
+        "slot": 17,
+        "file_offset": 4145,
+        "hex": "dd6611",
+        "operation": "LD H,(IX+#11)",
+        "source": "Source/Action/ResumeVisualEffect.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read",
+        "displacement_address": 28150,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 30991,
+        "slot": 17,
+        "file_offset": 6988,
+        "hex": "fd7711",
+        "operation": "LD (IY+#11),A",
+        "source": "Source/Action/SpawnAlternate.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 30993,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 31329,
+        "slot": 17,
+        "file_offset": 7326,
+        "hex": "dd7711",
+        "operation": "LD (IX+#11),A",
+        "source": "Source/Action/SpawnAlternate.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 31331,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 32229,
+        "slot": 17,
+        "file_offset": 8226,
+        "hex": "dd7711",
+        "operation": "LD (IX+#11),A",
+        "source": "Source/Action/FinishSpawnRecord.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 32231,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 32341,
+        "slot": 17,
+        "file_offset": 8338,
+        "hex": "dd36116e",
+        "operation": "LD (IX+#11),#6E",
+        "source": "Source/Action/FinishSpawnRecord.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 32343,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 59626,
+        "slot": 17,
+        "file_offset": 35050,
+        "hex": "fd361128",
+        "operation": "LD (IY+#11),#28",
+        "source": "Source/Action/SpawnLinkedClass9Records.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 59628,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 61970,
+        "slot": 17,
+        "file_offset": 37394,
+        "hex": "ddbe11",
+        "operation": "CP (IX+#11)",
+        "source": "Source/Action/HandleLinkedTargetState.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read",
+        "displacement_address": 61972,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 62436,
+        "slot": 17,
+        "file_offset": 37860,
+        "hex": "ddbe11",
+        "operation": "CP (IX+#11)",
+        "source": "Source/Action/StepTimedLinkedOverlay.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read",
+        "displacement_address": 62438,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 62558,
+        "slot": 17,
+        "file_offset": 37982,
+        "hex": "fd361146",
+        "operation": "LD (IY+#11),#46",
+        "source": "Source/Action/SpawnPeriodicClass3Record.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 62560,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 62879,
+        "slot": 17,
+        "file_offset": 38303,
+        "hex": "dd7e11",
+        "operation": "LD A,(IX+#11)",
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read",
+        "displacement_address": 62881,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 63024,
+        "slot": 17,
+        "file_offset": 38448,
+        "hex": "dd7e11",
+        "operation": "LD A,(IX+#11)",
+        "source": "Source/Action/ApproachTargetRecordAndResolve.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read",
+        "displacement_address": 63026,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 63082,
+        "slot": 17,
+        "file_offset": 38506,
+        "hex": "dd3511",
+        "operation": "DEC (IX+#11)",
+        "source": "Source/Action/StepTimedRecordDecay.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "read_write",
+        "displacement_address": 63084,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Action",
+        "PC": 63268,
+        "slot": 17,
+        "file_offset": 38692,
+        "hex": "dd361112",
+        "operation": "LD (IX+#11),#12",
+        "source": "Source/Action/StartSmallRecordEffect.asm",
+        "register": "IX",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 63270,
+        "registered_displacement_writers": []
+      },
+      {
+        "region": "Voxel",
+        "PC": 60538,
+        "slot": 21,
+        "file_offset": 122,
+        "hex": "fd361100",
+        "operation": "LD (IY+#11),#00",
+        "source": "Source/Voxel/AllocateEffect.asm",
+        "register": "IY",
+        "displacement": 17,
+        "mode": "write",
+        "displacement_address": 60540,
+        "registered_displacement_writers": []
+      }
+    ],
+    "total_sites": 16,
+    "object_record_form_sites": 14,
+    "other_structure_form_sites": 2,
+    "inventory_producer_sha256": "f5e95fca61d17953f81c8ad6a1c50a5e5fc8b124fb2353e37da1aeb678b91a69",
+    "voxel_height_writer": {
+      "pc": 60538,
+      "code_bank": 3,
+      "data_bank": 2,
+      "field": "FVisualEffect.FrameHeight",
+      "ordinary_wrapper_pc": 27895,
+      "initial_IY": 42883,
+      "effect_bases": [
+        42901,
+        42919,
+        42937,
+        42955,
+        42973,
+        42991,
+        43009,
+        43027
+      ],
+      "height_addresses": [
+        42918,
+        42936,
+        42954,
+        42972,
+        42990,
+        43008,
+        43026,
+        43044
+      ],
+      "state_terminator": 43052,
+      "original_state_terminator": 255,
+      "object_quantity_addresses_disjoint": true,
+      "normal_wrapper_entry_and_negative_terminator_preserved_required": true,
+      "other_IY_inputs_corrupted_terminator_and_mid_entries_not_excluded": true
+    }
+  },
+  "local_dead_store_guard": [
+    {
+      "address": 32322,
+      "operation": "LD A,(IX+#12)",
+      "hex": "dd7e12",
+      "slot": 17,
+      "offset": 8319
+    },
+    {
+      "address": 32325,
+      "operation": "CP #06",
+      "hex": "fe06",
+      "slot": 17,
+      "offset": 8322
+    },
+    {
+      "address": 32327,
+      "operation": "JR NZ,#7E5D",
+      "hex": "2014",
+      "slot": 17,
+      "offset": 8324
+    },
+    {
+      "address": 32329,
+      "operation": "CP #07",
+      "hex": "fe07",
+      "slot": 17,
+      "offset": 8326
+    },
+    {
+      "address": 32331,
+      "operation": "JR NZ,#7E5D",
+      "hex": "2010",
+      "slot": 17,
+      "offset": 8328
+    }
+  ],
+  "local_dead_store_requires_same_A_equal_6_and_7": true,
+  "computed_cargo_quantity_read": {
+    "class_prefix": [
+      {
+        "address": 29617,
+        "operation": "LD A,L",
+        "hex": "7d",
+        "slot": 17,
+        "offset": 5614
+      },
+      {
+        "address": 29618,
+        "operation": "ADD A,#12",
+        "hex": "c612",
+        "slot": 17,
+        "offset": 5615
+      },
+      {
+        "address": 29620,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 5617
+      },
+      {
+        "address": 29621,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 17,
+        "offset": 5618
+      },
+      {
+        "address": 29622,
+        "operation": "CP #13",
+        "hex": "fe13",
+        "slot": 17,
+        "offset": 5619
+      },
+      {
+        "address": 29624,
+        "operation": "JR Z,#73C9",
+        "hex": "280f",
+        "slot": 17,
+        "offset": 5621
+      }
+    ],
+    "amount_body": [
+      {
+        "address": 29641,
+        "operation": "LD A,L",
+        "hex": "7d",
+        "slot": 17,
+        "offset": 5638
+      },
+      {
+        "address": 29642,
+        "operation": "ADD A,#11",
+        "hex": "c611",
+        "slot": 17,
+        "offset": 5639
+      },
+      {
+        "address": 29644,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 5641
+      },
+      {
+        "address": 29645,
+        "operation": "LD E,(HL)",
+        "hex": "5e",
+        "slot": 17,
+        "offset": 5642
+      },
+      {
+        "address": 29646,
+        "operation": "ADD A,#EE",
+        "hex": "c6ee",
+        "slot": 17,
+        "offset": 5643
+      },
+      {
+        "address": 29648,
+        "operation": "LD L,A",
+        "hex": "6f",
+        "slot": 17,
+        "offset": 5645
+      },
+      {
+        "address": 29649,
+        "operation": "LD A,(HL)",
+        "hex": "7e",
+        "slot": 17,
+        "offset": 5646
+      }
+    ],
+    "kind_read_pc": 29645,
+    "quantity_read_pc": 29649,
+    "required_class": 19,
+    "domains_for_26_aligned_records": [
+      {
+        "index": 0,
+        "physical_label": "Record00",
+        "base": 41216,
+        "class_address": 41234,
+        "kind_address": 41251,
+        "amount_address": 41233
+      },
+      {
+        "index": 1,
+        "physical_label": "Record01",
+        "base": 41280,
+        "class_address": 41298,
+        "kind_address": 41315,
+        "amount_address": 41297
+      },
+      {
+        "index": 2,
+        "physical_label": "Record02",
+        "base": 41344,
+        "class_address": 41362,
+        "kind_address": 41379,
+        "amount_address": 41361
+      },
+      {
+        "index": 3,
+        "physical_label": "Record03",
+        "base": 41408,
+        "class_address": 41426,
+        "kind_address": 41443,
+        "amount_address": 41425
+      },
+      {
+        "index": 4,
+        "physical_label": "Record04",
+        "base": 41472,
+        "class_address": 41490,
+        "kind_address": 41507,
+        "amount_address": 41489
+      },
+      {
+        "index": 5,
+        "physical_label": "Record05",
+        "base": 41536,
+        "class_address": 41554,
+        "kind_address": 41571,
+        "amount_address": 41553
+      },
+      {
+        "index": 6,
+        "physical_label": "Record06",
+        "base": 41600,
+        "class_address": 41618,
+        "kind_address": 41635,
+        "amount_address": 41617
+      },
+      {
+        "index": 7,
+        "physical_label": "Record07",
+        "base": 41664,
+        "class_address": 41682,
+        "kind_address": 41699,
+        "amount_address": 41681
+      },
+      {
+        "index": 8,
+        "physical_label": "Record08",
+        "base": 41728,
+        "class_address": 41746,
+        "kind_address": 41763,
+        "amount_address": 41745
+      },
+      {
+        "index": 9,
+        "physical_label": "Record09",
+        "base": 41792,
+        "class_address": 41810,
+        "kind_address": 41827,
+        "amount_address": 41809
+      },
+      {
+        "index": 10,
+        "physical_label": "Record0A",
+        "base": 41856,
+        "class_address": 41874,
+        "kind_address": 41891,
+        "amount_address": 41873
+      },
+      {
+        "index": 11,
+        "physical_label": "Record0B",
+        "base": 41920,
+        "class_address": 41938,
+        "kind_address": 41955,
+        "amount_address": 41937
+      },
+      {
+        "index": 12,
+        "physical_label": "Record0C",
+        "base": 41984,
+        "class_address": 42002,
+        "kind_address": 42019,
+        "amount_address": 42001
+      },
+      {
+        "index": 13,
+        "physical_label": "Record0D",
+        "base": 42048,
+        "class_address": 42066,
+        "kind_address": 42083,
+        "amount_address": 42065
+      },
+      {
+        "index": 14,
+        "physical_label": "Record0E",
+        "base": 42112,
+        "class_address": 42130,
+        "kind_address": 42147,
+        "amount_address": 42129
+      },
+      {
+        "index": 15,
+        "physical_label": "Record0F",
+        "base": 42176,
+        "class_address": 42194,
+        "kind_address": 42211,
+        "amount_address": 42193
+      },
+      {
+        "index": 16,
+        "physical_label": "Record10",
+        "base": 42240,
+        "class_address": 42258,
+        "kind_address": 42275,
+        "amount_address": 42257
+      },
+      {
+        "index": 17,
+        "physical_label": "Record11",
+        "base": 42304,
+        "class_address": 42322,
+        "kind_address": 42339,
+        "amount_address": 42321
+      },
+      {
+        "index": 18,
+        "physical_label": "Record12",
+        "base": 42368,
+        "class_address": 42386,
+        "kind_address": 42403,
+        "amount_address": 42385
+      },
+      {
+        "index": 19,
+        "physical_label": "Record13",
+        "base": 42432,
+        "class_address": 42450,
+        "kind_address": 42467,
+        "amount_address": 42449
+      },
+      {
+        "index": 20,
+        "physical_label": "Record14",
+        "base": 42496,
+        "class_address": 42514,
+        "kind_address": 42531,
+        "amount_address": 42513
+      },
+      {
+        "index": 21,
+        "physical_label": "Record15",
+        "base": 42560,
+        "class_address": 42578,
+        "kind_address": 42595,
+        "amount_address": 42577
+      },
+      {
+        "index": 22,
+        "physical_label": "Record16",
+        "base": 42624,
+        "class_address": 42642,
+        "kind_address": 42659,
+        "amount_address": 42641
+      },
+      {
+        "index": 23,
+        "physical_label": "Record17",
+        "base": 42688,
+        "class_address": 42706,
+        "kind_address": 42723,
+        "amount_address": 42705
+      },
+      {
+        "index": 24,
+        "physical_label": "Record18",
+        "base": 42752,
+        "class_address": 42770,
+        "kind_address": 42787,
+        "amount_address": 42769
+      },
+      {
+        "index": 25,
+        "physical_label": "EndMarker",
+        "base": 42816,
+        "class_address": 42834,
+        "kind_address": 42851,
+        "amount_address": 42833
+      }
+    ],
+    "whole_byte_read_without_mask": true,
+    "valid_target_record_base_before_73B1_required": true,
+    "actual_callers_and_target_selection_not_executed": true
+  },
+  "structure_source_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
+  "object_records_source_sha256": "08f2d637301db388f3e3235f57ed6a260d481a1131bb39e1033d1b0b2e22aeaa",
+  "record_pointer_domains_not_proved_by_numeric_displacement": true,
+  "computed_HL_DE_BC_shifted_index_block_stack_ROM_and_generated_accesses_not_exhausted": true,
+  "locally_unreachable_block_not_global_entry_exclusion": true,
+  "global_field_role_complete": false,
+  "field_renamed": false,
+  "CPU_execution": true,
+  "CPU_execution_scope": "synthetic_DE_BC_constant_prefix_controls_only",
+  "assembly_executed": false,
+  "native_execution": false
+}

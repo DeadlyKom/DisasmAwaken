@@ -1,11 +1,11 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "source_script_sha256": "e6fa613f516875b4442d6c6ccccd26de05a3d789a3db01616282a22cdcdf99ca",
   "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
-  "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "memory_operand_decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
   "source_sha256": {
     "Source/Station/ApplyPointerInput.asm": "bf81ad2b303b1b39c40e05d9ca928926d49b90af857ce9f72b33e41a8d1fef0d",
     "Source/Station/ClearInputFlags.asm": "e61f78b76768fc28b8127c21555b844cc284ffae483964440cb34ca09564128e",
@@ -1085,7 +1085,7 @@
     ],
     "explicit_store_sites_classified": 48,
     "pointer_geometry_proof": "Tools/Disasm/Reports/PointerIrqWriteDomainsVerification.json",
-    "pointer_geometry_proof_sha256": "8d30c12ff9859d67e59ba9a2504e7e2b7eb411981722be0892ab9fb2e4dddb5b",
+    "pointer_geometry_proof_sha256": "db174d60b0796c34e22a3aee86b316f85d38cd2e81f54807ffd7f2aecadcd3b1",
     "all_explicit_stores_preserve_IRQ_context_under_stated_contracts": true,
     "all_explicit_stores_preserve_IRQ_context_proved": false
   },

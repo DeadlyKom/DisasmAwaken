@@ -46,8 +46,8 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 LD A, R
                 CP @ActionClass9Const.FlagThreshold
                 ; Обновление StateCode и LinkedIndex до решения о выполнении поиска, флаги CP сохраняются.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.RecordCode
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex
+                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
+                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если прочитанный R меньше 70, оставить StateCode=02 и LinkedIndex=FF
 
                 ; Повторное применение подстановки, этот вход также используется классом 6 без новой проверки R.

@@ -48,7 +48,7 @@ INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionTimedPhaseConst','''
 Phase1Step      equ #04                                                         ; шаг циклического OffsetPhase1
 Phase2Step      equ #02                                                         ; шаг циклического OffsetPhase2
 ReloadTimer     equ #46                                                         ; длительность следующего состояния, 70 обновлений
-NextState       equ #10                                                         ; исходный индекс следующего состояния
+TimedLinkState  equ #10                                                         ; StepTimedLinkedOverlay, таймер и связанный сегмент
                 endmodule
 '''),)
 
@@ -60,5 +60,5 @@ def name_operands(region,function_address,operation):
     return (operation.replace('ADD A, #04','ADD A, @ActionTimedPhaseConst.Phase1Step')
             .replace('ADD A, #02','ADD A, @ActionTimedPhaseConst.Phase2Step')
             .replace(', #46',', @ActionTimedPhaseConst.ReloadTimer')
-            .replace(', #10',', @ActionTimedPhaseConst.NextState')
+            .replace(', #10',', @ActionTimedPhaseConst.TimedLinkState')
             .replace('#F0F8','@Action.PrepareObjectOffsetTransform.Entry'))

@@ -1,6 +1,8 @@
 """Продажа текущей строки и открытие исходных групп интерфейса без немедленного рисования."""
 from DrawAdapterFacts import CONTRACTS as DRAW_CONTRACTS
 from StoredPointControlFacts import CONTRACTS as CONTROL_CONTRACTS
+# Подтверждённый межбанковый писатель, обычный сканер Station не должен относить E146 к данным банка 0.
+MODIFIED_WRITES=((0x7E4A,0xE146,'D3D',0xE145,1,4),)
 FUNCTIONS={
  0x7DF1:('OpenShipPanels','Сброс выбора и восстановление шести корабельных панелей в исходном порядке'),
  0x7DE7:('HandleShipControl','Подготовка отложенного callback открытия корабельных панелей'),

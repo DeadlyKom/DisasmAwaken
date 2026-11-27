@@ -3,7 +3,7 @@
                 ; Потребитель [открытая цепочка и код режима](../../../Docs/MapPointChain.md)
                 assert $ == #9970
 Entry:          FStoredMapOrder {
-                    #22,                                                        ; FStoredMapOrder.Layout, N=2, режим Xor, биты 7..6 нулевые
+                    #22,                                                        ; FStoredMapOrder.Layout, N=2, режим Xor, биты 7..6 нулевые, при N>=11 весь байт также задаёт старший Y одиннадцатой точки
                     #00,                                                        ; FStoredMapOrder.Order00, смещение 0 от MapClipState.Points, первая преобразованная запись
                     #00,                                                        ; FStoredMapOrder.Order01, смещение 0 от MapClipState.Points, первая преобразованная запись
                     #00,                                                        ; FStoredMapOrder.Order02, смещение 0 от MapClipState.Points, первая преобразованная запись

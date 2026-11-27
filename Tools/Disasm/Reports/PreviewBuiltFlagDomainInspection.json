@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "producer_sha256": "0f8337294c7d2dd84decc952ddcf65c125af36990b689be580a187914dbf13da",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "dependency_report_sha256": {
+    "PreviewFlagWriteDomainsInspection.json": "3b707a178b07d2df35eb7a3ac7653b7c5fd0881ae485ad5b64a58b6807af0081",
+    "PreviewFlagStackDomainsInspection.json": "a6dfd1e27d0248c1b7a696b392610b82ca94a3fe072001ba9181f87caa95cc95"
+  },
+  "proof": {
+    "abstract_states": 349,
+    "visited_positions": 346,
+    "pack_states": [
+      [
+        61159,
+        true,
+        true
+      ]
+    ],
+    "seed_predecessors": [
+      60676,
+      60678
+    ]
+  },
+  "permitted_built_Flags": [
+    0,
+    1,
+    128,
+    129
+  ],
+  "every_reached_new_node_pack_requires_seed_then_header_join": true,
+  "TransformPreviewCoords_returns_to_saved_IY_and_preserves_Flags_required": true,
+  "original_code_saved_SP_nonoverlap_and_local_write_domain_preconditions_required": true,
+  "configured_scale_exponents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "conditional_paths_both_explored": true,
+  "queue_termination_actual_all_callers_and_IRQ_safety_proved": false,
+  "arbitrary_Insert_or_Render_entry_input_Flags_restricted": false,
+  "unallocated_old_nodes_cleared": false,
+  "global_unused_bits_proved": false,
+  "negative_controls_rejected": 2,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

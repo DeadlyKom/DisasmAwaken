@@ -24,7 +24,7 @@ def convexity(points):
     return 'degenerate' if not signs else 'convex' if len(signs) == 1 else 'nonconvex'
 
 
-def inspect():
+def inspect(*, on_face=None, on_model=None, write_report=True):
     reports = ROOT/'Tools/Disasm/Reports'
     disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -99,6 +99,9 @@ def inspect():
             generated_count = (next_offset-4)//5
             all_inside = all(memory[0x8E00+5*i+1] == 0 and memory[0x8E00+5*i+3] == 0
                              and memory[0x8E00+5*i+2] <= 95 for i in range(generated_count))
+            if on_model is not None:
+                on_model(memory, cpu, dict(model_offset=start, matrix_index=matrix_index,
+                    generated_vertex_count=generated_count, all_generated_points_inside_window=all_inside))
             for record_offset,indices in faces:
                 points = []
                 for offset in indices:
@@ -124,6 +127,11 @@ def inspect():
                 assert cpu.registers[SP] == 0xC000
                 accepted = bool(cpu.registers[1]&128)
                 counts[status+('_accepted' if accepted else '_rejected')] += 1
+                if on_face is not None:
+                    on_face(memory, dict(model_offset=start, matrix_index=matrix_index,
+                        face_offset=record_offset, header=data[record_offset], indices=indices,
+                        points=points, status=status, accepted=accepted,
+                        original_pointer_index=index, tail_pointer_prepared=tail_pointer_prepared))
                 if status == 'nonconvex' and accepted and len(witnesses) < 12:
                     witnesses.append(dict(model_offset=start,model_sources=paths,matrix_index=matrix_index,
                         face_offset=record_offset,header=data[record_offset],indices=indices,points=points,
@@ -142,8 +150,9 @@ def inspect():
                     'Критерий convex проверяет полуплоскости рёбер, простота обхода при совпадении точек отдельно не устанавливается',
                     'Рисование грани, все ориентации, IRQ и нативный игровой путь не проверены'],
         assembly_executed=False,native_execution=False)
-    (reports/'ActionModelFaceConvexityInspection.json').write_text(
-        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if write_report:
+        (reports/'ActionModelFaceConvexityInspection.json').write_text(
+            json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return result
 
 

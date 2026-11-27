@@ -9,6 +9,7 @@ from pathlib import Path
 from CheckActionParameterActivation import flat_action
 from CheckMusic import Simulator, get_registers, PC
 from ReferenceActionRecordFilters import STREAM_POINTERS
+from StationLegacyReturnPublication import inspect_delta
 from skoolkit.simutils import A, B, C, SP
 
 
@@ -45,7 +46,13 @@ def check():
     assert 3 in gate['generated_opcodes']
     gate_producer = Path(__file__).parent / 'InspectSpawnGateReadOperands.py'
     assert gate['producer_sha256'] == sha256(gate_producer.read_bytes()).hexdigest()
-    assert gate['control_flow_sha256'] == sha256((reports / 'ControlFlow.json').read_bytes()).hexdigest()
+    flow_hash = sha256((reports / 'ControlFlow.json').read_bytes()).hexdigest()
+    gate_delta = None
+    if gate['control_flow_sha256'] != flow_hash:
+        gate_delta = inspect_delta()
+        assert gate_delta['previous_full_registries_reconstructed_byte_identically']
+        assert gate['control_flow_sha256'] == gate_delta['previous_control_flow_sha256']
+        assert flow_hash == gate_delta['control_flow_sha256']
     entry = next(row for row in manifest['entries'] if row['slot'] == 17)
     source = (ROOT / (entry['path'] + '.bin')).read_bytes()
     assert source == disk[entry['offset']:entry['offset'] + len(source)]
@@ -130,6 +137,7 @@ def check():
         producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'], ACTION_sha256=sha256(source).hexdigest(),
         admitted_opcode_domain_report_sha256=sha256(gate_raw).hexdigest(),
+        current_control_flow_sha256=flow_hash, detached_Station_return_delta_validation=gate_delta,
         dependency_sha256={name: sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
             for name in ('CheckActionParameterActivation.py', 'ReferenceActionRecordFilters.py')},
         profiles=summaries, prepared_opcode=3, prepared_initial_alternate_A=11,

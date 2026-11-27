@@ -1,0 +1,394 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "min_column": 0,
+      "min_row": 0,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    },
+    {
+      "min_column": 2,
+      "min_row": 0,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    },
+    {
+      "min_column": 0,
+      "min_row": 2,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    },
+    {
+      "min_column": 2,
+      "min_row": 2,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    },
+    {
+      "min_column": 16,
+      "min_row": 24,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    },
+    {
+      "min_column": 239,
+      "min_row": 175,
+      "max_column": 239,
+      "max_row": 175,
+      "input_points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "original_classifier_codes": [
+        240,
+        240,
+        240
+      ],
+      "accepted_output_hex": "000001000001",
+      "output_points_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "final_AF": 1602,
+      "SeenFlags_from_FF_to_00": true,
+      "BlockCode_from_FF_to_00": true,
+      "phases": [
+        {
+          "name": "configure",
+          "entry": 57361,
+          "instructions": 46,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "entry": 57158,
+          "instructions": 136,
+          "writes": 5
+        },
+        {
+          "name": "polygon",
+          "entry": 57713,
+          "instructions": 201,
+          "writes": 67
+        }
+      ],
+      "all_calls_complete": true
+    }
+  ],
+  "cases": 6,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "producer_sha256": "35f47317ab2e1daa6d7bcff98e01dae8624e0c81b5a46704d494f81fb7cd09f4",
+  "D3D_allocated_bytes": 16128,
+  "sector_tail_included": true,
+  "original_instructions_compared": 4086,
+  "patched_operands_checked_against_observed_writes": true,
+  "projection_coordinates_prepared": true,
+  "classifier_codes_not_substituted": true,
+  "RenderPreviewClippedFaces_executed": false,
+  "arbitrary_nonzero_minimum_contract_proved": false,
+  "scope": "Шесть настроек одного треугольника. Настоящие ConfigurePreviewClip, ClassifyPreviewVertices и ClipPreviewPolygon выполнены до полного RET. Полный потоковый рисователь, проекция, IRQ и нативная игра не исполнялись. Точность всех регистров и T не заявляется.",
+  "assembly_executed": false,
+  "native_execution": false,
+  "IRQ_executed": false
+}

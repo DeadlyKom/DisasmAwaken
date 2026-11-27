@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "producer_sha256": "09d8084bdad1f98913afd582d92f5591319d0599e9f3177c2d680d106d29e3aa",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "source_sha256": {
+    "Source/D3D/Data/ShipDescriptions.asm": "546c5d4aae6656ab047119a6c612ea60c3e88d8d4f0a1db8df12ca7c341db498",
+    "Source/Station/Data/ShipTradeRows.asm": "6596321b3e33dfa3cd19525f7a546f686a6543c78ca0b5daeafe7211421a2f33",
+    "Source/D3D/Data/SkimmerDescriptions.asm": "d7406630ce355433e3da1426647fc4303a553ff57859ecfdd450c28be921bfd4",
+    "Source/Station/Data/SkimmerTradeRows.asm": "2765bfe57f2b548c59a1e31d62d11ad77dc8dfd82c9e72bc7c1e54268eaf892a"
+  },
+  "groups": [
+    {
+      "kind": "ship",
+      "rows": [
+        {
+          "index": 0,
+          "source_label": "Dominion",
+          "name": "Доминион",
+          "table_address": 38914,
+          "table_hex": "6400fa8201",
+          "table_capacity_byte": 100,
+          "table_speed_byte": 130,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 130,
+            "Тоннаж": 100,
+            "Вес": 28
+          },
+          "speed_equal": true,
+          "capacity_equal": true,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 1,
+          "source_label": "Sofist",
+          "name": "Софист",
+          "table_address": 38919,
+          "table_hex": "5ae0ab7801",
+          "table_capacity_byte": 90,
+          "table_speed_byte": 120,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 110,
+            "Тоннаж": 120,
+            "Вес": 29
+          },
+          "speed_equal": false,
+          "capacity_equal": false,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 2,
+          "source_label": "Memfis",
+          "name": "Мемфис",
+          "table_address": 38924,
+          "table_hex": "3c409c8c01",
+          "table_capacity_byte": 60,
+          "table_speed_byte": 140,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 140,
+            "Тоннаж": 60,
+            "Вес": 20
+          },
+          "speed_equal": true,
+          "capacity_equal": true,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 3,
+          "source_label": "Firs",
+          "name": "Фирс",
+          "table_address": 38929,
+          "table_hex": "46b8886e01",
+          "table_capacity_byte": 70,
+          "table_speed_byte": 110,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 110,
+            "Тоннаж": 75,
+            "Вес": 25
+          },
+          "speed_equal": true,
+          "capacity_equal": false,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 4,
+          "source_label": "Orsan",
+          "name": "Орсан",
+          "table_address": 38934,
+          "table_hex": "48d0845a01",
+          "table_capacity_byte": 72,
+          "table_speed_byte": 90,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 90,
+            "Тоннаж": 90,
+            "Вес": 32
+          },
+          "speed_equal": true,
+          "capacity_equal": false,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 5,
+          "source_label": "Baros",
+          "name": "Барос",
+          "table_address": 38939,
+          "table_hex": "5078696401",
+          "table_capacity_byte": 80,
+          "table_speed_byte": 100,
+          "table_last_byte": 1,
+          "description_stats": {
+            "Скорость": 100,
+            "Тоннаж": 110,
+            "Вес": 30
+          },
+          "speed_equal": true,
+          "capacity_equal": false,
+          "skimmer_weight_equal": null
+        },
+        {
+          "index": 6,
+          "source_label": "Karen",
+          "name": "Карэн",
+          "table_address": 38944,
+          "table_hex": "32e02e4600",
+          "table_capacity_byte": 50,
+          "table_speed_byte": 70,
+          "table_last_byte": 0,
+          "description_stats": {
+            "Скорость": 60,
+            "Тоннаж": 50,
+            "Вес": 33
+          },
+          "speed_equal": false,
+          "capacity_equal": true,
+          "skimmer_weight_equal": null
+        }
+      ],
+      "description_path": "Source/D3D/Data/ShipDescriptions.asm",
+      "description_original_disk_offset": 144257,
+      "description_sha256": "316dfcc0faaa07e0ae4c48fc3de1da937b572a2b7dc9a27153abb516e723ec9e",
+      "table_path": "Source/Station/Data/ShipTradeRows.asm",
+      "table_original_disk_offset": 99842,
+      "table_sha256": "058d5c9d4eb5c07d8556202d69cda0909c49acafe2a213ef1037b57999d6e59e",
+      "archive_file": {
+        "member": "awk6.trd",
+        "slot": 38,
+        "header_hex": "73686970202020205400c05706070839",
+        "bytes": 1623,
+        "sha256": "c7788fd8aa415e5acc96f345ecee065c5336a9759c443ef76ddee7be55ae7123"
+      }
+    },
+    {
+      "kind": "skimmer",
+      "rows": [
+        {
+          "index": 0,
+          "source_label": "Fervest",
+          "name": "Фервест",
+          "table_address": 38949,
+          "table_hex": "003075aa05",
+          "table_capacity_byte": 0,
+          "table_speed_byte": 170,
+          "table_last_byte": 5,
+          "description_stats": {
+            "Скорость": 170,
+            "Вес": 5
+          },
+          "speed_equal": true,
+          "capacity_equal": null,
+          "skimmer_weight_equal": true
+        },
+        {
+          "index": 1,
+          "source_label": "Kridon",
+          "name": "Кридон",
+          "table_address": 38954,
+          "table_hex": "0078699604",
+          "table_capacity_byte": 0,
+          "table_speed_byte": 150,
+          "table_last_byte": 4,
+          "description_stats": {
+            "Скорость": 150,
+            "Вес": 4
+          },
+          "speed_equal": true,
+          "capacity_equal": null,
+          "skimmer_weight_equal": true
+        },
+        {
+          "index": 2,
+          "source_label": "Protos",
+          "name": "Протос",
+          "table_address": 38959,
+          "table_hex": "00c05d8203",
+          "table_capacity_byte": 0,
+          "table_speed_byte": 130,
+          "table_last_byte": 3,
+          "description_stats": {
+            "Скорость": 130,
+            "Вес": 3
+          },
+          "speed_equal": true,
+          "capacity_equal": null,
+          "skimmer_weight_equal": true
+        },
+        {
+          "index": 3,
+          "source_label": "Algol",
+          "name": "Алгол",
+          "table_address": 38964,
+          "table_hex": "0050466402",
+          "table_capacity_byte": 0,
+          "table_speed_byte": 100,
+          "table_last_byte": 2,
+          "description_stats": {
+            "Скорость": 100,
+            "Вес": 2
+          },
+          "speed_equal": true,
+          "capacity_equal": null,
+          "skimmer_weight_equal": true
+        }
+      ],
+      "description_path": "Source/D3D/Data/SkimmerDescriptions.asm",
+      "description_original_disk_offset": 145880,
+      "description_sha256": "192352bc01f9372f87f19ed37ea807f0d74e6363186bda87d1fef39c217c1597",
+      "table_path": "Source/Station/Data/SkimmerTradeRows.asm",
+      "table_original_disk_offset": 99877,
+      "table_sha256": "220d949105509f48e1a8ae88089ca7fe765924a2fee44a76f24538d27eaa69b9",
+      "archive_file": {
+        "member": "awk6.trd",
+        "slot": 39,
+        "header_hex": "736b696d202020205400c09102030f39",
+        "bytes": 657,
+        "sha256": "20a6e6f3c5dacf534c9516ea0b13214bb1fef3646eed82467efdf01177a67190"
+      }
+    }
+  ],
+  "current_description_bytes": 2281,
+  "current_trade_table_bytes": 55,
+  "exact_archive_identity": "combined current descriptions = LF + archived ship.T + archived skim.T",
+  "comparison_is_by_equal_ordinal_index": true,
+  "current_UI_selection_not_executed": true,
+  "ship_speed_mismatch_indices": [
+    1,
+    6
+  ],
+  "ship_capacity_mismatch_indices": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "all_four_skimmer_speeds_and_weights_match": true,
+  "gameplay_speed_consumer_units_or_preferred_value_not_proved": true,
+  "source_game_instructions_data_and_field_names_changed": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

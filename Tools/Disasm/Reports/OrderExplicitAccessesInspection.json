@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "producer_sha256": "2a410a38ecdf304dcd5bf2124a312082d4d3708c0f70155fa51343eb506f4d57",
-  "decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+  "producer_sha256": "6c060fa41e204e968fe2d4027ccb6460f090113ebb7338f1248531b98e6f33f0",
+  "decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_instructions_checked": 50959,
@@ -666,12 +666,615 @@
     "Controls": 2,
     "D3D": 34
   },
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "constant_HL_prefixes": {
+    "method": "constant_only_straight_line_HL_prefixes",
+    "candidates": [
+      {
+        "region": "Station",
+        "value": 39158,
+        "instruction_prefix": [
+          {
+            "address": 29716,
+            "operation": "LD HL,#98F6"
+          }
+        ]
+      },
+      {
+        "region": "Text",
+        "value": 39158,
+        "instruction_prefix": [
+          {
+            "address": 50590,
+            "operation": "LD DE,#9632"
+          },
+          {
+            "address": 50593,
+            "operation": "LD HL,#98F6"
+          }
+        ]
+      },
+      {
+        "region": "Action",
+        "value": 39168,
+        "instruction_prefix": [
+          {
+            "address": 45124,
+            "operation": "LD A,#00"
+          },
+          {
+            "address": 45126,
+            "operation": "LD H,#99"
+          },
+          {
+            "address": 45128,
+            "operation": "LD L,A"
+          }
+        ],
+        "owner": {
+          "region": "Action",
+          "name": "BuildObjectOffsetCoefficients",
+          "address": 45124,
+          "slot": 17,
+          "offset": 20548,
+          "end_offset": 20713,
+          "path": "Source/Action/BuildObjectOffsetCoefficients.asm",
+          "description": "Подготовка коэффициентов смещения по трём фазовым парам",
+          "semantic_status": "described"
+        },
+        "first_consumer": {
+          "address": 45129,
+          "operation": "LD B,(HL)",
+          "hex": "46",
+          "slot": 17,
+          "offset": 20553
+        },
+        "following_phase_step": {
+          "address": 45130,
+          "operation": "ADD A,#40",
+          "hex": "c640",
+          "slot": 17,
+          "offset": 20554
+        },
+        "context": "Action_fixed_RAM_phase_table_not_station_ORDER_copy",
+        "original_zero_index_operand_is_self_modifiable": true,
+        "runtime_phase_table_contents_proved_by_this_inspector": false
+      }
+    ],
+    "supported_instruction_positions": 16588,
+    "register_pair_loads": true,
+    "split_high_low_byte_loads": true,
+    "byte_register_copies": true,
+    "INC_DEC_pairs": true,
+    "ADD_HL_pairs": true,
+    "EX_DE_HL": true,
+    "XOR_A_zero": true,
+    "byte_INC_DEC_and_immediate_A_ALU": true,
+    "RRCA_RLCA_without_input_Carry": true,
+    "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+    "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+    "memory_reads_and_stack_values_not_propagated": true,
+    "branch_joins_and_cross_call_values_not_propagated": true,
+    "self_modified_runtime_operands_not_modelled": true,
+    "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+    "all_computed_pointers_excluded": false
+  },
+  "constant_HL_synthetic_CPU_controls": [
+    {
+      "name": "split_bytes",
+      "bytes_hex": "26E02EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "base_plus_offset",
+      "bytes_hex": "2100E011FC0019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "word_wrap",
+      "bytes_hex": "21FFFF2311FCE019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "exchange",
+      "bytes_hex": "11FCE0EB",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "byte_copy",
+      "bytes_hex": "3EE0672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "add_immediate",
+      "bytes_hex": "3E60C680672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "sub_immediate",
+      "bytes_hex": "3EF0D610672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "byte_wrap_sub",
+      "bytes_hex": "3E10D630672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "mask_immediate",
+      "bytes_hex": "3EFAE6E0672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "or_immediate",
+      "bytes_hex": "3EC0F620672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "xor_immediate",
+      "bytes_hex": "3EFFEE1F672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "inc_high_byte",
+      "bytes_hex": "26DF242EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "dec_low_byte",
+      "bytes_hex": "26E02EFD2D",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "rotate_right_A",
+      "bytes_hex": "3E070F0F0F672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 6,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "rotate_left_A",
+      "bytes_hex": "3E7007672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "ADC_not_inferred",
+      "bytes_hex": "3E6F37CE70672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 5,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "SBC_not_inferred",
+      "bytes_hex": "3EDFB7DEFF672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 5,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "call_cuts_facts",
+      "bytes_hex": "26E0CD10602EFC",
+      "extra_bytes_hex": "c9",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "branch_cuts_facts",
+      "bytes_hex": "26E018002EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "RAM_load_not_propagated",
+      "bytes_hex": "2A1060",
+      "extra_bytes_hex": "fce0",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 1,
+      "synthetic_RAM_not_game_memory": true
+    }
+  ],
+  "prefix_classifier_sha256": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67",
+  "original_Action_immediate_high_byte_loads": [
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 31619,
+        "operation": "LD D,#99",
+        "hex": "1699",
+        "slot": 17,
+        "offset": 7616
+      },
+      "owner": {
+        "region": "Action",
+        "name": "ScheduleSpawn",
+        "address": 31576,
+        "slot": 17,
+        "offset": 7573,
+        "description": "Планирование создания объекта, выбор класса, модели и начальных координат",
+        "semantic_status": "described",
+        "end_offset": 8209,
+        "path": "Source/Action/ScheduleSpawn.asm"
+      },
+      "loaded_register": "D",
+      "loaded_page": 153,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        39168,
+        39423
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 45126,
+        "operation": "LD H,#99",
+        "hex": "2699",
+        "slot": 17,
+        "offset": 20550
+      },
+      "owner": {
+        "region": "Action",
+        "name": "BuildObjectOffsetCoefficients",
+        "address": 45124,
+        "slot": 17,
+        "offset": 20548,
+        "end_offset": 20713,
+        "path": "Source/Action/BuildObjectOffsetCoefficients.asm",
+        "description": "Подготовка коэффициентов смещения по трём фазовым парам",
+        "semantic_status": "described"
+      },
+      "loaded_register": "H",
+      "loaded_page": 153,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        39168,
+        39423
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 45157,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 20581
+      },
+      "owner": {
+        "region": "Action",
+        "name": "BuildObjectOffsetCoefficients",
+        "address": 45124,
+        "slot": 17,
+        "offset": 20548,
+        "end_offset": 20713,
+        "path": "Source/Action/BuildObjectOffsetCoefficients.asm",
+        "description": "Подготовка коэффициентов смещения по трём фазовым парам",
+        "semantic_status": "described"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 51624,
+        "operation": "LD H,#99",
+        "hex": "2699",
+        "slot": 17,
+        "offset": 27048
+      },
+      "owner": {
+        "region": "Action",
+        "name": "BuildRenderCoefficients",
+        "address": 51611,
+        "slot": 17,
+        "offset": 27035,
+        "description": "Построение девяти байтовых коэффициентов по трём фазам либо по одной фазе",
+        "semantic_status": "described",
+        "end_offset": 27427,
+        "path": "Source/Action/BuildRenderCoefficients.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 153,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        39168,
+        39423
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 51666,
+        "operation": "LD H,#99",
+        "hex": "2699",
+        "slot": 17,
+        "offset": 27090
+      },
+      "owner": {
+        "region": "Action",
+        "name": "BuildRenderCoefficients",
+        "address": 51611,
+        "slot": 17,
+        "offset": 27035,
+        "description": "Построение девяти байтовых коэффициентов по трём фазам либо по одной фазе",
+        "semantic_status": "described",
+        "end_offset": 27427,
+        "path": "Source/Action/BuildRenderCoefficients.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 153,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        39168,
+        39423
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 51706,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 27130
+      },
+      "owner": {
+        "region": "Action",
+        "name": "BuildRenderCoefficients",
+        "address": 51611,
+        "slot": 17,
+        "offset": 27035,
+        "description": "Построение девяти байтовых коэффициентов по трём фазам либо по одной фазе",
+        "semantic_status": "described",
+        "end_offset": 27427,
+        "path": "Source/Action/BuildRenderCoefficients.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 52003,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 27427
+      },
+      "owner": {
+        "region": "Action",
+        "name": "ComposeRenderMatrix",
+        "address": 52003,
+        "slot": 17,
+        "offset": 27427,
+        "description": "Композиция исходной матрицы и ориентации с одноосным режимом и точными четвертями",
+        "semantic_status": "described",
+        "end_offset": 28387,
+        "path": "Source/Action/ComposeRenderMatrix.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 54777,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 30201
+      },
+      "owner": {
+        "region": "Action",
+        "name": "PrepareRenderVertexProducts",
+        "address": 54777,
+        "slot": 17,
+        "offset": 30201,
+        "end_offset": 30356,
+        "path": "Source/Action/PrepareRenderVertexProducts.asm",
+        "description": "Подготовка трёх пар координат и трёх глубин табличным произведением матрицы и входных компонентов",
+        "semantic_status": "described"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 57888,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 33312
+      },
+      "owner": {
+        "region": "Action",
+        "name": "ClipProjectionBounds",
+        "address": 57875,
+        "slot": 17,
+        "offset": 33299,
+        "description": "Проверка глубины и двух осей с табличной поправкой масштаба и выбором следующего пути проекции",
+        "semantic_status": "described",
+        "end_offset": 33433,
+        "path": "Source/Action/ClipProjectionBounds.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    },
+    {
+      "region": "Action",
+      "instruction": {
+        "address": 57945,
+        "operation": "LD H,#98",
+        "hex": "2698",
+        "slot": 17,
+        "offset": 33369
+      },
+      "owner": {
+        "region": "Action",
+        "name": "ClipProjectionBounds",
+        "address": 57875,
+        "slot": 17,
+        "offset": 33299,
+        "description": "Проверка глубины и двух осей с табличной поправкой масштаба и выбором следующего пути проекции",
+        "semantic_status": "described",
+        "end_offset": 33433,
+        "path": "Source/Action/ClipProjectionBounds.asm"
+      },
+      "loaded_register": "H",
+      "loaded_page": 152,
+      "immediate_pair_domain_if_low_byte_unconstrained": [
+        38912,
+        39167
+      ],
+      "own_Action_ORDER_9C48_9C87_intersection": false,
+      "later_register_changes_or_indirect_access_not_proved": true
+    }
+  ],
+  "original_Action_high_byte_search_registers": [
+    "H",
+    "D",
+    "B"
+  ],
+  "original_Action_high_byte_search_pages": [
+    152,
+    153,
+    156,
+    216,
+    217,
+    220
+  ],
+  "high_bytes_from_RAM_stack_copies_or_arithmetic_exhausted": false,
   "two_byte_overlaps_and_previous_byte_pointer_starts_checked": true,
   "original_Action_explicit_operands_to_ORDER_or_aliases_found": false,
   "actual_paging_at_overlay_writers_proved": false,
   "indirect_block_stack_bytewise_and_computed_references_exhausted": false,
   "own_ORDER_algorithm_or_global_unusedness_proved": false,
-  "CPU_execution": false,
+  "CPU_execution": true,
+  "CPU_scope": "20 synthetic constant-prefix controls only, game not executed",
   "assembly_executed": false,
   "native_execution": false
 }

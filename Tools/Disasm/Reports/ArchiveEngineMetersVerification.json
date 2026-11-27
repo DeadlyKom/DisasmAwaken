@@ -10,7 +10,73 @@
   ],
   "bytes_read_during_initialization": 300,
   "continuous_updates": 121,
-  "comparison_cases": 29282,
+  "comparison_cases": 131072,
+  "initialization_contract": {
+    "M1": 957,
+    "base_T": 9484,
+    "R_checked": true,
+    "all_registers_checked": true,
+    "RAM_writes": 461,
+    "nonstack_writes": 333,
+    "temporary_depth": 6,
+    "all_physical_RAM_except_six_temporary_bytes_checked": true,
+    "shown_cursors_and_masks_preserved": true,
+    "selector": "Pentagon",
+    "source_sha256": "7f374cd900a7b1fb8036a0119e918e3693e87aacaba859d2a4f458999a60a32b",
+    "producer_sha256": "6669ac5fc6035c6a807567df41c3723acad9786d1870ff69a664a308f12feaf0"
+  },
+  "update_contract": {
+    "cases": 576,
+    "branch_pairs": {
+      "advance/advance": 64,
+      "advance/equal": 64,
+      "advance/above": 64,
+      "equal/advance": 64,
+      "equal/equal": 64,
+      "equal/above": 64,
+      "above/advance": 64,
+      "above/equal": 64,
+      "above/above": 64
+    },
+    "logical_pages": 16,
+    "Shown_profiles": [
+      1,
+      7,
+      8,
+      119
+    ],
+    "all_registers_R_base_T_and_write_order_checked": true,
+    "all_physical_RAM_except_four_temporary_bytes_checked": true,
+    "maximum_depth": 4,
+    "selector": "Pentagon",
+    "source_sha256": "7733f3fcd8eb1866793232254da1931fcd2f1d4e4a1995809cdcf0249030c23a",
+    "producer_sha256": "6669ac5fc6035c6a807567df41c3723acad9786d1870ff69a664a308f12feaf0",
+    "IRQ_acceptance_and_full_joint_inputs_not_modelled": true
+  },
+  "comparison_contract": {
+    "cases": 131072,
+    "branches": {
+      "0/equal": 256,
+      "0/grow_bit": 28672,
+      "0/above": 32640,
+      "0/grow_wrap": 3968,
+      "1/equal": 256,
+      "1/grow_bit": 28672,
+      "1/above": 32640,
+      "1/grow_wrap": 3968
+    },
+    "all_byte_Shown_Target_pairs": true,
+    "coherent_one_bit_cursors_from_Shown": true,
+    "all_registers_R_base_T_and_exact_writes_checked": true,
+    "all_physical_RAM_checked_by_write_induction": true,
+    "own_stack_writes": 0,
+    "source_sha256": {
+      "ExtendLeftMeter": "a03e00509b9ed51306e5f75aeaea322cb36296054e9360e68226a2c94e79aa09",
+      "ExtendRightMeter": "971086d433e8aeb4bf3bab9eb96d029788ff23a5d15dd30510ac2b3467f22c9d"
+    },
+    "producer_sha256": "6669ac5fc6035c6a807567df41c3723acad9786d1870ff69a664a308f12feaf0",
+    "arbitrary_masks_cursors_IRQ_or_native_paths_not_exhausted": true
+  },
   "assembly_executed": false,
   "native_execution": false
 }

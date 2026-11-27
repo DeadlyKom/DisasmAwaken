@@ -47,7 +47,17 @@ def inspect():
             if group['name'] == 'D3D':
                 code_bytes.update(range(row['address'], row['address'] + len(raw)))
     allocated_end = 0xC000 + entries[6]['allocated_length']
+    from PreviewModelPrimitiveStreams import tables
+    model_data = disk[entries[6]['offset']:entries[6]['offset'] + entries[6]['allocated_length']]
+    headers = {0xC000 + row['offset'] for stream in tables(model_data) for row in stream['records']}
+    assert len(headers) == 223
+    # Расчёт первого следующего импульса для двух прежних продолжений HALT.
+    # Профиль ISR и времена продолжений взяты из описанного немузыкального случая.
+    period, pulse, isr_T = 71680, 32, 3405
+    profiles = [(continuation, isr_T + continuation, phase)
+                for continuation in (30, 163) for phase in range(pulse)]
     cases = []
+    events = []
     for width, height, origin in ((128, 96, (0, 0)), (111, 71, (56, 64))):
         for selector, model_count in ((0, 7), (1, 4)):
             for model in range(model_count):
@@ -70,6 +80,9 @@ def inspect():
                     registers[SP], registers[PC], registers[0] = 0x7FFE, 0xE07F, accumulator
                     registers[T], registers[IFF] = 0, 1
                     counts, first, last = Counter(), {}, {}
+                    pending = set(profiles)
+                    first_irq = []
+                    previous_was_EI = False
                     for steps in range(200000):
                         pc = registers[PC]
                         if pc == 0x3FFF:
@@ -80,6 +93,8 @@ def inspect():
                         word = ((sp - 2) & 65535, (sp - 1) & 65535)
                         kinds = dict(ROM=any(address < 0x4000 for address in word),
                                      masks=any(0xC000 <= address < 0xC200 for address in word),
+                                     primitive_header=any(address in headers for address in word),
+                                     fill_mode=0xC23B in word,
                                      D3D_code=any(address in code_bytes for address in word),
                                      allocated_D3D=any(0xC000 <= address < allocated_end for address in word))
                         if registers[IFF]:
@@ -91,14 +106,37 @@ def inspect():
                                              base_T=registers[T], hardware_PC_addresses=list(word))
                                 first.setdefault(kind, event)
                                 last[kind] = event
+                        # Проверка только первого принимаемого импульса, последующее исполнение ISR не подменяется.
+                        if registers[IFF] and not previous_was_EI:
+                            for profile in tuple(pending):
+                                continuation, prefix_T, phase = profile
+                                elapsed = registers[T] + prefix_T + phase
+                                if elapsed >= period and elapsed % period < pulse:
+                                    first_irq.append(dict(continuation_T=continuation,
+                                        preceding_IRQ_acceptance_phase=phase, pc=pc, SP=sp,
+                                        frame_base_T=registers[T], pulse_elapsed_T=elapsed % period,
+                                        hardware_PC_addresses=list(word), overlaps=kinds.copy()))
+                                    pending.remove(profile)
+                        previous_was_EI = allowed[pc] == 'EI'
                         cpu.run()
                     else:
                         raise AssertionError(('Не завершён кадр', width, selector, model, accumulator))
                     assert registers[SP] == 0x8000 and registers[IFF] == 1
+                    events.extend(first_irq)
+                    # Объединение одинаковых границ команд, чтобы не хранить 64 копии адресов в каждом кадре.
+                    grouped = {}
+                    for event in first_irq:
+                        key = event['frame_base_T'], event['pc'], event['SP']
+                        group = grouped.setdefault(key, {key: value for key, value in event.items()
+                            if key not in ('continuation_T', 'preceding_IRQ_acceptance_phase', 'pulse_elapsed_T')})
+                        group.setdefault('profiles', []).append([event['continuation_T'],
+                            event['preceding_IRQ_acceptance_phase'], event['pulse_elapsed_T']])
                     cases.append(dict(window=[width, height], origin=list(origin), selector=selector,
                         model=model, ordinal=ordinal, accumulator=accumulator, instructions=steps,
                         base_T=registers[T], hypothetical_PUSH_PC_states=dict(counts),
-                        first_hypothetical_overlap=first, last_hypothetical_overlap=last))
+                        first_hypothetical_overlap=first, last_hypothetical_overlap=last,
+                        first_IRQ_candidate_boundaries=[grouped[key] for key in sorted(grouped)],
+                        profiles_without_IRQ_candidate=len(pending)))
     assert len(cases) == 88
     windows = []
     for width, height in ((128, 96), (111, 71)):
@@ -111,17 +149,32 @@ def inspect():
                                 for row in selected)))
     assert [(row['minimum_base_T'], row['maximum_base_T']) for row in windows] == [
         (124020, 333288), (123935, 352339)]
+    assert len(events) + sum(case['profiles_without_IRQ_candidate'] for case in cases) == 88 * 64
+    assert sum(len(group['profiles']) for case in cases
+               for group in case['first_IRQ_candidate_boundaries']) == len(events)
+    first_irq_profile = dict(period_T=period, pulse_length_T=pulse,
+        preceding_nonmusical_ISR_base_T=isr_T, continuation_base_T=[30, 163],
+        preceding_acceptance_phases=list(range(pulse)), scenarios=88 * 64,
+        found_candidates=len(events),
+        missing_candidates=sum(case['profiles_without_IRQ_candidate'] for case in cases),
+        overlap_counts={kind: sum(event['overlaps'][kind] for event in events)
+                        for kind in ('ROM', 'masks', 'primitive_header', 'fill_mode', 'D3D_code', 'allocated_D3D')},
+        delayed_instruction_after_EI_excluded=True, first_candidate_only=True,
+        compact_profile_columns=['continuation_T', 'preceding_IRQ_acceptance_phase', 'pulse_elapsed_T'],
+        IRQ_delivery=False, subsequent_interrupted_execution_proved=False,
+        selected_emulator_timing_verified=False, additional_wait_states_or_contention=False)
     report = dict(passed=True, original_disk_sha256=sha256(disk).hexdigest(),
         control_flow_sha256=sha256(flow_data).hexdigest(),
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_matrix_initialization_bytes=len(initialization), windows=windows, cases=cases,
+        first_periodic_IRQ_profile=first_irq_profile,
         total_cases=len(cases), initial_IFF=1, IRQ_delivery=False, original_DI_in_D3D=False,
         CPU_executed=True, EI_delay_not_used_to_filter_hypothetical_address_inventory=True,
         ordinary_entry_SP=0x7FFE, input_accumulators=[0, 1, 2, 255],
         state_preserved_between_four_frames=True, additional_wait_states_or_contention=False,
         T_origin='Начало E07F, время предшествующего HALT и ISR не включено',
-        observation_scope='Базовое время исходных команд и гипотетические адреса PUSH PC',
-        excluded=['Назначенный момент IRQ и его фактическое принятие',
+        observation_scope='Базовое время исходных команд, гипотетические PUSH PC и первый кандидат заданного периодического профиля',
+        excluded=['Фактическая доставка IRQ и продолжение после ISR',
                   'Период и фаза выбранного аппаратного режима',
                   'Доставка IRQ во время заимствованного SP',
                   'Все ориентации, глубины, окна и входные состояния',
@@ -130,6 +183,7 @@ def inspect():
     (reports / 'PreviewFrameStackTimingInspection.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return dict(passed=True, cases=len(cases), windows=windows,
+                first_periodic_IRQ_profile=first_irq_profile,
                 potential_code_overlap_states=sum(row['hypothetical_PUSH_PC_states'].get('D3D_code', 0)
                                                   for row in cases), IRQ_delivered=False)
 

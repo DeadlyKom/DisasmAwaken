@@ -1,0 +1,251 @@
+{
+  "passed": true,
+  "producer_sha256": "c5155ed9f6c9d7c2beb7ef274d11317632bd59987abaf899f4357329b7b81363",
+  "parent_producer_sha256": "1445d7260287410f8a68e57f7e8010a547cc24d3885db3e925088d3aeeb907d2",
+  "parent_report_sha256": "caec3de63aceeefa2023a544745c7e45cb062d906c916b01cdf2afbfb635b3cd",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "parent_registry_delta": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "abstract_states": 560,
+  "states_without_writer_tags": 560,
+  "read_PCs": [
+    53982,
+    53983,
+    54011,
+    54012,
+    54028,
+    54029,
+    54070,
+    54071,
+    54085,
+    54086,
+    54184,
+    54212,
+    54228,
+    54268,
+    54282,
+    54551
+  ],
+  "address_domain": [
+    65498,
+    65503
+  ],
+  "reads": [
+    {
+      "PC": 53982,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 53902
+        }
+      ]
+    },
+    {
+      "PC": 53983,
+      "operation": "POP AF",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 53901
+        }
+      ]
+    },
+    {
+      "PC": 54011,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 53902
+        }
+      ]
+    },
+    {
+      "PC": 54012,
+      "operation": "POP AF",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 53901
+        }
+      ]
+    },
+    {
+      "PC": 54028,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 53902
+        }
+      ]
+    },
+    {
+      "PC": 54029,
+      "operation": "POP AF",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 53901
+        }
+      ]
+    },
+    {
+      "PC": 54070,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 53902
+        }
+      ]
+    },
+    {
+      "PC": 54071,
+      "operation": "POP AF",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 53901
+        }
+      ]
+    },
+    {
+      "PC": 54085,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 53902
+        }
+      ]
+    },
+    {
+      "PC": 54086,
+      "operation": "POP AF",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 53901
+        }
+      ]
+    },
+    {
+      "PC": 54184,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 54097
+        }
+      ]
+    },
+    {
+      "PC": 54212,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 54097
+        }
+      ]
+    },
+    {
+      "PC": 54228,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 54097
+        }
+      ]
+    },
+    {
+      "PC": 54268,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 54097
+        }
+      ]
+    },
+    {
+      "PC": 54282,
+      "operation": "POP HL",
+      "sources": [
+        {
+          "low": 65502,
+          "high": 65503,
+          "writer_PC": 54097
+        }
+      ]
+    },
+    {
+      "PC": 54551,
+      "operation": "RET",
+      "sources": [
+        {
+          "low": 65498,
+          "high": 65499,
+          "writer_PC": 53948
+        },
+        {
+          "low": 65498,
+          "high": 65499,
+          "writer_PC": 54041
+        },
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 54150
+        },
+        {
+          "low": 65500,
+          "high": 65501,
+          "writer_PC": 54240
+        }
+      ]
+    }
+  ],
+  "all_read_words_previously_written_by_matching_PUSH_or_CALL": true,
+  "valid_span_targets_original_code_and_no_stack_corruption_required": true,
+  "ordinary_stack_after_restore_IRQ_and_global_caller_paths_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

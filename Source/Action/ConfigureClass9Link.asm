@@ -17,7 +17,7 @@
                 ; Corrupt:
                 ;   AF, R, StateCode, при SavedStateCode не равном 0D также LinkedIndex
                 ; Note:
-                ;   цель Class09 исходной таблицы, полный игровой смысл SavedStateCode и StateCode пока не доказан
+                ;   цель Class09 исходной таблицы, код 0D выбирает HandleSelectedRecordProximity, код 01 выбирает StepSelectedWideVector
                 ;   CP 70 после LD A,R не управляет ветвью, он меняет только выходные флаги, обе записи выполняются при любом R
                 ;   72192 сценария покрыли все пары SavedStateCode и R и все 26 исследовательских позиций существующих записей
                 ;   проверены регистры включая R, восемь банков RAM и точный порядок байтовых записей
@@ -26,7 +26,7 @@
                 ; Чтение управляющего байта, специальным является только полное значение 0D.
 Entry:          LD A, (IX + @FActionRecord.SavedStateCode)
                 ; Проверка ветви, сохраняющей LinkedIndex без чтения R.
-                CP @ActionClass9Const.SpecialCode
+                CP @ActionClass9Const.ProximityState
                 JR NZ, @Action.ConfigureClass9Link.ResetLink                    ; переход, если SavedStateCode отличается от 0D, записать код 01 и LinkedIndex=FF
 
                 ; Обновление StateCode специальным исходным кодом, LinkedIndex остаётся неизменным.
@@ -38,8 +38,8 @@ ResetLink:      LD A, R
                 ; Формирование выходных флагов, проверка порога не управляет дальнейшими записями.
                 CP @ActionClass9Const.FlagThreshold
                 ; Обновление StateCode и LinkedIndex для всех неспециальных значений SavedStateCode.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.DefaultCode
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex
+                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
+                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
                 RET
 
                 endmodule

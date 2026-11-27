@@ -5,6 +5,16 @@
 [диспетчера](ActionClassDispatch.md), алгоритм установлен по фактическим
 переходам, вызовам и записям.
 
+ActionClass0Const.LinkedState равен 02 и выбирает
+[HandleLinkedTargetState](ActionLinkedTargetState.md). Это тот же код,
+который сравнивает фильтр связанных записей класса 3 и сохраняет
+подготовка опорной записи. Он не является пределом числа связей,
+такой предел отдельно задаётся ActionClass3CountConst.MaxCount.
+ActionClass9Const.NoLinkIndex равен FF и задаёт исходный сброс
+LinkedIndex в настройщиках. Проверки равенства других процедур
+сохраняют собственную трактовку полного байта, новые проверки
+допустимости индекса не добавлены.
+
 Сначала исполняется [CopyRecordLinkOverride](ActionLinkOverride.md).
 При LinkOverride в 1..FE его NZ завершает родителя, LinkedIndex содержит
 подстановку, StateCode=02, остальные эффекты точно соответствуют помощнику.

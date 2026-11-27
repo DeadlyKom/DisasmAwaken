@@ -35,7 +35,7 @@ COMMENTS={
 0x6626:(['Запись исходного кода StateCode после принятого результата выбора.'],None)}
 INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionClass0Const',
     '\n                ; Исходный код записи при выборе связи класса 0\n                module ActionClass0Const\n'+
-    'RecordCode'.ljust(16)+'equ #02'.ljust(64)+'; запись в StateCode перед выбором либо после принятого результата\n'
+    'LinkedState'.ljust(16)+'equ #02'.ljust(64)+'; HandleLinkedTargetState, состояние обработки связи\n'
     '                endmodule\n\n'),)
 
 
@@ -45,4 +45,4 @@ def name_operands(region,address,operation):
         operation=operation.replace('#'+format(value,'04X'),'@Action.'+name+'.Entry')
     for value,field in ((0x0A,'StateCode'),(0x0B,'LinkedIndex')):
         operation=operation.replace('(IX+#'+format(value,'02X')+')','(IX + @FActionRecord.'+field+')')
-    return operation.replace('#70','@ActionClass9Const.FlagThreshold').replace('#FF','@ActionClass9Const.DefaultIndex').replace('#02','@ActionClass0Const.RecordCode')
+    return operation.replace('#70','@ActionClass9Const.FlagThreshold').replace('#FF','@ActionClass9Const.NoLinkIndex').replace('#02','@ActionClass0Const.LinkedState')

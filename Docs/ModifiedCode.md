@@ -4,6 +4,10 @@
 отдельно доказанные косвенные и межмодульные цели. Они включают сохранение SP, операнды и переключаемые
 ветви. Не перечисляют все косвенные записи и генерируемые области.
 
+Для RowOperand D3D по E146 зарегистрирована также исходная запись
+ResetShipPanelSelection по 7E4A. После выбора банка 4 она задаёт ноль,
+не меняя одноимённые данные банка 0. [Проверка и регистрация](ControlPanelGroups.md#регистрация-сброса-строки-d3d).
+
 Для ScrollState.RenderCall по #A265 проверяется полнота девяти прямых
 записей LD (#A265),HL в коде станции. Добавлены ранее пропущенные
 писатели #6927 из HandleModelDescriptionClick и #701A из HandleTradePanelClick.
@@ -1837,6 +1841,7 @@ UpdateMotionFromControls с 0 на 1 отвергается проверкой. 
 | Controls | #DE93 | #7BBB | `CP #63` | [BuildParameterTables.asm](../Source/Controls/BuildParameterTables.asm) |
 | Controls | #DE93 | #7BC1 | `CP #6B` | [BuildParameterTables.asm](../Source/Controls/BuildParameterTables.asm) |
 | Controls | #DE93 | #7BC7 | `CP #70` | [BuildParameterTables.asm](../Source/Controls/BuildParameterTables.asm) |
+| Station | #7E4A | #E146 | `LD A,#00` | [ResetShipPanelSelection.asm](../Source/Station/ResetShipPanelSelection.asm) |
 
 Записи 4267, 426A и DAE0 совпадают с адресами операндов старой копии CONTROL. Физические цели в таблице указывают на дисковые байты этой условной копии. Для 4267 и 426A подтверждена штатная запись по адресам, но в проверенных профилях в RAM там нет опкодов старого загрузчика. Запись DE07 меняет опкод планировщика ACTION, а писатели 79A8 и 79B4 меняют только соседний байт 7B61. [Старая копия](ControlsLegacyLoadChain.md), [исполнение опкодов](ActionSpawnSchedule.md).
 

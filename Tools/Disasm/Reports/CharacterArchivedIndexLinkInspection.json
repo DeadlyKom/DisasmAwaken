@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "producer_sha256": "86cd21334c13cc4114655c548dcef0977b38164cc8ff0f529a9159cf9a9b35cc",
+  "identity_report_sha256": "48abd9ee4b908f4182de77aecaf32ff7e300c0d2ee16239f7e28ac991cfe86df",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "source_evidence": [
+    {
+      "member": "awk6.trd",
+      "slot": 52,
+      "name": "OBR     a",
+      "source_sha256": "fae0bf2a20cb9557916a5956ffeb23d152cad5c45bf53bc2a488c85a5ae516a8",
+      "lines": [
+        {
+          "number": 983,
+          "original_hex": "068c05200683038b2c41424f4e53"
+        },
+        {
+          "number": 984,
+          "original_hex": "068c0520068303772c234646"
+        },
+        {
+          "number": 985,
+          "original_hex": "575f4e31"
+        },
+        {
+          "number": 986,
+          "original_hex": "068c052f068203773a0520037e2c03863a052f058b"
+        },
+        {
+          "number": 987,
+          "original_hex": "068c05300682037e3a05c2242d34"
+        },
+        {
+          "number": 988,
+          "original_hex": "068c05b60682575f4e32"
+        },
+        {
+          "number": 989,
+          "original_hex": "068c05200683037e2c0377"
+        },
+        {
+          "number": 990,
+          "original_hex": "068c05200683038c2c4e41424f4e533a05344c495354"
+        }
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "slot": 45,
+      "name": "OBR2    a",
+      "source_sha256": "5c582b5473986ccc6918e5863882cad2cb2baf10f49a7085c61ad44500682c69",
+      "lines": [
+        {
+          "number": 565,
+          "original_hex": "068c05200683038b2c41424f4e533a0528038c2c058b"
+        },
+        {
+          "number": 566,
+          "original_hex": "068c414444484c484c2032"
+        },
+        {
+          "number": 567,
+          "original_hex": "068c05200683038b2c505354415253"
+        },
+        {
+          "number": 568,
+          "original_hex": "068c05250682038c2c058b"
+        }
+      ]
+    },
+    {
+      "member": "awk6.trd",
+      "slot": 47,
+      "name": "DOPPROC a",
+      "source_sha256": "c0e6c924afb3e34d4fea58f8285a0c4c62a1abe1f7966543426abcc15aacb364",
+      "lines": [
+        {
+          "number": 575,
+          "original_hex": "4c495354"
+        },
+        {
+          "number": 576,
+          "original_hex": "20829b828e842092858a919280208f8e20888d84858a9193208220057e912030"
+        },
+        {
+          "number": 577,
+          "original_hex": "fe038c2d8285919c2092858a91922c20908087842e2030"
+        },
+        {
+          "number": 578,
+          "original_hex": "068c053420464c4953543a05334f7574747874"
+        }
+      ]
+    }
+  ],
+  "historical_index_formula": "NABONS row = ABONS offset = (PSTARS key address - PSTARS) / 4",
+  "historical_index_role": "raw ABONS position, not ordinal among visible rows",
+  "historical_defined_text_rows": [
+    {
+      "archived_ABONS_index": 0,
+      "archived_PSTARS_key_offset": 0,
+      "archived_NABONS_text_row": 0,
+      "archived_name": "Петр Грек",
+      "archived_system": "Миир",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 1,
+      "archived_PSTARS_key_offset": 4,
+      "archived_NABONS_text_row": 1,
+      "archived_name": "Алексей Ворсин",
+      "archived_system": "Пика",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 2,
+      "archived_PSTARS_key_offset": 8,
+      "archived_NABONS_text_row": 2,
+      "archived_name": "Николай Громов",
+      "archived_system": "Сули",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 3,
+      "archived_PSTARS_key_offset": 12,
+      "archived_NABONS_text_row": 3,
+      "archived_name": "Борис Симонов",
+      "archived_system": "Лолэ",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 4,
+      "archived_PSTARS_key_offset": 16,
+      "archived_NABONS_text_row": 4,
+      "archived_name": "Сергей Еремеев",
+      "archived_system": "Редиво",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 5,
+      "archived_PSTARS_key_offset": 20,
+      "archived_NABONS_text_row": 5,
+      "archived_name": "Евгений Покровский",
+      "archived_system": "Каалис",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 6,
+      "archived_PSTARS_key_offset": 24,
+      "archived_NABONS_text_row": 6,
+      "archived_name": "Григорий Опорский",
+      "archived_system": "Амиго",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 7,
+      "archived_PSTARS_key_offset": 28,
+      "archived_NABONS_text_row": 7,
+      "archived_name": "Дмитрий Смирнов",
+      "archived_system": "Руокр",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 8,
+      "archived_PSTARS_key_offset": 32,
+      "archived_NABONS_text_row": 8,
+      "archived_name": "Максим Руслов",
+      "archived_system": "Ювегацз",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 9,
+      "archived_PSTARS_key_offset": 36,
+      "archived_NABONS_text_row": 9,
+      "archived_name": "Вадим Хлопотин",
+      "archived_system": "Пикасо",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 10,
+      "archived_PSTARS_key_offset": 40,
+      "archived_NABONS_text_row": 10,
+      "archived_name": "Виталий Бордов",
+      "archived_system": "Тера",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 11,
+      "archived_PSTARS_key_offset": 44,
+      "archived_NABONS_text_row": 11,
+      "archived_name": "Владимир Земерский",
+      "archived_system": "Аргона",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 12,
+      "archived_PSTARS_key_offset": 48,
+      "archived_NABONS_text_row": 12,
+      "archived_name": "Денис Типовский",
+      "archived_system": "Цоки",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 13,
+      "archived_PSTARS_key_offset": 52,
+      "archived_NABONS_text_row": 13,
+      "archived_name": "Павел Ворожин",
+      "archived_system": "Резера",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 14,
+      "archived_PSTARS_key_offset": 56,
+      "archived_NABONS_text_row": 14,
+      "archived_name": "Кирил Риманов`",
+      "archived_system": "Рубина",
+      "current_map_code_index_assigned": false
+    },
+    {
+      "archived_ABONS_index": 15,
+      "archived_PSTARS_key_offset": 60,
+      "archived_NABONS_text_row": 15,
+      "archived_name": "Иван Ефремов",
+      "archived_system": "Ипраби",
+      "current_map_code_index_assigned": false
+    }
+  ],
+  "current_selector_comparison": {
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "manifest_sha256": "63adc21d7d574a0ff53f3c456267145d1eeab134f73fe019a38c791efd7ea725",
+    "instructions_checked": 28,
+    "original_body_hex": "3e0132bf9821a399233a0100a7f2d97c21a39928f322cc7c3a0100a7c811a399ed52292911b098195e2356237e23666f181c",
+    "original_ROM_read_addresses": [
+      31951,
+      31966
+    ],
+    "original_ROM_data_address": 1,
+    "current_code_base": 39331,
+    "current_selected_key_base": 39088,
+    "current_marker_key_base": 39291,
+    "current_selected_key_base_is_marker_key_base": false,
+    "stable_negative_ROM_case": {
+      "domain": "128..255, unchanged between both reads",
+      "input_cursor_domain": "all 65536 words",
+      "selected_cursor": 39331,
+      "selected_key_byte_addresses": [
+        39088,
+        39089,
+        39090,
+        39091
+      ]
+    },
+    "archived_ABONS_PSTARS_link_not_preserved_by_this_handler": true,
+    "other_handlers_or_indirect_links_excluded": false,
+    "current_entities_established": false,
+    "CPU_execution": false
+  },
+  "historical_selected_pointer_within_ABONS_and_defined_NABONS_rows_required": true,
+  "current_ABONS_index_to_name_link_proved": false,
+  "current_eight_marker_entities_established": false,
+  "archived_source_not_assembled": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

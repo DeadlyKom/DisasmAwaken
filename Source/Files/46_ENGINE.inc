@@ -102,11 +102,11 @@
                 ent
                 assert $ == #024E
                 disp #424E
-                include "../ArchiveEngine/ResumeRightAction.asm"
+                include "../ArchiveEngine/ResumeWalkBack.asm"
                 ent
                 assert $ == #0258
                 disp #4258
-                include "../ArchiveEngine/ResumeLeftAction.asm"
+                include "../ArchiveEngine/ResumeWalkFwd.asm"
                 ent
                 assert $ == #0262
                 disp #4262

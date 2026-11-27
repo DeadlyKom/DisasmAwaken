@@ -2659,6 +2659,10 @@ BranchOpcode    db #00                                                          
                 assert FLineRasterMode.BranchOpcode == 1
 
                 ; Префикс разделённой таблицы CF00/D000, индексы 03 и 07 используются как состояние
+                ; SeenFlags, разряды 7..0, ? ? ? ? TL TR BL BR, маски 08, 04, 02, 01.
+                ; Нулевой младший разряд означает отсутствие отметки соответствующего угла.
+                ; При неподдерживаемом индексе 07 весь SeenFlags читается как младший байт цели перехода.
+                ; [Граница разбора старших битов](../../Docs/ClipDispatchPrefixData.md#старшая-тетрада-в-реестре-незавершённых-полей)
                 struct FClipDispatchPrefix
 AppendPointLow  db #00                                                          ; младший байт адреса AppendSecondClipPoint.Entry
 ToRightLow      db #00                                                          ; младший байт адреса ClipInsideToRight.Entry
@@ -2667,7 +2671,7 @@ CornerBlock     db #00                                                          
 ToBottomLow     db #00                                                          ; младший байт адреса ClipInsideToBottom.Entry
 ToBottomRLow    db #00                                                          ; младший байт адреса ClipInsideToBottomRight.Entry
 ToBottomLLow    db #00                                                          ; младший байт адреса ClipInsideToBottomLeft.Entry
-SeenFlags       db #00                                                          ; отметки TL, TR, BL, BR в битах 3..0, обработчики углов сохраняют 7..4
+SeenFlags       db #00                                                          ; отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено
                 ends
                 assert FClipDispatchPrefix == 8
                 assert FClipDispatchPrefix.AppendPointLow == 0

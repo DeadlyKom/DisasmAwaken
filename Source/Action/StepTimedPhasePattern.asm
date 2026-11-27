@@ -15,7 +15,7 @@
                 ;   при маркере Component0.High=80 после собственного префикса выполняется внешний RET, AF=8042, SP=входной SP+2
                 ;   на маркере HL/DE/BC, HL'/DE'/BC', IX/IY сохраняются, A' равен wrap8(прежний OffsetPhase2+2), F' от этого ADD
                 ;   маркер не отменяет собственные фазовые и таймерные записи, на активной ветви последующий полный вычислитель заменяет AF и AF альтернативного набора
-                ;   на активной ветви нижеследующие результаты вычислителя относятся к V из прежнего OffsetScaleLow и выбранного старшего байта
+                ;   на активной ветви нижеследующие результаты вычислителя относятся к V из OffsetScaleLow на входе в PrepareObjectOffsetTransform и выбранного старшего байта
                 ;   HL=(-Q) AND FFFF при бите 7 S=1, иначе HL=Q, DE=Q при бите 7 S=1, иначе DE=abs(V)
                 ;   BC - B=W[Offset0], C=0
                 ;   AF - A=S, F от 16-разрядного 0-Q при бите 7 S=1, иначе флаги логического XOR с результатом S
@@ -40,7 +40,7 @@
                 ;   два EX AF, AF' сохраняют флаги DEC до выбора перехода, ADD фаз не выбирает факт истечения таймера
                 ;   выход AF' от последнего ADD относится только к границе F0F8 и маркерному пути, активный вычислитель его перезаписывает
                 ;   46, 10, FF и 80 здесь шестнадцатеричные, длительность 46 равна 70 вызовам при отсутствии иных писателей, не доказанным секундам
-                ;   эффективное слово V перед 6D06 содержит прежний OffsetScaleLow в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры
+                ;   эффективное слово V перед 6D06 содержит OffsetScaleLow на входе в PrepareObjectOffsetTransform в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры
                 ;   Hold=1 при сохранении прежнего младшего масштаба, иначе 0, Small=1 при ClassCode<10, Different=1 при StateCode не равном 13, иначе соответствующий признак нулевой
                 ;   10, 13 и 80 в условиях полей обозначают шестнадцатеричные коды, числа M1 десятичные
                 ;   c2 обозначает третий байтовый коэффициент, m=abs(s8(c2)) AND 7F, P=m*abs(V), Q=floor(P/128), U=P SHR 15, S=c2 XOR HIGH слова V
@@ -76,7 +76,7 @@ Entry:          LD A, (IX + @FActionRecord.PhaseMoveTimer)
 
                 ; Обновление таймера исходной длительностью 70 и установка следующего состояния 10.
                 LD (IX + @FActionRecord.PhaseMoveTimer), @ActionTimedPhaseConst.ReloadTimer
-                LD (IX + @FActionRecord.StateCode), @ActionTimedPhaseConst.NextState
+                LD (IX + @FActionRecord.StateCode), @ActionTimedPhaseConst.TimedLinkState
                 JP @Action.PrepareObjectOffsetTransform.Entry
 
                 endmodule

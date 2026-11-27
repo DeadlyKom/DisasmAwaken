@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "producer_sha256": "b3360a34be18ac7aecb4bd3f31ac2b6391e818fb739cceac8f9c7f121a7b6713",
+  "source_sha256": {
+    "Source/ArchiveEngine/CollectCombatInput.asm": "c92ed7fd6215ba00fc178fcc04b483fe2e716fc913d24509fffabe13c2849505",
+    "Source/ArchiveEngine/PollFighterKeys.asm": "06e9e89010310670ca7bbfe8e0885bbb52b868593c86982d0ec596b657c96188"
+  },
+  "helper_sha256": {
+    "CheckFighterKeyboardContract.py": "e9090b2580232f20754ec84ab058d79878999cadb6a9944a3572211706285207",
+    "CheckFighterRepeatFlags.py": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd"
+  },
+  "cases": 265984,
+  "profiles": {
+    "all_eighteen_keys": 262144,
+    "other_sides_and_existing_bits": 3072,
+    "old_accumulator_bytes": 768
+  },
+  "M1_costs": [
+    323,
+    328,
+    333,
+    338,
+    343,
+    348,
+    353,
+    358,
+    363,
+    367,
+    368,
+    369,
+    373,
+    378,
+    383,
+    388,
+    393,
+    398,
+    403,
+    408,
+    413
+  ],
+  "input_reads_per_call": 19,
+  "real_original_CALLs_executed": 2,
+  "final_temporary_stack_word": 17464,
+  "exact_main_and_alternative_AF": true,
+  "all_registers_except_independent_T_checked": true,
+  "exact_simulator_write_sequence_checked": true,
+  "exact_input_read_sequence_checked": true,
+  "final_full_RAM_checked": true,
+  "bus_cycle_write_order_modelled": false,
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

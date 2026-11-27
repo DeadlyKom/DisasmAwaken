@@ -1,0 +1,637 @@
+{
+  "passed": true,
+  "producer_sha256": "7e98065c1f618add9c9dfed564a09809f3932fa564dbedca2b60225a659e8bae",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_D3D_positions_checked": 4086,
+  "results": [
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 0,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 200790,
+        "2": 209719,
+        "1": 206420,
+        "4": 29545
+      },
+      "observed_fill_calls": 646474,
+      "min_T": 159627,
+      "max_T": 309946,
+      "distinct_frame_times": 28286,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 1,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 198609,
+        "1": 124463,
+        "3": 234422,
+        "4": 14240
+      },
+      "observed_fill_calls": 571734,
+      "min_T": 139819,
+      "max_T": 291647,
+      "distinct_frame_times": 28658,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 3,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 80670,
+        "3": 97707,
+        "2": 136175,
+        "4": 29613
+      },
+      "observed_fill_calls": 344165,
+      "min_T": 99626,
+      "max_T": 229594,
+      "distinct_frame_times": 27361,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 2,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 90268,
+        "1": 126461,
+        "2": 269691,
+        "0": 63259,
+        "4": 14687
+      },
+      "observed_fill_calls": 564366,
+      "min_T": 120913,
+      "max_T": 205935,
+      "distinct_frame_times": 24107,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 5,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 244645,
+        "4": 68650,
+        "3": 152959,
+        "2": 163449
+      },
+      "observed_fill_calls": 629703,
+      "min_T": 148516,
+      "max_T": 290864,
+      "distinct_frame_times": 28180,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 4,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 302346,
+        "3": 266247,
+        "1": 160369,
+        "4": 42960,
+        "0": 60505
+      },
+      "observed_fill_calls": 832427,
+      "min_T": 205268,
+      "max_T": 305070,
+      "distinct_frame_times": 25319,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 0,
+      "model": 6,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 200790,
+        "2": 209719,
+        "1": 206420,
+        "4": 29545
+      },
+      "observed_fill_calls": 646474,
+      "min_T": 159627,
+      "max_T": 309946,
+      "distinct_frame_times": 28286,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 1,
+      "model": 0,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 272296,
+        "0": 94389,
+        "2": 381615,
+        "3": 255910,
+        "4": 29026
+      },
+      "observed_fill_calls": 1033236,
+      "min_T": 213703,
+      "max_T": 413437,
+      "distinct_frame_times": 28967,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 1,
+      "model": 1,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 120802,
+        "1": 144146,
+        "0": 92075,
+        "2": 185399,
+        "4": 14036
+      },
+      "observed_fill_calls": 556458,
+      "min_T": 139520,
+      "max_T": 259624,
+      "distinct_frame_times": 26115,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 1,
+      "model": 2,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 203282,
+        "3": 136247,
+        "2": 174522,
+        "0": 60487,
+        "4": 13749
+      },
+      "observed_fill_calls": 588287,
+      "min_T": 127803,
+      "max_T": 346872,
+      "distinct_frame_times": 29354,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 0,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 200790,
+        "2": 209747,
+        "1": 207007,
+        "4": 29540
+      },
+      "observed_fill_calls": 647084,
+      "min_T": 159663,
+      "max_T": 340542,
+      "distinct_frame_times": 28545,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "selector": 1,
+      "model": 3,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 241047,
+        "1": 260108,
+        "0": 181721,
+        "3": 174392,
+        "4": 9547
+      },
+      "observed_fill_calls": 866815,
+      "min_T": 224955,
+      "max_T": 497468,
+      "distinct_frame_times": 30003,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 2,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 90268,
+        "1": 126461,
+        "2": 269691,
+        "0": 63259,
+        "4": 14687
+      },
+      "observed_fill_calls": 564366,
+      "min_T": 120950,
+      "max_T": 205941,
+      "distinct_frame_times": 23996,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 1,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 198614,
+        "1": 124463,
+        "3": 234421,
+        "4": 14242
+      },
+      "observed_fill_calls": 571740,
+      "min_T": 139829,
+      "max_T": 307713,
+      "distinct_frame_times": 28735,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 3,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 80753,
+        "3": 97879,
+        "2": 136252,
+        "4": 29612
+      },
+      "observed_fill_calls": 344496,
+      "min_T": 99581,
+      "max_T": 256817,
+      "distinct_frame_times": 27792,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 4,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 302927,
+        "3": 266395,
+        "1": 160369,
+        "4": 42958,
+        "0": 60505
+      },
+      "observed_fill_calls": 833154,
+      "min_T": 205161,
+      "max_T": 324653,
+      "distinct_frame_times": 26431,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 5,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 245014,
+        "4": 69075,
+        "3": 152946,
+        "2": 163270
+      },
+      "observed_fill_calls": 630305,
+      "min_T": 152862,
+      "max_T": 329132,
+      "distinct_frame_times": 28433,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 0,
+      "model": 6,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 200790,
+        "2": 209747,
+        "1": 207007,
+        "4": 29540
+      },
+      "observed_fill_calls": 647084,
+      "min_T": 159663,
+      "max_T": 340542,
+      "distinct_frame_times": 28545,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 1,
+      "model": 0,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 272630,
+        "0": 94389,
+        "2": 382145,
+        "3": 256047,
+        "4": 29026
+      },
+      "observed_fill_calls": 1034237,
+      "min_T": 213788,
+      "max_T": 431987,
+      "distinct_frame_times": 29308,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 1,
+      "model": 1,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "3": 120813,
+        "1": 144204,
+        "0": 92075,
+        "2": 185497,
+        "4": 14064
+      },
+      "observed_fill_calls": 556653,
+      "min_T": 139668,
+      "max_T": 291303,
+      "distinct_frame_times": 27044,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 1,
+      "model": 2,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "1": 203445,
+        "3": 136449,
+        "2": 174225,
+        "0": 60511,
+        "4": 13623
+      },
+      "observed_fill_calls": 588253,
+      "min_T": 127663,
+      "max_T": 390883,
+      "distinct_frame_times": 30073,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "selector": 1,
+      "model": 3,
+      "frames": 66050,
+      "Python_full_register_and_64K_controls": 6,
+      "header_phase_counts": {
+        "0": 2,
+        "2": 33024,
+        "1": 33024
+      },
+      "fill_mode_counts": {
+        "2": 219461,
+        "1": 239576,
+        "0": 160764,
+        "3": 160901,
+        "4": 7451
+      },
+      "observed_fill_calls": 788153,
+      "min_T": 212634,
+      "max_T": 484593,
+      "distinct_frame_times": 29964,
+      "observer_full_register_RAM_and_operation_counts_equal": true
+    }
+  ],
+  "completed_frames": 1453100,
+  "helper_sha256": {
+    "ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "CheckPreviewMixedAngleClosure.py": "d1b23bae838d735071cdd86946d5766d9c4d66c38e593be6e378f1bbfe1a79e2",
+    "CheckPreviewFaceFill.py": "0688c21e4f3f47554f4251a079ebfbeea44b1dbe09a851af00ff8758c6ed5926"
+  },
+  "accelerator_binary_name": "csimulator.cp312-win_amd64.pyd",
+  "accelerator_binary_sha256": "8bcb1a00d3b2096b586a70e26c16b32a66ab9a089bf1a2bfe26424c4e9b30b0b",
+  "full_angular_closure": 33024,
+  "coupled_header_states": 33025,
+  "expected_frames": 1453100,
+  "only_frame_tail_header_changes_assumed": true,
+  "other_angle_writers_excluded": true,
+  "expected_external_return_SP": 32768,
+  "expected_external_return_IFF": 1,
+  "all_13_final_header_values_checked": true,
+  "original_matrix_two_windows_and_supported_models": true,
+  "trace_stops_only_not_opcode_patches": true,
+  "IRQ_executed": false,
+  "all_other_scenes_or_native_execution_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

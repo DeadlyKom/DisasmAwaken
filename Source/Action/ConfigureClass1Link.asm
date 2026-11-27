@@ -45,7 +45,7 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
                 ; Подготовка StateCode=01 перед условным выбором и возможной сменой самого класса.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.DefaultCode
+                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
                 ; Обновление Stream0, исходное состояние других потоков сохраняется до общего поиска.
                 CALL @Action.NextRandomWord0.Entry
                 ; Расчёт аппаратно зависимого предиката по новому слову Stream0.

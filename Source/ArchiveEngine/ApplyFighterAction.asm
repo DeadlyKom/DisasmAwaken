@@ -43,26 +43,26 @@ Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
 
                 ; выбор начального индекса для смены направления и для шести переходных действий
                 LD B, #00
-                CP #01
-                CALL Z, @ArchiveEngine.ResumeLeftAction.Entry                   ; вызов, если запрошено действие 1, выбрать начальный индекс
-                CP #02
-                CALL Z, @ArchiveEngine.ResumeRightAction.Entry                  ; вызов, если запрошено действие 2, выбрать начальный индекс
-                CP #1C
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #1C, сохранить прежний индекс
-                CP #1D
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #1D, сохранить прежний индекс
-                CP #1E
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #1E, сохранить прежний индекс
-                CP #1F
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #1F, сохранить прежний индекс
-                CP #20
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #20, сохранить прежний индекс
-                CP #21
-                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие #21, сохранить прежний индекс
+                CP @ArchiveFighterAction.WalkFwd
+                CALL Z, @ArchiveEngine.ResumeWalkFwd.Entry                      ; вызов, если запрошено действие WalkFwd, выбрать начальный индекс
+                CP @ArchiveFighterAction.WalkBack
+                CALL Z, @ArchiveEngine.ResumeWalkBack.Entry                     ; вызов, если запрошено действие WalkBack, выбрать начальный индекс
+                CP @ArchiveFighterAction.AirPunchUp
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchUp, сохранить прежний индекс
+                CP @ArchiveFighterAction.AirPunchFwd
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchFwd, сохранить прежний индекс
+                CP @ArchiveFighterAction.AirPunchBack
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirPunchBack, сохранить прежний индекс
+                CP @ArchiveFighterAction.AirKickUp
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickUp, сохранить прежний индекс
+                CP @ArchiveFighterAction.AirKickFwd
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickFwd, сохранить прежний индекс
+                CP @ArchiveFighterAction.AirKickBack
+                CALL Z, @ArchiveEngine.ReuseFrameIndex.Entry                    ; вызов, если запрошено действие AirKickBack, сохранить прежний индекс
 
                 ; проверка завершения разворота и сохранение нового действия
-                CP #23
-                CALL Z, @ArchiveEngine.FlipFighterSide.Entry                    ; вызов, если запрошено действие #23, переключить сторону
+                CP @ArchiveFighterAction.TurnFinish
+                CALL Z, @ArchiveEngine.FlipFighterSide.Entry                    ; вызов, если запрошено действие TurnFinish, переключить сторону
                 LD (IX + @FArchiveEngineFighter.LoadedAction), A
 
                 ; проверка отложенного разворота, выполняемого только при смене группы

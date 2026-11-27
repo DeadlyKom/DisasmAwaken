@@ -49,5 +49,5 @@ def name_operands(region,address,operation):
 def name_instruction(region,function_address,address,operation):
     if (region,function_address)!=('Action',0x62CF):return operation
     if address==0x62DC:return 'CP @ActionClass3CountConst.EndLow'
-    if address==0x62F7:return 'CP @ActionClass0Const.RecordCode'
+    if address==0x62F7:return 'CP @ActionClass0Const.LinkedState'
     return operation

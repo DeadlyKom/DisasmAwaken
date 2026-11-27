@@ -11,7 +11,7 @@ Value:          FClipDispatchPrefix {
                     #3D,                                                        ; ToBottomLow, младший байт адреса ClipInsideToBottom.Entry
                     #7B,                                                        ; ToBottomRLow, младший байт адреса ClipInsideToBottomRight.Entry
                     #95,                                                        ; ToBottomLLow, младший байт адреса ClipInsideToBottomLeft.Entry
-                    #00                                                         ; SeenFlags, отметки TL, TR, BL, BR в битах 3..0, обработчики углов сохраняют 7..4
+                    #00                                                         ; SeenFlags, отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено
                 }
                 assert $ == #CF08
                 endmodule

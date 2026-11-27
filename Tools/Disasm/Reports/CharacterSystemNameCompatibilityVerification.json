@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "producer_sha256": "f2b17b84a842daada8d5e6e7a3d92e54aa5a19143e411e212d716e1965a3e6dc",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "identity_report_sha256": "48abd9ee4b908f4182de77aecaf32ff7e300c0d2ee16239f7e28ac991cfe86df",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "executed_instructions_physically_verified": true,
+  "full_name_separator_paths": {
+    "separator_stores": [
+      {
+        "PC": 59073,
+        "value": 45
+      },
+      {
+        "PC": 59090,
+        "value": 47
+      },
+      {
+        "PC": 59107,
+        "value": 45
+      }
+    ],
+    "abstract_states": 51,
+    "every_normal_return_executes_all_three_stores": true,
+    "omitted_store_controls_rejected": 3,
+    "callee_normal_return_and_forward_only_decimal_output_required": true,
+    "IRQ_and_external_buffer_writers_excluded": true
+  },
+  "current_prefixes": [
+    "Алфа",
+    "Бета",
+    "Гамма",
+    "Дельта",
+    "Эпсилон",
+    "Дзета",
+    "Эта",
+    "Тета",
+    "Иота",
+    "Каппа",
+    "Ламбда",
+    "Сигма",
+    "Омега",
+    "Кси",
+    "Пи",
+    "Пси"
+  ],
+  "subscriber_systems": [
+    {
+      "text_row": 0,
+      "system": "Миир",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 1,
+      "system": "Пика",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 2,
+      "system": "Сули",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 3,
+      "system": "Лолэ",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 4,
+      "system": "Редиво",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 5,
+      "system": "Каалис",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 6,
+      "system": "Амиго",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 7,
+      "system": "Руокр",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 8,
+      "system": "Ювегацз",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 9,
+      "system": "Пикасо",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 10,
+      "system": "Тера",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 11,
+      "system": "Аргона",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 12,
+      "system": "Цоки",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 13,
+      "system": "Резера",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 14,
+      "system": "Рубина",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    },
+    {
+      "text_row": 15,
+      "system": "Ипраби",
+      "matches_current_prefix": false,
+      "contains_full_name_separators": false
+    }
+  ],
+  "zero_key_slots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "zero_key_name_hex": "80abe4a02d302f302d800a",
+  "zero_key_name": "Алфа-0/0-А",
+  "CPU_instructions": 123,
+  "name_format_is_not_a_character_slot_binding": true,
+  "alternative_naming_contexts_or_future_slot_writers_exhausted": false,
+  "gameplay_entities_established": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

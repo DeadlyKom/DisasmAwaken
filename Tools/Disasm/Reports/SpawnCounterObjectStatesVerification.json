@@ -1,0 +1,593 @@
+{
+  "passed": true,
+  "producer_sha256": "3d5948950d4277a5fd22057f739b69a372cf67a6f7694b3c805f9273bdbcd371",
+  "overlapping_entry_alias": {
+    "name": "ActionRecordUpdateConst.LowByteEntry",
+    "address": 58789,
+    "bank": 0,
+    "path": "Includes/Const/Include.inc",
+    "source_sha256": "2c9dc187307b03c39fb6d42e0889cee3756a4accf5064d20dd2415162bce5d0b"
+  },
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "preserved_report_sha256": {
+    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "d4bda8901909db7cf194198537eadb5a1b08645c5a92f7a92d3e05705fa064e9"
+  },
+  "recomputation_comparison": {
+    "SpawnGateOpcodeVerification.json": {
+      "all_nonprovenance_results_equal": true,
+      "provenance_changes": {
+        "control_flow_sha256": {
+          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+        }
+      }
+    },
+    "SpawnCounterEyeFrameContinuationVerification.json": {
+      "all_nonprovenance_results_equal": true,
+      "provenance_changes": {
+        "control_flow_sha256": {
+          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+        },
+        "modified_code_sha256": {
+          "previous": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+          "current": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8"
+        },
+        "parent_report_sha256": {
+          "previous": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+          "current": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea"
+        }
+      }
+    }
+  },
+  "recomputed_report_sha256": {
+    "SpawnGateOpcodeVerification.json": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
+    "SpawnCounterEyeFrameContinuationVerification.json": "a7dd0c8cb65540e1be77b439d7b1836a62d729b9f34d6a291df6f6c60b289bb9"
+  },
+  "object_state_observation": {
+    "before": [
+      {
+        "index": 0,
+        "physical_label": "Record00",
+        "component0_high": 1,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 1,
+        "physical_label": "Record01",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 2,
+        "physical_label": "Record02",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 3,
+        "physical_label": "Record03",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 4,
+        "physical_label": "Record04",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 5,
+        "physical_label": "Record05",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 6,
+        "physical_label": "Record06",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 7,
+        "physical_label": "Record07",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 8,
+        "physical_label": "Record08",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 9,
+        "physical_label": "Record09",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 10,
+        "physical_label": "Record0A",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 11,
+        "physical_label": "Record0B",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 12,
+        "physical_label": "Record0C",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 13,
+        "physical_label": "Record0D",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 14,
+        "physical_label": "Record0E",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 15,
+        "physical_label": "Record0F",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 16,
+        "physical_label": "Record10",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 17,
+        "physical_label": "Record11",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 18,
+        "physical_label": "Record12",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 19,
+        "physical_label": "Record13",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 20,
+        "physical_label": "Record14",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 21,
+        "physical_label": "Record15",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 22,
+        "physical_label": "Record16",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 23,
+        "physical_label": "Record17",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 24,
+        "physical_label": "Record18",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 25,
+        "physical_label": "EndMarker",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      }
+    ],
+    "after": [
+      {
+        "index": 0,
+        "physical_label": "Record00",
+        "component0_high": 0,
+        "state": 255,
+        "model_offset": 255,
+        "saved_state": 0,
+        "class_code": 255
+      },
+      {
+        "index": 1,
+        "physical_label": "Record01",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 2,
+        "physical_label": "Record02",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 3,
+        "physical_label": "Record03",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 4,
+        "physical_label": "Record04",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 5,
+        "physical_label": "Record05",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 6,
+        "physical_label": "Record06",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 7,
+        "physical_label": "Record07",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 8,
+        "physical_label": "Record08",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 9,
+        "physical_label": "Record09",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 10,
+        "physical_label": "Record0A",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 11,
+        "physical_label": "Record0B",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 12,
+        "physical_label": "Record0C",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 13,
+        "physical_label": "Record0D",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 14,
+        "physical_label": "Record0E",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 15,
+        "physical_label": "Record0F",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 16,
+        "physical_label": "Record10",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 17,
+        "physical_label": "Record11",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 18,
+        "physical_label": "Record12",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 19,
+        "physical_label": "Record13",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 20,
+        "physical_label": "Record14",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 21,
+        "physical_label": "Record15",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 22,
+        "physical_label": "Record16",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 23,
+        "physical_label": "Record17",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 24,
+        "physical_label": "Record18",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 25,
+        "physical_label": "EndMarker",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      }
+    ],
+    "StateCode_CPU_writes": [
+      {
+        "pc": 26907,
+        "address": 41226,
+        "bank": 2,
+        "index": 0,
+        "old_value": 0,
+        "value": 255,
+        "class_before": 0
+      }
+    ],
+    "pointer_bytes_before": [
+      227,
+      0
+    ],
+    "pointer_bytes_after": [
+      226,
+      255
+    ],
+    "pointer_CPU_writes": [
+      {
+        "pc": 26933,
+        "address": 40448,
+        "old_value": 0,
+        "value": 255
+      },
+      {
+        "pc": 26850,
+        "address": 40703,
+        "old_value": 227,
+        "value": 226
+      }
+    ],
+    "final_PC": 43100,
+    "counter": 128,
+    "hypothetical_next_dispatch": {
+      "state": 255,
+      "word_address": 61518,
+      "original_word_hex": "9ee6",
+      "target": 59038,
+      "dispatcher_and_target_not_executed": true,
+      "target_is_not_zero_tail": true
+    }
+  },
+  "running_observation_only": true,
+  "upstream_prepared_matrix_and_opcode_required": true,
+  "next_frame_executed": false,
+  "natural_game_input_origin_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

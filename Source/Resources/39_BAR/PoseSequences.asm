@@ -2,123 +2,123 @@
                 ; Документация [таблицы и кадры бойцов](../../../Docs/FighterAssets.md)
                 ; Метки являются смещениями BAR, исполнительный адрес этому файлу не назначается.
                 assert $ == #0000
-Index00:        FFighterPosePointer {
+IdlePtr:        FFighterPosePointer {
                     #0048                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index01:        FFighterPosePointer {
+WalkFwdPtr:     FFighterPosePointer {
                     #00D8                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index02:        FFighterPosePointer {
+WalkBackPtr:    FFighterPosePointer {
                     #015A                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index03:        FFighterPosePointer {
+JumpUpPointer:  FFighterPosePointer {
                     #01DC                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index04:        FFighterPosePointer {
+DuckEnterPtr:   FFighterPosePointer {
                     #02CE                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index05:        FFighterPosePointer {
+DuckResumePtr:  FFighterPosePointer {
                     #02E0                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index06:        FFighterPosePointer {
+DuckExitPtr:    FFighterPosePointer {
                     #0304                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index07:        FFighterPosePointer {
+JumpFwdPtr:     FFighterPosePointer {
                     #0316                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index08:        FFighterPosePointer {
+JumpBackPtr:    FFighterPosePointer {
                     #03D0                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index09:        FFighterPosePointer {
+BlockStandPtr:  FFighterPosePointer {
                     #048A                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index10:        FFighterPosePointer {
+BlockExitPtr:   FFighterPosePointer {
                     #04AA                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index11:        FFighterPosePointer {
+BlockDuckPtr:   FFighterPosePointer {
                     #04BC                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index12:        FFighterPosePointer {
+LowPunchPtr:    FFighterPosePointer {
                     #04EE                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index13:        FFighterPosePointer {
+HighPunchPtr:   FFighterPosePointer {
                     #0520                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index14:        FFighterPosePointer {
+LowKickPtr:     FFighterPosePointer {
                     #0540                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index15:        FFighterPosePointer {
+HighKickPtr:    FFighterPosePointer {
                     #058A                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index16:        FFighterPosePointer {
+DuckLowKickPtr: FFighterPosePointer {
                     #05D4                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index17:        FFighterPosePointer {
+DuckHiKickPtr:  FFighterPosePointer {
                     #0602                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index18:        FFighterPosePointer {
+DuckHoldPtr:    FFighterPosePointer {
                     #02F2                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index19:        FFighterPosePointer {
+DuckPunchPtr:   FFighterPosePointer {
                     #0630                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index20:        FFighterPosePointer {
+BackHiKickPtr:  FFighterPosePointer {
                     #065E                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index21:        FFighterPosePointer {
+BackLowKickPtr: FFighterPosePointer {
                     #069A                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index22:        FFighterPosePointer {
+PunchRecPtr:    FFighterPosePointer {
                     #050E                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index23:        FFighterPosePointer {
+ChainLowPtr:    FFighterPosePointer {
                     #06D6                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index24:        FFighterPosePointer {
+ChainRecPtr:    FFighterPosePointer {
                     #0732                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index25:        FFighterPosePointer {
+ChainLoInitPtr: FFighterPosePointer {
                     #0744                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index26:        FFighterPosePointer {
+ChainHighPtr:   FFighterPosePointer {
                     #0704                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index27:        FFighterPosePointer {
+ChainHiInitPtr: FFighterPosePointer {
                     #0756                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index28:        FFighterPosePointer {
+AirPunchUpPtr:  FFighterPosePointer {
                     #0768                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index29:        FFighterPosePointer {
+AirPunchFwdPtr: FFighterPosePointer {
                     #084C                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index30:        FFighterPosePointer {
+AirPunchBkPtr:  FFighterPosePointer {
                     #08F8                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index31:        FFighterPosePointer {
+AirKickUpPtr:   FFighterPosePointer {
                     #09A4                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index32:        FFighterPosePointer {
+AirKickFwdPtr:  FFighterPosePointer {
                     #0A88                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index33:        FFighterPosePointer {
+AirKickBackPtr: FFighterPosePointer {
                     #0B34                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index34:        FFighterPosePointer {
+TurnBeginPtr:   FFighterPosePointer {
                     #0BE0                                                       ; FileOffset, смещение начала группы в BAR
                 }
-Index35:        FFighterPosePointer {
+TurnFinishPtr:  FFighterPosePointer {
                     #0BF2                                                       ; FileOffset, смещение начала группы в BAR
                 }
                 assert $ == #0048
                 ; действие 0, исходная неподвижная последовательность без нажатий
-Group0048:      FFighterPoseHeader {
+Idle:           FFighterPoseHeader {
                     #0A,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0048_00:       FFighterPoseStep {
+IdleStep00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -129,7 +129,7 @@ R0048_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #54                                                         ; Height, число строк
                 }
-R0048_01:       FFighterPoseStep {
+IdleStep01:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -140,7 +140,7 @@ R0048_01:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #55                                                         ; Height, число строк
                 }
-R0048_02:       FFighterPoseStep {
+IdleStep02:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -151,7 +151,7 @@ R0048_02:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0048_03:       FFighterPoseStep {
+IdleStep03:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -162,7 +162,7 @@ R0048_03:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0048_04:       FFighterPoseStep {
+IdleStep04:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -173,7 +173,7 @@ R0048_04:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R0048_05:       FFighterPoseStep {
+IdleStep05:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -184,7 +184,7 @@ R0048_05:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R0048_06:       FFighterPoseStep {
+IdleStep06:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -195,7 +195,7 @@ R0048_06:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R0048_07:       FFighterPoseStep {
+IdleStep07:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -206,7 +206,7 @@ R0048_07:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0048_08:       FFighterPoseStep {
+IdleStep08:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -217,7 +217,7 @@ R0048_08:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0048_09:       FFighterPoseStep {
+IdleStep09:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -230,13 +230,13 @@ R0048_09:       FFighterPoseStep {
                 }
                 assert $ == #00D8
                 ; действие 1, девять шагов MoveX=+1 относительно стороны бойца
-Group00D8:      FFighterPoseHeader {
+WalkFwd:        FFighterPoseHeader {
                     #09,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R00D8_00:       FFighterPoseStep {
+WalkFwdStep00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -247,7 +247,7 @@ R00D8_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5B                                                         ; Height, число строк
                 }
-R00D8_01:       FFighterPoseStep {
+WalkFwdStep01:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -258,7 +258,7 @@ R00D8_01:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5A                                                         ; Height, число строк
                 }
-R00D8_02:       FFighterPoseStep {
+WalkFwdStep02:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -269,7 +269,7 @@ R00D8_02:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5B                                                         ; Height, число строк
                 }
-R00D8_03:       FFighterPoseStep {
+WalkFwdStep03:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -280,7 +280,7 @@ R00D8_03:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R00D8_04:       FFighterPoseStep {
+WalkFwdStep04:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -291,7 +291,7 @@ R00D8_04:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R00D8_05:       FFighterPoseStep {
+WalkFwdStep05:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -302,7 +302,7 @@ R00D8_05:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R00D8_06:       FFighterPoseStep {
+WalkFwdStep06:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -313,7 +313,7 @@ R00D8_06:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R00D8_07:       FFighterPoseStep {
+WalkFwdStep07:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -324,7 +324,7 @@ R00D8_07:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R00D8_08:       FFighterPoseStep {
+WalkFwdStep08:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -337,13 +337,13 @@ R00D8_08:       FFighterPoseStep {
                 }
                 assert $ == #015A
                 ; действие 2, девять шагов MoveX=-1 относительно стороны бойца
-Group015A:      FFighterPoseHeader {
+WalkBack:       FFighterPoseHeader {
                     #09,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R015A_00:       FFighterPoseStep {
+WalkBackStep00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -354,7 +354,7 @@ R015A_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R015A_01:       FFighterPoseStep {
+WalkBackStep01: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -365,7 +365,7 @@ R015A_01:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R015A_02:       FFighterPoseStep {
+WalkBackStep02: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -376,7 +376,7 @@ R015A_02:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R015A_03:       FFighterPoseStep {
+WalkBackStep03: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -387,7 +387,7 @@ R015A_03:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R015A_04:       FFighterPoseStep {
+WalkBackStep04: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -398,7 +398,7 @@ R015A_04:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R015A_05:       FFighterPoseStep {
+WalkBackStep05: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -409,7 +409,7 @@ R015A_05:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #58                                                         ; Height, число строк
                 }
-R015A_06:       FFighterPoseStep {
+WalkBackStep06: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -420,7 +420,7 @@ R015A_06:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5B                                                         ; Height, число строк
                 }
-R015A_07:       FFighterPoseStep {
+WalkBackStep07: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -431,7 +431,7 @@ R015A_07:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5A                                                         ; Height, число строк
                 }
-R015A_08:       FFighterPoseStep {
+WalkBackStep08: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -443,14 +443,14 @@ R015A_08:       FFighterPoseStep {
                     #5B                                                         ; Height, число строк
                 }
                 assert $ == #01DC
-                ; действие 3, вертикальная последовательность без смещения X
-Group01DC:      FFighterPoseHeader {
+                ; действие 3, прыжок на месте, 17 шагов без смещения X и с нулевой суммой MoveY
+JumpUp:         FFighterPoseHeader {
                     #11,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R01DC_00:       FFighterPoseStep {
+JumpUpStep00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0006,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -461,7 +461,7 @@ R01DC_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #54                                                         ; Height, число строк
                 }
-R01DC_01:       FFighterPoseStep {
+JumpUpStep01:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -472,7 +472,7 @@ R01DC_01:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R01DC_02:       FFighterPoseStep {
+JumpUpStep02:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0010,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -483,7 +483,7 @@ R01DC_02:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R01DC_03:       FFighterPoseStep {
+JumpUpStep03:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0029,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -494,7 +494,7 @@ R01DC_03:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_04:       FFighterPoseStep {
+JumpUpStep04:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -505,7 +505,7 @@ R01DC_04:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_05:       FFighterPoseStep {
+JumpUpStep05:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0007,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -516,7 +516,7 @@ R01DC_05:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_06:       FFighterPoseStep {
+JumpUpStep06:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -527,7 +527,7 @@ R01DC_06:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_07:       FFighterPoseStep {
+JumpUpStep07:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0002,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -538,7 +538,7 @@ R01DC_07:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_08:       FFighterPoseStep {
+JumpUpStep08:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0004,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -549,7 +549,7 @@ R01DC_08:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_09:       FFighterPoseStep {
+JumpUpStep09:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -560,7 +560,7 @@ R01DC_09:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_10:       FFighterPoseStep {
+JumpUpStep10:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFE,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -571,7 +571,7 @@ R01DC_10:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_11:       FFighterPoseStep {
+JumpUpStep11:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -582,7 +582,7 @@ R01DC_11:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_12:       FFighterPoseStep {
+JumpUpStep12:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF9,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -593,7 +593,7 @@ R01DC_12:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_13:       FFighterPoseStep {
+JumpUpStep13:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -604,7 +604,7 @@ R01DC_13:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #41                                                         ; Height, число строк
                 }
-R01DC_14:       FFighterPoseStep {
+JumpUpStep14:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFD2,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -615,7 +615,7 @@ R01DC_14:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R01DC_15:       FFighterPoseStep {
+JumpUpStep15:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFE7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -626,7 +626,7 @@ R01DC_15:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R01DC_16:       FFighterPoseStep {
+JumpUpStep16:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -638,13 +638,14 @@ R01DC_16:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #02CE
-Group02CE:      FFighterPoseHeader {
+                ; действие #04, вход в приседание
+DuckEnter:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #12                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
                 }
-R02CE_00:       FFighterPoseStep {
+DuckEnter00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -656,13 +657,14 @@ R02CE_00:       FFighterPoseStep {
                     #39                                                         ; Height, число строк
                 }
                 assert $ == #02E0
-Group02E0:      FFighterPoseHeader {
+                ; действие #05, возврат от нижнего блока к удержанию приседания
+DuckResume:     FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #12                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
                 }
-R02E0_00:       FFighterPoseStep {
+DuckResume00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -674,13 +676,14 @@ R02E0_00:       FFighterPoseStep {
                     #39                                                         ; Height, число строк
                 }
                 assert $ == #02F2
-Group02F2:      FFighterPoseHeader {
+                ; действие #12, удержание приседания
+DuckHold:       FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R02F2_00:       FFighterPoseStep {
+DuckHold00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -692,13 +695,14 @@ R02F2_00:       FFighterPoseStep {
                     #32                                                         ; Height, число строк
                 }
                 assert $ == #0304
-Group0304:      FFighterPoseHeader {
+                ; действие #06, выход из приседания
+DuckExit:       FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0304_00:       FFighterPoseStep {
+DuckExit00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -711,13 +715,13 @@ R0304_00:       FFighterPoseStep {
                 }
                 assert $ == #0316
                 ; действие 7, вертикальная последовательность с MoveX=+1
-Group0316:      FFighterPoseHeader {
+JumpFwd:        FFighterPoseHeader {
                     #0D,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0316_00:       FFighterPoseStep {
+JumpFwdStep00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000A,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -728,7 +732,7 @@ R0316_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R0316_01:       FFighterPoseStep {
+JumpFwdStep01:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -739,7 +743,7 @@ R0316_01:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_02:       FFighterPoseStep {
+JumpFwdStep02:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -750,7 +754,7 @@ R0316_02:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_03:       FFighterPoseStep {
+JumpFwdStep03:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -761,7 +765,7 @@ R0316_03:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #21                                                         ; Height, число строк
                 }
-R0316_04:       FFighterPoseStep {
+JumpFwdStep04:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -772,7 +776,7 @@ R0316_04:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #21                                                         ; Height, число строк
                 }
-R0316_05:       FFighterPoseStep {
+JumpFwdStep05:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -783,7 +787,7 @@ R0316_05:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_06:       FFighterPoseStep {
+JumpFwdStep06:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -794,7 +798,7 @@ R0316_06:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_07:       FFighterPoseStep {
+JumpFwdStep07:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -805,7 +809,7 @@ R0316_07:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R0316_08:       FFighterPoseStep {
+JumpFwdStep08:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -816,7 +820,7 @@ R0316_08:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R0316_09:       FFighterPoseStep {
+JumpFwdStep09:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -827,7 +831,7 @@ R0316_09:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_10:       FFighterPoseStep {
+JumpFwdStep10:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -838,7 +842,7 @@ R0316_10:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R0316_11:       FFighterPoseStep {
+JumpFwdStep11:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -849,7 +853,7 @@ R0316_11:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #21                                                         ; Height, число строк
                 }
-R0316_12:       FFighterPoseStep {
+JumpFwdStep12:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -862,13 +866,13 @@ R0316_12:       FFighterPoseStep {
                 }
                 assert $ == #03D0
                 ; действие 8, вертикальная последовательность с MoveX=-1
-Group03D0:      FFighterPoseHeader {
+JumpBack:       FFighterPoseHeader {
                     #0D,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R03D0_00:       FFighterPoseStep {
+JumpBackStep00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000A,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -879,7 +883,7 @@ R03D0_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R03D0_01:       FFighterPoseStep {
+JumpBackStep01: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -890,7 +894,7 @@ R03D0_01:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R03D0_02:       FFighterPoseStep {
+JumpBackStep02: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -901,7 +905,7 @@ R03D0_02:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R03D0_03:       FFighterPoseStep {
+JumpBackStep03: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -912,7 +916,7 @@ R03D0_03:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R03D0_04:       FFighterPoseStep {
+JumpBackStep04: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -923,7 +927,7 @@ R03D0_04:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R03D0_05:       FFighterPoseStep {
+JumpBackStep05: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -934,7 +938,7 @@ R03D0_05:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #21                                                         ; Height, число строк
                 }
-R03D0_06:       FFighterPoseStep {
+JumpBackStep06: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -945,7 +949,7 @@ R03D0_06:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #21                                                         ; Height, число строк
                 }
-R03D0_07:       FFighterPoseStep {
+JumpBackStep07: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -956,7 +960,7 @@ R03D0_07:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R03D0_08:       FFighterPoseStep {
+JumpBackStep08: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -967,7 +971,7 @@ R03D0_08:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R03D0_09:       FFighterPoseStep {
+JumpBackStep09: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -978,7 +982,7 @@ R03D0_09:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R03D0_10:       FFighterPoseStep {
+JumpBackStep10: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -989,7 +993,7 @@ R03D0_10:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #20                                                         ; Height, число строк
                 }
-R03D0_11:       FFighterPoseStep {
+JumpBackStep11: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1000,7 +1004,7 @@ R03D0_11:       FFighterPoseStep {
                     #05,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R03D0_12:       FFighterPoseStep {
+JumpBackStep12: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1012,13 +1016,14 @@ R03D0_12:       FFighterPoseStep {
                     #54                                                         ; Height, число строк
                 }
                 assert $ == #048A
-Group048A:      FFighterPoseHeader {
+                ; действие #09, блок в стойке с повтором второго шага
+BlockStand:     FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #01,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R048A_00:       FFighterPoseStep {
+BlockStand00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1029,7 +1034,7 @@ R048A_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #5D                                                         ; Height, число строк
                 }
-R048A_01:       FFighterPoseStep {
+BlockStand01:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1041,13 +1046,14 @@ R048A_01:       FFighterPoseStep {
                     #5D                                                         ; Height, число строк
                 }
                 assert $ == #04AA
-Group04AA:      FFighterPoseHeader {
+                ; действие #0A, выход из блока в стойке
+BlockExit:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R04AA_00:       FFighterPoseStep {
+BlockExit00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1059,13 +1065,14 @@ R04AA_00:       FFighterPoseStep {
                     #5D                                                         ; Height, число строк
                 }
                 assert $ == #04BC
-Group04BC:      FFighterPoseHeader {
+                ; действие #0B, блок в приседании с повтором второго шага
+BlockDuck:      FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #40,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #01,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R04BC_00:       FFighterPoseStep {
+BlockDuck00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1076,7 +1083,7 @@ R04BC_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #39                                                         ; Height, число строк
                 }
-R04BC_01:       FFighterPoseStep {
+BlockDuck01:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1092,7 +1099,7 @@ Group04DC:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
 R04DC_00:       FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
@@ -1106,13 +1113,14 @@ R04DC_00:       FFighterPoseStep {
                     #39                                                         ; Height, число строк
                 }
                 assert $ == #04EE
-Group04EE:      FFighterPoseHeader {
+                ; действие #0C, нижний удар рукой, исходная последовательность без перемещения позиции
+LowPunch:       FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #16                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.PunchRecover                          ; NextAction, общий возврат после удара рукой
                 }
-R04EE_00:       FFighterPoseStep {
+LowPunch00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1123,7 +1131,7 @@ R04EE_00:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #57                                                         ; Height, число строк
                 }
-R04EE_01:       FFighterPoseStep {
+LowPunch01:     FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1135,13 +1143,14 @@ R04EE_01:       FFighterPoseStep {
                     #52                                                         ; Height, число строк
                 }
                 assert $ == #050E
-Group050E:      FFighterPoseHeader {
+                ; действие #16, общий заключительный кадр ударов LowPunch и HighPunch перед Idle
+PunchRecover:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R050E_00:       FFighterPoseStep {
+PunchRecover00: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1153,13 +1162,14 @@ R050E_00:       FFighterPoseStep {
                     #57                                                         ; Height, число строк
                 }
                 assert $ == #0520
-Group0520:      FFighterPoseHeader {
+                ; действие #0D, верхний удар рукой, исходная последовательность без перемещения позиции
+HighPunch:      FFighterPoseHeader {
                     #02,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #16                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.PunchRecover                          ; NextAction, общий возврат после удара рукой
                 }
-R0520_00:       FFighterPoseStep {
+HighPunch00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1170,7 +1180,7 @@ R0520_00:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #57                                                         ; Height, число строк
                 }
-R0520_01:       FFighterPoseStep {
+HighPunch01:    FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1182,13 +1192,14 @@ R0520_01:       FFighterPoseStep {
                     #56                                                         ; Height, число строк
                 }
                 assert $ == #0540
-Group0540:      FFighterPoseHeader {
+                ; действие #0E, нижний удар ногой, исходная последовательность без перемещения позиции
+LowKick:        FFighterPoseHeader {
                     #05,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0540_00:       FFighterPoseStep {
+LowKick00:      FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1199,7 +1210,7 @@ R0540_00:       FFighterPoseStep {
                     #04,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R0540_01:       FFighterPoseStep {
+LowKick01:      FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1210,7 +1221,7 @@ R0540_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #50                                                         ; Height, число строк
                 }
-R0540_02:       FFighterPoseStep {
+LowKick02:      FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1221,7 +1232,7 @@ R0540_02:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #45                                                         ; Height, число строк
                 }
-R0540_03:       FFighterPoseStep {
+LowKick03:      FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1232,7 +1243,7 @@ R0540_03:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #50                                                         ; Height, число строк
                 }
-R0540_04:       FFighterPoseStep {
+LowKick04:      FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1244,13 +1255,14 @@ R0540_04:       FFighterPoseStep {
                     #59                                                         ; Height, число строк
                 }
                 assert $ == #058A
-Group058A:      FFighterPoseHeader {
+                ; действие #0F, верхний удар ногой, исходная последовательность без перемещения позиции
+HighKick:       FFighterPoseHeader {
                     #05,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R058A_00:       FFighterPoseStep {
+HighKick00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1261,7 +1273,7 @@ R058A_00:       FFighterPoseStep {
                     #04,                                                        ; WidthBytes, число пар в строке
                     #59                                                         ; Height, число строк
                 }
-R058A_01:       FFighterPoseStep {
+HighKick01:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1272,7 +1284,7 @@ R058A_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #50                                                         ; Height, число строк
                 }
-R058A_02:       FFighterPoseStep {
+HighKick02:     FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1283,7 +1295,7 @@ R058A_02:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #55                                                         ; Height, число строк
                 }
-R058A_03:       FFighterPoseStep {
+HighKick03:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1294,7 +1306,7 @@ R058A_03:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #50                                                         ; Height, число строк
                 }
-R058A_04:       FFighterPoseStep {
+HighKick04:     FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1306,13 +1318,14 @@ R058A_04:       FFighterPoseStep {
                     #59                                                         ; Height, число строк
                 }
                 assert $ == #05D4
-Group05D4:      FFighterPoseHeader {
+                ; действие #10, нижний удар ногой из приседания
+DuckLowKick:    FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #12                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
                 }
-R05D4_00:       FFighterPoseStep {
+DuckLowKick00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1323,7 +1336,7 @@ R05D4_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #30                                                         ; Height, число строк
                 }
-R05D4_01:       FFighterPoseStep {
+DuckLowKick01:  FFighterPoseStep {
                     #03,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1334,7 +1347,7 @@ R05D4_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #32                                                         ; Height, число строк
                 }
-R05D4_02:       FFighterPoseStep {
+DuckLowKick02:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1346,13 +1359,14 @@ R05D4_02:       FFighterPoseStep {
                     #30                                                         ; Height, число строк
                 }
                 assert $ == #0602
-Group0602:      FFighterPoseHeader {
+                ; действие #11, верхний удар ногой из приседания
+DuckHighKick:   FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #12                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
                 }
-R0602_00:       FFighterPoseStep {
+DuckHighKick00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1363,7 +1377,7 @@ R0602_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #30                                                         ; Height, число строк
                 }
-R0602_01:       FFighterPoseStep {
+DuckHighKick01: FFighterPoseStep {
                     #03,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1374,7 +1388,7 @@ R0602_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R0602_02:       FFighterPoseStep {
+DuckHighKick02: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1386,13 +1400,14 @@ R0602_02:       FFighterPoseStep {
                     #30                                                         ; Height, число строк
                 }
                 assert $ == #0630
-Group0630:      FFighterPoseHeader {
+                ; действие #13, удар рукой из приседания
+DuckPunch:      FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #12                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.DuckHold                              ; NextAction, код DuckHold при выключенном повторе
                 }
-R0630_00:       FFighterPoseStep {
+DuckPunch00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1403,7 +1418,7 @@ R0630_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5A                                                         ; Height, число строк
                 }
-R0630_01:       FFighterPoseStep {
+DuckPunch01:    FFighterPoseStep {
                     #03,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1414,7 +1429,7 @@ R0630_01:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #69                                                         ; Height, число строк
                 }
-R0630_02:       FFighterPoseStep {
+DuckPunch02:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1426,13 +1441,14 @@ R0630_02:       FFighterPoseStep {
                     #5A                                                         ; Height, число строк
                 }
                 assert $ == #065E
-Group065E:      FFighterPoseHeader {
+                ; действие #14, верхний удар ногой из выполняющегося шага назад
+BackHighKick:   FFighterPoseHeader {
                     #04,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R065E_00:       FFighterPoseStep {
+BackHighKick00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1443,7 +1459,7 @@ R065E_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #4D                                                         ; Height, число строк
                 }
-R065E_01:       FFighterPoseStep {
+BackHighKick01: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1454,7 +1470,7 @@ R065E_01:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #51                                                         ; Height, число строк
                 }
-R065E_02:       FFighterPoseStep {
+BackHighKick02: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1465,7 +1481,7 @@ R065E_02:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #4D                                                         ; Height, число строк
                 }
-R065E_03:       FFighterPoseStep {
+BackHighKick03: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1477,13 +1493,14 @@ R065E_03:       FFighterPoseStep {
                     #55                                                         ; Height, число строк
                 }
                 assert $ == #069A
-Group069A:      FFighterPoseHeader {
+                ; действие #15, нижний удар ногой из выполняющегося шага назад
+BackLowKick:    FFighterPoseHeader {
                     #04,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R069A_00:       FFighterPoseStep {
+BackLowKick00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1494,7 +1511,7 @@ R069A_00:       FFighterPoseStep {
                     #06,                                                        ; WidthBytes, число пар в строке
                     #2A                                                         ; Height, число строк
                 }
-R069A_01:       FFighterPoseStep {
+BackLowKick01:  FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1505,7 +1522,7 @@ R069A_01:       FFighterPoseStep {
                     #0C,                                                        ; WidthBytes, число пар в строке
                     #28                                                         ; Height, число строк
                 }
-R069A_02:       FFighterPoseStep {
+BackLowKick02:  FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1516,7 +1533,7 @@ R069A_02:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #36                                                         ; Height, число строк
                 }
-R069A_03:       FFighterPoseStep {
+BackLowKick03:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1528,13 +1545,14 @@ R069A_03:       FFighterPoseStep {
                     #4A                                                         ; Height, число строк
                 }
                 assert $ == #06D6
-Group06D6:      FFighterPoseHeader {
+                ; действие #17, продолжение после PunchRecover по запросу нижнего удара рукой
+ChainLow:       FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #18                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.ChainRecover                          ; NextAction, код ChainRecover при выключенном повторе
                 }
-R06D6_00:       FFighterPoseStep {
+ChainLow00:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1545,7 +1563,7 @@ R06D6_00:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R06D6_01:       FFighterPoseStep {
+ChainLow01:     FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1556,7 +1574,7 @@ R06D6_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R06D6_02:       FFighterPoseStep {
+ChainLow02:     FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1568,13 +1586,14 @@ R06D6_02:       FFighterPoseStep {
                     #51                                                         ; Height, число строк
                 }
                 assert $ == #0704
-Group0704:      FFighterPoseHeader {
+                ; действие #1A, продолжение после PunchRecover по запросу верхнего удара рукой
+ChainHigh:      FFighterPoseHeader {
                     #03,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #18                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.ChainRecover                          ; NextAction, код ChainRecover при выключенном повторе
                 }
-R0704_00:       FFighterPoseStep {
+ChainHigh00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1585,7 +1604,7 @@ R0704_00:       FFighterPoseStep {
                     #08,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0704_01:       FFighterPoseStep {
+ChainHigh01:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1596,7 +1615,7 @@ R0704_01:       FFighterPoseStep {
                     #09,                                                        ; WidthBytes, число пар в строке
                     #56                                                         ; Height, число строк
                 }
-R0704_02:       FFighterPoseStep {
+ChainHigh02:    FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1608,13 +1627,14 @@ R0704_02:       FFighterPoseStep {
                     #57                                                         ; Height, число строк
                 }
                 assert $ == #0732
-Group0732:      FFighterPoseHeader {
+                ; действие #18, общий заключительный кадр ChainLow и ChainHigh
+ChainRecover:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0732_00:       FFighterPoseStep {
+ChainRecover00: FFighterPoseStep {
                     #02,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1626,13 +1646,14 @@ R0732_00:       FFighterPoseStep {
                     #56                                                         ; Height, число строк
                 }
                 assert $ == #0744
-Group0744:      FFighterPoseHeader {
+                ; действие #19, переход от ChainRecover к LowPunch
+ChainLowInit:   FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #0C                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.LowPunch                              ; NextAction, код LowPunch при выключенном повторе
                 }
-R0744_00:       FFighterPoseStep {
+ChainLowInit00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1644,13 +1665,14 @@ R0744_00:       FFighterPoseStep {
                     #56                                                         ; Height, число строк
                 }
                 assert $ == #0756
-Group0756:      FFighterPoseHeader {
+                ; действие #1B, переход от ChainRecover к HighPunch
+ChainHiInit:    FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #0D                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.HighPunch                             ; NextAction, код HighPunch при выключенном повторе
                 }
-R0756_00:       FFighterPoseStep {
+ChainHiInit00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1662,13 +1684,14 @@ R0756_00:       FFighterPoseStep {
                     #56                                                         ; Height, число строк
                 }
                 assert $ == #0768
-Group0768:      FFighterPoseHeader {
+                ; действие #1C, удар рукой в прыжке без горизонтального смещения
+AirPunchUp:     FFighterPoseHeader {
                     #10,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0768_00:       FFighterPoseStep {
+AirPunchUp00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1679,7 +1702,7 @@ R0768_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R0768_01:       FFighterPoseStep {
+AirPunchUp01:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0010,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1690,7 +1713,7 @@ R0768_01:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R0768_02:       FFighterPoseStep {
+AirPunchUp02:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0029,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1701,7 +1724,7 @@ R0768_02:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_03:       FFighterPoseStep {
+AirPunchUp03:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1712,7 +1735,7 @@ R0768_03:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_04:       FFighterPoseStep {
+AirPunchUp04:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0007,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1723,7 +1746,7 @@ R0768_04:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_05:       FFighterPoseStep {
+AirPunchUp05:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1734,7 +1757,7 @@ R0768_05:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_06:       FFighterPoseStep {
+AirPunchUp06:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0002,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1745,7 +1768,7 @@ R0768_06:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_07:       FFighterPoseStep {
+AirPunchUp07:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0004,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1756,7 +1779,7 @@ R0768_07:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_08:       FFighterPoseStep {
+AirPunchUp08:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1767,7 +1790,7 @@ R0768_08:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_09:       FFighterPoseStep {
+AirPunchUp09:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFE,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1778,7 +1801,7 @@ R0768_09:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_10:       FFighterPoseStep {
+AirPunchUp10:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1789,7 +1812,7 @@ R0768_10:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_11:       FFighterPoseStep {
+AirPunchUp11:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF9,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1800,7 +1823,7 @@ R0768_11:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_12:       FFighterPoseStep {
+AirPunchUp12:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1811,7 +1834,7 @@ R0768_12:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_13:       FFighterPoseStep {
+AirPunchUp13:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1822,7 +1845,7 @@ R0768_13:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_14:       FFighterPoseStep {
+AirPunchUp14:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1833,7 +1856,7 @@ R0768_14:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R0768_15:       FFighterPoseStep {
+AirPunchUp15:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCD,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1845,13 +1868,14 @@ R0768_15:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #084C
-Group084C:      FFighterPoseHeader {
+                ; действие #1D, удар рукой в прыжке по направлению стороны
+AirPunchFwd:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R084C_00:       FFighterPoseStep {
+AirPunchFwd00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1862,7 +1886,7 @@ R084C_00:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_01:       FFighterPoseStep {
+AirPunchFwd01:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1873,7 +1897,7 @@ R084C_01:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_02:       FFighterPoseStep {
+AirPunchFwd02:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1884,7 +1908,7 @@ R084C_02:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_03:       FFighterPoseStep {
+AirPunchFwd03:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1895,7 +1919,7 @@ R084C_03:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_04:       FFighterPoseStep {
+AirPunchFwd04:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1906,7 +1930,7 @@ R084C_04:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_05:       FFighterPoseStep {
+AirPunchFwd05:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1917,7 +1941,7 @@ R084C_05:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_06:       FFighterPoseStep {
+AirPunchFwd06:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1928,7 +1952,7 @@ R084C_06:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_07:       FFighterPoseStep {
+AirPunchFwd07:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1939,7 +1963,7 @@ R084C_07:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_08:       FFighterPoseStep {
+AirPunchFwd08:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1950,7 +1974,7 @@ R084C_08:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_09:       FFighterPoseStep {
+AirPunchFwd09:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1961,7 +1985,7 @@ R084C_09:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_10:       FFighterPoseStep {
+AirPunchFwd10:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1972,7 +1996,7 @@ R084C_10:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R084C_11:       FFighterPoseStep {
+AirPunchFwd11:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -1984,13 +2008,14 @@ R084C_11:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #08F8
-Group08F8:      FFighterPoseHeader {
+                ; действие #1E, удар рукой в прыжке против направления стороны
+AirPunchBack:   FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R08F8_00:       FFighterPoseStep {
+AirPunchBack00: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2001,7 +2026,7 @@ R08F8_00:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_01:       FFighterPoseStep {
+AirPunchBack01: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2012,7 +2037,7 @@ R08F8_01:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_02:       FFighterPoseStep {
+AirPunchBack02: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2023,7 +2048,7 @@ R08F8_02:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_03:       FFighterPoseStep {
+AirPunchBack03: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2034,7 +2059,7 @@ R08F8_03:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_04:       FFighterPoseStep {
+AirPunchBack04: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2045,7 +2070,7 @@ R08F8_04:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_05:       FFighterPoseStep {
+AirPunchBack05: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2056,7 +2081,7 @@ R08F8_05:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_06:       FFighterPoseStep {
+AirPunchBack06: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2067,7 +2092,7 @@ R08F8_06:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_07:       FFighterPoseStep {
+AirPunchBack07: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2078,7 +2103,7 @@ R08F8_07:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_08:       FFighterPoseStep {
+AirPunchBack08: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2089,7 +2114,7 @@ R08F8_08:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_09:       FFighterPoseStep {
+AirPunchBack09: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2100,7 +2125,7 @@ R08F8_09:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_10:       FFighterPoseStep {
+AirPunchBack10: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2111,7 +2136,7 @@ R08F8_10:       FFighterPoseStep {
                     #0D,                                                        ; WidthBytes, число пар в строке
                     #23                                                         ; Height, число строк
                 }
-R08F8_11:       FFighterPoseStep {
+AirPunchBack11: FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2123,13 +2148,14 @@ R08F8_11:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #09A4
-Group09A4:      FFighterPoseHeader {
+                ; действие #1F, удар ногой в прыжке без горизонтального смещения
+AirKickUp:      FFighterPoseHeader {
                     #10,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R09A4_00:       FFighterPoseStep {
+AirKickUp00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2140,7 +2166,7 @@ R09A4_00:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R09A4_01:       FFighterPoseStep {
+AirKickUp01:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0010,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2151,7 +2177,7 @@ R09A4_01:       FFighterPoseStep {
                     #07,                                                        ; WidthBytes, число пар в строке
                     #5E                                                         ; Height, число строк
                 }
-R09A4_02:       FFighterPoseStep {
+AirKickUp02:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0029,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2162,7 +2188,7 @@ R09A4_02:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_03:       FFighterPoseStep {
+AirKickUp03:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2173,7 +2199,7 @@ R09A4_03:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_04:       FFighterPoseStep {
+AirKickUp04:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0007,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2184,7 +2210,7 @@ R09A4_04:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_05:       FFighterPoseStep {
+AirKickUp05:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0008,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2195,7 +2221,7 @@ R09A4_05:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_06:       FFighterPoseStep {
+AirKickUp06:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0002,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2206,7 +2232,7 @@ R09A4_06:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_07:       FFighterPoseStep {
+AirKickUp07:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0004,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2217,7 +2243,7 @@ R09A4_07:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_08:       FFighterPoseStep {
+AirKickUp08:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2228,7 +2254,7 @@ R09A4_08:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_09:       FFighterPoseStep {
+AirKickUp09:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFFE,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2239,7 +2265,7 @@ R09A4_09:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_10:       FFighterPoseStep {
+AirKickUp10:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2250,7 +2276,7 @@ R09A4_10:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_11:       FFighterPoseStep {
+AirKickUp11:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF9,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2261,7 +2287,7 @@ R09A4_11:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_12:       FFighterPoseStep {
+AirKickUp12:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2272,7 +2298,7 @@ R09A4_12:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_13:       FFighterPoseStep {
+AirKickUp13:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2283,7 +2309,7 @@ R09A4_13:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_14:       FFighterPoseStep {
+AirKickUp14:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2294,7 +2320,7 @@ R09A4_14:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #38                                                         ; Height, число строк
                 }
-R09A4_15:       FFighterPoseStep {
+AirKickUp15:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCD,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2306,13 +2332,14 @@ R09A4_15:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #0A88
-Group0A88:      FFighterPoseHeader {
+                ; действие #20, удар ногой в прыжке по направлению стороны
+AirKickFwd:     FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0A88_00:       FFighterPoseStep {
+AirKickFwd00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2323,7 +2350,7 @@ R0A88_00:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_01:       FFighterPoseStep {
+AirKickFwd01:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2334,7 +2361,7 @@ R0A88_01:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_02:       FFighterPoseStep {
+AirKickFwd02:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2345,7 +2372,7 @@ R0A88_02:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_03:       FFighterPoseStep {
+AirKickFwd03:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2356,7 +2383,7 @@ R0A88_03:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_04:       FFighterPoseStep {
+AirKickFwd04:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2367,7 +2394,7 @@ R0A88_04:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_05:       FFighterPoseStep {
+AirKickFwd05:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2378,7 +2405,7 @@ R0A88_05:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_06:       FFighterPoseStep {
+AirKickFwd06:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2389,7 +2416,7 @@ R0A88_06:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_07:       FFighterPoseStep {
+AirKickFwd07:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2400,7 +2427,7 @@ R0A88_07:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_08:       FFighterPoseStep {
+AirKickFwd08:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2411,7 +2438,7 @@ R0A88_08:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_09:       FFighterPoseStep {
+AirKickFwd09:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2422,7 +2449,7 @@ R0A88_09:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_10:       FFighterPoseStep {
+AirKickFwd10:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0001,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2433,7 +2460,7 @@ R0A88_10:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0A88_11:       FFighterPoseStep {
+AirKickFwd11:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2445,13 +2472,14 @@ R0A88_11:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #0B34
-Group0B34:      FFighterPoseHeader {
+                ; действие #21, удар ногой в прыжке против направления стороны
+AirKickBack:    FFighterPoseHeader {
                     #0C,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0B34_00:       FFighterPoseStep {
+AirKickBack00:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0035,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2462,7 +2490,7 @@ R0B34_00:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_01:       FFighterPoseStep {
+AirKickBack01:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2473,7 +2501,7 @@ R0B34_01:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_02:       FFighterPoseStep {
+AirKickBack02:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000F,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2484,7 +2512,7 @@ R0B34_02:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_03:       FFighterPoseStep {
+AirKickBack03:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #000D,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2495,7 +2523,7 @@ R0B34_03:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_04:       FFighterPoseStep {
+AirKickBack04:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0009,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2506,7 +2534,7 @@ R0B34_04:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_05:       FFighterPoseStep {
+AirKickBack05:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2517,7 +2545,7 @@ R0B34_05:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_06:       FFighterPoseStep {
+AirKickBack06:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF7,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2528,7 +2556,7 @@ R0B34_06:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_07:       FFighterPoseStep {
+AirKickBack07:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF8,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2539,7 +2567,7 @@ R0B34_07:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_08:       FFighterPoseStep {
+AirKickBack08:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFEC,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2550,7 +2578,7 @@ R0B34_08:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_09:       FFighterPoseStep {
+AirKickBack09:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF1,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2561,7 +2589,7 @@ R0B34_09:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_10:       FFighterPoseStep {
+AirKickBack10:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #FFFF,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFF6,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2572,7 +2600,7 @@ R0B34_10:       FFighterPoseStep {
                     #0A,                                                        ; WidthBytes, число пар в строке
                     #2D                                                         ; Height, число строк
                 }
-R0B34_11:       FFighterPoseStep {
+AirKickBack11:  FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #FFCB,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2584,13 +2612,14 @@ R0B34_11:       FFighterPoseStep {
                     #48                                                         ; Height, число строк
                 }
                 assert $ == #0BE0
-Group0BE0:      FFighterPoseHeader {
+                ; действие #22, начальный кадр немедленного разворота
+TurnBegin:      FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #23                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.TurnFinish                            ; NextAction, код TurnFinish при выключенном повторе
                 }
-R0BE0_00:       FFighterPoseStep {
+TurnBegin00:    FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256
@@ -2602,13 +2631,14 @@ R0BE0_00:       FFighterPoseStep {
                     #58                                                         ; Height, число строк
                 }
                 assert $ == #0BF2
-Group0BF2:      FFighterPoseHeader {
+                ; действие #23, заключительный кадр с переключением стороны при подключении
+TurnFinish:     FFighterPoseHeader {
                     #01,                                                        ; FrameCount, число кадров группы
                     #00,                                                        ; RepeatFlags, флаг, бит 6 задаёт повтор с RepeatIndex, ноль выбирает NextAction
                     #00,                                                        ; RepeatIndex, индекс кадра после окончания группы при повторе
-                    #00                                                         ; NextAction, следующий код действия при отключённом повторе
+                    @ArchiveFighterAction.Idle                                  ; NextAction, код Idle при выключенном повторе
                 }
-R0BF2_00:       FFighterPoseStep {
+TurnFinish00:   FFighterPoseStep {
                     #01,                                                        ; Ticks, задержка до продвижения кадра
                     #0000,                                                      ; MoveX, приращение горизонтальной позиции с учётом стороны
                     #0000,                                                      ; MoveY, приращение вертикальной позиции по модулю 256

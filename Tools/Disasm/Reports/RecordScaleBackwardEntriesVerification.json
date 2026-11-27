@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "producer_sha256": "d3fe8965bed7b3ec2f50f886d7c4000e9ddf6c448f33725da673b2821685aef2",
+  "original_prefix": [
+    {
+      "address": 58772,
+      "operation": "LD A,#06",
+      "hex": "3e06",
+      "slot": 17,
+      "offset": 34196
+    },
+    {
+      "address": 58774,
+      "operation": "SUB H",
+      "hex": "94",
+      "slot": 17,
+      "offset": 34198
+    },
+    {
+      "address": 58775,
+      "operation": "LD HL,#00C8",
+      "hex": "21c800",
+      "slot": 17,
+      "offset": 34199
+    },
+    {
+      "address": 58778,
+      "operation": "LD (#E59E),A",
+      "hex": "329ee5",
+      "slot": 17,
+      "offset": 34202
+    },
+    {
+      "address": 58781,
+      "operation": "JR #E59D",
+      "hex": "18fe",
+      "slot": 17,
+      "offset": 34205
+    }
+  ],
+  "overlap_entry_alias": {
+    "name": "ActionRecordScaleConst.StackLoopEntry",
+    "address": 58780,
+    "path": "Includes/Const/Include.inc",
+    "source_sha256": "2c9dc187307b03c39fb6d42e0889cee3756a4accf5064d20dd2415162bce5d0b"
+  },
+  "existing_operand_writer": {
+    "region": "Action",
+    "writer": 58778,
+    "target": 58782,
+    "target_instruction": 58781,
+    "size": 1,
+    "target_operation": "JR #E59D",
+    "path": "Source/Action/PrepareRecordScale.asm",
+    "writer_bank": 0,
+    "writer_offset": 34202,
+    "writer_source_classified": true,
+    "target_region": "Action",
+    "target_bank": 0,
+    "target_slot": 17,
+    "target_offset": 34206,
+    "target_source_classified": true,
+    "target_path": "Source/Action/PrepareRecordScale.asm",
+    "writer_slot": 17
+  },
+  "overlapping_PUSH": {
+    "address": 58780,
+    "original_hex": "e5",
+    "containing_instruction": 58778,
+    "containing_operation": "LD (#E59E),A"
+  },
+  "cases": [
+    {
+      "exponent_fixture": 8,
+      "displacement": 254,
+      "first_target": 58781,
+      "repeated_instruction_PCs": [
+        58781
+      ],
+      "iterations": 128,
+      "M1_after_prefix": 128,
+      "final_PC": 58781,
+      "final_SP": 49150,
+      "stack_bytes_written": 0,
+      "full_memory_checked_after_each_iteration": true,
+      "all_registers_except_time_checked": true,
+      "prefix_HL_low_byte_fixture": 90,
+      "canonical_prefix_reads_only_H_before_LD_HL": true
+    },
+    {
+      "exponent_fixture": 9,
+      "displacement": 253,
+      "first_target": 58780,
+      "repeated_instruction_PCs": [
+        58780,
+        58781
+      ],
+      "iterations": 128,
+      "M1_after_prefix": 257,
+      "final_PC": 58780,
+      "final_SP": 48894,
+      "stack_bytes_written": 256,
+      "full_memory_checked_after_each_iteration": true,
+      "all_registers_except_time_checked": true,
+      "prefix_HL_low_byte_fixture": 90,
+      "canonical_prefix_reads_only_H_before_LD_HL": true
+    }
+  ],
+  "e8_self_loop_proved_if_no_interrupt_or_external_opcode_change": true,
+  "e9_stack_consumption_formula": "SP(n) = (entry_SP - 2*n) AND FFFF while loop bytes remain unchanged",
+  "e9_first_loop_overwrite": {
+    "pushes_since_prefix": 27952,
+    "completed_PUSH_JR_repetitions": 27951,
+    "writer_pc": 58780,
+    "writer_operation": "PUSH HL",
+    "implicit_stack_write": true,
+    "RAM_byte_writes": 39520,
+    "ignored_ROM_byte_writes": 16384,
+    "final_PC": 58781,
+    "final_SP": 58782,
+    "first_loop_byte_written": 58782,
+    "previous_value": 253,
+    "new_value": 200,
+    "additional_byte_written": 58783,
+    "additional_byte_value": 0,
+    "pending_JR_hex": "18c8",
+    "pending_JR_target": 58727,
+    "pending_JR_not_executed": true,
+    "ROM_stack_writes_suppressed_by_simulator": true,
+    "no_interrupts_or_external_writers": true,
+    "full_memory_checked_after_each_push": true
+  },
+  "e9_execution_after_loop_instruction_overwrite_not_performed": true,
+  "entry_is_local_prefix_after_header_read": true,
+  "original_header_reader_not_executed": true,
+  "exponent_values_are_fixtures_not_original_model_headers": true,
+  "natural_game_origin_of_8_or_9_not_proved": true,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

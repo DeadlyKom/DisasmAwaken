@@ -1,6 +1,7 @@
 """Переменная часть десяти моделей предпросмотра после групп вершин."""
 from collections import Counter
 import json
+from pathlib import Path
 import re
 import sys
 
@@ -134,6 +135,9 @@ def inspect_fill_domain():
     assert all(state[address]&15 == initial[address]&15 for state in states for address in initial)
     flow_bytes = (reports/'ControlFlow.json').read_bytes()
     flow = json.loads(flow_bytes)
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
+    allowed_flow_hashes = {sha256(flow_bytes).hexdigest(), publication['previous_control_flow_sha256']}
     # Проверка точного алгоритма переключателя, а не только множества его адресов записи.
     station = next(region['instructions'] for region in flow if region['name'] == 'Station')
     switch = [row for row in station if 0x6364 <= row['address'] < 0x6396]
@@ -219,14 +223,14 @@ def inspect_fill_domain():
     dry_path = reports/'PreviewDryTextWritesInspection.json'
     dry = json.loads(dry_path.read_bytes())
     assert dry['passed'] and dry['original_disk_sha256'] == sha256(disk).hexdigest()
-    assert dry['control_flow_sha256'] == sha256(flow_bytes).hexdigest()
+    assert dry['control_flow_sha256'] in allowed_flow_hashes
     assert dry['entry'] == 0xA82D and not dry['indirect_or_block_stores_reached']
     assert dry['kernel_original_on_every_external_return']
     assert dry['nonstack_written_addresses'] == [0x6320,0x6321,0xAD4E,0xAED5,0xAED6,0xAED7]
     text_path = reports/'D3DTextChainWritesInspection.json'
     text = json.loads(text_path.read_bytes())
     assert text['passed'] and text['original_disk_sha256']==sha256(disk).hexdigest()
-    assert text['control_flow_sha256']==sha256(flow_bytes).hexdigest()
+    assert text['control_flow_sha256'] in allowed_flow_hashes
     assert {row['name'] for row in text['profiles']}=={'PrintAfterCR','PrintFromRow','PrintText'}
     for profile in text['profiles']:
         assert not profile['nonstack_bank4_window_written'] and not profile['own_indirect_or_block_writes_reached']
@@ -252,6 +256,9 @@ def inspect_fill_domain():
                                text_path.relative_to(ROOT).as_posix():sha256(text_path.read_bytes()).hexdigest()})
     report = dict(passed=True,method='conditional_original_header_orbit_and_writer_domains_without_CPU',
         original_disk_sha256=sha256(disk).hexdigest(),control_flow_sha256=sha256(flow_bytes).hexdigest(),
+        producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        indirect_domain_classifier_sha256=sha256((ROOT/'Tools/Disasm/Research/CheckPreviewStateDirectWriters.py').read_bytes()).hexdigest(),
+        legacy_return_publication=publication,
         models=len(streams),face_headers=len(initial),global_header_states=len(states),cycle_entry=1,cycle_period=2,
         mode_counts_by_state=[dict(sorted(Counter(value>>4 for value in state.values()).items())) for state in states],
         preserved_vertex_counts=True,mode_values_in_profile=[0,1,2,3,4],mode_5_6_7_selected_in_profile=False,

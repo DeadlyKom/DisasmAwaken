@@ -12,9 +12,64 @@ import CheckFighterArchiveConsumer as model
 from CheckArchiveEngineSource import compare_source, DISK_OFFSET, PHYSICAL_SIZE
 from CheckArchiveMenuHandoff import HandoffMemory, HandoffPorts
 from CheckControlsLegacySectorRead import run_with_rom
-from skoolkit.simutils import PC, SP, R, I, IM, IFF, IXh, IXl, IYh, IYl
+from skoolkit.simutils import PC, SP, R, T, I, IM, IFF, IXh, IXl, IYh, IYl
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def check_mirror_contract(cpu):
+    """Все входные F построителя, ../../../Docs/FighterAssets.md#договор-построения-таблицы-отражения."""
+    from CheckMusic import get_registers
+    memory,registers=cpu.memory,cpu.registers
+    model.start_call(cpu,0x46C4)
+    entry_sp,return_pc=registers[SP],model.word(memory,registers[SP])
+    expected_table=bytes(int(f'{value:08b}'[::-1],2) for value in range(256))
+    expected_writes=list(enumerate(expected_table,0x7600))
+    expected_banks=[bytearray(bank) for bank in memory.banks]
+    expected_banks[5][0x3600:0x3700]=expected_table
+    original_type=type(memory)
+    old_page=memory.o7ffd
+
+    class RecordedMemory(original_type):
+        events=None
+
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.events is not None:self.events.append((address,value))
+
+    memory.__class__=RecordedMemory
+    cases=0
+    try:
+        for flags in range(256):
+            initial=get_registers(dict(PC=0x46C4,SP=entry_sp,HL=0x1357,DE=((flags^0xA5)<<8)|flags,
+                BC=0x36C9,AF=(((flags*73)&255)<<8)|flags,IX=0x2468,IY=0x5C3A,
+                **{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+            initial[R],initial[T],initial[I],initial[IM],initial[IFF]=flags,flags*17,(31*flags)&255,flags%3,flags&1
+            wanted=initial.copy()
+            wanted[6],wanted[7],wanted[4],wanted[0],wanted[1]=0x76,0,0xFF,0xFF,0x51
+            wanted[R]=(initial[R]&128)|((initial[R]+9474)&127)
+            wanted[T],wanted[PC],wanted[SP]=initial[T]+40719,return_pc,entry_sp+2
+            registers[:]=initial
+            memory.events=[]
+            measured=0
+
+            def observe(pc):
+                nonlocal measured
+                measured+=2 if memory[pc] in (0xCB,0xDD,0xED,0xFD) else 1
+
+            model.run_to(cpu,return_pc,observe)
+            events,memory.events=memory.events,None
+            assert list(registers)==list(wanted) and measured==9474,(flags,'mirror_builder')
+            assert events==expected_writes and memory.o7ffd==old_page
+            cases+=1
+    finally:
+        memory.events=None
+        memory.__class__=original_type
+    assert cases==256 and all(bank==expected for bank,expected in zip(memory.banks,expected_banks))
+    return dict(cases=cases,all_input_F=True,E_and_other_preserved_registers_checked=True,
+        all_registers_R_base_T_and_exact_writes_checked=True,all_physical_RAM_checked_by_write_induction=True,
+        M1=9474,base_T=40719,RAM_writes=256,own_stack_writes=0,
+        source_sha256=sha256((ROOT/'Source/ArchiveEngine/BuildMirrorTable.asm').read_bytes()).hexdigest())
 
 
 def check(mode=0):
@@ -40,6 +95,7 @@ def check(mode=0):
     cpu = model.Simulator(memory,config={'fast_ldir':False,'fast_djnz':False})
     memory.cpu = cpu
     cpu.set_tracer(model.ArchivePorts(memory) if mode==0 else HandoffPorts(memory))
+    mirror_contract=check_mirror_contract(cpu)
     original_start,original_run = model.start_call,cpu.run
     original_advance = model.run_to
     rom_metadata = None
@@ -126,6 +182,7 @@ def check(mode=0):
         memory_model_sha256=sha256((Path(__file__).parent/'CheckBankStripArchiveConsumer.py').read_bytes()).hexdigest(),
         simulator_sha256=sha256((Path(__file__).parent/'vendor/skoolkit-10.1/skoolkit/simulator.py').read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],original_engine_instructions_checked=1325,
+        mirror_table_contract=mirror_contract,
         typed_engine_bytes_checked=653,original_sprites=56,cases=count,
         both_fighter_records=True,side_counts=dict(Counter(r['side'] for r in cases)),
         all_256_initial_R_values=True,every_instruction_R_checked=True,

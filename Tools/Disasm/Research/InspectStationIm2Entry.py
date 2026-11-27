@@ -15,7 +15,22 @@ from skoolkit.simutils import get_registers
 from skoolkit.simutils import PC, SP, I, IFF, IM, T
 
 
-def inspect_banked_returns(disk, entries, initialization, cases):
+def prepare_input_profile(memory, *, clear_screen=True):
+    """Прежняя ограниченная фикстура ввода, экран можно сохранить из снимка кадра."""
+    values = {0x6306: 0x14, 0x99B2: 0, 0x9B62: 0x81, 0x9B72: 0x5A,
+              0x9B16: 0, 0x9B7E: 1, 0x66CD: 2, 0x66CF: 191, 0x66D1: 255,
+              0x6639: 0, 0x65A8: 0, 0x65CC: 0, 0x65D1: 5, 0x6548: 0xA5}
+    for address, value in values.items():
+        memory[address] = value
+    put(memory, 0x65C7, [0, 0])
+    put(memory, 0x6585, [0] * 7 + [43, 212])
+    put(memory, 0x6307, [100, 100])
+    put(memory, 0x8600, [0] * 768)
+    if clear_screen:
+        put(memory, 0x4000, [0x96] * 6912)
+
+
+def inspect_banked_returns(disk, entries, initialization, cases, *, sequence=False):
     """Немузыкальный ISR, исходный D3D и действительная аппаратная запись PC."""
     station, _, banks = make_context()
     assert bytes(station) == disk[entries[4]['offset']:entries[4]['offset'] + len(station)]
@@ -24,33 +39,30 @@ def inspect_banked_returns(disk, entries, initialization, cases):
     bindings = [tuple(station[address - 0x6000:address - 0x6000 + 2])
                 for address in range(0x99B6, 0x99C2, 2)]
     results = []
-    for case in cases:
-        memory = ObservedBank(banks=[bank.copy() for bank in banks], out7ffd=0x14)
-        cpu = Simulator(memory)
-        memory.cpu, memory.reads, memory.writes = cpu, [], []
-        ports = BankedPorts(bindings, 0, 0xA5)
-        ports.memory = memory
-        cpu.set_tracer(ports)
-        put(memory, 0x4195, initialization)
-        cpu.run(start=0x4195, stop=0x41B1)
-        # Подготовка того же ограниченного состояния ввода, что и в проверке банка D3D.
-        values = {0x6306: 0x14, 0x99B2: 0, 0x9B62: 0x81, 0x9B72: 0x5A,
-                  0x9B16: 0, 0x9B7E: 1, 0x66CD: 2, 0x66CF: 191, 0x66D1: 255,
-                  0x6639: 0, 0x65A8: 0, 0x65CC: 0, 0x65D1: 5, 0x6548: 0xA5}
-        for address, value in values.items():
-            memory[address] = value
-        put(memory, 0x65C7, [0, 0])
-        put(memory, 0x6585, [0] * 7 + [43, 212])
-        put(memory, 0x6307, [100, 100])
-        put(memory, 0x8600, [0] * 768)
-        put(memory, 0x4000, [0x96] * 6912)
-        # Отдельный произвольный контекст проверяет договор ISR, состояние кадра здесь не воспроизводится.
-        initial = get_registers({'PC': case['PC'], 'SP': case['SP'], 'I': 0x80,
+    sequence_prefixes, sequence_suffixes = [], []
+    for ordinal, case in enumerate(cases):
+        if not sequence or ordinal == 0:
+            memory = ObservedBank(banks=[bank.copy() for bank in banks], out7ffd=0x14)
+            cpu = Simulator(memory)
+            memory.cpu, memory.reads, memory.writes = cpu, [], []
+            ports = BankedPorts(bindings, 0, 0xA5)
+            ports.memory = memory
+            cpu.set_tracer(ports)
+            put(memory, 0x4195, initialization)
+            cpu.run(start=0x4195, stop=0x41B1)
+            # Подготовка того же ограниченного состояния ввода, что и в проверке банка D3D.
+            prepare_input_profile(memory)
+        # Использование снимка регистров либо прежнего контрольного набора, RAM кадра здесь не воспроизводится.
+        initial = case['registers'].copy() if 'registers' in case else get_registers({'PC': case['PC'], 'SP': case['SP'], 'I': 0x80,
                                  'IY': 0x5C3A, 'IX': 0x2468,
                                  'HL': 0x1357, 'DE': 0x247A, 'BC': 0x36C9, 'AF': 0xA5CF,
                                  '^HL': 0x369C, '^DE': 0x47AD, '^BC': 0x58BE, '^AF': 0x69CF}, None, False)
-        cpu.registers[:] = initial
-        cpu.registers[IM], cpu.registers[IFF] = 2, 1
+        initial[I] = 0x80
+        if not sequence or ordinal == 0:
+            cpu.registers[:] = initial
+            cpu.registers[IM], cpu.registers[IFF] = 2, 1
+        else:
+            assert cpu.registers[PC] == case['PC'] and cpu.registers[SP] == case['SP']
         initial = cpu.registers.copy()
         assert initial[I] == 0x80
         assert list(memory[0x8181:0x8184]) == [0xC3, 0xEA, 0x9A]
@@ -60,14 +72,23 @@ def inspect_banked_returns(disk, entries, initialization, cases):
             if address >= 0xC000:
                 expected[address - 0xC000] = value
         memory.recording = True
+        memory.reads.clear()
+        memory.writes.clear()
+        ports.outputs.clear()
+        ports.reads.clear()
         assert cpu.accept_interrupt(cpu.registers, memory, 0x4195)
         assert cpu.registers[PC] == 0x8181
         hardware_writes = memory.writes.copy()
         memory.writes.clear()
+        trace = []
+        divider_before = memory[0x9B7E]
         for steps in range(20000):
             if cpu.registers[PC] == case['PC']:
                 break
+            pc, before_T = cpu.registers[PC], cpu.registers[T]
             cpu.run()
+            if sequence:
+                trace.append((pc, cpu.registers[T] - before_T))
         else:
             raise AssertionError(('ISR не вернулся', case))
         memory.recording = False
@@ -87,10 +108,25 @@ def inspect_banked_returns(disk, entries, initialization, cases):
                             final_bank4_changed_addresses=[0xC000 + index for index, (a, b)
                                 in enumerate(zip(before, expected)) if a != b],
                             registers_and_SP_restored=True))
+        if sequence:
+            clock_start = next(index for index, row in enumerate(trace) if row[0] == 0x9B7D)
+            clock_end = next(index for index, row in enumerate(trace) if row[0] == 0x9BB6)
+            sequence_prefixes.append(trace[:clock_start])
+            sequence_suffixes.append(trace[clock_end:])
+            results[-1].update(ordinal=ordinal + 1, divider_before=divider_before,
+                divider_after=memory[0x9B7E],
+                clock_path=[dict(PC=pc, base_T=t) for pc, t in trace[clock_start:clock_end]],
+                clock_base_T=sum(t for _, t in trace[clock_start:clock_end]))
     return dict(cases=results, mode=0, supplied_input_bits=0, pointer_owner=0,
                 pointer_update_blocked=False, interrupted_frame_state_recreated=False,
+                actual_frame_register_contexts_supplied=all('registers' in case for case in cases),
                 original_D3D_allocated_bytes=allocated, hardware_PC_word_preserved=True,
-                D3D_continuation_executed=False)
+                D3D_continuation_executed=False,
+                consecutive_ISR_state_preserved=sequence,
+                equal_prefix_paths_and_base_T=(all(row == sequence_prefixes[0] for row in sequence_prefixes)
+                                              if sequence else None),
+                equal_suffix_paths_and_base_T=(all(row == sequence_suffixes[0] for row in sequence_suffixes)
+                                              if sequence else None))
 
 
 def inspect_callback_prefixes(disk, entries, flow):
@@ -196,6 +232,32 @@ def inspect():
         memory[low], memory[high] = previous
     banked_returns = inspect_banked_returns(disk, entries, initialization, cases)
     callback_prefixes = inspect_callback_prefixes(disk, entries, flow)
+    # Чтение настоящих регистров границ первого IRQ, фиксированное состояние ввода ISR остаётся прежним.
+    liveness_path = reports / 'PreviewPushPcLivenessInspection.json'
+    liveness_bytes = liveness_path.read_bytes()
+    liveness = json.loads(liveness_bytes)
+    assert liveness['passed'] and liveness['original_disk_sha256'] == sha256(disk).hexdigest()
+    assert liveness['timing_report_sha256'] == sha256(timing_bytes).hexdigest()
+    assert liveness['source_script_sha256'] == sha256(
+        (ROOT / 'Tools/Disasm/Research/InspectPreviewPushPcLiveness.py').read_bytes()).hexdigest()
+    projector_cases = []
+    for row in liveness['first_periodic_IRQ_data_liveness']['contexts']:
+        registers = row['registers']
+        pc, sp = registers[PC], registers[SP]
+        assert row['hardware_PC_addresses'] == [(sp - 2) & 65535, (sp - 1) & 65535]
+        projector_cases.append(dict(PC=pc, SP=sp, registers=registers,
+            hardware_PC_addresses=row['hardware_PC_addresses'], written_bytes=[pc & 255, pc >> 8]))
+    assert len(projector_cases) == 556
+    projector_returns = inspect_banked_returns(disk, entries, initialization, projector_cases)
+    assert all(row['hardware_vector_and_ISR_base_T'] == 3405 for row in projector_returns['cases'])
+    consecutive_returns = inspect_banked_returns(disk, entries, initialization,
+        [projector_cases[0]] * 52, sequence=True)
+    assert [row['hardware_vector_and_ISR_base_T'] for row in consecutive_returns['cases']] == [
+        3405 if index in (0, 50) else 3211 for index in range(52)]
+    assert consecutive_returns['equal_prefix_paths_and_base_T']
+    assert consecutive_returns['equal_suffix_paths_and_base_T']
+    assert [row['clock_base_T'] for row in consecutive_returns['cases']] == [
+        230 if index in (0, 50) else 36 for index in range(52)]
     report = dict(passed=True, original_disk_sha256=sha256(disk).hexdigest(),
                   control_flow_sha256=sha256(flow_bytes).hexdigest(),
                   timing_report_sha256=sha256(timing_bytes).hexdigest(),
@@ -205,12 +267,17 @@ def inspect():
                   forced_IRQ_acceptance=True, IRQ_phase_modeled=False,
                   EI_delay_excluded=True, flat_entry_ISR_body_executed=False,
                   banked_returns=banked_returns, callback_prefixes=callback_prefixes,
+                  projector_liveness_report_sha256=sha256(liveness_bytes).hexdigest(),
+                  projector_first_IRQ_banked_returns=projector_returns,
+                  consecutive_nonmusical_returns=consecutive_returns,
                   assembly_executed=False,
                   native_execution=False)
     (reports / 'StationIm2EntryInspection.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return dict(passed=True, vector_bus_values=256, forced_entry_cases=len(cases),
-                banked_ISR_returns=len(banked_returns['cases']))
+                banked_ISR_returns=len(banked_returns['cases']),
+                projector_first_IRQ_returns=len(projector_returns['cases']),
+                consecutive_nonmusical_returns=len(consecutive_returns['cases']))
 
 
 if __name__ == '__main__':

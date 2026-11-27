@@ -1,4 +1,5 @@
                 module ArchiveFighterRules
+                ; Имена действий [группы BAR и коды](../../../Docs/FighterAssets.md#именованные-коды-действий)
                 ; Документация [правила действий](../../../Docs/FighterAssets.md#клавиши-и-выбор-действия)
 Action00:       FArchiveInputRulePointer {
                     @ArchiveFighterRules.For00And01                             ; Target, блок правил запроса #00
@@ -117,98 +118,98 @@ Rule00:         FArchiveInputRule {
                     #05,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #07                                                         ; Action
+                    @ArchiveFighterAction.JumpFwd                               ; Action, запрашиваемое действие JumpFwd
                 }
 Rule01:         FArchiveInputRule {
                     #09,                                                        ; PrimaryMask
                     #09,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #08                                                         ; Action
+                    @ArchiveFighterAction.JumpBack                              ; Action, запрашиваемое действие JumpBack
                 }
 Rule02:         FArchiveInputRule {
                     #10,                                                        ; PrimaryMask
                     #10,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #09                                                         ; Action
+                    @ArchiveFighterAction.BlockStand                            ; Action, запрашиваемое действие BlockStand
                 }
 Rule03:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #0C                                                         ; Action
+                    @ArchiveFighterAction.LowPunch                              ; Action, запрашиваемое действие LowPunch
                 }
 Rule04:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #0D                                                         ; Action
+                    @ArchiveFighterAction.HighPunch                             ; Action, запрашиваемое действие HighPunch
                 }
 Rule05:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #0E                                                         ; Action
+                    @ArchiveFighterAction.LowKick                               ; Action, запрашиваемое действие LowKick
                 }
 Rule06:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #0F                                                         ; Action
+                    @ArchiveFighterAction.HighKick                              ; Action, запрашиваемое действие HighKick
                 }
 Rule07:         FArchiveInputRule {
                     #08,                                                        ; PrimaryMask
                     #08,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #14                                                         ; Action
+                    @ArchiveFighterAction.BackHighKick                          ; Action, запрашиваемое действие BackHighKick
                 }
 Rule08:         FArchiveInputRule {
                     #08,                                                        ; PrimaryMask
                     #08,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #15                                                         ; Action
+                    @ArchiveFighterAction.BackLowKick                           ; Action, запрашиваемое действие BackLowKick
                 }
 Rule09:         FArchiveInputRule {
                     #04,                                                        ; PrimaryMask
                     #04,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #01                                                         ; Action
+                    @ArchiveFighterAction.WalkFwd                               ; Action, запрашиваемое действие WalkFwd
                 }
 Rule0A:         FArchiveInputRule {
                     #08,                                                        ; PrimaryMask
                     #08,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #02                                                         ; Action
+                    @ArchiveFighterAction.WalkBack                              ; Action, запрашиваемое действие WalkBack
                 }
 Rule0B:         FArchiveInputRule {
                     #01,                                                        ; PrimaryMask
                     #01,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #03                                                         ; Action
+                    @ArchiveFighterAction.JumpUp                                ; Action, запрашиваемое действие JumpUp
                 }
 Rule0C:         FArchiveInputRule {
                     #02,                                                        ; PrimaryMask
                     #02,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #04                                                         ; Action
+                    @ArchiveFighterAction.DuckEnter                             ; Action, запрашиваемое действие DuckEnter
                 }
 Rule0D:         FArchiveInputRule {
                     #FF,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #00                                                         ; Action
+                    @ArchiveFighterAction.Idle                                  ; Action, запрашиваемое действие Idle
                 }
 
 For02:          FArchiveInputRuleCount {
@@ -219,28 +220,28 @@ Rule0E:         FArchiveInputRule {
                     #08,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #14                                                         ; Action
+                    @ArchiveFighterAction.BackHighKick                          ; Action, запрашиваемое действие BackHighKick
                 }
 Rule0F:         FArchiveInputRule {
                     #08,                                                        ; PrimaryMask
                     #08,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #15                                                         ; Action
+                    @ArchiveFighterAction.BackLowKick                           ; Action, запрашиваемое действие BackLowKick
                 }
 Rule10:         FArchiveInputRule {
                     #09,                                                        ; PrimaryMask
                     #09,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #08                                                         ; Action
+                    @ArchiveFighterAction.JumpBack                              ; Action, запрашиваемое действие JumpBack
                 }
 Rule11:         FArchiveInputRule {
                     #FF,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #00                                                         ; Action
+                    @ArchiveFighterAction.Idle                                  ; Action, запрашиваемое действие Idle
                 }
 
 NoRules:        FArchiveInputRuleCount {
@@ -255,56 +256,56 @@ Rule12:         FArchiveInputRule {
                     #12,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #0B                                                         ; Action
+                    @ArchiveFighterAction.BlockDuck                             ; Action, запрашиваемое действие BlockDuck
                 }
 Rule13:         FArchiveInputRule {
                     #02,                                                        ; PrimaryMask
                     #02,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #10                                                         ; Action
+                    @ArchiveFighterAction.DuckLowKick                           ; Action, запрашиваемое действие DuckLowKick
                 }
 Rule14:         FArchiveInputRule {
                     #02,                                                        ; PrimaryMask
                     #02,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #11                                                         ; Action
+                    @ArchiveFighterAction.DuckHighKick                          ; Action, запрашиваемое действие DuckHighKick
                 }
 Rule15:         FArchiveInputRule {
                     #02,                                                        ; PrimaryMask
                     #02,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #13                                                         ; Action
+                    @ArchiveFighterAction.DuckPunch                             ; Action, запрашиваемое действие DuckPunch
                 }
 Rule16:         FArchiveInputRule {
                     #02,                                                        ; PrimaryMask
                     #02,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #13                                                         ; Action
+                    @ArchiveFighterAction.DuckPunch                             ; Action, запрашиваемое действие DuckPunch
                 }
 Rule17:         FArchiveInputRule {
                     #06,                                                        ; PrimaryMask
                     #04,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #01                                                         ; Action
+                    @ArchiveFighterAction.WalkFwd                               ; Action, запрашиваемое действие WalkFwd
                 }
 Rule18:         FArchiveInputRule {
                     #0A,                                                        ; PrimaryMask
                     #08,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #02                                                         ; Action
+                    @ArchiveFighterAction.WalkBack                              ; Action, запрашиваемое действие WalkBack
                 }
 Rule19:         FArchiveInputRule {
                     #FF,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #06                                                         ; Action
+                    @ArchiveFighterAction.DuckExit                              ; Action, запрашиваемое действие DuckExit
                 }
 
 For09:          FArchiveInputRuleCount {
@@ -315,14 +316,14 @@ Rule1A:         FArchiveInputRule {
                     #12,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #04                                                         ; Action
+                    @ArchiveFighterAction.DuckEnter                             ; Action, запрашиваемое действие DuckEnter
                 }
 Rule1B:         FArchiveInputRule {
                     #FF,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #0A                                                         ; Action
+                    @ArchiveFighterAction.BlockExit                             ; Action, запрашиваемое действие BlockExit
                 }
 
 For0B:          FArchiveInputRuleCount {
@@ -333,14 +334,14 @@ Rule1C:         FArchiveInputRule {
                     #02,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #05                                                         ; Action
+                    @ArchiveFighterAction.DuckResume                            ; Action, запрашиваемое действие DuckResume
                 }
 Rule1D:         FArchiveInputRule {
                     #12,                                                        ; PrimaryMask
                     #10,                                                        ; PrimaryValue
                     #00,                                                        ; ExtraMask
                     #00,                                                        ; ExtraValue
-                    #06                                                         ; Action
+                    @ArchiveFighterAction.DuckExit                              ; Action, запрашиваемое действие DuckExit
                 }
 
 For16:          FArchiveInputRuleCount {
@@ -351,14 +352,14 @@ Rule1E:         FArchiveInputRule {
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #17                                                         ; Action
+                    @ArchiveFighterAction.ChainLow                              ; Action, запрашиваемое действие ChainLow
                 }
 Rule1F:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #1A                                                         ; Action
+                    @ArchiveFighterAction.ChainHigh                             ; Action, запрашиваемое действие ChainHigh
                 }
 
 For18:          FArchiveInputRuleCount {
@@ -369,14 +370,14 @@ Rule20:         FArchiveInputRule {
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #19                                                         ; Action
+                    @ArchiveFighterAction.ChainLowInit                          ; Action, запрашиваемое действие ChainLowInit
                 }
 Rule21:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #1B                                                         ; Action
+                    @ArchiveFighterAction.ChainHiInit                           ; Action, запрашиваемое действие ChainHiInit
                 }
 
 For03:          FArchiveInputRuleCount {
@@ -387,28 +388,28 @@ Rule22:         FArchiveInputRule {
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #1C                                                         ; Action
+                    @ArchiveFighterAction.AirPunchUp                            ; Action, запрашиваемое действие AirPunchUp
                 }
 Rule23:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #1C                                                         ; Action
+                    @ArchiveFighterAction.AirPunchUp                            ; Action, запрашиваемое действие AirPunchUp
                 }
 Rule24:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #1F                                                         ; Action
+                    @ArchiveFighterAction.AirKickUp                             ; Action, запрашиваемое действие AirKickUp
                 }
 Rule25:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #1F                                                         ; Action
+                    @ArchiveFighterAction.AirKickUp                             ; Action, запрашиваемое действие AirKickUp
                 }
 
 For07:          FArchiveInputRuleCount {
@@ -419,28 +420,28 @@ Rule26:         FArchiveInputRule {
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #1D                                                         ; Action
+                    @ArchiveFighterAction.AirPunchFwd                           ; Action, запрашиваемое действие AirPunchFwd
                 }
 Rule27:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #1D                                                         ; Action
+                    @ArchiveFighterAction.AirPunchFwd                           ; Action, запрашиваемое действие AirPunchFwd
                 }
 Rule28:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #20                                                         ; Action
+                    @ArchiveFighterAction.AirKickFwd                            ; Action, запрашиваемое действие AirKickFwd
                 }
 Rule29:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #20                                                         ; Action
+                    @ArchiveFighterAction.AirKickFwd                            ; Action, запрашиваемое действие AirKickFwd
                 }
 
 For08:          FArchiveInputRuleCount {
@@ -451,27 +452,27 @@ Rule2A:         FArchiveInputRule {
                     #00,                                                        ; PrimaryValue
                     #01,                                                        ; ExtraMask
                     #01,                                                        ; ExtraValue
-                    #1E                                                         ; Action
+                    @ArchiveFighterAction.AirPunchBack                          ; Action, запрашиваемое действие AirPunchBack
                 }
 Rule2B:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #02,                                                        ; ExtraMask
                     #02,                                                        ; ExtraValue
-                    #1E                                                         ; Action
+                    @ArchiveFighterAction.AirPunchBack                          ; Action, запрашиваемое действие AirPunchBack
                 }
 Rule2C:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #04,                                                        ; ExtraMask
                     #04,                                                        ; ExtraValue
-                    #21                                                         ; Action
+                    @ArchiveFighterAction.AirKickBack                           ; Action, запрашиваемое действие AirKickBack
                 }
 Rule2D:         FArchiveInputRule {
                     #00,                                                        ; PrimaryMask
                     #00,                                                        ; PrimaryValue
                     #08,                                                        ; ExtraMask
                     #08,                                                        ; ExtraValue
-                    #21                                                         ; Action
+                    @ArchiveFighterAction.AirKickBack                           ; Action, запрашиваемое действие AirKickBack
                 }
                 endmodule

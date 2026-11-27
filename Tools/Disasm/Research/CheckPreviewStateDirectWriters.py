@@ -91,6 +91,8 @@ def inspect_indirect_domains():
     assert digest == '55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32'
     flow_bytes = (reports/'ControlFlow.json').read_bytes()
     region = next(r for r in json.loads(flow_bytes) if r['name'] == 'D3D')
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
     inventory, evidence = {}, {}
     # Проверка текущего исходного кода перед повторным использованием локальных доказательств.
     header = disk[6*16:7*16]
@@ -154,7 +156,8 @@ def inspect_indirect_domains():
     assign(row['address'], [row['target']]*2, source,
            conditions='Вход с начала построителя, без входа внутрь последовательности')
     edge, source = report('PreviewEdgeRasterWriteDomainInspection')
-    assert edge['control_flow_sha256'] == hashlib.sha256(flow_bytes).hexdigest()
+    assert edge['control_flow_sha256'] in (
+        hashlib.sha256(flow_bytes).hexdigest(), publication['previous_control_flow_sha256'])
     for pc in edge['pixel_store_sites']:
         assign(pc, edge['conservative_store_addresses_inclusive'], source,
                conditions=edge['preconditions'])
@@ -183,7 +186,7 @@ def inspect_indirect_domains():
     return dict(passed=True, original_disk_sha256=digest, original_D3D_instructions_checked=4086,
                 explicit_indirect_store_sites=97, coverage_counts=counts,
                 target_bytes=sorted(TARGETS), sites=[coverage[pc] for pc in sorted(coverage)],
-                reused_report_sha256=evidence,
+                reused_report_sha256=evidence, legacy_return_publication=publication,
                 saved_proofs_reused_without_reexecuting_their_CPU_series=True,
                 limitations=['Сводка локальных доказательств, не глобальное доказательство сохранности состояния',
                              'Условия каждого локального доказательства обязательны',

@@ -1,0 +1,686 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "producer_sha256": "8b7ae0ac21c3af6f2ca4ec277ce5027cc646dc9ec6b77c99969a90ebc4208a0d",
+  "instruction_counts_by_region": {
+    "Basic": 10,
+    "Intro": 1166,
+    "IntroTemplates": 52,
+    "IntroUnpack": 164,
+    "StationBoot": 304,
+    "Station": 11624,
+    "Text": 1325,
+    "Map": 4636,
+    "Help": 65,
+    "Music": 1381,
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632,
+    "Final": 317,
+    "FinalTemplates": 61,
+    "StationExit": 28,
+    "StationFinalExit": 38,
+    "D3D": 4086
+  },
+  "original_instructions_checked": 50959,
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "keys": [
+    {
+      "index": 2,
+      "station": 39299,
+      "action": 40197,
+      "size": 4
+    },
+    {
+      "index": 3,
+      "station": 39303,
+      "action": 40201,
+      "size": 4
+    },
+    {
+      "index": 4,
+      "station": 39307,
+      "action": 40205,
+      "size": 4
+    },
+    {
+      "index": 5,
+      "station": 39311,
+      "action": 40209,
+      "size": 4
+    },
+    {
+      "index": 6,
+      "station": 39315,
+      "action": 40213,
+      "size": 4
+    },
+    {
+      "index": 7,
+      "station": 39319,
+      "action": 40217,
+      "size": 4
+    },
+    {
+      "index": 8,
+      "station": 39323,
+      "action": 40221,
+      "size": 4
+    },
+    {
+      "index": 9,
+      "station": 39327,
+      "action": 40225,
+      "size": 4
+    }
+  ],
+  "watched_addresses": [
+    39299,
+    39300,
+    39301,
+    39302,
+    39303,
+    39304,
+    39305,
+    39306,
+    39307,
+    39308,
+    39309,
+    39310,
+    39311,
+    39312,
+    39313,
+    39314,
+    39315,
+    39316,
+    39317,
+    39318,
+    39319,
+    39320,
+    39321,
+    39322,
+    39323,
+    39324,
+    39325,
+    39326,
+    39327,
+    39328,
+    39329,
+    39330,
+    40197,
+    40198,
+    40199,
+    40200,
+    40201,
+    40202,
+    40203,
+    40204,
+    40205,
+    40206,
+    40207,
+    40208,
+    40209,
+    40210,
+    40211,
+    40212,
+    40213,
+    40214,
+    40215,
+    40216,
+    40217,
+    40218,
+    40219,
+    40220,
+    40221,
+    40222,
+    40223,
+    40224,
+    40225,
+    40226,
+    40227,
+    40228
+  ],
+  "classifier_controls": [
+    {
+      "operation": "LD A,(#9983)",
+      "expected": [
+        39299
+      ],
+      "actual": [
+        39299
+      ]
+    },
+    {
+      "operation": "LD (#99A2),A",
+      "expected": [
+        39330
+      ],
+      "actual": [
+        39330
+      ]
+    },
+    {
+      "operation": "LD HL,(#9982)",
+      "expected": [
+        39299
+      ],
+      "actual": [
+        39299
+      ]
+    },
+    {
+      "operation": "LD (#99A2),IY",
+      "expected": [
+        39330
+      ],
+      "actual": [
+        39330
+      ]
+    },
+    {
+      "operation": "LD A,(#9982)",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "LD (#99A3),HL",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "OUT (#9983),A",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "LD HL,#9983",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "LD A,(#9D05)",
+      "expected": [
+        40197
+      ],
+      "actual": [
+        40197
+      ]
+    },
+    {
+      "operation": "LD (#9D24),A",
+      "expected": [
+        40228
+      ],
+      "actual": [
+        40228
+      ]
+    },
+    {
+      "operation": "LD HL,(#9D04)",
+      "expected": [
+        40197
+      ],
+      "actual": [
+        40197
+      ]
+    },
+    {
+      "operation": "LD (#9D24),IY",
+      "expected": [
+        40228
+      ],
+      "actual": [
+        40228
+      ]
+    },
+    {
+      "operation": "LD A,(#9D04)",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "LD (#9D25),HL",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "OUT (#9D05),A",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "operation": "LD HL,#9D05",
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "absolute_access_candidates": [],
+  "immediate_pair_pointer_literals": [
+    {
+      "region": "Station",
+      "pc": 40219,
+      "slot": 4,
+      "offset": 15643,
+      "operation": "LD HL,#9D21",
+      "register": "HL",
+      "value": 40225
+    },
+    {
+      "region": "Map",
+      "pc": 49401,
+      "slot": 7,
+      "offset": 249,
+      "operation": "LD IX,#997B",
+      "register": "IX",
+      "value": 39291
+    }
+  ],
+  "pair_pointer_literal_domain": [
+    39291,
+    39292,
+    39293,
+    39294,
+    39295,
+    39296,
+    39297,
+    39298,
+    39299,
+    39300,
+    39301,
+    39302,
+    39303,
+    39304,
+    39305,
+    39306,
+    39307,
+    39308,
+    39309,
+    39310,
+    39311,
+    39312,
+    39313,
+    39314,
+    39315,
+    39316,
+    39317,
+    39318,
+    39319,
+    39320,
+    39321,
+    39322,
+    39323,
+    39324,
+    39325,
+    39326,
+    39327,
+    39328,
+    39329,
+    39330,
+    40189,
+    40190,
+    40191,
+    40192,
+    40193,
+    40194,
+    40195,
+    40196,
+    40197,
+    40198,
+    40199,
+    40200,
+    40201,
+    40202,
+    40203,
+    40204,
+    40205,
+    40206,
+    40207,
+    40208,
+    40209,
+    40210,
+    40211,
+    40212,
+    40213,
+    40214,
+    40215,
+    40216,
+    40217,
+    40218,
+    40219,
+    40220,
+    40221,
+    40222,
+    40223,
+    40224,
+    40225,
+    40226,
+    40227,
+    40228
+  ],
+  "constant_HL_prefixes": {
+    "method": "constant_only_straight_line_HL_prefixes",
+    "candidates": [
+      {
+        "region": "Station",
+        "value": 40225,
+        "instruction_prefix": [
+          {
+            "address": 40219,
+            "operation": "LD HL,#9D21"
+          }
+        ]
+      }
+    ],
+    "supported_instruction_positions": 16588,
+    "register_pair_loads": true,
+    "split_high_low_byte_loads": true,
+    "byte_register_copies": true,
+    "INC_DEC_pairs": true,
+    "ADD_HL_pairs": true,
+    "EX_DE_HL": true,
+    "XOR_A_zero": true,
+    "byte_INC_DEC_and_immediate_A_ALU": true,
+    "RRCA_RLCA_without_input_Carry": true,
+    "ADC_SBC_RLA_RRA_and_flag_inference_supported": false,
+    "unknown_operations_calls_branches_and_function_roots_reset_all_facts": true,
+    "memory_reads_and_stack_values_not_propagated": true,
+    "branch_joins_and_cross_call_values_not_propagated": true,
+    "self_modified_runtime_operands_not_modelled": true,
+    "candidate_is_not_resource_pointer_or_runtime_bank_proof": true,
+    "all_computed_pointers_excluded": false
+  },
+  "constant_HL_synthetic_CPU_controls": [
+    {
+      "name": "split_bytes",
+      "bytes_hex": "26E02EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "base_plus_offset",
+      "bytes_hex": "2100E011FC0019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "word_wrap",
+      "bytes_hex": "21FFFF2311FCE019",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "exchange",
+      "bytes_hex": "11FCE0EB",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 2,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "byte_copy",
+      "bytes_hex": "3EE0672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "add_immediate",
+      "bytes_hex": "3E60C680672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "sub_immediate",
+      "bytes_hex": "3EF0D610672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "byte_wrap_sub",
+      "bytes_hex": "3E10D630672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "mask_immediate",
+      "bytes_hex": "3EFAE6E0672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "or_immediate",
+      "bytes_hex": "3EC0F620672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "xor_immediate",
+      "bytes_hex": "3EFFEE1F672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "inc_high_byte",
+      "bytes_hex": "26DF242EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "dec_low_byte",
+      "bytes_hex": "26E02EFD2D",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "rotate_right_A",
+      "bytes_hex": "3E070F0F0F672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 6,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "rotate_left_A",
+      "bytes_hex": "3E7007672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": true,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "ADC_not_inferred",
+      "bytes_hex": "3E6F37CE70672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 5,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "SBC_not_inferred",
+      "bytes_hex": "3EDFB7DEFF672EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 5,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "call_cuts_facts",
+      "bytes_hex": "26E0CD10602EFC",
+      "extra_bytes_hex": "c9",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 4,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "branch_cuts_facts",
+      "bytes_hex": "26E018002EFC",
+      "extra_bytes_hex": null,
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 3,
+      "synthetic_RAM_not_game_memory": true
+    },
+    {
+      "name": "RAM_load_not_propagated",
+      "bytes_hex": "2A1060",
+      "extra_bytes_hex": "fce0",
+      "static_candidate_found": false,
+      "final_CPU_HL": 57596,
+      "candidate_values_checked_by_CPU": true,
+      "CPU_steps": 1,
+      "synthetic_RAM_not_game_memory": true
+    }
+  ],
+  "prefix_classifier_sha256": "ec9578cbb4df2563f956e3e749c251406e6865a4bff280af58378a4d61628c67",
+  "stationary_continuation": {
+    "function": {
+      "region": "Station",
+      "name": "RebuildInterface",
+      "address": 40055,
+      "slot": 4,
+      "offset": 15479,
+      "description": "Перестроение станционного интерфейса, изменение порядка, вызов рисователей и восстановление фона",
+      "semantic_status": "described",
+      "end_offset": 15653,
+      "path": "Source/Station/RebuildInterface.asm"
+    },
+    "instructions": [
+      {
+        "address": 40219,
+        "operation": "LD HL,#9D21",
+        "hex": "21219d",
+        "slot": 4,
+        "offset": 15643
+      },
+      {
+        "address": 40222,
+        "operation": "PUSH HL",
+        "hex": "e5",
+        "slot": 4,
+        "offset": 15646
+      },
+      {
+        "address": 40223,
+        "operation": "EX DE,HL",
+        "hex": "eb",
+        "slot": 4,
+        "offset": 15647
+      },
+      {
+        "address": 40224,
+        "operation": "JP (HL)",
+        "hex": "e9",
+        "slot": 4,
+        "offset": 15648
+      },
+      {
+        "address": 40225,
+        "operation": "POP HL",
+        "hex": "e1",
+        "slot": 4,
+        "offset": 15649
+      },
+      {
+        "address": 40226,
+        "operation": "JP #9D10",
+        "hex": "c3109d",
+        "slot": 4,
+        "offset": 15650
+      }
+    ],
+    "return_target": 40225,
+    "normal_drawer_RET_and_intact_stack_required": true,
+    "numeric_literal_used_as_return_target_not_coordinate_pointer": true
+  },
+  "coordinate_entity_binding_proved": false,
+  "all_runtime_writers_exhausted": false,
+  "indexed_computed_block_stack_ROM_and_generated_accesses_not_excluded": true,
+  "original_map_consumer_remains": true,
+  "CPU_executed": true,
+  "CPU_scope": "20 synthetic constant-prefix controls only, game not executed",
+  "assembly_executed": false,
+  "native_execution": false
+}

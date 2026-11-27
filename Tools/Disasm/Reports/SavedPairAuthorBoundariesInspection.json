@@ -1,7 +1,7 @@
 {
   "passed": true,
   "method": "archived_explicit_DB_boundary_and_current_physical_pair_comparison",
-  "producer_sha256": "4d50fb7d5606942681666863178ad1e5ea2f5f82c4a5f53538eef7d5c1f5b69c",
+  "producer_sha256": "af5aa8ab11ba03548df40aaa1d9e814dbf06664f211ebe7921b8c12819e93940",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
@@ -473,6 +473,120 @@
   "nonzero_pair_copies": 6,
   "archived_equipment_code_count": 14,
   "archived_boundary_byte": 128,
+  "raw_archive_context_search": {
+    "current_context_hex": "ffffffffffffffffffffffffffff50ff64000000",
+    "short_suffix_hex": "50ff6400",
+    "members": [
+      {
+        "member": "awk1.trd",
+        "bytes": 655360,
+        "sha256": "6aeebbb470e75fd5b5b2bde7a276668aaa15080260bb8a7ad405a71f065d165a",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "awk2.trd",
+        "bytes": 655360,
+        "sha256": "8f7a783b413773d9649645e201eb8360de3592a15164d163f5ef2e88e329bde8",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "awk3.trd",
+        "bytes": 655360,
+        "sha256": "cfc7c3282e23d6c2a1bfea2328cfcbbdab0e3fecf443eeca90f4a17eaa5d7a90",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "awk4.trd",
+        "bytes": 655360,
+        "sha256": "d18983fc62af01807890a5d3762a60bf30e6e4cb4f28a9c31a6931e34ebc6bbd",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "awk5.trd",
+        "bytes": 655360,
+        "sha256": "f59f6776e299ca077e34dde84c7f77bcae2cec3e3285d65a5d4f3d388a5bd52a",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "awk6.trd",
+        "bytes": 655360,
+        "sha256": "776a176cbcdbd604f5a5f6aca295eaa5df70ec1be5dd99987b48fba4dbaab90e",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      },
+      {
+        "member": "opensourcezx.diz",
+        "bytes": 348,
+        "sha256": "717d08f3172620e729d8e3360bf777b53dc6a30a98bf68fbbd8e30dd2dc842e7",
+        "matches": [
+          {
+            "pattern": "current_20_byte_context",
+            "offsets": []
+          },
+          {
+            "pattern": "current_4_byte_suffix",
+            "offsets": []
+          }
+        ]
+      }
+    ],
+    "whole_unzipped_members_including_free_sectors_scanned": true,
+    "embedded_compressed_or_encoded_payloads_decoded": false,
+    "machine_origin_of_current_pair_established": false
+  },
   "current_50FF_pair_is_not_the_archived_80_initializer": true,
   "equality_of_current_and_archived_aggregate_layout_claimed": false,
   "alias_or_computed_current_consumers_excluded": false,

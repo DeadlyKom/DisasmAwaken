@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "scene_sha256": "5d89ca0706ba3ebe55ac062b4816fd9b08f40c7ce2b905190d1adec7a2655446",
+  "producer_sha256": "220895c6b2291756e3b33579fbbafcd6e1485846caa02f21b564cf8c00abe005",
+  "source_sha256": {
+    "Source/ArchiveEngine/RestoreCombatFrame.asm": "8e6ac68caf1dd61f78814d2bc6c8063ffc6b338f2b62003aa259c5a68d0d3848",
+    "Source/ArchiveEngine/RestoreFighterBackground.asm": "6954aaf464bf9d9ffd7d47d9cf7d45f7f83faa2ed2ce92be4dcb8c4cc4f8966c",
+    "Source/ArchiveEngine/RestoreTimerBackground.asm": "b037d2846814f9ab3f33665230369185e42dadf9c584dd82557a352162fe67b5"
+  },
+  "helper_sha256": {
+    "CheckFighterArchiveConsumer.py": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
+    "CheckFighterRepeatFlags.py": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+    "CheckBankStripArchiveConsumer.py": "ac8c2ccde53fc3fe0927e039743b8dcaf2eeaa0702b581c79578f81f0e5cc2bf",
+    "FighterAssetData.py": "0b61860efda72210514d35b823165e95e85370b369732549f2d006946b79cdbf"
+  },
+  "cases": 1792,
+  "physical_sprite_profiles": 56,
+  "timer_rectangle_overlap_cases": 896,
+  "page_paths": [
+    {
+      "pages": [
+        93,
+        93
+      ],
+      "cases": 448
+    },
+    {
+      "pages": [
+        93,
+        93,
+        94
+      ],
+      "cases": 448
+    },
+    {
+      "pages": [
+        93,
+        94,
+        93
+      ],
+      "cases": 448
+    },
+    {
+      "pages": [
+        93,
+        94,
+        93,
+        94
+      ],
+      "cases": 448
+    }
+  ],
+  "maximum_temporary_stack_depth": 8,
+  "independent_pixels_and_full_AF_formula": true,
+  "individual_background_returns_checked": 3584,
+  "individual_background_maximum_depth": 6,
+  "individual_preserved_registers_return_words_and_write_bounds_checked": true,
+  "switch_returns_checked": 1792,
+  "switch_maximum_depth": 4,
+  "switch_exact_AF_AFprime_R_T_checked": true,
+  "switch_M1": 30,
+  "switch_base_T": 217,
+  "all_registers_except_independent_T_checked": true,
+  "exact_pixel_write_and_source_read_sequences": true,
+  "all_physical_RAM_except_eight_temporary_stack_bytes_checked": true,
+  "selector": "Pentagon",
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

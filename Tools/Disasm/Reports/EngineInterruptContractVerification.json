@@ -1,0 +1,243 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "6cb1a53fcb3335c5ea7d8ce7f2c132a2e33e1ee6b7eeb0578699dc9e2a111193",
+  "parent_model_sha256": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d",
+  "source_game_file_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
+  "selector": "Pentagon only",
+  "original_parent_IRQ_assertions": {
+    "logical_pages": 16,
+    "stack_start": 17959,
+    "stack_end_exclusive": 17983,
+    "stack_word_writers": {
+      "4627": [
+        20404
+      ],
+      "4629": [
+        17454,
+        17461,
+        19679,
+        19682,
+        19685,
+        19691
+      ],
+      "462B": [
+        18003,
+        18006,
+        18009
+      ],
+      "462D": [
+        18002
+      ],
+      "462F": [
+        18001
+      ],
+      "4631": [
+        18000
+      ],
+      "4633": [
+        17999
+      ],
+      "4635": [
+        17996
+      ],
+      "4637": [
+        17995
+      ],
+      "4639": [
+        17994
+      ],
+      "463B": [
+        17993
+      ],
+      "463D": [
+        17991
+      ]
+    },
+    "return_stack_operand": 18025,
+    "main_and_alternate_registers_preserved": true
+  },
+  "completed_IRQs": [
+    {
+      "entry_R": 95,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 24,
+      "final_R": 4,
+      "final_SP": 24576,
+      "final_page": 24
+    },
+    {
+      "entry_R": 27,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 25,
+      "final_R": 64,
+      "final_SP": 24576,
+      "final_page": 25
+    },
+    {
+      "entry_R": 87,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 26,
+      "final_R": 124,
+      "final_SP": 24576,
+      "final_page": 26
+    },
+    {
+      "entry_R": 19,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 27,
+      "final_R": 56,
+      "final_SP": 24576,
+      "final_page": 27
+    },
+    {
+      "entry_R": 79,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 28,
+      "final_R": 116,
+      "final_SP": 24576,
+      "final_page": 28
+    },
+    {
+      "entry_R": 11,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 29,
+      "final_R": 48,
+      "final_SP": 24576,
+      "final_page": 29
+    },
+    {
+      "entry_R": 71,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 30,
+      "final_R": 108,
+      "final_SP": 24576,
+      "final_page": 30
+    },
+    {
+      "entry_R": 3,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 31,
+      "final_R": 40,
+      "final_SP": 24576,
+      "final_page": 31
+    },
+    {
+      "entry_R": 63,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 88,
+      "final_R": 100,
+      "final_SP": 24576,
+      "final_page": 88
+    },
+    {
+      "entry_R": 123,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 89,
+      "final_R": 32,
+      "final_SP": 24576,
+      "final_page": 89
+    },
+    {
+      "entry_R": 55,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 90,
+      "final_R": 92,
+      "final_SP": 24576,
+      "final_page": 90
+    },
+    {
+      "entry_R": 115,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 91,
+      "final_R": 24,
+      "final_SP": 24576,
+      "final_page": 91
+    },
+    {
+      "entry_R": 47,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 92,
+      "final_R": 84,
+      "final_SP": 24576,
+      "final_page": 92
+    },
+    {
+      "entry_R": 107,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 93,
+      "final_R": 16,
+      "final_SP": 24576,
+      "final_page": 93
+    },
+    {
+      "entry_R": 39,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 94,
+      "final_R": 76,
+      "final_SP": 24576,
+      "final_page": 94
+    },
+    {
+      "entry_R": 99,
+      "entry_SP": 24574,
+      "M1": 421,
+      "return_pc": 23551,
+      "entry_page": 95,
+      "final_R": 8,
+      "final_SP": 24576,
+      "final_page": 95
+    }
+  ],
+  "stopped_IRQ": {
+    "entry_R": 10,
+    "entry_SP": 24574,
+    "M1": 91,
+    "return_pc": 23551,
+    "entry_page": 95,
+    "PC": 19075,
+    "SP": 17963,
+    "IFF": 0,
+    "final_R": 101,
+    "saved_interrupted_SP": 24574,
+    "pending_UpdateTimer_return": 18009,
+    "interrupted_return": 23551,
+    "first_HALT_fetch_executed": true
+  },
+  "M1_scope": "463F entry through RET or first HALT fetch, excludes IRQ acceptance and vector JP",
+  "exact_R_after_each_instruction_checked": true,
+  "nested_IRQ_NMI_or_post_HALT_resume_not_executed": true,
+  "model_fixture_not_full_game_boot": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

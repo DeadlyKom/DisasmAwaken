@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "producer_sha256": "d13ae0639e7726598e522376da79b186f25c2dd4a4dc2d759c5a6d511d96a778",
+  "source_sha256": {
+    "Source/ArchiveEngine/ApplyCombatInput.asm": "12ac108439f7fc4b46e478ae5564416acb353fc945ef5f4e748610a424860976",
+    "Source/ArchiveEngine/SelectFighterAction.asm": "e1a30c65657c92542184e947263d7d2fbbe3296e7bd356c54b2c3238a259f5b5"
+  },
+  "helper_sha256": {
+    "CheckFighterSelectorContract.py": "f32a5685b0f9233827a279a0751e3c29c64078e85a6c0ea60dabc1f05f8ad4db",
+    "CheckFighterRepeatFlags.py": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd"
+  },
+  "cases": 57024,
+  "paired_branches": {
+    "match/match": 2542,
+    "match/no_match": 1124,
+    "match/empty": 6486,
+    "no_match/match": 2606,
+    "no_match/no_match": 1164,
+    "no_match/empty": 6670,
+    "empty/match": 9108,
+    "empty/no_match": 4048,
+    "empty/empty": 23276
+  },
+  "input_action_pairs": 1296,
+  "input_patterns": 11,
+  "repeated_extra_branch_pairs": 4,
+  "empty_second_retains_changed_first_AF": 13156,
+  "all_registers_except_independent_T_checked": true,
+  "exact_simulator_write_sequence_checked": true,
+  "final_full_RAM_checked": true,
+  "final_temporary_stack_word": 17444,
+  "keyboard_ports_polled": false,
+  "full_key_pair_product": false,
+  "physical_bus_write_order_modelled": false,
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

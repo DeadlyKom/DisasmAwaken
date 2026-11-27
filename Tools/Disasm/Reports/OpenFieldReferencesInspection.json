@@ -1,13 +1,13 @@
 {
   "method": "lexical_named_field_reference_inventory",
-  "open_fields": 106,
+  "open_fields": 107,
   "scanned_files": 2442,
-  "structure_source_sha256": "998a439df749adddef0c95f8f1eba8f94738afb7f6a5a83a56df58b79d47e197",
+  "structure_source_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
   "source_script_sha256": "c9138945be913bc5fdcc7427b21e970479c69de6090a35421d299b8fb1cec7e7",
-  "source_set_sha256": "4cf699492327f1626688a532bab9bb0d101708866e9ebdeb907a21859d96ed83",
+  "source_set_sha256": "2251a1d9bd598e3b2e17a5a1db6eeace73582324ac148c6520d99f120e934354",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "fields_with_named_instruction_references": 10,
-  "fields_without_named_instruction_references": 96,
+  "fields_without_named_instruction_references": 97,
   "named_instruction_references": 132,
   "fields": [
     {
@@ -432,7 +432,7 @@
         },
         {
           "path": "Source/Station/RebuildInterface.asm",
-          "line": 98,
+          "line": 99,
           "code": "LD BC, @StationState.Items + FInterfaceItem.Flags",
           "registered_functions": [
             {
@@ -916,7 +916,7 @@
       "instruction_references": [
         {
           "path": "Source/D3D/ClipPreviewPolygon.asm",
-          "line": 41,
+          "line": 42,
           "code": "LD (@PreviewClipCorners.Value.SeenFlags), A",
           "registered_functions": [
             {
@@ -3163,7 +3163,7 @@
       "instruction_references": [
         {
           "path": "Source/D3D/InsertPreviewQueue.asm",
-          "line": 51,
+          "line": 54,
           "code": "OR (IX+@FPreviewQueueNode.Flags)",
           "registered_functions": [
             {
@@ -3175,7 +3175,7 @@
         },
         {
           "path": "Source/D3D/InsertPreviewQueue.asm",
-          "line": 82,
+          "line": 85,
           "code": "OR (IY+@FPreviewQueueNode.Flags)",
           "registered_functions": [
             {
@@ -3311,7 +3311,7 @@
         },
         {
           "path": "Source/D3D/RenderPreviewQueue.asm",
-          "line": 50,
+          "line": 53,
           "code": "LD (@PreviewDrawState.Value.Flags), DE",
           "registered_functions": [
             {
@@ -3323,7 +3323,7 @@
         },
         {
           "path": "Source/D3D/RenderPreviewQueue.asm",
-          "line": 87,
+          "line": 90,
           "code": "LD HL, @PreviewDrawState.Value.Flags",
           "registered_functions": [
             {
@@ -4015,7 +4015,7 @@
         },
         {
           "path": "Source/Action/DispatchObjectState.asm",
-          "line": 101,
+          "line": 104,
           "code": "LD (IX + @FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
@@ -4087,7 +4087,7 @@
         },
         {
           "path": "Source/Action/SpawnPeriodicClass3Record.asm",
-          "line": 97,
+          "line": 99,
           "code": "LD (IY + @FActionRecord.LinkFlags), #00",
           "registered_functions": [
             {
@@ -4459,7 +4459,7 @@
         },
         {
           "path": "Source/Action/SpawnPeriodicClass3Record.asm",
-          "line": 94,
+          "line": 96,
           "code": "LD (IY + @FActionRecord.Unknown11), @ActionPeriodicClass3Const.LinkedThreshold",
           "registered_functions": [
             {
@@ -4509,7 +4509,7 @@
       "other_code_references": [
         {
           "path": "Includes/Const/Include.inc",
-          "line": 1946,
+          "line": 1948,
           "code": "assert KindToAmount == #100 + FActionRecord.Unknown11 - FActionRecord.PickupKind",
           "registered_functions": []
         }
@@ -4984,7 +4984,7 @@
       "other_code_references": [
         {
           "path": "Includes/Const/Include.inc",
-          "line": 1947,
+          "line": 1949,
           "code": "assert HighToReuse == FActionRecord.ReuseByte - FActionRecord.Components.Component0.High",
           "registered_functions": []
         }
@@ -10739,301 +10739,301 @@
       "unresolved_dimension": "role_bits_or_usage_annotation",
       "qualified_names": [
         "FFighterPoseHeader.RepeatFlags",
-        "FighterPoseData.Group0048.RepeatFlags",
-        "FighterPoseData.Group00D8.RepeatFlags",
-        "FighterPoseData.Group015A.RepeatFlags",
-        "FighterPoseData.Group01DC.RepeatFlags",
-        "FighterPoseData.Group02CE.RepeatFlags",
-        "FighterPoseData.Group02E0.RepeatFlags",
-        "FighterPoseData.Group02F2.RepeatFlags",
-        "FighterPoseData.Group0304.RepeatFlags",
-        "FighterPoseData.Group0316.RepeatFlags",
-        "FighterPoseData.Group03D0.RepeatFlags",
-        "FighterPoseData.Group048A.RepeatFlags",
-        "FighterPoseData.Group04AA.RepeatFlags",
-        "FighterPoseData.Group04BC.RepeatFlags",
+        "FighterPoseData.AirKickBack.RepeatFlags",
+        "FighterPoseData.AirKickFwd.RepeatFlags",
+        "FighterPoseData.AirKickUp.RepeatFlags",
+        "FighterPoseData.AirPunchBack.RepeatFlags",
+        "FighterPoseData.AirPunchFwd.RepeatFlags",
+        "FighterPoseData.AirPunchUp.RepeatFlags",
+        "FighterPoseData.BackHighKick.RepeatFlags",
+        "FighterPoseData.BackLowKick.RepeatFlags",
+        "FighterPoseData.BlockDuck.RepeatFlags",
+        "FighterPoseData.BlockExit.RepeatFlags",
+        "FighterPoseData.BlockStand.RepeatFlags",
+        "FighterPoseData.ChainHiInit.RepeatFlags",
+        "FighterPoseData.ChainHigh.RepeatFlags",
+        "FighterPoseData.ChainLow.RepeatFlags",
+        "FighterPoseData.ChainLowInit.RepeatFlags",
+        "FighterPoseData.ChainRecover.RepeatFlags",
+        "FighterPoseData.DuckEnter.RepeatFlags",
+        "FighterPoseData.DuckExit.RepeatFlags",
+        "FighterPoseData.DuckHighKick.RepeatFlags",
+        "FighterPoseData.DuckHold.RepeatFlags",
+        "FighterPoseData.DuckLowKick.RepeatFlags",
+        "FighterPoseData.DuckPunch.RepeatFlags",
+        "FighterPoseData.DuckResume.RepeatFlags",
         "FighterPoseData.Group04DC.RepeatFlags",
-        "FighterPoseData.Group04EE.RepeatFlags",
-        "FighterPoseData.Group050E.RepeatFlags",
-        "FighterPoseData.Group0520.RepeatFlags",
-        "FighterPoseData.Group0540.RepeatFlags",
-        "FighterPoseData.Group058A.RepeatFlags",
-        "FighterPoseData.Group05D4.RepeatFlags",
-        "FighterPoseData.Group0602.RepeatFlags",
-        "FighterPoseData.Group0630.RepeatFlags",
-        "FighterPoseData.Group065E.RepeatFlags",
-        "FighterPoseData.Group069A.RepeatFlags",
-        "FighterPoseData.Group06D6.RepeatFlags",
-        "FighterPoseData.Group0704.RepeatFlags",
-        "FighterPoseData.Group0732.RepeatFlags",
-        "FighterPoseData.Group0744.RepeatFlags",
-        "FighterPoseData.Group0756.RepeatFlags",
-        "FighterPoseData.Group0768.RepeatFlags",
-        "FighterPoseData.Group084C.RepeatFlags",
-        "FighterPoseData.Group08F8.RepeatFlags",
-        "FighterPoseData.Group09A4.RepeatFlags",
-        "FighterPoseData.Group0A88.RepeatFlags",
-        "FighterPoseData.Group0B34.RepeatFlags",
-        "FighterPoseData.Group0BE0.RepeatFlags",
-        "FighterPoseData.Group0BF2.RepeatFlags"
+        "FighterPoseData.HighKick.RepeatFlags",
+        "FighterPoseData.HighPunch.RepeatFlags",
+        "FighterPoseData.Idle.RepeatFlags",
+        "FighterPoseData.JumpBack.RepeatFlags",
+        "FighterPoseData.JumpFwd.RepeatFlags",
+        "FighterPoseData.JumpUp.RepeatFlags",
+        "FighterPoseData.LowKick.RepeatFlags",
+        "FighterPoseData.LowPunch.RepeatFlags",
+        "FighterPoseData.PunchRecover.RepeatFlags",
+        "FighterPoseData.TurnBegin.RepeatFlags",
+        "FighterPoseData.TurnFinish.RepeatFlags",
+        "FighterPoseData.WalkBack.RepeatFlags",
+        "FighterPoseData.WalkFwd.RepeatFlags"
       ],
       "physical_instance_mentions": [
         {
-          "name": "FighterPoseData.Group0048",
+          "name": "FighterPoseData.Idle",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
           "line": 115,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group00D8",
+          "name": "FighterPoseData.WalkFwd",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
           "line": 233,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group015A",
+          "name": "FighterPoseData.WalkBack",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
           "line": 340,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group01DC",
+          "name": "FighterPoseData.JumpUp",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
           "line": 447,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group02CE",
+          "name": "FighterPoseData.DuckEnter",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 641,
+          "line": 642,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group02E0",
+          "name": "FighterPoseData.DuckResume",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 659,
+          "line": 661,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group02F2",
+          "name": "FighterPoseData.DuckHold",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 677,
+          "line": 680,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0304",
+          "name": "FighterPoseData.DuckExit",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 695,
+          "line": 699,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0316",
+          "name": "FighterPoseData.JumpFwd",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 714,
+          "line": 718,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group03D0",
+          "name": "FighterPoseData.JumpBack",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 865,
+          "line": 869,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group048A",
+          "name": "FighterPoseData.BlockStand",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1015,
+          "line": 1020,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group04AA",
+          "name": "FighterPoseData.BlockExit",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1044,
+          "line": 1050,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group04BC",
+          "name": "FighterPoseData.BlockDuck",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1062,
+          "line": 1069,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
           "name": "FighterPoseData.Group04DC",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1091,
+          "line": 1098,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group04EE",
+          "name": "FighterPoseData.LowPunch",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1109,
+          "line": 1117,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group050E",
+          "name": "FighterPoseData.PunchRecover",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1138,
+          "line": 1147,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0520",
+          "name": "FighterPoseData.HighPunch",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1156,
+          "line": 1166,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0540",
+          "name": "FighterPoseData.LowKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1185,
+          "line": 1196,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group058A",
+          "name": "FighterPoseData.HighKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1247,
+          "line": 1259,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group05D4",
+          "name": "FighterPoseData.DuckLowKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1309,
+          "line": 1322,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0602",
+          "name": "FighterPoseData.DuckHighKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1349,
+          "line": 1363,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0630",
+          "name": "FighterPoseData.DuckPunch",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1389,
+          "line": 1404,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group065E",
+          "name": "FighterPoseData.BackHighKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1429,
+          "line": 1445,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group069A",
+          "name": "FighterPoseData.BackLowKick",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1480,
+          "line": 1497,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group06D6",
+          "name": "FighterPoseData.ChainLow",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1531,
+          "line": 1549,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0704",
+          "name": "FighterPoseData.ChainHigh",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1571,
+          "line": 1590,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0732",
+          "name": "FighterPoseData.ChainRecover",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1611,
+          "line": 1631,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0744",
+          "name": "FighterPoseData.ChainLowInit",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1629,
+          "line": 1650,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0756",
+          "name": "FighterPoseData.ChainHiInit",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1647,
+          "line": 1669,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0768",
+          "name": "FighterPoseData.AirPunchUp",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1665,
+          "line": 1688,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group084C",
+          "name": "FighterPoseData.AirPunchFwd",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1848,
+          "line": 1872,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group08F8",
+          "name": "FighterPoseData.AirPunchBack",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 1987,
+          "line": 2012,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group09A4",
+          "name": "FighterPoseData.AirKickUp",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 2126,
+          "line": 2152,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0A88",
+          "name": "FighterPoseData.AirKickFwd",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 2309,
+          "line": 2336,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0B34",
+          "name": "FighterPoseData.AirKickBack",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 2448,
+          "line": 2476,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0BE0",
+          "name": "FighterPoseData.TurnBegin",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 2587,
+          "line": 2616,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         },
         {
-          "name": "FighterPoseData.Group0BF2",
+          "name": "FighterPoseData.TurnFinish",
           "path": "Source/Resources/39_BAR/PoseSequences.asm",
-          "line": 2605,
+          "line": 2635,
           "field_suffix": "RepeatFlags",
           "instance_type": "FFighterPoseHeader"
         }
@@ -11076,112 +11076,112 @@
         {
           "name": "ActionSpawnTemplates.End05",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 77,
+          "line": 78,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End04",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 90,
+          "line": 91,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End13",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 103,
+          "line": 104,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End03",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 116,
+          "line": 117,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End07",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 129,
+          "line": 130,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End06",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 142,
+          "line": 143,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End09",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 155,
+          "line": 156,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End10",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 168,
+          "line": 169,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End00",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 181,
+          "line": 182,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End15",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 194,
+          "line": 195,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End08",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 207,
+          "line": 208,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End12",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 220,
+          "line": 221,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End02",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 233,
+          "line": 234,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End01",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 246,
+          "line": 247,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End14",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 259,
+          "line": 260,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         },
         {
           "name": "ActionSpawnTemplates.End11",
           "path": "Source/Action/Data/SpawnTemplates.asm",
-          "line": 272,
+          "line": 273,
           "field_suffix": "Unknown00",
           "instance_type": "FSpawnTemplateEnd"
         }
@@ -11192,7 +11192,49 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2878,
+      "line": 2674,
+      "structure": "FClipDispatchPrefix",
+      "field": "SeenFlags",
+      "comment": "отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено",
+      "reasons": [
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation",
+      "qualified_names": [
+        "ActionClipDispatchPrefix.Value.SeenFlags",
+        "FClipDispatchPrefix.SeenFlags",
+        "ThreeDClipDispatchPrefix.Value.SeenFlags"
+      ],
+      "physical_instance_mentions": [
+        {
+          "name": "ActionClipDispatchPrefix.Value",
+          "path": "Source/Action/Data/ClipDispatchPrefix.asm",
+          "line": 6,
+          "field_suffix": "SeenFlags",
+          "instance_type": "FClipDispatchPrefix"
+        },
+        {
+          "name": "ThreeDClipDispatchPrefix.Value",
+          "path": "Source/ThreeD/Data/ClipDispatchPrefix.asm",
+          "line": 6,
+          "field_suffix": "SeenFlags",
+          "instance_type": "FClipDispatchPrefix"
+        }
+      ],
+      "instruction_references": [],
+      "other_code_references": [
+        {
+          "path": "Includes/Variables/Include.inc",
+          "line": 1702,
+          "code": "assert SeenFlags == @ActionClipDispatchPrefix.Value.SeenFlags",
+          "registered_functions": []
+        }
+      ],
+      "comment_reference_count": 0
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 2882,
       "structure": "FArchivedEyeState",
       "field": "EyeX",
       "comment": "EYE_X, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
@@ -11219,7 +11261,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2879,
+      "line": 2883,
       "structure": "FArchivedEyeState",
       "field": "EyeY",
       "comment": "EYE_Y, Low читает проверка, High копировщик, при счётчике >=10 оба условно записываются движением, роль и единицы не установлены",
@@ -11246,7 +11288,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2880,
+      "line": 2884,
       "structure": "FArchivedEyeState",
       "field": "EyeZ",
       "comment": "EYE_Z, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
@@ -11273,7 +11315,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2881,
+      "line": 2885,
       "structure": "FArchivedEyeState",
       "field": "StpA",
       "comment": "STPA, при счётчике >=10 условно читается проверкой верхних слов и записывается движением, штатная роль не установлена",
@@ -11300,7 +11342,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2882,
+      "line": 2886,
       "structure": "FArchivedEyeState",
       "field": "StpB",
       "comment": "STPB, при счётчике >=11 условно читается копировщиком и записывается движением, штатная роль не установлена",
@@ -11327,7 +11369,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2883,
+      "line": 2887,
       "structure": "FArchivedEyeState",
       "field": "StpG",
       "comment": "STPG, при счётчике >=11 условно читается копировщиком и записывается движением, штатная роль не установлена",
@@ -11354,7 +11396,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2990,
+      "line": 2994,
       "structure": "FRenderHeaderState",
       "field": "ModeBits",
       "comment": "бит 0 задаёт одноосный расчёт, RenderSceneFrame пишет 00 либо 01, смысл битов 7..1 не установлен",
@@ -11474,7 +11516,7 @@
         },
         {
           "path": "Source/Action/RenderSceneFrame.asm",
-          "line": 210,
+          "line": 212,
           "code": "LD (@ActionRenderHeader.Value.ModeBits), A",
           "registered_functions": [
             {
@@ -11593,7 +11635,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3050,
+      "line": 3054,
       "structure": "FActionNewsState",
       "field": "EndHour",
       "comment": "сохраняемая копия FStationNewsTransfer.EndHour, штатное применение в ACTION неизвестно",
@@ -11609,7 +11651,7 @@
         {
           "name": "ActionNewsState.Initial",
           "path": "Source/Action/Data/NewsState.asm",
-          "line": 15,
+          "line": 16,
           "field_suffix": "EndHour",
           "instance_type": "FActionNewsState"
         }
@@ -11620,7 +11662,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3051,
+      "line": 3055,
       "structure": "FActionNewsState",
       "field": "SystemWord0",
       "comment": "сохраняемая копия FStationNewsTransfer.SystemWord0, штатное применение в ACTION неизвестно",
@@ -11636,7 +11678,7 @@
         {
           "name": "ActionNewsState.Initial",
           "path": "Source/Action/Data/NewsState.asm",
-          "line": 15,
+          "line": 16,
           "field_suffix": "SystemWord0",
           "instance_type": "FActionNewsState"
         }
@@ -11647,7 +11689,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3052,
+      "line": 3056,
       "structure": "FActionNewsState",
       "field": "SystemWord1",
       "comment": "сохраняемая копия FStationNewsTransfer.SystemWord1, штатное применение в ACTION неизвестно",
@@ -11663,7 +11705,7 @@
         {
           "name": "ActionNewsState.Initial",
           "path": "Source/Action/Data/NewsState.asm",
-          "line": 15,
+          "line": 16,
           "field_suffix": "SystemWord1",
           "instance_type": "FActionNewsState"
         }
@@ -11674,7 +11716,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3053,
+      "line": 3057,
       "structure": "FActionNewsState",
       "field": "PlanetIndex",
       "comment": "сохраняемая копия FStationNewsTransfer.PlanetIndex, штатное применение в ACTION неизвестно",
@@ -11690,7 +11732,7 @@
         {
           "name": "ActionNewsState.Initial",
           "path": "Source/Action/Data/NewsState.asm",
-          "line": 15,
+          "line": 16,
           "field_suffix": "PlanetIndex",
           "instance_type": "FActionNewsState"
         }
@@ -11701,7 +11743,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3077,
+      "line": 3081,
       "structure": "FActionOrderRecord",
       "field": "Byte01",
       "comment": "байт тела по смещению 1, игровое назначение не доказано",
@@ -11741,28 +11783,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte01",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte01",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte01",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte01",
           "instance_type": "FActionOrderRecord"
         },
@@ -11916,11 +11958,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3078,
+      "line": 3082,
       "structure": "FActionOrderRecord",
       "field": "Byte02",
       "comment": "байт тела по смещению 2, игровое назначение не доказано",
@@ -11960,28 +12002,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte02",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte02",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte02",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte02",
           "instance_type": "FActionOrderRecord"
         },
@@ -12135,11 +12177,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3079,
+      "line": 3083,
       "structure": "FActionOrderRecord",
       "field": "Byte03",
       "comment": "байт тела по смещению 3, игровое назначение не доказано",
@@ -12179,28 +12221,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte03",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte03",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte03",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte03",
           "instance_type": "FActionOrderRecord"
         },
@@ -12354,11 +12396,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3080,
+      "line": 3084,
       "structure": "FActionOrderRecord",
       "field": "Byte04",
       "comment": "байт тела по смещению 4, игровое назначение не доказано",
@@ -12398,28 +12440,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte04",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte04",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte04",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte04",
           "instance_type": "FActionOrderRecord"
         },
@@ -12573,11 +12615,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3081,
+      "line": 3085,
       "structure": "FActionOrderRecord",
       "field": "Byte05",
       "comment": "байт тела по смещению 5, игровое назначение не доказано",
@@ -12617,28 +12659,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte05",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte05",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte05",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte05",
           "instance_type": "FActionOrderRecord"
         },
@@ -12792,11 +12834,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3082,
+      "line": 3086,
       "structure": "FActionOrderRecord",
       "field": "Byte06",
       "comment": "байт тела по смещению 6, игровое назначение не доказано",
@@ -12836,28 +12878,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte06",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte06",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte06",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte06",
           "instance_type": "FActionOrderRecord"
         },
@@ -13011,11 +13053,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3083,
+      "line": 3087,
       "structure": "FActionOrderRecord",
       "field": "Byte07",
       "comment": "байт тела по смещению 7, игровое назначение не доказано",
@@ -13055,28 +13097,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte07",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte07",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte07",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte07",
           "instance_type": "FActionOrderRecord"
         },
@@ -13230,11 +13272,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3084,
+      "line": 3088,
       "structure": "FActionOrderRecord",
       "field": "Byte08",
       "comment": "байт тела по смещению 8, игровое назначение не доказано",
@@ -13274,28 +13316,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte08",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte08",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte08",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte08",
           "instance_type": "FActionOrderRecord"
         },
@@ -13449,11 +13491,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3085,
+      "line": 3089,
       "structure": "FActionOrderRecord",
       "field": "Byte09",
       "comment": "байт тела по смещению 9, игровое назначение не доказано",
@@ -13493,28 +13535,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte09",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte09",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte09",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte09",
           "instance_type": "FActionOrderRecord"
         },
@@ -13668,11 +13710,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3086,
+      "line": 3090,
       "structure": "FActionOrderRecord",
       "field": "Byte10",
       "comment": "байт тела по смещению 10, игровое назначение не доказано",
@@ -13712,28 +13754,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte10",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte10",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte10",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte10",
           "instance_type": "FActionOrderRecord"
         },
@@ -13887,11 +13929,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3087,
+      "line": 3091,
       "structure": "FActionOrderRecord",
       "field": "Byte11",
       "comment": "байт тела по смещению 11, игровое назначение не доказано",
@@ -13931,28 +13973,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte11",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte11",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte11",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte11",
           "instance_type": "FActionOrderRecord"
         },
@@ -14106,11 +14148,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3088,
+      "line": 3092,
       "structure": "FActionOrderRecord",
       "field": "Byte12",
       "comment": "байт тела по смещению 12, игровое назначение не доказано",
@@ -14150,28 +14192,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte12",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte12",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte12",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte12",
           "instance_type": "FActionOrderRecord"
         },
@@ -14325,11 +14367,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3089,
+      "line": 3093,
       "structure": "FActionOrderRecord",
       "field": "Byte13",
       "comment": "байт тела по смещению 13, игровое назначение не доказано",
@@ -14369,28 +14411,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte13",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte13",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte13",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte13",
           "instance_type": "FActionOrderRecord"
         },
@@ -14544,11 +14586,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3090,
+      "line": 3094,
       "structure": "FActionOrderRecord",
       "field": "Byte14",
       "comment": "байт тела по смещению 14, игровое назначение не доказано",
@@ -14588,28 +14630,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte14",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte14",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte14",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte14",
           "instance_type": "FActionOrderRecord"
         },
@@ -14763,11 +14805,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3091,
+      "line": 3095,
       "structure": "FActionOrderRecord",
       "field": "Byte15",
       "comment": "байт тела по смещению 15, игровое назначение не доказано",
@@ -14807,28 +14849,28 @@
         {
           "name": "ActionDeliveryOrders.Order0",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 12,
+          "line": 13,
           "field_suffix": "Byte15",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order1",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 32,
+          "line": 33,
           "field_suffix": "Byte15",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order2",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 52,
+          "line": 53,
           "field_suffix": "Byte15",
           "instance_type": "FActionOrderRecord"
         },
         {
           "name": "ActionDeliveryOrders.Order3",
           "path": "Source/Action/Data/DeliveryOrders.asm",
-          "line": 74,
+          "line": 75,
           "field_suffix": "Byte15",
           "instance_type": "FActionOrderRecord"
         },
@@ -14982,11 +15024,11 @@
       ],
       "instruction_references": [],
       "other_code_references": [],
-      "comment_reference_count": 0
+      "comment_reference_count": 3
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3388,
+      "line": 3392,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd5",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 5, игровой выбор не установлен",
@@ -15133,7 +15175,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3389,
+      "line": 3393,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr5",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 5, игровой выбор не установлен",
@@ -15280,7 +15322,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3390,
+      "line": 3394,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd6",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 6, игровой выбор не установлен",
@@ -15427,7 +15469,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3391,
+      "line": 3395,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr6",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 6, игровой выбор не установлен",
@@ -15574,7 +15616,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3392,
+      "line": 3396,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd7",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 7, игровой выбор не установлен",
@@ -15721,7 +15763,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3393,
+      "line": 3397,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr7",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 7, игровой выбор не установлен",
@@ -15868,7 +15910,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3404,
+      "line": 3408,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd5",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 5, игровой выбор не установлен",
@@ -16015,7 +16057,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3405,
+      "line": 3409,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr5",
       "comment": "рисунок правого либо общего края, индекс заполнения 5, игровой выбор не установлен",
@@ -16162,7 +16204,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3406,
+      "line": 3410,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd6",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 6, игровой выбор не установлен",
@@ -16309,7 +16351,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3407,
+      "line": 3411,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr6",
       "comment": "рисунок правого либо общего края, индекс заполнения 6, игровой выбор не установлен",
@@ -16456,7 +16498,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3408,
+      "line": 3412,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd7",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 7, игровой выбор не установлен",
@@ -16603,7 +16645,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3409,
+      "line": 3413,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr7",
       "comment": "рисунок правого либо общего края, индекс заполнения 7, игровой выбор не установлен",
@@ -16750,7 +16792,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3503,
+      "line": 3507,
       "structure": "FStationShipTradeRow",
       "field": "Unknown03",
       "comment": "скорость из CNKR, LANG i условно читает и изменяет поле, штатная роль и единицы не установлены",
@@ -16773,49 +16815,49 @@
         {
           "name": "StationShipTradeRows.Ship0",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 8,
+          "line": 9,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship1",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 16,
+          "line": 18,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship2",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 24,
+          "line": 26,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship3",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 32,
+          "line": 35,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship4",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 40,
+          "line": 44,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship5",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 48,
+          "line": 53,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         },
         {
           "name": "StationShipTradeRows.Ship6",
           "path": "Source/Station/Data/ShipTradeRows.asm",
-          "line": 56,
+          "line": 62,
           "field_suffix": "Unknown03",
           "instance_type": "FStationShipTradeRow"
         }
@@ -16826,7 +16868,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3513,
+      "line": 3517,
       "structure": "FStationSkimmerTradeRow",
       "field": "Unknown00",
       "comment": "тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена",
@@ -16846,28 +16888,28 @@
         {
           "name": "StationSkimmerTradeRows.Skimmer0",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 11,
+          "line": 12,
           "field_suffix": "Unknown00",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer1",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 19,
+          "line": 20,
           "field_suffix": "Unknown00",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer2",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 27,
+          "line": 28,
           "field_suffix": "Unknown00",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer3",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 35,
+          "line": 36,
           "field_suffix": "Unknown00",
           "instance_type": "FStationSkimmerTradeRow"
         }
@@ -16878,7 +16920,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3515,
+      "line": 3519,
       "structure": "FStationSkimmerTradeRow",
       "field": "Unknown03",
       "comment": "скорость из CNSK, LANG i читает условно, ComputeWeightedLoad читает строки 1..3, штатная роль и единицы не установлены",
@@ -16898,28 +16940,28 @@
         {
           "name": "StationSkimmerTradeRows.Skimmer0",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 11,
+          "line": 12,
           "field_suffix": "Unknown03",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer1",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 19,
+          "line": 20,
           "field_suffix": "Unknown03",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer2",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 27,
+          "line": 28,
           "field_suffix": "Unknown03",
           "instance_type": "FStationSkimmerTradeRow"
         },
         {
           "name": "StationSkimmerTradeRows.Skimmer3",
           "path": "Source/Station/Data/SkimmerTradeRows.asm",
-          "line": 35,
+          "line": 36,
           "field_suffix": "Unknown03",
           "instance_type": "FStationSkimmerTradeRow"
         }
@@ -16930,7 +16972,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3692,
+      "line": 3696,
       "structure": "FArchivedPlayerPanelWord",
       "field": "Value",
       "comment": "при прямом IX=PLAYER байты задают фазу 0 и фазу 1 с поправкой 128, самостоятельное штатное назначение не установлено",
@@ -16957,7 +16999,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3702,
+      "line": 3706,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte0",
       "comment": "условная запись через BC либо параметр Unknown11 при обработке PLAYER как груза, штатное назначение неизвестно",
@@ -16984,7 +17026,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3704,
+      "line": 3708,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte2",
       "comment": "при обработке PLAYER как груза получает EffectReserve=#14, штатное назначение неизвестно",
@@ -17011,7 +17053,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3791,
+      "line": 3795,
       "structure": "FArchiveEngineScene",
       "field": "SourceRows",
       "comment": "203 строки исходного фона, штатный потребитель размера не установлен, при ошибочной геометрии читается как маска и рисунок",
@@ -17038,7 +17080,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3794,
+      "line": 3798,
       "structure": "FArchiveEngineScene",
       "field": "Unknown0B",
       "comment": "исходный ноль, при ошибочной геометрии читается как рисунок, штатное назначение неизвестно",
@@ -17066,7 +17108,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3836,
+      "line": 3840,
       "structure": "FArchiveEngineFighter",
       "field": "Unknown08",
       "comment": "байт после PreviousWidth, исходный ноль, условный пиксельный источник, штатная роль не установлена",
@@ -17084,14 +17126,14 @@
         {
           "name": "ArchiveFighters.First",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 3,
+          "line": 6,
           "field_suffix": "Unknown08",
           "instance_type": "FArchiveEngineFighter"
         },
         {
           "name": "ArchiveFighters.Second",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 117,
+          "line": 120,
           "field_suffix": "Unknown08",
           "instance_type": "FArchiveEngineFighter"
         }
@@ -17102,7 +17144,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3838,
+      "line": 3842,
       "structure": "FArchiveEngineFighter",
       "field": "Unknown0A",
       "comment": "байт после PreviousHeight, исходный ноль, условный пиксельный источник, штатная роль не установлена",
@@ -17120,14 +17162,14 @@
         {
           "name": "ArchiveFighters.First",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 3,
+          "line": 6,
           "field_suffix": "Unknown0A",
           "instance_type": "FArchiveEngineFighter"
         },
         {
           "name": "ArchiveFighters.Second",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 117,
+          "line": 120,
           "field_suffix": "Unknown0A",
           "instance_type": "FArchiveEngineFighter"
         }
@@ -17138,7 +17180,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3856,
+      "line": 3860,
       "structure": "FArchiveEngineFighter",
       "field": "ActionFlags",
       "comment": "флаг, бит 6 включает повтор с RepeatStep, смысл битов 7 и 5..0 не установлен",
@@ -17155,14 +17197,14 @@
         {
           "name": "ArchiveFighters.First",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 3,
+          "line": 6,
           "field_suffix": "ActionFlags",
           "instance_type": "FArchiveEngineFighter"
         },
         {
           "name": "ArchiveFighters.Second",
           "path": "Source/ArchiveEngine/Data/Fighters.asm",
-          "line": 117,
+          "line": 120,
           "field_suffix": "ActionFlags",
           "instance_type": "FArchiveEngineFighter"
         }
@@ -17192,7 +17234,7 @@
         "structure": "FArchivedEyeState",
         "field": "EyeX",
         "path": "Includes/Structs/Include.inc",
-        "line": 2878,
+        "line": 2882,
         "comment": "EYE_X, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
         "also_has_unresolved_role_annotation": true,
         "semantic_closure_proved": false
@@ -17201,7 +17243,7 @@
         "structure": "FArchivedEyeState",
         "field": "EyeY",
         "path": "Includes/Structs/Include.inc",
-        "line": 2879,
+        "line": 2883,
         "comment": "EYE_Y, Low читает проверка, High копировщик, при счётчике >=10 оба условно записываются движением, роль и единицы не установлены",
         "also_has_unresolved_role_annotation": true,
         "semantic_closure_proved": false
@@ -17210,7 +17252,7 @@
         "structure": "FArchivedEyeState",
         "field": "EyeZ",
         "path": "Includes/Structs/Include.inc",
-        "line": 2880,
+        "line": 2884,
         "comment": "EYE_Z, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
         "also_has_unresolved_role_annotation": true,
         "semantic_closure_proved": false
@@ -17219,7 +17261,7 @@
         "structure": "FStationShipTradeRow",
         "field": "Unknown03",
         "path": "Includes/Structs/Include.inc",
-        "line": 3503,
+        "line": 3507,
         "comment": "скорость из CNKR, LANG i условно читает и изменяет поле, штатная роль и единицы не установлены",
         "also_has_unresolved_role_annotation": true,
         "semantic_closure_proved": false
@@ -17228,7 +17270,7 @@
         "structure": "FStationSkimmerTradeRow",
         "field": "Unknown03",
         "path": "Includes/Structs/Include.inc",
-        "line": 3515,
+        "line": 3519,
         "comment": "скорость из CNSK, LANG i читает условно, ComputeWeightedLoad читает строки 1..3, штатная роль и единицы не установлены",
         "also_has_unresolved_role_annotation": true,
         "semantic_closure_proved": false

@@ -1,0 +1,2573 @@
+{
+  "inventory_complete": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "ca61710de4f0304df08cb0989fbbb280be902993ff4c5d864c3d0c4f8ba1dc58",
+  "physical_source_checks": [
+    {
+      "region": "ArchiveStart",
+      "driver": "Source/Files/47_START.inc",
+      "original_physical_sha256": "2cb9d7b7b3660f0a1fc78b0482c54564218fa4b5953217407d10729781f9fde8",
+      "instructions": 12077,
+      "structured_bytes": 1144,
+      "entry_files": 53
+    },
+    {
+      "region": "ArchiveRun",
+      "driver": "Source/Files/45_RUN.inc",
+      "original_physical_sha256": "6177f09f1b723ce97e5722e395338bfb7f7b708dc5a699c2f6bdf72d1cc434c6",
+      "instructions": 491,
+      "structured_bytes": 47,
+      "entry_files": 28
+    },
+    {
+      "region": "ArchiveEngine",
+      "driver": "Source/Files/46_ENGINE.inc",
+      "original_physical_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+      "instructions": 1325,
+      "structured_bytes": 653,
+      "entry_files": 71
+    }
+  ],
+  "entry_files": 152,
+  "entries_with_all_header_sections": 152,
+  "entries_with_missing_header_sections": 0,
+  "missing_section_counts": {},
+  "all_entry_header_sections_present": true,
+  "missing_headers": [],
+  "entries": [
+    {
+      "path": "Source/ArchiveStart/ApplyEndMasks.asm",
+      "entry": "ArchiveStart.ApplyEndMasks.Entry",
+      "source_sha256": "74cbf16ad68ed49d530142a1785a85ea4048a848409e8c1cb6b2cf7725867448",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ApplyLayerMasks.asm",
+      "entry": "ArchiveStart.ApplyLayerMasks.Entry",
+      "source_sha256": "69295b77e6821077398fed0eaaf003e589ade3483b7a42cf1874c83921de1aac",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ApplyMaskTile.asm",
+      "entry": "ArchiveStart.ApplyMaskTile.Entry",
+      "source_sha256": "0a1327e67e077634f269df4e0fe671d3d87a7960ce2098746fdeff7bb8356e98",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ApplyOffsetTile.asm",
+      "entry": "ArchiveStart.ApplyOffsetTile.Entry",
+      "source_sha256": "f2567aab3e7814dba267e169e4a8d8c5284872205c6357bc27ca74017e72a3b5",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ApplySelectorKey.asm",
+      "entry": "ArchiveStart.ApplySelectorKey.Entry",
+      "source_sha256": "227941499ccebda4da0481b3c04e638795ec6a76337b81380c936a0fb3711e7f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/BlendLayerTile.asm",
+      "entry": "ArchiveStart.BlendLayerTile.Entry",
+      "source_sha256": "a614a028663a0440d408d4d8f5c5d4e9f189fc35e3efd6fed72ca566ca46363f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CalculateLayerOrigin.asm",
+      "entry": "ArchiveStart.CalculateLayerOrigin.Entry",
+      "source_sha256": "3063dd9500e4aeea47c321e3212c7878e20f7f03e51600f6bd38a655f34ccabf",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CommitLeftRoute.asm",
+      "entry": "ArchiveStart.CommitLeftRoute.Entry",
+      "source_sha256": "a379b76da7857df06b5af87f0ba42d3a11c815a0bf39d1884b6fdd0f902d4f82",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CommitRightRoute.asm",
+      "entry": "ArchiveStart.CommitRightRoute.Entry",
+      "source_sha256": "2ff1aab82a608aa22d12efc9f714d6b2152cecae5d2f4f9f53f9e96ee5a71917",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CopyLeftStrip.asm",
+      "entry": "ArchiveStart.CopyLeftStrip.Entry",
+      "source_sha256": "ec12dca7321eecaf8785f69f8d5108ba6431d3748ddbfdd50fe9dfa2299b6cd7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CopyRightStrip.asm",
+      "entry": "ArchiveStart.CopyRightStrip.Entry",
+      "source_sha256": "0d225f4c363eaeba860a049678816351ef91aa7b29c4b89596b31f300db912c7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/CopyRouteDescriptor.asm",
+      "entry": "ArchiveStart.CopyRouteDescriptor.Entry",
+      "source_sha256": "76ba186bae719c99907ee3de9f8e2cbe77b33910d0da067fb59ebd709b83da15",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawFirstLayer.asm",
+      "entry": "ArchiveStart.DrawFirstLayer.Entry",
+      "source_sha256": "12833f7ea9c48ec220f4ce79c189617dd3162e49b331374c652c4eb9e7e980f2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawLeftDirect.asm",
+      "entry": "ArchiveStart.DrawLeftDirect.Entry",
+      "source_sha256": "013501fce463dae11c4d59bbc9624f087db1d3dcc51169564fda47009157760f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawLeftStaged.asm",
+      "entry": "ArchiveStart.DrawLeftStaged.Entry",
+      "source_sha256": "4baf06d146ff9211b757f2d06268037cc27ad25c8faa1b0c9becf671f0800fba",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawRightDirect.asm",
+      "entry": "ArchiveStart.DrawRightDirect.Entry",
+      "source_sha256": "d00af317ca071494b6c4724f6586f12f2c0d23bb57297d84da2b8d532c331f32",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawRightStaged.asm",
+      "entry": "ArchiveStart.DrawRightStaged.Entry",
+      "source_sha256": "9e6510b6115993fc791a08ad12df16530b94e26f84aecfe48c1c56dc3c8cef96",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawSecondLayer.asm",
+      "entry": "ArchiveStart.DrawSecondLayer.Entry",
+      "source_sha256": "7dcda6519dd02d336765085708a228d117129506dea5ec4ce37509bfab6eaaa6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/DrawThirdLayer.asm",
+      "entry": "ArchiveStart.DrawThirdLayer.Entry",
+      "source_sha256": "6638d6f95d9a7ec184ecad4d8f8fd3a5f51b0f8a71fa80579f0ab4cf5592ea99",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/FillLayerAttributes.asm",
+      "entry": "ArchiveStart.FillLayerAttributes.Entry",
+      "source_sha256": "8322da1656e94bf3d0634b5d691d8c5493cddedc5566d1122b9cc11a7d27d8d6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/FirstLayerProgram.asm",
+      "entry": "ArchiveStartLayerPrograms.First.Entry",
+      "source_sha256": "7f51e38ea93c28ae08ec02beb19b061d7b8f13b6f1efb1fe166bb28060a18658",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/FrameInterrupt.asm",
+      "entry": "ArchiveStart.FrameInterrupt.Entry",
+      "source_sha256": "4ac0aaa38f87b0ed13580606d500ec14a1a408231a29d65bceb18e9c5948eaa2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/HandleBankFrame.asm",
+      "entry": "ArchiveStart.HandleBankFrame.Entry",
+      "source_sha256": "1f13a815e94dece7c8acfb14e3b85845d38264613a3eba406dddf609afdba907",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/LoadBankFile.asm",
+      "entry": "ArchiveStart.LoadBankFile.Entry",
+      "source_sha256": "157ad65333910b1fc73c003f775cc3d0e53047ad6c2475938de752d78cde32de",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/LoadBanks.asm",
+      "entry": "ArchiveStart.LoadBanks.Entry",
+      "source_sha256": "00e0734bd479c38d765daddbc2cebca1298293b8a5c3758bddfca22b23bc4085",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/LoadChooseScreen.asm",
+      "entry": "ArchiveStart.LoadChooseScreen.Entry",
+      "source_sha256": "497e9cb63d7914537afcfcdaf7739fdb07da80fb990c37b2624b72ea3ee1354e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/LoadEngine.asm",
+      "entry": "ArchiveStart.LoadEngine.Entry",
+      "source_sha256": "899691ef52ad8521517080d236482874f2df71f462a3d5af3ebda24da19f94b4",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/MultiplyByteWord.asm",
+      "entry": "ArchiveStart.MultiplyByteWord.Entry",
+      "source_sha256": "a3d2743f91741206c515ee8816d61e7ba967018a6a0f2dfb708ca1f3bf09f6a6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/NextStripRow.asm",
+      "entry": "ArchiveStart.NextStripRow.Entry",
+      "source_sha256": "6a6b8ca52f45f2f17e2c5d5e1eafa304c25596f9ebcb86d7a2c4d6977ab73d6a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/OutputThroughDos.asm",
+      "entry": "ArchiveStart.OutputThroughDos.Entry",
+      "source_sha256": "6610f2a058fabcfce35ca4decf32a0b1e711ca48c6ec60fdf6852b877a08c6ac",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/PrepareLeftLayerUpdate.asm",
+      "entry": "ArchiveStart.PrepareLeftLayerUpdate.Entry",
+      "source_sha256": "cc4782e7038a16717c9623d62ad925b785171b20e6cfc6039188a956fd1c2f20",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/PrepareRightLayerUpdate.asm",
+      "entry": "ArchiveStart.PrepareRightLayerUpdate.Entry",
+      "source_sha256": "de858bd27ccf0178cc9ed07c424d70f15f1a7058069e751270dce375fac461b3",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/RebuildLayerMasks.asm",
+      "entry": "ArchiveStart.RebuildLayerMasks.Entry",
+      "source_sha256": "2b3fab1eafb6e551dea3d3e4cc6b936bcbb63643356e84b3910a28c3f0cfe8ea",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/RedrawLayerSelection.asm",
+      "entry": "ArchiveStart.RedrawLayerSelection.Entry",
+      "source_sha256": "753e507341e8949694d8f16cba91ba5306574a0ea6f0ae5cfc991d2fa4e65aa2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ResolveStrip.asm",
+      "entry": "ArchiveStart.ResolveStrip.Entry",
+      "source_sha256": "3463b0f057f241fd403861241379f52db6f8718834adae3ea63e31b100378af8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/RestoreLayerStack.asm",
+      "entry": "ArchiveStart.RestoreLayerStack.Entry",
+      "source_sha256": "971d67ba309ce11b74ee8bd1cf88883516b7583119794ac80ec6cf5b43a14fdd",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/RunBankMenu.asm",
+      "entry": "ArchiveStart.RunBankMenu.Entry",
+      "source_sha256": "224bc3701d3d332766df0d0ed999b74ae0a29eef208653bb45d2024e049f4d7d",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ScanLeftKeys.asm",
+      "entry": "ArchiveStart.ScanLeftKeys.Entry",
+      "source_sha256": "9e5b75d5aa0417eac38aede964dfd6fd1563ec7c4f432338e070d352690eee1c",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ScanRightKeys.asm",
+      "entry": "ArchiveStart.ScanRightKeys.Entry",
+      "source_sha256": "ef757e6fe1b4fe051e0b125635ae9d0265991052e5b0c53f4c09f73586928af5",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SecondLayerProgram.asm",
+      "entry": "ArchiveStartLayerPrograms.Second.Entry",
+      "source_sha256": "c0578985de5cf03ddd101c9a32f9168dee8cbde44654ca05a0f8128f171471f7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectAtmPage.asm",
+      "entry": "ArchiveStart.SelectAtmPage.Entry",
+      "source_sha256": "b70de328019b0d4e89821d4cdd5edc7a8666a4950a9a95f212a98427c626e06e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectBankIndex.asm",
+      "entry": "ArchiveStart.SelectBankIndex.Entry",
+      "source_sha256": "f4fc5a4f43d8199af1422311545be3cd2fb9e988003934ea7fcca2100aad2787",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectPage.asm",
+      "entry": "ArchiveStart.SelectPage.Dispatch",
+      "source_sha256": "6a094c41e4af1abe94f8347dadeeb22bcd4d270fecd941587b7ceddf4cc12e93",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectPentagonPage.asm",
+      "entry": "ArchiveStart.SelectPentagonPage.Entry",
+      "source_sha256": "85da8bd65c48384c1a9c120f1287284bca0b5d861a8b51965a340e335dcbf6d8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectScorpionPage.asm",
+      "entry": "ArchiveStart.SelectScorpionPage.Entry",
+      "source_sha256": "b6839bcab1b9600733d0a3581b9674dc707a22d1dceea1024e93bf0ef75b23fe",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SelectScreenForDraw.asm",
+      "entry": "ArchiveStart.SelectScreenForDraw.Entry",
+      "source_sha256": "aec56eea8687bb61b9778ae9e0f4d8df69cf16c877822708fc353c8dfcab469e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/SetupInterrupts.asm",
+      "entry": "ArchiveStart.SetupInterrupts.Entry",
+      "source_sha256": "7233e9629650b285deabf7fc20f78884501931e0e31b16d441f16d45e45c2d34",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ShowScreen.asm",
+      "entry": "ArchiveStart.ShowScreen.Entry",
+      "source_sha256": "4f21fe1ddeea4012e33f81477986b79b37aa2b99ebabf8de81066dbb97aa4366",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/StageLeftStrip.asm",
+      "entry": "ArchiveStart.StageLeftStrip.Entry",
+      "source_sha256": "3318df31ed57cf666ab9129751c3407f9735fc4124fac86cee673d6f61422282",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/StageRightStrip.asm",
+      "entry": "ArchiveStart.StageRightStrip.Entry",
+      "source_sha256": "8687b7137fb07dcfa591e7769c1dd7c27ff990dce9cf1d84c45b431125a21743",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/ThirdLayerProgram.asm",
+      "entry": "ArchiveStartLayerPrograms.Third.Entry",
+      "source_sha256": "42bf6c57e2f3a2d7cb8101e0ee45b0d11580fb2d5460bfb69235ce9489e282b7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/WriteLastLayerTiles.asm",
+      "entry": "ArchiveStart.WriteLastLayerTiles.Entry",
+      "source_sha256": "38f0e8233a243a37c9d7659e8b2022c5be51591d4645435268dbe21290dd0d76",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveStart/WriteLayerVariant.asm",
+      "entry": "ArchiveStart.WriteLayerVariant.Entry",
+      "source_sha256": "4a29faeed809ef28911c777b3b7fc460051a5093481f32c6ea040b015cf0fbeb",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ClearMarkerColumn.asm",
+      "entry": "ArchiveRun.ClearMarkerColumn.Entry",
+      "source_sha256": "201b7e1a0751d083f1ebc164222869572d6fc04970593c7a39dac845f4f68af3",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ClearSelectedScreen.asm",
+      "entry": "ArchiveRun.ClearSelectedScreen.Entry",
+      "source_sha256": "44fa2c44448b6281ffbbd68f35af94cb7586185edb7ef5b009c067ec4c4a0e80",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ClearSelectionMarker.asm",
+      "entry": "ArchiveRun.ClearSelectionMarker.Entry",
+      "source_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/CopyScreen.asm",
+      "entry": "ArchiveRun.CopyScreen.Entry",
+      "source_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/CycleMemoryMode.asm",
+      "entry": "ArchiveRun.CycleMemoryMode.Entry",
+      "source_sha256": "a954d70fa4bcd7d5666b57c00a1b2aeea74105a47df96b9ce76ff7bce1d107b4",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/EnableMenuInterrupts.asm",
+      "entry": "ArchiveRun.EnableMenuInterrupts.Entry",
+      "source_sha256": "0d61afdecb2422c2491ebb9531345bdf0a6c4968ae60d06eeb3982756800ba32",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/FindModeCaption.asm",
+      "entry": "ArchiveRun.FindModeCaption.Entry",
+      "source_sha256": "77fc64ce3b6ceeaf7af9356699862c487e5507fab1f34b35187a9cfb46ad8cd6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/FindSelectionMarker.asm",
+      "entry": "ArchiveRun.FindSelectionMarker.Entry",
+      "source_sha256": "0473fe9dd3d2fa9289ca8db52e9669da36cc965c6ee28d020e7a85a4428fd3eb",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/FinishMenuText.asm",
+      "entry": "ArchiveRun.FinishMenuText.Entry",
+      "source_sha256": "9aafaabdbaff8e4d210ae49f8a88ff0eb7d1336c99a980429bfc47ff4b7cae58",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/InvokeSelection.asm",
+      "entry": "ArchiveRun.InvokeSelection.Entry",
+      "source_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/LoadStartFile.asm",
+      "entry": "ArchiveRun.LoadStartFile.Entry",
+      "source_sha256": "c761bbbdc46f9b4685976fe8cbe3493f583d618a60bbb0f0995641d276cca1f7",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/MenuInterrupt.asm",
+      "entry": "ArchiveRun.MenuInterrupt.Entry",
+      "source_sha256": "4fe79e248810045ab68fa8772a48c3a17eb8f00bc9b46cfa92425c8724efd6b0",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/MoveSelectionDown.asm",
+      "entry": "ArchiveRun.MoveSelectionDown.Entry",
+      "source_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/MoveSelectionUp.asm",
+      "entry": "ArchiveRun.MoveSelectionUp.Entry",
+      "source_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/NextBitmapRowDE.asm",
+      "entry": "ArchiveRun.NextBitmapRowDE.Entry",
+      "source_sha256": "f948d798037a6347b06161cb7de276c4af6331f452839eebaec58ba50e940b43",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/NextBitmapRowHL.asm",
+      "entry": "ArchiveRun.NextBitmapRowHL.Entry",
+      "source_sha256": "c6597c2097f1adb15d9080d2509b71f04f0e73a1b12021554485a50e7f744c62",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/PixelAddress.asm",
+      "entry": "ArchiveRun.PixelAddress.Entry",
+      "source_sha256": "bbb05646fbd087d1b19bcbfdec3672a1d10c8e17a9d47c99eb8cb054dfa42830",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/PrevBitmapRowHL.asm",
+      "entry": "ArchiveRun.PrevBitmapRowHL.Entry",
+      "source_sha256": "ea54155b52ff85326267279293c7cbde9a238a6f38f659a69df0b421b84e8861",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/RenderMenu.asm",
+      "entry": "ArchiveRun.RenderMenu.Entry",
+      "source_sha256": "e4094fc44a1b3f814bfdbdc1d98180c00b9bad4b56179ceeaa48d8a3fc156129",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/RunMenu.asm",
+      "entry": "ArchiveRun.RunMenu.Entry",
+      "source_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/SelectDrawingScreen.asm",
+      "entry": "ArchiveRun.SelectDrawingScreen.Entry",
+      "source_sha256": "bcdf011858c1e748a090b1354c23a1804ac0925f5ccc4bbed4a4e4064add48c1",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/SetVisibleScreen.asm",
+      "entry": "ArchiveRun.SetVisibleScreen.Entry",
+      "source_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ShowMainMenu.asm",
+      "entry": "ArchiveRun.ShowMainMenu.Entry",
+      "source_sha256": "f44099bffe3c7fb8e8699feebd4223f40b774be72cbe62baebd51715ec57dfc2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ShowOptions.asm",
+      "entry": "ArchiveRun.ShowOptions.Entry",
+      "source_sha256": "eb394c4c92c59ceb68e946ebdb94f4e05eef1e673628d206662f5f4295f21ea2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/ToggleSelectionMarker.asm",
+      "entry": "ArchiveRun.ToggleSelectionMarker.Entry",
+      "source_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/XorMarkerColumn.asm",
+      "entry": "ArchiveRun.XorMarkerColumn.Entry",
+      "source_sha256": "135d47a53351999b4046db0d9b32ab7a209b8e2fb1b97b04aa7087e98507e52c",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/XorMenuText.asm",
+      "entry": "ArchiveRun.XorMenuText.Entry",
+      "source_sha256": "34dff69148bf5368479449bbbfcc5a450e7bf212d10c43551d952816a8bdd133",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveRun/XorModeCaption.asm",
+      "entry": "ArchiveRun.XorModeCaption.Entry",
+      "source_sha256": "c579abb81c1624672c7d3473bbe3491f4e190f00a0d6235a4393ea23b1ce599f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/AccumulateVerticalOffset.asm",
+      "entry": "ArchiveEngine.AccumulateVerticalOffset.Entry",
+      "source_sha256": "cfa0846e083bb889f0abd8c5cb30bb01a1db84cf577c279fa6ceea47184f097d",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/AdvanceFighterFrames.asm",
+      "entry": "ArchiveEngine.AdvanceFighterFrames.Entry",
+      "source_sha256": "b602553903d6b9bb1b85f4710215b33a2f212d991aaeb57ab4de8f95e13b543a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/AdvanceFighterStep.asm",
+      "entry": "ArchiveEngine.AdvanceFighterStep.Entry",
+      "source_sha256": "d7503bfe5e529609812f3435f745dd29dc046cb7322c711f6e640b0574bdfa35",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ApplyCombatInput.asm",
+      "entry": "ArchiveEngine.ApplyCombatInput.Entry",
+      "source_sha256": "12ac108439f7fc4b46e478ae5564416acb353fc945ef5f4e748610a424860976",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ApplyFighterAction.asm",
+      "entry": "ArchiveEngine.ApplyFighterAction.Entry",
+      "source_sha256": "3325c158a7adc8ff862d0ef296c2c1f56d74e417ba92c5a06072d9d085351a13",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ApplyFighterFrames.asm",
+      "entry": "ArchiveEngine.ApplyFighterFrames.Entry",
+      "source_sha256": "d695ed60e3a4ad8b942cf3224fc2d90ba6cf003084aa7a5ff8d3f091bdcf0101",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ApplyFighterStep.asm",
+      "entry": "ArchiveEngine.ApplyFighterStep.Entry",
+      "source_sha256": "81f86691c03dc580c66919e54ac060200d51dddfa285b18c950397b3438bbe3e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ApplySideDelta.asm",
+      "entry": "ArchiveEngine.ApplySideDelta.Entry",
+      "source_sha256": "9ed55ab430731239f59e09067f2b68e47655e2884af4a6e947c277809e5fa3fc",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/BuildMirrorTable.asm",
+      "entry": "ArchiveEngine.BuildMirrorTable.Entry",
+      "source_sha256": "b884d3c3f8612401cd0b6ca3f7691c8c179262f153baa7f922a4b0288bb9c364",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CalculateTimerAddress.asm",
+      "entry": "ArchiveEngine.CalculateTimerAddress.Entry",
+      "source_sha256": "240b7f2c8fb83a8ffcdc9aafcc292d1d77ba692660d29a001990d9458fa8333a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CheckFirstFacing.asm",
+      "entry": "ArchiveEngine.CheckFirstFacing.Entry",
+      "source_sha256": "e639f38c719be7fbf3689af4a8881e93d0eee17b1d6bcd46130126fdf630ec7c",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CheckSecondFacing.asm",
+      "entry": "ArchiveEngine.CheckSecondFacing.Entry",
+      "source_sha256": "bfd62431b4ca3f966210f7b26eb20464719e1949b59164c501c61877ac782fa6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ClampAtLeft.asm",
+      "entry": "ArchiveEngine.ClampAtLeft.Entry",
+      "source_sha256": "a3f8d93ef6552a1deb9d10c9f23f338f49d10e07ba9d23558fb4ef177d32c21e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ClampAtRight.asm",
+      "entry": "ArchiveEngine.ClampAtRight.Entry",
+      "source_sha256": "9e0f8ea1b699828bcd7bb1a8e1da27bc807ca50e3ac987351c20200a2fd7aec1",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ClearShadowScreen.asm",
+      "entry": "ArchiveEngine.ClearShadowScreen.Entry",
+      "source_sha256": "03726275573fa6668ff5aab3aca8208a210923fb46af4cd512d1ea21003996c2",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CollectCombatInput.asm",
+      "entry": "ArchiveEngine.CollectCombatInput.Entry",
+      "source_sha256": "c92ed7fd6215ba00fc178fcc04b483fe2e716fc913d24509fffabe13c2849505",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CompareFighterPositions.asm",
+      "entry": "ArchiveEngine.CompareFighterPositions.Entry",
+      "source_sha256": "cac4def0db81df3ea3501e4e8c3bc086da4655375cec754d157edabdbc5de02b",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ComposeCombatFrame.asm",
+      "entry": "ArchiveEngine.ComposeCombatFrame.Entry",
+      "source_sha256": "94bb547372945ea42ba83f234319f68b13368291505ea3c3302db1af98417051",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CopyMeterBitmap.asm",
+      "entry": "ArchiveEngine.CopyMeterBitmap.Entry",
+      "source_sha256": "940cf2b79905c53cc380e461a3d56c7e58e26c75c7aaa1bd1990d158ec39c1f8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/CopyViewportRows.asm",
+      "entry": "ArchiveEngine.CopyViewportRows.Entry",
+      "source_sha256": "d9616e737546e75de874e5e98b1a5d533a3961a002a90189cd1daaac56e35dbb",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/DecreaseViewY.asm",
+      "entry": "ArchiveEngine.DecreaseViewY.Entry",
+      "source_sha256": "d38719218fa108f5ec179c73ec9aea5a0ae17b25efb9d73b3e5e61350628c432",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/DrawFighter.asm",
+      "entry": "ArchiveEngine.DrawFighter.Entry",
+      "source_sha256": "bcbe6cc5214132e7d10e88cd6ce97e7cfd514f7f75158568e6e9295c0f67dc8c",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/DrawTimerDigits.asm",
+      "entry": "ArchiveEngine.DrawTimerDigits.Entry",
+      "source_sha256": "0c10fe5c56efe7e51060eaab0068fb80a38d7c2071da225f32df9a4613142f0b",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/DrawTimerGlyph.asm",
+      "entry": "ArchiveEngine.DrawTimerGlyph.Entry",
+      "source_sha256": "879bc321c588a014069b8653c2c972b345571dde16c4a937407b876c37ffe8ec",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/EnableSceneInterrupts.asm",
+      "entry": "ArchiveEngine.EnableSceneInterrupts.Entry",
+      "source_sha256": "b2eb7fd744057ad87d9329abf320692afefc6c80c8fd10bca8e84967ee7d32ee",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ExtendLeftMeter.asm",
+      "entry": "ArchiveEngine.ExtendLeftMeter.Entry",
+      "source_sha256": "a03e00509b9ed51306e5f75aeaea322cb36296054e9360e68226a2c94e79aa09",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ExtendRightMeter.asm",
+      "entry": "ArchiveEngine.ExtendRightMeter.Entry",
+      "source_sha256": "971086d433e8aeb4bf3bab9eb96d029788ff23a5d15dd30510ac2b3467f22c9d",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/FlipFighterSide.asm",
+      "entry": "ArchiveEngine.FlipFighterSide.Entry",
+      "source_sha256": "6a61396d0cac9d3fa528a9fb82f65dbfebc0b3c0d73b34d09d6499f35e7ab85d",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/FrameHook.asm",
+      "entry": "ArchiveEngine.FrameHook.Entry",
+      "source_sha256": "3e27516d592a9d8e9f76a442185b78ef1ff52ecfe7212da561475a1e56a603b6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/IncreaseViewY.asm",
+      "entry": "ArchiveEngine.IncreaseViewY.Entry",
+      "source_sha256": "235cd514383c3bf837e9a3a0bb0c23466637273de1ad7b6392dd1c753a0295d1",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/InitializeMeters.asm",
+      "entry": "ArchiveEngine.InitializeMeters.Entry",
+      "source_sha256": "7f374cd900a7b1fb8036a0119e918e3693e87aacaba859d2a4f458999a60a32b",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/InitializeTimer.asm",
+      "entry": "ArchiveEngine.InitializeTimer.Entry",
+      "source_sha256": "c9f329d889c6d84235a917b7a6224919c5512de9c8351978bd22089dd329c50a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/Interrupt.asm",
+      "entry": "ArchiveEngine.Interrupt.Entry",
+      "source_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/LoadAnimationSteps.asm",
+      "entry": "ArchiveEngine.LoadAnimationSteps.Entry",
+      "source_sha256": "8fe78d04bbec37ccac5db08a9af8df57c8d7eed8cc182e16db3e7358e60bd7b8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/LoadCombatResources.asm",
+      "entry": "ArchiveEngine.LoadCombatResources.Entry",
+      "source_sha256": "f8b357896f9ce01cf39874a1e2e2254d904870de3c499e0c7029caf3014aab44",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/LoadScenePixels.asm",
+      "entry": "ArchiveEngine.LoadScenePixels.Entry",
+      "source_sha256": "3782c795432597de0ad762e9855fba0865d3b2e0428e4bbf273b71b1eda8fdc5",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/LoadSpriteBanks.asm",
+      "entry": "ArchiveEngine.LoadSpriteBanks.Entry",
+      "source_sha256": "a1b93a2bea77327e356fb6c6db53cf5439b68150ce348c0b01439d848ebf94bb",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MirrorFrameIndex.asm",
+      "entry": "ArchiveEngine.MirrorFrameIndex.Entry",
+      "source_sha256": "3bf432f26d22252b37dd4886edc76a22dee4529ee8b514b38e4311ccab56ad6a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveFirstApartLeft.asm",
+      "entry": "ArchiveEngine.MoveFirstApartLeft.Entry",
+      "source_sha256": "a5efbe643dfd277efbd173c07a0c924fbeb1b946c611b8929ffebb20bc6c2a2a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveFirstApartRight.asm",
+      "entry": "ArchiveEngine.MoveFirstApartRight.Entry",
+      "source_sha256": "1bd18e18d46b1c79545cde3ce8bee91779f3ef91729349b00dd95ef7e2c60036",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveSecondApartLeft.asm",
+      "entry": "ArchiveEngine.MoveSecondApartLeft.Entry",
+      "source_sha256": "1691a4f2218a9ae7a715e3437d783121911d27e33ee18f615c453d8631aa7ca0",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveSecondApartRight.asm",
+      "entry": "ArchiveEngine.MoveSecondApartRight.Entry",
+      "source_sha256": "b05ea352d465aee04f3056467d63ef7d1c3d8ac77b90380bb06c6e60edc0a8c8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveViewLeft.asm",
+      "entry": "ArchiveEngine.MoveViewLeft.Entry",
+      "source_sha256": "ae1885022903815a159bd3fa41492c11f89cf871cf47e83a5ee372cf07b69973",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MoveViewRight.asm",
+      "entry": "ArchiveEngine.MoveViewRight.Entry",
+      "source_sha256": "c6bbc29e822ddc5b2ff08c83e958118ba68be477e220f2131dd182bf8ab13539",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/MultiplyByteWord.asm",
+      "entry": "ArchiveEngine.MultiplyByteWord.Entry",
+      "source_sha256": "a676193ea5fee33842f3e53baa755469a890c61f5b5eb9d679002632f61c6aac",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/NextMeterRow.asm",
+      "entry": "ArchiveEngine.NextMeterRow.Entry",
+      "source_sha256": "299ba248b79bafe4f29aa9f1339a5d8576cd6ab446e946f2b947eaf80e06d86f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/OutputThroughDos.asm",
+      "entry": "ArchiveEngine.OutputThroughDos.Entry",
+      "source_sha256": "d6e85fba042611c8d7807a9d20f8d7c44e6d4600563a8d8d237bc8f2a1590aea",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/PollFighterKeys.asm",
+      "entry": "ArchiveEngine.PollFighterKeys.Entry",
+      "source_sha256": "06e9e89010310670ca7bbfe8e0885bbb52b868593c86982d0ec596b657c96188",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/PrepareCombatScene.asm",
+      "entry": "ArchiveEngine.PrepareCombatScene.Entry",
+      "source_sha256": "c7c3b0b33ea84fb1244e37264164bd6f8ef8c4a397b7258efa12c5097faedadc",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/PrepareScenePages.asm",
+      "entry": "ArchiveEngine.PrepareScenePages.Entry",
+      "source_sha256": "eb0c336bb1039246ce021afd4b9a51b0031eb6cdb2f65686d124e3dcc6e6ba28",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ReconcileCombatView.asm",
+      "entry": "ArchiveEngine.ReconcileCombatView.Entry",
+      "source_sha256": "a693edbf43e847a523ba99d7d4ef146249886a62ecfaca260d7e0ca657b6f431",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ReconcileFacing.asm",
+      "entry": "ArchiveEngine.ReconcileFacing.Entry",
+      "source_sha256": "c256fe90888ca2458cebaa9194af9f7f381afbefcddf2f65899315202180f3b9",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/RequestFighterTurn.asm",
+      "entry": "ArchiveEngine.RequestFighterTurn.Entry",
+      "source_sha256": "76efc9d0dd2a68c73d5f16f4cba00f9f1142414d44f031adf9750475b131a6f3",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/RestoreCombatFrame.asm",
+      "entry": "ArchiveEngine.RestoreCombatFrame.Entry",
+      "source_sha256": "8e6ac68caf1dd61f78814d2bc6c8063ffc6b338f2b62003aa259c5a68d0d3848",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/RestoreFighterBackground.asm",
+      "entry": "ArchiveEngine.RestoreFighterBackground.Entry",
+      "source_sha256": "6954aaf464bf9d9ffd7d47d9cf7d45f7f83faa2ed2ce92be4dcb8c4cc4f8966c",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/RestoreTimerBackground.asm",
+      "entry": "ArchiveEngine.RestoreTimerBackground.Entry",
+      "source_sha256": "b037d2846814f9ab3f33665230369185e42dadf9c584dd82557a352162fe67b5",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ResumeWalkBack.asm",
+      "entry": "ArchiveEngine.ResumeWalkBack.Entry",
+      "source_sha256": "06f9ea21c570048ae644b3714f373dd5aecbefbe37dd8833802c0b85969f207f",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ResumeWalkFwd.asm",
+      "entry": "ArchiveEngine.ResumeWalkFwd.Entry",
+      "source_sha256": "39eceb31773d24bda2a8f5ed4729722c9300964f178bcfb37873482d25bccd4e",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ReuseFrameIndex.asm",
+      "entry": "ArchiveEngine.ReuseFrameIndex.Entry",
+      "source_sha256": "f3d6762049cc4185b1565d46f9eadea34984387f26d8fd87351472851ea909f9",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/RunCombatScene.asm",
+      "entry": "ArchiveEngine.RunCombatScene.Entry",
+      "source_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectAtmPage.asm",
+      "entry": "ArchiveEngine.SelectAtmPage.Entry",
+      "source_sha256": "e1f1d41ff9cf0fc6c756d02e681edf12edca2b46283416f47984d3af73881e10",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectFighterAction.asm",
+      "entry": "ArchiveEngine.SelectFighterAction.Entry",
+      "source_sha256": "e1a30c65657c92542184e947263d7d2fbbe3296e7bd356c54b2c3238a259f5b5",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectPage.asm",
+      "entry": "ArchiveEngine.SelectPage.Entry",
+      "source_sha256": "1638df141629eb5acc27eaef6a4aaa60310f629d572f7b9d68f3ecc2fb11af69",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectPentagonPage.asm",
+      "entry": "ArchiveEngine.SelectPentagonPage.Entry",
+      "source_sha256": "ef08f080c216f3382e3d1ab53a43a34e93940c1d0463612cebd89140c63bbec8",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectScorpionPage.asm",
+      "entry": "ArchiveEngine.SelectScorpionPage.Entry",
+      "source_sha256": "e61f9933c1bbc8d839a08d832027aa1ed93db569248d186a4a24a2ed916ee7fe",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SelectSpritePage.asm",
+      "entry": "ArchiveEngine.SelectSpritePage.Entry",
+      "source_sha256": "f89c0e0278f21132478634a53ec5d7d59a22f7940c11cfb83e3dcf1c1410f3b6",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/ShowViewport.asm",
+      "entry": "ArchiveEngine.ShowViewport.Entry",
+      "source_sha256": "1d7f536a09ab949efa6cbbcb7d43c7f6e80f5c46fa9a3d630fd1d3be5580fc84",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/SwitchSceneTail.asm",
+      "entry": "ArchiveEngine.SwitchSceneTail.Entry",
+      "source_sha256": "91ca38635835d5b31c2928fd1309e119d81158c34988ddc63b89c7a323032c62",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/TransferTo5C26.asm",
+      "entry": "ArchiveEngine.TransferTo5C26.Entry",
+      "source_sha256": "666b5efb682664c3b925170289a5c5f0455ee63929a48dca0d9e759f1037b848",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/UpdateMeters.asm",
+      "entry": "ArchiveEngine.UpdateMeters.Entry",
+      "source_sha256": "7733f3fcd8eb1866793232254da1931fcd2f1d4e4a1995809cdcf0249030c23a",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    },
+    {
+      "path": "Source/ArchiveEngine/UpdateTimer.asm",
+      "entry": "ArchiveEngine.UpdateTimer.Entry",
+      "source_sha256": "4dcc4b7d6a9d5f895a700c21bbe7ec4c76e0ffea28c660b7fccc09d089ea5e78",
+      "sections": {
+        "In": true,
+        "Out": true,
+        "Corrupt": true
+      },
+      "missing_sections": [],
+      "documentation_link_present": true
+    }
+  ],
+  "direct_call_register_review": {
+    "direct_named_CALL_sites": 226,
+    "register_gap_candidates": 42,
+    "reviewed_candidates": 42,
+    "review_classes": {
+      "reviewed_caller_PUSH_POP_HL": 3,
+      "reviewed_ISR_saves_and_restores_both_register_sets": 3,
+      "reviewed_primary_AF_preserved_through_alternative_AF": 3,
+      "nonreturning_caller_promises_no_register_preservation": 33
+    },
+    "unreviewed_candidates": [],
+    "candidates": [
+      {
+        "caller": "ArchiveStart.ApplyOffsetTile",
+        "callee": "ArchiveStart.BlendLayerTile",
+        "target_label": "Entry",
+        "path": "Source/ArchiveStart/ApplyOffsetTile.asm",
+        "line": 29,
+        "extra_registers": [
+          "HL"
+        ],
+        "review": "reviewed_caller_PUSH_POP_HL",
+        "caller_sha256": "f2567aab3e7814dba267e169e4a8d8c5284872205c6357bc27ca74017e72a3b5",
+        "callee_sha256": "a614a028663a0440d408d4d8f5c5d4e9f189fc35e3efd6fed72ca566ca46363f"
+      },
+      {
+        "caller": "ArchiveStart.FrameInterrupt",
+        "callee": "ArchiveStart.HandleBankFrame",
+        "target_label": "Entry",
+        "path": "Source/ArchiveStart/FrameInterrupt.asm",
+        "line": 43,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "reviewed_ISR_saves_and_restores_both_register_sets",
+        "caller_sha256": "4ac0aaa38f87b0ed13580606d500ec14a1a408231a29d65bceb18e9c5948eaa2",
+        "callee_sha256": "1f13a815e94dece7c8acfb14e3b85845d38264613a3eba406dddf609afdba907"
+      },
+      {
+        "caller": "ArchiveStart.FrameInterrupt",
+        "callee": "ArchiveStart.SelectPage",
+        "target_label": "Dispatch",
+        "path": "Source/ArchiveStart/FrameInterrupt.asm",
+        "line": 45,
+        "extra_registers": [
+          "AF",
+          "BC"
+        ],
+        "review": "reviewed_ISR_saves_and_restores_both_register_sets",
+        "caller_sha256": "4ac0aaa38f87b0ed13580606d500ec14a1a408231a29d65bceb18e9c5948eaa2",
+        "callee_sha256": "6a094c41e4af1abe94f8347dadeeb22bcd4d270fecd941587b7ceddf4cc12e93"
+      },
+      {
+        "caller": "ArchiveStart.SelectAtmPage",
+        "callee": "ArchiveStart.OutputThroughDos",
+        "target_label": "Entry",
+        "path": "Source/ArchiveStart/SelectAtmPage.asm",
+        "line": 48,
+        "extra_registers": [
+          "HL"
+        ],
+        "review": "reviewed_caller_PUSH_POP_HL",
+        "caller_sha256": "b70de328019b0d4e89821d4cdd5edc7a8666a4950a9a95f212a98427c626e06e",
+        "callee_sha256": "6610f2a058fabcfce35ca4decf32a0b1e711ca48c6ec60fdf6852b877a08c6ac"
+      },
+      {
+        "caller": "ArchiveRun.MenuInterrupt",
+        "callee": "ArchiveRun.ToggleSelectionMarker",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/MenuInterrupt.asm",
+        "line": 49,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "reviewed_ISR_saves_and_restores_both_register_sets",
+        "caller_sha256": "4fe79e248810045ab68fa8772a48c3a17eb8f00bc9b46cfa92425c8724efd6b0",
+        "callee_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278"
+      },
+      {
+        "caller": "ArchiveRun.MoveSelectionDown",
+        "callee": "ArchiveRun.ClearSelectionMarker",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/MoveSelectionDown.asm",
+        "line": 29,
+        "extra_registers": [
+          "AF"
+        ],
+        "review": "reviewed_primary_AF_preserved_through_alternative_AF",
+        "caller_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd",
+        "callee_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0"
+      },
+      {
+        "caller": "ArchiveRun.MoveSelectionUp",
+        "callee": "ArchiveRun.ClearSelectionMarker",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/MoveSelectionUp.asm",
+        "line": 28,
+        "extra_registers": [
+          "AF"
+        ],
+        "review": "reviewed_primary_AF_preserved_through_alternative_AF",
+        "caller_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8",
+        "callee_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.SetVisibleScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 21,
+        "extra_registers": [
+          "AF",
+          "BC"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.CopyScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 23,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.SetVisibleScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 25,
+        "extra_registers": [
+          "AF",
+          "BC"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.CopyScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 27,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.RenderMenu",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 31,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "e4094fc44a1b3f814bfdbdc1d98180c00b9bad4b56179ceeaa48d8a3fc156129"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.ToggleSelectionMarker",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 32,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.EnableMenuInterrupts",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 33,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "0d61afdecb2422c2491ebb9531345bdf0a6c4968ae60d06eeb3982756800ba32"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.SetVisibleScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 39,
+        "extra_registers": [
+          "AF",
+          "BC"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionUp",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 52,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionDown",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 54,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.InvokeSelection",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 58,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.InvokeSelection",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 64,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionUp",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 70,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionUp",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 72,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionDown",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 78,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionDown",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 80,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.InvokeSelection",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 86,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionUp",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 97,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
+      },
+      {
+        "caller": "ArchiveRun.RunMenu",
+        "callee": "ArchiveRun.MoveSelectionDown",
+        "target_label": "Entry",
+        "path": "Source/ArchiveRun/RunMenu.asm",
+        "line": 99,
+        "extra_registers": [
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
+      },
+      {
+        "caller": "ArchiveEngine.Interrupt",
+        "callee": "ArchiveEngine.UpdateMeters",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/Interrupt.asm",
+        "line": 41,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
+        "callee_sha256": "7733f3fcd8eb1866793232254da1931fcd2f1d4e4a1995809cdcf0249030c23a"
+      },
+      {
+        "caller": "ArchiveEngine.Interrupt",
+        "callee": "ArchiveEngine.UpdateTimer",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/Interrupt.asm",
+        "line": 42,
+        "extra_registers": [
+          "AF",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
+        "callee_sha256": "4dcc4b7d6a9d5f895a700c21bbe7ec4c76e0ffea28c660b7fccc09d089ea5e78"
+      },
+      {
+        "caller": "ArchiveEngine.Interrupt",
+        "callee": "ArchiveEngine.CollectCombatInput",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/Interrupt.asm",
+        "line": 43,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
+        "callee_sha256": "c92ed7fd6215ba00fc178fcc04b483fe2e716fc913d24509fffabe13c2849505"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ClearShadowScreen",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 39,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "03726275573fa6668ff5aab3aca8208a210923fb46af4cd512d1ea21003996c2"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.LoadCombatResources",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 40,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "f8b357896f9ce01cf39874a1e2e2254d904870de3c499e0c7029caf3014aab44"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.PrepareCombatScene",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 41,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "BC'",
+          "DE",
+          "DE'",
+          "HL",
+          "HL'",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "c7c3b0b33ea84fb1244e37264164bd6f8ef8c4a397b7258efa12c5097faedadc"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.EnableSceneInterrupts",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 42,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "b2eb7fd744057ad87d9329abf320692afefc6c80c8fd10bca8e84967ee7d32ee"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ApplyCombatInput",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 45,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "12ac108439f7fc4b46e478ae5564416acb353fc945ef5f4e748610a424860976"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.AdvanceFighterFrames",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 46,
+        "extra_registers": [
+          "AF",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "b602553903d6b9bb1b85f4710215b33a2f212d991aaeb57ab4de8f95e13b543a"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ApplyFighterFrames",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 48,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "d695ed60e3a4ad8b942cf3224fc2d90ba6cf003084aa7a5ff8d3f091bdcf0101"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ReconcileCombatView",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 49,
+        "extra_registers": [
+          "AF",
+          "BC",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "a693edbf43e847a523ba99d7d4ef146249886a62ecfaca260d7e0ca657b6f431"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.RestoreCombatFrame",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 51,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "8e6ac68caf1dd61f78814d2bc6c8063ffc6b338f2b62003aa259c5a68d0d3848"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ComposeCombatFrame",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 52,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "BC'",
+          "DE",
+          "DE'",
+          "HL",
+          "HL'",
+          "IX"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "94bb547372945ea42ba83f234319f68b13368291505ea3c3302db1af98417051"
+      },
+      {
+        "caller": "ArchiveEngine.RunCombatScene",
+        "callee": "ArchiveEngine.ShowViewport",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/RunCombatScene.asm",
+        "line": 53,
+        "extra_registers": [
+          "AF",
+          "AF'",
+          "BC",
+          "DE",
+          "HL"
+        ],
+        "review": "nonreturning_caller_promises_no_register_preservation",
+        "caller_sha256": "7e82419fd39d170ef61f5ddc16cf34d481c1efccbcf3f4ef77898668d4eb1c04",
+        "callee_sha256": "1d7f536a09ab949efa6cbbcb7d43c7f6e80f5c46fa9a3d630fd1d3be5580fc84"
+      },
+      {
+        "caller": "ArchiveEngine.SelectAtmPage",
+        "callee": "ArchiveEngine.OutputThroughDos",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/SelectAtmPage.asm",
+        "line": 50,
+        "extra_registers": [
+          "HL"
+        ],
+        "review": "reviewed_caller_PUSH_POP_HL",
+        "caller_sha256": "e1f1d41ff9cf0fc6c756d02e681edf12edca2b46283416f47984d3af73881e10",
+        "callee_sha256": "d6e85fba042611c8d7807a9d20f8d7c44e6d4600563a8d8d237bc8f2a1590aea"
+      },
+      {
+        "caller": "ArchiveEngine.SwitchSceneTail",
+        "callee": "ArchiveEngine.SelectPage",
+        "target_label": "Entry",
+        "path": "Source/ArchiveEngine/SwitchSceneTail.asm",
+        "line": 32,
+        "extra_registers": [
+          "AF"
+        ],
+        "review": "reviewed_primary_AF_preserved_through_alternative_AF",
+        "caller_sha256": "91ca38635835d5b31c2928fd1309e119d81158c34988ddc63b89c7a323032c62",
+        "callee_sha256": "1638df141629eb5acc27eaef6a4aaa60310f629d572f7b9d68f3ecc2fb11af69"
+      }
+    ],
+    "scope": "lexical register lists and individually reviewed source patterns, direct named CALL only",
+    "masks_partial_registers_conditional_paths_and_tail_transfers_not_exhausted": true,
+    "nonprimary_target_labels_retained_first_entry_header_not_a_separate_contract_for_each_label": true,
+    "preservation_patterns_are_not_an_automatic_execution_proof": true
+  },
+  "missing_clobber_negative_controls": [
+    {
+      "caller": "ArchiveEngine.ComposeCombatFrame",
+      "simulated_header_omission": "HL', DE', BC', ",
+      "detected": true,
+      "game_source_files_modified": false
+    },
+    {
+      "caller": "ArchiveEngine.PrepareCombatScene",
+      "simulated_header_omission": "HL', DE', BC', ",
+      "detected": true,
+      "game_source_files_modified": false
+    },
+    {
+      "caller": "ArchiveStart.HandleBankFrame",
+      "simulated_header_omission": "AF', ",
+      "detected": true,
+      "game_source_files_modified": false
+    }
+  ],
+  "scope": "first labelled entry of each included top-level ASM file in three separately decoded archive modules",
+  "internal_entries_and_runtime_generated_code_not_independently_contracted_by_this_inventory": true,
+  "header_presence_does_not_prove_register_contract_or_semantic_completion": true,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

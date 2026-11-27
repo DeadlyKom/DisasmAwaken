@@ -38,9 +38,9 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 ; Проверка текущего Class0RLimit, исходный порог 70 может быть изменён ApplyParameterSet.
                 CP @ActionClass9Const.FlagThreshold
                 ; Обновление исходного кода StateCode перед общим выбором связи.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.RecordCode
+                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
                 ; Сброс LinkedIndex до проверки Carry, дополнительный вход других обработчиков классов.
-SelectLink:     LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex
+SelectLink:     LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если входной Carry установлен, оставить LinkedIndex=FF без поиска
 
                 ; Поиск допустимого индекса либо получение отдельного кода 26 через настоящий поток 10.
@@ -50,7 +50,7 @@ SelectLink:     LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.Default
                 ; Обновление LinkedIndex возвращённым A, индекс 0 допускается по NZ так же, как отдельный код 26.
                 LD (IX + @FActionRecord.LinkedIndex), A
                 ; Запись исходного кода StateCode после принятого результата выбора.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.RecordCode
+                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
                 RET
 
                 endmodule

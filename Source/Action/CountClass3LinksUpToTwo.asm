@@ -67,7 +67,7 @@ ScanNext:       ADD HL, DE
                 LD L, A
                 LD A, (HL)
                 ; Проверка полного числового кода 02 в StateCode.
-                CP @ActionClass0Const.RecordCode
+                CP @ActionClass0Const.LinkedState
                 LD L, C
                 JR NZ, @Action.CountClass3LinksUpToTwo.ScanNext                 ; переход, если StateCode отличается от 02, продолжить просмотр
 

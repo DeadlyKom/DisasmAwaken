@@ -11,7 +11,7 @@ CONTRACTS={('Action',0x65C6):(
      'R получает 7 M1 для кода 0D либо 12 для остальных, его бит 7 сохраняется',
      'SP=входной SP+2, I, IM, IFF и страница сохраняются, CPU-стек не записывается'],
     ['AF, R, StateCode, при SavedStateCode не равном 0D также LinkedIndex'],
-    ['цель Class09 исходной таблицы, полный игровой смысл SavedStateCode и StateCode пока не доказан',
+    ['цель Class09 исходной таблицы, код 0D выбирает HandleSelectedRecordProximity, код 01 выбирает StepSelectedWideVector',
      'CP 70 после LD A,R не управляет ветвью, он меняет только выходные флаги, обе записи выполняются при любом R',
      '72192 сценария покрыли все пары SavedStateCode и R и все 26 исследовательских позиций существующих записей',
      'проверены регистры включая R, восемь банков RAM и точный порядок байтовых записей',
@@ -26,9 +26,9 @@ COMMENTS={
 0x65D5:(['Обновление StateCode и LinkedIndex для всех неспециальных значений SavedStateCode.'],None)}
 INCLUDE_BLOCKS=(('Includes/Const/Include.inc','module ActionClass9Const',
     '\n                ; Числовые коды исходной цели Class09\n                module ActionClass9Const\n'+
-    'SpecialCode'.ljust(16)+'equ #0D'.ljust(64)+'; значение SavedStateCode, сохраняющее LinkedIndex\n'+
-    'DefaultCode'.ljust(16)+'equ #01'.ljust(64)+'; запись в StateCode в остальных случаях\n'+
-    'DefaultIndex'.ljust(16)+'equ #FF'.ljust(64)+'; исходная запись в LinkedIndex для обычной ветви\n'+
+    'ProximityState'.ljust(16)+'equ #0D'.ljust(64)+'; HandleSelectedRecordProximity, связь сохраняется\n'+
+    'WideVectorState'.ljust(16)+'equ #01'.ljust(64)+'; StepSelectedWideVector, обычная ветвь класса 9 сбрасывает связь\n'+
+    'NoLinkIndex'.ljust(16)+'equ #FF'.ljust(64)+'; исходный сброс LinkedIndex в настройщиках связи\n'+
     'FlagThreshold'.ljust(16)+'equ #70'.ljust(64)+'; порог сравнения R, влияющий только на выходные флаги\n'
     '                endmodule\n\n'),)
 
@@ -37,6 +37,6 @@ def name_operands(region,address,operation):
     if (region,address)!=('Action',0x65C6):return operation
     for value,field in ((0x16,'SavedStateCode'),(0x0A,'StateCode'),(0x0B,'LinkedIndex')):
         operation=operation.replace('(IX+#'+format(value,'02X')+')','(IX + @FActionRecord.'+field+')')
-    for value,name in (('#0D','SpecialCode'),('#01','DefaultCode'),('#FF','DefaultIndex'),('#70','FlagThreshold')):
+    for value,name in (('#0D','ProximityState'),('#01','WideVectorState'),('#FF','NoLinkIndex'),('#70','FlagThreshold')):
         operation=operation.replace(value,'@ActionClass9Const.'+name)
     return operation

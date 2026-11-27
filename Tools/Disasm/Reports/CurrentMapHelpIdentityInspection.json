@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "producer_sha256": "b986bba342081b5a0478639fff1a8f3b48e8e8a43a3c89c82d35aa5417dec404",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
+  "archived_file": {
+    "member": "awk6.trd",
+    "slot": 24,
+    "name": "help    T",
+    "logical_bytes": 3646,
+    "header_hex": "68656c70202020205400c03e0e0f0d18",
+    "sha256": "9ded87d2b9836556d89ab39983b15dfa182ee91a4fa74121df1501833de75696"
+  },
+  "current_resource": {
+    "path": "Source/Resources/08_HELP/SectionTexts.bin",
+    "bytes": 3647,
+    "sha256": "56fba16f99457f6ecee797b50d55bab81c9ea4f7c55c058f5adb2df5d6d3b955",
+    "slot": 8,
+    "file_offset": 2274,
+    "original_disk_offset": 160738
+  },
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "exact_identity": "current SectionTexts = LF followed by all 3646 archived help bytes",
+  "manual_subscriber_marker_phrase": "маркеры систем пребывания абонентов записной книжки инфосферсвязи",
+  "original_phrase_hex": "aca0e0aaa5e0eb20e1a8e1e2a5ac20afe0a5a1eba2a0ada8ef20a0a1aeada5ade2aea220a7a0afa8e1adaea920aaada8a6aaa820a8ade4aee1e4a5e0e1a2efa7a8",
+  "phrase_offsets": {
+    "archived_file": 1593,
+    "current_resource": 1594,
+    "current_HELP_file": 3868,
+    "original_disk": 162332,
+    "CPU_if_HELP_loaded_at_DB00": 59932
+  },
+  "manual_subscriber_marker_phrase_preserved_in_current_image": true,
+  "current_eight_slot_to_character_link_proved": false,
+  "manual_statement_does_not_identify_specific_eight_slots": true,
+  "runtime_manual_selection_and_display_executed": false,
+  "current_help_load_address_and_bank_not_reproved_by_this_comparison": true,
+  "field_names_and_bytes_changed": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

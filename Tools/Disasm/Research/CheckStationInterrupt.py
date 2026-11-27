@@ -57,8 +57,9 @@ def inspect_map_marker_tail_accesses(*, with_music=False, sequence=False, owner_
     from skoolkit.pagingtracer import SliceableMemory
     from collections import Counter
     assert not sequence or with_music
-    assert not owner_fixtures or (not with_music and not sequence)
+    assert not owner_fixtures or not sequence
     assert not follow_hover or owner_fixtures
+    assert not (follow_hover and with_music)
     assert not check_music_stack_iff or (with_music and sequence)
     assert not watch_arc_workspace or (not sequence and not owner_fixtures and not check_music_stack_iff)
     music_stack_loads={};music_stack_observations={};music_instruction_observations=0
@@ -198,8 +199,8 @@ def inspect_map_marker_tail_accesses(*, with_music=False, sequence=False, owner_
     profiles=(tuple(row)+(None,) for row in product(range(32),modes,(0,1),(0,1,2,4,8,15,16,32,63),caches))
     if sequence:profiles=((0x11,0x81,0,0,None,None) for _ in range(12000))
     if owner_fixtures:
-        profiles=((old,mode,0,bits,None,(item,placement))
-            for old,mode,bits,item,placement in product((0x10,) if follow_hover else (0x10,0x11),modes,(1,2),(11,25),('top','body','bottom')))
+        profiles=((old,mode,0,bits,cached,(item,placement))
+            for old,mode,bits,item,placement,cached in product((0x10,) if follow_hover else (0x10,0x11),modes,(1,2),(11,25),('top','body','bottom'),caches))
     previous_position=banks[3][0x1F98]+256*banks[3][0x1F99]
     positions=[];position_loop=False;first_ay_frames=[];ay_frame_digest=hashlib.sha256()
     pointer_shapes=Counter()
@@ -312,7 +313,10 @@ def inspect_map_marker_tail_accesses(*, with_music=False, sequence=False, owner_
         assert position_loop and cases==prior_music['ticks_checked']
         assert positions==prior_music['positions']
         assert first_ay_frames==[row['ay_registers'] for row in prior_music['frames'][:150]]
-    else:assert cases==(36 if follow_hover else 72 if owner_fixtures else 1152 if with_music else 1728)
+    else:
+        # Проверка полного произведения владельцев, положений, направлений и состояний музыкального кэша.
+        expected_owned_cases=12*(1 if follow_hover else 2)*len(modes)*len(caches)
+        assert cases==(expected_owned_cases if owner_fixtures else 1152 if with_music else 1728)
     report=dict(passed=True,original_disk_sha256=manifest['sha256'],cases=cases,
         original_CPU_steps=steps,physical_banks=True,original_KARTA_loaded_in_bank1=True,
         positive_tail_CPU_read_probes=96,positive_tail_CPU_write_probes=96,
@@ -330,13 +334,19 @@ def inspect_map_marker_tail_accesses(*, with_music=False, sequence=False, owner_
             later_music_ticks_or_complete_composition_exhausted=False)
     name='StationMusicIrqMapMarkerAccessVerification' if with_music else 'StationIrqMapMarkerAccessVerification'
     if owner_fixtures:
-        shape_cases=12 if follow_hover else 24
+        shape_cases=expected_owned_cases//3
         assert pointer_shapes=={0x6000:shape_cases,0x6100:shape_cases,0x6200:shape_cases}
         name='StationOwnedPointerMapMarkerAccessVerification'
         report.update(owner_item_indices=[11,25],original_saved_geometry_activated_in_fixture=True,
             input_bits=[1,2],pointer_placements=['top','body','bottom'],
             pointer_shapes=dict(pointer_shapes),original_hover_item_and_callback_checked=True,
             ordinary_top_and_bottom_shapes_executed=True,all_owner_items_exhausted=False)
+        if with_music:
+            name='StationMusicOwnedPointerMapMarkerAccessVerification'
+            report.update(source_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                owner_and_music_executed_in_same_ISR=True,
+                original_music_payload_sha256=hashlib.sha256(music).hexdigest(),
+                foreground_hover_after_ISR_executed=False)
         if follow_hover:
             assert callback_entries==36 and selection_band_calls==6
             name='StationIrqHoverContinuationMapMarkerAccessVerification'

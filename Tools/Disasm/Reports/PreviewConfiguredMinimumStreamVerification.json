@@ -1,0 +1,437 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "min_column": 0,
+      "min_row": 0,
+      "max_column": 239,
+      "max_row": 175,
+      "phases": [
+        {
+          "name": "configure",
+          "instructions": 46,
+          "M1": 50,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "instructions": 136,
+          "M1": 136,
+          "writes": 5
+        },
+        {
+          "name": "stream",
+          "instructions": 998,
+          "M1": 1126,
+          "writes": 86
+        }
+      ],
+      "changed_bitmap_bytes": 7,
+      "changed_pixels_row_column": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "pixels_below_configured_minimum": [],
+      "bitmap_sha256": "0cfd78ff89e1fc4477fc16744af31164229dd7455d2b34c06815d9ac102adf9a",
+      "fill_executed": true,
+      "polygon_or_segment_clipping_executed": false,
+      "bitmap_and_attributes_compared": true,
+      "final_registers_except_R_T_compared": true,
+      "R_checked_by_per_instruction_M1": true,
+      "SeenFlags_unchanged": true,
+      "BlockCode_unchanged": true
+    },
+    {
+      "min_column": 16,
+      "min_row": 24,
+      "max_column": 239,
+      "max_row": 175,
+      "phases": [
+        {
+          "name": "configure",
+          "instructions": 46,
+          "M1": 50,
+          "writes": 34
+        },
+        {
+          "name": "classify",
+          "instructions": 136,
+          "M1": 136,
+          "writes": 5
+        },
+        {
+          "name": "stream",
+          "instructions": 998,
+          "M1": 1126,
+          "writes": 86
+        }
+      ],
+      "changed_bitmap_bytes": 7,
+      "changed_pixels_row_column": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "pixels_below_configured_minimum": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "bitmap_sha256": "0cfd78ff89e1fc4477fc16744af31164229dd7455d2b34c06815d9ac102adf9a",
+      "fill_executed": true,
+      "polygon_or_segment_clipping_executed": false,
+      "bitmap_and_attributes_compared": true,
+      "final_registers_except_R_T_compared": true,
+      "R_checked_by_per_instruction_M1": true,
+      "SeenFlags_unchanged": true,
+      "BlockCode_unchanged": true
+    }
+  ],
+  "cases": 2,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "D3D_allocated_sha256": "672578dc75c56674e98f8c104e792fd649b9e172d68ab3093a33d26f4124bfe5",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "dependency_sha256": {
+    "Tools/Disasm/Research/CheckPreviewConfiguredMinimumStream.py": "4f4d9996852dcfe3d19125f5c3a60022e67f43d23a80ab2dcf1fbec7db577c24",
+    "Tools/Disasm/Research/ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "Tools/Disasm/Research/PreviewClippedFaceOracle.py": "b1adae2d2a17caa63d0555dbf424a7427ed20ba40aa932b408cd31e0c1b74ae1",
+    "Tools/Disasm/Research/PreviewPolygonOracle.py": "69ddbca5b760682bf3d19b1d2644d8ed19135000700f34871962c5d9cca9c002",
+    "Tools/Disasm/Research/PreviewFaceOrientationOracle.py": "a788cac08185d147ecdf8c558bab442005de851dd8f72527eb67161d629db87a"
+  },
+  "original_D3D_instructions_checked": 4086,
+  "classifier_codes_not_substituted": true,
+  "row_tables_prepared_by_original_6322_in_context_helper": true,
+  "scope": "Два подготовленных профиля. Настоящие E011, DF46, полный DBE9 и полный растеризатор заливки до RET. Проекция вершин и игровой запуск не выполнялись. Это контрпример к гарантии произвольного настроенного окна, не полный договор ненулевых минимумов.",
+  "assembly_executed": false,
+  "native_execution": false,
+  "IRQ_executed": false
+}

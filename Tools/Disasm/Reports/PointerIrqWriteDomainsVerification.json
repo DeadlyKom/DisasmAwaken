@@ -13,7 +13,7 @@
     "Source/Station/RestorePointer.asm": "c64ecbe4290a1930eec339eea42b34b9ed2f8752b01a290612813a480bb0260f"
   },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "coordinate_shape_cases": 147456,
   "shapes": [
     24576,

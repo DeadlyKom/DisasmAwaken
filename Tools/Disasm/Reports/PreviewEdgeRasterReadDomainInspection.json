@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "raster_original_code_sha256": "11e8a22f0f016e58e6ae630e2a86911303ea5bc1305d619741af8c511a007c9b",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "pixel_store_sites": [
+    56946,
+    56948,
+    56956,
+    56998,
+    57070,
+    57072,
+    57080,
+    57122
+  ],
+  "canonical_row_table_origins_and_indices_checked": 65536,
+  "initial_pointer_high_range_inclusive": [
+    64,
+    127
+  ],
+  "arbitrary_initial_pointer_low": true,
+  "maximum_loop_iterations": 255,
+  "maximum_byte_column_updates": 32,
+  "maximum_low_five_bit_column_boundary_crossings": 1,
+  "potential_formula": "64*((H-64) DIV 8)+(H AND 7)+8*(L DIV 32)",
+  "maximum_initial_potential": 511,
+  "maximum_potential": 822,
+  "row_step_kernels": [
+    {
+      "start": 56957,
+      "stop": 56974
+    },
+    {
+      "start": 56999,
+      "stop": 57016
+    },
+    {
+      "start": 57081,
+      "stop": 57098
+    },
+    {
+      "start": 57123,
+      "stop": 57140
+    }
+  ],
+  "real_CPU_row_step_cases": 106496,
+  "mathematical_column_step_cases": 53248,
+  "complete_edge_boundary_profiles": 108,
+  "all_eight_pixel_sites_observed": true,
+  "complete_edge_observed_store_range": [
+    16415,
+    34078
+  ],
+  "complete_edge_maximum_row_steps": 255,
+  "complete_edge_maximum_byte_column_updates": 31,
+  "complete_edge_maximum_low_five_bit_column_boundary_crossings": 1,
+  "complete_edge_tables_supplied_by_formula": true,
+  "conservative_store_addresses_inclusive": [
+    16384,
+    43007
+  ],
+  "pixel_stores_cannot_reach_C000_FFFF_under_preconditions": true,
+  "preconditions": [
+    "canonical BuildSpriteLineTable output",
+    "unchanged raster code apart from valid XOR/OR/AND opcode pairs",
+    "ordinary entry with byte-coordinate endpoints",
+    "no interfering interrupts or external code changes"
+  ],
+  "all_endpoint_combinations_CPU_executed": false,
+  "complete_raster_or_bitmap_proof": false,
+  "offscreen_writes_may_corrupt_fixed_RAM_or_return_stack": true,
+  "normal_offscreen_return_or_native_game_safety_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "producer_sha256": "b97f1640c3a01185b9446f89fcfef5159a0f342bac6c4a39971e84ddb579a2ed",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "pixel_read_sites": [
+    56933,
+    56950,
+    56974,
+    56996,
+    57057,
+    57074,
+    57098,
+    57120
+  ],
+  "all_eight_pixel_read_sites_observed": true,
+  "complete_edge_observed_read_range": [
+    16415,
+    34334
+  ],
+  "complete_edge_observed_pixel_reads": 20700,
+  "complete_edge_observed_table_reads": 216,
+  "conservative_read_addresses_inclusive": [
+    16384,
+    43007
+  ],
+  "table_read_domains": {
+    "DE3B": [
+      52656,
+      52671
+    ],
+    "DE46": [
+      51968,
+      52223
+    ]
+  },
+  "read_domains_follow_same_pointer_steps_including_reads_after_last_store": true,
+  "read_observation_scope": "108 boundary CPU profiles with original raster and formula-supplied tables"
+}

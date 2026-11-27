@@ -8,7 +8,7 @@ FIELDS=(('AppendPointLow',1,'младший байт адреса AppendSecondCl
         ('ToBottomLow',1,'младший байт адреса ClipInsideToBottom.Entry'),
         ('ToBottomRLow',1,'младший байт адреса ClipInsideToBottomRight.Entry'),
         ('ToBottomLLow',1,'младший байт адреса ClipInsideToBottomLeft.Entry'),
-        ('SeenFlags',1,'отметки TL, TR, BL, BR в битах 3..0, обработчики углов сохраняют 7..4'))
+        ('SeenFlags',1,'отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено'))
 TABLES=((17,0x6000,('ActionClipDispatchPrefix','Source/Action/Data/ClipDispatchPrefix.asm',0x6F00,0x6F08,'FClipDispatchPrefix',FIELDS,('Value',))),
         (19,0xC000,('ThreeDClipDispatchPrefix','Source/ThreeD/Data/ClipDispatchPrefix.asm',0xF00,0xF08,'FClipDispatchPrefix',FIELDS,('Value',))))
 
@@ -24,6 +24,10 @@ def parse(text,origin,table):return parse_records(text,table,origin)
 
 def structure():
     result=['                ; Префикс разделённой таблицы CF00/D000, индексы 03 и 07 используются как состояние',
+            '                ; SeenFlags, разряды 7..0, ? ? ? ? TL TR BL BR, маски 08, 04, 02, 01.',
+            '                ; Нулевой младший разряд означает отсутствие отметки соответствующего угла.',
+            '                ; При неподдерживаемом индексе 07 весь SeenFlags читается как младший байт цели перехода.',
+            '                ; [Граница разбора старших битов](../../Docs/ClipDispatchPrefixData.md#старшая-тетрада-в-реестре-незавершённых-полей)',
             '                struct FClipDispatchPrefix']
     for name,width,meaning in FIELDS:result.append((name.ljust(16)+'db #00').ljust(80)+'; '+meaning)
     result+=['                ends','                assert FClipDispatchPrefix == 8']

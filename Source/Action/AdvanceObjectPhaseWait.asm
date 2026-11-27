@@ -16,7 +16,7 @@
                 ;   при маркере Component0.High=80 выполняется внешний RET после собственного фазового префикса, AF=8042, SP=входной SP+2
                 ;   на маркере HL/DE, альтернативные регистры, IX/IY сохраняются, BC сохраняется при ClassCode>=08, иначе B=fold(Yhigh), C=fold(Xhigh)
                 ;   маркер не отменяет PhaseGate, OffsetScaleHigh и StateCode, уже записанные собственным префиксом
-                ;   на активной ветви нижеследующие результаты вычислителя относятся к V из прежнего OffsetScaleLow и выбранного старшего байта
+                ;   на активной ветви нижеследующие результаты вычислителя относятся к V из OffsetScaleLow на входе в PrepareObjectOffsetTransform и выбранного старшего байта
                 ;   HL=(-Q) AND FFFF при бите 7 S=1, иначе HL=Q, DE=Q при бите 7 S=1, иначе DE=abs(V)
                 ;   BC - B=W[Offset0], C=0
                 ;   AF - A=S, F от 16-разрядного 0-Q при бите 7 S=1, иначе флаги логического XOR с результатом S
@@ -46,7 +46,7 @@
                 ;   для класса ниже 08 собственная стоимость 28+4*Gate+3*Gate*CanIncrement+NegCount+ChooseY+ChooseX+7*Release M1
                 ;   Gate исходный бит 0, CanIncrement проверка прежнего OffsetScaleHigh<0F, NegCount число отрицательных старших компонент
                 ;   ChooseY=1 при fold(Z)<fold(Y), ChooseX=1 при max(fold(Z),fold(Y))<fold(X), Release=1 при максимуме ниже 14, иначе признаки нулевые
-                ;   эффективное слово V перед 6D06 содержит прежний OffsetScaleLow в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры
+                ;   эффективное слово V перед 6D06 содержит OffsetScaleLow на входе в PrepareObjectOffsetTransform в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры
                 ;   Hold=1 при сохранении прежнего младшего масштаба, иначе 0, Small=1 при ClassCode<10, Different=1 при StateCode не равном 13, иначе соответствующий признак нулевой
                 ;   10, 13 и 80 в условиях полей обозначают шестнадцатеричные коды, числа M1 десятичные
                 ;   c2 обозначает третий байтовый коэффициент, m=abs(s8(c2)) AND 7F, P=m*abs(V), Q=floor(P/128), U=P SHR 15, S=c2 XOR HIGH слова V

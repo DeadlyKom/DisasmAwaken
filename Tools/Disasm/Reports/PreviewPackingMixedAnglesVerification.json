@@ -1,0 +1,870 @@
+{
+  "passed": true,
+  "producer_sha256": "2bed95342fd177c0887e3e853784921bb5284ebc175f718b6b9b438a87728ae4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helper_sha256": {
+    "ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "CheckPreviewMixedAngleClosure.py": "d1b23bae838d735071cdd86946d5766d9c4d66c38e593be6e378f1bbfe1a79e2"
+  },
+  "accelerator_binary_name": "csimulator.cp312-win_amd64.pyd",
+  "accelerator_binary_sha256": "8bcb1a00d3b2096b586a70e26c16b32a66ab9a089bf1a2bfe26424c4e9b30b0b",
+  "original_D3D_positions_checked": 4086,
+  "angle_states": 33024,
+  "states_sha256": "1a9400ba892a6709aa8a3f0749b7309f055439addb39fec1cbd76074a4255b36",
+  "total_prefix_cases": 1453056,
+  "Python_C_full_register_and_64K_controls": 132,
+  "periodic_profile_report_sha256": "cf27386eb209018aef30c723fa22ab82fedaf62ac3635e24827a2c7038176922",
+  "all_both_step_transitions_equal_to_closure": true,
+  "results": [
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5695": 33024,
+        "5717": 33023,
+        "5718": 1
+      },
+      "restored_stack_T_counts": {
+        "5791": 33024,
+        "5813": 33023,
+        "5814": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5718,
+        "T": 5814,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5662": 33024,
+        "5684": 33023,
+        "5685": 1
+      },
+      "restored_stack_T_counts": {
+        "5758": 33024,
+        "5780": 33023,
+        "5781": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5685,
+        "T": 5781,
+        "Flags": 1
+      }
+    },
+    {
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "cases": 66048,
+      "prefix_T_counts": {
+        "5695": 33024,
+        "5717": 33023,
+        "5718": 1
+      },
+      "restored_stack_T_counts": {
+        "5791": 33024,
+        "5813": 33023,
+        "5814": 1
+      },
+      "Flags_counts": {
+        "0": 66047,
+        "1": 1
+      },
+      "maximum_witness": {
+        "angles": [
+          255,
+          254,
+          253
+        ],
+        "accumulator": 0,
+        "packing_T": 5718,
+        "T": 5814,
+        "Flags": 1
+      }
+    }
+  ],
+  "maximum_prefix_T": 5814,
+  "parent_first_IRQ_profile_latest_elapsed_T": 9413,
+  "parent_IRQ_period_T": 71680,
+  "selected_boundary_precedes_first_profile_IRQ": true,
+  "normal_SP_restored_in_all_prefixes": true,
+  "normal_SP": 32764,
+  "all_prefixes_reach_restored_stack_before_parent_first_IRQ": true,
+  "other_ordinary_IRQ_boundaries_after_restoration_covered": false,
+  "arbitrary_scene_matrices_windows_and_other_angle_writers_covered": false,
+  "prefix_only_not_complete_frames": true,
+  "IRQ_delivered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

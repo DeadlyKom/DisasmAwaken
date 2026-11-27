@@ -1698,7 +1698,10 @@ def inspect():
                     following, cursor = previous['address'], cursor - 1
             calls.append(dict(region=group['name'], PC=row['address'], slot=row['slot'], file_offset=row['offset'],
                 operation=row['operation'], field_offset=field, constant_argument_prefix=sorted(prefix)))
-    assert checked == 50957 and len(calls) == 21
+    # Проверка двух ранее опубликованных RET, остальные инструкции прежнего реестра должны совпадать.
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
+    assert checked == 50959 and len(calls) == 21
     assert Counter(row['field_offset'] for row in calls) == {0: 10, 4: 9, 10: 1, 12: 1}
     assert station[0x9EEB]['hex'] == '3e04'
     # Проверка вычисления адреса поля до анализа младших разрядов, переполнение индекса сохраняется.
@@ -2135,6 +2138,12 @@ def inspect():
         icon_entry_reference_source_map_sha256=sha256(source_map_bytes).hexdigest(),
         parent_window_icon_CPU_profile_retained_as_BC_zero_source_9000_not_rerun=True,
         block_sites_with_excluded_flags_destination=296,
+        final_indirect_data_partition=dict(total_registered_sites=len(scalar_universe),
+            conditionally_classified_sites=len(scalar_partition),
+            unclassified_sites=len(scalar_universe-set(scalar_partition)),
+            historical_remaining_counts_above_are_intermediate=True,
+            caller_pointer_stack_and_opcode_conditions_not_globally_proved=True),
+        legacy_return_publication=publication,
         remaining_block_sites_without_this_exclusion=[],
         all_registered_block_sites_conditionally_accounted_for=True,
         cached_flags_address=0xCA20, cached_flags_literal_references=cache_references,

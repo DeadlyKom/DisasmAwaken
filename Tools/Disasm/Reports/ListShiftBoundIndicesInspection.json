@@ -5,20 +5,20 @@
   "physical_helper_sha256": "c233004b3ca7f64bd7e1e1a49e30b333742abc90b1b04245b564cbf4b05deb4c",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "input_report_sha256": {
-    "ControlFlow.json": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "Functions.json": "4fb7fcd752ce645b55222b29078ee3ba1eae98bf3f62e9d002d87e40b8cd6810",
+    "ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "Functions.json": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
     "StationBootBoundItemIndicesVerification.json": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
-    "RebuildBlockIndexWritesInspection.json": "e4428349e79e2f9dc84810d5bc492f346154d627ee9a5ad81f19b0dfb00a37f5"
+    "RebuildBlockIndexWritesInspection.json": "e495c7992d0ffd2ad80c42842afce21d8f27b2a1539b86b618197ceb72dfb4bb"
   },
   "checked_sources": [
     {
       "path": "Source/Station/MoveItemToTail.asm",
-      "sha256": "9096d85f72640d906811c4af59438b3ab26c4d95a1b9af68d94115d7007fd74c",
+      "sha256": "f6173ef9b072f80b988d65c43a25a0c973dd0df7e412c7122150da96b0526b55",
       "original_instructions_checked": 73
     },
     {
       "path": "Source/Station/RemoveItemDraw.asm",
-      "sha256": "f517cead69f4f1f9c131c97f4b422bfe21ef1551831310f5019dbd546e22db70",
+      "sha256": "42365ef07c603f26461baa01331381d57f0302ac4b8de94c52b62b8af126547a",
       "original_instructions_checked": 36
     }
   ],

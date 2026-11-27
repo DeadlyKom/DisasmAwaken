@@ -1,0 +1,819 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "1ab875248e994ff13ac73607e5557b69345805e0553179d3811a0b7bcc739cc0",
+  "absolute_classifier_sha256": "8b7ae0ac21c3af6f2ca4ec277ce5027cc646dc9ec6b77c99969a90ebc4208a0d",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "checked_instruction_counts": {
+    "Basic": 10,
+    "Intro": 1166,
+    "IntroTemplates": 52,
+    "IntroUnpack": 164,
+    "StationBoot": 304,
+    "Station": 11624,
+    "Text": 1325,
+    "Map": 4636,
+    "Help": 65,
+    "Music": 1381,
+    "ActionBoot": 260,
+    "Action": 12040,
+    "ThreeD": 4319,
+    "Voxel": 3451,
+    "Controls": 5632,
+    "Final": 317,
+    "FinalTemplates": 61,
+    "StationExit": 28,
+    "StationFinalExit": 38,
+    "D3D": 4086
+  },
+  "direct_branch_candidate_counts": {
+    "Basic": 0,
+    "Intro": 0,
+    "IntroTemplates": 0,
+    "IntroUnpack": 0,
+    "StationBoot": 0,
+    "Station": 8,
+    "Text": 21,
+    "Map": 23,
+    "Help": 0,
+    "Music": 0,
+    "ActionBoot": 0,
+    "Action": 54,
+    "ThreeD": 54,
+    "Voxel": 0,
+    "Controls": 0,
+    "Final": 0,
+    "FinalTemplates": 0,
+    "StationExit": 0,
+    "StationFinalExit": 0,
+    "D3D": 0
+  },
+  "watched_virtual_page": [
+    50432,
+    50687
+  ],
+  "classifier_controls": [
+    [
+      "LD A,(#C500)",
+      [
+        50432
+      ]
+    ],
+    [
+      "LD (#C5FF),A",
+      [
+        50687
+      ]
+    ],
+    [
+      "LD HL,(#C4FF)",
+      [
+        50432
+      ]
+    ],
+    [
+      "LD (#C5FF),SP",
+      [
+        50687
+      ]
+    ],
+    [
+      "LD A,(#C4FF)",
+      []
+    ],
+    [
+      "LD (#C600),HL",
+      []
+    ],
+    [
+      "IN A,(#C500)",
+      []
+    ],
+    [
+      "LD HL,#C500",
+      []
+    ]
+  ],
+  "references": [
+    {
+      "region": "Station",
+      "PC": 50470,
+      "slot": 4,
+      "file_offset": 25894,
+      "operation": "LD (#C5F5),A",
+      "original_hex": "32f5c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50677
+      ],
+      "containing_functions": [
+        {
+          "name": "XorRectOutline",
+          "path": "Source/Station/XorRectOutline.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Station",
+      "PC": 50486,
+      "slot": 4,
+      "file_offset": 25910,
+      "operation": "LD (#C5F5),A",
+      "original_hex": "32f5c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50677
+      ],
+      "containing_functions": [
+        {
+          "name": "XorRectOutline",
+          "path": "Source/Station/XorRectOutline.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Station",
+      "PC": 50540,
+      "slot": 4,
+      "file_offset": 25964,
+      "operation": "LD (#C570),A",
+      "original_hex": "3270c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50544
+      ],
+      "containing_functions": [
+        {
+          "name": "XorOutlineRow",
+          "path": "Source/Station/XorOutlineRow.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Text",
+      "PC": 50420,
+      "slot": 5,
+      "file_offset": 1268,
+      "operation": "LD (#C509),A",
+      "original_hex": "3209c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50441
+      ],
+      "containing_functions": [
+        {
+          "name": "CheckThresholdSet30",
+          "path": "Source/Text/CheckThresholdSet30.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Text",
+      "PC": 50587,
+      "slot": 5,
+      "file_offset": 1435,
+      "operation": "LD (#C509),A",
+      "original_hex": "3209c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50441
+      ],
+      "containing_functions": [
+        {
+          "name": "CheckThresholdSet14",
+          "path": "Source/Text/CheckThresholdSet14.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50406,
+      "slot": 7,
+      "file_offset": 1254,
+      "operation": "LD (#C5B6),SP",
+      "original_hex": "ed73b6c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50614,
+        50615
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50421,
+      "slot": 7,
+      "file_offset": 1269,
+      "operation": "LD (#C52B),A",
+      "original_hex": "322bc5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50475
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50424,
+      "slot": 7,
+      "file_offset": 1272,
+      "operation": "LD (#C590),A",
+      "original_hex": "3290c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50576
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50430,
+      "slot": 7,
+      "file_offset": 1278,
+      "operation": "LD (#C5CA),A",
+      "original_hex": "32cac5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50634
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50433,
+      "slot": 7,
+      "file_offset": 1281,
+      "operation": "LD (#C55C),A",
+      "original_hex": "325cc5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50524
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50439,
+      "slot": 7,
+      "file_offset": 1287,
+      "operation": "LD (#C511),A",
+      "original_hex": "3211c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50449
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Map",
+      "PC": 50445,
+      "slot": 7,
+      "file_offset": 1293,
+      "operation": "LD (#C579),A",
+      "original_hex": "3279c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50553
+      ],
+      "containing_functions": [
+        {
+          "name": "BuildVisibleMapPoints",
+          "path": "Source/Map/BuildVisibleMapPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Action",
+      "PC": 43459,
+      "slot": 17,
+      "file_offset": 18883,
+      "operation": "LD (#C545),A",
+      "original_hex": "3245c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50501
+      ],
+      "containing_functions": [
+        {
+          "name": "UpdateFrame",
+          "path": "Source/Action/UpdateFrame.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Action",
+      "PC": 43584,
+      "slot": 17,
+      "file_offset": 19008,
+      "operation": "LD (#C5CA),A",
+      "original_hex": "32cac5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50634
+      ],
+      "containing_functions": [
+        {
+          "name": "UpdateFrame",
+          "path": "Source/Action/UpdateFrame.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Action",
+      "PC": 43587,
+      "slot": 17,
+      "file_offset": 19011,
+      "operation": "LD (#C5E7),A",
+      "original_hex": "32e7c5",
+      "kind": "absolute_memory",
+      "touched_addresses": [
+        50663
+      ],
+      "containing_functions": [
+        {
+          "name": "UpdateFrame",
+          "path": "Source/Action/UpdateFrame.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Controls",
+      "PC": 51891,
+      "slot": 22,
+      "file_offset": 2739,
+      "operation": "LD HL,#C500",
+      "original_hex": "2100c5",
+      "kind": "immediate_pair",
+      "touched_addresses": [],
+      "containing_functions": [
+        {
+          "name": "InitializeBufferPoints",
+          "path": "Source/Controls/InitializeBufferPoints.asm"
+        },
+        {
+          "name": "DrawRadar",
+          "path": "Source/Controls/DrawRadar.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Controls",
+      "PC": 51939,
+      "slot": 22,
+      "file_offset": 2787,
+      "operation": "LD BC,#C500",
+      "original_hex": "0100c5",
+      "kind": "immediate_pair",
+      "touched_addresses": [],
+      "containing_functions": [
+        {
+          "name": "XorBufferPoints",
+          "path": "Source/Controls/XorBufferPoints.asm"
+        },
+        {
+          "name": "DrawRadar",
+          "path": "Source/Controls/DrawRadar.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Controls",
+      "PC": 51968,
+      "slot": 22,
+      "file_offset": 2816,
+      "operation": "LD HL,#C500",
+      "original_hex": "2100c5",
+      "kind": "immediate_pair",
+      "touched_addresses": [],
+      "containing_functions": [
+        {
+          "name": "UpdateBufferPoints",
+          "path": "Source/Controls/UpdateBufferPoints.asm"
+        },
+        {
+          "name": "DrawRadar",
+          "path": "Source/Controls/DrawRadar.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Controls",
+      "PC": 52122,
+      "slot": 22,
+      "file_offset": 2970,
+      "operation": "LD HL,#C501",
+      "original_hex": "2101c5",
+      "kind": "immediate_pair",
+      "touched_addresses": [],
+      "containing_functions": [
+        {
+          "name": "UpdateBufferPoints",
+          "path": "Source/Controls/UpdateBufferPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    },
+    {
+      "region": "Controls",
+      "PC": 52341,
+      "slot": 22,
+      "file_offset": 3189,
+      "operation": "LD HL,#C500",
+      "original_hex": "2100c5",
+      "kind": "immediate_pair",
+      "touched_addresses": [],
+      "containing_functions": [
+        {
+          "name": "UpdateBufferPoints",
+          "path": "Source/Controls/UpdateBufferPoints.asm"
+        }
+      ],
+      "physical_bank_not_inferred": true
+    }
+  ],
+  "D3D_direct_candidates": 0,
+  "conditional_sine_read_domains": {
+    "domains": [
+      {
+        "load_H_PC": 55332,
+        "H": 196,
+        "instructions": [
+          {
+            "PC": 55334,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 55335,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 55336,
+            "operation": "LD (#D861),A",
+            "original_hex": "3261d8"
+          },
+          {
+            "PC": 55339,
+            "operation": "LD (#D87B),A",
+            "original_hex": "327bd8"
+          },
+          {
+            "PC": 55342,
+            "operation": "LD L,B",
+            "original_hex": "68"
+          },
+          {
+            "PC": 55343,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 55344,
+            "operation": "LD (#D869),A",
+            "original_hex": "3269d8"
+          },
+          {
+            "PC": 55347,
+            "operation": "LD (#D871),A",
+            "original_hex": "3271d8"
+          },
+          {
+            "PC": 55350,
+            "operation": "LD A,(#CEFB)",
+            "original_hex": "3afbce"
+          },
+          {
+            "PC": 55353,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          }
+        ],
+        "read_PCs": [
+          55335,
+          55343
+        ],
+        "address_domain": [
+          50176,
+          50431
+        ],
+        "stop_PC": 55354,
+        "stop_operation": "LD H,#D0",
+        "original_sequential_execution_and_no_external_register_or_code_change_required": true
+      },
+      {
+        "load_H_PC": 61291,
+        "H": 196,
+        "instructions": [
+          {
+            "PC": 61293,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61294,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61295,
+            "operation": "LD (#D561),A",
+            "original_hex": "3261d5"
+          },
+          {
+            "PC": 61298,
+            "operation": "LD (#D601),A",
+            "original_hex": "3201d6"
+          },
+          {
+            "PC": 61301,
+            "operation": "LD L,B",
+            "original_hex": "68"
+          },
+          {
+            "PC": 61302,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61303,
+            "operation": "LD (#D5FD),A",
+            "original_hex": "32fdd5"
+          },
+          {
+            "PC": 61306,
+            "operation": "NEG",
+            "original_hex": "ed44"
+          },
+          {
+            "PC": 61308,
+            "operation": "LD (#D565),A",
+            "original_hex": "3265d5"
+          },
+          {
+            "PC": 61311,
+            "operation": "XOR A",
+            "original_hex": "af"
+          },
+          {
+            "PC": 61312,
+            "operation": "LD (#D6A9),A",
+            "original_hex": "32a9d6"
+          },
+          {
+            "PC": 61315,
+            "operation": "LD (#D563),A",
+            "original_hex": "3263d5"
+          },
+          {
+            "PC": 61318,
+            "operation": "LD (#D5FF),A",
+            "original_hex": "32ffd5"
+          },
+          {
+            "PC": 61321,
+            "operation": "LD (#D6AD),A",
+            "original_hex": "32add6"
+          },
+          {
+            "PC": 61324,
+            "operation": "LD A,#7F",
+            "original_hex": "3e7f"
+          },
+          {
+            "PC": 61326,
+            "operation": "LD (#D6AB),A",
+            "original_hex": "32abd6"
+          }
+        ],
+        "read_PCs": [
+          61294,
+          61302
+        ],
+        "address_domain": [
+          50176,
+          50431
+        ],
+        "stop_PC": 61329,
+        "stop_operation": "RET",
+        "original_sequential_execution_and_no_external_register_or_code_change_required": true
+      },
+      {
+        "load_H_PC": 61333,
+        "H": 196,
+        "instructions": [
+          {
+            "PC": 61335,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61336,
+            "operation": "LD B,(HL)",
+            "original_hex": "46"
+          },
+          {
+            "PC": 61337,
+            "operation": "ADD A,#40",
+            "original_hex": "c640"
+          },
+          {
+            "PC": 61339,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61340,
+            "operation": "LD C,(HL)",
+            "original_hex": "4e"
+          },
+          {
+            "PC": 61341,
+            "operation": "LD A,(#C21F)",
+            "original_hex": "3a1fc2"
+          },
+          {
+            "PC": 61344,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61345,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61346,
+            "operation": "LD IXL,A",
+            "original_hex": "dd6f"
+          },
+          {
+            "PC": 61348,
+            "operation": "LD A,L",
+            "original_hex": "7d"
+          },
+          {
+            "PC": 61349,
+            "operation": "ADD A,#40",
+            "original_hex": "c640"
+          },
+          {
+            "PC": 61351,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61352,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61353,
+            "operation": "LD IYL,A",
+            "original_hex": "fd6f"
+          },
+          {
+            "PC": 61355,
+            "operation": "LD A,(#C220)",
+            "original_hex": "3a20c2"
+          },
+          {
+            "PC": 61358,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61359,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61360,
+            "operation": "LD D,A",
+            "original_hex": "57"
+          },
+          {
+            "PC": 61361,
+            "operation": "NEG",
+            "original_hex": "ed44"
+          },
+          {
+            "PC": 61363,
+            "operation": "LD (#D6A9),A",
+            "original_hex": "32a9d6"
+          },
+          {
+            "PC": 61366,
+            "operation": "LD A,L",
+            "original_hex": "7d"
+          },
+          {
+            "PC": 61367,
+            "operation": "ADD A,#40",
+            "original_hex": "c640"
+          },
+          {
+            "PC": 61369,
+            "operation": "LD L,A",
+            "original_hex": "6f"
+          },
+          {
+            "PC": 61370,
+            "operation": "LD A,(HL)",
+            "original_hex": "7e"
+          },
+          {
+            "PC": 61371,
+            "operation": "LD IYH,A",
+            "original_hex": "fd67"
+          }
+        ],
+        "read_PCs": [
+          61336,
+          61340,
+          61345,
+          61352,
+          61359,
+          61370
+        ],
+        "address_domain": [
+          50176,
+          50431
+        ],
+        "stop_PC": 61373,
+        "stop_operation": "LD H,#C3",
+        "original_sequential_execution_and_no_external_register_or_code_change_required": true
+      }
+    ],
+    "indirect_read_positions": 10,
+    "rejected_H_or_control_flow_changes": [
+      "INC H",
+      "INC HL",
+      "ADD HL,DE",
+      "LD H,A",
+      "POP HL",
+      "EX DE,HL",
+      "EXX",
+      "CALL #EF95",
+      "JP #EF95",
+      "LD A,(DE)"
+    ],
+    "all_D3D_indirect_read_positions_covered": false,
+    "CPU_execution": false
+  },
+  "D3D_computed_indirect_block_stack_and_generated_accesses_excluded": false,
+  "other_region_runtime_bank_ownership_proved": false,
+  "original_table_unused_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

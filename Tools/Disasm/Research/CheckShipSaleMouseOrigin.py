@@ -4,6 +4,7 @@
 Документация: ../../../Docs/StationExit.md#непрерывная-продажа-и-callback-кнопки-вылета
 Документация: ../../../Docs/RepaintChain.md#сочетание-кнопок-после-исходной-rom-загрузки
 Документация: ../../../Docs/UnclassifiedRanges.md#завершённый-ограничитель-и-первое-чтение-хвоста
+Документация: ../../../Docs/UnclassifiedRanges.md#стековая-граница-экранной-процедуры
 """
 from hashlib import sha256
 from contextlib import nullcontext
@@ -19,10 +20,11 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_draw_tail_write=False,
-          trace_draw_tail_read=False):
+          trace_draw_tail_read=False, trace_draw_stack_boundary=False):
     assert not (departure_after_sale and held_confirm_to_models)
     assert not trace_draw_tail_write or held_confirm_to_models
     assert not trace_draw_tail_read or trace_draw_tail_write
+    assert not trace_draw_stack_boundary or trace_draw_tail_read
     original_loader = opening.check_intro_transition
     reports = ROOT / 'Tools/Disasm/Reports'
     shared_report = reports / 'ShipCallbackFirstPressChordVerification.json'
@@ -70,7 +72,7 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
         rows = []
         # Наблюдатель читает снимок физического банка, не создавая фиктивных обращений CPU к хвосту.
         bank = memory.banks[0]
-        for index in range(129):
+        for index in range(140):
             offset = 0x33DE + 2 * index
             pointer = bank[offset] + 256 * bank[offset + 1]
             if pointer >> 8 == 1:
@@ -96,7 +98,19 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                         if pc == 0x9AEA:
                             IRQs += 1
                         if held_confirm_to_models and phase.startswith('held_confirm_to_models') and memory.o7ffd & 7 == 0:
-                            if trace_draw_tail_read and held_witness.get('first_tail_write'):
+                            if trace_draw_stack_boundary and pc == 0xA49F and held_witness.get('captured'):
+                                held_witness.setdefault('screen_update_entries', []).append(dict(PC=pc, SP=r[SP]))
+                            if trace_draw_stack_boundary and pc == 0xA49F and r[SP] < 0x5B06:
+                                # Проверка входа экранной процедуры, три PUSH опускают её рамку в экран.
+                                assert bytes(memory[pc:pc + 3]) == bytes.fromhex('e5d5c5')
+                                held_witness['screen_stack_boundary'] = dict(PC=pc, SP=r[SP],
+                                    entry_opcode_hex='e5d5c5', frame_low_address=r[SP] - 6,
+                                    screen_end_exclusive=0x5B00,
+                                    completed_appends=len(held_witness['completed_appends']),
+                                    list_count=held_witness['completed_appends'][-1]['count'],
+                                    stopped_before_frame_PUSH_and_screen_copy=True)
+                                raise StopHeldMove()
+                            if trace_draw_tail_read and held_witness.get('first_tail_write') and not held_witness.get('first_tail_read'):
                                 # Остановка после первого фактического чтения хвоста инструкцией игры.
                                 reads = [item for item in memory.watched_accesses if item[0] == 'read']
                                 if reads:
@@ -113,7 +127,8 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                                         SP=r[SP], HL=r[H] * 256 + r[L],
                                         marker_hex=bytes(memory.banks[0][0x34DE:0x34E0]).hex(),
                                         accesses=list(memory.watched_accesses))
-                                    raise StopHeldMove()
+                                    if not trace_draw_stack_boundary:
+                                        raise StopHeldMove()
                             if pc in (0x9ADE, 0x9AE4):
                                 held_witness.setdefault('MainLoop_routes', []).append(dict(PC=pc,
                                     current=r[A], previous=r[D], Carry=bool(r[F] & 1),
@@ -320,8 +335,8 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                 if not trace_draw_tail_write:
                     assert len(selectors) == 4
                 else:
-                    repeat_count = 117 if trace_draw_tail_read else 116
-                    assert selectors[4:] == [0x18] * repeat_count
+                    repeat_count = 127 if trace_draw_stack_boundary else 117 if trace_draw_tail_read else 116
+                    assert selectors[4:] == [0x18] * (repeat_count - 1 if trace_draw_stack_boundary else repeat_count)
                     assert [item['count'] for item in held_witness['completed_appends']] == list(range(12, 12 + repeat_count))
                     assert [item['SP'] for item in held_witness['completed_appends']] == [0x5FF5 - 10 * index for index in range(repeat_count)]
                     assert [item['DE'] for item in held_witness['completed_appends']] == [25] + [0xCC0C] * (repeat_count - 1)
@@ -330,6 +345,10 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                     assert all(not item['accesses'] for item in held_witness['tail_access_frames'][:-1])
                     if not trace_draw_tail_read:
                         assert held_witness['tail_access_frames'][-1]['accesses'] == [('write', 0xF4DE, 0xBE85)]
+                    if trace_draw_stack_boundary:
+                        assert [item['SP'] for item in held_witness['screen_update_entries']] == [0x5FF1 - 10 * index for index in range(127)]
+                        boundary = held_witness['screen_stack_boundary']
+                        assert (boundary['SP'], boundary['frame_low_address'], boundary['list_count']) == (0x5B05, 0x5AFF, 138)
                 assert held_witness['captured'] and held_witness['reproduced_nonoriginal_wrapper']
                 assert held_witness['before_Move']['HL'] == 0x6774 and held_witness['before_Move']['DE'] == 25
                 assert len(held_witness['before_Move']['entries']) == 11 and len(held_witness['after_Move_entries']) == 12
@@ -371,7 +390,9 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
                 if trace_draw_tail_write:
                     stopped_result['added_UI_stopped_at_first_tail_write'] = not trace_draw_tail_read
                     if trace_draw_tail_read:
-                        stopped_result['added_UI_stopped_at_first_tail_read'] = True
+                        stopped_result['added_UI_stopped_at_first_tail_read'] = not trace_draw_stack_boundary
+                    if trace_draw_stack_boundary:
+                        stopped_result['added_UI_stopped_at_screen_stack_boundary'] = True
                 return stopped_result
             click(30, 'confirm_sale')
             frame(8, 255, 'after_sale_idle')
@@ -428,6 +449,7 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
         transaction=transaction, frames=frames, setter_entries=setters, callback_calls=callbacks,
         held_confirm_to_models=held_confirm_to_models, trace_draw_tail_write=trace_draw_tail_write,
         trace_draw_tail_read=trace_draw_tail_read,
+        trace_draw_stack_boundary=trace_draw_stack_boundary,
         held_selection_witness=held_witness,
         departure_after_sale=departure_after_sale, launch_entries=launch_entries,
         launch_action_returns=launch_action_returns, launch_close_returns=launch_close_returns,
@@ -437,7 +459,8 @@ def check(*, departure_after_sale=False, held_confirm_to_models=False, trace_dra
         no_trade_fields_or_CPU_context_assigned=True, trdos_calls_substituted=False,
         all_trade_routes_or_IRQ_schedules_proved=False,
         assembly_executed=False, native_execution=False)
-    report_name = ('ShipSaleDrawTailReadMouseOriginVerification.json' if trace_draw_tail_read else
+    report_name = ('ShipSaleDrawStackBoundaryMouseOriginVerification.json' if trace_draw_stack_boundary else
+                   'ShipSaleDrawTailReadMouseOriginVerification.json' if trace_draw_tail_read else
                    'ShipSaleDrawTailWriteMouseOriginVerification.json' if trace_draw_tail_write else
                    'ShipSaleHeldSelectionMouseOriginVerification.json' if held_confirm_to_models else
                    'ShipSaleAndLaunchMouseOriginVerification.json' if departure_after_sale

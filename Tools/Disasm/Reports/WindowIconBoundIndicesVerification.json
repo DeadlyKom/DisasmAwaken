@@ -2,9 +2,9 @@
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "source_script_sha256": "c2628cd1f779d2d2e7a7929d457578ad3b0a526d54521691b96df7b10dfe5e4b",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
-  "previous_block_report_sha256": "f4cdbf998afe1b6443f73109b52dac9400551e253099661cafcf0ebd2f8a8674",
+  "previous_block_report_sha256": "e2c44212570df94790ccd59b081d947c6e9aacc04bfab3e011703c6c0a186669",
   "positions_checked": 560,
   "LDI_writes": 71680,
   "newly_covered_block_sites": [

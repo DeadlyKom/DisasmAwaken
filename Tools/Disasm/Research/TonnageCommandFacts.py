@@ -5,10 +5,10 @@ DOCUMENTS={('Text',0xC0DB):('TonnageCommand','входной HL команды T
 CONTRACTS={('Text',0xC0DB):(
  ['HL - индекс для ComputeWeightedLoad, при обычном выборе команды T содержит адрес обработчика C0DB',
   'доступны таблицы и изменяемые операнды по договору ComputeWeightedLoad, LANG выбран'],
- ['хвостовой вход NextCommand, байт по 9850 получает вычисленный A',
+ ['хвостовой вход NextCommand, PlayerSaveHeader.Entry.UsedTonnage получает вычисленный A',
   'HL, DE, BC, AF, AF альтернативного набора и три изменённых операнда по ComputeWeightedLoad',
   'HL, DE и BC альтернативного набора, IX, IY, I, IM и IFF сохранены, SP перед NextCommand равен входному'],
- ["HL, DE, BC, AF, AF', R, поле загрузки 9850, SelectedRow, FirstWeight и SecondWeight",
+ ["HL, DE, BC, AF, AF', R, PlayerSaveHeader.Entry.UsedTonnage, SelectedRow, FirstWeight и SecondWeight",
   "четыре временных байта CPU-стека, возврат CALL и повторно используемое слово указателя таблицы"],
  ['собственный вклад равен 4 M1, полный R включает весь ComputeWeightedLoad, бит 7 сохраняется без IRQ и NMI',
   'до NextCommand выполнено ровно 109 побайтовых записей RAM, две от CALL, 106 вычислителя и одна результата',
@@ -22,4 +22,10 @@ CONTRACTS={('Text',0xC0DB):(
 COMMENTS={
  0xC0DB:(['загрузка исходного DE, который вызываемый ComputeWeightedLoad перезаписывает до использования'],None),
  0xC0DE:(['расчёт взвешенной суммы по входному HL, обычный диспетчер оставляет здесь адрес команды'],None),
- 0xC0E1:(['сохранение байтовой суммы, переносы выше восьмого разряда не сохраняются'],None)}
+ 0xC0E1:(['обновление используемого тоннажа байтовой суммой, переносы выше восьмого разряда не сохраняются'],None)}
+
+
+def name_operands(region, address, operation):
+    if region == 'Text' and address == 0xC0DB:
+        return operation.replace('(#9850)', '(@PlayerSaveHeader.Entry + FPlayerSaveHeader.UsedTonnage)')
+    return operation

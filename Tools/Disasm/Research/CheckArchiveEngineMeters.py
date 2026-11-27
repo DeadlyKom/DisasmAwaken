@@ -172,7 +172,11 @@ def check_bitmap_contract():
     print(json.dumps(report,ensure_ascii=False,indent=2));return report
 
 
-def check_templates(cpu):
+def check_templates(cpu, contract=None):
+    from hashlib import sha256
+    from pathlib import Path
+    from CheckMusic import get_registers
+    from skoolkit.simutils import PC,R,T
     memory, registers = cpu.memory, cpu.registers
     image = [ENGINE[offset:offset + 150] for offset in (0xD4F, 0xDE5, 0xE7B, 0xF11)]
     assert len({image[0], image[1]}) == 2 and image[0] == image[2] and image[1] == image[3]
@@ -190,17 +194,70 @@ def check_templates(cpu):
         attr = 0x1840 + column
         expected[attr:attr + 15] = b'\x14' * 15
     sources = []
+    initial = get_registers(dict(HL=0x1357,DE=0x247A,BC=0x36C9,AF=0xA5FF,IX=0x2468,IY=0x5C3A,
+        **{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+    initial[R],initial[T],initial[14],initial[26],initial[27] = 0xD5,0x12345,0x5E,1,2
+    registers[:] = initial
+    enter_call(cpu, 0x4C8C)
+    initial = registers.copy()
+    expected_banks = [bytearray(bank) for bank in memory.banks]
+    expected_banks[7][:] = expected
+    expected_banks[5][0xFA7:0xFA9] = bytes([120,120])
+    expected_banks[5][0x1012] = 7
+    m1,bottom = 0,registers[SP]
+    original_type = type(memory)
+
+    class RecordedMemory(original_type):
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.initialization_events is not None:
+                self.initialization_events.append((address,value))
+
+    memory.__class__ = RecordedMemory
+    memory.initialization_events = []
 
     def observe(pc):
+        nonlocal m1,bottom
+        m1 += 2 if memory[pc] in (0xCB,0xDD,0xED,0xFD) else 1
+        bottom = min(bottom,registers[SP])
         if pc == 0x4CCD:
             sources.append(registers[H] * 256 + registers[L])
 
-    enter_call(cpu, 0x4C8C)
-    run_to(cpu, RETURN, observe)
+    try:
+        run_to(cpu, RETURN, observe)
+    finally:
+        events = memory.initialization_events
+        memory.initialization_events = None
+        memory.__class__ = original_type
+    wanted = initial.copy()
+    wanted[H],wanted[L],wanted[D],wanted[E] = 0x4F,0xA7,0xC1,0x71
+    wanted[2],wanted[3],wanted[0],wanted[1] = 0,0,1,0x10
+    wanted[PC],wanted[SP],wanted[T] = RETURN,STACK,initial[T]+9484
+    wanted[R] = (initial[R]&128)|((initial[R]+957)&127)
+    assert list(registers)==list(wanted) and m1==957
+    assert initial[SP]-bottom==6
+    assert [word(memory,initial[SP]-offset) for offset in (2,4,6)]==[0x4CC5,0x4CD4,0xC071]
+    targets = {0x4FA7,0x4FA8,0x5012}
+    targets.update(0xD840+column+byte for column in (0,17) for byte in range(15))
+    targets.update(0xC000+screen_offset(15+row,column)+byte for column in (0,17) for row in range(10) for byte in range(15))
+    assert all(address in targets or initial[SP]-6<=address<initial[SP] for address,_ in events)
+    assert len(events)==461 and sum(address in targets for address,_ in events)==333
+    for index,(bank,wanted_bank) in enumerate(zip(memory.banks,expected_banks)):
+        if index==5:
+            assert bank[:0x1FF8]==wanted_bank[:0x1FF8] and bank[0x1FFE:]==wanted_bank[0x1FFE:]
+        else:
+            assert bank==wanted_bank
     assert sources == [address + offset for address in (0x4D4F, 0x4F11) for offset in range(150)]
     assert registers[SP] == STACK and memory.o7ffd == 0x1F
     assert bytes(memory.banks[7]) == expected
     assert bytes(memory[0x4FA7:0x4FB1]) == b'\x78\x78' + ENGINE[0xFA9:0xFB1]
+    if contract is not None:
+        contract.update(M1=957,base_T=9484,R_checked=True,all_registers_checked=True,
+            RAM_writes=461,nonstack_writes=333,temporary_depth=6,
+            all_physical_RAM_except_six_temporary_bytes_checked=True,
+            shown_cursors_and_masks_preserved=True,selector='Pentagon',
+            source_sha256=sha256((ROOT/'Source/ArchiveEngine/InitializeMeters.asm').read_bytes()).hexdigest(),
+            producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
     return expected
 
 
@@ -233,38 +290,208 @@ def check_fill(cpu, expected):
     return 121
 
 
-def check_comparisons(cpu):
+def check_comparisons(cpu, contract=None):
+    from hashlib import sha256
+    from pathlib import Path
+    from CheckFighterRepeatFlags import cp_flags
+    from CheckMusic import get_registers
+    from skoolkit.simutils import PC,R,T
     memory = cpu.memory
     memory.out7ffd(0x1F)
+    put(memory,STACK-2,RETURN.to_bytes(2,'little'))
+    expected_banks = [bytearray(bank) for bank in memory.banks]
+    original_type = type(memory)
+
+    class RecordedMemory(original_type):
+        events = None
+
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.events is not None:self.events.append((address,value))
+
+    memory.__class__ = RecordedMemory
     cases = 0
+    branches = {}
     for side, entry in enumerate((0x4CEF, 0x4D1E)):
-        for shown in range(121):
+        for shown in range(256):
             address, mask = cursor_for(side, shown)
-            for target in range(121):
-                memory[0x4FA7 + side], memory[0x4FA9 + side], memory[0x4FAF + side] = target, shown, mask
-                put(memory, 0x4FAB + 2 * side, address.to_bytes(2, 'little'))
+            for target in range(256):
+                memory.events = None
+                for point,value in ((0x4FA7+side,target),(0x4FA9+side,shown),(0x4FAF+side,mask),
+                                    (0x4FAB+2*side,address&255),(0x4FAC+2*side,address>>8)):
+                    memory[point] = expected_banks[5][point-0x4000] = value
                 points = [address + 256 * row for row in range(8)]
-                initial = [memory[point] for point in points]
-                call(cpu, entry)
                 advance = shown < target
+                cursor,next_mask = cursor_for(side,shown+advance)
+                initial = get_registers(dict(PC=entry,SP=STACK-2,HL=0x1357,DE=(cases*61)&65535,
+                    BC=0x36C9,AF=(cases*73)&65535,IX=0x2468,IY=0x5C3A,
+                    **{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+                initial[R],initial[T],initial[14],initial[26],initial[27] = (cases*19)&255,cases%1000,(cases>>8)&255,cases&1,cases%3
+                wanted = initial.copy()
+                writes = []
+                if advance:
+                    wraps = cursor!=address
+                    final_hl = cursor if wraps else address+0x800
+                    wanted[H],wanted[L],wanted[2],wanted[3] = final_hl>>8,final_hl&255,0,mask
+                    wanted[0],wanted[1] = next_mask,(next_mask&0xA8)|int(wraps)
+                    writes.append((0x4FA9+side,shown+1))
+                    writes += [(point,expected_banks[7][point-0xC000]^mask) for point in points]
+                    writes.append((0x4FAF+side,next_mask))
+                    if wraps:writes += [(0x4FAB+2*side,cursor&255),(0x4FAC+2*side,cursor>>8)]
+                    m1,cycles,kind = (60,466,'grow_wrap') if wraps else (56,424,'grow_bit')
+                else:
+                    wanted[H],wanted[L],wanted[0],wanted[1] = 0x4F,0xA7+side,shown,cp_flags(shown,target)
+                    m1,cycles,kind = (4,41,'equal') if shown==target else (6,52,'above')
+                for point,value in writes:
+                    bank,offset = (7,point-0xC000) if point>=0xC000 else (5,point-0x4000)
+                    expected_banks[bank][offset] = value
+                wanted[PC],wanted[SP],wanted[T] = RETURN,STACK,initial[T]+cycles
+                wanted[R] = (initial[R]&128)|((initial[R]+m1)&127)
+                cpu.registers[:] = initial
+                memory.events = []
+                run_to(cpu,RETURN)
+                events,memory.events = memory.events,None
+                assert list(cpu.registers)==list(wanted),(side,shown,target,kind)
+                assert events==writes
                 assert memory[0x4FA9 + side] == shown + advance
-                cursor, next_mask = cursor_for(side, shown + advance)
                 assert word(memory, 0x4FAB + 2 * side) == cursor and memory[0x4FAF + side] == next_mask
-                assert [memory[point] for point in points] == [value ^ (mask if advance else 0) for value in initial]
+                branches[str(side)+'/'+kind] = branches.get(str(side)+'/'+kind,0)+1
                 cases += 1
+    memory.__class__ = original_type
+    assert cases==131072 and all(bank==expected for bank,expected in zip(memory.banks,expected_banks))
+    if contract is not None:
+        contract.update(cases=cases,branches=branches,all_byte_Shown_Target_pairs=True,
+            coherent_one_bit_cursors_from_Shown=True,all_registers_R_base_T_and_exact_writes_checked=True,
+            all_physical_RAM_checked_by_write_induction=True,own_stack_writes=0,
+            source_sha256={name:sha256((ROOT/f'Source/ArchiveEngine/{name}.asm').read_bytes()).hexdigest()
+                           for name in ('ExtendLeftMeter','ExtendRightMeter')},
+            producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+            arbitrary_masks_cursors_IRQ_or_native_paths_not_exhausted=True)
     return cases
+
+
+def check_update_contract(cpu):
+    """Смешанные ветви полос и восстановление страницы, ../../../Docs/ArchiveEngineMeters.md#договор-обновления-в-irq."""
+    from itertools import product
+    from hashlib import sha256
+    from pathlib import Path
+    from CheckArchiveEnginePaging import expected_select
+    from CheckMusic import get_registers
+    from skoolkit.simutils import PC,R,T
+    memory,registers,ports = cpu.memory,cpu.registers,cpu.tracer
+    original_type = type(memory)
+
+    class RecordedMemory(original_type):
+        events = None
+
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.events is not None:self.events.append((address,value))
+
+    memory.__class__ = RecordedMemory
+    cases,branches,max_depth = 0,{},0
+    try:
+        for code,left_kind,right_kind,shown in product(range(16),('advance','equal','above'),('advance','equal','above'),(1,7,8,119)):
+            memory.events = None
+            registers[A] = code
+            call(cpu,0x4FB1)
+            for side,kind in enumerate((left_kind,right_kind)):
+                target = shown+(1 if kind=='advance' else -1 if kind=='above' else 0)
+                address,mask = cursor_for(side,shown)
+                memory[0x4FA7+side],memory[0x4FA9+side],memory[0x4FAF+side] = target,shown,mask
+                put(memory,0x4FAB+2*side,address.to_bytes(2,'little'))
+            initial = get_registers(dict(HL=0x1357,DE=0x247A,BC=0x36C9,AF=(cases*73)&65535,
+                IX=0x2468,IY=0x5C3A,**{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+            initial[R],initial[T],initial[14],initial[26],initial[27] = cases&255,cases%1000,(31*cases)&255,cases&1,cases%3
+            registers[:] = initial
+            enter_call(cpu,0x4CD7)
+            initial = registers.copy()
+            expected_banks = [bytearray(bank) for bank in memory.banks]
+            writes = [(0x5013,code),(0x5012,7)]
+            wanted = initial.copy()
+            branch_m1,branch_t = 0,0
+            # Независимое обновление одного столбца, без копирования цикла Z80.
+            for side,kind in enumerate((left_kind,right_kind)):
+                wanted[H],wanted[L] = 0x4F,0xA7+side
+                if kind!='advance':
+                    branch_m1 += 4 if kind=='equal' else 6
+                    branch_t += 41 if kind=='equal' else 52
+                    continue
+                address,mask = cursor_for(side,shown)
+                next_cursor,next_mask = cursor_for(side,shown+1)
+                wraps = next_cursor!=address
+                writes.append((0x4FA9+side,shown+1))
+                for row in range(8):
+                    point = address+256*row
+                    writes.append((point,memory.banks[7][point-0xC000]^mask))
+                writes.append((0x4FAF+side,next_mask))
+                if wraps:
+                    writes += [(0x4FAB+2*side,next_cursor&255),(0x4FAC+2*side,next_cursor>>8)]
+                final_hl = next_cursor if wraps else address+0x800
+                wanted[H],wanted[L],wanted[2],wanted[3] = final_hl>>8,final_hl&255,0,mask
+                branch_m1 += 60 if wraps else 56
+                branch_t += 466 if wraps else 424
+            writes.append((0x5012,code))
+            for address,value in writes:
+                bank,offset = (7,address-0xC000) if address>=0xC000 else (5,address-0x4000)
+                expected_banks[bank][offset] = value
+            _,wanted[0],wanted[1] = expected_select(0,code,0)
+            m1,cycles = 51+branch_m1,398+branch_t
+            wanted[R] = (initial[R]&128)|((initial[R]+m1)&127)
+            wanted[PC],wanted[SP],wanted[T] = RETURN,STACK,initial[T]+cycles
+            ports.pages.clear()
+            memory.events = []
+            measured,bottom = 0,initial[SP]
+
+            def observe(pc):
+                nonlocal measured,bottom
+                measured += 2 if memory[pc] in (0xCB,0xDD,0xED,0xFD) else 1
+                bottom = min(bottom,registers[SP])
+
+            run_to(cpu,RETURN,observe)
+            events,memory.events = memory.events,None
+            assert list(registers)==list(wanted) and measured==m1,(code,left_kind,right_kind,shown)
+            assert ports.pages==[0x1F,expected_select(0,code,0)[0][0][1]]
+            assert memory[0x5012]==memory[0x5013]==code and memory.o7ffd==ports.pages[-1]
+            low,high = initial[SP]-4,initial[SP]
+            assert [(address,value) for address,value in events if not low<=address<high]==writes
+            assert initial[SP]-bottom==4 and word(memory,initial[SP]-2)==0x4CEE
+            for index,(bank,expected) in enumerate(zip(memory.banks,expected_banks)):
+                if index==5:
+                    assert bank[:low-0x4000]==expected[:low-0x4000] and bank[high-0x4000:]==expected[high-0x4000:]
+                else:assert bank==expected
+            key=left_kind+'/'+right_kind
+            branches[key]=branches.get(key,0)+1
+            max_depth=max(max_depth,initial[SP]-bottom)
+            cases+=1
+    finally:
+        memory.events=None
+        memory.__class__=original_type
+    assert cases==576 and len(branches)==9 and max_depth==4
+    return dict(cases=cases,branch_pairs=branches,logical_pages=16,Shown_profiles=[1,7,8,119],
+        all_registers_R_base_T_and_write_order_checked=True,
+        all_physical_RAM_except_four_temporary_bytes_checked=True,maximum_depth=4,selector='Pentagon',
+        source_sha256=sha256((ROOT/'Source/ArchiveEngine/UpdateMeters.asm').read_bytes()).hexdigest(),
+        producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        IRQ_acceptance_and_full_joint_inputs_not_modelled=True)
 
 
 def main():
     cpu = init_prefix(0)
     rows = check_rows(cpu)
-    image = check_templates(cpu)
+    initialization = {}
+    image = check_templates(cpu,initialization)
     frames = check_fill(cpu, image)
-    comparisons = check_comparisons(cpu)
+    update_contract = check_update_contract(cpu)
+    comparison_contract = {}
+    comparisons = check_comparisons(cpu,comparison_contract)
     result = dict(passed=True, screen_row_cases=rows, physical_bitmap_bytes=600,
                   bitmap_addresses=[0x4D4F, 0x4DE5, 0x4E7B, 0x4F11],
                   bytes_read_during_initialization=300, continuous_updates=frames,
-                  comparison_cases=comparisons, assembly_executed=False, native_execution=False)
+                  comparison_cases=comparisons, initialization_contract=initialization,
+                  update_contract=update_contract,
+                  comparison_contract=comparison_contract,
+                  assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/ArchiveEngineMetersVerification.json').write_text(
         json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result, indent=2))

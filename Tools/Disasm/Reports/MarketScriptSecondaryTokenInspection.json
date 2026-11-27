@@ -11,9 +11,9 @@
   "source_DB_matches_original": true,
   "first_NUL_offset": 1160,
   "registered_writer_inspection": {
-    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
-    "original_instructions_checked": 50957,
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+    "original_instructions_checked": 50959,
     "absolute_LD_stores_checked": 2514,
     "numeric_address_overlaps_in_other_regions": [
       {
@@ -1051,15 +1051,15 @@
     ],
     "Text_absolute_LD_stores_touching_script": [],
     "registered_modified_code_writes_touching_LANG_script": [],
-    "registered_mutation_count": 1624,
+    "registered_mutation_count": 1625,
     "other_region_bank_contexts_exhausted": false,
     "indirect_indexed_stack_and_block_writes_exhausted": false,
     "runtime_script_immutability_proved": false
   },
   "assignment_final_field_store_domains": {
     "method": "literal_field_token_superset_and_original_index_address_formulas",
-    "functions_registry_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
-    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "functions_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
     "candidates": [
       {
         "offset": 44,
@@ -2265,7 +2265,7 @@
             "Invoke_source": "PushByteJWriter"
           }
         ],
-        "symbols_registry_sha256": "9841a2f1152832b93ed289f00d08ea911d695d64191ff510610dbdd9946f59e5",
+        "symbols_registry_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
         "abstract_states": 2401,
         "call_units": 37,
         "call_unit_summaries": [
@@ -3624,7 +3624,7 @@
           "Source/Station/SumBank4Index.asm": "d4c96891336c46866ea96dffb166ce996290e7335d9b7f49d7f40b31ebc1a44f",
           "Source/Text/CheckEquipmentThreshold.asm": "e5f7934e1515f6f886c5452aa7a71adfdca5f7446104d296880bd5f0d28fc7a2",
           "Source/Text/CheckThresholdSet30.asm": "ff56dc447de38ca1aae8a1960f3831dbc70010384d90e5e04ea5de37c145a347",
-          "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+          "Source/Text/ComputeWeightedLoad.asm": "0fe4f430fafc43d1671b366cab24c86d973fff5e080772cda79b9df6bfad8240",
           "Source/Text/DescribeKeyChoice.asm": "65c2bedff9f0f133668190b0a5cfd801c0d939a6af6422903d5b2ff78c1892d5",
           "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
           "Source/Text/FindDelimitedRecord.asm": "809ccac99ef7916e4c4600d8c51bbfb6d6bf5b72826ce934226bbe1f7a018e51",
@@ -3658,7 +3658,7 @@
           "Source/Text/ReadFieldLowerm.asm": "6ab2cb3107b7b7d115fef429579b6e7c40af06f77a7a1e0622ab7e4798f90c49",
           "Source/Text/ReadFieldLowero.asm": "3a85478ea256396fd204030225fff1363a3edfe37f5d57468ab6fc867b686d33",
           "Source/Text/ReadFieldLowerp.asm": "96b5caa12029742de1d25f11e068ada282e048261959970eeec9b47936e282dc",
-          "Source/Text/ReadFieldLowert.asm": "e50c270e26f8e9f2604b930e72bf0477675ef3de488140d634d8b6e6186fc923",
+          "Source/Text/ReadFieldLowert.asm": "290e8c314d7eb8f9d993d7b9a026fc60e00f8094a88aaf65b7f7403580197994",
           "Source/Text/ReadFieldUpperG.asm": "e01354f797ad5a5dbd7b0343cd9ce95cf9ce922fc914246b0df5ed04ba74e0d6",
           "Source/Text/ReadFieldUpperK.asm": "ad928eee72ce4673779ffd8841b099d96175da27a2f6924e0bb56c329f7bd75e",
           "Source/Text/ReadFieldUpperL.asm": "7279724c723925ae8be0020f9f9a57eccb78d926e7b9c5b469a3075fd3b8a7ea",
@@ -3672,7 +3672,7 @@
           "Source/Text/ReadStridedByte.asm": "6e198afa5f4f5940e237dadb61abd1384732f6a238c5594449308182c10b6c8d",
           "Source/Text/ReadStridedWord.asm": "529551e18c53d9ba39a2c16411a50b8e9a8ba2e2a23aba216ca781ba73045066"
         },
-        "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+        "memory_operand_decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
         "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
         "non_CPU_stack_store_sites": [
           {
@@ -3821,10 +3821,10 @@
     "producer_sha256": "658f80c2296bc01f17f667fbfb3ed482c28a2aa0193c1086c033e78e7be39e11",
     "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
     "instruction_decoder_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
-    "memory_operand_decoder_sha256": "26edb95610191368932bcae17b7bd29e3eb8437157bc9d0aeac68cd116b53970",
+    "memory_operand_decoder_sha256": "d68e3db53380829cb4b74fed9f708511aa988da49ead5c35c629e87496713970",
     "method": "physical_command_bindings_and_banked_nonexpression_write_classes",
-    "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-    "functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
     "commands": [
       {
         "symbol": "?",
@@ -4146,7 +4146,7 @@
     ],
     "source_sha256": {
       "Source/Station/GetItemField.asm": "a7db7bb9870d36883814b37a1ce1904fa9b53d6bf977d68031ee86fb84a1fe44",
-      "Source/Station/MoveItemToTail.asm": "9096d85f72640d906811c4af59438b3ab26c4d95a1b9af68d94115d7007fd74c",
+      "Source/Station/MoveItemToTail.asm": "f6173ef9b072f80b988d65c43a25a0c973dd0df7e412c7122150da96b0526b55",
       "Source/Station/QueueTextRow.asm": "9032499c2f66d813f35751ddf7e1ab8165d151afa57c6011ccadcc8f5bf061c3",
       "Source/Station/QueueTextRowForLang.asm": "bdfd4cc4bdfe03a05e9f88c4235f1a7af35664d8fc148e84197e754d681f3328",
       "Source/Station/RestoreItemBounds.asm": "4f0fee90376dee8eb8e04539c2e4898f4511b2ce094dde6b6be3fdeb82851c34",
@@ -4158,7 +4158,7 @@
       "Source/Text/ApplyInverseCondition.asm": "ae686b2785a27cc5554c052102b1a22b29fd1bb0d8c527a9084a80b18ea1edf6",
       "Source/Text/ApplyRemoveFieldOperation.asm": "027c8b34f30400cf3c3f9ef049e027bbc0e6213ad4b62643d3193a8d6289c16c",
       "Source/Text/BeginBlock.asm": "431926c2acdf9a6d6972cccffc0c20be126d49455a3bbdb5f845527a0f2a7975",
-      "Source/Text/ComputeWeightedLoad.asm": "feb0202d411eed3b4e98cff94209d8efb65ea357006c9b7ee9a268de9e50cc9c",
+      "Source/Text/ComputeWeightedLoad.asm": "0fe4f430fafc43d1671b366cab24c86d973fff5e080772cda79b9df6bfad8240",
       "Source/Text/ContinueAfterComma.asm": "eb95757587cedb2291593c0dac3468d620c0c3ee4a689036fc0d5f6d9139c868",
       "Source/Text/ContinueAfterHash.asm": "790b9a242f2e3ec0406a83be125f3a064b07e7c5fd1fb4d6acb84d28fc135395",
       "Source/Text/DispatchToken.asm": "9b8fd0a5c47c47bda414e2c6a19c47b42058f66727905c692d6c3175898d60d7",
@@ -4171,7 +4171,7 @@
       "Source/Text/QueueTextCommand.asm": "dd38f18740357fe175a5de3ba08b0c13c0d6dde398acd5446134b6f6a49ff291",
       "Source/Text/ReadDecimal5.asm": "87f1b31899819e915de13eda33123a339df9c4b5826f287699aaa7251124aa1a",
       "Source/Text/RecomputeTonnage.asm": "3ea17bcb07a60b5d83e985523c0e7d0d84d4d9b3334883f6c2fa9fb2a7282b46",
-      "Source/Text/RequestFlightTransition.asm": "922a17dd40a381c31d341498b0ba346d784bf095394e8363cbcdddc1040c821d",
+      "Source/Text/RequestFlightTransition.asm": "c5fcf1f1fc2b1daeb57ea4607c07f103135b8e1b4adf0893ac21e1cbcb063f90",
       "Source/Text/RunMarketScript.asm": "030fc13643a7c9250ba809e3c8a138eb61857320cad27ef149d4feff97fca93a",
       "Source/Text/SetPrimarySelection.asm": "804d49688d74fb9abb506963f94f0c23f8dd44dd682d192ff587c9b726a8f6ed",
       "Source/Text/SkipLine.asm": "7a707537b009751289fa4813d7c9abcdc79854d2de9266380035869a0e601cbc"
@@ -4519,9 +4519,9 @@
   "active_call_IRQ_extension": {
     "method": "active_write_closure_plus_station_IRQ_and_standard_paging_protocol",
     "stationary_IRQ_proof": "Tools/Disasm/Reports/StationLangIrqCompositionInspection.json",
-    "stationary_IRQ_proof_sha256": "26a70fc154edbd499bae47ae0570a88a50282139f7cf951c78213b2b1501b182",
+    "stationary_IRQ_proof_sha256": "4ed334a57abe56b3c8b31bc117fe57083070aedd3d522f7cefeda58a0b55a21e",
     "paging_window_proof": "Tools/Disasm/Reports/PagingIrqWindowVerification.json",
-    "paging_window_proof_sha256": "56c9fd43123bb58c20bd9a81d214545f191e65288acb0dc1dcfc2336537bf49f",
+    "paging_window_proof_sha256": "63cf47ea742a847864e5b91b1dd4b7946f74efed700597a456bc343bf89f9276",
     "all_registered_Text_instructions_redecoded": 1325,
     "Text_port_outputs": 0,
     "helper_and_command_port_output_sites": [

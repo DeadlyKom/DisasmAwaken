@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "producer_sha256": "e9090b2580232f20754ec84ab058d79878999cadb6a9944a3572211706285207",
+  "source_sha256": "06e9e89010310670ca7bbfe8e0885bbb52b868593c86982d0ec596b657c96188",
+  "write_observer_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+  "cases": 10752,
+  "profiles": {
+    "all_key_combinations": 6144,
+    "old_accumulator_bytes": 4608
+  },
+  "M1_costs": [
+    156,
+    157,
+    161,
+    162,
+    166,
+    167,
+    171,
+    172,
+    176,
+    177,
+    181,
+    182,
+    186,
+    187,
+    191,
+    192,
+    196,
+    197,
+    201,
+    202
+  ],
+  "input_reads_per_call": 9,
+  "sides": [
+    0,
+    1,
+    255
+  ],
+  "exact_main_and_alternative_AF": true,
+  "exact_read_and_write_order": true,
+  "all_registers_except_independent_T_checked": true,
+  "final_full_RAM_checked": true,
+  "unchanged_value_write_control": true,
+  "own_stack_writes": 0,
+  "full_old_accumulator_pair_product": false,
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -353,9 +353,10 @@ def inspect_clip_seen_flag_store_domain():
     return result
 
 
-def inspect_edge_raster_write_domain():
+def inspect_edge_raster_write_domain(*, read_domains=False, write=True):
     """Консервативная область восьми пиксельных записей при подготовленных таблицах."""
     from CheckMusic import Simulator, PC, SP
+    from pathlib import Path
 
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -374,6 +375,14 @@ def inspect_edge_raster_write_domain():
         assert data[row['offset']:row['offset'] + len(raw)] == raw
     stores = [row['address'] for row in rows if row['operation'] == 'LD (HL),A']
     assert stores == [0xDE72, 0xDE74, 0xDE7C, 0xDEA6, 0xDEEE, 0xDEF0, 0xDEF8, 0xDF22]
+    pixel_read_sites = [0xDE65, 0xDE76, 0xDE8E, 0xDEA4, 0xDEE1, 0xDEF2, 0xDF0A, 0xDF20]
+    by_pc = {row['address']: row for row in rows}
+    assert all(by_pc[pc]['operation'] == 'LD A,(HL)' for pc in pixel_read_sites)
+    assert [by_pc[pc]['operation'] for pc in (0xDE30, 0xDE31, 0xDE33, 0xDE35, 0xDE36,
+        0xDE38, 0xDE3A, 0xDE3B, 0xDE3D, 0xDE3E, 0xDE3F, 0xDE41, 0xDE42, 0xDE43,
+        0xDE44, 0xDE45, 0xDE46)] == ['LD A,L', 'AND #07', 'ADD A,#00', 'LD C,A', 'LD A,#CD',
+        'ADC A,#00', 'LD B,A', 'LD A,(BC)', 'LD C,L', 'LD L,H', 'LD H,#C9', 'LD B,(HL)',
+        'INC H', 'LD A,(HL)', 'INC H', 'LD L,C', 'ADD A,(HL)']
     # Максимум старшего байта в полном домене таблиц BuildSpriteLineTable.
     initial_highs = set()
     for origin in range(256):
@@ -423,6 +432,19 @@ def inspect_edge_raster_write_domain():
     class PixelMemory(bytearray):
         registers = None
 
+        def __getitem__(self, address):
+            value = super().__getitem__(address)
+            if read_domains and isinstance(address, int) and self.registers is not None:
+                pc = self.registers[PC]
+                if pc in pixel_read_sites and address == self.registers[6] * 256 + self.registers[7]:
+                    assert 0x4000 <= address <= (maximum_high << 8) | 255
+                    self.pixel_reads.append((pc, address))
+                elif pc in (0xDE3B, 0xDE46) and address != pc:
+                    low, high = (0xCDB0, 0xCDBF) if pc == 0xDE3B else (0xCB00, 0xCBFF)
+                    assert low <= address <= high
+                    self.table_reads.append((pc, address))
+            return value
+
         def __setitem__(self, address, value):
             if isinstance(address, int) and self.registers is not None and self.registers[PC] in stores:
                 assert 0x4000 <= address <= (maximum_high << 8) | 255
@@ -441,6 +463,8 @@ def inspect_edge_raster_write_domain():
                  ((0, 1), (255, 0)), ((255, 0), (0, 1)))
     full_cases = 0
     observed_sites, observed_addresses = set(), set()
+    observed_read_sites, observed_read_addresses, observed_table_sites = set(), set(), set()
+    total_pixel_reads = total_table_reads = 0
     max_rows = max_columns = max_boundaries = 0
     for origin in (0, 127, 255):
         for pixel, boundary, offset in ((0xA9, 0x38, 0xB0), (0xB1, 0x38, 0xB0), (0xA1, 0x30, 0xB8)):
@@ -460,6 +484,7 @@ def inspect_edge_raster_write_domain():
                 full_cpu.registers[PC] = 0xDE1C
                 full_cpu.registers[SP] = 0xBFFE
                 traced.pixel_writes = []
+                traced.pixel_reads, traced.table_reads = [], []
                 traced.registers = full_cpu.registers
                 row_updates = column_updates = boundaries = 0
                 for _ in range(20000):
@@ -478,6 +503,12 @@ def inspect_edge_raster_write_domain():
                 assert traced.pixel_writes
                 observed_sites.update(pc for pc, _ in traced.pixel_writes)
                 observed_addresses.update(address for _, address in traced.pixel_writes)
+                if read_domains:
+                    observed_read_sites.update(pc for pc, _ in traced.pixel_reads)
+                    observed_read_addresses.update(address for _, address in traced.pixel_reads)
+                    observed_table_sites.update(pc for pc, _ in traced.table_reads)
+                    total_pixel_reads += len(traced.pixel_reads)
+                    total_table_reads += len(traced.table_reads)
                 max_rows, max_columns, max_boundaries = max(max_rows, row_updates), max(max_columns, column_updates), max(max_boundaries, boundaries)
                 full_cases += 1
     assert full_cases == 108 and observed_sites == set(stores)
@@ -504,8 +535,20 @@ def inspect_edge_raster_write_domain():
                   offscreen_writes_may_corrupt_fixed_RAM_or_return_stack=True,
                   normal_offscreen_return_or_native_game_safety_proved=False,
                   assembly_executed=False, native_execution=False)
-    (reports / 'PreviewEdgeRasterWriteDomainInspection.json').write_text(
-        json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    if read_domains:
+        assert observed_read_sites == set(pixel_read_sites) and observed_table_sites == {0xDE3B, 0xDE46}
+        result.update(producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+            simulator_sha256=sha256((ROOT / 'Tools/Disasm/Research/vendor/skoolkit-10.1/skoolkit/simulator.py').read_bytes()).hexdigest(),
+            pixel_read_sites=pixel_read_sites, all_eight_pixel_read_sites_observed=True,
+            complete_edge_observed_read_range=[min(observed_read_addresses), max(observed_read_addresses)],
+            complete_edge_observed_pixel_reads=total_pixel_reads, complete_edge_observed_table_reads=total_table_reads,
+            conservative_read_addresses_inclusive=[0x4000, (maximum_high << 8) | 255],
+            table_read_domains={'DE3B': [0xCDB0, 0xCDBF], 'DE46': [0xCB00, 0xCBFF]},
+            read_domains_follow_same_pointer_steps_including_reads_after_last_store=True,
+            read_observation_scope='108 boundary CPU profiles with original raster and formula-supplied tables')
+    if write:
+        name = 'PreviewEdgeRasterReadDomainInspection.json' if read_domains else 'PreviewEdgeRasterWriteDomainInspection.json'
+        (reports / name).write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     return result
 
 

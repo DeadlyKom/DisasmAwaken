@@ -4,20 +4,20 @@
   "paths": {
     "mirror_clamped": 126464,
     "mirror_computed": 4608,
-    "right_unchanged_B": 261632,
-    "right_clamped": 126958,
-    "right_computed": 4626,
-    "left_unchanged_B": 261632,
-    "left_clamped": 126958,
-    "left_computed": 4626
+    "back_unchanged_B": 261632,
+    "back_clamped": 126958,
+    "back_computed": 4626,
+    "forward_unchanged_B": 261632,
+    "forward_clamped": 126958,
+    "forward_computed": 4626
   },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "2f5bbfcb323673385103b4d6ad988e4dac82c42b095af4e5a9dcd5360f4ef57b",
+  "source_script_sha256": "3e6ec9d08632c341ec111f43ba9e264ea255b0ad527f27b220f78f612c20abf2",
   "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
   "documented_source_sha256": {
     "Source/ArchiveEngine/MirrorFrameIndex.asm": "3bf432f26d22252b37dd4886edc76a22dee4529ee8b514b38e4311ccab56ad6a",
-    "Source/ArchiveEngine/ResumeRightAction.asm": "6020968caa1f0a9221c231d5ccfff1e9aea82e851751ec9dff921ad289acfce1",
-    "Source/ArchiveEngine/ResumeLeftAction.asm": "1eacedc42b7fadeaa0762529dd77b5f471e4c850608075bc24469f74e985713d"
+    "Source/ArchiveEngine/ResumeWalkBack.asm": "06f9ea21c570048ae644b3714f373dd5aecbefbe37dd8833802c0b85969f207f",
+    "Source/ArchiveEngine/ResumeWalkFwd.asm": "39eceb31773d24bda2a8f5ed4729722c9300964f178bcfb37873482d25bccd4e"
   },
   "source_comparison": [
     1325,

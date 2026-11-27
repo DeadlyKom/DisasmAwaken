@@ -44,8 +44,8 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 LD A, R
                 CP @ActionClass9Const.FlagThreshold
                 ; Обновление исходного состояния и пустого индекса связи без изменения флагов порога.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.RecordCode
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex
+                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
+                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
                 RET C                                                           ; выход, если прочитанный R меньше 70, оставить StateCode=02 и LinkedIndex=FF
 
                 ; Поиск первой допустимой записи, чей полный класс не равен 6 и 7.

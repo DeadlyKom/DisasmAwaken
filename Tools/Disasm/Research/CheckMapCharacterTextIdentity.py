@@ -56,6 +56,8 @@ def constant_HL_candidates(flow, functions, targets):
             copy = re.fullmatch(r'LD ([ABCDEHL]),([ABCDEHL])', operation)
             step = re.fullmatch(r'(INC|DEC) (HL|DE|BC)', operation)
             add = re.fullmatch(r'ADD HL,(HL|DE|BC)', operation)
+            byte_step = re.fullmatch(r'(INC|DEC) ([ABCDEHL])', operation)
+            immediate_alu = re.fullmatch(r'(ADD A,|SUB |AND |OR |XOR )#([0-9A-F]{2})', operation)
             if word:
                 store(word[1], int(word[2], 16))
             elif byte:
@@ -77,6 +79,26 @@ def constant_HL_candidates(flow, functions, targets):
                 store('DE', left)
             elif operation == 'XOR A':
                 registers['A'] = 0
+            elif byte_step:
+                value = registers.get(byte_step[2])
+                registers.pop(byte_step[2], None)
+                if value is not None:
+                    registers[byte_step[2]] = (value + (1 if byte_step[1] == 'INC' else -1)) & 255
+            elif immediate_alu:
+                value = registers.pop('A', None)
+                operand = int(immediate_alu[2], 16)
+                if value is not None:
+                    operator = immediate_alu[1]
+                    calculated = {'ADD A,': lambda: value + operand,
+                                  'SUB ': lambda: value - operand,
+                                  'AND ': lambda: value & operand,
+                                  'OR ': lambda: value | operand,
+                                  'XOR ': lambda: value ^ operand}[operator]()
+                    registers['A'] = calculated & 255
+            elif operation in ('RRCA', 'RLCA'):
+                value = registers.pop('A', None)
+                if value is not None:
+                    registers['A'] = ((value >> 1) | (value << 7)) & 255 if operation == 'RRCA' else ((value << 1) | (value >> 7)) & 255
             else:
                 recognized = False
                 registers.clear()
@@ -93,6 +115,8 @@ def constant_HL_candidates(flow, functions, targets):
                 register_pair_loads=True, split_high_low_byte_loads=True,
                 byte_register_copies=True, INC_DEC_pairs=True, ADD_HL_pairs=True,
                 EX_DE_HL=True, XOR_A_zero=True,
+                byte_INC_DEC_and_immediate_A_ALU=True, RRCA_RLCA_without_input_Carry=True,
+                ADC_SBC_RLA_RRA_and_flag_inference_supported=False,
                 unknown_operations_calls_branches_and_function_roots_reset_all_facts=True,
                 memory_reads_and_stack_values_not_propagated=True,
                 branch_joins_and_cross_call_values_not_propagated=True,
@@ -112,6 +136,18 @@ def check_constant_prefix_controls():
         ('word_wrap', '21FFFF2311FCE019', None, True),
         ('exchange', '11FCE0EB', None, True),
         ('byte_copy', '3EE0672EFC', None, True),
+        ('add_immediate', '3E60C680672EFC', None, True),
+        ('sub_immediate', '3EF0D610672EFC', None, True),
+        ('byte_wrap_sub', '3E10D630672EFC', None, True),
+        ('mask_immediate', '3EFAE6E0672EFC', None, True),
+        ('or_immediate', '3EC0F620672EFC', None, True),
+        ('xor_immediate', '3EFFEE1F672EFC', None, True),
+        ('inc_high_byte', '26DF242EFC', None, True),
+        ('dec_low_byte', '26E02EFD2D', None, True),
+        ('rotate_right_A', '3E070F0F0F672EFC', None, True),
+        ('rotate_left_A', '3E7007672EFC', None, True),
+        ('ADC_not_inferred', '3E6F37CE70672EFC', None, False),
+        ('SBC_not_inferred', '3EDFB7DEFF672EFC', None, False),
         ('call_cuts_facts', '26E0CD10602EFC', bytes.fromhex('C9'), False),
         ('branch_cuts_facts', '26E018002EFC', None, False),
         ('RAM_load_not_propagated', '2A1060', bytes.fromhex('FCE0'), False),
@@ -152,6 +188,82 @@ def check_constant_prefix_controls():
                              candidate_values_checked_by_CPU=True, CPU_steps=steps,
                              synthetic_RAM_not_game_memory=True))
     return controls
+
+
+def full_text_address_inventory(flow, functions, manifest, disk):
+    """Весь нынешний ресурс строк, включая внутренние адреса, с отдельной квалификацией Station."""
+    entries = {row['slot']: row for row in manifest['entries']}
+    low, end = 0xE0E4, 0xE262
+    codes = {region['name']: {row['address']: row for row in region['instructions']} for region in flow}
+    literals, checked = [], 0
+    for region in flow:
+        for row in region['instructions']:
+            raw = bytes.fromhex(row['hex'])
+            offset = entries[row['slot']]['offset'] + row['offset']
+            assert disk[offset:offset + len(raw)] == raw
+            checked += 1
+            values = sorted({int(value, 16) for value in re.findall(r'#([0-9A-F]{4})', row['operation'])
+                             if low <= int(value, 16) < end})
+            if values:
+                literals.append(dict(region=region['name'], instruction=row, numeric_values=values))
+    prefix_inference = constant_HL_candidates(flow, functions, set(range(low, end)))
+    assert [(row['region'], row['value']) for row in prefix_inference['candidates']] == [
+        ('Music', 0xE0EE), ('Music', 0xE1EE)]
+    station = codes['Station']
+    setups = {0x67B9: 0x67AD, 0x68B1: 0x689A, 0x695A: 0x6952, 0x696B: 0x6963,
+              0x79D4: 0x79CC, 0x7A2B: 0x7A25, 0x7A6B: 0x7A65, 0x7E4A: 0x7E44,
+              0xAA22: 0xAA1D, 0xAA26: 0xAA1D}
+    own = [row for row in literals if row['region'] in ('Station', 'StationBoot')]
+    assert [(row['region'], row['instruction']['address']) for row in own] == [('Station', pc) for pc in setups]
+    selector = [station[pc] for pc in sorted(station) if 0x6396 <= pc <= 0x63A9]
+    assert [row['operation'] for row in selector] == [
+        'PUSH BC', 'LD C,A', 'LD A,(#6306)', 'AND #F8', 'OR C', 'POP BC',
+        'PUSH BC', 'LD (#6306),A', 'LD BC,#7FFD', 'OUT (C),A', 'POP BC', 'RET']
+    assert all((((shadow & 0xF8) | 0x14) & 7) == 4 for shadow in range(256))
+    for item in own:
+        pc = item['instruction']['address']
+        cursor = setups[pc]
+        assert station[cursor]['operation'] == 'LD A,#14'
+        assert station[cursor + 2]['operation'] == 'CALL #6396'
+        prefix = [station[cursor], station[cursor + 2]]
+        cursor += 5
+        while cursor <= pc:
+            row = station[cursor]
+            if cursor != pc:
+                assert not row['operation'].startswith(('CALL ', 'JP ', 'JR ', 'RET', 'OUT')) or (
+                    cursor == 0x67B7 and row['operation'] == 'JR Z,#67BC')
+            prefix.append(row)
+            cursor += len(bytes.fromhex(row['hex']))
+        item.update(qualified_target_region='D3D', qualified_target_slot=6, expected_upper_bank=4,
+                    bank_selection_prefix=prefix, original_prefix_and_unlocked_paging_required=True)
+    modified_bytes = (ROOT / 'Tools/Disasm/Reports/ModifiedCode.json').read_bytes()
+    registered = {row['writer'] for row in json.loads(modified_bytes)
+                  if row['region'] == 'Station' and row['target'] == 0xE146 and row['target_region'] == 'D3D'}
+    assert registered == {0x67B9, 0x79D4, 0x7A2B, 0x7A6B, 0x7E4A}
+    boot = codes['StationBoot']
+    loader = [boot[pc] for pc in sorted(boot) if 0x408F <= pc <= 0x40A9]
+    assert [row['operation'] for row in loader] == [
+        'LD A,#13', 'CALL #639F', 'LD HL,#4033', 'LD DE,#5CDD', 'LD BC,#0009',
+        'LDIR', 'LD HL,#DB00', 'LD C,#0E', 'LD A,#03', 'CALL #3D13', 'CALL #DB00']
+    filename = disk[entries[4]['offset'] + 0x34C:entries[4]['offset'] + 0x355]
+    assert filename == disk[10 * 16:10 * 16 + 9] == b'MUZ1    C'
+    for item in prefix_inference['candidates']:
+        final_pc = item['instruction_prefix'][-1]['address']
+        row = codes['Music'][final_pc]
+        assert row['slot'] == 10
+        item.update(qualified_source_slot=10, normal_station_load_bank=3,
+                    normal_loader_origin=0xDB00, current_bank0_text_pointer_proved=False)
+    return dict(first_address=low, end_address_exclusive=end, resource_bytes=end - low,
+        original_instructions_physically_checked=checked, literal_sites=literals,
+        constant_HL_prefix_inference=prefix_inference, station_sites=own,
+        all_ten_station_literals_qualified_as_bank4=True,
+        selector_original_instructions=selector, context_preserving_interrupts_required=True,
+        modified_code_sha256=sha256(modified_bytes).hexdigest(),
+        music_loader_original_instructions=loader, music_loader_filename_hex=filename.hex(),
+        successful_original_TRDOS_load_and_normal_bank_selection_required=True,
+        other_region_literals_or_arbitrary_runtime_copies_exhausted=False,
+        table_stack_RAM_and_control_flow_join_pointers_exhausted=False,
+        character_slot_binding_established=False)
 
 
 def check():
@@ -340,6 +452,7 @@ def check():
         row.update(current_file_offset=offset, current_bank0_address=0x6000 + offset,
                    original_disk_offset=entry['offset'] + offset,
                    current_map_code_index_assigned=False)
+    full_range_inventory = full_text_address_inventory(flow, functions, manifest, disk)
     result = dict(passed=True, producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                   original_disk_sha256=manifest['sha256'], author_archive_sha256=ARCHIVE_SHA256,
                   archived_source='awk6.trd:DATAT.a', archived_source_sha256=sha256(source['content']).hexdigest(),
@@ -351,6 +464,7 @@ def check():
                   source_map_sha256=sha256(source_map_bytes).hexdigest(),
                   function_registry_sha256=sha256(functions_bytes).hexdigest(),
                   constant_HL_prefix_inspection=constant_prefixes,
+                  full_current_text_address_inventory=full_range_inventory,
                   constant_prefix_controls=prefix_controls,
                   current_table_base_reference_inspection=current_contact_candidates,
                   archived_photo_address_current_mapping=photo_mapping,

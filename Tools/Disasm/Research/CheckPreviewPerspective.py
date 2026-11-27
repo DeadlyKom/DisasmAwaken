@@ -84,7 +84,7 @@ def main():
  (ROOT/'Tools/Disasm/Reports/PreviewPerspectiveVerification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
-def inspect_work_stack_write_domains():
+def inspect_work_stack_write_domains(*, read_domains=False, write=True):
  """Аффинные смещения рабочего SP, ../../../Docs/PreviewPerspective.md#области-записи-рабочего-стека."""
  import re
  from PreviewModelGroups import records
@@ -108,12 +108,15 @@ def inspect_work_stack_write_domains():
   assert not {pc+1,pc+2}&changed
  def signed(value):return ((value+32768)&65535)-32768
  # HL представлен парой (коэффициент при входном p, смещение), None означает неизвестное слово.
- pending=[(0xDA14,0,None,None)];visited=set();stores={};exit_offsets=set()
+ pending=[(0xDA14,0,None,None)];visited=set();stores={};reads={};exit_offsets=set()
  def record(pc,low,high):stores.setdefault(pc,set()).add((low,high))
  while pending:
   pc,delta,hl,target=pending.pop();state=(pc,delta,hl,target)
   if state in visited:continue
   visited.add(state);operation=code[pc]['operation']
+  if operation in ('LD B,(HL)','LD C,(HL)'):
+   assert delta==-2 and hl is not None and hl[0]==1
+   reads.setdefault(pc,set()).add(hl[1])
   if operation.startswith('PUSH '):
    record(pc,delta-2,delta-1);delta-=2
   if pc in literals:hl=(0,signed(literals[pc]))
@@ -162,6 +165,7 @@ def inspect_work_stack_write_domains():
  expected={0xDAEA:{(-2,-1)},0xDBB8:{(-4,-3)},0xDBC4:{(-2,-1)},
            0xDBC7:{(-4,-3)},0xDBD1:{(-4,-3)},0xDBBE:{(-6,-5)}}
  assert stores==expected and exit_offsets=={5},(stores,exit_offsets)
+ assert reads=={0xDBAF:{-5},0xDBB1:{-6}}
  assert {state[0] for state in visited}==set(code)
  entry=entries[6];raw=disk[entry['offset']:entry['offset']+entry['length']]
  model_bounds=[]
@@ -185,8 +189,13 @@ def inspect_work_stack_write_domains():
    'Три JR масштабирования настроены для показателей 1..6, дисковые самопереходы не выдаются за рабочие значения.'],
   whole_group_stack_restore_or_all_external_writers_proved=False,CPU_executed=False,
   assembly_executed=False,native_execution=False)
- (reports/'PreviewPerspectiveWorkStackDomainsInspection.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print(json.dumps(dict(passed=True,instructions=len(code),store_sites=len(stores),relative_write_domain=[-6,-1])))
+ if read_domains:
+  report.update(reads=[dict(address=pc,operation=code[pc]['operation'],relative_to_entry_SP=sorted(offsets))
+                      for pc,offsets in sorted(reads.items())],
+                own_data_reads_relative_to_entry_SP=[-6,-5])
+ if write:
+  (reports/'PreviewPerspectiveWorkStackDomainsInspection.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  print(json.dumps(dict(passed=True,instructions=len(code),store_sites=len(stores),relative_write_domain=[-6,-1])))
  return report
 
 

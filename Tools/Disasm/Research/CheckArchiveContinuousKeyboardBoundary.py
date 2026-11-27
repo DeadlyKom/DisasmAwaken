@@ -16,7 +16,7 @@ from CheckArchiveResidualSpriteCode import check as boot_check
 def check():
     result = {}
 
-    def observe(snapshot):
+    def observe(snapshot, *, attack_index=16, control=False):
         raw = (ARCHIVE / '46_ENGINE.C.sectors.bin').read_bytes()
         instructions = []
         assert compare_source(raw, instructions_out=instructions) == (1325, 653)
@@ -29,6 +29,7 @@ def check():
             code.update(range(pc, pc + len(instruction.bytes)))
         events, reads, frames, invalid_draws = [], [], [], []
         fields = {0x484A, 0x484C, 0x489D, 0x489F, 0x4A51, 0x4A52, 0x4A56}
+        flag_fields = {0x485F, 0x48B2}
 
         class Memory(ExtendedMemory):
             running = False
@@ -44,7 +45,7 @@ def check():
                 value = super().__getitem__(address)
                 if self.running and isinstance(address, int) and self.cpu.registers[PC] in (0x47DE, 0x47E0):
                     fixed = self.canonical(address)
-                    if fixed in fields:
+                    if fixed in fields | flag_fields:
                         reads.append(dict(PC=self.cpu.registers[PC], address=address, frame=len(frames) - 1,
                                           fixed_address=fixed, value=value))
                 return value
@@ -108,10 +109,10 @@ def check():
 
         triggered = False
         # Нажатие задаётся только ответом исходного порта, поля бойцов не подменяются.
-        for frame in range(250):
+        for frame in range(18):
             state = dict(frame=frame, request=memory[0x4847], loaded=memory[0x4848],
                          index=memory[0x4851], count=memory[0x485A], ticks=memory[0x4852])
-            extra = not triggered and state['loaded'] == 3 and state['index'] == 16
+            extra = not triggered and state['loaded'] == 3 and state['index'] == attack_index
             if extra:
                 triggered = True
             offset = 0x3C if extra else (0x2D if memory[0x4842] else 0x1E)
@@ -132,6 +133,22 @@ def check():
                 break
             assert cpu.registers[SP] == 0x6000
 
+        if control:
+            # Проверка той же загрузочной RAM без атаки либо с атакой до последнего индекса прыжка.
+            assert len(frames) == 18 and not events and not reads and not invalid_draws
+            assert cpu.registers[PC] == 0x4030 and cpu.registers[SP] == 0x6000
+            assert triggered == (attack_index is not None)
+            assert sum(row['extra'] for row in frames) == int(triggered)
+            if triggered:
+                attack = next(row for row in frames if row['extra'])
+                assert attack['index'] == attack_index
+                assert frames[attack['frame'] + 1]['loaded'] == 0x1C
+            return dict(passed=True, attack_index=attack_index, frames=frames,
+                        first_pixel_code_changes=events, observed_field_reads=reads,
+                        invalid_geometry_at_draw_entry=invalid_draws,
+                        stop_PC=cpu.registers[PC], stop_SP=cpu.registers[SP],
+                        keyboard_IN_count=ports.input_reads, instruction_steps=steps)
+
         # Проверка достигнутой клавиатурной цепочки, а не одного лишь успешного завершения модели.
         assert len(frames) == 18 and triggered
         assert frames[0]['loaded'] == 0 and frames[1]['loaded'] == 3
@@ -141,7 +158,11 @@ def check():
         assert len(events) == 1 and events[0]['writer_PC'] == 0x47E2
         assert (events[0]['fixed_address'], events[0]['old_value'], events[0]['new_value']) == (0x4000, 0x31, 0x55)
         assert fields <= {row['fixed_address'] for row in reads if row['frame'] == 17}
+        assert [(row['PC'], row['fixed_address'], row['value']) for row in reads
+                if row['fixed_address'] in flag_fields] == [(0x47DE, 0x485F, 0), (0x47E0, 0x48B2, 0)]
         assert cpu.registers[PC] == 0x47E3 and ports.input_reads == 342
+        controls = [observe(snapshot, attack_index=None, control=True),
+                    observe(snapshot, attack_index=15, control=True)]
         result.update(passed=True, source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
             initial_registers=list(snapshot['registers']),
             initial_bank_sha256=[sha256(bank).hexdigest() for bank in snapshot['banks']],
@@ -149,6 +170,7 @@ def check():
             invalid_geometry_at_draw_entry=invalid_draws,
             first_pixel_code_changes=events, observed_field_reads=reads,
             all_seven_fields_read=fields <= {row['fixed_address'] for row in reads},
+            both_ActionFlags_read=True, negative_controls=controls,
             stop_PC=cpu.registers[PC], stop_SP=cpu.registers[SP], keyboard_IN_count=ports.input_reads,
             final_fighter_record=bytes(memory[0x4842:0x4895]).hex(),
             continuous_main_loop_after_boot_checkpoint=True,

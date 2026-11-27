@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "producer_sha256": "8ea594cc1b85eb9a2e5199d0f4e06226b40963ad77d4854a255f677d04fb010a",
+  "producer_sha256": "83563352c400c25513d447a022d62a8d17f0347f7ac3ede9187b50bb35bea8b0",
   "parent_model_sha256": "cdf5faef00fcd0b4322d63c88afe3bde541b3c6c425f439ecc17795e311e0b5d",
   "source_sha256": {
-    "Source/ArchiveEngine/DrawFighter.asm": "a78c74b166cbb5cc1c22db9c5e9b6c2e21552c8a388fab3728618d062ee1ade9",
+    "Source/ArchiveEngine/DrawFighter.asm": "bcbe6cc5214132e7d10e88cd6ce97e7cfd514f7f75158568e6e9295c0f67dc8c",
     "Source/ArchiveEngine/SelectSpritePage.asm": "f89c0e0278f21132478634a53ec5d7d59a22f7940c11cfb83e3dcf1c1410f3b6",
     "Source/ArchiveEngine/SelectPage.asm": "1638df141629eb5acc27eaef6a4aaa60310f629d572f7b9d68f3ecc2fb11af69",
     "Source/ArchiveEngine/SelectAtmPage.asm": "e1f1d41ff9cf0fc6c756d02e681edf12edca2b46283416f47984d3af73881e10"
@@ -12,6 +12,18 @@
   "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_engine_instructions_checked": 1325,
+  "mirror_table_contract": {
+    "cases": 256,
+    "all_input_F": true,
+    "E_and_other_preserved_registers_checked": true,
+    "all_registers_R_base_T_and_exact_writes_checked": true,
+    "all_physical_RAM_checked_by_write_induction": true,
+    "M1": 9474,
+    "base_T": 40719,
+    "RAM_writes": 256,
+    "own_stack_writes": 0,
+    "source_sha256": "b884d3c3f8612401cd0b6ca3f7691c8c179262f153baa7f922a4b0288bb9c364"
+  },
   "typed_engine_bytes_checked": 653,
   "original_sprites": 56,
   "cases": 336,

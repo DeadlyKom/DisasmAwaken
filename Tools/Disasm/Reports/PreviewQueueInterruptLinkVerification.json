@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "source_script_sha256": "f54a3a350d77c2b6713d9fc1e1d195ced1cfbdc688d9fe4fddd0ef8f75db9237",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helper_sha256": {
+    "ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "InspectStationIm2Entry.py": "813454d5c7842717c4a3ae13901d8bc662e4d0e5b65e22ea1bea7019bff92158",
+    "CheckStationIrqD3DBank.py": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f"
+  },
+  "boundary_PC": 61163,
+  "boundary_SP": 50945,
+  "boundary_base_T": 5684,
+  "flags_offset": 1,
+  "next_offset": 0,
+  "allocated_node_indices": [
+    0
+  ],
+  "cases": [
+    {
+      "IRQ": false,
+      "IRQ_T": 0,
+      "hardware_writes": [],
+      "nodes": [
+        {
+          "address": 50944,
+          "next": 1,
+          "flags": 0
+        }
+      ],
+      "final_PC": 16383,
+      "final_SP": 32768,
+      "foreground_steps": 25042
+    },
+    {
+      "IRQ": true,
+      "IRQ_T": 3405,
+      "hardware_writes": [
+        [
+          61163,
+          50943,
+          235
+        ],
+        [
+          61163,
+          50944,
+          238
+        ]
+      ],
+      "nodes": [
+        {
+          "address": 50944,
+          "next": 238,
+          "flags": 0
+        },
+        {
+          "address": 51182,
+          "next": 0,
+          "flags": 0
+        },
+        {
+          "address": 50944,
+          "next": 238,
+          "flags": 0
+        }
+      ],
+      "final_PC": 61177,
+      "final_SP": 32764,
+      "foreground_steps": 33482
+    }
+  ],
+  "uninterrupted_frame_returns": true,
+  "interrupted_queue_walk_repeats_head": true,
+  "original_IM2_ISR_executed": true,
+  "original_code_and_queue_not_patched": true,
+  "IRQ_bank4_difference_only_hardware_PC_word": true,
+  "IRQ_restores_physical_registers_except_R_T": true,
+  "IRQ_boundary_selected_by_harness": true,
+  "periodic_IRQ_reachability_proved": false,
+  "limited_keyboard_music_profile": true,
+  "native_execution": false,
+  "assembly_executed": false
+}

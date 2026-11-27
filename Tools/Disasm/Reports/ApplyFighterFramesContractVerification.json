@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "BAR_sha256": "5dc5677db4e6bfc55a554ae0d7ae8944a336a5ce5207190d35e1fe778b3df388",
+  "DOS_ROM_sha256": "e21d37271d087eab5ef8f88d8f3a58c8c19da1fa857b9790eaa974b231db9e13",
+  "producer_sha256": "27dd1c4e21261033cdd4e10a078dfc02729662bfc50c2badc25b28d9cac543a6",
+  "source_sha256": {
+    "Source/ArchiveEngine/ApplyFighterFrames.asm": "d695ed60e3a4ad8b942cf3224fc2d90ba6cf003084aa7a5ff8d3f091bdcf0101",
+    "Source/ArchiveEngine/ApplyFighterAction.asm": "0ec4c78b4c0385cfff8279fd88a5a0d323b176ac4ccac0da965542cb42933e42",
+    "Source/ArchiveEngine/SelectPage.asm": "1638df141629eb5acc27eaef6a4aaa60310f629d572f7b9d68f3ecc2fb11af69"
+  },
+  "helper_sha256": {
+    "CheckArchiveEngineStartup.py": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d",
+    "CheckArchiveEnginePaging.py": "e32ebc25d7cfe0a20b5b2979ffdb952a36bcb6e3ca590c2f25d9a2d0e2d5c002",
+    "CheckAwakenBasicRun.py": "46419e95e9c63793b1728d4dec8c2855e6dd980a06ab8d6e3d0141234db51ff8",
+    "CheckControlsLegacySectorRead.py": "25d37b4be49f52f267f0351994c1aa2f3a5ae696558caf304e3021f800b3cca8",
+    "CheckStartArchiveMenu.py": "0cb2c683002eb64f36b944631e202da73f54ca794d7c809455887f025f75302f",
+    "FighterAssetData.py": "0b61860efda72210514d35b823165e95e85370b369732549f2d006946b79cdbf",
+    "CheckBankStripArchiveConsumer.py": "ac8c2ccde53fc3fe0927e039743b8dcaf2eeaa0702b581c79578f81f0e5cc2bf"
+  },
+  "profiles": [
+    {
+      "mode": 0,
+      "cases": 1300,
+      "unchanged_group_cases": 4,
+      "maximum_temporary_depth": 6,
+      "selected_logical_page": 0,
+      "final_7FFD": 24
+    },
+    {
+      "mode": 1,
+      "cases": 1300,
+      "unchanged_group_cases": 4,
+      "maximum_temporary_depth": 6,
+      "selected_logical_page": 0,
+      "final_7FFD": 24
+    },
+    {
+      "mode": 2,
+      "cases": 1300,
+      "unchanged_group_cases": 4,
+      "maximum_temporary_depth": 10,
+      "selected_logical_page": 0,
+      "final_7FFD": 24
+    }
+  ],
+  "cases": 3900,
+  "reference_is_composition_of_original_procedures_not_independent_leaf_algorithm": true,
+  "all_registers_R_and_base_T_checked": true,
+  "wrapper_extra_M1": 9,
+  "wrapper_extra_T": 96,
+  "all_physical_RAM_except_temporary_frames_compared": true,
+  "original_ATM_ROM_bridge_executed": true,
+  "writes_limited_to_documented_fields_page_shadow_and_temporary_stack": true,
+  "all_input_states_exhausted": false,
+  "physical_Scorpion_ATM_paging_proved": false,
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

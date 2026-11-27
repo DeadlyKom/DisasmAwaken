@@ -1,0 +1,1091 @@
+{
+  "passed": true,
+  "producer_sha256": "9332f5c31e73e90b11de85fc3639e684ac41e04445fbd525bee5803c8f22b7e1",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "parent_target_report_sha256": "788bb1765e9c44929d5ce437ddcd4a0d1badfc8cbfb5304c7d25c07e42cc47c0",
+  "detached_Station_return_delta_validation": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "memory_model_sha256": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+  "flat_action_producer_sha256": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+  "cases": [
+    {
+      "StateCode": 30,
+      "target": 63682,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 30,
+      "target": 63682,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 30,
+      "target": 63682,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 30,
+      "target": 63682,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 49,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 49,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 49,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 49,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 59,
+      "target": 65060,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 59,
+      "target": 65060,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 59,
+      "target": 65060,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 59,
+      "target": 65060,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 80,
+      "target": 65145,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 80,
+      "target": 65145,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 80,
+      "target": 65145,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 80,
+      "target": 65145,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 88,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 88,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 88,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 88,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 91,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 91,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 91,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 91,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 96,
+      "target": 65150,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 96,
+      "target": 65150,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 96,
+      "target": 65150,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 96,
+      "target": 65150,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 105,
+      "target": 64997,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 105,
+      "target": 64997,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 105,
+      "target": 64997,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 105,
+      "target": 64997,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 110,
+      "target": 65011,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 110,
+      "target": 65011,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 110,
+      "target": 65011,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 110,
+      "target": 65011,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 117,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 117,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 117,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 117,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 118,
+      "target": 65008,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 118,
+      "target": 65008,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 118,
+      "target": 65008,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 118,
+      "target": 65008,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 120,
+      "target": 64896,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 120,
+      "target": 64896,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 120,
+      "target": 64896,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 120,
+      "target": 64896,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 122,
+      "target": 64768,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 122,
+      "target": 64768,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 122,
+      "target": 64768,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 122,
+      "target": 64768,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 158,
+      "target": 63682,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 158,
+      "target": 63682,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 158,
+      "target": 63682,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 158,
+      "target": 63682,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1854,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 177,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 177,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 177,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 177,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 187,
+      "target": 65060,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 187,
+      "target": 65060,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 187,
+      "target": 65060,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 187,
+      "target": 65060,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 476,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 208,
+      "target": 65145,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 208,
+      "target": 65145,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 208,
+      "target": 65145,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 208,
+      "target": 65145,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 391,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 216,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 216,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 216,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 216,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 219,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 219,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 219,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 219,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 224,
+      "target": 65150,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 224,
+      "target": 65150,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 224,
+      "target": 65150,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 224,
+      "target": 65150,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 386,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 233,
+      "target": 64997,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 233,
+      "target": 64997,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 233,
+      "target": 64997,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 233,
+      "target": 64997,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 539,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 238,
+      "target": 65011,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 238,
+      "target": 65011,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 238,
+      "target": 65011,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 238,
+      "target": 65011,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 525,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 245,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 245,
+      "target": 63683,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 245,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 245,
+      "target": 63683,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 1853,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 246,
+      "target": 65008,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 246,
+      "target": 65008,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 246,
+      "target": 65008,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 246,
+      "target": 65008,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 528,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 248,
+      "target": 64896,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 248,
+      "target": 64896,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 248,
+      "target": 64896,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 248,
+      "target": 64896,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 640,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 250,
+      "target": 64768,
+      "initial_R": 127,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 250,
+      "target": 64768,
+      "initial_R": 127,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 250,
+      "target": 64768,
+      "initial_R": 128,
+      "initial_IFF": 0,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    },
+    {
+      "StateCode": 250,
+      "target": 64768,
+      "initial_R": 128,
+      "initial_IFF": 1,
+      "prefix_instructions": 15,
+      "NOP_instructions": 768,
+      "final_PC": 0,
+      "final_SP": 49146
+    }
+  ],
+  "CPU_cases": 104,
+  "distinct_targets": 10,
+  "sequential_opcode_fetch_interval": [
+    63682,
+    65535
+  ],
+  "final_PC": 0,
+  "original_saved_IX_and_resume_word_not_consumed": true,
+  "all_registers_except_PC_R_T_preserved_during_NOPS": true,
+  "exact_R_and_4T_per_NOP_checked": true,
+  "all_eight_RAM_banks_unchanged_during_NOPS": true,
+  "original_zero_tail_and_prepared_StateCode_required": true,
+  "IRQ_injected": false,
+  "ROM_at_0000_executed": false,
+  "natural_state_generation_and_modified_tail_execution_proved": false,
+  "global_tail_unused_or_whole_game_failure_proved": false,
+  "CPU_execution": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

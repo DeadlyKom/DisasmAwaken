@@ -1,0 +1,634 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "Layout": 11,
+      "count": 11,
+      "mode": "Clear",
+      "record10_X": 16384,
+      "record10_Y": 51973,
+      "record10_code": 105,
+      "instructions": 3919,
+      "M1": 4331,
+      "writes": 442,
+      "clip_calls": 1,
+      "raster_calls": [
+        {
+          "first": [
+            10,
+            10
+          ],
+          "second": [
+            19,
+            15
+          ]
+        },
+        {
+          "first": [
+            19,
+            15
+          ],
+          "second": [
+            28,
+            20
+          ]
+        },
+        {
+          "first": [
+            28,
+            20
+          ],
+          "second": [
+            37,
+            25
+          ]
+        },
+        {
+          "first": [
+            37,
+            25
+          ],
+          "second": [
+            46,
+            30
+          ]
+        },
+        {
+          "first": [
+            46,
+            30
+          ],
+          "second": [
+            55,
+            35
+          ]
+        },
+        {
+          "first": [
+            55,
+            35
+          ],
+          "second": [
+            64,
+            40
+          ]
+        },
+        {
+          "first": [
+            64,
+            40
+          ],
+          "second": [
+            73,
+            45
+          ]
+        },
+        {
+          "first": [
+            73,
+            45
+          ],
+          "second": [
+            82,
+            50
+          ]
+        },
+        {
+          "first": [
+            82,
+            50
+          ],
+          "second": [
+            91,
+            55
+          ]
+        },
+        {
+          "first": [
+            127,
+            24
+          ],
+          "second": [
+            91,
+            55
+          ]
+        }
+      ],
+      "changed_bitmap_bytes": 79,
+      "bitmap_sha256": "1d113c2104117ed480c3ede63f7517285aef77190fdde55f0398d111b8b621b8",
+      "PC": 16383,
+      "SP": 32768,
+      "full_registers": [
+        255,
+        16,
+        0,
+        64,
+        36,
+        31,
+        153,
+        124,
+        248,
+        50,
+        92,
+        58,
+        32768,
+        0,
+        63,
+        107,
+        18,
+        17,
+        249,
+        9,
+        71,
+        173,
+        248,
+        56,
+        16383,
+        29641,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_list_and_header_unchanged": true,
+      "bitmap_compared_to_independent_raster_of_actual_clipped_endpoints": true
+    },
+    {
+      "Layout": 75,
+      "count": 11,
+      "mode": "Clear",
+      "record10_X": 16384,
+      "record10_Y": 2821,
+      "record10_code": 165,
+      "instructions": 3688,
+      "M1": 4094,
+      "writes": 417,
+      "clip_calls": 1,
+      "raster_calls": [
+        {
+          "first": [
+            10,
+            10
+          ],
+          "second": [
+            19,
+            15
+          ]
+        },
+        {
+          "first": [
+            19,
+            15
+          ],
+          "second": [
+            28,
+            20
+          ]
+        },
+        {
+          "first": [
+            28,
+            20
+          ],
+          "second": [
+            37,
+            25
+          ]
+        },
+        {
+          "first": [
+            37,
+            25
+          ],
+          "second": [
+            46,
+            30
+          ]
+        },
+        {
+          "first": [
+            46,
+            30
+          ],
+          "second": [
+            55,
+            35
+          ]
+        },
+        {
+          "first": [
+            55,
+            35
+          ],
+          "second": [
+            64,
+            40
+          ]
+        },
+        {
+          "first": [
+            64,
+            40
+          ],
+          "second": [
+            73,
+            45
+          ]
+        },
+        {
+          "first": [
+            73,
+            45
+          ],
+          "second": [
+            82,
+            50
+          ]
+        },
+        {
+          "first": [
+            82,
+            50
+          ],
+          "second": [
+            91,
+            55
+          ]
+        },
+        {
+          "first": [
+            127,
+            61
+          ],
+          "second": [
+            91,
+            55
+          ]
+        }
+      ],
+      "changed_bitmap_bytes": 61,
+      "bitmap_sha256": "f291733f978b47ce1c1b83502ec924245de7cabe8d1371b3fb5bd610f042c190",
+      "PC": 16383,
+      "SP": 32768,
+      "full_registers": [
+        249,
+        169,
+        0,
+        64,
+        36,
+        6,
+        153,
+        124,
+        248,
+        50,
+        92,
+        58,
+        32768,
+        0,
+        63,
+        126,
+        18,
+        2,
+        245,
+        5,
+        71,
+        173,
+        248,
+        56,
+        16383,
+        28096,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_list_and_header_unchanged": true,
+      "bitmap_compared_to_independent_raster_of_actual_clipped_endpoints": true
+    },
+    {
+      "Layout": 139,
+      "count": 11,
+      "mode": "Clear",
+      "record10_X": 16384,
+      "record10_Y": 19205,
+      "record10_code": 165,
+      "instructions": 3951,
+      "M1": 4357,
+      "writes": 447,
+      "clip_calls": 1,
+      "raster_calls": [
+        {
+          "first": [
+            10,
+            10
+          ],
+          "second": [
+            19,
+            15
+          ]
+        },
+        {
+          "first": [
+            19,
+            15
+          ],
+          "second": [
+            28,
+            20
+          ]
+        },
+        {
+          "first": [
+            28,
+            20
+          ],
+          "second": [
+            37,
+            25
+          ]
+        },
+        {
+          "first": [
+            37,
+            25
+          ],
+          "second": [
+            46,
+            30
+          ]
+        },
+        {
+          "first": [
+            46,
+            30
+          ],
+          "second": [
+            55,
+            35
+          ]
+        },
+        {
+          "first": [
+            55,
+            35
+          ],
+          "second": [
+            64,
+            40
+          ]
+        },
+        {
+          "first": [
+            64,
+            40
+          ],
+          "second": [
+            73,
+            45
+          ]
+        },
+        {
+          "first": [
+            73,
+            45
+          ],
+          "second": [
+            82,
+            50
+          ]
+        },
+        {
+          "first": [
+            82,
+            50
+          ],
+          "second": [
+            91,
+            55
+          ]
+        },
+        {
+          "first": [
+            125,
+            95
+          ],
+          "second": [
+            91,
+            55
+          ]
+        }
+      ],
+      "changed_bitmap_bytes": 90,
+      "bitmap_sha256": "23e4349e9b7f52e68f3030c946998e74d116ac38017a547eb5198b05cdacd244",
+      "PC": 16383,
+      "SP": 32768,
+      "full_registers": [
+        7,
+        16,
+        0,
+        64,
+        40,
+        34,
+        153,
+        124,
+        248,
+        50,
+        92,
+        58,
+        32768,
+        0,
+        63,
+        5,
+        20,
+        169,
+        245,
+        5,
+        71,
+        173,
+        248,
+        56,
+        16383,
+        29703,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_list_and_header_unchanged": true,
+      "bitmap_compared_to_independent_raster_of_actual_clipped_endpoints": true
+    },
+    {
+      "Layout": 203,
+      "count": 11,
+      "mode": "Clear",
+      "record10_X": 16384,
+      "record10_Y": 35589,
+      "record10_code": 105,
+      "instructions": 4149,
+      "M1": 4550,
+      "writes": 461,
+      "clip_calls": 1,
+      "raster_calls": [
+        {
+          "first": [
+            10,
+            10
+          ],
+          "second": [
+            19,
+            15
+          ]
+        },
+        {
+          "first": [
+            19,
+            15
+          ],
+          "second": [
+            28,
+            20
+          ]
+        },
+        {
+          "first": [
+            28,
+            20
+          ],
+          "second": [
+            37,
+            25
+          ]
+        },
+        {
+          "first": [
+            37,
+            25
+          ],
+          "second": [
+            46,
+            30
+          ]
+        },
+        {
+          "first": [
+            46,
+            30
+          ],
+          "second": [
+            55,
+            35
+          ]
+        },
+        {
+          "first": [
+            55,
+            35
+          ],
+          "second": [
+            64,
+            40
+          ]
+        },
+        {
+          "first": [
+            64,
+            40
+          ],
+          "second": [
+            73,
+            45
+          ]
+        },
+        {
+          "first": [
+            73,
+            45
+          ],
+          "second": [
+            82,
+            50
+          ]
+        },
+        {
+          "first": [
+            82,
+            50
+          ],
+          "second": [
+            91,
+            55
+          ]
+        },
+        {
+          "first": [
+            120,
+            0
+          ],
+          "second": [
+            91,
+            55
+          ]
+        }
+      ],
+      "changed_bitmap_bytes": 103,
+      "bitmap_sha256": "aa22982ae676dc74104a4bf0e76776cf937345e7a132a4dc0dc94fbef6d76573",
+      "PC": 16383,
+      "SP": 32768,
+      "full_registers": [
+        7,
+        16,
+        0,
+        64,
+        55,
+        29,
+        153,
+        124,
+        248,
+        50,
+        92,
+        58,
+        32768,
+        0,
+        63,
+        70,
+        27,
+        169,
+        249,
+        9,
+        71,
+        173,
+        248,
+        56,
+        16383,
+        30986,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_list_and_header_unchanged": true,
+      "bitmap_compared_to_independent_raster_of_actual_clipped_endpoints": true
+    }
+  ],
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "dependency_sha256": {
+    "Tools/Disasm/Research/CheckMapOrderOverflowRender.py": "317c0d0171330ef53581ee628f91e53796c366277a76fa5cbcc4dd3b2dbea08c",
+    "Tools/Disasm/Research/CheckMapLine.py": "1db5a34a351e0d79dc2b4c2378a3d13541a268ebc95573fc1b1cf473c7ff38cb"
+  },
+  "original_Map_instructions_checked": 4636,
+  "origin_X": 16384,
+  "origin_Y": 16384,
+  "max_column": 127,
+  "max_row": 95,
+  "physical_extra_order_index_address": 39291,
+  "extra_order_index_value": 50,
+  "differing_input_between_profiles": "Layout bits 7..6 only",
+  "scope": "Подготовленный N=11 за ёмкостью обоих массивов, соседний байт ключа подставлен как индекс 50. Полный D1AC, классификация, отсечение и десять растровых вызовов до RET. Независимый растр использует фактические отсечённые концы, геометрия отсечения и все конечные регистры целиком не сверяются независимым оракулом. Штатное получение N=11 не доказано.",
+  "upper_bits_independent_mode_proved": false,
+  "natural_input_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "IRQ_executed": false
+}

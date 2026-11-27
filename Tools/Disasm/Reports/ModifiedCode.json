@@ -28966,5 +28966,22 @@
     "consumer_evidence": "Tools/Disasm/Reports/ActionGeneratedClassThresholdsVerification.json",
     "writer_slot": 23,
     "writer_offset": 949
+  },
+  {
+    "region": "Station",
+    "writer": 32330,
+    "target": 57670,
+    "target_instruction": 57669,
+    "size": 1,
+    "target_operation": "LD A,#00",
+    "path": "Source/Station/ResetShipPanelSelection.asm",
+    "target_region": "D3D",
+    "target_bank": 4,
+    "target_slot": 6,
+    "writer_bank": 5,
+    "writer_slot": 4,
+    "writer_offset": 8438,
+    "target_offset": 8518,
+    "target_path": "Source/D3D/SetupPreviewModel.asm"
   }
 ]

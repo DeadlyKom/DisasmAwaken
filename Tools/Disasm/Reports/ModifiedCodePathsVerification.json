@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "records_checked": 1624,
+  "records_checked": 1625,
   "direct_fixed_window_pairs_checked": 438,
   "missing_fixed_window_code_writers": 0,
   "missing_music_bank3_code_writers": 0,
@@ -24,13 +24,13 @@
   "bank4_qualification_instructions_physically_checked": 90,
   "scroll_render_call_writers_checked": 9,
   "scroll_render_call_registered_writers": 9,
-  "writer_source_ranges_checked": 1624,
-  "unique_writer_instructions_checked": 1617,
-  "physical_target_ranges_checked": 1624,
+  "writer_source_ranges_checked": 1625,
+  "unique_writer_instructions_checked": 1618,
+  "physical_target_ranges_checked": 1625,
   "target_paths_without_physical_context": 0,
   "all_records_have_physical_target_context": true,
   "all_records_have_physical_writer_context": true,
-  "fixed_writer_banks_checked": 500,
+  "fixed_writer_banks_checked": 501,
   "fixed_target_banks_checked": 503,
   "writer_bank_annotations_missing": 0,
   "target_bank_annotations_missing": 0,
@@ -56,8 +56,8 @@
   "missing_qualified_banked_writer_probe_rejected": true,
   "document_verification": {
     "passed": true,
-    "document_rows": 1624,
-    "registry_records": 1624,
+    "document_rows": 1625,
+    "registry_records": 1625,
     "order_operations_link_labels_and_writer_paths_checked": true
   },
   "wrong_document_writer_link_probe_rejected": true

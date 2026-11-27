@@ -78,6 +78,10 @@ def inspect():
     assert sha256(disk).hexdigest() == manifest['sha256']
     allocations = {row['slot']: row for row in manifest['entries']}
     flow_bytes = (reports / 'ControlFlow.json').read_bytes()
+    # Проверка точной дельты реестра, добавленные RET станции не изменяют D3D и прежние инструкции.
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
+    accepted_flow_hashes = {sha256(flow_bytes).hexdigest(), publication['previous_control_flow_sha256']}
     functions_bytes = (reports / 'Functions.json').read_bytes()
     functions = json.loads(functions_bytes)
     function = next(row for row in functions if row['region'] == 'D3D' and row['name'] == 'PrintPreviewTextRows')
@@ -87,7 +91,7 @@ def inspect():
     def read(name):
         raw = (reports / (name + '.json')).read_bytes()
         value = json.loads(raw)
-        assert value['passed'] and value['control_flow_sha256'] == sha256(flow_bytes).hexdigest()
+        assert value['passed'] and value['control_flow_sha256'] in accepted_flow_hashes
         inputs[name + '.json'] = sha256(raw).hexdigest()
         return value
     pixel = read('GlyphPixelWriteDomainInspection')
@@ -130,7 +134,7 @@ def inspect():
             raise AssertionError(('negative_control_not_rejected', pc))
     parent_bytes = (reports / 'PreviewTextCountStackInspection.json').read_bytes()
     parent = json.loads(parent_bytes)
-    assert parent['passed'] and parent['control_flow_sha256'] == sha256(flow_bytes).hexdigest()
+    assert parent['passed'] and parent['control_flow_sha256'] in accepted_flow_hashes
     own = {pc for pc in visited if function['address'] <= pc < 0xE171}
     covered = {pc for pc in own if code[pc]['operation'].startswith(('PUSH ', 'CALL '))}
     assert covered == {0xE154, 0xE166, 0xE16D}
@@ -152,6 +156,7 @@ def inspect():
             'Изменяемый Dispatch получает только допустимые ненулевые цели исходной таблицы',
             'Код, рабочие данные и активные слова стека не повреждаются пикселями и другими записями',
             'IRQ/NMI, повторный вход и внешние писатели не вмешиваются'],
+        legacy_return_publication=publication,
         termination_proved=False, numerical_deepest_path_reachability_proved=False,
         input_SP_from_callers_proved=False, CPU_execution=False,
         assembly_executed=False, native_execution=False)

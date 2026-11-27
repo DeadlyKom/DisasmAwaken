@@ -11,7 +11,7 @@
                 ;   девять Coeff11..Coeff33 в PreviewMatrixComposeState содержат исходную композицию сцены и модели
                 ;   параметры перспективы, NextOffset и выходной буфер подготовлены по договору ProjectPreviewVertexGroup
                 ;   SP указывает на CPU-возврат, под ним доступны два байта для CALL табличных помощников
-                ;   банк 4 доступен для записи, прерывания отключены, NMI и повторный вход исключены
+                ;   банк 4 доступен для записи, доставка IRQ исключена, NMI и повторный вход исключены
                 ; Out:
                 ;   в девять байтов PackedFirst..PackedThird и DepthFirst..DepthThird записаны произведения по таблице PreviewVertexProducts.md
                 ;   HL, DE, BC, AF, HL', DE', BC', AF', IX и IY после общего возврата принадлежат точному договору ProjectPreviewVertexGroup

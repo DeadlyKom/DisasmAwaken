@@ -53,6 +53,99 @@ def init_prefix(mode):
     return cpu
 
 
+def check_clear_contract(cpu, mode, rom):
+    """Очистка в трёх режимах, ../../../Docs/ArchiveEngineStartup.md#договор-очистки-экрана."""
+    from hashlib import sha256
+    from pathlib import Path
+    from CheckMusic import get_registers
+    from CheckStartArchiveMenu import PagingPorts
+    from CheckControlsLegacySectorRead import run_with_rom
+    from skoolkit.simutils import R
+    memory,registers = cpu.memory,cpu.registers
+    original_ports = cpu.tracer
+    ports = PagingPorts(memory)
+    cpu.set_tracer(ports)
+    basic,dos,_ = rom
+    original_type = type(memory)
+
+    class RecordedMemory(original_type):
+        events = None
+
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.events is not None:self.events.append((address,value))
+
+    memory.__class__ = RecordedMemory
+    cases = 0
+    try:
+        for flags in range(256):
+            memory.events = None
+            memory.banks[7][:] = bytes((index*29+flags)&255 for index in range(0x4000))
+            put(memory,STACK-2,RETURN.to_bytes(2,'little'))
+            expected_banks = [bytearray(bank) for bank in memory.banks]
+            expected_banks[7][:0x1800] = bytes(0x1800)
+            expected_banks[7][0x1800:0x1B00] = b'\x07'*0x300
+            expected_banks[5][0x1012] = 7
+            initial = get_registers(dict(PC=0x4072,SP=STACK-2,HL=0x1357,DE=0x247A,BC=0x36C9,
+                AF=(((flags*73)&255)<<8)|flags,IX=0x2468,IY=0x5C3A,
+                **{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+            initial[R],initial[T],initial[I],initial[IM],initial[IFF] = flags,flags*17,flags^0x55,flags%3,flags&1
+            wanted = initial.copy()
+            wanted[H],wanted[L],wanted[D],wanted[E],wanted[B],wanted[C] = 0xDA,0xFF,0xDB,0,0,0
+            wanted[A],wanted[1] = (0xF8,(flags&0xC1)|0x28) if mode==2 else (0x1F,0x20)
+            m1,cycles,depth = ((13854,145356,4),(13851,145367,6),(13862,145465,10))[mode]
+            wanted[R] = (initial[R]&128)|((initial[R]+m1)&127)
+            wanted[T],wanted[PC],wanted[SP] = initial[T]+cycles,RETURN,STACK
+            expected_nonstack = [(0x5012,7)] + [(0xC000+index,0) for index in range(0x1801)]
+            expected_nonstack += [(0xD800+index,7) for index in range(0x300)]
+            registers[:] = initial
+            ports.writes.clear()
+            memory.memory[0] = basic
+            memory.events = []
+            measured,bottom = 0,initial[SP]
+            original_run = cpu.run
+
+            def observed_run(*args,**kwargs):
+                nonlocal measured,bottom
+                opcode = memory[registers[PC]]
+                measured += 2 if opcode in (0xCB,0xDD,0xED,0xFD) else 1
+                result = original_run(*args,**kwargs)
+                bottom = min(bottom,registers[SP])
+                return result
+
+            cpu.run = observed_run
+            try:
+                visited,_ = run_with_rom(cpu,basic,dos,lambda image:memory.memory.__setitem__(0,image),RETURN)
+            finally:
+                cpu.run = original_run
+            events,memory.events = memory.events,None
+            assert list(registers)==list(wanted) and measured==m1,(mode,flags)
+            low,high = initial[SP]-depth,initial[SP]
+            assert initial[SP]-bottom==depth
+            assert [(address,value) for address,value in events if not low<=address<high]==expected_nonstack
+            assert all(address==0x5012 or 0xC000<=address<0xDB00 or low<=address<high for address,_ in events)
+            assert len(events)==(6918,6920,6926)[mode]
+            assert word(memory,initial[SP]-2)==0x4077
+            expected_ports = ([(0x7FFD,0x1F)],[(0x1FFD,0),(0x7FFD,0x1F)],[(0x7FFD,0x1F),(0xFFF7,0xF8)])[mode]
+            assert ports.writes==expected_ports and memory.o7ffd==0x1F
+            assert (visited[0x3D2F],visited[0x2A53])==((1,1) if mode==2 else (0,0))
+            for index,(bank,expected) in enumerate(zip(memory.banks,expected_banks)):
+                if index==5:
+                    assert bank[:low-0x4000]==expected[:low-0x4000] and bank[high-0x4000:]==expected[high-0x4000:]
+                else:assert bank==expected
+            cases+=1
+    finally:
+        memory.events=None
+        memory.__class__=original_type
+        cpu.set_tracer(original_ports)
+    return dict(mode=mode,cases=cases,all_input_F_values=True,M1=m1,base_T=cycles,temporary_depth=depth,
+        RAM_writes=(6918,6920,6926)[mode],nonstack_writes=6914,
+        all_registers_R_T_exact_nonstack_writes_and_physical_RAM_except_frame_checked=True,
+        original_ATM_ROM_bridge_executed=mode==2,physical_extended_hardware_mapping_not_proved=True,
+        source_sha256=sha256((ROOT/'Source/ArchiveEngine/ClearShadowScreen.asm').read_bytes()).hexdigest(),
+        producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
+
+
 def check_screen_and_vector(cpu):
     memory, registers = cpu.memory, cpu.registers
     shadow = memory.banks[7]
@@ -73,6 +166,61 @@ def check_screen_and_vector(cpu):
     assert bytes(memory[0x5E00:0x5F01]) == b'\x5F' * 257
     assert bytes(memory[0x5F5F:0x5F62]) == bytes.fromhex('C3 3F 46')
     assert [memory[a] for a in (0x5DFF, 0x5F01, 0x5F5E, 0x5F62)] == [0xB1, 0xB2, 0xB3, 0xB4]
+
+
+def check_vector_contract(cpu):
+    """Все входные AF и полный договор настройки IM2, ../../../Docs/ArchiveEngineStartup.md#договор-настройки-im2."""
+    from hashlib import sha256
+    from pathlib import Path
+    from CheckMusic import get_registers
+    from skoolkit.simutils import R
+    memory,registers = cpu.memory,cpu.registers
+    put(memory,STACK-2,RETURN.to_bytes(2,'little'))
+    expected_writes = [(address,0x5F) for address in range(0x5E00,0x5F01)]
+    expected_writes += [(0x5F5F,0xC3),(0x5F60,0x3F),(0x5F61,0x46)]
+    expected_banks = [bytearray(bank) for bank in memory.banks]
+    for address,value in expected_writes:
+        expected_banks[5][address-0x4000] = value
+    original_type = type(memory)
+
+    class RecordedMemory(original_type):
+        events = None
+
+        def __setitem__(self,address,value):
+            super().__setitem__(address,value)
+            if self.events is not None:self.events.append((address,value))
+
+    memory.__class__ = RecordedMemory
+    cases = 0
+    try:
+        for af in range(65536):
+            old_a,old_f = divmod(af,256)
+            initial = get_registers(dict(PC=0x40B1,SP=STACK-2,HL=0x1357,DE=0x247A,BC=0x36C9,
+                AF=af,IX=0x2468,IY=0x5C3A,**{'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF}),None,False)
+            initial[R],initial[T],initial[I],initial[IM],initial[IFF] = (old_a^old_f)&255,af%1000,(37*old_a+17*old_f)&255,af%3,af&1
+            wanted = initial.copy()
+            total = (old_a+0x5F)&255
+            wanted[H],wanted[L],wanted[D],wanted[E],wanted[B],wanted[C] = 0x46,0x3F,0x5F,1,0,0
+            wanted[A],wanted[1] = 0x5E,(old_f&0xC1)|(total&8)|((total&2)<<4)
+            wanted[I],wanted[IM],wanted[IFF] = 0x5E,2,1
+            wanted[R] = (initial[R]&128)|((initial[R]+530)&127)
+            wanted[T],wanted[PC],wanted[SP] = initial[T]+5503,RETURN,STACK
+            registers[:] = initial
+            memory.events = []
+            run_to(cpu,RETURN)
+            events,memory.events = memory.events,None
+            assert list(registers)==list(wanted),(old_a,old_f)
+            assert events==expected_writes
+            cases += 1
+    finally:
+        memory.events = None
+        memory.__class__ = original_type
+    assert cases==65536 and all(bank==expected for bank,expected in zip(memory.banks,expected_banks))
+    return dict(cases=cases,all_A_F_byte_pairs=True,exact_registers_R_base_T_and_write_sequence=True,
+        all_physical_RAM_checked_by_write_induction=True,M1=530,base_T=5503,RAM_writes=260,
+        own_stack_writes=0,source_sha256=sha256((ROOT/'Source/ArchiveEngine/EnableSceneInterrupts.asm').read_bytes()).hexdigest(),
+        producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        asynchronous_IRQ_NMI_EI_boundary_acceptance_and_native_execution_not_exercised=True)
 
 
 def check_interrupts(cpu):
@@ -171,13 +319,19 @@ def check_separate_transfer():
 
 def main():
     modes = [init_prefix(mode) for mode in range(3)]
+    from CheckAwakenBasicRun import model_rom_context
+    rom = model_rom_context(ROOT/'Tools/Disasm/Research/Runtime/Unreal/rom/trdos504t.rom')
+    clear_contracts = [check_clear_contract(current,mode,rom) for mode,current in enumerate(modes)]
     cpu = modes[0]
     check_screen_and_vector(cpu)
+    vector_contract = check_vector_contract(cpu)
     irq = check_interrupts(cpu)
     timer = check_timer(cpu)
     result = dict(passed=True, memory_mode_targets=[word(cpu.memory, 0x4FB6) for cpu in modes],
                   shadow_bitmap_bytes=6144, shadow_attribute_bytes=768, im2_vector_bytes=257,
-                  irq=irq, timer=timer, separate_transfer=check_separate_transfer(),
+                  irq=irq, timer=timer, vector_initialization_contract=vector_contract,
+                  clear_contracts=clear_contracts,
+                  separate_transfer=check_separate_transfer(),
                   assembly_executed=False, native_execution=False)
     (ROOT / 'Tools/Disasm/Reports/ArchiveEngineStartupVerification.json').write_text(
         json.dumps(result, indent=2) + '\n', encoding='utf-8')

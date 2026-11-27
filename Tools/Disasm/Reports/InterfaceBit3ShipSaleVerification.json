@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "producer_sha256": "b4844c794220b932e4da6698ef7294e7671b32fbad0431ffad9fcc27b28659a1",
+  "producer_sha256": "4d6a90d54b3318caca5d7e0e83f1bc5fbc31c5fc01348542d70c2119527cd2d7",
   "dependency_sha256": {
-    "CheckShipSaleMouseOrigin.py": "eb7a3214d72bd0e933510bb33fb4187b7a0a6f25b5e56370fcfe5fcdb3e13153",
+    "CheckShipSaleMouseOrigin.py": "cc56745048117b185494561285fafa92ae65e13f082039d89c8140388e2ed243",
     "CheckMapCallbackMouseOrigin.py": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762"
   },
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
@@ -109,6 +109,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        0,
+        0
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "be153611b76a27035b7f284aab90d06b893d244b9f4e6d0a0594a141c210d9be",
       "screen_sha256": "85cf35f4cecbc8056f9c0de8f03e25c2a19e1a5d8bf34bca45cef5dfa0b79b40",
       "baseline_bank_sha256": [
@@ -416,6 +421,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        15417,
+        15417
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "a8df691059e27dc436e6f439b7c73126fa57115b53a4e1d478e757a588e6fd45",
       "screen_sha256": "7ba8f1754a96073797c1036f8e2d6241e5ebbd49b1f0627a9cdde1ae7624ecbc",
       "baseline_bank_sha256": [
@@ -723,6 +733,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        60090,
+        60090
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "9211e28b8f72e0d5350ed8cc8911c49521181797fcdea1a4a027f50b5d2efbf2",
       "screen_sha256": "7662ab037da3b26654a4f00b454649edd8360189ed6652299d2d1f3cda05e37d",
       "baseline_bank_sha256": [
@@ -1048,6 +1063,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        73575,
+        73575
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "0cbb5fe1883c15a35c22fdcfca68db5274fac1db967cab8bc1545724584e3a21",
       "screen_sha256": "c7d7e657c0a15a5e0b72f65705eed8f16866a0254d6553d2a3f38155f6b1fef2",
       "baseline_bank_sha256": [
@@ -1361,6 +1381,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        177107,
+        177107
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "368fa9559f22b5b35fdf03389413cc6de35391bf0ba345e7094ec2ce85824787",
       "screen_sha256": "8a0bf5dbe35ec2b77f77d364674e1ce2dc3f20157cb37ac89507175f16f79c4f",
       "baseline_bank_sha256": [
@@ -1674,6 +1699,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        674752,
+        674752
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "efc180a01e620d90698109390f79e09508ebc561d2510e3fdda351cff01e79b9",
       "screen_sha256": "6d514185d89faee5046279bbe65e1de1b9c4e6801077bde195504ffb9eaced95",
       "baseline_bank_sha256": [
@@ -1987,6 +2017,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        728247,
+        728247
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "fe75fcb49620606d4aac7be8f3e4cf0fe631cf3f90fb9e7fe1c31fba9f746f7f",
       "screen_sha256": "68cbaa352f064a2850727f66bf8009a395bdbe43ed3cffa2cd909343f8c854bd",
       "baseline_bank_sha256": [
@@ -2300,6 +2335,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        782659,
+        782659
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "490b0f686ae20e3b6e8fc3c2868fd7dac1392efebafea7217f7f1297f5fad638",
       "screen_sha256": "625347e87bba2c2ac4233788b5ef5462afaf2dded72942d3b6a82d874b694594",
       "baseline_bank_sha256": [
@@ -2613,6 +2653,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        836487,
+        836487
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "83028e86e960530ad9058717e64258bdf98f81f37bf48a61690f31ef77d9de74",
       "screen_sha256": "ec00b8581864db3e998baed447b1144d741702f3e6bbcf6c642f4f9d90d5ed33",
       "baseline_bank_sha256": [
@@ -2926,6 +2971,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        890084,
+        890084
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "4549662a6e4213c0087104e899b470c77db34171010ae9c2d09994c6aa3d4afc",
       "screen_sha256": "8f7f81f083f4efb08e77812a0d5eb0d1d463e9268f88e35f22ec499030c76894",
       "baseline_bank_sha256": [
@@ -3239,6 +3289,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        943197,
+        943197
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "255dbb810dfe65b9222b35e3fc5d649622c1c8b2f31824e046a7684fb079c368",
       "screen_sha256": "3d3173b0c6e0f779507557ba3d3120f4d09892bef70f559a6589bb949c87a1a1",
       "baseline_bank_sha256": [
@@ -3552,6 +3607,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1014509,
+        1014509
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "7108138e16dfbf4e1168a7f7b45b9984be1299d93780ea66dccd4d6a4ecee00d",
       "screen_sha256": "c231d50cd7fde8efe051c9d3d4863c028281fa15154cea276dd9411f767f490e",
       "baseline_bank_sha256": [
@@ -3865,6 +3925,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1041534,
+        1041534
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "0b4f7de679ffd8f9d879c8bb08215e42599a4c0d30805d765f1ed70c95272e75",
       "screen_sha256": "c231d50cd7fde8efe051c9d3d4863c028281fa15154cea276dd9411f767f490e",
       "baseline_bank_sha256": [
@@ -4178,6 +4243,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1220746,
+        1220746
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "e1eef25ed469ec8337d7a8041fbbe996c1a126896d9c572ebc7e2b4799c601f2",
       "screen_sha256": "aa0423630180f0c3a917e1b98610b19035cbef981a19d55fa157eceac7d03cbb",
       "baseline_bank_sha256": [
@@ -4491,6 +4561,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1282930,
+        1282930
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "27d0e59a108afbff6b8d1f634f3c63cb0599e34b384991e992f987f369287374",
       "screen_sha256": "1e87dec22a247790646533986e74ab2112f760045abfd06dc4dd626d3c55e4fa",
       "baseline_bank_sha256": [
@@ -4804,6 +4879,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1336056,
+        1336056
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "920bbb0550ccd33372527f790e12baf970be0b3dc4e848011f3073ff86bec15a",
       "screen_sha256": "cca9ad6a9875e9831d6d47927ced72dff62950259c0feb144cb31ffd022f33c2",
       "baseline_bank_sha256": [
@@ -5117,6 +5197,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1384684,
+        1384684
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "73d942466258ce63b56ab09e1525e45a94e857aa46a63ef7d368f0947a5bcb26",
       "screen_sha256": "3ae936a54cb4716fa6a4fe3ec9548054a8a1205cc2259c114144c27a075081f1",
       "baseline_bank_sha256": [
@@ -5430,6 +5515,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1466395,
+        1466395
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "e640e6d6f3a1bfc313e2a2e80387235d6926918c93c9269ca2c59aa761576341",
       "screen_sha256": "b01b64c7dac59f872f06c7aec3f6f7ff2aec0c3043a18ee0a1c3914488d628ee",
       "baseline_bank_sha256": [
@@ -5743,6 +5833,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1481887,
+        1481887
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "668694c5721777fa0e59869d4c9d4ba037df55310ed914e016c11a282571bd06",
       "screen_sha256": "615b87d671790c65080ce7cca98e27259e68bf518e94fb410ddd11f753d7b4fd",
       "baseline_bank_sha256": [
@@ -6056,6 +6151,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1494685,
+        1494685
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "cb6b2b37503e12313ccfe8d8ce1574b6bb4592e93645934209f56f0d8b8d1e62",
       "screen_sha256": "615b87d671790c65080ce7cca98e27259e68bf518e94fb410ddd11f753d7b4fd",
       "baseline_bank_sha256": [
@@ -6369,6 +6469,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1509782,
+        1509782
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "429cfe11219afa58de82a0b2f88d3fba3f1ed065c1aae9d457b392282cee6234",
       "screen_sha256": "615b87d671790c65080ce7cca98e27259e68bf518e94fb410ddd11f753d7b4fd",
       "baseline_bank_sha256": [
@@ -6682,6 +6787,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1525469,
+        1525469
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "7b800f26db55a912ffa4a17c64e825592ffbcc0149d53e0a9385c3a8368f2904",
       "screen_sha256": "c68058e6d795c3a16363c2efdb05e2f2658e6e9aeca23202a14997db48d2b4c2",
       "baseline_bank_sha256": [
@@ -6995,6 +7105,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1539673,
+        1539673
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "451e8d1ecc213caa22e6e4274e67e864e1f29f6ed25eecfd4561eb78c13695f1",
       "screen_sha256": "56d03d63e440fe35f5cf566a05368e256cab450a8971af86e9ad858914a97d6d",
       "baseline_bank_sha256": [
@@ -7308,6 +7423,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1553749,
+        1553749
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "e0001cb04e71a334f32e207c76ed659fb3413df195621721d53cadfca60af89b",
       "screen_sha256": "56d03d63e440fe35f5cf566a05368e256cab450a8971af86e9ad858914a97d6d",
       "baseline_bank_sha256": [
@@ -7621,6 +7741,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1600238,
+        1600238
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "f55ae1c2c42255c83c79cea12ceca541eb2902dd476551956dfcc763a440de58",
       "screen_sha256": "0aa446d364b01c29806e830658b19082a9502ad2d2682adc64ad2170517054fa",
       "baseline_bank_sha256": [
@@ -7946,6 +8071,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1655067,
+        1655067
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "6901384235694fbb20f24f36a5fb8b51ac037f6c33d759cfa4ed87d9b2e42a02",
       "screen_sha256": "adcb15f092f615da7546ffb55324fef8a9d8258daccadf3d8e08f20042b51bc7",
       "baseline_bank_sha256": [
@@ -8259,6 +8389,11 @@
     {
       "PC": 39553,
       "page": 16,
+      "instruction_counts": [
+        1845491,
+        1845491
+      ],
+      "instruction_path_prefix_equal": true,
       "registers_sha256": "67dedfb6883a07762bd8f6120de69e5e936ba893387ed0ff9297313ca0cc59d4",
       "screen_sha256": "86a90d9107c6457cd1d0b26874d868967d530cd4ffcfa49668044c1842f8fda8",
       "baseline_bank_sha256": [
@@ -8570,6 +8705,51 @@
       "unexpected_differences": []
     }
   ],
+  "instruction_path_comparison": {
+    "exact_full_trace_comparison": true,
+    "equal": true,
+    "instruction_counts": [
+      1845491,
+      1845491
+    ],
+    "trace_sha256": [
+      "2e09aaf58f26aea421c13195423aed37167046a034592d496a18d364ae5ef772",
+      "2e09aaf58f26aea421c13195423aed37167046a034592d496a18d364ae5ef772"
+    ],
+    "first_difference": null,
+    "token_format": "one full 7FFD byte and little-endian PC per CPU opcode dispatch",
+    "scope": "from deliberate Flags update to final original scenario boundary",
+    "intermediate_register_equality_not_implied": true,
+    "full_traces_not_saved_to_disk": true
+  },
+  "IO_comparison": {
+    "exact_event_comparison": true,
+    "equal": true,
+    "event_counts": [
+      7348,
+      7348
+    ],
+    "represented_CPU_io_instructions": [
+      7348,
+      7348
+    ],
+    "one_callback_per_standard_IO_instruction_checked": true,
+    "events_sha256": [
+      "67b4ffaf441f7c205233e1040d6ca9cd7d1b544826f5a75af9f9846e4ee91103",
+      "67b4ffaf441f7c205233e1040d6ca9cd7d1b544826f5a75af9f9846e4ee91103"
+    ],
+    "first_difference": null,
+    "event_fields": [
+      "direction",
+      "PC",
+      "CPU_time_at_callback",
+      "port",
+      "value",
+      "output_offset"
+    ],
+    "all_original_device_callbacks_forwarded": true,
+    "full_events_not_saved_to_disk": true
+  },
   "watched_physical_address": {
     "bank": 2,
     "offset": 7229,

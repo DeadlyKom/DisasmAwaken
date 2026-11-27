@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_script_sha256": "90009d6c0bbc713e2466702042642ca1d0c48c3452ad88cacc31e0780a64b8e7",
+  "source_script_sha256": "f85ba52e23bac8b17f73784d3f3126d47c4626cd8cc244b116d692c8e51b1793",
   "initial_registers": [
     94,
     104,
@@ -294,6 +294,13 @@
     },
     {
       "PC": 18398,
+      "address": 18527,
+      "frame": 17,
+      "fixed_address": 18527,
+      "value": 0
+    },
+    {
+      "PC": 18398,
       "address": 18589,
       "frame": 17,
       "fixed_address": 18589,
@@ -304,6 +311,13 @@
       "address": 18591,
       "frame": 17,
       "fixed_address": 18591,
+      "value": 0
+    },
+    {
+      "PC": 18400,
+      "address": 18610,
+      "frame": 17,
+      "fixed_address": 18610,
       "value": 0
     },
     {
@@ -329,6 +343,431 @@
     }
   ],
   "all_seven_fields_read": true,
+  "both_ActionFlags_read": true,
+  "negative_controls": [
+    {
+      "passed": true,
+      "attack_index": null,
+      "frames": [
+        {
+          "frame": 0,
+          "request": 0,
+          "loaded": 0,
+          "index": 0,
+          "count": 10,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 1,
+          "request": 3,
+          "loaded": 3,
+          "index": 0,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 2,
+          "request": 3,
+          "loaded": 3,
+          "index": 1,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 3,
+          "request": 3,
+          "loaded": 3,
+          "index": 2,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 4,
+          "request": 3,
+          "loaded": 3,
+          "index": 3,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 5,
+          "request": 3,
+          "loaded": 3,
+          "index": 4,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 6,
+          "request": 3,
+          "loaded": 3,
+          "index": 5,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 7,
+          "request": 3,
+          "loaded": 3,
+          "index": 6,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 8,
+          "request": 3,
+          "loaded": 3,
+          "index": 7,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 9,
+          "request": 3,
+          "loaded": 3,
+          "index": 8,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 10,
+          "request": 3,
+          "loaded": 3,
+          "index": 9,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 11,
+          "request": 3,
+          "loaded": 3,
+          "index": 10,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 12,
+          "request": 3,
+          "loaded": 3,
+          "index": 11,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 13,
+          "request": 3,
+          "loaded": 3,
+          "index": 12,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 14,
+          "request": 3,
+          "loaded": 3,
+          "index": 13,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 15,
+          "request": 3,
+          "loaded": 3,
+          "index": 14,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 16,
+          "request": 3,
+          "loaded": 3,
+          "index": 15,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 17,
+          "request": 3,
+          "loaded": 3,
+          "index": 16,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        }
+      ],
+      "first_pixel_code_changes": [],
+      "observed_field_reads": [],
+      "invalid_geometry_at_draw_entry": [],
+      "stop_PC": 16432,
+      "stop_SP": 24576,
+      "keyboard_IN_count": 342,
+      "instruction_steps": 527730
+    },
+    {
+      "passed": true,
+      "attack_index": 15,
+      "frames": [
+        {
+          "frame": 0,
+          "request": 0,
+          "loaded": 0,
+          "index": 0,
+          "count": 10,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 1,
+          "request": 3,
+          "loaded": 3,
+          "index": 0,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 2,
+          "request": 3,
+          "loaded": 3,
+          "index": 1,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 3,
+          "request": 3,
+          "loaded": 3,
+          "index": 2,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 4,
+          "request": 3,
+          "loaded": 3,
+          "index": 3,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 5,
+          "request": 3,
+          "loaded": 3,
+          "index": 4,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 6,
+          "request": 3,
+          "loaded": 3,
+          "index": 5,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 7,
+          "request": 3,
+          "loaded": 3,
+          "index": 6,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 8,
+          "request": 3,
+          "loaded": 3,
+          "index": 7,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 9,
+          "request": 3,
+          "loaded": 3,
+          "index": 8,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 10,
+          "request": 3,
+          "loaded": 3,
+          "index": 9,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 11,
+          "request": 3,
+          "loaded": 3,
+          "index": 10,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 12,
+          "request": 3,
+          "loaded": 3,
+          "index": 11,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 13,
+          "request": 3,
+          "loaded": 3,
+          "index": 12,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 14,
+          "request": 3,
+          "loaded": 3,
+          "index": 13,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 15,
+          "request": 3,
+          "loaded": 3,
+          "index": 14,
+          "count": 17,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        },
+        {
+          "frame": 16,
+          "request": 3,
+          "loaded": 3,
+          "index": 15,
+          "count": 17,
+          "ticks": 1,
+          "extra": true,
+          "key_port": 65278,
+          "key_mask": 8
+        },
+        {
+          "frame": 17,
+          "request": 28,
+          "loaded": 28,
+          "index": 15,
+          "count": 16,
+          "ticks": 1,
+          "extra": false,
+          "key_port": 64510,
+          "key_mask": 2
+        }
+      ],
+      "first_pixel_code_changes": [],
+      "observed_field_reads": [],
+      "invalid_geometry_at_draw_entry": [],
+      "stop_PC": 16432,
+      "stop_SP": 24576,
+      "keyboard_IN_count": 342,
+      "instruction_steps": 525579
+    }
+  ],
   "stop_PC": 18403,
   "stop_SP": 24572,
   "keyboard_IN_count": 342,

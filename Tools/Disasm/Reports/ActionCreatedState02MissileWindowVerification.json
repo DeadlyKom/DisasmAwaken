@@ -3,7 +3,7 @@
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "case": "missile_window_class9_exclusion",
   "dependency_sha256": {
-    "Tools/Disasm/Research/CheckCreatedState02BelowThreshold.py": "1c61ab17627f1462eb8bc799773ba1408483b83e42d2389676b6efaccb214378",
+    "Tools/Disasm/Research/CheckCreatedState02BelowThreshold.py": "acb40efa91f1af78f69d7929a5139bc277e3e3a4648cd3888d4529c6e69ccb7b",
     "Tools/Disasm/Research/CheckActionChildInitialByte11.py": "dbf44a8ec05dd4c27c158bfa634329c3585335db0855d70952280ee2fd5ae2ff",
     "Tools/Disasm/Research/ReferenceActionFoldedRandom.py": "29f4d4760d52bedced7a089e35818413196e535b9445f2dee145a1285d709bb4",
     "Tools/Disasm/Research/ReferenceActionRecordCodeStep.py": "3124c7a24bb8b9dc11970e0f53d87d3d2daf85bf06ec77ae6d39f1c061ac0592",
@@ -14,7 +14,7 @@
     "Source/Action/ToggleTargetOverlay.asm": "e78431011fdb984076c424143a75f976c8fa32f83b426aa4573fc04beb95f8ff",
     "Source/Action/CheckMissileSpawnWindow.asm": "0ed616f0a3ebc08a5d81a4bbe34ccbcd318480068ed48e0073cefda826c4d382",
     "Tools/Disasm/Reports/ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
-    "Tools/Disasm/Reports/ModifiedCode.json": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4"
+    "Tools/Disasm/Reports/ModifiedCode.json": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8"
   },
   "prepared_Stream0_word": 471,
   "prepared_Stream0_fold": 0,
@@ -27,11 +27,16 @@
     "folded_carries": 0
   },
   "constructor_seed": 59,
+  "created_class": 9,
+  "created_threshold": 40,
+  "additional_free_missile_slot_prepared_before_creation": false,
   "profiles": [
     {
       "child": 41216,
       "created_record": "39134a245b358c00000502010000005a0128093200ff0d0000000000000000001808000000020000000000000000000000000000000000000000000000000000",
       "final_record": "39134a245b358c00d0a302010000005a3228093200ff0d0000000000000000001808000000020000000000000000000000000000000000000000000000000000",
+      "candidate_missile_record_after": null,
+      "linked_target_after": null,
       "phases": [
         {
           "call": 1,

@@ -1,0 +1,8364 @@
+{
+  "passed": true,
+  "producer_sha256": "7eea7c6312575a37289be13788b8ea0d5300d700850a06447a082fd2f9787a5e",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "marker_table_source_sha256": "753d6dab5e897a815e41d97e210419cc8c6cf328e3ef2b7bc5a9a075e1340fb3",
+  "decoder_source_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "all_instruction_operations_redecoded_from_original": true,
+  "original_Map_instruction_positions_checked": 4636,
+  "phase_tail_bytes": 96,
+  "implicit_stack_read_positions": 261,
+  "stack_read_kinds": {
+    "POP": 78,
+    "RET": 183
+  },
+  "stack_reads": [
+    {
+      "PC": 49390,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49435,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49468,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49529,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49530,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49573,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49619,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49664,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49712,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49738,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49739,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49746,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49749,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49756,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49757,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49764,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49765,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49956,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49969,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/SelectMapPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 49970,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/SelectMapPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50023,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/CenterMapView.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50059,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SumSquares8.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50074,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50078,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50084,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50088,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50094,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50249,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ReadStoredMapVariant.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50288,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/BuildMapQuadrantTables.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50289,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildMapQuadrantTables.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50290,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/BuildMapQuadrantTables.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50291,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildMapQuadrantTables.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50315,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildMapSectorTable.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50329,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/BuildMapSectorTable.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50330,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildMapSectorTable.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50404,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildMapScreenTables.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50458,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50507,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50559,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50616,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50617,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50770,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50798,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/UpdateMapDistanceMinimum.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50806,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/UpdateMapDistanceMinimum.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50873,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawVariantCluster.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50908,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/AnimateVariant0.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50937,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/AnimateVariant1.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50966,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/AnimateVariant2.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 50995,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/AnimateVariant3.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51024,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/AnimateVariant4.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51053,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AnimateVariant5.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51061,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/SelectBlinkingVariant.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51068,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/SelectBlinkingVariant.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51072,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SelectBlinkingVariant.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51084,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51092,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51100,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51108,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51116,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51123,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrepareVariantResources.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51163,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51173,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51232,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51233,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51237,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51238,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51246,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/XorVariantPhase.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51340,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/XorVariantPhase.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51342,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/XorVariantPhase.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51356,
+      "operation": "RET M",
+      "hex": "f8",
+      "owners": [
+        "Source/Map/FindStoredMapPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51386,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/FindStoredMapPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51429,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrintVariantLabel.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51640,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/XorSelectionBand.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51680,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/DescribeKey.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51705,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/DescribeKey.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51706,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DescribeKey.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51769,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/RefreshSecondaryPointOrder.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 51780,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RefreshSecondaryPointOrder.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53675,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SetupMapRasterWindow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53679,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53681,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53739,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53744,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53749,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53923,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53924,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53927,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 53969,
+      "operation": "POP IX",
+      "hex": "dde1",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54008,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54085,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54115,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54166,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54171,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54209,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54239,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54290,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54295,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54410,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildMapPointOutcodes.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54496,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54497,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54500,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54501,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54527,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54553,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54579,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54605,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54684,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54757,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54848,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54937,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 54979,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55091,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55098,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55263,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55302,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55392,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55458,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55515,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55552,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ComputeTopClipProduct.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55583,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ComputeBottomClipProduct.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55614,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ComputeLeftClipProduct.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55645,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ComputeRightClipProduct.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55701,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55720,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55776,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55795,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55855,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55872,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55889,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55949,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55966,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55983,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55988,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/AppendTopLeftCorner.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 55999,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/AppendTopRightCorner.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56010,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/AppendBottomLeftCorner.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56021,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/AppendBottomRightCorner.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56047,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractTopLeftProducts.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56067,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractTopRightProducts.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56087,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractBottomLeftProducts.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56107,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractBottomRightProducts.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56118,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractClipPointX.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56129,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SubtractClipPointY.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56152,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendSecondClipPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56153,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/UnwindClipFrame.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56154,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/UnwindClipFrame.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56155,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/UnwindClipFrame.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56162,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/UnwindClipFrame.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56383,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/MultiplySigned16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56384,
+      "operation": "RET P",
+      "hex": "f0",
+      "owners": [
+        "Source/Map/MultiplySigned16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56398,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MultiplySigned16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56745,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DivideSigned32To16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 56751,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DivideSigned32To16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57309,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57450,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57461,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57462,
+      "operation": "RET Z",
+      "hex": "c8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57499,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57604,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57641,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57712,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57759,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57783,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57808,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57815,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57951,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrepareArcLeftEdge.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57975,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrepareArcRightEdge.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 57992,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/LoadArcRasterInputs.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58008,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/LoadHalfLimitArcInputs.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58026,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/LoadClippedArcInputs.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58047,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58066,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58069,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58070,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58143,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58144,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58223,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58242,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58245,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58246,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58315,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58316,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58327,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58328,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58496,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58515,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58518,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58519,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58590,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58591,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58669,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrepareLeftRasterPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58675,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/PrepareRightRasterPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58707,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PrepareRightRasterPoint.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58718,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58746,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58747,
+      "operation": "POP DE",
+      "hex": "d1",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58748,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58749,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58764,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58788,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58789,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58794,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58795,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58831,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58832,
+      "operation": "RET NZ",
+      "hex": "c0",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58833,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58838,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58839,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58850,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ResetRasterSpanEdges.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58865,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58879,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58880,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58881,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58895,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58927,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58941,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58942,
+      "operation": "POP AF",
+      "hex": "f1",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58943,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58966,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58980,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/LookupSquare.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58981,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/LookupSquare.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 58995,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ResetRasterDown.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59008,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ResetRasterUp.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59125,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/BuildSystemName.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59168,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/AppendCompactDecimal.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59275,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59294,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59300,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59306,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59312,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59318,
+      "operation": "RET C",
+      "hex": "d8",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59321,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/ClassifyKeyRegion.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59389,
+      "operation": "POP BC",
+      "hex": "c1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59404,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59433,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59435,
+      "operation": "POP IY",
+      "hex": "fde1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59437,
+      "operation": "POP IX",
+      "hex": "dde1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59439,
+      "operation": "POP HL",
+      "hex": "e1",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59443,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/MeasureCoordinateDistance.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59475,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59480,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59485,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59490,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59495,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59500,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59502,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59509,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59514,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59519,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59524,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59529,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59534,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59539,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59544,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59549,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59554,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59559,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59564,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59569,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59574,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59579,
+      "operation": "RET NC",
+      "hex": "d0",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    },
+    {
+      "PC": 59581,
+      "operation": "RET",
+      "hex": "c9",
+      "owners": [
+        "Source/Map/SeededSqrt16.asm"
+      ],
+      "word_addresses": "SP, (SP+1)&65535",
+      "root_SP_or_saved_return_domain_proved": false
+    }
+  ],
+  "fixed_absolute_reads": [
+    {
+      "PC": 49155,
+      "operation": "LD HL,(#988E)",
+      "hex": "2a8e98",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        39054,
+        39055
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49170,
+      "operation": "LD DE,(#9841)",
+      "hex": "ed5b4198",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38977,
+        38978
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49174,
+      "operation": "LD BC,(#983F)",
+      "hex": "ed4b3f98",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38975,
+        38976
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49181,
+      "operation": "LD A,(#6300)",
+      "hex": "3a0063",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25344
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49185,
+      "operation": "LD A,(#6302)",
+      "hex": "3a0263",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25346
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49193,
+      "operation": "LD DE,(#E109)",
+      "hex": "ed5b09e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57609,
+        57610
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49220,
+      "operation": "LD DE,(#DFAE)",
+      "hex": "ed5baedf",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57262,
+        57263
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49231,
+      "operation": "LD DE,(#E109)",
+      "hex": "ed5b09e1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57609,
+        57610
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49242,
+      "operation": "LD A,(#6301)",
+      "hex": "3a0163",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25345
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49246,
+      "operation": "LD A,(#6303)",
+      "hex": "3a0363",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25347
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49253,
+      "operation": "LD DE,(#E006)",
+      "hex": "ed5b06e0",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57350,
+        57351
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49277,
+      "operation": "LD BC,(#DFAE)",
+      "hex": "ed4baedf",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57262,
+        57263
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49288,
+      "operation": "LD BC,(#E006)",
+      "hex": "ed4b06e0",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        57350,
+        57351
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49316,
+      "operation": "LD DE,(#983F)",
+      "hex": "ed5b3f98",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38975,
+        38976
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49320,
+      "operation": "LD BC,(#9841)",
+      "hex": "ed4b4198",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38977,
+        38978
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49330,
+      "operation": "LD DE,(#9844)",
+      "hex": "ed5b4498",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49334,
+      "operation": "LD BC,(#9846)",
+      "hex": "ed4b4698",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49344,
+      "operation": "LD HL,(#6309)",
+      "hex": "2a0963",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25353,
+        25354
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49489,
+      "operation": "LD DE,(#6300)",
+      "hex": "ed5b0063",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25344,
+        25345
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49493,
+      "operation": "LD A,(#6304)",
+      "hex": "3a0463",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25348
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49511,
+      "operation": "LD A,(#6305)",
+      "hex": "3a0563",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ],
+      "source_addresses": [
+        25349
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49718,
+      "operation": "LD HL,(#6302)",
+      "hex": "2a0263",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "source_addresses": [
+        25346,
+        25347
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49721,
+      "operation": "LD DE,(#6300)",
+      "hex": "ed5b0063",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "source_addresses": [
+        25344,
+        25345
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49750,
+      "operation": "LD A,(#6304)",
+      "hex": "3a0463",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "source_addresses": [
+        25348
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49758,
+      "operation": "LD A,(#6305)",
+      "hex": "3a0563",
+      "owners": [
+        "Source/Map/XorMapPointMarker.asm"
+      ],
+      "source_addresses": [
+        25349
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49974,
+      "operation": "LD A,(#6304)",
+      "hex": "3a0463",
+      "owners": [
+        "Source/Map/CenterMapView.asm"
+      ],
+      "source_addresses": [
+        25348
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 49994,
+      "operation": "LD A,(#6305)",
+      "hex": "3a0563",
+      "owners": [
+        "Source/Map/CenterMapView.asm"
+      ],
+      "source_addresses": [
+        25349
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50070,
+      "operation": "LD BC,(#6307)",
+      "hex": "ed4b0763",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "source_addresses": [
+        25351,
+        25352
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50079,
+      "operation": "LD A,(#6305)",
+      "hex": "3a0563",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "source_addresses": [
+        25349
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50089,
+      "operation": "LD A,(#6304)",
+      "hex": "3a0463",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "source_addresses": [
+        25348
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50166,
+      "operation": "LD DE,(#6302)",
+      "hex": "ed5b0263",
+      "owners": [
+        "Source/Map/SelectNearestVisiblePoint.asm"
+      ],
+      "source_addresses": [
+        25346,
+        25347
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50198,
+      "operation": "LD DE,(#9846)",
+      "hex": "ed5b4698",
+      "owners": [
+        "Source/Map/ReadStoredMapVariant.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50226,
+      "operation": "LD DE,(#9844)",
+      "hex": "ed5b4498",
+      "owners": [
+        "Source/Map/ReadStoredMapVariant.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50253,
+      "operation": "LD DE,(#6302)",
+      "hex": "ed5b0263",
+      "owners": [
+        "Source/Map/BuildMapQuadrantTables.asm"
+      ],
+      "source_addresses": [
+        25346,
+        25347
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50414,
+      "operation": "LD DE,(#6300)",
+      "hex": "ed5b0063",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "source_addresses": [
+        25344,
+        25345
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50418,
+      "operation": "LD A,(#6304)",
+      "hex": "3a0463",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "source_addresses": [
+        25348
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50436,
+      "operation": "LD A,(#6305)",
+      "hex": "3a0563",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ],
+      "source_addresses": [
+        25349
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50664,
+      "operation": "LD DE,(#6307)",
+      "hex": "ed5b0763",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        25351,
+        25352
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50691,
+      "operation": "LD HL,(#C6CA)",
+      "hex": "2acac6",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        50890,
+        50891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50704,
+      "operation": "LD HL,(#C6E7)",
+      "hex": "2ae7c6",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        50919,
+        50920
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50717,
+      "operation": "LD HL,(#C704)",
+      "hex": "2a04c7",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        50948,
+        50949
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50730,
+      "operation": "LD HL,(#C721)",
+      "hex": "2a21c7",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        50977,
+        50978
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50743,
+      "operation": "LD HL,(#C73E)",
+      "hex": "2a3ec7",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        51006,
+        51007
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 50756,
+      "operation": "LD HL,(#C75B)",
+      "hex": "2a5bc7",
+      "owners": [
+        "Source/Map/SelectNearestMapVariant.asm"
+      ],
+      "source_addresses": [
+        51035,
+        51036
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51128,
+      "operation": "LD HL,(#9846)",
+      "hex": "2a4698",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51131,
+      "operation": "LD DE,(#9841)",
+      "hex": "ed5b4198",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38977,
+        38978
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51140,
+      "operation": "LD HL,(#9844)",
+      "hex": "2a4498",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51143,
+      "operation": "LD DE,(#983F)",
+      "hex": "ed5b3f98",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38975,
+        38976
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51153,
+      "operation": "LD A,(#9843)",
+      "hex": "3a4398",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38979
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51165,
+      "operation": "LD A,(#9848)",
+      "hex": "3a4898",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38984
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51185,
+      "operation": "LD DE,(#9846)",
+      "hex": "ed5b4698",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51213,
+      "operation": "LD DE,(#9844)",
+      "hex": "ed5b4498",
+      "owners": [
+        "Source/Map/SelectVariantResource.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51362,
+      "operation": "LD BC,(#9844)",
+      "hex": "ed4b4498",
+      "owners": [
+        "Source/Map/FindStoredMapPoint.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51376,
+      "operation": "LD BC,(#9846)",
+      "hex": "ed4b4698",
+      "owners": [
+        "Source/Map/FindStoredMapPoint.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51394,
+      "operation": "LD HL,(#9844)",
+      "hex": "2a4498",
+      "owners": [
+        "Source/Map/PrintSelectedVariantLabel.asm"
+      ],
+      "source_addresses": [
+        38980,
+        38981
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51397,
+      "operation": "LD DE,(#9846)",
+      "hex": "ed5b4698",
+      "owners": [
+        "Source/Map/PrintSelectedVariantLabel.asm"
+      ],
+      "source_addresses": [
+        38982,
+        38983
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51707,
+      "operation": "LD HL,(#6309)",
+      "hex": "2a0963",
+      "owners": [
+        "Source/Map/RefreshSecondaryPointOrder.asm"
+      ],
+      "source_addresses": [
+        25353,
+        25354
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 51758,
+      "operation": "LD A,(#9970)",
+      "hex": "3a7099",
+      "owners": [
+        "Source/Map/RefreshSecondaryPointOrder.asm"
+      ],
+      "source_addresses": [
+        39280
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53690,
+      "operation": "LD A,(#6300)",
+      "hex": "3a0063",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        25344
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53700,
+      "operation": "LD A,(#6302)",
+      "hex": "3a0263",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        25346
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53711,
+      "operation": "LD A,(#6301)",
+      "hex": "3a0163",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        25345
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53721,
+      "operation": "LD A,(#6303)",
+      "hex": "3a0363",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        25347
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53833,
+      "operation": "LD HL,(#DE0B)",
+      "hex": "2a0bde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56843,
+        56844
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53839,
+      "operation": "LD HL,(#DE0D)",
+      "hex": "2a0dde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56845,
+        56846
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53845,
+      "operation": "LD A,(#DE0F)",
+      "hex": "3a0fde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56847
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53896,
+      "operation": "LD A,(#DE1B)",
+      "hex": "3a1bde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56859
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53902,
+      "operation": "LD A,(#DE1D)",
+      "hex": "3a1dde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56861
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53908,
+      "operation": "LD A,(#DE0B)",
+      "hex": "3a0bde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56843
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53914,
+      "operation": "LD A,(#DE0D)",
+      "hex": "3a0dde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56845
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53928,
+      "operation": "LD HL,(#DE1B)",
+      "hex": "2a1bde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56859,
+        56860
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53934,
+      "operation": "LD HL,(#DE1D)",
+      "hex": "2a1dde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56861,
+        56862
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53940,
+      "operation": "LD A,(#DE1F)",
+      "hex": "3a1fde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56863
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53946,
+      "operation": "LD HL,(#DE0B)",
+      "hex": "2a0bde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56843,
+        56844
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53952,
+      "operation": "LD HL,(#DE0D)",
+      "hex": "2a0dde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56845,
+        56846
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53958,
+      "operation": "LD A,(#DE0F)",
+      "hex": "3a0fde",
+      "owners": [
+        "Source/Map/DrawMapPointChain.asm"
+      ],
+      "source_addresses": [
+        56847
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 53998,
+      "operation": "LD HL,(#DE2B)",
+      "hex": "2a2bde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56875,
+        56876
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54001,
+      "operation": "LD DE,(#DE2D)",
+      "hex": "ed5b2dde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56877,
+        56878
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54059,
+      "operation": "LD A,(#DE3C)",
+      "hex": "3a3cde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56892
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54065,
+      "operation": "LD A,(#DE3D)",
+      "hex": "3a3dde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56893
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54122,
+      "operation": "LD A,(#DE3C)",
+      "hex": "3a3cde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56892
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54128,
+      "operation": "LD A,(#DE3D)",
+      "hex": "3a3dde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56893
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54183,
+      "operation": "LD A,(#DE3C)",
+      "hex": "3a3cde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56892
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54189,
+      "operation": "LD A,(#DE3D)",
+      "hex": "3a3dde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56893
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54246,
+      "operation": "LD A,(#DE3C)",
+      "hex": "3a3cde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56892
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54252,
+      "operation": "LD A,(#DE3D)",
+      "hex": "3a3dde",
+      "owners": [
+        "Source/Map/RasterizeMapLine.asm"
+      ],
+      "source_addresses": [
+        56893
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54416,
+      "operation": "LD A,(#DE33)",
+      "hex": "3a33de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56883
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54424,
+      "operation": "LD A,(#DE38)",
+      "hex": "3a38de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56888
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54434,
+      "operation": "LD HL,(#DE2F)",
+      "hex": "2a2fde",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54437,
+      "operation": "LD DE,(#DE34)",
+      "hex": "ed5b34de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54448,
+      "operation": "LD HL,(#DE31)",
+      "hex": "2a31de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54451,
+      "operation": "LD DE,(#DE36)",
+      "hex": "ed5b36de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54466,
+      "operation": "LD A,(#DE33)",
+      "hex": "3a33de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56883
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54473,
+      "operation": "LD A,(#DE38)",
+      "hex": "3a38de",
+      "owners": [
+        "Source/Map/DispatchMapClipEdge.asm"
+      ],
+      "source_addresses": [
+        56888
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 54493,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/MapClipCases.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55522,
+      "operation": "LD BC,(#DE34)",
+      "hex": "ed4b34de",
+      "owners": [
+        "Source/Map/ComputeTopClipProduct.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55526,
+      "operation": "LD HL,(#DE2F)",
+      "hex": "2a2fde",
+      "owners": [
+        "Source/Map/ComputeTopClipProduct.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55536,
+      "operation": "LD HL,(#DE31)",
+      "hex": "2a31de",
+      "owners": [
+        "Source/Map/ComputeTopClipProduct.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55553,
+      "operation": "LD BC,(#DE34)",
+      "hex": "ed4b34de",
+      "owners": [
+        "Source/Map/ComputeBottomClipProduct.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55557,
+      "operation": "LD HL,(#DE2F)",
+      "hex": "2a2fde",
+      "owners": [
+        "Source/Map/ComputeBottomClipProduct.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55567,
+      "operation": "LD HL,(#DE31)",
+      "hex": "2a31de",
+      "owners": [
+        "Source/Map/ComputeBottomClipProduct.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55587,
+      "operation": "LD HL,(#DE2F)",
+      "hex": "2a2fde",
+      "owners": [
+        "Source/Map/ComputeLeftClipProduct.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55594,
+      "operation": "LD BC,(#DE36)",
+      "hex": "ed4b36de",
+      "owners": [
+        "Source/Map/ComputeLeftClipProduct.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55598,
+      "operation": "LD HL,(#DE31)",
+      "hex": "2a31de",
+      "owners": [
+        "Source/Map/ComputeLeftClipProduct.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55618,
+      "operation": "LD HL,(#DE2F)",
+      "hex": "2a2fde",
+      "owners": [
+        "Source/Map/ComputeRightClipProduct.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55625,
+      "operation": "LD BC,(#DE36)",
+      "hex": "ed4b36de",
+      "owners": [
+        "Source/Map/ComputeRightClipProduct.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55629,
+      "operation": "LD HL,(#DE31)",
+      "hex": "2a31de",
+      "owners": [
+        "Source/Map/ComputeRightClipProduct.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55649,
+      "operation": "LD A,(#DE6B)",
+      "hex": "3a6bde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56939
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55653,
+      "operation": "LD A,(#DE6C)",
+      "hex": "3a6cde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56940
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55656,
+      "operation": "LD HL,(#DE36)",
+      "hex": "2a36de",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55659,
+      "operation": "LD DE,(#DE31)",
+      "hex": "ed5b31de",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55667,
+      "operation": "LD HL,(#DE6D)",
+      "hex": "2a6dde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56941,
+        56942
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55673,
+      "operation": "LD DE,(#DE2F)",
+      "hex": "ed5b2fde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55685,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55705,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendTopClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55724,
+      "operation": "LD A,(#DE6F)",
+      "hex": "3a6fde",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56943
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55728,
+      "operation": "LD A,(#DE70)",
+      "hex": "3a70de",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56944
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55731,
+      "operation": "LD HL,(#DE36)",
+      "hex": "2a36de",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55734,
+      "operation": "LD DE,(#DE31)",
+      "hex": "ed5b31de",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55742,
+      "operation": "LD HL,(#DE71)",
+      "hex": "2a71de",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56945,
+        56946
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55748,
+      "operation": "LD DE,(#DE2F)",
+      "hex": "ed5b2fde",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55760,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55780,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendBottomClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55799,
+      "operation": "LD A,(#DE73)",
+      "hex": "3a73de",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56947
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55803,
+      "operation": "LD A,(#DE74)",
+      "hex": "3a74de",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56948
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55806,
+      "operation": "LD HL,(#DE34)",
+      "hex": "2a34de",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55809,
+      "operation": "LD DE,(#DE2F)",
+      "hex": "ed5b2fde",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55817,
+      "operation": "LD HL,(#DE75)",
+      "hex": "2a75de",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56949,
+        56950
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55823,
+      "operation": "LD DE,(#DE31)",
+      "hex": "ed5b31de",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55839,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55856,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55874,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendLeftClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55893,
+      "operation": "LD A,(#DE77)",
+      "hex": "3a77de",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56951
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55897,
+      "operation": "LD A,(#DE78)",
+      "hex": "3a78de",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56952
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55900,
+      "operation": "LD HL,(#DE34)",
+      "hex": "2a34de",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55903,
+      "operation": "LD DE,(#DE2F)",
+      "hex": "ed5b2fde",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55911,
+      "operation": "LD HL,(#DE79)",
+      "hex": "2a79de",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56953,
+        56954
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55917,
+      "operation": "LD DE,(#DE31)",
+      "hex": "ed5b31de",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55933,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55950,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55968,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendRightClipIntersection.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55984,
+      "operation": "LD A,(#DE3A)",
+      "hex": "3a3ade",
+      "owners": [
+        "Source/Map/AppendTopLeftCorner.asm"
+      ],
+      "source_addresses": [
+        56890
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 55995,
+      "operation": "LD A,(#DE3A)",
+      "hex": "3a3ade",
+      "owners": [
+        "Source/Map/AppendTopRightCorner.asm"
+      ],
+      "source_addresses": [
+        56890
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56006,
+      "operation": "LD A,(#DE3A)",
+      "hex": "3a3ade",
+      "owners": [
+        "Source/Map/AppendBottomLeftCorner.asm"
+      ],
+      "source_addresses": [
+        56890
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56017,
+      "operation": "LD A,(#DE3A)",
+      "hex": "3a3ade",
+      "owners": [
+        "Source/Map/AppendBottomRightCorner.asm"
+      ],
+      "source_addresses": [
+        56890
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56028,
+      "operation": "LD HL,(#DE6B)",
+      "hex": "2a6bde",
+      "owners": [
+        "Source/Map/SubtractTopLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56939,
+        56940
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56031,
+      "operation": "LD BC,(#DE73)",
+      "hex": "ed4b73de",
+      "owners": [
+        "Source/Map/SubtractTopLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56947,
+        56948
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56038,
+      "operation": "LD HL,(#DE6D)",
+      "hex": "2a6dde",
+      "owners": [
+        "Source/Map/SubtractTopLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56941,
+        56942
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56041,
+      "operation": "LD BC,(#DE75)",
+      "hex": "ed4b75de",
+      "owners": [
+        "Source/Map/SubtractTopLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56949,
+        56950
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56048,
+      "operation": "LD HL,(#DE6B)",
+      "hex": "2a6bde",
+      "owners": [
+        "Source/Map/SubtractTopRightProducts.asm"
+      ],
+      "source_addresses": [
+        56939,
+        56940
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56051,
+      "operation": "LD BC,(#DE77)",
+      "hex": "ed4b77de",
+      "owners": [
+        "Source/Map/SubtractTopRightProducts.asm"
+      ],
+      "source_addresses": [
+        56951,
+        56952
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56058,
+      "operation": "LD HL,(#DE6D)",
+      "hex": "2a6dde",
+      "owners": [
+        "Source/Map/SubtractTopRightProducts.asm"
+      ],
+      "source_addresses": [
+        56941,
+        56942
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56061,
+      "operation": "LD BC,(#DE79)",
+      "hex": "ed4b79de",
+      "owners": [
+        "Source/Map/SubtractTopRightProducts.asm"
+      ],
+      "source_addresses": [
+        56953,
+        56954
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56068,
+      "operation": "LD HL,(#DE6F)",
+      "hex": "2a6fde",
+      "owners": [
+        "Source/Map/SubtractBottomLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56943,
+        56944
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56071,
+      "operation": "LD BC,(#DE73)",
+      "hex": "ed4b73de",
+      "owners": [
+        "Source/Map/SubtractBottomLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56947,
+        56948
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56078,
+      "operation": "LD HL,(#DE71)",
+      "hex": "2a71de",
+      "owners": [
+        "Source/Map/SubtractBottomLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56945,
+        56946
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56081,
+      "operation": "LD BC,(#DE75)",
+      "hex": "ed4b75de",
+      "owners": [
+        "Source/Map/SubtractBottomLeftProducts.asm"
+      ],
+      "source_addresses": [
+        56949,
+        56950
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56088,
+      "operation": "LD HL,(#DE6F)",
+      "hex": "2a6fde",
+      "owners": [
+        "Source/Map/SubtractBottomRightProducts.asm"
+      ],
+      "source_addresses": [
+        56943,
+        56944
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56091,
+      "operation": "LD BC,(#DE77)",
+      "hex": "ed4b77de",
+      "owners": [
+        "Source/Map/SubtractBottomRightProducts.asm"
+      ],
+      "source_addresses": [
+        56951,
+        56952
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56098,
+      "operation": "LD HL,(#DE71)",
+      "hex": "2a71de",
+      "owners": [
+        "Source/Map/SubtractBottomRightProducts.asm"
+      ],
+      "source_addresses": [
+        56945,
+        56946
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56101,
+      "operation": "LD BC,(#DE79)",
+      "hex": "ed4b79de",
+      "owners": [
+        "Source/Map/SubtractBottomRightProducts.asm"
+      ],
+      "source_addresses": [
+        56953,
+        56954
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56108,
+      "operation": "LD HL,(#DE34)",
+      "hex": "2a34de",
+      "owners": [
+        "Source/Map/SubtractClipPointX.asm"
+      ],
+      "source_addresses": [
+        56884,
+        56885
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56111,
+      "operation": "LD DE,(#DE2F)",
+      "hex": "ed5b2fde",
+      "owners": [
+        "Source/Map/SubtractClipPointX.asm"
+      ],
+      "source_addresses": [
+        56879,
+        56880
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56119,
+      "operation": "LD HL,(#DE36)",
+      "hex": "2a36de",
+      "owners": [
+        "Source/Map/SubtractClipPointY.asm"
+      ],
+      "source_addresses": [
+        56886,
+        56887
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56122,
+      "operation": "LD DE,(#DE31)",
+      "hex": "ed5b31de",
+      "owners": [
+        "Source/Map/SubtractClipPointY.asm"
+      ],
+      "source_addresses": [
+        56881,
+        56882
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56130,
+      "operation": "LD A,(#DE34)",
+      "hex": "3a34de",
+      "owners": [
+        "Source/Map/AppendSecondClipPoint.asm"
+      ],
+      "source_addresses": [
+        56884
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56134,
+      "operation": "LD A,(#DE36)",
+      "hex": "3a36de",
+      "owners": [
+        "Source/Map/AppendSecondClipPoint.asm"
+      ],
+      "source_addresses": [
+        56886
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 56138,
+      "operation": "LD A,(#DE3B)",
+      "hex": "3a3bde",
+      "owners": [
+        "Source/Map/AppendSecondClipPoint.asm"
+      ],
+      "source_addresses": [
+        56891
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57304,
+      "operation": "LD A,(#DFAE)",
+      "hex": "3aaedf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57310,
+      "operation": "LD BC,(#DFAB)",
+      "hex": "ed4babdf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57259,
+        57260
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57318,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57322,
+      "operation": "LD A,(#DFC0)",
+      "hex": "3ac0df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57280
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57335,
+      "operation": "LD A,(#DFBF)",
+      "hex": "3abfdf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57279
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57381,
+      "operation": "LD A,(#DFC1)",
+      "hex": "3ac1df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57281
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57389,
+      "operation": "LD A,(#DFC2)",
+      "hex": "3ac2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57282
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57400,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57412,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57423,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57427,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57439,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57512,
+      "operation": "LD A,(#DFC2)",
+      "hex": "3ac2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57282
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57525,
+      "operation": "LD A,(#DFC2)",
+      "hex": "3ac2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57282
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57542,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57556,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57567,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57593,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57605,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57630,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57642,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57656,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57668,
+      "operation": "LD A,(#DFBE)",
+      "hex": "3abedf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57278
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57675,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57679,
+      "operation": "LD A,(#DFB2)",
+      "hex": "3ab2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57266
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57686,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57690,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57694,
+      "operation": "LD A,(#DFB2)",
+      "hex": "3ab2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57266
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57701,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57718,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57722,
+      "operation": "LD A,(#DFC2)",
+      "hex": "3ac2df",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57282
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57748,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57760,
+      "operation": "LD A,(#DFBE)",
+      "hex": "3abedf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57278
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57772,
+      "operation": "LD A,(#DFAD)",
+      "hex": "3aaddf",
+      "owners": [
+        "Source/Map/DrawClippedMapArc.asm"
+      ],
+      "source_addresses": [
+        57261
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57864,
+      "operation": "LD BC,(#DFB1)",
+      "hex": "ed4bb1df",
+      "owners": [
+        "Source/Map/PrepareArcFullSpan.asm"
+      ],
+      "source_addresses": [
+        57265,
+        57266
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57868,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/PrepareArcFullSpan.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57885,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/PrepareArcFullSpan.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57889,
+      "operation": "LD A,(#DFB2)",
+      "hex": "3ab2df",
+      "owners": [
+        "Source/Map/PrepareArcFullSpan.asm"
+      ],
+      "source_addresses": [
+        57266
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57931,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/PrepareArcLeftEdge.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57935,
+      "operation": "LD A,(#DFBF)",
+      "hex": "3abfdf",
+      "owners": [
+        "Source/Map/PrepareArcLeftEdge.asm"
+      ],
+      "source_addresses": [
+        57279
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57955,
+      "operation": "LD A,(#DFB1)",
+      "hex": "3ab1df",
+      "owners": [
+        "Source/Map/PrepareArcRightEdge.asm"
+      ],
+      "source_addresses": [
+        57265
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57959,
+      "operation": "LD A,(#DFBF)",
+      "hex": "3abfdf",
+      "owners": [
+        "Source/Map/PrepareArcRightEdge.asm"
+      ],
+      "source_addresses": [
+        57279
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57976,
+      "operation": "LD BC,(#DFAF)",
+      "hex": "ed4bafdf",
+      "owners": [
+        "Source/Map/LoadArcRasterInputs.asm"
+      ],
+      "source_addresses": [
+        57263,
+        57264
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57980,
+      "operation": "LD DE,(#DFAD)",
+      "hex": "ed5baddf",
+      "owners": [
+        "Source/Map/LoadArcRasterInputs.asm"
+      ],
+      "source_addresses": [
+        57261,
+        57262
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57993,
+      "operation": "LD BC,(#DFAF)",
+      "hex": "ed4bafdf",
+      "owners": [
+        "Source/Map/LoadHalfLimitArcInputs.asm"
+      ],
+      "source_addresses": [
+        57263,
+        57264
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 57997,
+      "operation": "LD A,(#DFC1)",
+      "hex": "3ac1df",
+      "owners": [
+        "Source/Map/LoadHalfLimitArcInputs.asm"
+      ],
+      "source_addresses": [
+        57281
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58003,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/LoadHalfLimitArcInputs.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58009,
+      "operation": "LD BC,(#DFAF)",
+      "hex": "ed4bafdf",
+      "owners": [
+        "Source/Map/LoadClippedArcInputs.asm"
+      ],
+      "source_addresses": [
+        57263,
+        57264
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58013,
+      "operation": "LD A,(#DFBF)",
+      "hex": "3abfdf",
+      "owners": [
+        "Source/Map/LoadClippedArcInputs.asm"
+      ],
+      "source_addresses": [
+        57279
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58021,
+      "operation": "LD A,(#DFB3)",
+      "hex": "3ab3df",
+      "owners": [
+        "Source/Map/LoadClippedArcInputs.asm"
+      ],
+      "source_addresses": [
+        57267
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58027,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58039,
+      "operation": "LD DE,(#DFBA)",
+      "hex": "ed5bbadf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57274,
+        57275
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58058,
+      "operation": "LD DE,(#DFBC)",
+      "hex": "ed5bbcdf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57276,
+        57277
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58081,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58139,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58183,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58203,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58215,
+      "operation": "LD DE,(#DFBA)",
+      "hex": "ed5bbadf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57274,
+        57275
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58234,
+      "operation": "LD DE,(#DFBC)",
+      "hex": "ed5bbcdf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57276,
+        57277
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58260,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58311,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58323,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58378,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58476,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58488,
+      "operation": "LD DE,(#DFBA)",
+      "hex": "ed5bbadf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57274,
+        57275
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58507,
+      "operation": "LD DE,(#DFBC)",
+      "hex": "ed5bbcdf",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57276,
+        57277
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58527,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58586,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58628,
+      "operation": "LD A,(#DFB9)",
+      "hex": "3ab9df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ],
+      "source_addresses": [
+        57273
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58703,
+      "operation": "LD A,(#DFB8)",
+      "hex": "3ab8df",
+      "owners": [
+        "Source/Map/PrepareRightRasterPoint.asm"
+      ],
+      "source_addresses": [
+        57272
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58730,
+      "operation": "LD HL,(#DFB6)",
+      "hex": "2ab6df",
+      "owners": [
+        "Source/Map/SqrtSquareDiff.asm"
+      ],
+      "source_addresses": [
+        57270,
+        57271
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58756,
+      "operation": "LD DE,(#DFBA)",
+      "hex": "ed5bbadf",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "source_addresses": [
+        57274,
+        57275
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58790,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58823,
+      "operation": "LD DE,(#DFBC)",
+      "hex": "ed5bbcdf",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "source_addresses": [
+        57276,
+        57277
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58834,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ],
+      "source_addresses": [
+        57268,
+        57269
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58888,
+      "operation": "LD DE,(#DFBA)",
+      "hex": "ed5bbadf",
+      "owners": [
+        "Source/Map/SeekRasterRowUp.asm"
+      ],
+      "source_addresses": [
+        57274,
+        57275
+      ],
+      "intersects_phase_tail": false
+    },
+    {
+      "PC": 58959,
+      "operation": "LD DE,(#DFBC)",
+      "hex": "ed5bbcdf",
+      "owners": [
+        "Source/Map/SeekRasterRowDown.asm"
+      ],
+      "source_addresses": [
+        57276,
+        57277
+      ],
+      "intersects_phase_tail": false
+    }
+  ],
+  "all_original_absolute_read_operands_outside_marker_tails": true,
+  "runtime_absolute_operand_modifications_excluded": false,
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "registered_Map_mutation_sites": [
+    {
+      "region": "Map",
+      "PC": 49152,
+      "writer_operation": "LD (#DFC4),A",
+      "target": 57284,
+      "size": 1,
+      "target_instruction": 57283,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49484,
+      "writer_operation": "LD (#C22E),SP",
+      "target": 49710,
+      "size": 2,
+      "target_instruction": 49709,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49496,
+      "writer_operation": "LD (#C18B),A",
+      "target": 49547,
+      "size": 1,
+      "target_instruction": 49546,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49499,
+      "writer_operation": "LD (#C1E4),A",
+      "target": 49636,
+      "size": 1,
+      "target_instruction": 49635,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49505,
+      "writer_operation": "LD (#C211),A",
+      "target": 49681,
+      "size": 1,
+      "target_instruction": 49680,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49508,
+      "writer_operation": "LD (#C1B6),A",
+      "target": 49590,
+      "size": 1,
+      "target_instruction": 49589,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49514,
+      "writer_operation": "LD (#C174),A",
+      "target": 49524,
+      "size": 1,
+      "target_instruction": 49523,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 49520,
+      "writer_operation": "LD (#C1D1),A",
+      "target": 49617,
+      "size": 1,
+      "target_instruction": 49616,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50064,
+      "writer_operation": "LD (#C3D0),HL",
+      "target": 50128,
+      "size": 2,
+      "target_instruction": 50127,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50136,
+      "writer_operation": "LD (#C3D0),HL",
+      "target": 50128,
+      "size": 2,
+      "target_instruction": 50127,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50141,
+      "writer_operation": "LD (#C3E8),HL",
+      "target": 50152,
+      "size": 2,
+      "target_instruction": 50151,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50406,
+      "writer_operation": "LD (#C5B6),SP",
+      "target": 50614,
+      "size": 2,
+      "target_instruction": 50613,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50421,
+      "writer_operation": "LD (#C52B),A",
+      "target": 50475,
+      "size": 1,
+      "target_instruction": 50474,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50424,
+      "writer_operation": "LD (#C590),A",
+      "target": 50576,
+      "size": 1,
+      "target_instruction": 50575,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50430,
+      "writer_operation": "LD (#C5CA),A",
+      "target": 50634,
+      "size": 1,
+      "target_instruction": 50633,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50433,
+      "writer_operation": "LD (#C55C),A",
+      "target": 50524,
+      "size": 1,
+      "target_instruction": 50523,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50439,
+      "writer_operation": "LD (#C511),A",
+      "target": 50449,
+      "size": 1,
+      "target_instruction": 50448,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50445,
+      "writer_operation": "LD (#C579),A",
+      "target": 50553,
+      "size": 1,
+      "target_instruction": 50552,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50687,
+      "writer_operation": "LD (#C668),HL",
+      "target": 50792,
+      "size": 2,
+      "target_instruction": 50791,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50801,
+      "writer_operation": "LD (#C668),HL",
+      "target": 50792,
+      "size": 2,
+      "target_instruction": 50791,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50807,
+      "writer_operation": "LD (#C7B6),A",
+      "target": 51126,
+      "size": 1,
+      "target_instruction": 51125,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50886,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50905,
+      "writer_operation": "LD (#C6CA),HL",
+      "target": 50890,
+      "size": 2,
+      "target_instruction": 50889,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50915,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50934,
+      "writer_operation": "LD (#C6E7),HL",
+      "target": 50919,
+      "size": 2,
+      "target_instruction": 50918,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50944,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50963,
+      "writer_operation": "LD (#C704),HL",
+      "target": 50948,
+      "size": 2,
+      "target_instruction": 50947,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50973,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 50992,
+      "writer_operation": "LD (#C721),HL",
+      "target": 50977,
+      "size": 2,
+      "target_instruction": 50976,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51002,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51021,
+      "writer_operation": "LD (#C73E),HL",
+      "target": 51006,
+      "size": 2,
+      "target_instruction": 51005,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51031,
+      "writer_operation": "LD (#C845),HL",
+      "target": 51269,
+      "size": 2,
+      "target_instruction": 51268,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51050,
+      "writer_operation": "LD (#C75B),HL",
+      "target": 51035,
+      "size": 2,
+      "target_instruction": 51034,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51065,
+      "writer_operation": "LD (#C777),A",
+      "target": 51063,
+      "size": 1,
+      "target_instruction": 51062,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51074,
+      "writer_operation": "LD (#C7B6),A",
+      "target": 51126,
+      "size": 1,
+      "target_instruction": 51125,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51080,
+      "writer_operation": "LD (#C6C1),HL",
+      "target": 50881,
+      "size": 2,
+      "target_instruction": 50880,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51088,
+      "writer_operation": "LD (#C6DE),HL",
+      "target": 50910,
+      "size": 2,
+      "target_instruction": 50909,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51096,
+      "writer_operation": "LD (#C6FB),HL",
+      "target": 50939,
+      "size": 2,
+      "target_instruction": 50938,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51104,
+      "writer_operation": "LD (#C718),HL",
+      "target": 50968,
+      "size": 2,
+      "target_instruction": 50967,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51112,
+      "writer_operation": "LD (#C735),HL",
+      "target": 50997,
+      "size": 2,
+      "target_instruction": 50996,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51120,
+      "writer_operation": "LD (#C752),HL",
+      "target": 51026,
+      "size": 2,
+      "target_instruction": 51025,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51174,
+      "writer_operation": "LD (#C817),A",
+      "target": 51223,
+      "size": 1,
+      "target_instruction": 51222,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 51469,
+      "writer_operation": "LD (#C91D),A",
+      "target": 51485,
+      "size": 1,
+      "target_instruction": 51484,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53443,
+      "writer_operation": "LD (#DAD7),HL",
+      "target": 56023,
+      "size": 2,
+      "target_instruction": 56022,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53446,
+      "writer_operation": "LD (#DAB6),DE",
+      "target": 55990,
+      "size": 2,
+      "target_instruction": 55989,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53453,
+      "writer_operation": "LD (#DACC),HL",
+      "target": 56012,
+      "size": 2,
+      "target_instruction": 56011,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53456,
+      "writer_operation": "LD (#DAC1),DE",
+      "target": 56001,
+      "size": 2,
+      "target_instruction": 56000,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53461,
+      "writer_operation": "LD (#D90D),A",
+      "target": 55565,
+      "size": 1,
+      "target_instruction": 55564,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53464,
+      "writer_operation": "LD (#D9DA),A",
+      "target": 55770,
+      "size": 1,
+      "target_instruction": 55769,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53467,
+      "writer_operation": "LD (#D9ED),A",
+      "target": 55789,
+      "size": 1,
+      "target_instruction": 55788,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53470,
+      "writer_operation": "LD (#DA29),A",
+      "target": 55849,
+      "size": 1,
+      "target_instruction": 55848,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53473,
+      "writer_operation": "LD (#DA87),A",
+      "target": 55943,
+      "size": 1,
+      "target_instruction": 55942,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53477,
+      "writer_operation": "LD (#D468),A",
+      "target": 54376,
+      "size": 1,
+      "target_instruction": 54375,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53481,
+      "writer_operation": "LD (#D8EE),A",
+      "target": 55534,
+      "size": 1,
+      "target_instruction": 55533,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53484,
+      "writer_operation": "LD (#D98F),A",
+      "target": 55695,
+      "size": 1,
+      "target_instruction": 55694,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53487,
+      "writer_operation": "LD (#D9A2),A",
+      "target": 55714,
+      "size": 1,
+      "target_instruction": 55713,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53490,
+      "writer_operation": "LD (#DA3A),A",
+      "target": 55866,
+      "size": 1,
+      "target_instruction": 55865,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53493,
+      "writer_operation": "LD (#DA98),A",
+      "target": 55960,
+      "size": 1,
+      "target_instruction": 55959,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53497,
+      "writer_operation": "LD (#D940),A",
+      "target": 55616,
+      "size": 1,
+      "target_instruction": 55615,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53500,
+      "writer_operation": "LD (#D997),A",
+      "target": 55703,
+      "size": 1,
+      "target_instruction": 55702,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53503,
+      "writer_operation": "LD (#D9E2),A",
+      "target": 55778,
+      "size": 1,
+      "target_instruction": 55777,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53506,
+      "writer_operation": "LD (#DA84),A",
+      "target": 55940,
+      "size": 1,
+      "target_instruction": 55939,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53509,
+      "writer_operation": "LD (#DA95),A",
+      "target": 55957,
+      "size": 1,
+      "target_instruction": 55956,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53512,
+      "writer_operation": "LD (#DAA7),A",
+      "target": 55975,
+      "size": 1,
+      "target_instruction": 55974,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53516,
+      "writer_operation": "LD (#D44D),A",
+      "target": 54349,
+      "size": 1,
+      "target_instruction": 54348,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53520,
+      "writer_operation": "LD (#D921),A",
+      "target": 55585,
+      "size": 1,
+      "target_instruction": 55584,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53523,
+      "writer_operation": "LD (#D98C),A",
+      "target": 55692,
+      "size": 1,
+      "target_instruction": 55691,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53526,
+      "writer_operation": "LD (#D9D7),A",
+      "target": 55767,
+      "size": 1,
+      "target_instruction": 55766,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53529,
+      "writer_operation": "LD (#DA26),A",
+      "target": 55846,
+      "size": 1,
+      "target_instruction": 55845,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53532,
+      "writer_operation": "LD (#DA37),A",
+      "target": 55863,
+      "size": 1,
+      "target_instruction": 55862,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53535,
+      "writer_operation": "LD (#DA49),A",
+      "target": 55881,
+      "size": 1,
+      "target_instruction": 55880,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53544,
+      "writer_operation": "LD (#E0ED),A",
+      "target": 57581,
+      "size": 1,
+      "target_instruction": 57580,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53547,
+      "writer_operation": "LD (#E112),A",
+      "target": 57618,
+      "size": 1,
+      "target_instruction": 57617,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53552,
+      "writer_operation": "LD (#E078),A",
+      "target": 57464,
+      "size": 1,
+      "target_instruction": 57463,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53555,
+      "writer_operation": "LD (#E1DB),A",
+      "target": 57819,
+      "size": 1,
+      "target_instruction": 57818,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53560,
+      "writer_operation": "LD (#E109),A",
+      "target": 57609,
+      "size": 1,
+      "target_instruction": 57608,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53566,
+      "writer_operation": "LD (#E00A),A",
+      "target": 57354,
+      "size": 1,
+      "target_instruction": 57353,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53569,
+      "writer_operation": "LD (#E017),A",
+      "target": 57367,
+      "size": 1,
+      "target_instruction": 57366,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53572,
+      "writer_operation": "LD (#E021),A",
+      "target": 57377,
+      "size": 1,
+      "target_instruction": 57376,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53575,
+      "writer_operation": "LD (#E071),A",
+      "target": 57457,
+      "size": 1,
+      "target_instruction": 57456,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53578,
+      "writer_operation": "LD (#E1BA),A",
+      "target": 57786,
+      "size": 1,
+      "target_instruction": 57785,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53581,
+      "writer_operation": "LD (#E089),A",
+      "target": 57481,
+      "size": 1,
+      "target_instruction": 57480,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53584,
+      "writer_operation": "LD (#E1F3),A",
+      "target": 57843,
+      "size": 1,
+      "target_instruction": 57842,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53587,
+      "writer_operation": "LD (#E07E),A",
+      "target": 57470,
+      "size": 1,
+      "target_instruction": 57469,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53590,
+      "writer_operation": "LD (#E1E8),A",
+      "target": 57832,
+      "size": 1,
+      "target_instruction": 57831,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53599,
+      "writer_operation": "LD (#E0E4),A",
+      "target": 57572,
+      "size": 1,
+      "target_instruction": 57571,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53604,
+      "writer_operation": "LD (#E173),A",
+      "target": 57715,
+      "size": 1,
+      "target_instruction": 57714,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53607,
+      "writer_operation": "LD (#E22A),A",
+      "target": 57898,
+      "size": 1,
+      "target_instruction": 57897,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53610,
+      "writer_operation": "LD (#E0C3),A",
+      "target": 57539,
+      "size": 1,
+      "target_instruction": 57538,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53618,
+      "writer_operation": "LD (#E006),A",
+      "target": 57350,
+      "size": 1,
+      "target_instruction": 57349,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53621,
+      "writer_operation": "LD (#E094),A",
+      "target": 57492,
+      "size": 1,
+      "target_instruction": 57491,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53624,
+      "writer_operation": "LD (#E1BE),A",
+      "target": 57790,
+      "size": 1,
+      "target_instruction": 57789,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53652,
+      "writer_operation": "LD (#E11A),A",
+      "target": 57626,
+      "size": 1,
+      "target_instruction": 57625,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53655,
+      "writer_operation": "LD (#E273),A",
+      "target": 57971,
+      "size": 1,
+      "target_instruction": 57970,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53658,
+      "writer_operation": "LD (#E5DC),A",
+      "target": 58844,
+      "size": 1,
+      "target_instruction": 58843,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53663,
+      "writer_operation": "LD (#E0F5),A",
+      "target": 57589,
+      "size": 1,
+      "target_instruction": 57588,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53666,
+      "writer_operation": "LD (#E25B),A",
+      "target": 57947,
+      "size": 1,
+      "target_instruction": 57946,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53669,
+      "writer_operation": "LD (#E5EE),A",
+      "target": 58862,
+      "size": 1,
+      "target_instruction": 58861,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53672,
+      "writer_operation": "LD (#E62C),A",
+      "target": 58924,
+      "size": 1,
+      "target_instruction": 58923,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 53791,
+      "writer_operation": "LD (#D306),A",
+      "target": 54022,
+      "size": 1,
+      "target_instruction": 54021,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54062,
+      "writer_operation": "LD (#D338),A",
+      "target": 54072,
+      "size": 1,
+      "target_instruction": 54072,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54068,
+      "writer_operation": "LD (#D33B),A",
+      "target": 54075,
+      "size": 1,
+      "target_instruction": 54075,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54125,
+      "writer_operation": "LD (#D377),A",
+      "target": 54135,
+      "size": 1,
+      "target_instruction": 54135,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54131,
+      "writer_operation": "LD (#D391),A",
+      "target": 54161,
+      "size": 1,
+      "target_instruction": 54161,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54186,
+      "writer_operation": "LD (#D3B4),A",
+      "target": 54196,
+      "size": 1,
+      "target_instruction": 54196,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54192,
+      "writer_operation": "LD (#D3B7),A",
+      "target": 54199,
+      "size": 1,
+      "target_instruction": 54199,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54249,
+      "writer_operation": "LD (#D3F3),A",
+      "target": 54259,
+      "size": 1,
+      "target_instruction": 54259,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 54255,
+      "writer_operation": "LD (#D40D),A",
+      "target": 54285,
+      "size": 1,
+      "target_instruction": 54285,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 57292,
+      "writer_operation": "LD (#E426),A",
+      "target": 58406,
+      "size": 1,
+      "target_instruction": 58406,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 57295,
+      "writer_operation": "LD (#E438),A",
+      "target": 58424,
+      "size": 1,
+      "target_instruction": 58424,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 57298,
+      "writer_operation": "LD (#E44F),A",
+      "target": 58447,
+      "size": 1,
+      "target_instruction": 58447,
+      "literal_destination_checked": true
+    },
+    {
+      "region": "Map",
+      "PC": 57301,
+      "writer_operation": "LD (#E460),A",
+      "target": 58464,
+      "size": 1,
+      "target_instruction": 58464,
+      "literal_destination_checked": true
+    }
+  ],
+  "registered_mutations_intersecting_absolute_read_instructions": [],
+  "registered_mutation_exclusion_is_not_global_code_immutability": true,
+  "all_Map_direct_absolute_LD_store_positions": [
+    {
+      "PC": 49152,
+      "target": 57284,
+      "size": 1
+    },
+    {
+      "PC": 49167,
+      "target": 57262,
+      "size": 1
+    },
+    {
+      "PC": 49217,
+      "target": 57260,
+      "size": 1
+    },
+    {
+      "PC": 49274,
+      "target": 57259,
+      "size": 1
+    },
+    {
+      "PC": 49310,
+      "target": 57261,
+      "size": 1
+    },
+    {
+      "PC": 49484,
+      "target": 49710,
+      "size": 2
+    },
+    {
+      "PC": 49496,
+      "target": 49547,
+      "size": 1
+    },
+    {
+      "PC": 49499,
+      "target": 49636,
+      "size": 1
+    },
+    {
+      "PC": 49505,
+      "target": 49681,
+      "size": 1
+    },
+    {
+      "PC": 49508,
+      "target": 49590,
+      "size": 1
+    },
+    {
+      "PC": 49514,
+      "target": 49524,
+      "size": 1
+    },
+    {
+      "PC": 49520,
+      "target": 49617,
+      "size": 1
+    },
+    {
+      "PC": 49957,
+      "target": 38980,
+      "size": 2
+    },
+    {
+      "PC": 49961,
+      "target": 38982,
+      "size": 2
+    },
+    {
+      "PC": 50016,
+      "target": 25346,
+      "size": 2
+    },
+    {
+      "PC": 50019,
+      "target": 25344,
+      "size": 2
+    },
+    {
+      "PC": 50064,
+      "target": 50128,
+      "size": 2
+    },
+    {
+      "PC": 50136,
+      "target": 50128,
+      "size": 2
+    },
+    {
+      "PC": 50141,
+      "target": 50152,
+      "size": 2
+    },
+    {
+      "PC": 50162,
+      "target": 38982,
+      "size": 2
+    },
+    {
+      "PC": 50187,
+      "target": 38980,
+      "size": 2
+    },
+    {
+      "PC": 50246,
+      "target": 38984,
+      "size": 1
+    },
+    {
+      "PC": 50406,
+      "target": 50614,
+      "size": 2
+    },
+    {
+      "PC": 50421,
+      "target": 50475,
+      "size": 1
+    },
+    {
+      "PC": 50424,
+      "target": 50576,
+      "size": 1
+    },
+    {
+      "PC": 50430,
+      "target": 50634,
+      "size": 1
+    },
+    {
+      "PC": 50433,
+      "target": 50524,
+      "size": 1
+    },
+    {
+      "PC": 50439,
+      "target": 50449,
+      "size": 1
+    },
+    {
+      "PC": 50445,
+      "target": 50553,
+      "size": 1
+    },
+    {
+      "PC": 50687,
+      "target": 50792,
+      "size": 2
+    },
+    {
+      "PC": 50767,
+      "target": 38984,
+      "size": 1
+    },
+    {
+      "PC": 50801,
+      "target": 50792,
+      "size": 2
+    },
+    {
+      "PC": 50807,
+      "target": 51126,
+      "size": 1
+    },
+    {
+      "PC": 50886,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 50905,
+      "target": 50890,
+      "size": 2
+    },
+    {
+      "PC": 50915,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 50934,
+      "target": 50919,
+      "size": 2
+    },
+    {
+      "PC": 50944,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 50963,
+      "target": 50948,
+      "size": 2
+    },
+    {
+      "PC": 50973,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 50992,
+      "target": 50977,
+      "size": 2
+    },
+    {
+      "PC": 51002,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 51021,
+      "target": 51006,
+      "size": 2
+    },
+    {
+      "PC": 51031,
+      "target": 51269,
+      "size": 2
+    },
+    {
+      "PC": 51050,
+      "target": 51035,
+      "size": 2
+    },
+    {
+      "PC": 51065,
+      "target": 51063,
+      "size": 1
+    },
+    {
+      "PC": 51074,
+      "target": 51126,
+      "size": 1
+    },
+    {
+      "PC": 51080,
+      "target": 50881,
+      "size": 2
+    },
+    {
+      "PC": 51088,
+      "target": 50910,
+      "size": 2
+    },
+    {
+      "PC": 51096,
+      "target": 50939,
+      "size": 2
+    },
+    {
+      "PC": 51104,
+      "target": 50968,
+      "size": 2
+    },
+    {
+      "PC": 51112,
+      "target": 50997,
+      "size": 2
+    },
+    {
+      "PC": 51120,
+      "target": 51026,
+      "size": 2
+    },
+    {
+      "PC": 51174,
+      "target": 51223,
+      "size": 1
+    },
+    {
+      "PC": 51401,
+      "target": 25372,
+      "size": 2
+    },
+    {
+      "PC": 51404,
+      "target": 25374,
+      "size": 2
+    },
+    {
+      "PC": 51469,
+      "target": 51485,
+      "size": 1
+    },
+    {
+      "PC": 51655,
+      "target": 25372,
+      "size": 2
+    },
+    {
+      "PC": 51658,
+      "target": 25374,
+      "size": 2
+    },
+    {
+      "PC": 51736,
+      "target": 25353,
+      "size": 2
+    },
+    {
+      "PC": 51764,
+      "target": 39280,
+      "size": 1
+    },
+    {
+      "PC": 53443,
+      "target": 56023,
+      "size": 2
+    },
+    {
+      "PC": 53446,
+      "target": 55990,
+      "size": 2
+    },
+    {
+      "PC": 53453,
+      "target": 56012,
+      "size": 2
+    },
+    {
+      "PC": 53456,
+      "target": 56001,
+      "size": 2
+    },
+    {
+      "PC": 53461,
+      "target": 55565,
+      "size": 1
+    },
+    {
+      "PC": 53464,
+      "target": 55770,
+      "size": 1
+    },
+    {
+      "PC": 53467,
+      "target": 55789,
+      "size": 1
+    },
+    {
+      "PC": 53470,
+      "target": 55849,
+      "size": 1
+    },
+    {
+      "PC": 53473,
+      "target": 55943,
+      "size": 1
+    },
+    {
+      "PC": 53477,
+      "target": 54376,
+      "size": 1
+    },
+    {
+      "PC": 53481,
+      "target": 55534,
+      "size": 1
+    },
+    {
+      "PC": 53484,
+      "target": 55695,
+      "size": 1
+    },
+    {
+      "PC": 53487,
+      "target": 55714,
+      "size": 1
+    },
+    {
+      "PC": 53490,
+      "target": 55866,
+      "size": 1
+    },
+    {
+      "PC": 53493,
+      "target": 55960,
+      "size": 1
+    },
+    {
+      "PC": 53497,
+      "target": 55616,
+      "size": 1
+    },
+    {
+      "PC": 53500,
+      "target": 55703,
+      "size": 1
+    },
+    {
+      "PC": 53503,
+      "target": 55778,
+      "size": 1
+    },
+    {
+      "PC": 53506,
+      "target": 55940,
+      "size": 1
+    },
+    {
+      "PC": 53509,
+      "target": 55957,
+      "size": 1
+    },
+    {
+      "PC": 53512,
+      "target": 55975,
+      "size": 1
+    },
+    {
+      "PC": 53516,
+      "target": 54349,
+      "size": 1
+    },
+    {
+      "PC": 53520,
+      "target": 55585,
+      "size": 1
+    },
+    {
+      "PC": 53523,
+      "target": 55692,
+      "size": 1
+    },
+    {
+      "PC": 53526,
+      "target": 55767,
+      "size": 1
+    },
+    {
+      "PC": 53529,
+      "target": 55846,
+      "size": 1
+    },
+    {
+      "PC": 53532,
+      "target": 55863,
+      "size": 1
+    },
+    {
+      "PC": 53535,
+      "target": 55881,
+      "size": 1
+    },
+    {
+      "PC": 53541,
+      "target": 57278,
+      "size": 1
+    },
+    {
+      "PC": 53544,
+      "target": 57581,
+      "size": 1
+    },
+    {
+      "PC": 53547,
+      "target": 57618,
+      "size": 1
+    },
+    {
+      "PC": 53552,
+      "target": 57464,
+      "size": 1
+    },
+    {
+      "PC": 53555,
+      "target": 57819,
+      "size": 1
+    },
+    {
+      "PC": 53560,
+      "target": 57609,
+      "size": 1
+    },
+    {
+      "PC": 53563,
+      "target": 57279,
+      "size": 1
+    },
+    {
+      "PC": 53566,
+      "target": 57354,
+      "size": 1
+    },
+    {
+      "PC": 53569,
+      "target": 57367,
+      "size": 1
+    },
+    {
+      "PC": 53572,
+      "target": 57377,
+      "size": 1
+    },
+    {
+      "PC": 53575,
+      "target": 57457,
+      "size": 1
+    },
+    {
+      "PC": 53578,
+      "target": 57786,
+      "size": 1
+    },
+    {
+      "PC": 53581,
+      "target": 57481,
+      "size": 1
+    },
+    {
+      "PC": 53584,
+      "target": 57843,
+      "size": 1
+    },
+    {
+      "PC": 53587,
+      "target": 57470,
+      "size": 1
+    },
+    {
+      "PC": 53590,
+      "target": 57832,
+      "size": 1
+    },
+    {
+      "PC": 53593,
+      "target": 57282,
+      "size": 1
+    },
+    {
+      "PC": 53596,
+      "target": 57281,
+      "size": 1
+    },
+    {
+      "PC": 53599,
+      "target": 57572,
+      "size": 1
+    },
+    {
+      "PC": 53604,
+      "target": 57715,
+      "size": 1
+    },
+    {
+      "PC": 53607,
+      "target": 57898,
+      "size": 1
+    },
+    {
+      "PC": 53610,
+      "target": 57539,
+      "size": 1
+    },
+    {
+      "PC": 53615,
+      "target": 57280,
+      "size": 1
+    },
+    {
+      "PC": 53618,
+      "target": 57350,
+      "size": 1
+    },
+    {
+      "PC": 53621,
+      "target": 57492,
+      "size": 1
+    },
+    {
+      "PC": 53624,
+      "target": 57790,
+      "size": 1
+    },
+    {
+      "PC": 53634,
+      "target": 57276,
+      "size": 2
+    },
+    {
+      "PC": 53647,
+      "target": 57274,
+      "size": 2
+    },
+    {
+      "PC": 53652,
+      "target": 57626,
+      "size": 1
+    },
+    {
+      "PC": 53655,
+      "target": 57971,
+      "size": 1
+    },
+    {
+      "PC": 53658,
+      "target": 58844,
+      "size": 1
+    },
+    {
+      "PC": 53663,
+      "target": 57589,
+      "size": 1
+    },
+    {
+      "PC": 53666,
+      "target": 57947,
+      "size": 1
+    },
+    {
+      "PC": 53669,
+      "target": 58862,
+      "size": 1
+    },
+    {
+      "PC": 53672,
+      "target": 58924,
+      "size": 1
+    },
+    {
+      "PC": 53787,
+      "target": 56892,
+      "size": 2
+    },
+    {
+      "PC": 53791,
+      "target": 54022,
+      "size": 1
+    },
+    {
+      "PC": 53807,
+      "target": 56843,
+      "size": 2
+    },
+    {
+      "PC": 53817,
+      "target": 56845,
+      "size": 2
+    },
+    {
+      "PC": 53824,
+      "target": 56847,
+      "size": 1
+    },
+    {
+      "PC": 53836,
+      "target": 56859,
+      "size": 2
+    },
+    {
+      "PC": 53842,
+      "target": 56861,
+      "size": 2
+    },
+    {
+      "PC": 53848,
+      "target": 56863,
+      "size": 1
+    },
+    {
+      "PC": 53858,
+      "target": 56843,
+      "size": 2
+    },
+    {
+      "PC": 53868,
+      "target": 56845,
+      "size": 2
+    },
+    {
+      "PC": 53876,
+      "target": 56847,
+      "size": 1
+    },
+    {
+      "PC": 53899,
+      "target": 56875,
+      "size": 1
+    },
+    {
+      "PC": 53905,
+      "target": 56876,
+      "size": 1
+    },
+    {
+      "PC": 53911,
+      "target": 56877,
+      "size": 1
+    },
+    {
+      "PC": 53917,
+      "target": 56878,
+      "size": 1
+    },
+    {
+      "PC": 53931,
+      "target": 56879,
+      "size": 2
+    },
+    {
+      "PC": 53937,
+      "target": 56881,
+      "size": 2
+    },
+    {
+      "PC": 53943,
+      "target": 56883,
+      "size": 1
+    },
+    {
+      "PC": 53949,
+      "target": 56884,
+      "size": 2
+    },
+    {
+      "PC": 53955,
+      "target": 56886,
+      "size": 2
+    },
+    {
+      "PC": 53961,
+      "target": 56888,
+      "size": 1
+    },
+    {
+      "PC": 53978,
+      "target": 56875,
+      "size": 1
+    },
+    {
+      "PC": 53983,
+      "target": 56876,
+      "size": 1
+    },
+    {
+      "PC": 53988,
+      "target": 56877,
+      "size": 1
+    },
+    {
+      "PC": 53992,
+      "target": 56878,
+      "size": 1
+    },
+    {
+      "PC": 54062,
+      "target": 54072,
+      "size": 1
+    },
+    {
+      "PC": 54068,
+      "target": 54075,
+      "size": 1
+    },
+    {
+      "PC": 54125,
+      "target": 54135,
+      "size": 1
+    },
+    {
+      "PC": 54131,
+      "target": 54161,
+      "size": 1
+    },
+    {
+      "PC": 54186,
+      "target": 54196,
+      "size": 1
+    },
+    {
+      "PC": 54192,
+      "target": 54199,
+      "size": 1
+    },
+    {
+      "PC": 54249,
+      "target": 54259,
+      "size": 1
+    },
+    {
+      "PC": 54255,
+      "target": 54285,
+      "size": 1
+    },
+    {
+      "PC": 54413,
+      "target": 56890,
+      "size": 1
+    },
+    {
+      "PC": 54427,
+      "target": 56883,
+      "size": 1
+    },
+    {
+      "PC": 54431,
+      "target": 56888,
+      "size": 1
+    },
+    {
+      "PC": 54441,
+      "target": 56884,
+      "size": 2
+    },
+    {
+      "PC": 54444,
+      "target": 56879,
+      "size": 2
+    },
+    {
+      "PC": 54455,
+      "target": 56886,
+      "size": 2
+    },
+    {
+      "PC": 54458,
+      "target": 56881,
+      "size": 2
+    },
+    {
+      "PC": 54463,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55545,
+      "target": 56939,
+      "size": 2
+    },
+    {
+      "PC": 55549,
+      "target": 56941,
+      "size": 2
+    },
+    {
+      "PC": 55576,
+      "target": 56943,
+      "size": 2
+    },
+    {
+      "PC": 55580,
+      "target": 56945,
+      "size": 2
+    },
+    {
+      "PC": 55607,
+      "target": 56947,
+      "size": 2
+    },
+    {
+      "PC": 55611,
+      "target": 56949,
+      "size": 2
+    },
+    {
+      "PC": 55638,
+      "target": 56951,
+      "size": 2
+    },
+    {
+      "PC": 55642,
+      "target": 56953,
+      "size": 2
+    },
+    {
+      "PC": 55698,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55717,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55773,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55792,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55852,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55869,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55886,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55946,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55963,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 55980,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 56149,
+      "target": 56891,
+      "size": 1
+    },
+    {
+      "PC": 57292,
+      "target": 58406,
+      "size": 1
+    },
+    {
+      "PC": 57295,
+      "target": 58424,
+      "size": 1
+    },
+    {
+      "PC": 57298,
+      "target": 58447,
+      "size": 1
+    },
+    {
+      "PC": 57301,
+      "target": 58464,
+      "size": 1
+    },
+    {
+      "PC": 57314,
+      "target": 57263,
+      "size": 2
+    },
+    {
+      "PC": 57332,
+      "target": 57265,
+      "size": 1
+    },
+    {
+      "PC": 57345,
+      "target": 57266,
+      "size": 1
+    },
+    {
+      "PC": 57396,
+      "target": 57267,
+      "size": 1
+    },
+    {
+      "PC": 57471,
+      "target": 57264,
+      "size": 1
+    },
+    {
+      "PC": 57483,
+      "target": 57264,
+      "size": 1
+    },
+    {
+      "PC": 57494,
+      "target": 57263,
+      "size": 1
+    },
+    {
+      "PC": 57550,
+      "target": 57267,
+      "size": 1
+    },
+    {
+      "PC": 57650,
+      "target": 57267,
+      "size": 1
+    },
+    {
+      "PC": 57671,
+      "target": 57265,
+      "size": 1
+    },
+    {
+      "PC": 57729,
+      "target": 57267,
+      "size": 1
+    },
+    {
+      "PC": 57792,
+      "target": 57263,
+      "size": 2
+    },
+    {
+      "PC": 57833,
+      "target": 57264,
+      "size": 1
+    },
+    {
+      "PC": 57845,
+      "target": 57264,
+      "size": 1
+    },
+    {
+      "PC": 58071,
+      "target": 57268,
+      "size": 2
+    },
+    {
+      "PC": 58247,
+      "target": 57268,
+      "size": 2
+    },
+    {
+      "PC": 58520,
+      "target": 57268,
+      "size": 2
+    },
+    {
+      "PC": 58672,
+      "target": 57272,
+      "size": 1
+    },
+    {
+      "PC": 58727,
+      "target": 57270,
+      "size": 2
+    },
+    {
+      "PC": 58992,
+      "target": 57273,
+      "size": 1
+    },
+    {
+      "PC": 59005,
+      "target": 57273,
+      "size": 1
+    },
+    {
+      "PC": 59440,
+      "target": 39176,
+      "size": 1
+    }
+  ],
+  "all_Map_direct_absolute_LD_stores_outside_absolute_read_instructions": true,
+  "indirect_block_stack_other_phase_writes_and_initial_loads_excluded": false,
+  "reused_write_domain_report_sha256": "57db8d2a673a2953a2178cde487c85b49470bc0e06ce8acd5ec8261f93f15ac3",
+  "reused_table_domains_vs_absolute_read_code": [
+    {
+      "function": "BuildMapSectorTable",
+      "sites": [
+        50318,
+        50323
+      ],
+      "destination_interval": [
+        61952,
+        62975
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "BuildMapScreenTables",
+      "sites": [
+        50358,
+        50360,
+        50389,
+        50392
+      ],
+      "destination_interval": [
+        60928,
+        61951
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "BuildVisibleMapPoints",
+      "sites": [
+        50480,
+        50483,
+        50491,
+        50493,
+        50531,
+        50534,
+        50542,
+        50544,
+        50581,
+        50586,
+        50594,
+        50596,
+        50611,
+        50641,
+        50646,
+        50654,
+        50656
+      ],
+      "destination_interval": [
+        62976,
+        63487
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "DrawMapPointChain",
+      "sites": [
+        53696,
+        53706,
+        53717,
+        53727
+      ],
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "BuildMapPointOutcodes",
+      "sites": [
+        54398
+      ],
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "MapClipCases",
+      "sites": [
+        54525,
+        54551,
+        54577,
+        54603,
+        54920,
+        54955,
+        54977,
+        55024,
+        55049,
+        55089,
+        55116,
+        55147,
+        55281,
+        55300,
+        55341,
+        55378,
+        55410,
+        55438,
+        55497,
+        55513
+      ],
+      "destination_interval": [
+        56832,
+        57087
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendTopClipIntersection",
+      "sites": [
+        55691,
+        55694,
+        55711,
+        55713
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendBottomClipIntersection",
+      "sites": [
+        55766,
+        55769,
+        55786,
+        55788
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendLeftClipIntersection",
+      "sites": [
+        55845,
+        55848,
+        55862,
+        55865,
+        55880,
+        55883
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendRightClipIntersection",
+      "sites": [
+        55939,
+        55942,
+        55956,
+        55959,
+        55974,
+        55977
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendSecondClipPoint",
+      "sites": [
+        56144,
+        56146
+      ],
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "XorSelectionBand",
+      "sites": [
+        51482,
+        51488,
+        51492,
+        51496,
+        51500,
+        51504,
+        51508,
+        51512,
+        51516,
+        51520,
+        51524,
+        51528,
+        51532,
+        51536,
+        51540,
+        51544,
+        51548,
+        51552,
+        51556,
+        51560,
+        51564,
+        51568,
+        51572,
+        51576,
+        51580,
+        51584,
+        51588,
+        51592,
+        51596,
+        51600,
+        51604,
+        51608,
+        51617
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "XorMapPointMarker",
+      "sites": [
+        49788,
+        49793,
+        49815,
+        49820,
+        49842,
+        49847,
+        49869,
+        49874,
+        49896,
+        49901,
+        49923,
+        49928,
+        49950,
+        49955
+      ],
+      "destination_interval": [
+        16384,
+        34303
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "DrawVariantCluster",
+      "sites": [
+        50842,
+        50847,
+        50852,
+        50857,
+        50872
+      ],
+      "destination_interval": [
+        16384,
+        26623
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "XorVariantPhase",
+      "sites": [
+        51280,
+        51285,
+        51307,
+        51312,
+        51334,
+        51339
+      ],
+      "destination_interval": [
+        16384,
+        25087
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "BuildSystemName",
+      "sites": [
+        59064,
+        59073,
+        59090,
+        59107,
+        59120,
+        59124
+      ],
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "AppendCompactDecimal",
+      "sites": [
+        59142,
+        59161,
+        59166
+      ],
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "DrawMapScene",
+      "sites": [
+        49567,
+        49612,
+        49658,
+        49705
+      ],
+      "destination_interval": [
+        16384,
+        32767
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "RasterizeMapLine",
+      "sites": [
+        54084,
+        54086,
+        54094,
+        54136,
+        54208,
+        54210,
+        54218,
+        54260
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "intersects_absolute_read_code": false
+    },
+    {
+      "function": "RasterizeArcEdges",
+      "sites": [
+        58079,
+        58156,
+        58253,
+        58258,
+        58347,
+        58352,
+        58413,
+        58433,
+        58454,
+        58473,
+        58526,
+        58602
+      ],
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "intersects_absolute_read_code": false
+    }
+  ],
+  "offset_loop_destination_interval": [
+    39281,
+    39535
+  ],
+  "all_162_Map_indirect_block_sites_conditionally_outside_absolute_read_code": true,
+  "reused_writer_preconditions_remain_required": true,
+  "explicit_SP_assignment_positions": [
+    {
+      "PC": 49526,
+      "operation": "LD SP,#F1FE",
+      "hex": "31fef1",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ]
+    },
+    {
+      "PC": 49709,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "owners": [
+        "Source/Map/DrawMapScene.asm"
+      ]
+    },
+    {
+      "PC": 50451,
+      "operation": "LD SP,#F200",
+      "hex": "3100f2",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ]
+    },
+    {
+      "PC": 50613,
+      "operation": "LD SP,#0000",
+      "hex": "310000",
+      "owners": [
+        "Source/Map/BuildVisibleMapPoints.asm"
+      ]
+    },
+    {
+      "PC": 58139,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ]
+    },
+    {
+      "PC": 58311,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ]
+    },
+    {
+      "PC": 58323,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ]
+    },
+    {
+      "PC": 58586,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/RasterizeArcEdges.asm"
+      ]
+    },
+    {
+      "PC": 58790,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/PreviousRasterRow.asm"
+      ]
+    },
+    {
+      "PC": 58834,
+      "operation": "LD SP,(#DFB4)",
+      "hex": "ed7bb4df",
+      "owners": [
+        "Source/Map/NextRasterRow.asm"
+      ]
+    }
+  ],
+  "conservative_possible_tail_word_SP_values": [
+    52688,
+    52689,
+    52690,
+    52704,
+    52705,
+    52706,
+    52720,
+    52721,
+    52722,
+    52736,
+    52737,
+    52738,
+    52752,
+    52753,
+    52754,
+    52768,
+    52769,
+    52770,
+    52784,
+    52785,
+    52786,
+    52800,
+    52801,
+    52802,
+    52816,
+    52817,
+    52818,
+    52832,
+    52833,
+    52834,
+    52848,
+    52849,
+    52850,
+    52864,
+    52865,
+    52866,
+    52880,
+    52881,
+    52882,
+    52896,
+    52897,
+    52898,
+    52912,
+    52913,
+    52914,
+    52928,
+    52929,
+    52930,
+    52944,
+    52945,
+    52946,
+    52960,
+    52961,
+    52962,
+    52976,
+    52977,
+    52978,
+    52992,
+    52993,
+    52994,
+    53008,
+    53009,
+    53010,
+    53024,
+    53025,
+    53026,
+    53040,
+    53041,
+    53042,
+    53056,
+    53057,
+    53058,
+    53072,
+    53073,
+    53074,
+    53088,
+    53089,
+    53090,
+    53104,
+    53105,
+    53106,
+    53120,
+    53121,
+    53122,
+    53136,
+    53137,
+    53138,
+    53152,
+    53153,
+    53154,
+    53168,
+    53169,
+    53170,
+    53184,
+    53185,
+    53186,
+    53200,
+    53201,
+    53202,
+    53216,
+    53217,
+    53218,
+    53232,
+    53233,
+    53234,
+    53248,
+    53249,
+    53250,
+    53264,
+    53265,
+    53266,
+    53280,
+    53281,
+    53282,
+    53296,
+    53297,
+    53298,
+    53312,
+    53313,
+    53314,
+    53328,
+    53329,
+    53330,
+    53344,
+    53345,
+    53346,
+    53360,
+    53361,
+    53362,
+    53376,
+    53377,
+    53378,
+    53392,
+    53393,
+    53394,
+    53408,
+    53409,
+    53410,
+    53424,
+    53425,
+    53426,
+    53440,
+    53441,
+    53442
+  ],
+  "conservative_SP_values_count": 144,
+  "all_65536_word_starts_checked": true,
+  "SP_values_are_address_conditions_not_reachability_witnesses": true,
+  "actual_incoming_SP_saved_SP_return_targets_or_global_tail_nonuse_proved": false,
+  "other_phases_generated_code_opcode_fetch_and_hardware_interrupt_reads_exhausted": false,
+  "independent_phase_tail_format_role_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

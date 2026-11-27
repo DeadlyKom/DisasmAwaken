@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "producer_sha256": "42329361de47b4fed130b95ade4317e0a9d6574cb449686c38fdd6f747d1495c",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "manifest_sha256": "63adc21d7d574a0ff53f3c456267145d1eeab134f73fe019a38c791efd7ea725",
+  "decoder_wrapper_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "read_PCs": [
+    60860,
+    60862,
+    60917,
+    60919
+  ],
+  "address_domain": [
+    49920,
+    50175
+  ],
+  "original_block_instructions_redecoded": true,
+  "isolated_read_CPU_cases": 1024,
+  "all_low_HL_bytes_checked": true,
+  "original_RAM_preserved": true,
+  "original_code_and_no_external_register_mutation_required": true,
+  "arbitrary_indirect_entries_IRQ_NMI_and_all_writers_excluded": false,
+  "prepared_scale_JR_not_executed_or_required_for_local_read_domain": true,
+  "CPU_execution": true,
+  "CPU_scope": "1024 isolated original HL data-read instructions only",
+  "flat_64K_D3D_context": true,
+  "assembly_executed": false,
+  "native_execution": false
+}

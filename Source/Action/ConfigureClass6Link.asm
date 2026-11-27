@@ -45,7 +45,7 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
                 ; Обновление StateCode перед потоком 0, предыдущий LinkedIndex пока сохраняется.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.DefaultCode
+                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
                 ; Получение нового слова Stream0 для двух противоположных путей выбора связи.
                 CALL @Action.NextRandomWord0.Entry
                 ; Расчёт предиката прочитанный R AND H OR L, его ненулевой результат ведёт в общий выбор.

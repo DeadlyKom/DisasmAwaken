@@ -1,22 +1,22 @@
                 module ArchiveEngine
-                module ResumeRightAction
+                module ResumeWalkBack
                 ; Документация [кадры и действия](../../Docs/ArchiveEngineAnimation.md)
                 ; Договор и проверка [отражение индекса](../../Docs/ArchiveEngineAnimation.md#договор-отражения-индекса)
                 ; -----------------------------------------
-                ; выбор отражённого индекса при запросе действия 2 после действия 1
+                ; выбор отражённого индекса при запросе WalkBack после WalkFwd
                 ; In:
                 ;   BC - B, индекс по умолчанию, исходный C не используется, AF - A, передаваемый новый запрос
                 ;   IX - доступная запись с LoadedAction и StepIndex, на CPU-стеке находится внешний возврат
                 ; Out:
-                ;   HL, DE сохранены, B сохранён при LoadedAction!=1, иначе пересчитан по договору MirrorFrameIndex
-                ;   C равен входному A, A сохранён, при отказе F от CP LoadedAction с 1
+                ;   HL, DE сохранены, B сохранён при LoadedAction!=WalkFwd, иначе пересчитан по договору MirrorFrameIndex
+                ;   C равен входному A, A сохранён, при отказе F от CP LoadedAction с WalkFwd
                 ;   при отражении F от CP байтового результата (9-StepIndex) AND #FF с 9, ограничение B не меняет F
                 ;   HL', DE', BC', AF', IX, IY, I, IM, IFF и выбранные страницы сохранены
                 ;   SP после общего RET равен входному+2, записей RAM, CPU-стека и портов нет
                 ; Corrupt:
                 ;   BC, AF, R, SP
                 ; Note:
-                ;   входной A не сравнивается с 2, выбор этого входа выполняет ApplyFighterAction
+                ;   входной A не сравнивается с WalkBack, выбор этого входа выполняет ApplyFighterAction
                 ;   переход в MirrorFrameIndex выполняется через JR, дополнительного слова возврата нет
                 ;   без отражения затраты равны 7 M1 и 51 базовому такту
                 ;   отражение добавляет к MirrorFrameIndex 5 M1 и 42 такта, задержки памяти не учтены
@@ -25,8 +25,8 @@
                 ; проверка, что переход идёт с противоположного направления
 Entry:          LD C, A
                 LD A, (IX + @FArchiveEngineFighter.LoadedAction)
-                CP #01
-                JR Z, @ArchiveEngine.MirrorFrameIndex.Entry                     ; переход, если загружено действие 1, пересчитать индекс
+                CP @ArchiveFighterAction.WalkFwd
+                JR Z, @ArchiveEngine.MirrorFrameIndex.Entry                     ; переход, если загружено действие WalkFwd, пересчитать индекс
 
                 LD A, C
                 RET

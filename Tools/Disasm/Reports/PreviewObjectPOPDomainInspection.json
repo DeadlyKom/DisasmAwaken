@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "producer_sha256": "733454c5efbe37f3d3002abc6838bb2c4e451317ea88c3dcc885a8f4a54dca6b",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "decoded_report_sha256": "a4177a454ecd4da3fdba28a629b1960f652542f6ffa88353cafdfbe5f66120b2",
+  "decoder_wrapper_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "original_record_base": 52672,
+  "record_step": 64,
+  "original_terminator_address": 52736,
+  "original_terminator_word": 32896,
+  "stack_read_PCs": [
+    60596,
+    60617,
+    60635,
+    60653,
+    60662
+  ],
+  "read_addresses": {
+    "ECB4": [
+      52672,
+      52673,
+      52736,
+      52737
+    ],
+    "ECC9": [
+      52674,
+      52675
+    ],
+    "ECDB": [
+      52676,
+      52677
+    ],
+    "ECED": [
+      52678,
+      52679
+    ],
+    "ECF6": [
+      52680,
+      52681
+    ]
+  },
+  "alternate_cursor_and_step_preserved_by_structural_checks": true,
+  "transition_multiply_sequences": [
+    {
+      "EXX_PC": 60292,
+      "JP_PC": 60296,
+      "continuation": 60299
+    },
+    {
+      "EXX_PC": 60306,
+      "JP_PC": 60310,
+      "continuation": 60313
+    },
+    {
+      "EXX_PC": 60325,
+      "JP_PC": 60329,
+      "continuation": 60332
+    },
+    {
+      "EXX_PC": 60347,
+      "JP_PC": 60351,
+      "continuation": 60354
+    },
+    {
+      "EXX_PC": 60362,
+      "JP_PC": 60366,
+      "continuation": 60369
+    },
+    {
+      "EXX_PC": 60382,
+      "JP_PC": 60386,
+      "continuation": 60389
+    },
+    {
+      "EXX_PC": 60404,
+      "JP_PC": 60408,
+      "continuation": 60411
+    },
+    {
+      "EXX_PC": 60419,
+      "JP_PC": 60423,
+      "continuation": 60426
+    },
+    {
+      "EXX_PC": 60439,
+      "JP_PC": 60443,
+      "continuation": 60446
+    }
+  ],
+  "marker_CPU_path_steps": 9,
+  "marker_CPU_stop_PC": 61166,
+  "proper_build_entry_original_code_and_callee_contracts_required": true,
+  "terminator_preservation_and_separate_CPU_stack_required": true,
+  "arbitrary_entries_marker_mutation_IRQ_NMI_and_all_writers_not_excluded": true,
+  "CPU_execution": true,
+  "CPU_scope": "nine-instruction original marker exit only",
+  "assembly_executed": false,
+  "native_execution": false
+}

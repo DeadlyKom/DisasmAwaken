@@ -1,0 +1,3079 @@
+{
+  "passed": true,
+  "producer_sha256": "75f01c6dff062d5297c5dd26a7ec978f6d08163fb7597ca629eb588a6be64283",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helper_sha256": {
+    "CheckActionModelFaceConvexity.py": "1c7d5824ed05c59b7ef3fb843aa0a5bf00bf41f1b4d5256e2ea550558f752171",
+    "CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920"
+  },
+  "original_Action_instruction_positions_physically_checked": 12040,
+  "unchanged_parent_result_sha256": "e95b979e0cd20ab8d8d9f20e4cd7052031780d88d8be6af8f0e6719be594266c",
+  "cases": 41,
+  "results": [
+    {
+      "model_offset": 320,
+      "matrix_index": 2,
+      "face_offset": 340,
+      "header": 52,
+      "indices": [
+        0,
+        10,
+        15,
+        25
+      ],
+      "points": [
+        [
+          42,
+          128
+        ],
+        [
+          53,
+          118
+        ],
+        [
+          53,
+          116
+        ],
+        [
+          43,
+          127
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 64,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 906,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 2
+      },
+      "pixel_stores": 13,
+      "pixel_address_interval": [
+        34128,
+        34446
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 348
+    },
+    {
+      "model_offset": 942,
+      "matrix_index": 1,
+      "face_offset": 986,
+      "header": 52,
+      "indices": [
+        0,
+        15,
+        5,
+        10
+      ],
+      "points": [
+        [
+          47,
+          107
+        ],
+        [
+          36,
+          127
+        ],
+        [
+          48,
+          111
+        ],
+        [
+          48,
+          91
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 48,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 1007,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 4
+      },
+      "pixel_stores": 16,
+      "pixel_address_interval": [
+        33935,
+        34286
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 395
+    },
+    {
+      "model_offset": 1009,
+      "matrix_index": 2,
+      "face_offset": 1048,
+      "header": 20,
+      "indices": [
+        45,
+        25,
+        30,
+        50
+      ],
+      "points": [
+        [
+          59,
+          135
+        ],
+        [
+          60,
+          135
+        ],
+        [
+          36,
+          134
+        ],
+        [
+          38,
+          134
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 50,
+      "tail_pointer_prepared": false,
+      "mode": 1,
+      "instructions": 1487,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 24,
+      "pixel_address_interval": [
+        33936,
+        34672
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 271
+    },
+    {
+      "model_offset": 1391,
+      "matrix_index": 1,
+      "face_offset": 1442,
+      "header": 20,
+      "indices": [
+        10,
+        75,
+        60,
+        20
+      ],
+      "points": [
+        [
+          47,
+          136
+        ],
+        [
+          48,
+          135
+        ],
+        [
+          47,
+          140
+        ],
+        [
+          47,
+          147
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 74,
+      "tail_pointer_prepared": false,
+      "mode": 1,
+      "instructions": 406,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        34289,
+        34289
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 365
+    },
+    {
+      "model_offset": 1933,
+      "matrix_index": 0,
+      "face_offset": 1960,
+      "header": 38,
+      "indices": [
+        45,
+        40,
+        25,
+        35,
+        30,
+        10
+      ],
+      "points": [
+        [
+          31,
+          131
+        ],
+        [
+          31,
+          131
+        ],
+        [
+          57,
+          134
+        ],
+        [
+          65,
+          132
+        ],
+        [
+          64,
+          133
+        ],
+        [
+          56,
+          134
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 76,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 2066,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 34,
+      "pixel_address_interval": [
+        33776,
+        34832
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 367
+    },
+    {
+      "model_offset": 1933,
+      "matrix_index": 0,
+      "face_offset": 1972,
+      "header": 54,
+      "indices": [
+        45,
+        15,
+        0,
+        5,
+        20,
+        40
+      ],
+      "points": [
+        [
+          31,
+          131
+        ],
+        [
+          56,
+          123
+        ],
+        [
+          64,
+          122
+        ],
+        [
+          65,
+          121
+        ],
+        [
+          56,
+          122
+        ],
+        [
+          31,
+          131
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 76,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 1996,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 35,
+      "pixel_address_interval": [
+        33776,
+        34831
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 357
+    },
+    {
+      "model_offset": 2357,
+      "matrix_index": 1,
+      "face_offset": 2490,
+      "header": 21,
+      "indices": [
+        110,
+        45,
+        50,
+        55,
+        40
+      ],
+      "points": [
+        [
+          28,
+          167
+        ],
+        [
+          35,
+          128
+        ],
+        [
+          34,
+          112
+        ],
+        [
+          34,
+          111
+        ],
+        [
+          31,
+          126
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 128,
+      "tail_pointer_prepared": false,
+      "mode": 1,
+      "instructions": 911,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FA": 4,
+        "D1FC": 1,
+        "D1FE": 1
+      },
+      "pixel_stores": 22,
+      "pixel_address_interval": [
+        33684,
+        33872
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 464
+    },
+    {
+      "model_offset": 2798,
+      "matrix_index": 0,
+      "face_offset": 2829,
+      "header": 52,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          54,
+          129
+        ],
+        [
+          64,
+          113
+        ],
+        [
+          54,
+          129
+        ],
+        [
+          64,
+          143
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 20,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 699,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        34512,
+        34512
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 375
+    },
+    {
+      "model_offset": 2798,
+      "matrix_index": 1,
+      "face_offset": 2829,
+      "header": 52,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          39,
+          134
+        ],
+        [
+          48,
+          144
+        ],
+        [
+          57,
+          134
+        ],
+        [
+          49,
+          143
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 20,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 1321,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 19,
+      "pixel_address_interval": [
+        34032,
+        34576
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 481
+    },
+    {
+      "model_offset": 2938,
+      "matrix_index": 1,
+      "face_offset": 3001,
+      "header": 37,
+      "indices": [
+        0,
+        5,
+        15,
+        55,
+        10
+      ],
+      "points": [
+        [
+          47,
+          109
+        ],
+        [
+          47,
+          110
+        ],
+        [
+          51,
+          122
+        ],
+        [
+          56,
+          143
+        ],
+        [
+          51,
+          121
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 42,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 988,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 9,
+      "pixel_address_interval": [
+        34285,
+        34545
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 423
+    },
+    {
+      "model_offset": 3052,
+      "matrix_index": 1,
+      "face_offset": 3083,
+      "header": 36,
+      "indices": [
+        10,
+        15,
+        5,
+        20
+      ],
+      "points": [
+        [
+          48,
+          141
+        ],
+        [
+          57,
+          147
+        ],
+        [
+          49,
+          140
+        ],
+        [
+          39,
+          147
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 12,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 1172,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 19,
+      "pixel_address_interval": [
+        34034,
+        34578
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 320
+    },
+    {
+      "model_offset": 3307,
+      "matrix_index": 0,
+      "face_offset": 3338,
+      "header": 36,
+      "indices": [
+        25,
+        15,
+        20,
+        10
+      ],
+      "points": [
+        [
+          61,
+          146
+        ],
+        [
+          68,
+          128
+        ],
+        [
+          61,
+          110
+        ],
+        [
+          67,
+          129
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 8,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 786,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 8,
+      "pixel_address_interval": [
+        34738,
+        34928
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 400
+    },
+    {
+      "model_offset": 3467,
+      "matrix_index": 0,
+      "face_offset": 3523,
+      "header": 36,
+      "indices": [
+        5,
+        30,
+        10,
+        25
+      ],
+      "points": [
+        [
+          83,
+          129
+        ],
+        [
+          82,
+          151
+        ],
+        [
+          88,
+          127
+        ],
+        [
+          81,
+          104
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 56,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 746,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FA": 1,
+        "D1FC": 2,
+        "D1FE": 2
+      },
+      "pixel_stores": 16,
+      "pixel_address_interval": [
+        35373,
+        35567
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 409
+    },
+    {
+      "model_offset": 3467,
+      "matrix_index": 1,
+      "face_offset": 3523,
+      "header": 36,
+      "indices": [
+        5,
+        30,
+        10,
+        25
+      ],
+      "points": [
+        [
+          67,
+          165
+        ],
+        [
+          48,
+          159
+        ],
+        [
+          29,
+          164
+        ],
+        [
+          47,
+          164
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 56,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 2120,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 3
+      },
+      "pixel_stores": 41,
+      "pixel_address_interval": [
+        33716,
+        34900
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 309
+    },
+    {
+      "model_offset": 3638,
+      "matrix_index": 1,
+      "face_offset": 3662,
+      "header": 22,
+      "indices": [
+        20,
+        25,
+        30,
+        0,
+        5,
+        35
+      ],
+      "points": [
+        [
+          35,
+          165
+        ],
+        [
+          36,
+          162
+        ],
+        [
+          48,
+          111
+        ],
+        [
+          48,
+          93
+        ],
+        [
+          47,
+          89
+        ],
+        [
+          47,
+          107
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 60,
+      "tail_pointer_prepared": false,
+      "mode": 1,
+      "instructions": 1180,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 8
+      },
+      "pixel_stores": 21,
+      "pixel_address_interval": [
+        33908,
+        34286
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 404
+    },
+    {
+      "model_offset": 4167,
+      "matrix_index": 1,
+      "face_offset": 4190,
+      "header": 68,
+      "indices": [
+        5,
+        20,
+        10,
+        15
+      ],
+      "points": [
+        [
+          57,
+          135
+        ],
+        [
+          49,
+          134
+        ],
+        [
+          39,
+          135
+        ],
+        [
+          48,
+          134
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 164,
+      "tail_pointer_prepared": false,
+      "mode": 4,
+      "instructions": 1172,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 18,
+      "pixel_address_interval": [
+        34032,
+        34576
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 301
+    },
+    {
+      "model_offset": 4233,
+      "matrix_index": 1,
+      "face_offset": 4309,
+      "header": 36,
+      "indices": [
+        15,
+        20,
+        25,
+        10
+      ],
+      "points": [
+        [
+          43,
+          131
+        ],
+        [
+          43,
+          125
+        ],
+        [
+          42,
+          125
+        ],
+        [
+          43,
+          130
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 148,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 341,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        34127,
+        34127
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 309
+    },
+    {
+      "model_offset": 4355,
+      "matrix_index": 0,
+      "face_offset": 4389,
+      "header": 52,
+      "indices": [
+        60,
+        55,
+        5,
+        10
+      ],
+      "points": [
+        [
+          75,
+          119
+        ],
+        [
+          74,
+          121
+        ],
+        [
+          84,
+          113
+        ],
+        [
+          87,
+          112
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 44,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 999,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 14,
+      "pixel_address_interval": [
+        35151,
+        35534
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 356
+    },
+    {
+      "model_offset": 4432,
+      "matrix_index": 1,
+      "face_offset": 4483,
+      "header": 38,
+      "indices": [
+        95,
+        80,
+        50,
+        55,
+        85,
+        90
+      ],
+      "points": [
+        [
+          34,
+          112
+        ],
+        [
+          34,
+          143
+        ],
+        [
+          35,
+          156
+        ],
+        [
+          35,
+          154
+        ],
+        [
+          36,
+          143
+        ],
+        [
+          36,
+          114
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 46,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 588,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1F6": 1,
+        "D1FA": 1
+      },
+      "pixel_stores": 10,
+      "pixel_address_interval": [
+        33870,
+        33907
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 437
+    },
+    {
+      "model_offset": 4432,
+      "matrix_index": 1,
+      "face_offset": 4490,
+      "header": 52,
+      "indices": [
+        70,
+        30,
+        35,
+        75
+      ],
+      "points": [
+        [
+          55,
+          105
+        ],
+        [
+          50,
+          88
+        ],
+        [
+          51,
+          92
+        ],
+        [
+          55,
+          109
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 46,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 683,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 2
+      },
+      "pixel_stores": 7,
+      "pixel_address_interval": [
+        34379,
+        34509
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 406
+    },
+    {
+      "model_offset": 4601,
+      "matrix_index": 2,
+      "face_offset": 4667,
+      "header": 36,
+      "indices": [
+        25,
+        60,
+        35,
+        15
+      ],
+      "points": [
+        [
+          63,
+          129
+        ],
+        [
+          59,
+          129
+        ],
+        [
+          54,
+          134
+        ],
+        [
+          51,
+          136
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 90,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 952,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 12,
+      "pixel_address_interval": [
+        34417,
+        34768
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 343
+    },
+    {
+      "model_offset": 4601,
+      "matrix_index": 2,
+      "face_offset": 4672,
+      "header": 36,
+      "indices": [
+        55,
+        20,
+        10,
+        40
+      ],
+      "points": [
+        [
+          37,
+          127
+        ],
+        [
+          33,
+          127
+        ],
+        [
+          45,
+          136
+        ],
+        [
+          42,
+          133
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 90,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 1007,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 4
+      },
+      "pixel_stores": 16,
+      "pixel_address_interval": [
+        33839,
+        34192
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 376
+    },
+    {
+      "model_offset": 4601,
+      "matrix_index": 2,
+      "face_offset": 4677,
+      "header": 36,
+      "indices": [
+        60,
+        25,
+        0,
+        50
+      ],
+      "points": [
+        [
+          59,
+          129
+        ],
+        [
+          63,
+          129
+        ],
+        [
+          51,
+          120
+        ],
+        [
+          54,
+          123
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 90,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 1000,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 3
+      },
+      "pixel_stores": 15,
+      "pixel_address_interval": [
+        34415,
+        34768
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 370
+    },
+    {
+      "model_offset": 4692,
+      "matrix_index": 2,
+      "face_offset": 4712,
+      "header": 52,
+      "indices": [
+        5,
+        10,
+        25,
+        30
+      ],
+      "points": [
+        [
+          41,
+          126
+        ],
+        [
+          29,
+          135
+        ],
+        [
+          38,
+          131
+        ],
+        [
+          38,
+          124
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 92,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 908,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 13,
+      "pixel_address_interval": [
+        33712,
+        34064
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 347
+    },
+    {
+      "model_offset": 5077,
+      "matrix_index": 0,
+      "face_offset": 5128,
+      "header": 72,
+      "indices": [
+        15,
+        10,
+        30,
+        25,
+        5,
+        0,
+        20,
+        35
+      ],
+      "points": [
+        [
+          87,
+          138
+        ],
+        [
+          86,
+          119
+        ],
+        [
+          86,
+          111
+        ],
+        [
+          84,
+          112
+        ],
+        [
+          82,
+          120
+        ],
+        [
+          83,
+          137
+        ],
+        [
+          84,
+          144
+        ],
+        [
+          86,
+          145
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 98,
+      "tail_pointer_prepared": false,
+      "mode": 4,
+      "instructions": 1038,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1F6": 1,
+        "D1F8": 2,
+        "D1FA": 1
+      },
+      "pixel_stores": 21,
+      "pixel_address_interval": [
+        35407,
+        35538
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 542
+    },
+    {
+      "model_offset": 5241,
+      "matrix_index": 1,
+      "face_offset": 5260,
+      "header": 68,
+      "indices": [
+        45,
+        40,
+        35,
+        30
+      ],
+      "points": [
+        [
+          41,
+          146
+        ],
+        [
+          40,
+          147
+        ],
+        [
+          56,
+          147
+        ],
+        [
+          55,
+          147
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 100,
+      "tail_pointer_prepared": false,
+      "mode": 4,
+      "instructions": 1163,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 16,
+      "pixel_address_interval": [
+        34066,
+        34546
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 338
+    },
+    {
+      "model_offset": 5310,
+      "matrix_index": 0,
+      "face_offset": 5416,
+      "header": 52,
+      "indices": [
+        95,
+        5,
+        55,
+        30
+      ],
+      "points": [
+        [
+          67,
+          124
+        ],
+        [
+          47,
+          120
+        ],
+        [
+          51,
+          123
+        ],
+        [
+          56,
+          129
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 102,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 1331,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 5
+      },
+      "pixel_stores": 25,
+      "pixel_address_interval": [
+        34287,
+        34895
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 364
+    },
+    {
+      "model_offset": 5310,
+      "matrix_index": 2,
+      "face_offset": 5411,
+      "header": 52,
+      "indices": [
+        10,
+        100,
+        35,
+        60
+      ],
+      "points": [
+        [
+          40,
+          124
+        ],
+        [
+          44,
+          121
+        ],
+        [
+          48,
+          113
+        ],
+        [
+          43,
+          120
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 102,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 869,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 9,
+      "pixel_address_interval": [
+        34063,
+        34286
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 411
+    },
+    {
+      "model_offset": 5310,
+      "matrix_index": 2,
+      "face_offset": 5421,
+      "header": 52,
+      "indices": [
+        0,
+        90,
+        30,
+        50
+      ],
+      "points": [
+        [
+          56,
+          131
+        ],
+        [
+          53,
+          136
+        ],
+        [
+          49,
+          143
+        ],
+        [
+          53,
+          136
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 102,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 875,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 7,
+      "pixel_address_interval": [
+        34353,
+        34544
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 374
+    },
+    {
+      "model_offset": 6686,
+      "matrix_index": 0,
+      "face_offset": 6753,
+      "header": 52,
+      "indices": [
+        25,
+        20,
+        15,
+        10
+      ],
+      "points": [
+        [
+          59,
+          140
+        ],
+        [
+          58,
+          116
+        ],
+        [
+          58,
+          117
+        ],
+        [
+          59,
+          139
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 112,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 396,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        34638,
+        34638
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 356
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 0,
+      "face_offset": 6814,
+      "header": 52,
+      "indices": [
+        25,
+        20,
+        15,
+        10
+      ],
+      "points": [
+        [
+          59,
+          140
+        ],
+        [
+          58,
+          116
+        ],
+        [
+          58,
+          117
+        ],
+        [
+          59,
+          139
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 114,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 396,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        34638,
+        34638
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 356
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 1,
+      "face_offset": 6819,
+      "header": 37,
+      "indices": [
+        0,
+        45,
+        5,
+        10,
+        15
+      ],
+      "points": [
+        [
+          66,
+          105
+        ],
+        [
+          61,
+          105
+        ],
+        [
+          64,
+          109
+        ],
+        [
+          53,
+          138
+        ],
+        [
+          53,
+          139
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 114,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 1074,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 2
+      },
+      "pixel_stores": 15,
+      "pixel_address_interval": [
+        34481,
+        34861
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 393
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 2,
+      "face_offset": 6819,
+      "header": 37,
+      "indices": [
+        0,
+        45,
+        5,
+        10,
+        15
+      ],
+      "points": [
+        [
+          25,
+          146
+        ],
+        [
+          47,
+          142
+        ],
+        [
+          70,
+          147
+        ],
+        [
+          59,
+          133
+        ],
+        [
+          37,
+          132
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 114,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 2647,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FC": 11,
+        "D1FE": 29
+      },
+      "pixel_stores": 96,
+      "pixel_address_interval": [
+        33586,
+        34994
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 443
+    },
+    {
+      "model_offset": 7040,
+      "matrix_index": 2,
+      "face_offset": 7103,
+      "header": 36,
+      "indices": [
+        40,
+        55,
+        60,
+        5
+      ],
+      "points": [
+        [
+          36,
+          148
+        ],
+        [
+          49,
+          140
+        ],
+        [
+          48,
+          135
+        ],
+        [
+          22,
+          166
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 200,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 1704,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 4
+      },
+      "pixel_stores": 30,
+      "pixel_address_interval": [
+        33492,
+        34321
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 468
+    },
+    {
+      "model_offset": 7040,
+      "matrix_index": 2,
+      "face_offset": 7113,
+      "header": 52,
+      "indices": [
+        60,
+        55,
+        35,
+        0
+      ],
+      "points": [
+        [
+          48,
+          135
+        ],
+        [
+          49,
+          140
+        ],
+        [
+          63,
+          149
+        ],
+        [
+          79,
+          169
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 200,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 1924,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 1
+      },
+      "pixel_stores": 30,
+      "pixel_address_interval": [
+        34320,
+        35285
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 428
+    },
+    {
+      "model_offset": 7040,
+      "matrix_index": 2,
+      "face_offset": 7149,
+      "header": 36,
+      "indices": [
+        120,
+        110,
+        95,
+        60
+      ],
+      "points": [
+        [
+          45,
+          128
+        ],
+        [
+          85,
+          91
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          48,
+          135
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 200,
+      "tail_pointer_prepared": false,
+      "mode": 2,
+      "instructions": 2154,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 5
+      },
+      "pixel_stores": 29,
+      "pixel_address_interval": [
+        34224,
+        35467
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 433
+    },
+    {
+      "model_offset": 7040,
+      "matrix_index": 2,
+      "face_offset": 7154,
+      "header": 52,
+      "indices": [
+        100,
+        115,
+        120,
+        60
+      ],
+      "points": [
+        [
+          13,
+          83
+        ],
+        [
+          6,
+          89
+        ],
+        [
+          45,
+          128
+        ],
+        [
+          48,
+          135
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 200,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 2402,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FC": 5,
+        "D1FE": 19
+      },
+      "pixel_stores": 69,
+      "pixel_address_interval": [
+        32971,
+        34288
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 436
+    },
+    {
+      "model_offset": 8651,
+      "matrix_index": 1,
+      "face_offset": 8823,
+      "header": 52,
+      "indices": [
+        45,
+        50,
+        130,
+        125
+      ],
+      "points": [
+        [
+          92,
+          144
+        ],
+        [
+          4,
+          142
+        ],
+        [
+          21,
+          143
+        ],
+        [
+          63,
+          146
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 240,
+      "tail_pointer_prepared": false,
+      "mode": 3,
+      "instructions": 4505,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 42
+      },
+      "pixel_stores": 130,
+      "pixel_address_interval": [
+        32913,
+        35698
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 301
+    },
+    {
+      "model_offset": 10329,
+      "matrix_index": 1,
+      "face_offset": 10497,
+      "header": 6,
+      "indices": [
+        20,
+        25,
+        5,
+        50,
+        55,
+        0
+      ],
+      "points": [
+        [
+          70,
+          148
+        ],
+        [
+          71,
+          150
+        ],
+        [
+          76,
+          128
+        ],
+        [
+          71,
+          108
+        ],
+        [
+          70,
+          109
+        ],
+        [
+          71,
+          128
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 0,
+      "tail_pointer_prepared": true,
+      "mode": 0,
+      "instructions": 818,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FC": 2,
+        "D1FE": 2
+      },
+      "pixel_stores": 12,
+      "pixel_address_interval": [
+        35026,
+        35184
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 476
+    },
+    {
+      "model_offset": 10329,
+      "matrix_index": 1,
+      "face_offset": 10569,
+      "header": 68,
+      "indices": [
+        20,
+        0,
+        90,
+        120
+      ],
+      "points": [
+        [
+          70,
+          148
+        ],
+        [
+          71,
+          128
+        ],
+        [
+          70,
+          129
+        ],
+        [
+          74,
+          213
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 0,
+      "tail_pointer_prepared": true,
+      "mode": 4,
+      "instructions": 613,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {},
+      "pixel_stores": 1,
+      "pixel_address_interval": [
+        35026,
+        35026
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 441
+    },
+    {
+      "model_offset": 10329,
+      "matrix_index": 2,
+      "face_offset": 10497,
+      "header": 6,
+      "indices": [
+        20,
+        25,
+        5,
+        50,
+        55,
+        0
+      ],
+      "points": [
+        [
+          57,
+          149
+        ],
+        [
+          39,
+          148
+        ],
+        [
+          23,
+          152
+        ],
+        [
+          37,
+          152
+        ],
+        [
+          59,
+          154
+        ],
+        [
+          73,
+          153
+        ]
+      ],
+      "status": "nonconvex",
+      "accepted": true,
+      "original_pointer_index": 0,
+      "tail_pointer_prepared": true,
+      "mode": 0,
+      "instructions": 2835,
+      "final_PC": 16383,
+      "final_SP": 49152,
+      "extra_D1C0_entries": [],
+      "computed_span_targets": {
+        "D1FE": 41
+      },
+      "pixel_stores": 91,
+      "pixel_address_interval": [
+        33523,
+        35091
+      ],
+      "pixel_stores_outside_bitmap": [],
+      "visited_instruction_positions": 321
+    }
+  ],
+  "classified_parent_cases": 32,
+  "classified_parent_results": [
+    {
+      "model_offset": 320,
+      "matrix_index": 2,
+      "generated_vertex_count": 6,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 2987,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 2,
+      "fill_mode_counts": {
+        "3": 2
+      },
+      "contour_sequence_sha256": "ab6ff821681ea9c2747c50e72ca6274516b9cdec38df96727e94fbbdf7f6ff8a",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 38,
+      "pixel_address_interval": [
+        34128,
+        34449
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 942,
+      "matrix_index": 1,
+      "generated_vertex_count": 9,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 9488,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 7,
+      "fill_mode_counts": {
+        "3": 3,
+        "1": 2,
+        "2": 2
+      },
+      "contour_sequence_sha256": "21a534707b232d81e06d8ebc6d08164000c6e27d23f654477827c9a73637977f",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 208,
+      "pixel_address_interval": [
+        33935,
+        34673
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 1009,
+      "matrix_index": 2,
+      "generated_vertex_count": 15,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40759,
+      "instructions": 13442,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 8,
+      "fill_mode_counts": {
+        "2": 3,
+        "1": 3,
+        "3": 2
+      },
+      "contour_sequence_sha256": "a14c88085aab51a4c80eee9a717abb54aea68d12554b72db838bb637a90e19d4",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 247,
+      "pixel_address_interval": [
+        33647,
+        34960
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 1391,
+      "matrix_index": 1,
+      "generated_vertex_count": 22,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40779,
+      "instructions": 10084,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 7,
+      "fill_mode_counts": {
+        "1": 3,
+        "3": 2,
+        "2": 2
+      },
+      "contour_sequence_sha256": "73e033360860e318517559c88982704d9d89f75eb19ea99d847939232b5cfa56",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 91,
+      "pixel_address_interval": [
+        34064,
+        34577
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 1933,
+      "matrix_index": 0,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 8014,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 4,
+      "fill_mode_counts": {
+        "3": 2,
+        "2": 2
+      },
+      "contour_sequence_sha256": "19087197224617fc5fd0182a47efc833054176c27237ee07e7f7c0921ce50986",
+      "matched_accepted_nonconvex_faces": 2,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 124,
+      "pixel_address_interval": [
+        33776,
+        34832
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 2357,
+      "matrix_index": 1,
+      "generated_vertex_count": 23,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40767,
+      "instructions": 25544,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 14,
+      "fill_mode_counts": {
+        "1": 2,
+        "2": 6,
+        "3": 6
+      },
+      "contour_sequence_sha256": "8af50ce9eed4fae9de98461b5da2cb30019ac2276301a5169d9b18d0e3866acb",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 831,
+      "pixel_address_interval": [
+        33684,
+        34933
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 2798,
+      "matrix_index": 0,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 5973,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 3,
+      "fill_mode_counts": {
+        "2": 2,
+        "3": 1
+      },
+      "contour_sequence_sha256": "96e7451b53a97ef1086f52cedcf447ed970e84ca1c7c5ea9f0628f1dcbf43427",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 118,
+      "pixel_address_interval": [
+        33711,
+        34801
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 2798,
+      "matrix_index": 1,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 4369,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 3,
+      "fill_mode_counts": {
+        "2": 1,
+        "1": 1,
+        "3": 1
+      },
+      "contour_sequence_sha256": "9d0977101f7fd4bc4c10188a6f252e9896176031e6d90b42a951c761d51f38ac",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 76,
+      "pixel_address_interval": [
+        34032,
+        34576
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 2938,
+      "matrix_index": 1,
+      "generated_vertex_count": 15,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40763,
+      "instructions": 12658,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 10,
+      "fill_mode_counts": {
+        "2": 5,
+        "1": 4,
+        "3": 1
+      },
+      "contour_sequence_sha256": "747ecdaefefeac11bc05f7f86c26be124e6d5679d3a65e945c28a48ccbcef720",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 142,
+      "pixel_address_interval": [
+        34097,
+        34546
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 3052,
+      "matrix_index": 1,
+      "generated_vertex_count": 5,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 4211,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 3,
+      "fill_mode_counts": {
+        "3": 2,
+        "2": 1
+      },
+      "contour_sequence_sha256": "7d3479224584bd6d0d07565fd8faaa54946ca3335521e1cf456cff4e69929a55",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 74,
+      "pixel_address_interval": [
+        34034,
+        34578
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 3307,
+      "matrix_index": 0,
+      "generated_vertex_count": 6,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 6305,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 3,
+      "fill_mode_counts": {
+        "2": 3
+      },
+      "contour_sequence_sha256": "f8df05ca4d730f5268a7da34777b1ee4187e99f329c6ac69a25e7b11bf9e28fa",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 157,
+      "pixel_address_interval": [
+        33711,
+        34928
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 3467,
+      "matrix_index": 0,
+      "generated_vertex_count": 7,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 14845,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 5,
+      "fill_mode_counts": {
+        "2": 4,
+        "1": 1
+      },
+      "contour_sequence_sha256": "f38fef4a85685b76aae5a4b8aa37ab54963c8b4b3ed9813017afe6d0229eb194",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 567,
+      "pixel_address_interval": [
+        33136,
+        35567
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 3467,
+      "matrix_index": 1,
+      "generated_vertex_count": 7,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 10049,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 5,
+      "fill_mode_counts": {
+        "2": 4,
+        "1": 1
+      },
+      "contour_sequence_sha256": "569ec29abf119bc3835355e0f08ad8d9ff8e4398c151bab81baeb1eda7ce642f",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 367,
+      "pixel_address_interval": [
+        33716,
+        34900
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 3638,
+      "matrix_index": 1,
+      "generated_vertex_count": 12,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 12103,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 7,
+      "fill_mode_counts": {
+        "2": 5,
+        "1": 2
+      },
+      "contour_sequence_sha256": "32504cd307499357bc1a450027d8a338bea9ff526675b440a2153a88232a0308",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 314,
+      "pixel_address_interval": [
+        33908,
+        34740
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4167,
+      "matrix_index": 1,
+      "generated_vertex_count": 9,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40755,
+      "instructions": 7675,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 6,
+      "fill_mode_counts": {
+        "4": 1,
+        "2": 2,
+        "1": 2,
+        "3": 1
+      },
+      "contour_sequence_sha256": "e7fe081ed2de682e673ce7b68282233bd132fddcf4ae52d98ba4b5e809e781b2",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 92,
+      "pixel_address_interval": [
+        34032,
+        34576
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4233,
+      "matrix_index": 1,
+      "generated_vertex_count": 16,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40743,
+      "instructions": 7648,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 7,
+      "fill_mode_counts": {
+        "1": 4,
+        "2": 3
+      },
+      "contour_sequence_sha256": "ba5e7f4a57daf7d062f9bccfd784646d10ccbb8e30d7c5a640525f6e463f8d15",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 46,
+      "pixel_address_interval": [
+        34127,
+        34448
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4355,
+      "matrix_index": 0,
+      "generated_vertex_count": 14,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 13928,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 7,
+      "fill_mode_counts": {
+        "2": 2,
+        "3": 2,
+        "1": 3
+      },
+      "contour_sequence_sha256": "c685c976d511ebf870ef0d500722553a421d780096c2e9f1f27737bfa3ee434b",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 453,
+      "pixel_address_interval": [
+        33102,
+        35538
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4432,
+      "matrix_index": 1,
+      "generated_vertex_count": 20,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40755,
+      "instructions": 17402,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 13,
+      "fill_mode_counts": {
+        "3": 3,
+        "2": 6,
+        "1": 4
+      },
+      "contour_sequence_sha256": "ec3852993740cbf4ba2530d2b84554a43d4487587a4a7d5494f400207612bfbe",
+      "matched_accepted_nonconvex_faces": 2,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 349,
+      "pixel_address_interval": [
+        33870,
+        34739
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4601,
+      "matrix_index": 2,
+      "generated_vertex_count": 13,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40755,
+      "instructions": 10563,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 8,
+      "fill_mode_counts": {
+        "1": 2,
+        "3": 2,
+        "4": 1,
+        "2": 3
+      },
+      "contour_sequence_sha256": "a5aed3f41c5569a3745d230c48da562599400fd9baecf3af48b73deff7a0f834",
+      "matched_accepted_nonconvex_faces": 3,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 116,
+      "pixel_address_interval": [
+        33839,
+        34768
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 4692,
+      "matrix_index": 2,
+      "generated_vertex_count": 8,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 6355,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 3,
+      "fill_mode_counts": {
+        "3": 1,
+        "2": 1,
+        "4": 1
+      },
+      "contour_sequence_sha256": "7199d49c3d1848f586dcb57d8eefcec7b36f36fad176adca562f85fd23ea3e0d",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 111,
+      "pixel_address_interval": [
+        33712,
+        34897
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 5077,
+      "matrix_index": 0,
+      "generated_vertex_count": 28,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40763,
+      "instructions": 29692,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 16,
+      "fill_mode_counts": {
+        "2": 8,
+        "4": 1,
+        "1": 7
+      },
+      "contour_sequence_sha256": "5bf6e3b67ab2c9736fae59adfb87563b7711f0cbf8ffea60e4c8f8323ec86d29",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 580,
+      "pixel_address_interval": [
+        33135,
+        35538
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 5241,
+      "matrix_index": 1,
+      "generated_vertex_count": 12,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40751,
+      "instructions": 11266,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 8,
+      "fill_mode_counts": {
+        "4": 1,
+        "2": 4,
+        "3": 3
+      },
+      "contour_sequence_sha256": "8424644ce6cb4ae89f72740eb4d69ab1d210c81f7c365189bd86b08563bd383b",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 174,
+      "pixel_address_interval": [
+        33840,
+        34768
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 5310,
+      "matrix_index": 0,
+      "generated_vertex_count": 22,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40759,
+      "instructions": 17865,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 12,
+      "fill_mode_counts": {
+        "1": 4,
+        "2": 2,
+        "4": 2,
+        "3": 4
+      },
+      "contour_sequence_sha256": "6b7dc20f75fba8bd9dc40cb8d81cbc135024b4939966272cf37ac0c718351705",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 243,
+      "pixel_address_interval": [
+        33679,
+        34928
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 5310,
+      "matrix_index": 2,
+      "generated_vertex_count": 22,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40759,
+      "instructions": 15097,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 12,
+      "fill_mode_counts": {
+        "2": 4,
+        "1": 4,
+        "3": 3,
+        "4": 1
+      },
+      "contour_sequence_sha256": "e1c2212286eb259a044485a4677e5dea2f0b2a11bfd868d80cdf329415580e3c",
+      "matched_accepted_nonconvex_faces": 2,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 135,
+      "pixel_address_interval": [
+        34063,
+        34544
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 6686,
+      "matrix_index": 0,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 11280,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 6,
+      "fill_mode_counts": {
+        "1": 1,
+        "3": 3,
+        "2": 2
+      },
+      "contour_sequence_sha256": "fe9cb10c17eeb56df81766b55ebf78a093270e366efd3adfbfc18be94a420969",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 235,
+      "pixel_address_interval": [
+        33677,
+        34641
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 0,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 7212,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 4,
+      "fill_mode_counts": {
+        "3": 3,
+        "2": 1
+      },
+      "contour_sequence_sha256": "4ce774aa5bb0113accf959107d5484499a06cd094315d5955d9f75f9d95b5587",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 191,
+      "pixel_address_interval": [
+        33519,
+        34641
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 1,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 8096,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 5,
+      "fill_mode_counts": {
+        "1": 1,
+        "2": 2,
+        "3": 2
+      },
+      "contour_sequence_sha256": "7f3cf718f95f2aaf1fa690cd29370c67ed5cb014dd3f3ff3162db6665d12f8cf",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 134,
+      "pixel_address_interval": [
+        33901,
+        34861
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 6763,
+      "matrix_index": 2,
+      "generated_vertex_count": 10,
+      "all_generated_points_inside_window": true,
+      "entry_HL": 40747,
+      "instructions": 10800,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 61604,
+      "renderer_entries": [
+        56611
+      ],
+      "fills_count": 6,
+      "fill_mode_counts": {
+        "2": 3,
+        "3": 3
+      },
+      "contour_sequence_sha256": "12a489d1105968a056401a512915ade5644526352442943a4938c4bcbb4c1ad2",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 213,
+      "pixel_address_interval": [
+        33586,
+        34994
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 7040,
+      "matrix_index": 2,
+      "generated_vertex_count": 25,
+      "all_generated_points_inside_window": false,
+      "entry_HL": 40795,
+      "instructions": 52641,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 64684,
+      "renderer_entries": [
+        56253
+      ],
+      "fills_count": 16,
+      "fill_mode_counts": {
+        "2": 4,
+        "3": 4,
+        "4": 1,
+        "0": 2,
+        "1": 5
+      },
+      "contour_sequence_sha256": "ebfc93467dc49c539378b822aea0952a97d8c25dd61e7a62e430c2af4f096258",
+      "matched_accepted_nonconvex_faces": 4,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 1729,
+      "pixel_address_interval": [
+        32778,
+        35797
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 8651,
+      "matrix_index": 1,
+      "generated_vertex_count": 40,
+      "all_generated_points_inside_window": false,
+      "entry_HL": 40755,
+      "instructions": 86921,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 65452,
+      "renderer_entries": [
+        56253
+      ],
+      "fills_count": 21,
+      "fill_mode_counts": {
+        "1": 8,
+        "3": 8,
+        "0": 2,
+        "2": 3
+      },
+      "contour_sequence_sha256": "b5c93fe6837f711f7bf14c37dc261346b6524ff1b1411fa29bb6a34d7d0a2b0a",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 6205,
+      "pixel_address_interval": [
+        32768,
+        35807
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 10329,
+      "matrix_index": 1,
+      "generated_vertex_count": 37,
+      "all_generated_points_inside_window": false,
+      "entry_HL": 40771,
+      "instructions": 77493,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 65452,
+      "renderer_entries": [
+        56253
+      ],
+      "fills_count": 26,
+      "fill_mode_counts": {
+        "2": 5,
+        "1": 5,
+        "3": 10,
+        "0": 1,
+        "4": 5
+      },
+      "contour_sequence_sha256": "fc3e93b2e676b7e7b1999648991e0ad569523b650650429c09424b472cb1c928",
+      "matched_accepted_nonconvex_faces": 2,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 5768,
+      "pixel_address_interval": [
+        32773,
+        35798
+      ],
+      "pixel_stores_outside_bitmap": []
+    },
+    {
+      "model_offset": 10329,
+      "matrix_index": 2,
+      "generated_vertex_count": 37,
+      "all_generated_points_inside_window": false,
+      "entry_HL": 40771,
+      "instructions": 66498,
+      "final_PC": 58621,
+      "final_SP": 49150,
+      "classified_AF": 64684,
+      "renderer_entries": [
+        56253
+      ],
+      "fills_count": 20,
+      "fill_mode_counts": {
+        "2": 4,
+        "1": 3,
+        "3": 8,
+        "0": 1,
+        "4": 4
+      },
+      "contour_sequence_sha256": "00cbecf545bf7d798a1ac3d0c3d73df0cf8b8f84c3c6403d5f02fe96d7065126",
+      "matched_accepted_nonconvex_faces": 1,
+      "accepted_nonconvex_faces_not_drawn": 0,
+      "extra_D1C0_entries": [],
+      "pixel_stores": 3241,
+      "pixel_address_interval": [
+        32777,
+        35798
+      ],
+      "pixel_stores_outside_bitmap": []
+    }
+  ],
+  "extra_D1C0_entries": 0,
+  "outside_bitmap_stores": 0,
+  "actual_original_transform_and_orientation_executed": true,
+  "contour_transfer_to_9000_and_external_CPU_frame_prepared": true,
+  "full_parent_uses_original_transformed_stream_and_point_buffer": true,
+  "full_parent_contour_not_prepared": true,
+  "native_game_state_not_executed": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

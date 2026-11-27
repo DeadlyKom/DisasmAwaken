@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "producer_sha256": "690d8db6174c82c1b6dec4c0034b35f5679323a7e4e799c90baaa2c3d539aa4e",
+  "stack_walker_sha256": "30812f8891bc2137c8447f33a33032efae844671b728bb83ba118f93560b978b",
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "stack_proof": {
+    "states": 583,
+    "unique_executed_pcs": 337,
+    "write_offsets_from_entry_SP": [
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "exit_SP_offsets": [
+      2
+    ],
+    "write_sites": [
+      {
+        "pc": 57254,
+        "operation": "PUSH BC",
+        "offsets": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "pc": 57255,
+        "operation": "PUSH HL",
+        "offsets": [
+          -4,
+          -3
+        ]
+      },
+      {
+        "pc": 57309,
+        "operation": "PUSH DE",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57331,
+        "operation": "PUSH HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57338,
+        "operation": "EX (SP),HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57341,
+        "operation": "CALL #E869",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57344,
+        "operation": "PUSH HL",
+        "offsets": [
+          -6,
+          -5
+        ]
+      },
+      {
+        "pc": 57345,
+        "operation": "PUSH DE",
+        "offsets": [
+          -8,
+          -7
+        ]
+      },
+      {
+        "pc": 57347,
+        "operation": "CALL #E869",
+        "offsets": [
+          -10,
+          -9
+        ]
+      },
+      {
+        "pc": 59499,
+        "operation": "PUSH AF",
+        "offsets": [
+          -12,
+          -11,
+          -8,
+          -7
+        ]
+      }
+    ],
+    "EX_SP_HL_offsets": [
+      -6,
+      -5
+    ]
+  },
+  "read_PCs": [
+    57324,
+    57338,
+    57340,
+    57351,
+    57355,
+    57358,
+    57359,
+    57360,
+    59717,
+    59718,
+    59732
+  ],
+  "read_bounds_relative_to_entry_SP": [
+    -12,
+    1
+  ],
+  "sufficient_entry_SP_interval": [
+    16396,
+    49150
+  ],
+  "conditional_absolute_read_bounds": [
+    16384,
+    49151
+  ],
+  "exchange_PC": 57338,
+  "exchange_prior_data_writer_PC": 57331,
+  "exchange_relative_offsets": [
+    -6,
+    -5
+  ],
+  "exchange_CPU_cases": 65536,
+  "all_input_stack_words_and_HL_values_individually_checked": true,
+  "complete_joint_pair_of_words_exhausted": false,
+  "external_entry_return_word_required": true,
+  "original_code_no_stack_alias_corruption_and_no_IRQ_required": true,
+  "actual_all_caller_SP_values_and_global_preconditions_proved": false,
+  "CPU_execution": true,
+  "CPU_scope": "isolated original EX (SP),HL only",
+  "full_orientation_CPU_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "ENGINE_sha256": "9c9f6a90d91a5ea52d5a47b2b6b63af63967f1baf252ccb84494c3ab03a9a09d",
+  "producer_sha256": "9619606ea44afc4c679be837faafb48f68a8dd265a6c0ce87f1c3533b83a7c2a",
+  "source_sha256": {
+    "Source/ArchiveEngine/AdvanceFighterFrames.asm": "b602553903d6b9bb1b85f4710215b33a2f212d991aaeb57ab4de8f95e13b543a",
+    "Source/ArchiveEngine/AdvanceFighterStep.asm": "d7503bfe5e529609812f3435f745dd29dc046cb7322c711f6e640b0574bdfa35"
+  },
+  "helper_sha256": {
+    "CheckFighterRepeatFlags.py": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
+    "CheckFighterSelectorContract.py": "f32a5685b0f9233827a279a0751e3c29c64078e85a6c0ea60dabc1f05f8ad4db"
+  },
+  "cases": 12544,
+  "paired_branches": {
+    "new/new": 256,
+    "new/wait": 256,
+    "new/advance": 512,
+    "new/repeat": 256,
+    "new/next": 512,
+    "wait/new": 256,
+    "wait/wait": 256,
+    "wait/advance": 512,
+    "wait/repeat": 256,
+    "wait/next": 512,
+    "advance/new": 512,
+    "advance/wait": 512,
+    "advance/advance": 1024,
+    "advance/repeat": 512,
+    "advance/next": 1024,
+    "repeat/new": 256,
+    "repeat/wait": 256,
+    "repeat/advance": 512,
+    "repeat/repeat": 256,
+    "repeat/next": 512,
+    "next/new": 512,
+    "next/wait": 512,
+    "next/advance": 1024,
+    "next/repeat": 512,
+    "next/next": 1024
+  },
+  "independent_costs": [
+    {
+      "M1": 25,
+      "T": 244
+    },
+    {
+      "M1": 27,
+      "T": 256
+    },
+    {
+      "M1": 29,
+      "T": 268
+    },
+    {
+      "M1": 38,
+      "T": 348
+    },
+    {
+      "M1": 40,
+      "T": 360
+    },
+    {
+      "M1": 46,
+      "T": 417
+    },
+    {
+      "M1": 48,
+      "T": 429
+    },
+    {
+      "M1": 49,
+      "T": 445
+    },
+    {
+      "M1": 51,
+      "T": 452
+    },
+    {
+      "M1": 51,
+      "T": 457
+    },
+    {
+      "M1": 59,
+      "T": 521
+    },
+    {
+      "M1": 62,
+      "T": 549
+    },
+    {
+      "M1": 67,
+      "T": 590
+    },
+    {
+      "M1": 70,
+      "T": 618
+    },
+    {
+      "M1": 73,
+      "T": 646
+    }
+  ],
+  "all_registers_including_T_R_checked": true,
+  "exact_simulator_write_sequence_checked": true,
+  "final_full_RAM_checked": true,
+  "final_temporary_stack_word": 16887,
+  "branch_base_costs": {
+    "new": [
+      9,
+      86
+    ],
+    "wait": [
+      11,
+      98
+    ],
+    "advance": [
+      22,
+      190
+    ],
+    "repeat": [
+      30,
+      259
+    ],
+    "next": [
+      33,
+      287
+    ]
+  },
+  "full_cartesian_input_state_exhausted": false,
+  "physical_bus_write_order_modelled": false,
+  "IRQ_enabled": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

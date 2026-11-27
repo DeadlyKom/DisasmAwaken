@@ -19,6 +19,8 @@ def render(table):
     lines = ['                module ' + module,
              '                ; Документация [физические таблицы создания](../../../Docs/ActionSpawnPhysicalRows.md)',
              f'                assert $ == #{start:04X}']
+    if start == 0x7799:
+        lines.insert(2, '                ; [Условный читатель младших байтов ограничителей](../../../Docs/ActionSpawnPhysicalRows.md#счётчик-как-вторая-команда-допуска)')
     position = start
     labels = {}
     def row(label, kind, note, station=None):
@@ -35,7 +37,7 @@ def render(table):
                 model = 'St' + str(station) if station < 16 else 'KN01pol1'
                 detail = f'смещение 9E00, модель {model}, авторский IST{station}'
             elif kind == 'FSpawnTemplateEnd' and field == 'Unknown00':
-                detail = 'младший FF авторского слова 80FF, отдельная роль не установлена'
+                detail = 'младший FF слова #80FF, форматная роль не установлена, условный LD A,(BC) по #7B61 читает этот байт'
             elif kind == 'FSpawnTemplateEnd' and field == 'EndCode':
                 detail = 'код 80 завершает обход, это числовой код'
             lines.append(text.ljust(80) + '; ' + detail)

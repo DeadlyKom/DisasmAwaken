@@ -2,17 +2,17 @@
   "method": "static_source_audit_without_assembly",
   "documentation_link_targets": {
     "files_checked": 3198,
-    "local_links_checked": 23311,
-    "external_links_skipped": 42,
+    "local_links_checked": 24029,
+    "external_links_skipped": 44,
     "errors": [],
     "anchors_checked": true,
-    "markdown_anchor_links_checked": 1524,
+    "markdown_anchor_links_checked": 1711,
     "non_markdown_anchor_links_skipped": 0,
     "anchor_scope": "project_ATX_headings_with_duplicate_suffixes_and_explicit_HTML_ids_names",
     "scope": "included_asm_inc_and_all_Docs_markdown_simple_inline_links"
   },
   "modified_code_path_errors": [],
-  "modified_code_physical_target_ranges": 1624,
+  "modified_code_physical_target_ranges": 1625,
   "unregistered_object_state_callbacks": [],
   "unregistered_object_state_callback_count": 0,
   "registered_object_state_callbacks": 22,
@@ -42,8 +42,8 @@
   "unlinked_functions": [],
   "missing_includes_or_resources": [],
   "missing_include_order": [],
-  "global_definitions": 74775,
-  "global_references": 19064,
+  "global_definitions": 74813,
+  "global_references": 19173,
   "unresolved_global_references": [],
   "duplicate_global_definitions": [],
   "global_reference_case_mismatches": [],
@@ -190,7 +190,7 @@
   "pending_by_region": {},
   "potential_continuations": 168,
   "ordered_fragments": 302,
-  "python_scripts_parsed": 2990,
+  "python_scripts_parsed": 3110,
   "python_duplicate_literal_keys": [],
   "totals": {},
   "numeric_control_contexts": [],
@@ -211,7 +211,7 @@
     "native_execution": false
   },
   "conditional_branch_comment_prefixes_checked": 4459,
-  "right_comment_columns_checked": 59330,
+  "right_comment_columns_checked": 59368,
   "physical_primitive_structure_fields_alignment_checked": 1590,
   "structure_fields_with_unresolved_annotations": [
     {
@@ -884,7 +884,18 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2878,
+      "line": 2674,
+      "structure": "FClipDispatchPrefix",
+      "field": "SeenFlags",
+      "comment": "отметки TL, TR, BL, BR в битах 3..0, биты 7..4 сохраняются, их самостоятельное назначение не установлено",
+      "reasons": [
+        "unresolved_comment"
+      ],
+      "unresolved_dimension": "role_bits_or_usage_annotation"
+    },
+    {
+      "path": "Includes/Structs/Include.inc",
+      "line": 2882,
       "structure": "FArchivedEyeState",
       "field": "EyeX",
       "comment": "EYE_X, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
@@ -895,7 +906,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2879,
+      "line": 2883,
       "structure": "FArchivedEyeState",
       "field": "EyeY",
       "comment": "EYE_Y, Low читает проверка, High копировщик, при счётчике >=10 оба условно записываются движением, роль и единицы не установлены",
@@ -906,7 +917,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2880,
+      "line": 2884,
       "structure": "FArchivedEyeState",
       "field": "EyeZ",
       "comment": "EYE_Z, при счётчике >=10 оба байта условно читаются и записываются движением, штатная роль и единицы не установлены",
@@ -917,7 +928,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2881,
+      "line": 2885,
       "structure": "FArchivedEyeState",
       "field": "StpA",
       "comment": "STPA, при счётчике >=10 условно читается проверкой верхних слов и записывается движением, штатная роль не установлена",
@@ -928,7 +939,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2882,
+      "line": 2886,
       "structure": "FArchivedEyeState",
       "field": "StpB",
       "comment": "STPB, при счётчике >=11 условно читается копировщиком и записывается движением, штатная роль не установлена",
@@ -939,7 +950,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2883,
+      "line": 2887,
       "structure": "FArchivedEyeState",
       "field": "StpG",
       "comment": "STPG, при счётчике >=11 условно читается копировщиком и записывается движением, штатная роль не установлена",
@@ -950,7 +961,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 2990,
+      "line": 2994,
       "structure": "FRenderHeaderState",
       "field": "ModeBits",
       "comment": "бит 0 задаёт одноосный расчёт, RenderSceneFrame пишет 00 либо 01, смысл битов 7..1 не установлен",
@@ -961,7 +972,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3050,
+      "line": 3054,
       "structure": "FActionNewsState",
       "field": "EndHour",
       "comment": "сохраняемая копия FStationNewsTransfer.EndHour, штатное применение в ACTION неизвестно",
@@ -972,7 +983,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3051,
+      "line": 3055,
       "structure": "FActionNewsState",
       "field": "SystemWord0",
       "comment": "сохраняемая копия FStationNewsTransfer.SystemWord0, штатное применение в ACTION неизвестно",
@@ -983,7 +994,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3052,
+      "line": 3056,
       "structure": "FActionNewsState",
       "field": "SystemWord1",
       "comment": "сохраняемая копия FStationNewsTransfer.SystemWord1, штатное применение в ACTION неизвестно",
@@ -994,7 +1005,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3053,
+      "line": 3057,
       "structure": "FActionNewsState",
       "field": "PlanetIndex",
       "comment": "сохраняемая копия FStationNewsTransfer.PlanetIndex, штатное применение в ACTION неизвестно",
@@ -1005,7 +1016,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3077,
+      "line": 3081,
       "structure": "FActionOrderRecord",
       "field": "Byte01",
       "comment": "байт тела по смещению 1, игровое назначение не доказано",
@@ -1016,7 +1027,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3078,
+      "line": 3082,
       "structure": "FActionOrderRecord",
       "field": "Byte02",
       "comment": "байт тела по смещению 2, игровое назначение не доказано",
@@ -1027,7 +1038,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3079,
+      "line": 3083,
       "structure": "FActionOrderRecord",
       "field": "Byte03",
       "comment": "байт тела по смещению 3, игровое назначение не доказано",
@@ -1038,7 +1049,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3080,
+      "line": 3084,
       "structure": "FActionOrderRecord",
       "field": "Byte04",
       "comment": "байт тела по смещению 4, игровое назначение не доказано",
@@ -1049,7 +1060,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3081,
+      "line": 3085,
       "structure": "FActionOrderRecord",
       "field": "Byte05",
       "comment": "байт тела по смещению 5, игровое назначение не доказано",
@@ -1060,7 +1071,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3082,
+      "line": 3086,
       "structure": "FActionOrderRecord",
       "field": "Byte06",
       "comment": "байт тела по смещению 6, игровое назначение не доказано",
@@ -1071,7 +1082,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3083,
+      "line": 3087,
       "structure": "FActionOrderRecord",
       "field": "Byte07",
       "comment": "байт тела по смещению 7, игровое назначение не доказано",
@@ -1082,7 +1093,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3084,
+      "line": 3088,
       "structure": "FActionOrderRecord",
       "field": "Byte08",
       "comment": "байт тела по смещению 8, игровое назначение не доказано",
@@ -1093,7 +1104,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3085,
+      "line": 3089,
       "structure": "FActionOrderRecord",
       "field": "Byte09",
       "comment": "байт тела по смещению 9, игровое назначение не доказано",
@@ -1104,7 +1115,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3086,
+      "line": 3090,
       "structure": "FActionOrderRecord",
       "field": "Byte10",
       "comment": "байт тела по смещению 10, игровое назначение не доказано",
@@ -1115,7 +1126,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3087,
+      "line": 3091,
       "structure": "FActionOrderRecord",
       "field": "Byte11",
       "comment": "байт тела по смещению 11, игровое назначение не доказано",
@@ -1126,7 +1137,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3088,
+      "line": 3092,
       "structure": "FActionOrderRecord",
       "field": "Byte12",
       "comment": "байт тела по смещению 12, игровое назначение не доказано",
@@ -1137,7 +1148,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3089,
+      "line": 3093,
       "structure": "FActionOrderRecord",
       "field": "Byte13",
       "comment": "байт тела по смещению 13, игровое назначение не доказано",
@@ -1148,7 +1159,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3090,
+      "line": 3094,
       "structure": "FActionOrderRecord",
       "field": "Byte14",
       "comment": "байт тела по смещению 14, игровое назначение не доказано",
@@ -1159,7 +1170,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3091,
+      "line": 3095,
       "structure": "FActionOrderRecord",
       "field": "Byte15",
       "comment": "байт тела по смещению 15, игровое назначение не доказано",
@@ -1170,7 +1181,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3388,
+      "line": 3392,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd5",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 5, игровой выбор не установлен",
@@ -1181,7 +1192,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3389,
+      "line": 3393,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr5",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 5, игровой выбор не установлен",
@@ -1192,7 +1203,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3390,
+      "line": 3394,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd6",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 6, игровой выбор не установлен",
@@ -1203,7 +1214,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3391,
+      "line": 3395,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr6",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 6, игровой выбор не установлен",
@@ -1214,7 +1225,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3392,
+      "line": 3396,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftAnd7",
       "comment": "левая составляющая маски исходных пикселей, индекс заполнения 7, игровой выбор не установлен",
@@ -1225,7 +1236,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3393,
+      "line": 3397,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "LeftOr7",
       "comment": "рисунок левого края при раздельных байтах, индекс заполнения 7, игровой выбор не установлен",
@@ -1236,7 +1247,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3404,
+      "line": 3408,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd5",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 5, игровой выбор не установлен",
@@ -1247,7 +1258,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3405,
+      "line": 3409,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr5",
       "comment": "рисунок правого либо общего края, индекс заполнения 5, игровой выбор не установлен",
@@ -1258,7 +1269,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3406,
+      "line": 3410,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd6",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 6, игровой выбор не установлен",
@@ -1269,7 +1280,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3407,
+      "line": 3411,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr6",
       "comment": "рисунок правого либо общего края, индекс заполнения 6, игровой выбор не установлен",
@@ -1280,7 +1291,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3408,
+      "line": 3412,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightAnd7",
       "comment": "правая составляющая маски исходных пикселей, индекс заполнения 7, игровой выбор не установлен",
@@ -1291,7 +1302,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3409,
+      "line": 3413,
       "structure": "FPreviewEdgeMaskPhase",
       "field": "RightOr7",
       "comment": "рисунок правого либо общего края, индекс заполнения 7, игровой выбор не установлен",
@@ -1302,7 +1313,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3503,
+      "line": 3507,
       "structure": "FStationShipTradeRow",
       "field": "Unknown03",
       "comment": "скорость из CNKR, LANG i условно читает и изменяет поле, штатная роль и единицы не установлены",
@@ -1314,7 +1325,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3513,
+      "line": 3517,
       "structure": "FStationSkimmerTradeRow",
       "field": "Unknown00",
       "comment": "тоннаж из CNSK, Entry читателя Capacity при индексах 7..10 читает это поле, штатная роль не установлена",
@@ -1326,7 +1337,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3515,
+      "line": 3519,
       "structure": "FStationSkimmerTradeRow",
       "field": "Unknown03",
       "comment": "скорость из CNSK, LANG i читает условно, ComputeWeightedLoad читает строки 1..3, штатная роль и единицы не установлены",
@@ -1338,7 +1349,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3692,
+      "line": 3696,
       "structure": "FArchivedPlayerPanelWord",
       "field": "Value",
       "comment": "при прямом IX=PLAYER байты задают фазу 0 и фазу 1 с поправкой 128, самостоятельное штатное назначение не установлено",
@@ -1349,7 +1360,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3702,
+      "line": 3706,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte0",
       "comment": "условная запись через BC либо параметр Unknown11 при обработке PLAYER как груза, штатное назначение неизвестно",
@@ -1360,7 +1371,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3704,
+      "line": 3708,
       "structure": "FArchivedPlayerPanelType",
       "field": "Byte2",
       "comment": "при обработке PLAYER как груза получает EffectReserve=#14, штатное назначение неизвестно",
@@ -1371,7 +1382,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3791,
+      "line": 3795,
       "structure": "FArchiveEngineScene",
       "field": "SourceRows",
       "comment": "203 строки исходного фона, штатный потребитель размера не установлен, при ошибочной геометрии читается как маска и рисунок",
@@ -1382,7 +1393,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3794,
+      "line": 3798,
       "structure": "FArchiveEngineScene",
       "field": "Unknown0B",
       "comment": "исходный ноль, при ошибочной геометрии читается как рисунок, штатное назначение неизвестно",
@@ -1394,7 +1405,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3836,
+      "line": 3840,
       "structure": "FArchiveEngineFighter",
       "field": "Unknown08",
       "comment": "байт после PreviousWidth, исходный ноль, условный пиксельный источник, штатная роль не установлена",
@@ -1406,7 +1417,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3838,
+      "line": 3842,
       "structure": "FArchiveEngineFighter",
       "field": "Unknown0A",
       "comment": "байт после PreviousHeight, исходный ноль, условный пиксельный источник, штатная роль не установлена",
@@ -1418,7 +1429,7 @@
     },
     {
       "path": "Includes/Structs/Include.inc",
-      "line": 3856,
+      "line": 3860,
       "structure": "FArchiveEngineFighter",
       "field": "ActionFlags",
       "comment": "флаг, бит 6 включает повтор с RepeatStep, смысл битов 7 и 5..0 не установлен",
@@ -1443,6 +1454,7 @@
     "FActionRenderNode": 2,
     "FFighterPoseHeader": 1,
     "FSpawnTemplateEnd": 1,
+    "FClipDispatchPrefix": 1,
     "FArchivedEyeState": 6,
     "FRenderHeaderState": 1,
     "FActionNewsState": 4,
@@ -1456,7 +1468,7 @@
     "FArchiveEngineFighter": 3
   },
   "structure_unresolved_annotation_dimensions": {
-    "role_bits_or_usage_annotation": 106
+    "role_bits_or_usage_annotation": 107
   },
   "unresolved_dimension_breakdown_does_not_resolve_fields": true,
   "preview_local_stack_domain_coverage": {
@@ -1864,7 +1876,7 @@
       },
       {
         "report": "Tools/Disasm/Reports/PreviewPriceStackInspection.json",
-        "sha256": "337aba6e1bf59b96652d767b7d46a492580aae0b53b632b4890ab215ddeea7e5",
+        "sha256": "ce13903659f48cffe0641d857b91703b8a0983df9b2d1564bda1dd72e48ce764",
         "script": "Tools/Disasm/Research/InspectPreviewPriceStack.py",
         "added": [
           57541,
@@ -1927,7 +1939,7 @@
       },
       {
         "report": "Tools/Disasm/Reports/PreviewTextPrintStackInspection.json",
-        "sha256": "a4c45ee568941ed2fd418f345f2a3e5d6547df75de30170b077df0b36a802afe",
+        "sha256": "26f16efb4f5c7b0a75570aeb4079d7ef9257e3b715b487ce0a3bf3090b2608a0",
         "script": "Tools/Disasm/Research/InspectPreviewTextPrintStack.py",
         "added": [
           57684,

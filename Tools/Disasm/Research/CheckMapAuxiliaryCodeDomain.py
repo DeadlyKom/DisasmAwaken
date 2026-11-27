@@ -1,10 +1,12 @@
 """Все значения одного кода в исходном снимке, включая ключ за физической таблицей.
 
 Документация: ../../../Docs/AuxiliaryMapPoints.md#полный-байтовый-домен-отдельного-кода
+Константные указатели: ../../../Docs/AuxiliaryMapPoints.md#расчёт-констант-hl-для-кодов-в-двух-контекстах
 """
 from collections import Counter
 from hashlib import sha256
 import json
+from pathlib import Path
 
 from CheckMapScene import ROOT, marker
 from CheckRowHighlight import make_context
@@ -149,9 +151,10 @@ def check_settings_guard(memory, cpu, initial, baseline):
                 other_writers_exhausted=False,native_execution=False)
 
 
-def inspect_unknown_code_absolute_operands(*, include_flight_aliases=False):
+def inspect_unknown_code_absolute_operands(*, include_flight_aliases=False, constant_prefixes=False):
     """Прямые байтовые и перекрывающие словные обращения к девяти неизвестным кодам."""
     import re
+    assert not constant_prefixes or include_flight_aliases
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -186,10 +189,16 @@ def inspect_unknown_code_absolute_operands(*, include_flight_aliases=False):
                     candidates.append(dict(region=region['name'], pc=row['address'],
                         slot=row['slot'], offset=row['offset'], operation=operation,
                         width=width, addresses=sorted(touched), bank_owner_not_inferred=True))
-    assert sum(counts.values()) == 50957 and len(watched) == (18 if include_flight_aliases else 9)
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
+    assert publication['previous_full_registries_reconstructed_byte_identically']
+    assert publication['only_added_two_Station_RET_rows_and_analysis_roots']
+    assert sum(counts.values()) == 50959 and len(watched) == (18 if include_flight_aliases else 9)
     if include_flight_aliases:assert candidates==[]
     report = dict(passed=True, original_disk_sha256=manifest['sha256'],
         control_flow_sha256=sha256(flow_bytes).hexdigest(), instruction_counts_by_region=counts,
+        producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+        legacy_return_publication=publication,
         original_instructions_checked=sum(counts.values()), watched_addresses=sorted(watched),
         absolute_operand_candidates=candidates, word_starting_before_first_field_included=True,
         computed_indexed_block_stack_and_ROM_accesses_not_excluded=True,
@@ -202,9 +211,25 @@ def inspect_unknown_code_absolute_operands(*, include_flight_aliases=False):
         report.update(station_to_action_field_aliases=aliases,
             pointer_load_literals_or_full_runtime_accesses_exhausted=False,
             source_interval_start=0x983B,destination_interval_start=0x9BBD)
+    if constant_prefixes:
+        from CheckMapCharacterTextIdentity import constant_HL_candidates, check_constant_prefix_controls
+        function_bytes = (reports / 'Functions.json').read_bytes()
+        # Для вычисленного слова учитывается также указатель на предыдущий байт поля.
+        pointer_domain = watched | {0x99A4, 0x9D26}
+        assert len(pointer_domain) == 20
+        prefixes = constant_HL_candidates(json.loads(flow_bytes), json.loads(function_bytes), pointer_domain)
+        assert not prefixes['candidates']
+        controls = check_constant_prefix_controls()
+        name = 'MapAuxiliaryCodeConstantPrefixesInspection'
+        report.update(functions_sha256=sha256(function_bytes).hexdigest(),
+            constant_HL_prefixes=prefixes, constant_HL_synthetic_CPU_controls=controls,
+            constant_HL_pointer_domain=sorted(pointer_domain),
+            prefix_classifier_sha256=sha256((ROOT / 'Tools/Disasm/Research/CheckMapCharacterTextIdentity.py').read_bytes()).hexdigest(),
+            code_executed=True, CPU_scope='Synthetic constant-prefix controls only, game not executed',
+            constant_prefix_scope='Exact HL constants only, including preceding-byte addresses for overlapping word accesses. Other pair registers, memory-derived pointers, branch joins, calls and runtime-modified operands are not exhausted.')
     (reports / (name+'.json')).write_text(
         json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print(f"50957 исходных инструкций, абсолютных кандидатов {len(candidates)}.")
+    print(f"{sum(counts.values())} исходных инструкций, абсолютных кандидатов {len(candidates)}.")
     return report
 
 
@@ -295,6 +320,8 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--original-saves-only',action='store_true')
+    parser.add_argument('--code-prefixes-only',action='store_true')
     args=parser.parse_args()
-    if args.original_saves_only:check_original_save_profiles()
+    if args.code_prefixes_only:inspect_unknown_code_absolute_operands(include_flight_aliases=True,constant_prefixes=True)
+    elif args.original_saves_only:check_original_save_profiles()
     else:main()

@@ -1,0 +1,2312 @@
+{
+  "passed": true,
+  "producer_sha256": "3d5948950d4277a5fd22057f739b69a372cf67a6f7694b3c805f9273bdbcd371",
+  "overlapping_entry_alias": {
+    "name": "ActionRecordUpdateConst.LowByteEntry",
+    "address": 58789,
+    "bank": 0,
+    "path": "Includes/Const/Include.inc",
+    "source_sha256": "2c9dc187307b03c39fb6d42e0889cee3756a4accf5064d20dd2415162bce5d0b"
+  },
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "preserved_report_sha256": {
+    "Tools/Disasm/Reports/SpawnGateOpcodeVerification.json": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+    "Tools/Disasm/Reports/SpawnCounterEyeFrameContinuationVerification.json": "d4bda8901909db7cf194198537eadb5a1b08645c5a92f7a92d3e05705fa064e9"
+  },
+  "recomputation_comparison": {
+    "SpawnGateOpcodeVerification.json": {
+      "all_nonprovenance_results_equal": true,
+      "provenance_changes": {
+        "control_flow_sha256": {
+          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+        }
+      }
+    },
+    "SpawnCounterEyeFrameContinuationVerification.json": {
+      "all_nonprovenance_results_equal": true,
+      "provenance_changes": {
+        "control_flow_sha256": {
+          "previous": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+          "current": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2"
+        },
+        "modified_code_sha256": {
+          "previous": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+          "current": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8"
+        },
+        "parent_report_sha256": {
+          "previous": "9c12d30e3eb5652f6ffd383c8159e4cb9cd5adbf12ccbfe32764d0cb91dbf644",
+          "current": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea"
+        }
+      }
+    }
+  },
+  "recomputed_report_sha256": {
+    "SpawnGateOpcodeVerification.json": "65f2e016830fed4942ca0bbb1aac5f798c2baeb5e8d9764b3dfa7ffb583c42ea",
+    "SpawnCounterEyeFrameContinuationVerification.json": "a7dd0c8cb65540e1be77b439d7b1836a62d729b9f34d6a291df6f6c60b289bb9"
+  },
+  "object_state_observation": {
+    "before": [
+      {
+        "index": 0,
+        "physical_label": "Record00",
+        "component0_high": 1,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 1,
+        "physical_label": "Record01",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 2,
+        "physical_label": "Record02",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 3,
+        "physical_label": "Record03",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 4,
+        "physical_label": "Record04",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 5,
+        "physical_label": "Record05",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 6,
+        "physical_label": "Record06",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 7,
+        "physical_label": "Record07",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 8,
+        "physical_label": "Record08",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 9,
+        "physical_label": "Record09",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 10,
+        "physical_label": "Record0A",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 11,
+        "physical_label": "Record0B",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 12,
+        "physical_label": "Record0C",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 13,
+        "physical_label": "Record0D",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 14,
+        "physical_label": "Record0E",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 15,
+        "physical_label": "Record0F",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 16,
+        "physical_label": "Record10",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 17,
+        "physical_label": "Record11",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 18,
+        "physical_label": "Record12",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 19,
+        "physical_label": "Record13",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 20,
+        "physical_label": "Record14",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 21,
+        "physical_label": "Record15",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 22,
+        "physical_label": "Record16",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 23,
+        "physical_label": "Record17",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 24,
+        "physical_label": "Record18",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 25,
+        "physical_label": "EndMarker",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      }
+    ],
+    "after": [
+      {
+        "index": 0,
+        "physical_label": "Record00",
+        "component0_high": 0,
+        "state": 255,
+        "model_offset": 255,
+        "saved_state": 0,
+        "class_code": 255
+      },
+      {
+        "index": 1,
+        "physical_label": "Record01",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 2,
+        "physical_label": "Record02",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 3,
+        "physical_label": "Record03",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 4,
+        "physical_label": "Record04",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 5,
+        "physical_label": "Record05",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 6,
+        "physical_label": "Record06",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 7,
+        "physical_label": "Record07",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 8,
+        "physical_label": "Record08",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 9,
+        "physical_label": "Record09",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 10,
+        "physical_label": "Record0A",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 11,
+        "physical_label": "Record0B",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 12,
+        "physical_label": "Record0C",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 13,
+        "physical_label": "Record0D",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 14,
+        "physical_label": "Record0E",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 15,
+        "physical_label": "Record0F",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 16,
+        "physical_label": "Record10",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 17,
+        "physical_label": "Record11",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 18,
+        "physical_label": "Record12",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 19,
+        "physical_label": "Record13",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 20,
+        "physical_label": "Record14",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 21,
+        "physical_label": "Record15",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 22,
+        "physical_label": "Record16",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 23,
+        "physical_label": "Record17",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 24,
+        "physical_label": "Record18",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      },
+      {
+        "index": 25,
+        "physical_label": "EndMarker",
+        "component0_high": 128,
+        "state": 0,
+        "model_offset": 0,
+        "saved_state": 0,
+        "class_code": 0
+      }
+    ],
+    "StateCode_CPU_writes": [
+      {
+        "pc": 26907,
+        "address": 41226,
+        "bank": 2,
+        "index": 0,
+        "old_value": 0,
+        "value": 255,
+        "class_before": 0
+      }
+    ],
+    "pointer_bytes_before": [
+      227,
+      0
+    ],
+    "pointer_bytes_after": [
+      226,
+      255
+    ],
+    "pointer_CPU_writes": [
+      {
+        "pc": 26933,
+        "address": 40448,
+        "old_value": 0,
+        "value": 255
+      },
+      {
+        "pc": 26850,
+        "address": 40703,
+        "old_value": 227,
+        "value": 226
+      }
+    ],
+    "final_PC": 43100,
+    "counter": 128,
+    "hypothetical_next_dispatch": {
+      "state": 255,
+      "word_address": 61518,
+      "original_word_hex": "9ee6",
+      "target": 59038,
+      "dispatcher_and_target_not_executed": true,
+      "target_is_not_zero_tail": true
+    },
+    "next_frame": {
+      "reason": "second_frame_returned",
+      "CPU_steps": 622002,
+      "first_dispatch": {
+        "steps": 599137,
+        "target": 59038,
+        "SP": 49144,
+        "A": 158
+      },
+      "header_word_reads": [
+        {
+          "pc": 43736,
+          "address": 65506,
+          "page": 20,
+          "value_before_instruction": 0,
+          "within_loaded_OBJECT3D": false,
+          "zero_initialized_bank4_tail": true,
+          "actual_CPU_loaded_value": 0
+        },
+        {
+          "pc": 43738,
+          "address": 65507,
+          "page": 20,
+          "value_before_instruction": 0,
+          "within_loaded_OBJECT3D": false,
+          "zero_initialized_bank4_tail": true,
+          "actual_CPU_loaded_value": 0
+        }
+      ],
+      "pointer_table_reads": [
+        {
+          "pc": 43727,
+          "address": 40703,
+          "value_before_instruction": 226,
+          "actual_CPU_loaded_value": 226
+        },
+        {
+          "pc": 43729,
+          "address": 40448,
+          "value_before_instruction": 255,
+          "actual_CPU_loaded_value": 255
+        }
+      ],
+      "bank4_tail_fixture": {
+        "addresses": [
+          65506,
+          65507
+        ],
+        "before": "0000",
+        "after": "0000",
+        "actual_CPU_writes": [],
+        "OBJECT3D_loaded_end_exclusive": 59904,
+        "original_file_does_not_supply_these_bytes": true,
+        "original_game_initialization_of_these_bytes_not_proved": true
+      },
+      "original_overlapping_entries_executed": [
+        {
+          "pc": 58789,
+          "operation": "LD A,L",
+          "original_hex": "7d",
+          "containing_instruction": 58788,
+          "containing_operation": "LD A,#7D",
+          "before_A": 6,
+          "before_F": 2,
+          "before_HL": 200,
+          "not_a_new_physical_byte": true,
+          "after_A": 200,
+          "after_F": 2,
+          "after_PC": 58790,
+          "boundary_B": 200
+        }
+      ],
+      "final_PC": 43100,
+      "final_SP": 49152,
+      "final_page": 16,
+      "final_A": 16,
+      "final_HL": 61,
+      "milestones": [
+        {
+          "region": "Action",
+          "pc": 43100,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43097,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 57376,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Voxel",
+          "pc": 58781,
+          "page": 19,
+          "IX": 41280,
+          "IY": 49152
+        },
+        {
+          "region": "Action",
+          "pc": 63273,
+          "page": 16,
+          "IX": 65365,
+          "IY": 27825
+        },
+        {
+          "region": "Action",
+          "pc": 63430,
+          "page": 16,
+          "IX": 41216,
+          "IY": 27825
+        },
+        {
+          "region": "Action",
+          "pc": 63555,
+          "page": 16,
+          "IX": 41216,
+          "IY": 27825
+        },
+        {
+          "region": "Action",
+          "pc": 63581,
+          "page": 16,
+          "IX": 41216,
+          "IY": 27825
+        },
+        {
+          "region": "Action",
+          "pc": 59038,
+          "page": 16,
+          "IX": 41216,
+          "IY": 27825
+        },
+        {
+          "region": "Action",
+          "pc": 63582,
+          "page": 16,
+          "IX": 41216,
+          "IY": 51328
+        },
+        {
+          "region": "Action",
+          "pc": 58716,
+          "page": 16,
+          "IX": 41216,
+          "IY": 51328
+        },
+        {
+          "region": "Action",
+          "pc": 58781,
+          "page": 16,
+          "IX": 41216,
+          "IY": 51328
+        },
+        {
+          "region": "Action",
+          "pc": 58789,
+          "page": 16,
+          "IX": 41216,
+          "IY": 51328
+        },
+        {
+          "region": "Controls",
+          "pc": 58716,
+          "page": 17,
+          "IX": 41216,
+          "IY": 65450
+        }
+      ],
+      "recent_positions": [
+        {
+          "region": "Controls",
+          "pc": 58551,
+          "page": 17,
+          "IX": 41216,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58554,
+          "page": 17,
+          "IX": 41216,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58556,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58559,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58561,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58545,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58548,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Controls",
+          "pc": 58550,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43710,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43712,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43803,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43804,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43807,
+          "page": 17,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43809,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43810,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        },
+        {
+          "region": "Action",
+          "pc": 43715,
+          "page": 16,
+          "IX": 41280,
+          "IY": 65450
+        }
+      ],
+      "object_snapshot": [
+        {
+          "index": 0,
+          "physical_label": "Record00",
+          "component0_high": 0,
+          "state": 255,
+          "model_offset": 255,
+          "saved_state": 255,
+          "class_code": 255
+        },
+        {
+          "index": 1,
+          "physical_label": "Record01",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 2,
+          "physical_label": "Record02",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 3,
+          "physical_label": "Record03",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 4,
+          "physical_label": "Record04",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 5,
+          "physical_label": "Record05",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 6,
+          "physical_label": "Record06",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 7,
+          "physical_label": "Record07",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 8,
+          "physical_label": "Record08",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 9,
+          "physical_label": "Record09",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 10,
+          "physical_label": "Record0A",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 11,
+          "physical_label": "Record0B",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 12,
+          "physical_label": "Record0C",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 13,
+          "physical_label": "Record0D",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 14,
+          "physical_label": "Record0E",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 15,
+          "physical_label": "Record0F",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 16,
+          "physical_label": "Record10",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 17,
+          "physical_label": "Record11",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 18,
+          "physical_label": "Record12",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 19,
+          "physical_label": "Record13",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 20,
+          "physical_label": "Record14",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 21,
+          "physical_label": "Record15",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 22,
+          "physical_label": "Record16",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 23,
+          "physical_label": "Record17",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 24,
+          "physical_label": "Record18",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        },
+        {
+          "index": 25,
+          "physical_label": "EndMarker",
+          "component0_high": 128,
+          "state": 0,
+          "model_offset": 0,
+          "saved_state": 0,
+          "class_code": 0
+        }
+      ],
+      "StateCode_CPU_writes": [
+        {
+          "pc": 26907,
+          "address": 41226,
+          "bank": 2,
+          "index": 0,
+          "old_value": 255,
+          "value": 255,
+          "class_before": 255
+        }
+      ],
+      "port_reads": [
+        {
+          "pc": 28468,
+          "port": 64766,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65278,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 49150,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 49150,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 32766,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 32766,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65022,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 32766,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 32510,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 57342,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 48894,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65278,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 63486,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 63486,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 63486,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 49150,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65022,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65278,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 64510,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 32766,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 64510,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 64510,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 64510,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65022,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65022,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65278,
+          "value": 255
+        },
+        {
+          "pc": 28468,
+          "port": 65022,
+          "value": 255
+        },
+        {
+          "pc": 60617,
+          "port": 65533,
+          "value": 32
+        },
+        {
+          "pc": 60773,
+          "port": 65533,
+          "value": 32
+        }
+      ],
+      "port_writes": [
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          19
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          65533,
+          0
+        ],
+        [
+          48893,
+          40
+        ],
+        [
+          65533,
+          1
+        ],
+        [
+          48893,
+          0
+        ],
+        [
+          65533,
+          7
+        ],
+        [
+          49149,
+          32
+        ],
+        [
+          65533,
+          8
+        ],
+        [
+          48893,
+          10
+        ],
+        [
+          65533,
+          5
+        ],
+        [
+          49149,
+          12
+        ],
+        [
+          65533,
+          7
+        ],
+        [
+          49149,
+          0
+        ],
+        [
+          65533,
+          6
+        ],
+        [
+          49149,
+          5
+        ],
+        [
+          65533,
+          10
+        ],
+        [
+          49149,
+          7
+        ],
+        [
+          32765,
+          20
+        ],
+        [
+          32765,
+          16
+        ],
+        [
+          32765,
+          17
+        ],
+        [
+          32765,
+          16
+        ]
+      ],
+      "final_AY": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        12,
+        5,
+        0,
+        10,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_instructions_checked_before_execution": true,
+      "executed_modified_byte_positions": [
+        {
+          "region": "Action",
+          "address": 26498
+        },
+        {
+          "region": "Action",
+          "address": 26763
+        },
+        {
+          "region": "Action",
+          "address": 26837
+        },
+        {
+          "region": "Action",
+          "address": 26877
+        },
+        {
+          "region": "Action",
+          "address": 26917
+        },
+        {
+          "region": "Action",
+          "address": 27310
+        },
+        {
+          "region": "Action",
+          "address": 27311
+        },
+        {
+          "region": "Action",
+          "address": 27713
+        },
+        {
+          "region": "Action",
+          "address": 27714
+        },
+        {
+          "region": "Action",
+          "address": 27826
+        },
+        {
+          "region": "Action",
+          "address": 27827
+        },
+        {
+          "region": "Action",
+          "address": 28539
+        },
+        {
+          "region": "Action",
+          "address": 28610
+        },
+        {
+          "region": "Action",
+          "address": 28662
+        },
+        {
+          "region": "Action",
+          "address": 30518
+        },
+        {
+          "region": "Action",
+          "address": 43187
+        },
+        {
+          "region": "Action",
+          "address": 43366
+        },
+        {
+          "region": "Action",
+          "address": 43674
+        },
+        {
+          "region": "Action",
+          "address": 44872
+        },
+        {
+          "region": "Action",
+          "address": 44873
+        },
+        {
+          "region": "Action",
+          "address": 44886
+        },
+        {
+          "region": "Action",
+          "address": 44887
+        },
+        {
+          "region": "Action",
+          "address": 44905
+        },
+        {
+          "region": "Action",
+          "address": 44906
+        },
+        {
+          "region": "Action",
+          "address": 45041
+        },
+        {
+          "region": "Action",
+          "address": 45042
+        },
+        {
+          "region": "Action",
+          "address": 53545
+        },
+        {
+          "region": "Action",
+          "address": 53546
+        },
+        {
+          "region": "Action",
+          "address": 58535
+        },
+        {
+          "region": "Action",
+          "address": 58536
+        },
+        {
+          "region": "Action",
+          "address": 58782
+        },
+        {
+          "region": "Action",
+          "address": 58861
+        },
+        {
+          "region": "Action",
+          "address": 58885
+        },
+        {
+          "region": "Action",
+          "address": 58886
+        },
+        {
+          "region": "Action",
+          "address": 60585
+        },
+        {
+          "region": "Action",
+          "address": 60586
+        },
+        {
+          "region": "Action",
+          "address": 60803
+        },
+        {
+          "region": "Controls",
+          "address": 51844
+        },
+        {
+          "region": "Controls",
+          "address": 51850
+        },
+        {
+          "region": "Controls",
+          "address": 51851
+        },
+        {
+          "region": "Controls",
+          "address": 52350
+        },
+        {
+          "region": "Controls",
+          "address": 52434
+        },
+        {
+          "region": "Controls",
+          "address": 52553
+        },
+        {
+          "region": "Controls",
+          "address": 52637
+        },
+        {
+          "region": "Controls",
+          "address": 52747
+        },
+        {
+          "region": "Controls",
+          "address": 52759
+        },
+        {
+          "region": "Controls",
+          "address": 52766
+        },
+        {
+          "region": "Controls",
+          "address": 52916
+        },
+        {
+          "region": "Controls",
+          "address": 53824
+        },
+        {
+          "region": "Controls",
+          "address": 53825
+        },
+        {
+          "region": "Controls",
+          "address": 54709
+        },
+        {
+          "region": "Controls",
+          "address": 54710
+        },
+        {
+          "region": "Controls",
+          "address": 54784
+        },
+        {
+          "region": "Controls",
+          "address": 54785
+        },
+        {
+          "region": "Controls",
+          "address": 54898
+        },
+        {
+          "region": "Controls",
+          "address": 57481
+        },
+        {
+          "region": "Controls",
+          "address": 57482
+        },
+        {
+          "region": "Controls",
+          "address": 58032
+        },
+        {
+          "region": "Controls",
+          "address": 58511
+        },
+        {
+          "region": "Controls",
+          "address": 58512
+        },
+        {
+          "region": "Controls",
+          "address": 60509
+        },
+        {
+          "region": "Controls",
+          "address": 60579
+        },
+        {
+          "region": "Controls",
+          "address": 60580
+        },
+        {
+          "region": "Controls",
+          "address": 61398
+        },
+        {
+          "region": "Controls",
+          "address": 61710
+        },
+        {
+          "region": "Voxel",
+          "address": 59003
+        },
+        {
+          "region": "Voxel",
+          "address": 59004
+        },
+        {
+          "region": "Voxel",
+          "address": 59085
+        },
+        {
+          "region": "Voxel",
+          "address": 59086
+        },
+        {
+          "region": "Voxel",
+          "address": 59167
+        },
+        {
+          "region": "Voxel",
+          "address": 59311
+        },
+        {
+          "region": "Voxel",
+          "address": 59312
+        },
+        {
+          "region": "Voxel",
+          "address": 59322
+        },
+        {
+          "region": "Voxel",
+          "address": 59393
+        },
+        {
+          "region": "Voxel",
+          "address": 59394
+        },
+        {
+          "region": "Voxel",
+          "address": 59404
+        },
+        {
+          "region": "Voxel",
+          "address": 59405
+        },
+        {
+          "region": "Voxel",
+          "address": 59475
+        },
+        {
+          "region": "Voxel",
+          "address": 59476
+        },
+        {
+          "region": "Voxel",
+          "address": 59486
+        },
+        {
+          "region": "Voxel",
+          "address": 59487
+        },
+        {
+          "region": "Voxel",
+          "address": 59667
+        }
+      ],
+      "final_bytes": "18fb3e0a3dfa67a8325fa8cd587bcd0a",
+      "no_PC_register_RAM_or_page_assignments": true
+    }
+  },
+  "running_observation_only": true,
+  "upstream_prepared_matrix_and_opcode_required": true,
+  "next_frame_executed": true,
+  "natural_game_input_origin_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -19,7 +19,7 @@ class FlightModeExit(Exception):
     pass
 
 
-def check(*, steer_negative_xy=False):
+def check(*, steer_negative_xy=False, on_mode_exit=None):
     original_ports = parent.BasicReadPorts
     original_transition = parent.check_intro_transition
     original_run_with_rom = parent.run_with_rom
@@ -243,6 +243,8 @@ def check(*, steer_negative_xy=False):
                         assert cpu.registers[SP] == noise_event['SP']
                         noise_event.update(target_PC=0x6054,
                             branch_condition_confirmed=True, noise_body_executed=False)
+                        if on_mode_exit is not None:
+                            on_mode_exit(cpu, noise_event)
                         raise FlightModeExit(noise_event)
                     if gate_event is not None:
                         gate_event['after'] = cpu.memory[0xE310]

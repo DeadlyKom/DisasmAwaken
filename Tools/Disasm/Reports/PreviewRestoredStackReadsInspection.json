@@ -1,0 +1,379 @@
+{
+  "passed": true,
+  "producer_sha256": "7278c98121896e8df8b4c2e5b04c2a7e457786c8b7c7dd3e0a061a5ca361e415",
+  "dependency_sha256": {
+    "InspectPreviewFaceTraversalStack.py": "83adaf69a79a4c40909b12dc4f5d51a53d00b4d2f1f9d27ae48d017cb5917e2c",
+    "InspectPreviewMatrixStackDomains.py": "941b612d5f99d5ec1c1dd55fbad3bda2349e8f889898c44b904a2a0f154a9522",
+    "InspectPreviewClipArithmeticStackDomains.py": "d76ae0545e9534c2f5d862a264ff9c0d2dbc617ec55a12a9438ee8fd850e8cc7",
+    "InspectPreviewModelGroupStack.py": "7f2d2f237a7e43538ebbb520ca9068d02709d6d9b8832905e1f4eaba1bf36ec1",
+    "InspectPreviewFrameStack.py": "80870f31756b5a85aec681a0c1c4b2cd0b4e4d18269661a3e4ca866fa610f092"
+  },
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "traversal_report_sha256": "95dde96fe5a93635d842bb531a4cf6782009345951de05fbe5697d648c50b340",
+  "roots": [
+    {
+      "name": "ProjectPreviewVertexGroup_restored",
+      "entry": 55560,
+      "sufficient_entry_SP_interval": [
+        16384,
+        49150
+      ],
+      "read_PCs": [
+        55827
+      ],
+      "full_protocol_sha256": "b75b775e78ab2818a8d5f91d894a3a7ad2acc7af1dde7eee7333dd5ccf339bc9"
+    },
+    {
+      "name": "ProjectPlanarModelGroups",
+      "entry": 55321,
+      "sufficient_entry_SP_interval": [
+        16390,
+        49150
+      ],
+      "read_PCs": [
+        55373,
+        55386
+      ],
+      "full_protocol_sha256": "980b9832da22a9555dc6f0d60aa0f0e96e1772350921ae12f3df617be48ee951"
+    },
+    {
+      "name": "ProjectPreviewModelGroups",
+      "entry": 55446,
+      "sufficient_entry_SP_interval": [
+        16390,
+        49150
+      ],
+      "read_PCs": [
+        55469,
+        55482
+      ],
+      "full_protocol_sha256": "1317d776129e1713136c992344b862a5afeab63ffa224dd6ab0e589e4ef97d2d"
+    },
+    {
+      "name": "RenderPreviewQueue",
+      "entry": 61169,
+      "sufficient_entry_SP_interval": [
+        16410,
+        49150
+      ],
+      "read_PCs": [
+        61269,
+        61273
+      ],
+      "full_protocol_sha256": "ef80bda83328cbdef34da9e45ceedb19c7511bec3743d8f2f54994595f44f176"
+    },
+    {
+      "name": "BuildPreviewQueue_temporary",
+      "entry": 60456,
+      "sufficient_entry_SP_interval": [
+        16388,
+        49150
+      ],
+      "read_PCs": [
+        60798,
+        60818,
+        60835,
+        60836
+      ],
+      "full_protocol_sha256": "998908f3fda0b617fe1b8a9f28c4b0118b0277e98b4cfa6b37641c865759db92"
+    },
+    {
+      "name": "RenderPreviewFrame",
+      "entry": 57471,
+      "sufficient_entry_SP_interval": [
+        16412,
+        49150
+      ],
+      "read_PCs": [
+        57524
+      ],
+      "full_protocol_sha256": "e35c56a9d52cf1d1ccca1a6b36b53e99ccd3e9585e176ac2ccc0700ea8fda89f"
+    }
+  ],
+  "read_PCs": [
+    55373,
+    55386,
+    55469,
+    55482,
+    55827,
+    57524,
+    60798,
+    60818,
+    60835,
+    60836,
+    61269,
+    61273
+  ],
+  "conditional_absolute_read_bounds": [
+    16384,
+    49151
+  ],
+  "generator_protocol": {
+    "abstract_states": 132,
+    "visited": [
+      55560,
+      55564,
+      55567,
+      55570,
+      55573,
+      55576,
+      55577,
+      55578,
+      55581,
+      55583,
+      55585,
+      55587,
+      55589,
+      55590,
+      55592,
+      55595,
+      55596,
+      55598,
+      55601,
+      55602,
+      55605,
+      55606,
+      55608,
+      55609,
+      55610,
+      55612,
+      55613,
+      55616,
+      55617,
+      55620,
+      55621,
+      55623,
+      55626,
+      55627,
+      55629,
+      55632,
+      55634,
+      55636,
+      55639,
+      55640,
+      55641,
+      55643,
+      55645,
+      55647,
+      55648,
+      55650,
+      55651,
+      55653,
+      55654,
+      55656,
+      55658,
+      55661,
+      55662,
+      55665,
+      55666,
+      55669,
+      55670,
+      55673,
+      55676,
+      55677,
+      55679,
+      55681,
+      55683,
+      55685,
+      55687,
+      55690,
+      55693,
+      55695,
+      55697,
+      55699,
+      55700,
+      55702,
+      55703,
+      55704,
+      55706,
+      55707,
+      55709,
+      55712,
+      55715,
+      55717,
+      55719,
+      55722,
+      55725,
+      55728,
+      55730,
+      55732,
+      55735,
+      55738,
+      55741,
+      55743,
+      55745,
+      55748,
+      55751,
+      55753,
+      55756,
+      55758,
+      55761,
+      55764,
+      55767,
+      55769,
+      55771,
+      55774,
+      55777,
+      55780,
+      55782,
+      55784,
+      55787,
+      55790,
+      55793,
+      55795,
+      55797,
+      55800,
+      55803,
+      55806,
+      55808,
+      55810,
+      55813,
+      55816,
+      55819,
+      55820,
+      55821,
+      55824,
+      55827
+    ],
+    "projector_transfer_sites": [
+      55690,
+      55712,
+      55722,
+      55735,
+      55748,
+      55761,
+      55774,
+      55787,
+      55800,
+      55813
+    ],
+    "captured_normal_SP_at": 55560,
+    "restore_operand": 55825,
+    "restore_instruction": 55824,
+    "normal_stack_writes": [],
+    "exit_SP_delta": 2,
+    "required_projector_contract": "return to input HL, work SP increases by five, saved normal SP is not overwritten"
+  },
+  "saved_queue_stack_capture": {
+    "capture_sites": [
+      60579
+    ],
+    "first_work_SP_sites": [
+      60592
+    ],
+    "visited": [
+      60456,
+      60459,
+      60462,
+      60465,
+      60468,
+      60471,
+      60473,
+      60475,
+      60476,
+      60479,
+      60482,
+      60484,
+      60486,
+      60487,
+      60490,
+      60493,
+      60495,
+      60497,
+      60498,
+      60501,
+      60504,
+      60506,
+      60508,
+      60509,
+      60512,
+      60515,
+      60517,
+      60519,
+      60520,
+      60523,
+      60526,
+      60528,
+      60530,
+      60531,
+      60534,
+      60537,
+      60539,
+      60541,
+      60542,
+      60545,
+      60548,
+      60550,
+      60552,
+      60553,
+      60556,
+      60559,
+      60561,
+      60563,
+      60564,
+      60567,
+      60570,
+      60573,
+      60576,
+      60579,
+      60583,
+      60592
+    ],
+    "all_paths_capture_unmodified_entry_SP": true
+  },
+  "temporary_queue_frame": {
+    "abstract_states": 40,
+    "reads": {
+      "ED7E": [
+        [
+          -4,
+          -3,
+          60775
+        ]
+      ],
+      "ED92": [
+        [
+          -4,
+          -3,
+          60799
+        ]
+      ],
+      "EDA3": [
+        [
+          -4,
+          -3,
+          60775
+        ],
+        [
+          -4,
+          -3,
+          60799
+        ],
+        [
+          -4,
+          -3,
+          60819
+        ]
+      ],
+      "EDA4": [
+        [
+          -2,
+          -1,
+          60774
+        ]
+      ]
+    },
+    "restore_PC": 60770,
+    "saved_operand": 61167
+  },
+  "saved_normal_SP_operands_and_external_return_words_preserved_required": true,
+  "valid_projector_continuations_scale_1_to_6_and_C6_work_cursor_required": true,
+  "build_reaches_EEEE_and_all_callee_return_contracts_required": true,
+  "no_interfering_IRQ_including_after_original_EI_required": true,
+  "all_actual_caller_SP_values_termination_and_global_preconditions_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

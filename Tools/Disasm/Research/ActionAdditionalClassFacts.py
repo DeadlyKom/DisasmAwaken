@@ -201,8 +201,8 @@ def name_operands(region,function_address,operation):
                              ('#40','@ActionClassSetupConst.GateMinimum'),('#03','@ActionClassSetupConst.HighLimit')):
         operation=operation.replace('CP '+literal,'CP '+constant)
     operation=operation.replace('(#9BCD)','(@ActionPreferredChanceState.StatusCode)')
-    for value,constant in ((1,'@ActionClass9Const.DefaultCode'),(2,'@ActionClass0Const.RecordCode'),(18,'@ActionClassSetupConst.Class8State')):
+    for value,constant in ((1,'@ActionClass9Const.WideVectorState'),(2,'@ActionClass0Const.LinkedState'),(18,'@ActionClassSetupConst.Class8State')):
         operation=operation.replace(f'(IX + @FActionRecord.StateCode), #{value:02X}',f'(IX + @FActionRecord.StateCode), {constant}')
-    return (operation.replace('(IX + @FActionRecord.LinkedIndex), #FF','(IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex')
+    return (operation.replace('(IX + @FActionRecord.LinkedIndex), #FF','(IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex')
             .replace('(IX + @FActionRecord.LinkedIndex), #1A','(IX + @FActionRecord.LinkedIndex), @ActionRecordIndexConst.PlayerIndex')
             .replace('(IX + @FActionRecord.ClassCode), #00','(IX + @FActionRecord.ClassCode), @ActionRandomRecordConst.ClassZero'))

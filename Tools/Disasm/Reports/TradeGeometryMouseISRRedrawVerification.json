@@ -1,0 +1,1603 @@
+{
+  "passed": true,
+  "cases": 15,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "fb21f7f95d7c1786359a2d697fa2c70d1499623bc35bf0795f93d2daf3ef2300",
+  "source_sha256": {
+    "Interrupt": "bef0255c12c8b08dbf848038409ba4d11aab4baa4400e5928b3c6e92522ebfa3",
+    "PollMouse": "8e150ee273b9a77aab777f41ba37ba3a09aeb74af0ab0dde6f648e673c1aec85",
+    "ConfigureMouseButtons": "75493e2df825d1dcda0827218042ab4b5a8b66175f7c23dc3b5ffe0374afbe80",
+    "ReadMouseMotion": "bdea3d730e3487bbecfbdd9d14879b7851681316c12ca40e0ad178a98f5a7b1f",
+    "MergeActionInputs": "f65821a4f184df9a7da3b3d74d720723294b1a9d4808de7453dfb956a38b53ab",
+    "SaveTextWindow": "202884d0327d99177daec9a9b07faf8a7886729f0844be4a32e648ddec09ae39",
+    "DrawStationCounter": "3179e8c0979aa7c1b801a825b2df3ef356d4acc7d83692ea696c1773db602936",
+    "RestoreTextWindow": "9362e70a594703bb66c791790b3129747eb726b13aa7060da9d7b4b4067ecff7",
+    "DispatchInterfaceEvent": "4c0c3a007d2f7d96082bc9f4300908970c7d354cc71f55606d2eeb4e1020da17",
+    "TrackItemGeometry": "5204e3972d0db5e6e368420665c3dcb822192d4c0300ec69dca07d95bd4f6a61",
+    "ResizeGeometry": "327ccd1e04e5fb6d21304b0edd0bc4ca5454374a36e46f137d1e250658c4cde0",
+    "FinishGeometry": "cd308abe0fe148b8f520dc271f6ca72ba66443382ba4e28b36b0dec0c8ec31d1",
+    "RepaintItemCore": "a1ed4f3e9c3fa3750880903c1139bc984468a85fd619e8751226ef8ef3702540",
+    "RepaintAndFlag": "ef4cdcb3049493c0fa0a4ebdfed9844c5c31e219caf108a0eced8de903d028a0",
+    "HandleTradePanelClick": "b71f2cb5601c09124342579823c08efa4e4042ad6ba12857be8e430b869a620a",
+    "MainLoop": "95d6218fac47c84f4d81fd166831802be669d8a7894a1a3b119799d53cedc252",
+    "RebuildInterface": "deff982f12438dbe8c89fc6fde5850b50d4b2cf0c9e2e32f64523c2f8d0563ca",
+    "DrawTradePanel": "37fd88359bd2af35fbcaeb38c128619a01ee7e18ee3574552d7db8b239f705d4"
+  },
+  "helper_sha256": {
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a",
+    "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03"
+  },
+  "mode_counts": {
+    "visible": 15
+  },
+  "profiles": [
+    {
+      "after_draw": false,
+      "height": 3,
+      "CargoBase": 0,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        0
+      ],
+      "HoverRows": 0,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 65254
+    },
+    {
+      "after_draw": false,
+      "height": 3,
+      "CargoBase": 11,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        0
+      ],
+      "HoverRows": 0,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 65254
+    },
+    {
+      "after_draw": false,
+      "height": 3,
+      "CargoBase": 29,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        0
+      ],
+      "HoverRows": 0,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 16
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 65254
+    },
+    {
+      "after_draw": false,
+      "height": 11,
+      "CargoBase": 0,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        6
+      ],
+      "HoverRows": 6,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 102151
+    },
+    {
+      "after_draw": false,
+      "height": 11,
+      "CargoBase": 11,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        6
+      ],
+      "HoverRows": 6,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 105670
+    },
+    {
+      "after_draw": false,
+      "height": 11,
+      "CargoBase": 29,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        1
+      ],
+      "HoverRows": 1,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 8
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 81459
+    },
+    {
+      "after_draw": false,
+      "height": 19,
+      "CargoBase": 0,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        14
+      ],
+      "HoverRows": 14,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 133680
+    },
+    {
+      "after_draw": false,
+      "height": 19,
+      "CargoBase": 11,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        14
+      ],
+      "HoverRows": 14,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 147874
+    },
+    {
+      "after_draw": false,
+      "height": 19,
+      "CargoBase": 29,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        1
+      ],
+      "HoverRows": 1,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 81156
+    },
+    {
+      "after_draw": false,
+      "height": 23,
+      "CargoBase": 0,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        18
+      ],
+      "HoverRows": 18,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 154085
+    },
+    {
+      "after_draw": false,
+      "height": 23,
+      "CargoBase": 11,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        18
+      ],
+      "HoverRows": 18,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 165125
+    },
+    {
+      "after_draw": false,
+      "height": 23,
+      "CargoBase": 29,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        1
+      ],
+      "HoverRows": 1,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 252
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 81035
+    },
+    {
+      "after_draw": false,
+      "height": 24,
+      "CargoBase": 0,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        19
+      ],
+      "HoverRows": 19,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 160552
+    },
+    {
+      "after_draw": false,
+      "height": 24,
+      "CargoBase": 11,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        19
+      ],
+      "HoverRows": 19,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 169042
+    },
+    {
+      "after_draw": false,
+      "height": 24,
+      "CargoBase": 29,
+      "mode": "visible",
+      "tracker_entry": {
+        "SP": 32764,
+        "words": [
+          115,
+          34,
+          28785,
+          256,
+          62237
+        ]
+      },
+      "dispatcher_calls": 1,
+      "poll_calls": 1,
+      "dispatch_call_context": {
+        "A": 2,
+        "F": 2,
+        "C": 2,
+        "D": 0,
+        "PreviousAction": 2
+      },
+      "wrapper_opcodes": [
+        33
+      ],
+      "FinishCounts_input": [
+        1
+      ],
+      "HoverRows": 1,
+      "CargoRow": 255,
+      "EventEnabled": 1,
+      "tracker_HALT_wakeups": 2,
+      "actual_IRQ_returns": 4,
+      "initial_mouse_sources": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "mouse_port_reads": [
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 0
+        },
+        {
+          "port": 64223,
+          "value": 254
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        },
+        {
+          "port": 64223,
+          "value": 255
+        },
+        {
+          "port": 64479,
+          "value": 0
+        },
+        {
+          "port": 65503,
+          "value": 251
+        }
+      ],
+      "empty_MainLoop_callbacks": 2,
+      "internal_HALT_wakeups": 1,
+      "final_SP": 32768,
+      "operations": 80994
+    }
+  ],
+  "original_trade_renderer_and_rebuild_not_synthetic_wrappers": true,
+  "prepared_single_real_wrapper_list_and_game_values": true,
+  "original_default_draw_list_address": 62430,
+  "full_tracker_executed": true,
+  "frame_guard_prepared": false,
+  "generated_frame_guard_bytes_checked": true,
+  "tracker_initial_geometry": [
+    0,
+    0,
+    25,
+    19
+  ],
+  "tracker_capture_pointer": [
+    0,
+    144
+  ],
+  "tracker_motion_input": "mouse ports Y=(19-target_height)&255, bit0 pressed then released",
+  "from_original_MainLoop_dispatch_CALL": true,
+  "from_original_MainLoop_PollActions": true,
+  "from_original_MainLoop_HALT_and_mouse_ISR": true,
+  "action_AF_C_generated_by_original_Merge_and_MainLoop": true,
+  "model_entry": 39559,
+  "status_geometry_from_original_Saved_fields": true,
+  "prepared_poll_sources": null,
+  "previous_action_input": 0,
+  "outer_return_words_prepared": false,
+  "FlagsCache_prepared_by_original_dispatcher": true,
+  "tracker_input_frames_prepared_and_tracker_IRQ_not_executed": false,
+  "mouse_port_samples_prepared_physical_device_not_attached": true,
+  "background_bank_fixture_zero_not_original_generated_background": true,
+  "internal_HALT_wakeup_assumed_balanced_without_ISR": false,
+  "actual_station_IM2_ISR_executed": true,
+  "music_disabled_in_real_IRQ_profile": true,
+  "actual_IM2_ISR_return_count": 60,
+  "IRQ_delivery_only_at_internal_HALTs": false,
+  "IRQ_delivery_only_at_explicit_HALTs": true,
+  "outer_operation_count_excludes_steps_inside_IRQ_wake_helper": true,
+  "stopped_before_MainLoop_HALT_periodic_and_hover": false,
+  "stopped_before_next_MainLoop_HALT": true,
+  "initial_MainLoop_empty_periodic_and_hover_callbacks_executed": true,
+  "complete_independent_bitmap_or_all_state_proof_not_claimed": true,
+  "assembly_executed": false,
+  "native_execution": false,
+  "baseline_comparison": {
+    "passed": true,
+    "report_sha256": "5017458721631d0b24b2d3efac7a919f247aa411c5bc77a98c9968f4d114f558",
+    "compared_profiles": 15,
+    "compared_fields": [
+      "after_draw",
+      "height",
+      "CargoBase",
+      "mode",
+      "wrapper_opcodes",
+      "FinishCounts_input",
+      "HoverRows",
+      "CargoRow",
+      "EventEnabled",
+      "internal_HALT_wakeups",
+      "tracker_HALT_wakeups",
+      "tracker_entry",
+      "dispatcher_calls",
+      "poll_calls",
+      "dispatch_call_context",
+      "final_SP"
+    ],
+    "full_screen_CPU_or_pointer_state_equality_not_claimed": true
+  }
+}

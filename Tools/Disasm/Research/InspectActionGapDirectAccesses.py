@@ -147,7 +147,7 @@ def inspect():
             literal=immediate.fullmatch(row['operation'])
             if literal and (int(literal[2],16) in target or ((int(literal[2],16)+1)&65535) in target):
                 literals.append(dict(region=phase['name'],instruction=row))
-    assert checked==50957 and hits==[]
+    assert checked==50959 and hits==[]
     assert {(row['region'],row['instruction']['address']) for row in literals}=={
         ('Music',0xE310),('Action',0x6768),('Action',0x6C7E),('Action',0x734C),
         ('Action',0x736A),('Action',0x7388),('Action',0xE7B2)}

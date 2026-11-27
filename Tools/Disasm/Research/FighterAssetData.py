@@ -70,10 +70,31 @@ FIELDS = {
 TYPES = {kind: tuple(size for _, size, _ in fields) for kind, fields in FIELDS.items()}
 
 
+def action_symbols():
+    """Чтение числовых EQU подтверждённых действий из общего ASM-раздела констант."""
+    text = (ROOT / 'Includes/Const/Include.inc').read_text('utf-8')
+    code = '\n'.join(line.partition(';')[0] for line in text.splitlines())
+    blocks = re.findall(r'^\s*module ArchiveFighterAction\s*$(.*?)^\s*endmodule\s*$', code, re.M | re.S)
+    assert len(blocks) == 1
+    values = {}
+    for line in blocks[0].splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r'\s*(\w+)\s+equ\s+#([0-9A-Fa-f]+)\s*', line)
+        assert match, line
+        key = ('ArchiveFighterAction.' + match[1]).upper()
+        assert key not in values
+        value = int(match[2], 16)
+        assert 0 <= value < 36
+        values[key] = value
+    return values
+
+
 def parse(text):
     code = '\n'.join(line.partition(';')[0] for line in text.splitlines())
     pattern = r'(\w+):\s+(FFighterPose\w+)\s*\{([^}]+)\}'
     raw, labels = bytearray(), {}
+    actions = None
     for match in re.finditer(pattern, code):
         assert match[1] not in labels
         labels[match[1]] = len(raw)
@@ -81,8 +102,14 @@ def parse(text):
         values = [value.strip() for value in match[3].split(',')]
         assert len(values) == len(sizes)
         for value, size in zip(values, sizes):
-            assert re.fullmatch(r'#[0-9A-Fa-f]+', value)
-            raw.extend(int(value[1:], 16).to_bytes(size, 'little'))
+            if re.fullmatch(r'#[0-9A-Fa-f]+', value):
+                number = int(value[1:], 16)
+            else:
+                assert re.fullmatch(r'@?ArchiveFighterAction\.\w+', value, re.I), value
+                if actions is None:
+                    actions = action_symbols()
+                number = actions[value.lstrip('@').upper()]
+            raw.extend(number.to_bytes(size, 'little'))
     return bytes(raw), labels
 
 

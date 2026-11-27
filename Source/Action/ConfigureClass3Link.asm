@@ -50,8 +50,8 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 LD A, R
                 CP @ActionClassSetupConst.EarlyRLimit
                 ; Обновление StateCode=02 и LinkedIndex=FF до обеих ветвей.
-                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.RecordCode
-                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.DefaultIndex
+                LD (IX + @FActionRecord.StateCode), @ActionClass0Const.LinkedState
+                LD (IX + @FActionRecord.LinkedIndex), @ActionClass9Const.NoLinkIndex
                 JR C, @Action.ConfigureClass3Link.TryCode26                     ; переход, если прочитанный R меньше текущего Class3RLimit, проверить специальный код 26
 
                 ; Поиск первого класса 5 либо 14 на обычной ветви R не меньше текущего Class3RLimit.

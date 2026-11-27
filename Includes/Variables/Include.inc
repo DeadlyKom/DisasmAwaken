@@ -733,7 +733,7 @@ MinY5           equ #E74E                                                       
                 endmodule
 
                 module D3DPreviewState
-ThirdCoordinate equ #CDC4                                                       ; третье слово позиции записи, единицы ещё не установлены
+ThirdCoordinate equ #CDC4                                                       ; третья координата во внутренних единицах слова, управление допускает 512..4095
                 assert ThirdCoordinate == @PreviewObjectHeader.Value.Third
 ModelOffset     equ #CDC6                                                       ; байтовое смещение модели в исходной записи просмотра
                 assert ModelOffset == @PreviewObjectHeader.Value.ModelOffset

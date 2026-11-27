@@ -63,9 +63,14 @@ def inspect():
     assert covered == pending
     inventory_bytes = (reports / 'PreviewStackWriterCoverageInspection.json').read_bytes()
     inventory = json.loads(inventory_bytes)
-    assert inventory['passed'] and inventory['control_flow_sha256'] == sha256(flow_bytes).hexdigest()
+    # Проверка старого инвентаря через точную дельту двух RET, его область D3D не изменялась.
+    from StationLegacyReturnPublication import inspect_delta
+    publication = inspect_delta()
+    assert inventory['passed'] and inventory['control_flow_sha256'] in {
+        sha256(flow_bytes).hexdigest(), publication['previous_control_flow_sha256']}
     assert inventory['potential_stack_write_sites'] == 340
     result = dict(passed=True, original_disk_sha256=manifest['sha256'],
+        legacy_return_publication=publication,
         source_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         stack_helper_sha256=sha256((Path(__file__).parent / 'InspectPreviewTextPrintStack.py').read_bytes()).hexdigest(),
         control_flow_sha256=sha256(flow_bytes).hexdigest(), functions_sha256=sha256(functions_bytes).hexdigest(),

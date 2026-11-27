@@ -1,0 +1,713 @@
+{
+  "passed": true,
+  "producer_sha256": "e111eb8042b1d1b489116a4aa864d24447504c551e58b593e720d3d0e05214a4",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "coverage_summary_sha256": "c96aee42cf419cda544417aa59191605ae960ba655264d1746a08d3cd67292db",
+  "dependency_report_sha256": {
+    "PreviewAngleStackDomainsInspection.json": "fef5b39c9efcdd00f6364cd6e67944db4fde201206e4e0242848fde73f8553b5",
+    "PreviewClassifierStackDomainsInspection.json": "c8c31d0a31741128e8e7df04995a094f1fe8a2df9661028c6b2c3cb424c98d4d",
+    "PreviewClipArithmeticStackDomainsInspection.json": "f2c8387604ecb76a95865b9bd3bd965a992d1329b0df387ebe9849450764d2e0",
+    "PreviewClipCaseStackDomainsInspection.json": "f8b77df7a94f5fd7d991ca854d137c161e416af018da7ed5c13422baaa367dfb",
+    "PreviewClipDispatcherStackInspection.json": "d5d72cc30d774c467696e87eb524f7b78eaae80856d75835bede34f574c7666e",
+    "PreviewFaceTraversalStackInspection.json": "64a6e1dba05b9857c80fd9237ad7bee5a93297e09e78f85aca9e42f3d86eff20",
+    "PreviewFrameStackInspection.json": "351dd8665e244f85503d66335b1df4b48446c4a8bf3a658a7d05f3eed3362892",
+    "PreviewMatrixStackDomainsInspection.json": "141a8dd895c9c53f097c369b4b401c5e845750fec6249f33514ad9e767e47539",
+    "PreviewModelGroupStackInspection.json": "49224829333a0d0877b456624cfd0985f1bb83b2bb9d8b2c26beb62314a16fa1",
+    "PreviewPolygonClipStackInspection.json": "52b1e3397fb485d280fb1cc779033fdd7fce331fb24816ee40f4bc619b9d1c81",
+    "PreviewPriceStackInspection.json": "ce13903659f48cffe0641d857b91703b8a0983df9b2d1564bda1dd72e48ce764",
+    "PreviewQueueRenderStackInspection.json": "0d2c13c2cbdfa8305ef880e7de7ef696f62bdb46019eec9c1975ec71d13af70e",
+    "PreviewSetupStackDomainsInspection.json": "1de2e9f3a93de5aa5ae95deae9170f3d64880351c69f57aa82f1fad05dde6f00",
+    "PreviewTextCountStackInspection.json": "8f20c6fe87b7470e22fdd8da13c71b3df83b551ff84d0d6a202afc1aa599dfe6",
+    "PreviewTextPrintStackInspection.json": "26f16efb4f5c7b0a75570aeb4079d7ef9257e3b715b487ce0a3bf3090b2608a0",
+    "PreviewVertexProductStackDomainsInspection.json": "82ed829df50d5ba8f9f28889e95f5c67e474e23d5d070ce50c01b21751fc4442"
+  },
+  "target": 52986,
+  "registered_stack_write_positions": 340,
+  "conditionally_excluded_positions": 340,
+  "pending_local_positions": 0,
+  "contexts": [
+    {
+      "name": "InsertPreviewQueue",
+      "writer_PCs": [
+        61140,
+        61141,
+        61145,
+        61149,
+        61153,
+        61158,
+        61162
+      ],
+      "domains": [
+        [
+          50931,
+          51198
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewAngleStackDomainsInspection.json",
+      "sufficient_SP_conditions": null
+    },
+    {
+      "name": "BuildPreviewQueue_own_pushes",
+      "writer_PCs": [
+        60774,
+        60775,
+        60799,
+        60819
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewAngleStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16388,
+        49150
+      ]
+    },
+    {
+      "name": "ProjectPreviewVertex",
+      "writer_PCs": [
+        56042,
+        56248,
+        56260,
+        56263,
+        56273
+      ],
+      "domains": [
+        [
+          50682,
+          50942
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewAngleStackDomainsInspection.json",
+      "sufficient_SP_conditions": null
+    },
+    {
+      "name": "FillPreviewPolygon_borrowed_SP",
+      "writer_PCs": [
+        53901,
+        53902,
+        53948,
+        54041,
+        54097,
+        54150,
+        54240
+      ],
+      "domains": [
+        [
+          65498,
+          65503
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewAngleStackDomainsInspection.json",
+      "sufficient_SP_conditions": null
+    },
+    {
+      "name": "ComputePreviewFaceOrientation_with_multiplier",
+      "writer_PCs": [
+        57254,
+        57255,
+        57309,
+        57331,
+        57338,
+        57341,
+        57344,
+        57345,
+        57347,
+        59499
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewAngleStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16396,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewClassifierStackDomainsInspection",
+      "writer_PCs": [
+        56831,
+        57158
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewClassifierStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16386,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewClipArithmeticStackDomainsInspection",
+      "writer_PCs": [
+        58876,
+        58907,
+        58938,
+        58969,
+        58980,
+        59004,
+        59055,
+        59079,
+        59130,
+        59154,
+        59223,
+        59247
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewClipArithmeticStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16390,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewClipCaseStackDomainsInspection",
+      "writer_PCs": [
+        57836,
+        57839,
+        57842,
+        57848,
+        57862,
+        57865,
+        57868,
+        57874,
+        57888,
+        57891,
+        57894,
+        57900,
+        57914,
+        57917,
+        57920,
+        57926,
+        57940,
+        57946,
+        57952,
+        57955,
+        57958,
+        57964,
+        57970,
+        57973,
+        57976,
+        57982,
+        57988,
+        57994,
+        57997,
+        58000,
+        58006,
+        58012,
+        58019,
+        58022,
+        58025,
+        58031,
+        58037,
+        58043,
+        58049,
+        58052,
+        58055,
+        58061,
+        58067,
+        58070,
+        58073,
+        58079,
+        58085,
+        58092,
+        58095,
+        58098,
+        58104,
+        58110,
+        58113,
+        58116,
+        58122,
+        58128,
+        58134,
+        58140,
+        58143,
+        58146,
+        58152,
+        58158,
+        58161,
+        58164,
+        58170,
+        58176,
+        58183,
+        58189,
+        58192,
+        58195,
+        58201,
+        58204,
+        58210,
+        58213,
+        58216,
+        58222,
+        58228,
+        58231,
+        58237,
+        58240,
+        58243,
+        58256,
+        58259,
+        58265,
+        58272,
+        58275,
+        58278,
+        58291,
+        58297,
+        58314,
+        58320,
+        58323,
+        58326,
+        58332,
+        58335,
+        58341,
+        58344,
+        58347,
+        58360,
+        58366,
+        58369,
+        58372,
+        58385,
+        58388,
+        58394,
+        58397,
+        58400,
+        58406,
+        58409,
+        58426,
+        58433,
+        58436,
+        58439,
+        58452,
+        58458,
+        58464,
+        58467,
+        58470,
+        58483,
+        58489,
+        58495,
+        58501,
+        58504,
+        58507,
+        58513,
+        58519,
+        58522,
+        58525,
+        58531,
+        58537,
+        58543,
+        58546,
+        58549,
+        58555,
+        58561,
+        58564,
+        58570,
+        58573,
+        58576,
+        58582,
+        58585,
+        58591,
+        58598,
+        58601,
+        58604,
+        58617,
+        58620,
+        58637,
+        58640,
+        58643,
+        58649,
+        58652,
+        58658,
+        58661,
+        58664,
+        58677,
+        58683,
+        58689,
+        58695,
+        58698,
+        58701,
+        58714,
+        58720,
+        58727,
+        58730,
+        58733,
+        58746,
+        58749,
+        58755,
+        58758,
+        58761,
+        58774,
+        58780,
+        58786,
+        58793,
+        58796,
+        58799,
+        58805,
+        58808,
+        58814,
+        58817,
+        58820,
+        58833,
+        58850
+      ],
+      "domains": [
+        [
+          16384,
+          49143
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewClipCaseStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16392,
+        49144
+      ]
+    },
+    {
+      "name": "PreviewClipDispatcherStackInspection",
+      "writer_PCs": [
+        60164,
+        60165,
+        60166
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewClipDispatcherStackInspection.json",
+      "sufficient_SP_conditions": [
+        16398,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewFaceTraversalStackInspection",
+      "writer_PCs": [
+        54299,
+        56306,
+        56316,
+        56369,
+        56375,
+        56378,
+        56486,
+        56487,
+        56575,
+        56621,
+        56623,
+        56664,
+        56712,
+        56801,
+        56802,
+        56819
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ],
+        [
+          16384,
+          49149
+        ],
+        [
+          65498,
+          65503
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewFaceTraversalStackInspection.json",
+      "sufficient_SP_conditions": [
+        {
+          "entry": 56655,
+          "interval": [
+            16398,
+            49150
+          ]
+        },
+        {
+          "entry": 56297,
+          "interval": [
+            16406,
+            49150
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PreviewFrameStackInspection",
+      "writer_PCs": [
+        57517,
+        57521
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewFrameStackInspection.json",
+      "sufficient_SP_conditions": [
+        16412,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewMatrixStackDomainsInspection",
+      "writer_PCs": [
+        54632,
+        54645,
+        54663,
+        54682,
+        54695,
+        54713,
+        54732,
+        54745,
+        54763,
+        54789,
+        54803,
+        54822,
+        54842,
+        54856,
+        54875,
+        54895,
+        54909,
+        54928,
+        54961,
+        54969,
+        54988,
+        55008,
+        55016,
+        55035,
+        55055,
+        55063,
+        55082,
+        61377,
+        61387,
+        61395,
+        61402,
+        61405,
+        61424,
+        61432,
+        61439,
+        61442,
+        61461,
+        61468,
+        61471,
+        61490,
+        61498,
+        61505,
+        61508
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewMatrixStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16386,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewModelGroupStackInspection",
+      "writer_PCs": [
+        55366,
+        55382,
+        55383,
+        55462,
+        55478,
+        55479
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewModelGroupStackInspection.json",
+      "sufficient_SP_conditions": [
+        16390,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewPolygonClipStackInspection",
+      "writer_PCs": [
+        57723,
+        57776,
+        57777,
+        57824
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewPolygonClipStackInspection.json",
+      "sufficient_SP_conditions": [
+        16398,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewPriceStackInspection",
+      "writer_PCs": [
+        57541,
+        57542,
+        57557,
+        57580,
+        57596,
+        57609,
+        57620
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewPriceStackInspection.json",
+      "sufficient_SP_conditions": [
+        16406,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewQueueRenderStackInspection",
+      "writer_PCs": [
+        61177,
+        61235,
+        61238,
+        61241,
+        61244,
+        61260,
+        61266
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewQueueRenderStackInspection.json",
+      "sufficient_SP_conditions": [
+        16410,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewSetupStackDomainsInspection",
+      "writer_PCs": [
+        57660,
+        57661,
+        57665
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewSetupStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16388,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewTextCountStackInspection",
+      "writer_PCs": [
+        57653,
+        57656
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewTextCountStackInspection.json",
+      "sufficient_SP_conditions": [
+        16408,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewTextPrintStackInspection",
+      "writer_PCs": [
+        57684,
+        57702,
+        57709
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewTextPrintStackInspection.json",
+      "sufficient_SP_conditions": [
+        16410,
+        49150
+      ]
+    },
+    {
+      "name": "PreviewVertexProductStackDomainsInspection",
+      "writer_PCs": [
+        55394,
+        55402,
+        55412,
+        55420,
+        55490,
+        55498,
+        55506,
+        55514,
+        55522,
+        55530,
+        55538,
+        55546,
+        55554
+      ],
+      "domains": [
+        [
+          16384,
+          49149
+        ]
+      ],
+      "source": "Tools/Disasm/Reports/PreviewVertexProductStackDomainsInspection.json",
+      "sufficient_SP_conditions": [
+        16386,
+        49150
+      ]
+    }
+  ],
+  "intersection_controls": 5,
+  "sufficient_intervals_inherited_not_memory_allocations": true,
+  "original_entries_saved_SP_frames_and_callee_contracts_required": true,
+  "IRQ_NMI_and_external_alias_corruption_excluded_by_precondition": true,
+  "all_actual_callers_and_global_preconditions_proved": false,
+  "generated_code_modified_operands_other_regions_and_global_unused_bits_proved": false,
+  "parent_CPU_series_reexecuted": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

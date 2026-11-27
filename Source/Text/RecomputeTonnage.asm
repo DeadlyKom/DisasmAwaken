@@ -9,11 +9,11 @@
                 ;   HL - индекс для ComputeWeightedLoad, при обычном выборе команды T содержит адрес обработчика C0DB
                 ;   доступны таблицы и изменяемые операнды по договору ComputeWeightedLoad, LANG выбран
                 ; Out:
-                ;   хвостовой вход NextCommand, байт по 9850 получает вычисленный A
+                ;   хвостовой вход NextCommand, PlayerSaveHeader.Entry.UsedTonnage получает вычисленный A
                 ;   HL, DE, BC, AF, AF альтернативного набора и три изменённых операнда по ComputeWeightedLoad
                 ;   HL, DE и BC альтернативного набора, IX, IY, I, IM и IFF сохранены, SP перед NextCommand равен входному
                 ; Corrupt:
-                ;   HL, DE, BC, AF, AF', R, поле загрузки 9850, SelectedRow, FirstWeight и SecondWeight
+                ;   HL, DE, BC, AF, AF', R, PlayerSaveHeader.Entry.UsedTonnage, SelectedRow, FirstWeight и SecondWeight
                 ;   четыре временных байта CPU-стека, возврат CALL и повторно используемое слово указателя таблицы
                 ; Note:
                 ;   собственный вклад равен 4 M1, полный R включает весь ComputeWeightedLoad, бит 7 сохраняется без IRQ и NMI
@@ -30,8 +30,8 @@
 Entry:          LD DE, #67AE
                 ; расчёт взвешенной суммы по входному HL, обычный диспетчер оставляет здесь адрес команды
                 CALL @Text.ComputeWeightedLoad.Entry
-                ; сохранение байтовой суммы, переносы выше восьмого разряда не сохраняются
-                LD (#9850), A
+                ; обновление используемого тоннажа байтовой суммой, переносы выше восьмого разряда не сохраняются
+                LD (@PlayerSaveHeader.Entry + FPlayerSaveHeader.UsedTonnage), A
                 JP @Text.NextCommand.Entry
 
                 endmodule

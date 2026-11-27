@@ -7,9 +7,9 @@
   "source_script_sha256": "48f91c38f078f9d97d295df1a64fc1950a9abba5fb0f718386c686686ec9f614",
   "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
   "documented_source_sha256": {
-    "Source/Action/RenderSceneFrame.asm": "38d5d059e95a31feb2dbf80c565aaf6dad6c3fe51d6378302ab8a330e7417520"
+    "Source/Action/RenderSceneFrame.asm": "953de24ac771a5ae971726860ae5ddd165cbf9a33fa4eba6207c6bdec788cef4"
   },
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_instructions": [
     {
       "PC": 57653,

@@ -28,30 +28,30 @@
                 ; -----------------------------------------
                 ; проверка, что разворот ещё не запрошен и не завершается
 Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
-                CP #22
+                CP @ArchiveFighterAction.TurnBegin
                 RET Z                                                           ; выход, если уже запрошено начало разворота
 
-                CP #23
+                CP @ArchiveFighterAction.TurnFinish
                 RET Z                                                           ; выход, если запрошено завершение разворота
 
                 ; проверка списка действий, допускающих немедленный переход
-                CP #00
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 0, запросить разворот сейчас
+                CP @ArchiveFighterAction.Idle
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие Idle, запросить разворот сейчас
 
-                CP #01
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 1, запросить разворот сейчас
+                CP @ArchiveFighterAction.WalkFwd
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие WalkFwd, запросить разворот сейчас
 
-                CP #02
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 2, запросить разворот сейчас
+                CP @ArchiveFighterAction.WalkBack
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие WalkBack, запросить разворот сейчас
 
-                CP #04
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 4, запросить разворот сейчас
+                CP @ArchiveFighterAction.DuckEnter
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие DuckEnter, запросить разворот сейчас
 
-                CP #09
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 9, запросить разворот сейчас
+                CP @ArchiveFighterAction.BlockStand
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие BlockStand, запросить разворот сейчас
 
-                CP #0B
-                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие 11, запросить разворот сейчас
+                CP @ArchiveFighterAction.BlockDuck
+                JR Z, @ArchiveEngine.RequestFighterTurn.TurnNow                 ; переход, если действие BlockDuck, запросить разворот сейчас
 
                 ; запоминание отложенного разворота
                 LD A, #01
@@ -59,7 +59,7 @@ Entry:          LD A, (IX + @FArchiveEngineFighter.Request)
                 RET
 
                 ; установка запроса начала разворота
-TurnNow:        LD A, #22
+TurnNow:        LD A, @ArchiveFighterAction.TurnBegin
                 LD (IX + @FArchiveEngineFighter.Request), A
                 RET
 

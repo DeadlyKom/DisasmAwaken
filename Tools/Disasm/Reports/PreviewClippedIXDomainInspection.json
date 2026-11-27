@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "producer_sha256": "548efa1f391b1cb5e5facc19b18fb954ae3c974517f99370da230eee7bcc1713",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "decoded_report_sha256": "a4177a454ecd4da3fdba28a629b1960f652542f6ffa88353cafdfbe5f66120b2",
+  "proof": {
+    "read_PCs": [
+      56456,
+      56459,
+      56466,
+      56469,
+      56476,
+      56507,
+      56510,
+      56517,
+      56520,
+      56528
+    ],
+    "visited_states": 87,
+    "address_domain": [
+      50688,
+      50947
+    ],
+    "direct_D3D_entries_do_not_bypass_IXH_load": true,
+    "dispatcher_IX_change_followed_by_saved_IX_restore": true
+  },
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "decoder_wrapper_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "indexed_load_CPU_cases": 2560,
+  "all_low_IX_bytes_checked": true,
+  "fixture_data_range": [
+    50688,
+    50947
+  ],
+  "all_fixture_RAM_preserved": true,
+  "dispatcher_normal_SP_restore_and_unmodified_saved_IX_required": true,
+  "valid_raster_modes_original_code_and_no_external_register_mutation_required": true,
+  "arbitrary_entries_IRQ_NMI_and_all_callee_preconditions_proved": false,
+  "CPU_execution": true,
+  "CPU_scope": "2560 isolated original indexed loads only",
+  "flat_64K_D3D_context": true,
+  "physical_bank_switching_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

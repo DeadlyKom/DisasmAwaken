@@ -2,7 +2,7 @@
   "passed": true,
   "method": "original_nonpixel_bodies_and_CPU_setup_bridge_to_pixel_domain",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
   "original_nonpixel_instructions_checked": 120,
   "direct_nonpixel_stores": [
     {
@@ -30,7 +30,7 @@
   "setup_stop_before_dispatch": 44809,
   "screen_address_and_route_formula_verified": true,
   "setup_writes_only_dispatch_operand": true,
-  "reused_pixel_proof_sha256": "e3b5748d04a68cb9c5aee8ab0e7b363f88823f8138c64a083c265c98b597e7fa",
+  "reused_pixel_proof_sha256": "ca76b0661edc6886d7f2422999e090b70f881464a32debcd75ff0aa05c8db33f",
   "pixel_write_domain_inclusive": [
     16384,
     22527

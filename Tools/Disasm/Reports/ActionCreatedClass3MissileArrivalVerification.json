@@ -1,0 +1,5176 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "dependency_sha256": {
+    "Tools/Disasm/Research/CheckCreatedClass3MissileArrival.py": "c055a2616cdaaaa19fe2d2a2e1885275f87165022a43ecc8e55a4fd26cf72b49",
+    "Tools/Disasm/Research/CheckCreatedState02BelowThreshold.py": "acb40efa91f1af78f69d7929a5139bc277e3e3a4648cd3888d4529c6e69ccb7b",
+    "Tools/Disasm/Research/CheckActionSpawnedClass3Threshold.py": "becfec15881eeefd730fd1d2e53fe6443c9a7257f9a66cd81a5d180f11b6cf7c",
+    "Tools/Disasm/Research/ReferenceActionArrivalState.py": "6a5bc507ffda78728a4c31816c06e28b66a61b53144d287bb8714ec375ca0375",
+    "Tools/Disasm/Research/ReferenceActionLargeClassEffect.py": "6b243d2bea762cdca700aba71dd9d3be610adf7de823f57277874f1001c93cf8",
+    "Tools/Disasm/Research/ReferenceActionLargeEffectChildren.py": "48b59c53019301f6f75641408f35c91d7c1a51f27df89c2c472ddbfdbc05ce96",
+    "Source/Action/ApproachTargetRecordAndResolve.asm": "139f42e21d33cb6a0ec5f68621a1d9941b3123c6da138bb924933f5f800505f9"
+  },
+  "creation_and_State02": {
+    "passed": true,
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "case": "missile_window_class3_success",
+    "dependency_sha256": {
+      "Tools/Disasm/Research/CheckCreatedState02BelowThreshold.py": "acb40efa91f1af78f69d7929a5139bc277e3e3a4648cd3888d4529c6e69ccb7b",
+      "Tools/Disasm/Research/CheckActionSpawnedClass3Threshold.py": "becfec15881eeefd730fd1d2e53fe6443c9a7257f9a66cd81a5d180f11b6cf7c",
+      "Tools/Disasm/Research/ReferenceActionFoldedRandom.py": "29f4d4760d52bedced7a089e35818413196e535b9445f2dee145a1285d709bb4",
+      "Tools/Disasm/Research/ReferenceActionRecordCodeStep.py": "3124c7a24bb8b9dc11970e0f53d87d3d2daf85bf06ec77ae6d39f1c061ac0592",
+      "Tools/Disasm/Research/CheckActionParameterActivation.py": "292b6bf620a5c0c7d5283e68d31b9f7333313c02bf87b1603bc8262411ce6920",
+      "Tools/Disasm/Research/CheckMusic.py": "617113ab02f416ee0621f7f9cb3836c40ddf2c4c9c8015ec61da7b5303fe2462",
+      "Source/Action/HandleLinkedTargetState.asm": "c6ef227ea58fa497d12397e5458ff2b9d2afcefb404fc471332e34e060e1fcd4",
+      "Source/Action/CheckAndToggleLinkedOverlay.asm": "6aacf692e8215f24958e604f43f6d542342e649d025151aa98eef27c538e3f5b",
+      "Source/Action/ToggleTargetOverlay.asm": "e78431011fdb984076c424143a75f976c8fa32f83b426aa4573fc04beb95f8ff",
+      "Source/Action/CheckMissileSpawnWindow.asm": "0ed616f0a3ebc08a5d81a4bbe34ccbcd318480068ed48e0073cefda826c4d382",
+      "Tools/Disasm/Reports/ControlFlow.json": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+      "Tools/Disasm/Reports/ModifiedCode.json": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8"
+    },
+    "prepared_Stream0_word": 471,
+    "prepared_Stream0_fold": 0,
+    "independent_expected_Stream0": {
+      "word": 35312,
+      "fold": 254,
+      "flags": 170,
+      "temporary": 65484,
+      "mixed_low": 35261,
+      "folded_carries": 0
+    },
+    "constructor_seed": null,
+    "created_class": 3,
+    "created_threshold": 70,
+    "additional_free_missile_slot_prepared_before_creation": true,
+    "profiles": [
+      {
+        "child": 41216,
+        "created_record": "34127f8180ff104000000201000000961e46036400ff0c0000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "final_record": "34127f8180ff1040ae74020100000096584603641eff0c0000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "candidate_missile_record_after": "34127f8180ff900000000800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "linked_target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "phases": [
+          {
+            "call": 1,
+            "instructions": 984,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 2,
+            "instructions": 993,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 3,
+            "instructions": 995,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 4,
+            "instructions": 996,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 5,
+            "instructions": 997,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 6,
+            "instructions": 998,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 7,
+            "instructions": 1002,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 8,
+            "instructions": 1001,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 9,
+            "instructions": 997,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 10,
+            "instructions": 1001,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 11,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 12,
+            "instructions": 1000,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 13,
+            "instructions": 1006,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 14,
+            "instructions": 1006,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 15,
+            "instructions": 1005,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 16,
+            "instructions": 998,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 17,
+            "instructions": 1005,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 18,
+            "instructions": 1005,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 19,
+            "instructions": 1007,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 20,
+            "instructions": 1001,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 21,
+            "instructions": 1005,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 22,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 23,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 24,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 25,
+            "instructions": 1002,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 26,
+            "instructions": 1000,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 27,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 28,
+            "instructions": 1002,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 29,
+            "instructions": 1002,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 30,
+            "instructions": 1002,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 31,
+            "instructions": 996,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 32,
+            "instructions": 978,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 33,
+            "instructions": 1004,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 34,
+            "instructions": 1008,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 35,
+            "instructions": 1010,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 36,
+            "instructions": 1010,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 37,
+            "instructions": 1014,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 38,
+            "instructions": 1006,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 39,
+            "instructions": 1010,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 40,
+            "instructions": 1010,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 41,
+            "instructions": 1015,
+            "writes": 136,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 42,
+            "instructions": 1002,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 43,
+            "instructions": 1006,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 44,
+            "instructions": 1001,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 45,
+            "instructions": 1007,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 46,
+            "instructions": 1009,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 47,
+            "instructions": 1005,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 48,
+            "instructions": 1003,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 49,
+            "instructions": 1007,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 50,
+            "instructions": 1007,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 51,
+            "instructions": 1009,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 52,
+            "instructions": 1001,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 53,
+            "instructions": 1002,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 54,
+            "instructions": 1004,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 55,
+            "instructions": 1006,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 56,
+            "instructions": 1004,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 57,
+            "instructions": 1002,
+            "writes": 135,
+            "threshold": [],
+            "byte11_events": [],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": false,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [],
+            "reached_missile_delay_check": false,
+            "reached_missile_creator": false,
+            "final_MissileDelay": 0,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          },
+          {
+            "call": 58,
+            "instructions": 1203,
+            "writes": 192,
+            "threshold": [
+              {
+                "HL": 35312,
+                "low": 240,
+                "threshold": 70
+              }
+            ],
+            "byte11_events": [
+              [
+                "read",
+                61970,
+                70
+              ]
+            ],
+            "overlay_returns": [],
+            "reached_overlay": false,
+            "reached_missile_window": true,
+            "independent_phase_step_checked": true,
+            "clipping_gate": [],
+            "missile_class_gate": [
+              {
+                "A": 3,
+                "F": 155
+              }
+            ],
+            "reached_missile_delay_check": true,
+            "reached_missile_creator": true,
+            "final_MissileDelay": 30,
+            "final_ClassCode": 3,
+            "screen_write_events": 0,
+            "final_StateCode": 2
+          }
+        ],
+        "instructions": 58369,
+        "writes": 7928,
+        "port_writes": [
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            17
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            20
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            19
+          ],
+          [
+            32765,
+            16
+          ]
+        ],
+        "visited": [
+          24808,
+          24811,
+          24812,
+          24815,
+          24816,
+          24817,
+          24818,
+          24821,
+          24824,
+          24827,
+          24830,
+          24833,
+          24836,
+          24837,
+          24838,
+          24842,
+          24845,
+          24848,
+          24851,
+          24855,
+          24858,
+          24861,
+          24864,
+          24867,
+          24868,
+          24871,
+          24875,
+          24879,
+          24883,
+          24884,
+          24887,
+          24888,
+          24890,
+          24891,
+          24893,
+          24894,
+          24895,
+          24898,
+          24899,
+          24900,
+          25163,
+          25164,
+          25165,
+          25166,
+          25169,
+          25172,
+          25175,
+          25177,
+          25179,
+          25182,
+          25184,
+          25186,
+          25187,
+          25188,
+          25189,
+          25192,
+          25195,
+          25196,
+          25197,
+          25198,
+          25203,
+          25204,
+          25206,
+          25208,
+          25211,
+          25212,
+          25214,
+          25220,
+          25222,
+          25224,
+          25226,
+          25227,
+          25230,
+          25233,
+          25234,
+          25235,
+          25236,
+          25239,
+          25241,
+          25242,
+          25245,
+          25246,
+          25249,
+          25250,
+          25252,
+          25258,
+          25260,
+          25264,
+          25265,
+          25268,
+          27910,
+          27912,
+          27913,
+          27916,
+          27917,
+          27919,
+          27920,
+          27924,
+          27927,
+          27928,
+          27931,
+          27933,
+          27934,
+          27938,
+          27941,
+          27942,
+          27945,
+          27947,
+          27951,
+          27954,
+          27957,
+          27959,
+          43803,
+          43804,
+          43807,
+          43809,
+          43810,
+          44360,
+          44361,
+          44363,
+          44366,
+          44369,
+          44370,
+          44372,
+          44375,
+          44376,
+          44377,
+          44378,
+          44380,
+          44382,
+          44384,
+          44386,
+          44388,
+          44389,
+          44391,
+          44392,
+          44393,
+          44394,
+          44395,
+          44398,
+          44399,
+          44400,
+          44401,
+          44402,
+          44403,
+          44404,
+          44406,
+          44408,
+          44410,
+          44412,
+          44413,
+          44415,
+          44416,
+          44417,
+          44418,
+          44419,
+          44422,
+          44423,
+          44424,
+          44425,
+          44428,
+          44429,
+          44431,
+          44432,
+          44433,
+          44434,
+          44436,
+          44438,
+          44440,
+          44442,
+          44443,
+          44445,
+          44446,
+          44447,
+          44448,
+          44449,
+          44452,
+          44453,
+          44458,
+          44459,
+          44460,
+          44462,
+          44463,
+          44466,
+          44467,
+          44468,
+          44470,
+          44580,
+          44581,
+          44582,
+          44583,
+          44584,
+          44586,
+          44588,
+          44589,
+          44590,
+          44591,
+          44592,
+          44593,
+          44594,
+          44595,
+          44598,
+          44599,
+          44601,
+          44603,
+          44605,
+          44606,
+          44607,
+          44608,
+          44609,
+          44610,
+          44611,
+          44612,
+          44613,
+          44615,
+          44616,
+          44618,
+          44619,
+          44621,
+          44622,
+          44624,
+          44625,
+          44626,
+          44627,
+          44628,
+          44631,
+          44632,
+          44634,
+          44635,
+          44638,
+          44640,
+          44642,
+          44646,
+          44648,
+          44659,
+          44662,
+          44663,
+          44664,
+          44665,
+          44667,
+          44668,
+          44670,
+          44672,
+          44674,
+          44675,
+          44677,
+          44679,
+          44681,
+          44682,
+          44684,
+          44686,
+          44688,
+          44689,
+          44691,
+          44712,
+          44714,
+          44716,
+          44717,
+          44718,
+          44719,
+          44720,
+          44721,
+          44722,
+          44723,
+          44724,
+          44734,
+          44735,
+          44738,
+          44739,
+          44740,
+          44742,
+          44743,
+          44745,
+          44747,
+          44749,
+          44750,
+          44752,
+          44754,
+          44756,
+          44757,
+          44759,
+          44761,
+          44763,
+          44764,
+          44766,
+          44768,
+          44770,
+          44771,
+          44773,
+          44775,
+          44777,
+          44778,
+          44780,
+          44787,
+          44789,
+          44791,
+          44792,
+          44793,
+          44794,
+          44795,
+          44796,
+          44797,
+          44799,
+          44802,
+          44803,
+          44804,
+          44806,
+          44807,
+          44809,
+          44811,
+          44839,
+          44841,
+          44842,
+          44843,
+          44846,
+          44848,
+          44849,
+          44850,
+          44851,
+          44852,
+          44853,
+          44854,
+          44855,
+          44856,
+          44865,
+          44866,
+          45124,
+          45126,
+          45128,
+          45129,
+          45130,
+          45132,
+          45133,
+          45134,
+          45136,
+          45137,
+          45138,
+          45140,
+          45141,
+          45143,
+          45144,
+          45145,
+          45147,
+          45149,
+          45150,
+          45151,
+          45152,
+          45153,
+          45155,
+          45156,
+          45157,
+          45159,
+          45161,
+          45163,
+          45164,
+          45166,
+          45167,
+          45168,
+          45169,
+          45170,
+          45171,
+          45172,
+          45173,
+          45176,
+          45178,
+          45180,
+          45181,
+          45183,
+          45184,
+          45185,
+          45186,
+          45187,
+          45188,
+          45189,
+          45190,
+          45192,
+          45194,
+          45196,
+          45197,
+          45199,
+          45200,
+          45201,
+          45202,
+          45203,
+          45204,
+          45205,
+          45206,
+          45208,
+          45209,
+          45211,
+          45212,
+          45213,
+          45214,
+          45215,
+          45216,
+          45217,
+          45218,
+          45220,
+          45229,
+          45232,
+          45234,
+          45236,
+          45237,
+          45239,
+          45240,
+          45241,
+          45242,
+          45243,
+          45244,
+          45245,
+          45246,
+          45248,
+          45250,
+          45252,
+          45253,
+          45255,
+          45256,
+          45257,
+          45258,
+          45259,
+          45260,
+          45261,
+          45262,
+          45264,
+          45265,
+          45267,
+          45268,
+          45269,
+          45270,
+          45271,
+          45272,
+          45273,
+          45274,
+          45276,
+          45285,
+          45288,
+          45289,
+          45290,
+          45291,
+          45293,
+          45294,
+          45296,
+          45297,
+          45298,
+          45299,
+          45300,
+          45301,
+          45303,
+          45304,
+          45306,
+          45308,
+          45309,
+          45310,
+          45311,
+          45312,
+          45313,
+          45314,
+          45315,
+          45316,
+          45317,
+          45318,
+          45319,
+          45320,
+          45321,
+          45322,
+          45323,
+          45324,
+          45325,
+          45326,
+          50932,
+          50933,
+          50934,
+          50935,
+          50937,
+          50939,
+          50940,
+          50941,
+          50942,
+          50943,
+          50944,
+          50945,
+          50946,
+          50948,
+          50950,
+          50951,
+          50952,
+          50953,
+          50954,
+          50955,
+          50956,
+          50957,
+          50958,
+          50959,
+          50960,
+          50963,
+          50964,
+          50965,
+          50968,
+          50971,
+          50975,
+          50976,
+          50977,
+          50980,
+          50981,
+          50984,
+          50985,
+          50988,
+          50989,
+          51014,
+          51016,
+          51018,
+          51020,
+          51022,
+          51024,
+          51026,
+          51028,
+          51030,
+          51032,
+          51034,
+          51036,
+          51038,
+          51040,
+          51042,
+          51044,
+          51046,
+          51048,
+          51050,
+          51052,
+          51054,
+          51056,
+          51058,
+          51060,
+          51062,
+          51064,
+          51066,
+          51068,
+          51070,
+          51072,
+          51074,
+          51076,
+          51078,
+          51080,
+          51082,
+          51084,
+          51086,
+          51088,
+          51090,
+          51092,
+          51098,
+          51100,
+          51102,
+          51104,
+          51106,
+          51108,
+          51110,
+          51112,
+          51114,
+          51116,
+          51118,
+          51120,
+          51122,
+          51128,
+          51130,
+          51132,
+          51134,
+          51136,
+          51138,
+          51140,
+          51142,
+          51144,
+          51146,
+          51148,
+          51150,
+          51152,
+          51153,
+          53548,
+          53549,
+          53550,
+          53551,
+          53553,
+          53562,
+          53563,
+          53564,
+          53567,
+          53569,
+          53571,
+          53572,
+          53573,
+          53574,
+          53575,
+          53577,
+          53578,
+          53580,
+          53581,
+          53583,
+          53584,
+          53586,
+          53587,
+          53589,
+          53590,
+          53592,
+          53593,
+          53595,
+          53598,
+          53599,
+          53600,
+          53601,
+          53602,
+          53604,
+          53605,
+          53606,
+          53607,
+          53608,
+          53610,
+          53611,
+          53612,
+          53613,
+          53614,
+          53616,
+          53617,
+          53618,
+          53619,
+          53620,
+          53622,
+          53623,
+          53624,
+          53625,
+          53626,
+          53628,
+          53629,
+          53630,
+          53631,
+          53632,
+          53634,
+          53635,
+          53636,
+          53637,
+          53638,
+          53639,
+          53640,
+          53641,
+          53644,
+          53645,
+          53648,
+          53650,
+          59038,
+          59039,
+          59042,
+          59043,
+          59045,
+          59046,
+          59047,
+          59049,
+          59051,
+          59053,
+          59055,
+          59057,
+          59059,
+          59060,
+          59061,
+          59062,
+          59064,
+          59065,
+          59068,
+          59069,
+          59070,
+          59071,
+          59073,
+          59074,
+          59077,
+          59078,
+          59079,
+          59080,
+          59082,
+          59084,
+          59085,
+          59087,
+          59088,
+          59233,
+          59236,
+          59237,
+          59244,
+          59245,
+          59248,
+          59251,
+          59252,
+          59253,
+          59255,
+          59256,
+          59259,
+          59262,
+          59265,
+          59268,
+          59271,
+          59274,
+          59277,
+          59280,
+          59283,
+          59284,
+          59288,
+          59291,
+          59293,
+          59333,
+          59336,
+          59338,
+          59339,
+          59340,
+          59341,
+          59344,
+          59347,
+          59350,
+          59353,
+          59356,
+          59359,
+          59362,
+          59365,
+          59368,
+          59371,
+          59372,
+          59376,
+          59379,
+          59382,
+          59385,
+          59388,
+          59391,
+          59395,
+          59491,
+          59494,
+          59496,
+          59809,
+          59813,
+          59816,
+          59818,
+          59821,
+          59823,
+          59825,
+          59828,
+          59830,
+          59831,
+          59834,
+          59838,
+          59839,
+          59841,
+          60137,
+          60140,
+          60143,
+          60146,
+          60149,
+          60150,
+          60152,
+          60155,
+          60156,
+          60157,
+          60158,
+          60159,
+          60160,
+          60161,
+          60162,
+          60163,
+          60166,
+          60169,
+          60172,
+          60175,
+          60176,
+          60178,
+          60188,
+          60189,
+          60192,
+          60195,
+          60198,
+          60201,
+          60202,
+          60204,
+          60214,
+          60215,
+          60216,
+          60217,
+          60219,
+          60220,
+          60221,
+          60222,
+          60274,
+          60275,
+          60278,
+          60424,
+          60425,
+          60426,
+          60427,
+          60428,
+          60429,
+          60430,
+          60431,
+          60432,
+          60433,
+          60434,
+          60435,
+          60437,
+          60438,
+          60440,
+          60441,
+          60443,
+          60444,
+          60446,
+          60447,
+          60449,
+          60450,
+          60452,
+          60453,
+          60454,
+          60455,
+          60456,
+          60457,
+          60458,
+          60459,
+          60461,
+          60462,
+          60464,
+          60465,
+          60467,
+          60468,
+          60470,
+          60471,
+          60472,
+          60473,
+          60474,
+          60476,
+          60477,
+          60478,
+          60480,
+          60482,
+          60483,
+          60484,
+          60486,
+          60488,
+          60489,
+          60490,
+          60491,
+          60492,
+          60493,
+          60494,
+          60495,
+          60496,
+          60497,
+          60498,
+          60499,
+          61688,
+          61691,
+          61693,
+          61694,
+          61697,
+          61700,
+          61703,
+          61705,
+          61708,
+          61711,
+          61714,
+          61717,
+          61718,
+          61719,
+          61722,
+          61725,
+          61728,
+          61731,
+          61733,
+          61735,
+          61738,
+          61740,
+          61742,
+          61746,
+          61749,
+          61752,
+          61755,
+          61756,
+          61814,
+          61817,
+          61820,
+          61822,
+          61825,
+          61828,
+          61830,
+          61901,
+          61904,
+          61913,
+          61916,
+          61919,
+          61922,
+          61923,
+          61932,
+          61935,
+          61938,
+          61941,
+          61942,
+          61945,
+          61949,
+          61952,
+          61953,
+          61956,
+          61957,
+          61958,
+          61961,
+          61963,
+          61966,
+          61969,
+          61970,
+          61973,
+          61986,
+          61988,
+          61991,
+          61992,
+          61994,
+          61997,
+          62000,
+          62002,
+          62005,
+          62008,
+          62009,
+          62012,
+          62015,
+          62018,
+          62020,
+          62023,
+          62024,
+          62025,
+          62028,
+          62037,
+          62040,
+          62041,
+          62044,
+          62047,
+          62050,
+          62053,
+          62056,
+          62059,
+          62060,
+          62061,
+          62062,
+          62063,
+          62066,
+          62067,
+          62071,
+          62073,
+          62077
+        ]
+      }
+    ],
+    "same_created_RAM_banks": true,
+    "child_fields_not_reinitialized_between_calls": true,
+    "all_handler_instruction_bytes_checked_against_disk_or_prior_registered_writes": true,
+    "external_call_frames_prepared": true,
+    "CONTROL_and_LOG_EXP_prepared": true,
+    "UpdateObjects_between_calls_executed": false,
+    "complete_game_loop_executed": false,
+    "IRQ_executed": false,
+    "assembly_executed": false,
+    "native_execution": false
+  },
+  "arrival": {
+    "passed": true,
+    "calls": 179,
+    "phases": [
+      {
+        "call": 1,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "34127f8180ff900000000800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "8011338290ff900102030800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 2,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "8011338290ff900102030800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "cc10e7829eff900204060800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 3,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "cc10e7829eff900204060800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "18109b83aaff900306090800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 4,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "18109b83aaff900306090800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "640f4f84b4ff9004080c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 5,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "640f4f84b4ff9004080c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "b00e0385bdff90050a0f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 6,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "b00e0385bdff90050a0f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "fc0db785c5ff90060c120800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 7,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "fc0db785c5ff90060c120800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "480d6b86ccff90070e150800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 8,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "480d6b86ccff90070e150800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "940c1f87d2ff900810180800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 9,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "940c1f87d2ff900810180800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "e00bd387d7ff9009121b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 10,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "e00bd387d7ff9009121b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "2c0b8788dcff900a141e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 11,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "2c0b8788dcff900a141e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "780a3b89e0ff900b16210800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 12,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "780a3b89e0ff900b16210800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "c409ef89e4ff900c18240800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 13,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "c409ef89e4ff900c18240800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1009a38ae7ff900d1a270800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 14,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1009a38ae7ff900d1a270800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "5c08578beaff900e1c2a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 15,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "5c08578beaff900e1c2a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "a8070b8cecff900f1e2d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 16,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "a8070b8cecff900f1e2d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "f406bf8ceeff901020300800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 17,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "f406bf8ceeff901020300800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "4006738df0ff901122330800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 18,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "4006738df0ff901122330800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "8c05278ef2ff901224360800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 19,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "8c05278ef2ff901224360800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "d804db8ef3ff901326390800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 20,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "d804db8ef3ff901326390800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "24048f8ff4ff9014283c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 21,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "24048f8ff4ff9014283c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "70034390f5ff90152a3f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 22,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "70034390f5ff90152a3f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "bc02f790f6ff90162c420800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 23,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "bc02f790f6ff90162c420800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0802ab91f7ff90172e450800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 24,
+        "instructions": 177,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0802ab91f7ff90172e450800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "54015f92f8ff901830480800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 25,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "54015f92f8ff901830480800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "4a011393f9ff9019324b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 26,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "4a011393f9ff9019324b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "4101c793f9ff901a344e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 27,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "4101c793f9ff901a344e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "39017b94f9ff901b36510800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 28,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "39017b94f9ff901b36510800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "32012f95f9ff901c38540800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 29,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "32012f95f9ff901c38540800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "2c01e395f9ff901d3a570800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 30,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "2c01e395f9ff901d3a570800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "27019796f9ff901e3c5a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 31,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "27019796f9ff901e3c5a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "23014b97f9ff901f3e5d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 32,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "23014b97f9ff901f3e5d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1f01ff97f9ff902040600800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 33,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1f01ff97f9ff902040600800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1c01b398f9ff902142630800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 34,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1c01b398f9ff902142630800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "19016799f9ff902244660800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 35,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "19016799f9ff902244660800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "16011b9af9ff902346690800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 36,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "16011b9af9ff902346690800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1401cf9af9ff9024486c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 37,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1401cf9af9ff9024486c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1201839bf9ff90254a6f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 38,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1201839bf9ff90254a6f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "1001379cf9ff90264c720800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 39,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "1001379cf9ff90264c720800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0e01eb9cf9ff90274e750800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 40,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0e01eb9cf9ff90274e750800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0d019f9df9ff902850780800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 41,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0d019f9df9ff902850780800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0c01539ef9ff9029527b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 42,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0c01539ef9ff9029527b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0b01079ff9ff902a547e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 43,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0b01079ff9ff902a547e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0a01bb9ff9ff902b56810800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 44,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0a01bb9ff9ff902b56810800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "09016fa0f9ff902c58840800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 45,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "09016fa0f9ff902c58840800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "080123a1f9ff902d5a870800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 46,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "080123a1f9ff902d5a870800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701d7a1f9ff902e5c8a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 47,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701d7a1f9ff902e5c8a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07018ba2f9ff902f5e8d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 48,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07018ba2f9ff902f5e8d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07013fa3f9ff903060900800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 49,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07013fa3f9ff903060900800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701f3a3f9ff903162930800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 50,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701f3a3f9ff903162930800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701a7a4f9ff903264960800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 51,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701a7a4f9ff903264960800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07015ba5f9ff903366990800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 52,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07015ba5f9ff903366990800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07010fa6f9ff9034689c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 53,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07010fa6f9ff9034689c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701c3a6f9ff90356a9f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 54,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701c3a6f9ff90356a9f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070177a7f9ff90366ca20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 55,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070177a7f9ff90366ca20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07012ba8f9ff90376ea50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 56,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07012ba8f9ff90376ea50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701dfa8f9ff903870a80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 57,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701dfa8f9ff903870a80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070193a9f9ff903972ab0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 58,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070193a9f9ff903972ab0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070147aaf9ff903a74ae0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 59,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070147aaf9ff903a74ae0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701fbaaf9ff903b76b10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 60,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701fbaaf9ff903b76b10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701afabf9ff903c78b40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 61,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701afabf9ff903c78b40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070163acf9ff903d7ab70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 62,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070163acf9ff903d7ab70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070117adf9ff903e7cba0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 63,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070117adf9ff903e7cba0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701cbadf9ff903f7ebd0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 64,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701cbadf9ff903f7ebd0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07017faef9ff904080c00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 65,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07017faef9ff904080c00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070133aff9ff904182c30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 66,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070133aff9ff904182c30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701e7aff9ff904284c60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 67,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701e7aff9ff904284c60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07019bb0f9ff904386c90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 68,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07019bb0f9ff904386c90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07014fb1f9ff904488cc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 69,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07014fb1f9ff904488cc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070103b2f9ff90458acf0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 70,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070103b2f9ff90458acf0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701b7b2f9ff90468cd20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 71,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701b7b2f9ff90468cd20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07016bb3f9ff90478ed50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 72,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07016bb3f9ff90478ed50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07011fb4f9ff904890d80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 73,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07011fb4f9ff904890d80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701d3b4f9ff904992db0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 74,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701d3b4f9ff904992db0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070187b5f9ff904a94de0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 75,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070187b5f9ff904a94de0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07013bb6f9ff904b96e10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 76,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07013bb6f9ff904b96e10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701efb6f9ff904c98e40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 77,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701efb6f9ff904c98e40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701a3b7f9ff904d9ae70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 78,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701a3b7f9ff904d9ae70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070157b8f9ff904e9cea0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 79,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070157b8f9ff904e9cea0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07010bb9f9ff904f9eed0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 80,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07010bb9f9ff904f9eed0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701bfb9f9ff9050a0f00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 81,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701bfb9f9ff9050a0f00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070173baf9ff9051a2f30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 82,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070173baf9ff9051a2f30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070127bbf9ff9052a4f60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 83,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070127bbf9ff9052a4f60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701dbbbf9ff9053a6f90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 84,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701dbbbf9ff9053a6f90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07018fbcf9ff9054a8fc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 85,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07018fbcf9ff9054a8fc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070143bdf9ff9055aaff0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 86,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070143bdf9ff9055aaff0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701f7bdf9ff9056ac020800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 87,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701f7bdf9ff9056ac020800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701abbef9ff9057ae050800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 88,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701abbef9ff9057ae050800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07015fbff9ff9058b0080800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 89,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07015fbff9ff9058b0080800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070113c0f9ff9059b20b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 90,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070113c0f9ff9059b20b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701c7c0f9ff905ab40e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 91,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701c7c0f9ff905ab40e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07017bc1f9ff905bb6110800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 92,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07017bc1f9ff905bb6110800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07012fc2f9ff905cb8140800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 93,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07012fc2f9ff905cb8140800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701e3c2f9ff905dba170800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 94,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701e3c2f9ff905dba170800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070197c3f9ff905ebc1a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 95,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070197c3f9ff905ebc1a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07014bc4f9ff905fbe1d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 96,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07014bc4f9ff905fbe1d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701ffc4f9ff9060c0200800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 97,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701ffc4f9ff9060c0200800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701b3c5f9ff9061c2230800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 98,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701b3c5f9ff9061c2230800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070167c6f9ff9062c4260800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 99,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070167c6f9ff9062c4260800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07011bc7f9ff9063c6290800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 100,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07011bc7f9ff9063c6290800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701cfc7f9ff9064c82c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 101,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701cfc7f9ff9064c82c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070183c8f9ff9065ca2f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 102,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070183c8f9ff9065ca2f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070137c9f9ff9066cc320800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 103,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070137c9f9ff9066cc320800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701ebc9f9ff9067ce350800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 104,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701ebc9f9ff9067ce350800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07019fcaf9ff9068d0380800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 105,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07019fcaf9ff9068d0380800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070153cbf9ff9069d23b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 106,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070153cbf9ff9069d23b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070107ccf9ff906ad43e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 107,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070107ccf9ff906ad43e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701bbccf9ff906bd6410800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 108,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701bbccf9ff906bd6410800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07016fcdf9ff906cd8440800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 109,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07016fcdf9ff906cd8440800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070123cef9ff906dda470800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 110,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070123cef9ff906dda470800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701d7cef9ff906edc4a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 111,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701d7cef9ff906edc4a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07018bcff9ff906fde4d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 112,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07018bcff9ff906fde4d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07013fd0f9ff9070e0500800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 113,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07013fd0f9ff9070e0500800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701f3d0f9ff9071e2530800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 114,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701f3d0f9ff9071e2530800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701a7d1f9ff9072e4560800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 115,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701a7d1f9ff9072e4560800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07015bd2f9ff9073e6590800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 116,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07015bd2f9ff9073e6590800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07010fd3f9ff9074e85c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 117,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07010fd3f9ff9074e85c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701c3d3f9ff9075ea5f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 118,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701c3d3f9ff9075ea5f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070177d4f9ff9076ec620800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 119,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070177d4f9ff9076ec620800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07012bd5f9ff9077ee650800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 120,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07012bd5f9ff9077ee650800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701dfd5f9ff9078f0680800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 121,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701dfd5f9ff9078f0680800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070193d6f9ff9079f26b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 122,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070193d6f9ff9079f26b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070147d7f9ff907af46e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 123,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070147d7f9ff907af46e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701fbd7f9ff907bf6710800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 124,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701fbd7f9ff907bf6710800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701afd8f9ff907cf8740800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 125,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701afd8f9ff907cf8740800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070163d9f9ff907dfa770800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 126,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070163d9f9ff907dfa770800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070117daf9ff907efc7a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 127,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070117daf9ff907efc7a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701cbdaf9ff907ffe7d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 128,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701cbdaf9ff907ffe7d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07017fdbf9ff908000800800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 129,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07017fdbf9ff908000800800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070133dcf9ff908102830800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 130,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070133dcf9ff908102830800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701e7dcf9ff908204860800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 131,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701e7dcf9ff908204860800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07019bddf9ff908306890800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 132,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07019bddf9ff908306890800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07014fdef9ff9084088c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 133,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07014fdef9ff9084088c0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070103dff9ff90850a8f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 134,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070103dff9ff90850a8f0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701b7dff9ff90860c920800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 135,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701b7dff9ff90860c920800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07016be0f9ff90870e950800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 136,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07016be0f9ff90870e950800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07011fe1f9ff908810980800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 137,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07011fe1f9ff908810980800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701d3e1f9ff9089129b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 138,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701d3e1f9ff9089129b0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070187e2f9ff908a149e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 139,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070187e2f9ff908a149e0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07013be3f9ff908b16a10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 140,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07013be3f9ff908b16a10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701efe3f9ff908c18a40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 141,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701efe3f9ff908c18a40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701a3e4f9ff908d1aa70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 142,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701a3e4f9ff908d1aa70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070157e5f9ff908e1caa0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 143,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070157e5f9ff908e1caa0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07010be6f9ff908f1ead0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 144,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07010be6f9ff908f1ead0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701bfe6f9ff909020b00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 145,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701bfe6f9ff909020b00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070173e7f9ff909122b30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 146,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070173e7f9ff909122b30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070127e8f9ff909224b60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 147,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070127e8f9ff909224b60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701dbe8f9ff909326b90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 148,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701dbe8f9ff909326b90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07018fe9f9ff909428bc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 149,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07018fe9f9ff909428bc0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070143eaf9ff90952abf0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 150,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070143eaf9ff90952abf0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701f7eaf9ff90962cc20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 151,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701f7eaf9ff90962cc20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701abebf9ff90972ec50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 152,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701abebf9ff90972ec50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07015fecf9ff909830c80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 153,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07015fecf9ff909830c80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070113edf9ff909932cb0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 154,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070113edf9ff909932cb0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701c7edf9ff909a34ce0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 155,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701c7edf9ff909a34ce0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07017beef9ff909b36d10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 156,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07017beef9ff909b36d10800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07012feff9ff909c38d40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 157,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07012feff9ff909c38d40800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701e3eff9ff909d3ad70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 158,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701e3eff9ff909d3ad70800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070197f0f9ff909e3cda0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 159,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070197f0f9ff909e3cda0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07014bf1f9ff909f3edd0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 160,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07014bf1f9ff909f3edd0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701fff1f9ff90a040e00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 161,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701fff1f9ff90a040e00800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701b3f2f9ff90a142e30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 162,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701b3f2f9ff90a142e30800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070167f3f9ff90a244e60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 163,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070167f3f9ff90a244e60800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07011bf4f9ff90a346e90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 164,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07011bf4f9ff90a346e90800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701cff4f9ff90a448ec0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 165,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701cff4f9ff90a448ec0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070183f5f9ff90a54aef0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 166,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070183f5f9ff90a54aef0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070137f6f9ff90a64cf20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 167,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070137f6f9ff90a64cf20800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701ebf6f9ff90a74ef50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 168,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701ebf6f9ff90a74ef50800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07019ff7f9ff90a850f80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 169,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07019ff7f9ff90a850f80800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070153f8f9ff90a952fb0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 170,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070153f8f9ff90a952fb0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070107f9f9ff90aa54fe0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 171,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070107f9f9ff90aa54fe0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701bbf9f9ff90ab56010800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 172,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701bbf9f9ff90ab56010800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07016ffaf9ff90ac58040800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 173,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07016ffaf9ff90ac58040800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "070123fbf9ff90ad5a070800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 174,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "070123fbf9ff90ad5a070800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701d7fbf9ff90ae5c0a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 175,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701d7fbf9ff90ae5c0a0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07018bfcf9ff90af5e0d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 176,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07018bfcf9ff90af5e0d0800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "07013ffdf9ff90b060100800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 177,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "07013ffdf9ff90b060100800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701f3fdf9ff90b162130800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 178,
+        "instructions": 183,
+        "writes": 43,
+        "path": [
+          "approach_far"
+        ],
+        "field11_events": [],
+        "missile_before": "0701f3fdf9ff90b162130800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "0701a7fef9ff90b264160800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "00010000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [],
+        "executed_instruction_sites": 123
+      },
+      {
+        "call": 179,
+        "instructions": 501,
+        "writes": 112,
+        "path": [
+          "current_released_at_arrival",
+          "approach_near_effect_target",
+          "large_effect_allocated",
+          "children_requested_5",
+          "children_marker",
+          "children_created_1",
+          "large_current_record_released"
+        ],
+        "field11_events": [
+          [
+            "read",
+            63024,
+            0
+          ]
+        ],
+        "missile_before": "0701a7fef9ff90b264160800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "missile_after": "000100000000b8b2641604000000ed01a3001010ffff0000ff000000000000000000000000020000000000000000000000000000000000000000000000000000",
+        "target_after": "008000000000000000000002060000000000000000000000ff000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ports": [
+          [
+            32765,
+            20
+          ],
+          [
+            32765,
+            16
+          ],
+          [
+            32765,
+            19
+          ],
+          [
+            32765,
+            16
+          ]
+        ],
+        "executed_instruction_sites": 308
+      }
+    ],
+    "original_missile": "34127f8180ff900000000800000000010000110a0000000000000000000000000000000000020000000000000000000000000000000000000000000000000000",
+    "ROM_sha256": "8d93c3342321e9d1e51d60afcd7d15f6a7afd978c231b43435a7c0757c60b9a3",
+    "instructions": 32931,
+    "writes": 7766,
+    "RankScore_unchanged": true,
+    "text_queue_and_producer_unchanged": true,
+    "exact_registers_except_T": true,
+    "all_eight_banks_and_write_multiplicity_compared": true,
+    "same_RAM_and_CPU_from_real_creator": true,
+    "field_reinitialization_between_calls": false,
+    "first_near_resolution_complete": true,
+    "UpdateObjects_between_calls_executed": false,
+    "IRQ_executed": false,
+    "native_execution": false,
+    "assembly_executed": false
+  },
+  "scope": "Подготовленный State0B создаёт класс 3, 58 полных вызовов его State02 создают ракету. Та же RAM и CPU продолжаются полными вызовами State08 до первого ближнего разрешения цели. Цель и прочие записи между вызовами неподвижны, общий UpdateObjects и IRQ не исполняются. Ресурсы и ROM подготовлены до создания.",
+  "complete_game_loop_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

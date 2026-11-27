@@ -74,7 +74,7 @@ def main():
     path=ROOT/'Includes/Const/Include.inc';text=path.read_text('utf-8');assert 'module ActionMissileCreateConst' not in text
     block='\n                ; Подтверждённые значения создания записи ракеты\n                module ActionMissileCreateConst\n'
     for label,value,note in (('ActionSound',0xEDA8,'поток канала A в ACTION банка 0'),('LostText',0xF248,'сообщение о потерянной цели, Controls банка 1'),
-        ('InitialComp2',400,'третье входное слово, единицы ещё неизвестны'),('FallbackParam',10,'EffectReserve при поле Fallback'),
+        ('InitialComp2',400,'третья компонента входа TransformVectorTransposed, 400 внутренних числовых единиц вектора 0, 0, 400'),('FallbackParam',10,'EffectReserve при поле Fallback'),
         ('PreferredParam',50,'EffectReserve при поле Preferred'),('MissileClass',0x11,'ClassCode создаваемой записи'),
         ('PlayerIndex',0x1A,'индекс стрелявшего игрока, A100+64*1A=A780, авторский PLAYER')):
         block+=label.ljust(16)+('equ #'+format(value,'04X')).ljust(64)+'; '+note+'\n'

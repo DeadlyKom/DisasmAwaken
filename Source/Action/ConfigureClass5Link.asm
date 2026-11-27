@@ -42,7 +42,7 @@ Entry:          CALL @Action.CopyRecordLinkOverride.Entry
                 RET NZ                                                          ; выход, если LinkOverride находится в 1..FE, сохранить результат подстановки
 
                 ; Обновление исходного состояния перед настоящим потоком 0.
-                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.DefaultCode
+                LD (IX + @FActionRecord.StateCode), @ActionClass9Const.WideVectorState
                 ; Получение нового слова Stream0, прочие физические потоки этим вызовом не меняются.
                 CALL @Action.NextRandomWord0.Entry
                 ; Проверка всего нового слова, ноль должен быть одновременно в H и L.

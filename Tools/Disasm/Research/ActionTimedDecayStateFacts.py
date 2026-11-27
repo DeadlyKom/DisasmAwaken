@@ -2,9 +2,13 @@
 from ActionObjectOffsetTransferFacts import CONTRACTS as OFFSET_TRANSFER_CONTRACTS
 
 _COMMON = OFFSET_TRANSFER_CONTRACTS['Action', 0xF0F8]
-_COMMON_OUT = [line.replace('на активной ветви R учитывает', 'на активной ветви общий хвост добавляет к R')
+_COMMON_OUT = ['на активной ветви нижеследующие результаты вычислителя относятся к V с младшим байтом floor(исходный OffsetScaleLow/2) и выбранным старшим байтом'
+               if line.startswith('на активной ветви нижеследующие') else
+               line.replace('на активной ветви R учитывает', 'на активной ветви общий хвост добавляет к R')
                for line in _COMMON[1][1:]]
-_COMMON_NOTES = [line.replace('ранний маркер возвращается до фазовых записей',
+_COMMON_NOTES = ['эффективное слово V перед 6D06 содержит половину исходного OffsetScaleLow в E и итоговый OffsetScaleHigh в D, это не входное DE всей процедуры'
+                 if line.startswith('эффективное слово V перед 6D06') else
+                 line.replace('ранний маркер возвращается до фазовых записей',
                     'маркер внутри F0F8 возвращается до записи общих фазовых операндов')
                  if 'ранний маркер' in line else ('отдельная проверка F0F8, ' + line if '196608 прежних' in line else line)
                  for line in _COMMON[3]]

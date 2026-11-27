@@ -13,7 +13,7 @@ from skoolkit.simutils import PC, SP
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def check():
+def check(*, screen_edges=False):
     reports = ROOT/'Tools/Disasm/Reports'
     manifest = json.loads((ROOT/'Tools/Disasm/Disk/Manifest.json').read_bytes())
     disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
@@ -40,6 +40,10 @@ def check():
         'IX':0x2468,'IY':0x5C3A,'^HL':0x369C,'^DE':0x47AD,'^BC':0x58BE,'^AF':0x69CF},None,False)
     cases,steps = 0,[]
     geometries = ((0,0,8,4),(16,12,16,12))
+    if screen_edges:
+        # Проверка допустимых крайних размеров и касания каждого края без выхода из договора регистрации.
+        geometries = ((0,0,2,2),(30,0,2,2),(0,22,2,2),(30,22,2,2),
+                      (0,0,32,24),(0,10,32,2),(15,0,2,24))
     texts = (b'A\rB\n',b'ONE TWO\rTHREE FOUR\n')
     for geometry in geometries:
         for text in texts:
@@ -75,7 +79,7 @@ def check():
                 assert left.memory[0xF101]^right.memory[0xF101]==8
                 cases += 1
                 steps.append(count)
-    assert cases==512
+    assert cases==len(geometries)*len(texts)*128
     return dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
         helper_sha256=sha256(Path(model.__file__).read_bytes()).hexdigest(),

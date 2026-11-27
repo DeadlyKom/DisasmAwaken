@@ -45,8 +45,10 @@ def start_call(cpu, address, *, stack=0x5BFC, **pairs):
     put(cpu.memory, stack, RETURN_SENTINEL.to_bytes(2, 'little'))
 
 
-def check_background(cpu, ports, raw, *, verify_contract=False):
+def check_background(cpu, ports, raw, *, verify_contract=False, selector_mode=0, before_step=None):
     """Сверяет полный вывод 4974 по раскладке ULA и исходным строкам ресурса."""
+    assert selector_mode in (0, 1, 2)
+    assert verify_contract or selector_mode == 0
     memory = cpu.memory
     assert (memory[0x4A4F], memory[0x4A53]) == (58, 11)
     initial_bitmap = bytes((index * 37 + 91) & 255 for index in range(6912))
@@ -120,6 +122,7 @@ def check_background(cpu, ports, raw, *, verify_contract=False):
                 memory.contract_writes=[]
                 for _ in range(20000):
                     if r[PC]==RETURN_SENTINEL:break
+                    if before_step is not None:before_step(cpu)
                     pc=r[PC];opcode=memory[pc]
                     pc_counts[pc]+=1
                     measured_m1+=2 if opcode in (0xCB,0xED,0xDD,0xFD) else 1
@@ -127,12 +130,16 @@ def check_background(cpu, ports, raw, *, verify_contract=False):
                 else:raise AssertionError(('Нет возврата ShowViewport',x,y))
                 writes=memory.contract_writes;memory.contract_writes=None
                 assert {pc:count for pc,count in pc_counts.items() if pc in own_counts}==own_counts
-                assert len(writes)==6263
-                stack_counts=Counter(address for address,_ in writes if 0x5BF8<=address<0x5BFC)
-                assert stack_counts==Counter({0x5BF8:183,0x5BF9:183,0x5BFA:25,0x5BFB:25})
+                assert len(writes)==(6263,6265,6271)[selector_mode]
+                bottom=0x5BFC-(4,6,10)[selector_mode]
+                stack_counts=Counter(address for address,_ in writes if bottom<=address<0x5BFC)
+                expected_stack=Counter({0x5BF8:183,0x5BF9:183,0x5BFA:25,0x5BFB:25})
+                if selector_mode==1:expected_stack.update({0x5BF6:1,0x5BF7:1})
+                if selector_mode==2:expected_stack.update({0x5BF6:1,0x5BF7:1,0x5BF4:2,0x5BF5:2,0x5BF2:1,0x5BF3:1})
+                assert stack_counts==expected_stack
                 assert sum(0xC000<=address<0xD800 for address,_ in writes)==5844
-                assert Counter(address for address,_ in writes if address<0x5BF8)==Counter({0x5012:1,0x4A5A:1,0x4A5B:1})
-                assert all(0x5BF8<=address<0x5BFC or address in (0x5012,0x4A5A,0x4A5B) or
+                assert Counter(address for address,_ in writes if address<bottom)==Counter({0x5012:1,0x4A5A:1,0x4A5B:1})
+                assert all(bottom<=address<0x5BFC or address in (0x5012,0x4A5A,0x4A5B) or
                            0xC000<=address<0xD800 for address,_ in writes)
                 first=INPUT+y*ROW_BYTES+x
                 last=raw[(y+176)*ROW_BYTES+x+16]
@@ -143,8 +150,12 @@ def check_background(cpu, ports, raw, *, verify_contract=False):
                 assert int.from_bytes(bytes(memory[0x4A5A:0x4A5C]),'little')==first+167*ROW_BYTES
                 assert memory[0x5012]==7
                 assert bytes(memory[0x5BF8:0x5BFC])==bytes.fromhex('00C0CC49')
-                expected_m1=own_m1+12945+67+y.bit_count()+21
-                expected_t=own_t+104583+414+6*y.bit_count()+137
+                if selector_mode==1:
+                    assert bytes(memory[0x5BF6:0x5BF8])==bytes((initial[1],7))
+                if selector_mode==2:
+                    assert bytes(memory[0x5BF2:0x5BF8])==bytes((0x53,0x2A,0xFC,0x4F,initial[L],initial[H]))
+                expected_m1=own_m1+12945+67+y.bit_count()+(21,18,29)[selector_mode]
+                expected_t=own_t+104583+414+6*y.bit_count()+(137,148,246)[selector_mode]
                 assert measured_m1==expected_m1
                 assert r[15]==((initial[15]&128)|((initial[15]+expected_m1)&127))
                 assert r[25]-initial[25]==expected_t,(x,y,r[25]-initial[25])
@@ -168,15 +179,16 @@ def check_background(cpu, ports, raw, *, verify_contract=False):
                 copied_page_13_or_14_read=False, intermediate_rows=[15, 24],
                 intermediate_columns=[15, 16], untouched_bitmap_and_attributes_compared=True)
     if verify_contract:
-        assert min_stack==0x5BF8
+        assert min_stack==0x5BFC-(4,6,10)[selector_mode]
         result['contract']=dict(passed=True,own_original_bytes_checked=0x8C,
             own_M1=own_m1,own_base_T=own_t,own_PC_multiplicity_checked=True,
             exact_registers_AF_AFprime_SP_R_and_base_T_checked=True,
-            memory_write_count_per_call=6263,bitmap_writes=5844,stack_writes=416,
-            scene_and_page_state_writes=3,max_stack_depth=4,
+            memory_write_count_per_call=(6263,6265,6271)[selector_mode],bitmap_writes=5844,stack_writes=(416,418,424)[selector_mode],
+            scene_and_page_state_writes=3,max_stack_depth=(4,6,10)[selector_mode],
             observed_M1_values=sorted(m1_values),observed_base_T_values=sorted(t_values),
-            observed_final_F_values=sorted(final_flags),selector='Pentagon',
-            M1_formula='13457+popcount(ViewY)',base_T_formula='108181+6*popcount(ViewY)')
+            observed_final_F_values=sorted(final_flags),selector=('Pentagon','Scorpion','ATM-2')[selector_mode],
+            M1_formula=f'{(13457,13454,13465)[selector_mode]}+popcount(ViewY)',
+            base_T_formula=f'{(108181,108192,108290)[selector_mode]}+6*popcount(ViewY)')
     return result
 
 

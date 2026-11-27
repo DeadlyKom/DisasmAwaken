@@ -1,26 +1,48 @@
                 module ArchiveEngine
                 module CalculateTimerAddress
-                ; Документация [цифры таймера](../../Docs/ArchiveEngineTimerRaster.md)
+                ; Документация [байтовая строка и полный договор адреса](../../Docs/ArchiveEngineTimerRaster.md#байтовая-строка-и-полный-договор-адреса)
                 ; -----------------------------------------
                 ; расчёт положения левой цифры таймера в рабочем растре
+                ; исходная внекаталожная запись ENGINE, адреса #4AF2..#4B0A
                 ; In:
-                ;   ViewColumn и VerticalOffset задают положение окна сцены
+                ;   HL, DE и B входа не задают параметров, C сохраняется, AF входа не задаёт параметров
+                ;   HL', DE', BC', AF', IX и IY сохраняемый контекст
+                ;   RowBytes беззнаковый словный шаг, ViewColumn словная база окна, VerticalOffset полный байт смещения
+                ;   код и поля доступны, CPU-стек содержит внешний возврат и два дополнительных свободных байта
+                ;   Background и две стековые пары не перекрывают код и входные поля, результат не перекрывает стековые пары, IRQ/NMI не вмешиваются
                 ; Out:
-                ;   HL и Background равны ViewColumn + RowBytes * (VerticalOffset + 189) + 15
+                ;   HL и Background равны (ViewColumn+RowBytes*((VerticalOffset+189) AND FF)+15) AND FFFF
+                ;   DE=15, B=0, C сохранён, A=0, N сброшен
+                ;   S/Z/PV определяются младшим байтом RowBytes, биты F 5/3 старшим байтом адреса, H и Carry последним ADD HL,DE с DE=15
+                ;   HL', DE', BC', AF', IX, IY, I, IM и IFF сохранены, SP после RET равен входному+2
+                ;   два байта Background обновлены, под входным SP остаётся слово #4AFE внутреннего CALL
                 ; Corrupt:
-                ;   HL, DE, BC, AF
+                ;   HL, DE, BC, AF, R, Background и два временных байта CPU-стека
+                ; Note:
+                ;   сложение VerticalOffset+189 байтовое, значения 67..255 оборачивают строку, штатное окно использует 0..11
+                ;   умножение и оба прибавления к адресу сохраняют младшие 16 бит, переполнение не запрещает запись Background
+                ;   флаг, Z не проверяет полученный адрес, он сохраняется от последнего RL D внутри умножителя
+                ;   R сохраняет бит 7, младшие семь бит увеличиваются на 79+popcount((VerticalOffset+189) AND FF) modulo 128
+                ;   время равно 549+6*popcount((VerticalOffset+189) AND FF) тактам без задержек шины, включая умножитель и внутренний CALL
+                ;   процедура сохраняет вычисленный адрес без проверки пригодности для последующего рисования
                 ; -----------------------------------------
                 ; расчёт смещения строки и добавление столбца между индикаторами
 Entry:          LD DE, (@ArchiveEngineScene.View.RowBytes)
                 LD A, (@ArchiveEngineScene.View.VerticalOffset)
+                ; расчёт номера строки с байтовым оборачиванием при переходе через 255
                 ADD A, @ArchiveEngineConst.TimerFirstRow
+                ; расчёт младшего слова произведения шага на полученный байтовый номер строки
                 CALL @ArchiveEngine.MultiplyByteWord.Entry
                 LD DE, (@ArchiveEngineScene.View.ViewColumn)
+                ; прибавление полной словной базы окна к смещению строки
                 ADD HL, DE
                 LD DE, @ArchiveEngineConst.MeterGapColumn
+                ; прибавление столбца левой цифры в промежутке между индикаторами
                 ADD HL, DE
+                ; сохранение адреса для наложения цифр и последующего возврата фона
                 LD (@ArchiveTimerRaster.Address.Background), HL
                 RET
 
+                ; -----------------------------------------
                 endmodule
                 endmodule

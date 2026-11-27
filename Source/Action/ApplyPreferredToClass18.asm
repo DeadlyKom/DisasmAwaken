@@ -46,12 +46,12 @@ Entry:          EX AF, AF'
                 JR Z, @Action.ResetRecordUpdateBases.Entry                      ; переход, если класс 18 не найден, только обнулить базовые операнды
 
                 ; Обновление StateCode целевой записи исходным кодом 0B.
-                LD (IY + @FActionRecord.StateCode), @ActionPreferredRecordConst.RecordCode
+                LD (IY + @FActionRecord.StateCode), @ActionPreferredRecordConst.SpawnState
                 ; Восстановление выбранных A и F, в альтернативном AF остаётся результат поиска класса 18.
                 EX AF, AF'
                 ; Запись выбранного байта опоры в Phase0OrLink и исходного кода 02 в SavedStateCode целевой записи.
                 LD (IY + @FActionRecord.Phase0OrLink), A
-                LD (IY + @FActionRecord.SavedStateCode), @ActionClass0Const.RecordCode
+                LD (IY + @FActionRecord.SavedStateCode), @ActionClass0Const.LinkedState
                 ; JP @Action.ResetRecordUpdateBases.Entry, продолжение в ResetRecordUpdateBases.asm
 
                 endmodule

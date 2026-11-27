@@ -1,0 +1,430 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "producer_sha256": "e347a3a095cbf931b4398d39b5ca7bddab1b242ea1b66f43fb61bf6b489f4fdc",
+  "decoder_wrapper_sha256": "a64901b7ebe269fac49e475814c6183116075edd35a90a6055bdf98dd109784f",
+  "instruction_operations_redecoded_from_original_bytes": true,
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "original_D3D_instruction_positions_checked": 4086,
+  "helpers": {
+    "54552": "E",
+    "54565": "B",
+    "54578": "C",
+    "54591": "D"
+  },
+  "indirect_read_PCs": [
+    54560,
+    54562,
+    54573,
+    54575,
+    54586,
+    54588,
+    54599,
+    54601
+  ],
+  "address_domain": [
+    49920,
+    50175
+  ],
+  "caller_proofs": [
+    {
+      "function": "ComposePreviewMatrix",
+      "path": "Source/D3D/ComposePreviewMatrix.asm",
+      "entry": 54604,
+      "visited_states": 284,
+      "calls": [
+        {
+          "PC": 54632,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54663,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54645,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54682,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54713,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54695,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54732,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54763,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54745,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54789,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54822,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54803,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54842,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54875,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54856,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54895,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54928,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 54909,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54961,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 54969,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 54988,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 55008,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55016,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 55035,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 55055,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55063,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 55082,
+          "target": 54591,
+          "H": 195
+        }
+      ],
+      "incoming_direct_D3D_edges": [
+        {
+          "PC": 61238,
+          "operation": "CALL #D54C"
+        }
+      ],
+      "exits": [
+        [
+          55099,
+          "RET"
+        ],
+        [
+          55118,
+          "RET"
+        ],
+        [
+          55191,
+          "RET"
+        ],
+        [
+          55228,
+          "RET"
+        ],
+        [
+          55271,
+          "RET"
+        ],
+        [
+          55320,
+          "RET"
+        ]
+      ],
+      "initial_H_unknown": true
+    },
+    {
+      "function": "ProjectPlanarVertexGroup",
+      "path": "Source/D3D/ProjectPlanarVertexGroup.asm",
+      "entry": 55390,
+      "visited_states": 22,
+      "calls": [
+        {
+          "PC": 55394,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55402,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 55412,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55420,
+          "target": 54591,
+          "H": 195
+        }
+      ],
+      "incoming_direct_D3D_edges": [
+        {
+          "PC": 55383,
+          "operation": "CALL #D85E"
+        }
+      ],
+      "exits": [
+        [
+          55443,
+          "continuation_D908"
+        ]
+      ],
+      "initial_H_unknown": true
+    },
+    {
+      "function": "PreparePreviewVertexProducts",
+      "path": "Source/D3D/PreparePreviewVertexProducts.asm",
+      "entry": 55486,
+      "visited_states": 28,
+      "calls": [
+        {
+          "PC": 55490,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55498,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 55506,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 55514,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55522,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 55530,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 55538,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 55546,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 55554,
+          "target": 54591,
+          "H": 195
+        }
+      ],
+      "incoming_direct_D3D_edges": [
+        {
+          "PC": 55479,
+          "operation": "CALL #D8BE"
+        }
+      ],
+      "exits": [
+        [
+          55557,
+          "continuation_D908"
+        ]
+      ],
+      "initial_H_unknown": true
+    },
+    {
+      "function": "BuildPreviewModelMatrix",
+      "path": "Source/D3D/BuildPreviewModelMatrix.asm",
+      "entry": 61278,
+      "visited_states": 114,
+      "calls": [
+        {
+          "PC": 61377,
+          "target": 54552,
+          "H": 195
+        },
+        {
+          "PC": 61387,
+          "target": 54552,
+          "H": 195
+        },
+        {
+          "PC": 61395,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 61402,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 61405,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 61424,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 61432,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 61439,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 61442,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 61461,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 61468,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 61471,
+          "target": 54591,
+          "H": 195
+        },
+        {
+          "PC": 61490,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 61498,
+          "target": 54578,
+          "H": 195
+        },
+        {
+          "PC": 61505,
+          "target": 54565,
+          "H": 195
+        },
+        {
+          "PC": 61508,
+          "target": 54591,
+          "H": 195
+        }
+      ],
+      "incoming_direct_D3D_edges": [
+        {
+          "PC": 61235,
+          "operation": "CALL #EF5E"
+        }
+      ],
+      "exits": [
+        [
+          61329,
+          "RET"
+        ],
+        [
+          61525,
+          "RET"
+        ]
+      ],
+      "initial_H_unknown": true
+    }
+  ],
+  "direct_D3D_calls_proved": 56,
+  "own_absolute_stores_preserve_proved_opcodes_control_targets_and_H_loads": true,
+  "all_branch_outcomes_explored": true,
+  "CPU_execution": false,
+  "original_opcode_control_targets_and_H_loads_and_valid_nonoverlapping_CPU_stack_required": true,
+  "indirect_generated_mid_instruction_or_other_region_entries_excluded": false,
+  "external_register_changes_or_all_self_modification_writers_proved": false,
+  "whole_root_table_unused_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

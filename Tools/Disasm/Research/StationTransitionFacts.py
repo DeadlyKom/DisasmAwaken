@@ -31,13 +31,13 @@ CONTRACTS={('Station',0x7E53):(
  ('Text',0xC103):(
  ['LANG выбран, выполнены предусловия Station.PrepareFlightTransition.BeginTransition',
   'при обычном диспетчере SP уже восстановлен в сохранённое состояние сценария'],
- ['байт 9AB7 установлен FF, затем хвостовой вход Station.PrepareFlightTransition.BeginTransition с A=FF',
+ ['MainLoopState.TransitionCode установлен FF, затем хвостовой вход Station.PrepareFlightTransition.BeginTransition с A=FF',
   'до получателя HL, DE, BC, F, альтернативные и индексные регистры сохранены',
   'при 9849=FF немедленный RET по текущему стеку, обычный сценарий завершается без NextCommand',
   'при 9849 не FF переход в скопированный код 4200 по договору PrepareFlightTransition, без возврата в LANG'],
  ['AF и эффекты Station.PrepareFlightTransition.BeginTransition'],
  ['W не вызывает ActivateInterfaceCallback и не создаёт дополнительного адреса возврата',
-  'назначение байта 9AB7 среди всех потребителей ещё уточняется, установка FF доказана непосредственно',
+  'FF сохраняется при проверке MainLoop, DEC даёт FE и переход к опросу действий без повторного BeginTransition',
   'передача управления 4200 не доказывает загрузку ACTION либо игровой запуск'])}
 CONTRACTS['Station',0x7E53][2][:]=[
  "HL, DE, BC, AF, L', AF', IX, R по достигнутому пути, альтернативные и IX меняются только через ActivateInterfaceCallback",

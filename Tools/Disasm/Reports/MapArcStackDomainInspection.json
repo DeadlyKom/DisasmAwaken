@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "source_script_sha256": "a1c8fe73af7f639d570462b23d1b588f7e44a2513544a1d54a74c60fa23f1862",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_script_sha256": "e5e39ffee8a56ae5f8205c91dbd519dd00917b5e2c6d6e325c0db32b9108f5ec",
   "verified_Map_instructions": 4636,
   "profiles": [
     {
@@ -693,7 +693,7 @@
   "DrawMapScene_sector_boundary": 49523,
   "incomplete_clip_frame_negative_control_rejected": true,
   "HALT_C14B_requires_context_preserving_wakeup": true,
-  "sector_stack_report_sha256": "6d61aad47ee58a75a2948e72fdcdde0fd6f0ca27a0bf838058cfc572a16c47eb",
+  "sector_stack_report_sha256": "5858193e580c8731d928923b0a4fdf3162231f41cb96ca7bdaa82ff5d78cd6be",
   "full_DrawMapScene_stack_composition": {
     "ordinary_stack_write_offsets": [
       -24,

@@ -2,7 +2,29 @@
   "passed": true,
   "method": "conditional_original_header_orbit_and_writer_domains_without_CPU",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "producer_sha256": "dca35f929896a80dcac90c56527c0531d8c2e398cddf660b8d6d2979653d68bd",
+  "indirect_domain_classifier_sha256": "beab69b7578aac556c65959ab9478976e0831c7bc77d84d2a1118eca0079000b",
+  "legacy_return_publication": {
+    "passed": true,
+    "producer_sha256": "2050b5ec6a4918a7b7289a9803b1f3de4b948f396940ea97701605f4b6fc776f",
+    "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+    "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+    "previous_functions_sha256": "4910a0ac342484ed22106b95584364e0a7b3af9018f79c762f53bcdc2ff66f24",
+    "previous_control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
+    "previous_full_registries_reconstructed_byte_identically": true,
+    "only_added_two_Station_RET_rows_and_analysis_roots": true,
+    "previous_D3D_region_unchanged": true,
+    "source_sha256": {
+      "Source/Station/ReturnLegacyMissionAction.asm": "31cabca9088e2cc84e60fb73272766bf4c2eb977aa7bfd85b8f7b517de9fbec7",
+      "Source/Station/ReturnLegacyMissionSelection.asm": "493639f031e71e77e47605e30e542641c2b815162011a36cccde3e3eaf168247"
+    },
+    "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+    "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+    "original_pair_hex": "c9c9",
+    "normal_game_entry_proved": false,
+    "assembly_executed": false
+  },
   "models": 10,
   "face_headers": 219,
   "global_header_states": 3,
@@ -1004,7 +1026,7 @@
     "implicit_stack_writes_excluded": false,
     "reused_evidence_sha256": {
       "Tools/Disasm/Reports/SpriteLineTableVerification.json": "a71707c93c1d23bcd4596d49029dbc22890e71b820f70904109ccc2d2c785a07",
-      "Tools/Disasm/Reports/ModifiedCode.json": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+      "Tools/Disasm/Reports/ModifiedCode.json": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
       "Tools/Disasm/Reports/PreviewDryTextWritesInspection.json": "21cb72eaf043adc65dd6bec764194aa957bfba6fe2c521c309d96080037fde82",
       "Tools/Disasm/Reports/D3DTextChainWritesInspection.json": "b89eeacf155115553d73e32f958c1b09f9aebfcfca668aaebe1d56e4787d60b9"
     }

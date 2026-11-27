@@ -6,7 +6,7 @@
   "helper_sha256": {
     "CheckTradePanelHover.py": "c3c3c6a1ac245ed1348c1b93f31f625d7cea56d0ccaf45c7ac0ad0f668950dbb",
     "ProbeShipPreviewCallbacks.py": "13ca975f90c23a0135595e24fe1ae4e3f331026a0b0ad653449a2485ea1cab03",
-    "CheckTradeMapOrderAlias.py": "1fc12894cae75378fe0bf4611a4613ea367307561f8681d78cd6b75a56b172d8"
+    "CheckTradeMapOrderAlias.py": "c7a1cee9a4b8749a358ade64e95e6b24410afe91d7d94c954b5be306d951cad3"
   },
   "profiles": [
     {

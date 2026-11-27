@@ -1,0 +1,2451 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "source_script_sha256": "e91df15f958aaee661e4e16c8e36336a1c484c78ce6352d495f724a888269702",
+  "helper_sha256": {
+    "CheckMapSectorTables.py": "e46b5bb080c280c619c0c764429771d8cecbcf7925021b8c6fcd049f4c42eb35",
+    "CheckWorldSignature.py": "9dc731fc6ec0ae76892d7b9c7406361aec4500ae858f3c05becfbc6a31d67d8f"
+  },
+  "physical_contexts": [
+    {
+      "slot": 4,
+      "context_disk_offset": 99899,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    },
+    {
+      "slot": 11,
+      "context_disk_offset": 233216,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    },
+    {
+      "slot": 12,
+      "context_disk_offset": 233728,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    },
+    {
+      "slot": 13,
+      "context_disk_offset": 234240,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    },
+    {
+      "slot": 14,
+      "context_disk_offset": 234752,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    },
+    {
+      "slot": 15,
+      "context_disk_offset": 235264,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0000000000000000"
+    },
+    {
+      "slot": 16,
+      "context_disk_offset": 235776,
+      "zero_key_slots": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "key_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "code_bytes_hex": "0101010101010101"
+    }
+  ],
+  "sector_high_coordinates": [
+    0,
+    0
+  ],
+  "sector_pairs": [
+    [
+      0,
+      130
+    ],
+    [
+      130,
+      140
+    ],
+    [
+      140,
+      20
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      24,
+      195
+    ],
+    [
+      195,
+      234
+    ],
+    [
+      234,
+      193
+    ],
+    [
+      193,
+      101
+    ],
+    [
+      101,
+      7
+    ],
+    [
+      7,
+      52
+    ],
+    [
+      52,
+      154
+    ],
+    [
+      154,
+      204
+    ],
+    [
+      204,
+      145
+    ],
+    [
+      145,
+      254
+    ],
+    [
+      254,
+      85
+    ],
+    [
+      85,
+      219
+    ],
+    [
+      219,
+      57
+    ],
+    [
+      57,
+      116
+    ],
+    [
+      116,
+      146
+    ],
+    [
+      146,
+      58
+    ],
+    [
+      58,
+      71
+    ],
+    [
+      71,
+      14
+    ],
+    [
+      14,
+      153
+    ],
+    [
+      153,
+      249
+    ],
+    [
+      249,
+      155
+    ],
+    [
+      155,
+      52
+    ],
+    [
+      52,
+      211
+    ],
+    [
+      211,
+      152
+    ],
+    [
+      152,
+      166
+    ],
+    [
+      166,
+      8
+    ],
+    [
+      8,
+      61
+    ],
+    [
+      61,
+      225
+    ],
+    [
+      225,
+      49
+    ],
+    [
+      49,
+      70
+    ],
+    [
+      70,
+      94
+    ],
+    [
+      94,
+      219
+    ],
+    [
+      219,
+      138
+    ],
+    [
+      138,
+      187
+    ],
+    [
+      187,
+      40
+    ],
+    [
+      40,
+      116
+    ],
+    [
+      116,
+      94
+    ],
+    [
+      94,
+      244
+    ],
+    [
+      244,
+      204
+    ],
+    [
+      204,
+      37
+    ],
+    [
+      37,
+      241
+    ],
+    [
+      241,
+      233
+    ],
+    [
+      233,
+      6
+    ],
+    [
+      6,
+      215
+    ],
+    [
+      215,
+      209
+    ],
+    [
+      209,
+      169
+    ],
+    [
+      169,
+      76
+    ],
+    [
+      76,
+      189
+    ],
+    [
+      189,
+      186
+    ],
+    [
+      186,
+      186
+    ],
+    [
+      186,
+      56
+    ],
+    [
+      56,
+      182
+    ],
+    [
+      182,
+      175
+    ],
+    [
+      175,
+      148
+    ],
+    [
+      148,
+      0
+    ],
+    [
+      0,
+      74
+    ],
+    [
+      74,
+      233
+    ],
+    [
+      233,
+      43
+    ],
+    [
+      43,
+      105
+    ],
+    [
+      105,
+      136
+    ],
+    [
+      136,
+      38
+    ],
+    [
+      38,
+      34
+    ],
+    [
+      34,
+      200
+    ],
+    [
+      200,
+      11
+    ],
+    [
+      11,
+      237
+    ],
+    [
+      237,
+      203
+    ],
+    [
+      203,
+      190
+    ],
+    [
+      190,
+      112
+    ],
+    [
+      112,
+      243
+    ],
+    [
+      243,
+      24
+    ],
+    [
+      24,
+      130
+    ],
+    [
+      130,
+      131
+    ],
+    [
+      131,
+      20
+    ],
+    [
+      20,
+      32
+    ],
+    [
+      32,
+      178
+    ],
+    [
+      178,
+      240
+    ],
+    [
+      240,
+      201
+    ],
+    [
+      201,
+      113
+    ],
+    [
+      113,
+      37
+    ],
+    [
+      37,
+      86
+    ],
+    [
+      86,
+      243
+    ],
+    [
+      243,
+      101
+    ],
+    [
+      101,
+      165
+    ],
+    [
+      165,
+      249
+    ],
+    [
+      249,
+      250
+    ],
+    [
+      250,
+      143
+    ],
+    [
+      143,
+      137
+    ],
+    [
+      137,
+      9
+    ],
+    [
+      9,
+      28
+    ],
+    [
+      28,
+      181
+    ],
+    [
+      181,
+      228
+    ],
+    [
+      228,
+      192
+    ],
+    [
+      192,
+      83
+    ],
+    [
+      83,
+      2
+    ],
+    [
+      2,
+      28
+    ],
+    [
+      28,
+      121
+    ],
+    [
+      121,
+      142
+    ],
+    [
+      142,
+      45
+    ],
+    [
+      45,
+      59
+    ],
+    [
+      59,
+      241
+    ],
+    [
+      241,
+      84
+    ],
+    [
+      84,
+      122
+    ],
+    [
+      122,
+      202
+    ],
+    [
+      202,
+      143
+    ],
+    [
+      143,
+      222
+    ],
+    [
+      222,
+      49
+    ],
+    [
+      49,
+      153
+    ],
+    [
+      153,
+      158
+    ],
+    [
+      158,
+      95
+    ],
+    [
+      95,
+      157
+    ],
+    [
+      157,
+      145
+    ],
+    [
+      145,
+      135
+    ],
+    [
+      135,
+      172
+    ],
+    [
+      172,
+      191
+    ],
+    [
+      191,
+      254
+    ],
+    [
+      254,
+      100
+    ],
+    [
+      100,
+      24
+    ],
+    [
+      24,
+      129
+    ],
+    [
+      129,
+      248
+    ],
+    [
+      248,
+      137
+    ],
+    [
+      137,
+      249
+    ],
+    [
+      249,
+      129
+    ],
+    [
+      129,
+      11
+    ],
+    [
+      11,
+      124
+    ]
+  ],
+  "sector_CPU_instructions": 2827,
+  "zero_low_coordinate_pair_present": false,
+  "sector_bytes_match_independent_recurrence": true,
+  "signature_variants": [
+    {
+      "variant": 0,
+      "planets": 0,
+      "level": 12,
+      "economy": 3,
+      "instructions": 85
+    },
+    {
+      "variant": 1,
+      "planets": 0,
+      "level": 8,
+      "economy": 0,
+      "instructions": 117
+    },
+    {
+      "variant": 2,
+      "planets": 0,
+      "level": 3,
+      "economy": 0,
+      "instructions": 149
+    },
+    {
+      "variant": 3,
+      "planets": 0,
+      "level": 5,
+      "economy": 2,
+      "instructions": 181
+    },
+    {
+      "variant": 4,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 213
+    },
+    {
+      "variant": 5,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 245
+    },
+    {
+      "variant": 6,
+      "planets": 0,
+      "level": 14,
+      "economy": 1,
+      "instructions": 277
+    },
+    {
+      "variant": 7,
+      "planets": 0,
+      "level": 11,
+      "economy": 1,
+      "instructions": 309
+    },
+    {
+      "variant": 8,
+      "planets": 0,
+      "level": 14,
+      "economy": 1,
+      "instructions": 341
+    },
+    {
+      "variant": 9,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 373
+    },
+    {
+      "variant": 10,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 405
+    },
+    {
+      "variant": 11,
+      "planets": 0,
+      "level": 11,
+      "economy": 2,
+      "instructions": 437
+    },
+    {
+      "variant": 12,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 469
+    },
+    {
+      "variant": 13,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 501
+    },
+    {
+      "variant": 14,
+      "planets": 0,
+      "level": 9,
+      "economy": 0,
+      "instructions": 533
+    },
+    {
+      "variant": 15,
+      "planets": 0,
+      "level": 9,
+      "economy": 1,
+      "instructions": 565
+    },
+    {
+      "variant": 16,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 597
+    },
+    {
+      "variant": 17,
+      "planets": 0,
+      "level": 10,
+      "economy": 0,
+      "instructions": 629
+    },
+    {
+      "variant": 18,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 661
+    },
+    {
+      "variant": 19,
+      "planets": 0,
+      "level": 11,
+      "economy": 0,
+      "instructions": 693
+    },
+    {
+      "variant": 20,
+      "planets": 0,
+      "level": 3,
+      "economy": 2,
+      "instructions": 725
+    },
+    {
+      "variant": 21,
+      "planets": 0,
+      "level": 10,
+      "economy": 0,
+      "instructions": 757
+    },
+    {
+      "variant": 22,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 789
+    },
+    {
+      "variant": 23,
+      "planets": 0,
+      "level": 16,
+      "economy": 3,
+      "instructions": 821
+    },
+    {
+      "variant": 24,
+      "planets": 0,
+      "level": 1,
+      "economy": 0,
+      "instructions": 853
+    },
+    {
+      "variant": 25,
+      "planets": 0,
+      "level": 2,
+      "economy": 0,
+      "instructions": 885
+    },
+    {
+      "variant": 26,
+      "planets": 0,
+      "level": 16,
+      "economy": 0,
+      "instructions": 917
+    },
+    {
+      "variant": 27,
+      "planets": 0,
+      "level": 1,
+      "economy": 2,
+      "instructions": 949
+    },
+    {
+      "variant": 28,
+      "planets": 0,
+      "level": 7,
+      "economy": 2,
+      "instructions": 981
+    },
+    {
+      "variant": 29,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 1013
+    },
+    {
+      "variant": 30,
+      "planets": 0,
+      "level": 8,
+      "economy": 0,
+      "instructions": 1045
+    },
+    {
+      "variant": 31,
+      "planets": 0,
+      "level": 4,
+      "economy": 2,
+      "instructions": 1077
+    },
+    {
+      "variant": 32,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 1109
+    },
+    {
+      "variant": 33,
+      "planets": 0,
+      "level": 6,
+      "economy": 0,
+      "instructions": 1141
+    },
+    {
+      "variant": 34,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 1173
+    },
+    {
+      "variant": 35,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 1205
+    },
+    {
+      "variant": 36,
+      "planets": 0,
+      "level": 5,
+      "economy": 0,
+      "instructions": 1237
+    },
+    {
+      "variant": 37,
+      "planets": 0,
+      "level": 9,
+      "economy": 2,
+      "instructions": 1269
+    },
+    {
+      "variant": 38,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 1301
+    },
+    {
+      "variant": 39,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 1333
+    },
+    {
+      "variant": 40,
+      "planets": 0,
+      "level": 16,
+      "economy": 2,
+      "instructions": 1365
+    },
+    {
+      "variant": 41,
+      "planets": 0,
+      "level": 3,
+      "economy": 2,
+      "instructions": 1397
+    },
+    {
+      "variant": 42,
+      "planets": 0,
+      "level": 16,
+      "economy": 1,
+      "instructions": 1429
+    },
+    {
+      "variant": 43,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 1461
+    },
+    {
+      "variant": 44,
+      "planets": 0,
+      "level": 16,
+      "economy": 0,
+      "instructions": 1493
+    },
+    {
+      "variant": 45,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 1525
+    },
+    {
+      "variant": 46,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 1557
+    },
+    {
+      "variant": 47,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 1589
+    },
+    {
+      "variant": 48,
+      "planets": 0,
+      "level": 14,
+      "economy": 1,
+      "instructions": 1621
+    },
+    {
+      "variant": 49,
+      "planets": 0,
+      "level": 13,
+      "economy": 2,
+      "instructions": 1653
+    },
+    {
+      "variant": 50,
+      "planets": 0,
+      "level": 10,
+      "economy": 3,
+      "instructions": 1685
+    },
+    {
+      "variant": 51,
+      "planets": 0,
+      "level": 7,
+      "economy": 2,
+      "instructions": 1717
+    },
+    {
+      "variant": 52,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 1749
+    },
+    {
+      "variant": 53,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 1781
+    },
+    {
+      "variant": 54,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 1813
+    },
+    {
+      "variant": 55,
+      "planets": 0,
+      "level": 11,
+      "economy": 0,
+      "instructions": 1845
+    },
+    {
+      "variant": 56,
+      "planets": 0,
+      "level": 15,
+      "economy": 1,
+      "instructions": 1877
+    },
+    {
+      "variant": 57,
+      "planets": 0,
+      "level": 12,
+      "economy": 0,
+      "instructions": 1909
+    },
+    {
+      "variant": 58,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 1941
+    },
+    {
+      "variant": 59,
+      "planets": 0,
+      "level": 14,
+      "economy": 1,
+      "instructions": 1973
+    },
+    {
+      "variant": 60,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 2005
+    },
+    {
+      "variant": 61,
+      "planets": 0,
+      "level": 6,
+      "economy": 0,
+      "instructions": 2037
+    },
+    {
+      "variant": 62,
+      "planets": 0,
+      "level": 16,
+      "economy": 0,
+      "instructions": 2069
+    },
+    {
+      "variant": 63,
+      "planets": 0,
+      "level": 4,
+      "economy": 2,
+      "instructions": 2101
+    },
+    {
+      "variant": 64,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 2133
+    },
+    {
+      "variant": 65,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 2165
+    },
+    {
+      "variant": 66,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 2197
+    },
+    {
+      "variant": 67,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 2229
+    },
+    {
+      "variant": 68,
+      "planets": 0,
+      "level": 14,
+      "economy": 2,
+      "instructions": 2261
+    },
+    {
+      "variant": 69,
+      "planets": 0,
+      "level": 16,
+      "economy": 0,
+      "instructions": 2293
+    },
+    {
+      "variant": 70,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 2325
+    },
+    {
+      "variant": 71,
+      "planets": 0,
+      "level": 3,
+      "economy": 0,
+      "instructions": 2357
+    },
+    {
+      "variant": 72,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 2389
+    },
+    {
+      "variant": 73,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 2421
+    },
+    {
+      "variant": 74,
+      "planets": 0,
+      "level": 13,
+      "economy": 0,
+      "instructions": 2453
+    },
+    {
+      "variant": 75,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 2485
+    },
+    {
+      "variant": 76,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 2517
+    },
+    {
+      "variant": 77,
+      "planets": 0,
+      "level": 14,
+      "economy": 2,
+      "instructions": 2549
+    },
+    {
+      "variant": 78,
+      "planets": 0,
+      "level": 5,
+      "economy": 1,
+      "instructions": 2581
+    },
+    {
+      "variant": 79,
+      "planets": 0,
+      "level": 13,
+      "economy": 0,
+      "instructions": 2613
+    },
+    {
+      "variant": 80,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 2645
+    },
+    {
+      "variant": 81,
+      "planets": 0,
+      "level": 3,
+      "economy": 3,
+      "instructions": 2677
+    },
+    {
+      "variant": 82,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 2709
+    },
+    {
+      "variant": 83,
+      "planets": 0,
+      "level": 15,
+      "economy": 0,
+      "instructions": 2741
+    },
+    {
+      "variant": 84,
+      "planets": 0,
+      "level": 4,
+      "economy": 0,
+      "instructions": 2773
+    },
+    {
+      "variant": 85,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 2805
+    },
+    {
+      "variant": 86,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 2837
+    },
+    {
+      "variant": 87,
+      "planets": 0,
+      "level": 15,
+      "economy": 1,
+      "instructions": 2869
+    },
+    {
+      "variant": 88,
+      "planets": 0,
+      "level": 4,
+      "economy": 2,
+      "instructions": 2901
+    },
+    {
+      "variant": 89,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 2933
+    },
+    {
+      "variant": 90,
+      "planets": 0,
+      "level": 9,
+      "economy": 3,
+      "instructions": 2965
+    },
+    {
+      "variant": 91,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 2997
+    },
+    {
+      "variant": 92,
+      "planets": 0,
+      "level": 6,
+      "economy": 3,
+      "instructions": 3029
+    },
+    {
+      "variant": 93,
+      "planets": 0,
+      "level": 7,
+      "economy": 2,
+      "instructions": 3061
+    },
+    {
+      "variant": 94,
+      "planets": 0,
+      "level": 5,
+      "economy": 3,
+      "instructions": 3093
+    },
+    {
+      "variant": 95,
+      "planets": 0,
+      "level": 12,
+      "economy": 1,
+      "instructions": 3125
+    },
+    {
+      "variant": 96,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 3157
+    },
+    {
+      "variant": 97,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 3189
+    },
+    {
+      "variant": 98,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 3221
+    },
+    {
+      "variant": 99,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 3253
+    },
+    {
+      "variant": 100,
+      "planets": 0,
+      "level": 4,
+      "economy": 1,
+      "instructions": 3285
+    },
+    {
+      "variant": 101,
+      "planets": 0,
+      "level": 12,
+      "economy": 1,
+      "instructions": 3317
+    },
+    {
+      "variant": 102,
+      "planets": 0,
+      "level": 3,
+      "economy": 3,
+      "instructions": 3349
+    },
+    {
+      "variant": 103,
+      "planets": 0,
+      "level": 9,
+      "economy": 3,
+      "instructions": 3381
+    },
+    {
+      "variant": 104,
+      "planets": 0,
+      "level": 8,
+      "economy": 3,
+      "instructions": 3413
+    },
+    {
+      "variant": 105,
+      "planets": 0,
+      "level": 3,
+      "economy": 0,
+      "instructions": 3445
+    },
+    {
+      "variant": 106,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 3477
+    },
+    {
+      "variant": 107,
+      "planets": 0,
+      "level": 6,
+      "economy": 3,
+      "instructions": 3509
+    },
+    {
+      "variant": 108,
+      "planets": 0,
+      "level": 5,
+      "economy": 3,
+      "instructions": 3541
+    },
+    {
+      "variant": 109,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 3573
+    },
+    {
+      "variant": 110,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 3605
+    },
+    {
+      "variant": 111,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 3637
+    },
+    {
+      "variant": 112,
+      "planets": 0,
+      "level": 2,
+      "economy": 2,
+      "instructions": 3669
+    },
+    {
+      "variant": 113,
+      "planets": 0,
+      "level": 11,
+      "economy": 0,
+      "instructions": 3701
+    },
+    {
+      "variant": 114,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 3733
+    },
+    {
+      "variant": 115,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 3765
+    },
+    {
+      "variant": 116,
+      "planets": 0,
+      "level": 6,
+      "economy": 3,
+      "instructions": 3797
+    },
+    {
+      "variant": 117,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 3829
+    },
+    {
+      "variant": 118,
+      "planets": 0,
+      "level": 5,
+      "economy": 2,
+      "instructions": 3861
+    },
+    {
+      "variant": 119,
+      "planets": 0,
+      "level": 13,
+      "economy": 2,
+      "instructions": 3893
+    },
+    {
+      "variant": 120,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 3925
+    },
+    {
+      "variant": 121,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 3957
+    },
+    {
+      "variant": 122,
+      "planets": 0,
+      "level": 1,
+      "economy": 2,
+      "instructions": 3989
+    },
+    {
+      "variant": 123,
+      "planets": 0,
+      "level": 15,
+      "economy": 0,
+      "instructions": 4021
+    },
+    {
+      "variant": 124,
+      "planets": 0,
+      "level": 5,
+      "economy": 1,
+      "instructions": 4053
+    },
+    {
+      "variant": 125,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 4085
+    },
+    {
+      "variant": 126,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 4117
+    },
+    {
+      "variant": 127,
+      "planets": 0,
+      "level": 13,
+      "economy": 2,
+      "instructions": 4149
+    },
+    {
+      "variant": 128,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 4181
+    },
+    {
+      "variant": 129,
+      "planets": 0,
+      "level": 5,
+      "economy": 2,
+      "instructions": 4213
+    },
+    {
+      "variant": 130,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 4245
+    },
+    {
+      "variant": 131,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 4277
+    },
+    {
+      "variant": 132,
+      "planets": 0,
+      "level": 12,
+      "economy": 3,
+      "instructions": 4309
+    },
+    {
+      "variant": 133,
+      "planets": 0,
+      "level": 15,
+      "economy": 3,
+      "instructions": 4341
+    },
+    {
+      "variant": 134,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 4373
+    },
+    {
+      "variant": 135,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 4405
+    },
+    {
+      "variant": 136,
+      "planets": 0,
+      "level": 13,
+      "economy": 0,
+      "instructions": 4437
+    },
+    {
+      "variant": 137,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 4469
+    },
+    {
+      "variant": 138,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 4501
+    },
+    {
+      "variant": 139,
+      "planets": 0,
+      "level": 4,
+      "economy": 0,
+      "instructions": 4533
+    },
+    {
+      "variant": 140,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 4565
+    },
+    {
+      "variant": 141,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 4597
+    },
+    {
+      "variant": 142,
+      "planets": 0,
+      "level": 3,
+      "economy": 1,
+      "instructions": 4629
+    },
+    {
+      "variant": 143,
+      "planets": 0,
+      "level": 4,
+      "economy": 2,
+      "instructions": 4661
+    },
+    {
+      "variant": 144,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 4693
+    },
+    {
+      "variant": 145,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 4725
+    },
+    {
+      "variant": 146,
+      "planets": 0,
+      "level": 15,
+      "economy": 3,
+      "instructions": 4757
+    },
+    {
+      "variant": 147,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 4789
+    },
+    {
+      "variant": 148,
+      "planets": 0,
+      "level": 11,
+      "economy": 2,
+      "instructions": 4821
+    },
+    {
+      "variant": 149,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 4853
+    },
+    {
+      "variant": 150,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 4885
+    },
+    {
+      "variant": 151,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 4917
+    },
+    {
+      "variant": 152,
+      "planets": 0,
+      "level": 11,
+      "economy": 1,
+      "instructions": 4949
+    },
+    {
+      "variant": 153,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 4981
+    },
+    {
+      "variant": 154,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 5013
+    },
+    {
+      "variant": 155,
+      "planets": 0,
+      "level": 9,
+      "economy": 3,
+      "instructions": 5045
+    },
+    {
+      "variant": 156,
+      "planets": 0,
+      "level": 12,
+      "economy": 2,
+      "instructions": 5077
+    },
+    {
+      "variant": 157,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 5109
+    },
+    {
+      "variant": 158,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 5141
+    },
+    {
+      "variant": 159,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 5173
+    },
+    {
+      "variant": 160,
+      "planets": 0,
+      "level": 4,
+      "economy": 1,
+      "instructions": 5205
+    },
+    {
+      "variant": 161,
+      "planets": 0,
+      "level": 5,
+      "economy": 2,
+      "instructions": 5237
+    },
+    {
+      "variant": 162,
+      "planets": 0,
+      "level": 15,
+      "economy": 2,
+      "instructions": 5269
+    },
+    {
+      "variant": 163,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 5301
+    },
+    {
+      "variant": 164,
+      "planets": 0,
+      "level": 12,
+      "economy": 2,
+      "instructions": 5333
+    },
+    {
+      "variant": 165,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 5365
+    },
+    {
+      "variant": 166,
+      "planets": 0,
+      "level": 8,
+      "economy": 0,
+      "instructions": 5397
+    },
+    {
+      "variant": 167,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 5429
+    },
+    {
+      "variant": 168,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 5461
+    },
+    {
+      "variant": 169,
+      "planets": 0,
+      "level": 13,
+      "economy": 1,
+      "instructions": 5493
+    },
+    {
+      "variant": 170,
+      "planets": 0,
+      "level": 12,
+      "economy": 3,
+      "instructions": 5525
+    },
+    {
+      "variant": 171,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 5557
+    },
+    {
+      "variant": 172,
+      "planets": 0,
+      "level": 13,
+      "economy": 2,
+      "instructions": 5589
+    },
+    {
+      "variant": 173,
+      "planets": 0,
+      "level": 14,
+      "economy": 2,
+      "instructions": 5621
+    },
+    {
+      "variant": 174,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 5653
+    },
+    {
+      "variant": 175,
+      "planets": 0,
+      "level": 13,
+      "economy": 0,
+      "instructions": 5685
+    },
+    {
+      "variant": 176,
+      "planets": 0,
+      "level": 9,
+      "economy": 3,
+      "instructions": 5717
+    },
+    {
+      "variant": 177,
+      "planets": 0,
+      "level": 16,
+      "economy": 2,
+      "instructions": 5749
+    },
+    {
+      "variant": 178,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 5781
+    },
+    {
+      "variant": 179,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 5813
+    },
+    {
+      "variant": 180,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 5845
+    },
+    {
+      "variant": 181,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 5877
+    },
+    {
+      "variant": 182,
+      "planets": 0,
+      "level": 4,
+      "economy": 1,
+      "instructions": 5909
+    },
+    {
+      "variant": 183,
+      "planets": 0,
+      "level": 6,
+      "economy": 0,
+      "instructions": 5941
+    },
+    {
+      "variant": 184,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 5973
+    },
+    {
+      "variant": 185,
+      "planets": 0,
+      "level": 7,
+      "economy": 2,
+      "instructions": 6005
+    },
+    {
+      "variant": 186,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 6037
+    },
+    {
+      "variant": 187,
+      "planets": 0,
+      "level": 8,
+      "economy": 2,
+      "instructions": 6069
+    },
+    {
+      "variant": 188,
+      "planets": 0,
+      "level": 14,
+      "economy": 0,
+      "instructions": 6101
+    },
+    {
+      "variant": 189,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 6133
+    },
+    {
+      "variant": 190,
+      "planets": 0,
+      "level": 5,
+      "economy": 3,
+      "instructions": 6165
+    },
+    {
+      "variant": 191,
+      "planets": 0,
+      "level": 12,
+      "economy": 1,
+      "instructions": 6197
+    },
+    {
+      "variant": 192,
+      "planets": 0,
+      "level": 4,
+      "economy": 1,
+      "instructions": 6229
+    },
+    {
+      "variant": 193,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 6261
+    },
+    {
+      "variant": 194,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 6293
+    },
+    {
+      "variant": 195,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 6325
+    },
+    {
+      "variant": 196,
+      "planets": 0,
+      "level": 8,
+      "economy": 1,
+      "instructions": 6357
+    },
+    {
+      "variant": 197,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 6389
+    },
+    {
+      "variant": 198,
+      "planets": 0,
+      "level": 16,
+      "economy": 1,
+      "instructions": 6421
+    },
+    {
+      "variant": 199,
+      "planets": 0,
+      "level": 12,
+      "economy": 0,
+      "instructions": 6453
+    },
+    {
+      "variant": 200,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 6485
+    },
+    {
+      "variant": 201,
+      "planets": 0,
+      "level": 6,
+      "economy": 0,
+      "instructions": 6517
+    },
+    {
+      "variant": 202,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 6549
+    },
+    {
+      "variant": 203,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 6581
+    },
+    {
+      "variant": 204,
+      "planets": 0,
+      "level": 11,
+      "economy": 1,
+      "instructions": 6613
+    },
+    {
+      "variant": 205,
+      "planets": 0,
+      "level": 7,
+      "economy": 1,
+      "instructions": 6645
+    },
+    {
+      "variant": 206,
+      "planets": 0,
+      "level": 4,
+      "economy": 2,
+      "instructions": 6677
+    },
+    {
+      "variant": 207,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 6709
+    },
+    {
+      "variant": 208,
+      "planets": 0,
+      "level": 6,
+      "economy": 0,
+      "instructions": 6741
+    },
+    {
+      "variant": 209,
+      "planets": 0,
+      "level": 14,
+      "economy": 0,
+      "instructions": 6773
+    },
+    {
+      "variant": 210,
+      "planets": 0,
+      "level": 12,
+      "economy": 3,
+      "instructions": 6805
+    },
+    {
+      "variant": 211,
+      "planets": 0,
+      "level": 1,
+      "economy": 1,
+      "instructions": 6837
+    },
+    {
+      "variant": 212,
+      "planets": 0,
+      "level": 15,
+      "economy": 3,
+      "instructions": 6869
+    },
+    {
+      "variant": 213,
+      "planets": 0,
+      "level": 10,
+      "economy": 0,
+      "instructions": 6901
+    },
+    {
+      "variant": 214,
+      "planets": 0,
+      "level": 5,
+      "economy": 1,
+      "instructions": 6933
+    },
+    {
+      "variant": 215,
+      "planets": 0,
+      "level": 10,
+      "economy": 2,
+      "instructions": 6965
+    },
+    {
+      "variant": 216,
+      "planets": 0,
+      "level": 2,
+      "economy": 1,
+      "instructions": 6997
+    },
+    {
+      "variant": 217,
+      "planets": 0,
+      "level": 3,
+      "economy": 2,
+      "instructions": 7029
+    },
+    {
+      "variant": 218,
+      "planets": 0,
+      "level": 15,
+      "economy": 0,
+      "instructions": 7061
+    },
+    {
+      "variant": 219,
+      "planets": 0,
+      "level": 4,
+      "economy": 1,
+      "instructions": 7093
+    },
+    {
+      "variant": 220,
+      "planets": 0,
+      "level": 9,
+      "economy": 2,
+      "instructions": 7125
+    },
+    {
+      "variant": 221,
+      "planets": 0,
+      "level": 7,
+      "economy": 0,
+      "instructions": 7157
+    },
+    {
+      "variant": 222,
+      "planets": 0,
+      "level": 2,
+      "economy": 0,
+      "instructions": 7189
+    },
+    {
+      "variant": 223,
+      "planets": 0,
+      "level": 11,
+      "economy": 2,
+      "instructions": 7221
+    },
+    {
+      "variant": 224,
+      "planets": 0,
+      "level": 15,
+      "economy": 1,
+      "instructions": 7253
+    },
+    {
+      "variant": 225,
+      "planets": 0,
+      "level": 11,
+      "economy": 3,
+      "instructions": 7285
+    },
+    {
+      "variant": 226,
+      "planets": 0,
+      "level": 10,
+      "economy": 0,
+      "instructions": 7317
+    },
+    {
+      "variant": 227,
+      "planets": 0,
+      "level": 10,
+      "economy": 0,
+      "instructions": 7349
+    },
+    {
+      "variant": 228,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 7381
+    },
+    {
+      "variant": 229,
+      "planets": 0,
+      "level": 4,
+      "economy": 3,
+      "instructions": 7413
+    },
+    {
+      "variant": 230,
+      "planets": 0,
+      "level": 2,
+      "economy": 2,
+      "instructions": 7445
+    },
+    {
+      "variant": 231,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 7477
+    },
+    {
+      "variant": 232,
+      "planets": 0,
+      "level": 15,
+      "economy": 3,
+      "instructions": 7509
+    },
+    {
+      "variant": 233,
+      "planets": 0,
+      "level": 16,
+      "economy": 3,
+      "instructions": 7541
+    },
+    {
+      "variant": 234,
+      "planets": 0,
+      "level": 5,
+      "economy": 3,
+      "instructions": 7573
+    },
+    {
+      "variant": 235,
+      "planets": 0,
+      "level": 9,
+      "economy": 3,
+      "instructions": 7605
+    },
+    {
+      "variant": 236,
+      "planets": 0,
+      "level": 12,
+      "economy": 0,
+      "instructions": 7637
+    },
+    {
+      "variant": 237,
+      "planets": 0,
+      "level": 13,
+      "economy": 3,
+      "instructions": 7669
+    },
+    {
+      "variant": 238,
+      "planets": 0,
+      "level": 1,
+      "economy": 2,
+      "instructions": 7701
+    },
+    {
+      "variant": 239,
+      "planets": 0,
+      "level": 6,
+      "economy": 2,
+      "instructions": 7733
+    },
+    {
+      "variant": 240,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 7765
+    },
+    {
+      "variant": 241,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 7797
+    },
+    {
+      "variant": 242,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 7829
+    },
+    {
+      "variant": 243,
+      "planets": 0,
+      "level": 12,
+      "economy": 0,
+      "instructions": 7861
+    },
+    {
+      "variant": 244,
+      "planets": 0,
+      "level": 8,
+      "economy": 0,
+      "instructions": 7893
+    },
+    {
+      "variant": 245,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 7925
+    },
+    {
+      "variant": 246,
+      "planets": 0,
+      "level": 7,
+      "economy": 3,
+      "instructions": 7957
+    },
+    {
+      "variant": 247,
+      "planets": 0,
+      "level": 3,
+      "economy": 1,
+      "instructions": 7989
+    },
+    {
+      "variant": 248,
+      "planets": 0,
+      "level": 5,
+      "economy": 3,
+      "instructions": 8021
+    },
+    {
+      "variant": 249,
+      "planets": 0,
+      "level": 1,
+      "economy": 0,
+      "instructions": 8053
+    },
+    {
+      "variant": 250,
+      "planets": 0,
+      "level": 10,
+      "economy": 1,
+      "instructions": 8085
+    },
+    {
+      "variant": 251,
+      "planets": 0,
+      "level": 2,
+      "economy": 3,
+      "instructions": 8117
+    },
+    {
+      "variant": 252,
+      "planets": 0,
+      "level": 15,
+      "economy": 3,
+      "instructions": 8149
+    },
+    {
+      "variant": 253,
+      "planets": 0,
+      "level": 6,
+      "economy": 1,
+      "instructions": 8181
+    },
+    {
+      "variant": 254,
+      "planets": 0,
+      "level": 1,
+      "economy": 3,
+      "instructions": 8213
+    },
+    {
+      "variant": 255,
+      "planets": 0,
+      "level": 3,
+      "economy": 3,
+      "instructions": 8245
+    }
+  ],
+  "all_256_variants_have_zero_planets": true,
+  "political_region": 3,
+  "generated_zero_key_name": "Алфа-0/0-А",
+  "name_report_sha256": "64d02e7367e5d711ef2f8c34d76e88d61de74f75c1c123b25ee98d9aacb0a651",
+  "executed_instruction_sites_physically_verified": 118,
+  "missing_generated_star_point_is_not_proof_of_absent_character": true,
+  "unknown_marker_entities_established": false,
+  "marker_slots_globally_unused_proved": false,
+  "CPU_execution": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

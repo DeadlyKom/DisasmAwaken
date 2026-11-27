@@ -55,8 +55,8 @@ def operands(region,address,operation):
             '#50':'ActionPreferredRecordConst.GateLimit','#1A':'ActionRecordIndexConst.PlayerIndex',
             '#00':'ActionRandomRecordConst.ClassZero','#07':'ActionFilterClassConst.Class7',
             '#05':'ActionFilterClassConst.Class5','#03':'ActionPreferredRecordConst.Class3',
-            '#12':'ActionRandomRecordConst.Class18','#0B':'ActionPreferredRecordConst.RecordCode',
-            '#02':'ActionClass0Const.RecordCode'}
+            '#12':'ActionRandomRecordConst.Class18','#0B':'ActionPreferredRecordConst.SpawnState',
+            '#02':'ActionClass0Const.LinkedState'}
     for before,after in values.items():operation=operation.replace(before,'@'+after)
     return operation
 
@@ -91,7 +91,7 @@ def contract(entry):
 BLOCK='\n                ; Пороги и числовые классы исходного выбора опоры F51E\n                module ActionPreferredRecordConst\n'
 for name,value,note in (('RLimit',0xE6,'граница чтения R для дополнительного выбора'),('WordLimit',0x28,'верхняя исключённая граница нового L'),
                         ('GateLimit',0x50,'нижняя включённая граница StatusCode'),('Class3',3,'класс, запрещающий обновление'),
-                        ('RecordCode',11,'код StateCode целевой записи класса 18')):
+                        ('SpawnState',11,'SpawnPeriodicClass3Record, обработчик создания детей')):
     BLOCK+=name.ljust(16)+('equ #'+format(value,'02X')).ljust(64)+'; '+note+'\n'
 BLOCK+='                endmodule\n\n'
 

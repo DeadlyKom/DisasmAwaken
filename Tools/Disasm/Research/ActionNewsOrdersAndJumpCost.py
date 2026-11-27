@@ -4,10 +4,10 @@ from PreviewSceneTables import parse as parse_records, render as render_records
 
 NEWS_FIELDS = (
     ('MessageIndex', 1, 'сохраняемый селектор расшифровки, копируется из MissionOffer.MessageIndex и возвращается станции'),
-    ('EndHour', 1, 'копия FStationNewsTransfer.EndHour, применение в NEWS неизвестно'),
-    ('SystemWord0', 2, 'копия FStationNewsTransfer.SystemWord0, применение в NEWS неизвестно'),
-    ('SystemWord1', 2, 'копия FStationNewsTransfer.SystemWord1, применение в NEWS неизвестно'),
-    ('PlanetIndex', 1, 'копия FStationNewsTransfer.PlanetIndex, применение в NEWS неизвестно'),
+    ('EndHour', 1, 'копия FStationNewsTransfer.EndHour, при SeedIndex>=24 разряды 31..24 Component1 вектора 23, применение в NEWS неизвестно'),
+    ('SystemWord0', 2, 'копия FStationNewsTransfer.SystemWord0, при SeedIndex>=24 разряды 15..0 Component2 вектора 23, применение в NEWS неизвестно'),
+    ('SystemWord1', 2, 'копия FStationNewsTransfer.SystemWord1, при SeedIndex>=24 разряды 31..16 Component2 вектора 23, применение в NEWS неизвестно'),
+    ('PlanetIndex', 1, 'копия FStationNewsTransfer.PlanetIndex, при SeedIndex>=25 разряды 7..0 Component0 вектора 24, применение в NEWS неизвестно'),
 )
 ORDER_FIELDS = (('Marker', 1, 'исходное значение FF из записи ORDER, проверка маркера не найдена'),) + tuple(
     (f'Byte{offset:02d}', 1, f'байт тела по смещению {offset}, игровое назначение не доказано')
@@ -50,12 +50,25 @@ def validate_sources(sources):
                 all_game_consumers_and_writers_proved=False)
 
 
+def transferred_order_comment(order, index):
+    """Имя фактического источника после восстановления, не назначение дисковой записи ORDER."""
+    assert 0 <= order < 3 and 0 <= index < 16
+    field = ORDER_FIELDS[index][0]
+    text = f'после переноса StationOrderSlots.Slot{order}.{field}, назначение исходного ORDER не установлено'
+    if index in ((4, 9, 14), (3, 8, 13), (2, 7, 12))[order]:
+        text += ', после возврата в станцию обратный поиск курсора останавливается при 00..7E'
+    return text
+
+
 def render(source, origin, table):
     text, labels = render_records(source, table, origin)
+    text = text.replace('assert $ == #9C48\n', 'assert $ == #9C48\n'
+                        '                ; [Условные чтения девяти полей после возврата в станцию](../../../Docs/StationOrderCompatibleSlots.md#обратный-поиск-курсора-в-полях-трёх-записей).\n')
     text = text.replace('[подготовка и обход объектов](../../../Docs/PreviewQueueBuild.md)',
                         '[исходные записи и стоимость гиперперехода](../../../Docs/' + DOCUMENT + '.md)')
     text = text.replace('assert $ == #9C41\n', 'assert $ == #9C41\n'
                         '                ; При вылете первый байт получает MissionOffer.MessageIndex, шесть следующих приходят из #98C0..#98C5.\n'
+                        '                ; SeedIndex и номера векторов в комментариях десятичные, номера векторов отсчитываются с нуля.\n'
                         '                ; При подставленном SeedIndex от 24 широкий обход пишет 9C41..9C46, от 25 также PlanetIndex по 9C47.\n'
                         '                ; [Условные записи UpdateBodyMotion и границы модели](../../../Docs/StationNewsTransfer.md#условные-записи-широкого-обхода)\n')
     text = text.replace('исходная физическая запись Order3\n', 'исходная физическая запись Order3\n'
@@ -64,6 +77,16 @@ def render(source, origin, table):
     if table[0]=='ActionDeliveryOrders':
         before,separator,tail=text.partition('Order3:')
         assert separator
+        # Сохранение соответствия первых трёх записей станционным источникам по каждому полю.
+        for order in range(3):
+            marker = f'Order{order}:'
+            start = before.index(marker)
+            end = before.index('                }', start)
+            record = before[start:end]
+            for index, (_, _, meaning) in enumerate(ORDER_FIELDS):
+                assert meaning in record
+                record = record.replace(meaning, transferred_order_comment(order, index), 1)
+            before = before[:start] + record + before[end:]
         for index,(_,_,meaning) in enumerate(ORDER_FIELDS):
             replacement=(f'дисковое значение, после переноса StationSecondaryQuantities.Item{index:02X}.Code'
                          if index<14 else f'дисковый ноль, после переноса байт #{0x98F6+index:04X} станции, назначение не установлено')

@@ -1,8 +1,8 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "control_flow_sha256": "284cf26f8481221dec118021dabf8fa0292cfcac9f9a95365f375b811fe574a3",
-  "modified_code_sha256": "c75696f72bc1e6272e4b6a5ab22554cfafdffb0a1b3eff644d649259a435e9f1",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "modified_code_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
   "source_script_sha256": "8feefe6d3e8644fd94854126347dd256c78b20039bf168cd4478e7343dae9e43",
   "original_allocation_sha256": {
     "4": "1066914072803f32c4a670b182160072369a05d860f5c36353383f22c8217b35",
@@ -14,7 +14,7 @@
     "CheckScreenUpdate.py": "fef5babf7e5728a3a71f80d44fe1aedbd7317425e5116e3169d35d111308354a"
   },
   "boot_binding_report_sha256": "57f3e1fe98397d63410e26b01ceb48c83b7e6995f20971de9bca3ae9d63c76aa",
-  "fixed_block_report_sha256": "5c367e7be8976000d0ec7b87c612ffc742d7b0d0119573719e6b72524107e514",
+  "fixed_block_report_sha256": "73f8b143498a3cc5208b940071f8a4f0fbe11a85728dd48f8cc871852a04dde6",
   "cases": [
     {
       "upper_bank": 0,

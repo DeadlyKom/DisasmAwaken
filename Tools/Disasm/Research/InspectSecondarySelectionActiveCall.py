@@ -21,7 +21,9 @@ def inspect():
     assert proof['original_disk_sha256'] == digest('Tools/Disasm/Disk/original.trd')
     delta = inspect_delta()
     assert delta['previous_full_registries_reconstructed_byte_identically']
-    assert proof['registered_writer_inspection']['control_flow_sha256'] == delta['previous_control_flow_sha256']
+    # Проверка допускает только две версии, различающиеся доказанной публикацией двух RET.
+    writer_flow = proof['registered_writer_inspection']['control_flow_sha256']
+    assert writer_flow in (delta['previous_control_flow_sha256'], delta['control_flow_sha256'])
     # Проверка неизменности конкретных исходников, используемых составным доказательством.
     maps = [proof['other_command_writes']['source_sha256'],
         proof['active_call_preservation']['expression_engine_source_sha256'],
@@ -54,6 +56,7 @@ def inspect():
         preservation_report='Tools/Disasm/Reports/MarketScriptSecondaryTokenInspection.json',
         preservation_report_sha256=sha256(data).hexdigest(),verified_source_sha256=checked,
         current_control_flow_sha256=delta['control_flow_sha256'],
+        preservation_control_flow_sha256=writer_flow,
         old_control_flow_reconstruction_verified=True,
         original_R_count=0,unary_binding_address=0xCA64,handler=0xC1A7,
         unchanged_original_stream_cannot_dispatch_R=True,

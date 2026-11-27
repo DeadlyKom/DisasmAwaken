@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "fead01717e176e36e0328c94d985f2269ade06c115adc1d84cd8a91210fa2148",
+  "producer_sha256": "cc56745048117b185494561285fafa92ae65e13f082039d89c8140388e2ed243",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "original_BASIC_intro_station_boot_and_UI_executed": true,
   "opening_scenario_sha256": "28537b9160f9a8c87dd41deba82fd05ea0596fdfb2c06407891df380dd585762",
@@ -818,6 +818,7 @@
   "held_confirm_to_models": true,
   "trace_draw_tail_write": true,
   "trace_draw_tail_read": true,
+  "trace_draw_stack_boundary": false,
   "held_selection_witness": {
     "tail_access_frames": [
       {

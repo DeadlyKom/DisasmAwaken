@@ -4,7 +4,7 @@
   "source_script_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
   "documented_source_sha256": {
     "AdvanceFighterStep.asm": "d7503bfe5e529609812f3435f745dd29dc046cb7322c711f6e640b0574bdfa35",
-    "ApplyFighterAction.asm": "0ec4c78b4c0385cfff8279fd88a5a0d323b176ac4ccac0da965542cb42933e42"
+    "ApplyFighterAction.asm": "3325c158a7adc8ff862d0ef296c2c1f56d74e417ba92c5a06072d9d085351a13"
   },
   "source_comparison": [
     1325,

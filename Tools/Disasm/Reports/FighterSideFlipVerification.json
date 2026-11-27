@@ -2,7 +2,7 @@
   "passed": true,
   "cases": 1179648,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "source_script_sha256": "2f5bbfcb323673385103b4d6ad988e4dac82c42b095af4e5a9dcd5360f4ef57b",
+  "source_script_sha256": "3e6ec9d08632c341ec111f43ba9e264ea255b0ad527f27b220f78f612c20abf2",
   "helper_source_sha256": "ae11715c92ae5879086f11e4ef972611ee5d23d77705fcbb7eb654d92137e2cd",
   "documented_source_sha256": "6a61396d0cac9d3fa528a9fb82f65dbfebc0b3c0d73b34d09d6499f35e7ab85d",
   "source_comparison": [
@@ -23,9 +23,5 @@
   "full_joint_input_cartesian_domain_exhausted": false,
   "contention_IRQ_and_NMI_excluded": true,
   "assembly_executed": false,
-  "native_execution": false,
-  "post_model_comment_refresh_source_byte_comparison": [
-    1325,
-    653
-  ]
+  "native_execution": false
 }

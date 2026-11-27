@@ -1,7 +1,7 @@
 {
   "passed": true,
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
-  "script_sha256": "1fc12894cae75378fe0bf4611a4613ea367307561f8681d78cd6b75a56b172d8",
+  "script_sha256": "c7a1cee9a4b8749a358ade64e95e6b24410afe91d7d94c954b5be306d951cad3",
   "LANG_sha256": "92f1f656d150b82844697329625d4fea9607f9a62181e8558091f6594e4a27b1",
   "profiles": [
     {
@@ -233,6 +233,150 @@
       "instructions": 7073
     }
   ],
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "original_Map_sha256": "bab32dcd0347fabd011a6db89f9290c790e8b9b55aeacad78443afa668583fa0",
+  "coordinate_alias_after_original_sale": {
+    "points_relative": [
+      [
+        -1,
+        -1
+      ],
+      [
+        127,
+        44288
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ],
+      [
+        127,
+        127
+      ]
+    ],
+    "generated_first_codes": [
+      90,
+      120,
+      240
+    ],
+    "selected_codes": [
+      90,
+      173
+    ],
+    "index": 173,
+    "address_low": 57005,
+    "address_high": 57261,
+    "low": 0,
+    "high": 15,
+    "table_reads": [
+      {
+        "PC": 54482,
+        "address": 57005,
+        "value": 0
+      },
+      {
+        "PC": 54484,
+        "address": 57261,
+        "value": 15
+      }
+    ],
+    "target": 3840,
+    "stop_PC": 54492,
+    "instructions": 933,
+    "source_coordinate_byte_address": 63496,
+    "source_coordinate_byte": 173,
+    "order_after_chain": [
+      42,
+      0,
+      4,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "unsupported_JP_executed": false,
+    "coordinates_and_geometry_prepared_before_or_after_sale": true,
+    "order_and_ClipCodes_not_assigned_after_sale": true,
+    "control_with_original_index": {
+      "order_index": 5,
+      "selected_codes": [
+        120,
+        240
+      ],
+      "target": 55161,
+      "stop_PC": 54492,
+      "unsupported_JP_executed": false
+    },
+    "full_scene_entry": {
+      "entry": 49152,
+      "initial_QuadrantCode": 15,
+      "QuadrantCode_writes": [],
+      "final_QuadrantCode": 15,
+      "arc_and_chain_entries": [
+        53676
+      ],
+      "chain_frames": [
+        {
+          "SP": 32764,
+          "return_word": 49483,
+          "order_index": 4
+        }
+      ],
+      "table_reads": [
+        {
+          "PC": 54482,
+          "address": 57005,
+          "value": 0
+        },
+        {
+          "PC": 54484,
+          "address": 57261,
+          "value": 15
+        }
+      ],
+      "selected_codes": [
+        90,
+        173
+      ],
+      "target": 3840,
+      "stop_PC": 54492,
+      "instructions": 2107,
+      "order_preserved": true,
+      "geometry_and_lists_inherited_from_sale_fixture": true,
+      "player_key_and_QuadrantCode_not_reassigned": true,
+      "unsupported_JP_executed": false,
+      "UI_dispatch_executed": false,
+      "IRQ_executed": false
+    }
+  },
   "original_interpreter_and_original_event10_script_executed": true,
   "desired_order_value_not_written_by_fixture_after_entry": true,
   "index_and_initial_target_prepared": true,

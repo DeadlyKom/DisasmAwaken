@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "producer_sha256": "4dd31c624d19612b5c4379bebf08f5be4d5a18a503e31fad15171cd86bcca19e",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_engine_sha256": "1b1d805b25354eb6ca30eac45d07b8d4a24006bfb09526dd369cd4d896257bc3",
+  "original_glyph_code_sha256": "c2305182df82f8912c55d8fe11b1353f0a8ccaed83a488a697f828d2639a0e92",
+  "origin": 19157,
+  "code_length": 29,
+  "source_game_file_sha256": "879bc321c588a014069b8653c2c972b345571dde16c4a937407b876c37ffe8ec",
+  "cases": 4182,
+  "cases_by_RowBytes": {
+    "0": 512,
+    "1": 512,
+    "32": 512,
+    "32767": 512,
+    "32768": 514,
+    "32769": 512,
+    "65535": 514,
+    "92": 436,
+    "256": 158
+  },
+  "excluded_alias_or_ROM_write_cases": {
+    "92": 76,
+    "256": 354
+  },
+  "zero_counter_256_row_cases": 14,
+  "rows": 514610,
+  "instructions": 9781772,
+  "static_row_instruction_positions": 19,
+  "static_row_M1": 24,
+  "final_RET_M1": 1,
+  "final_alternate_flag_values": [
+    34,
+    42,
+    54,
+    58,
+    66,
+    130,
+    138,
+    154,
+    162,
+    167,
+    170,
+    175,
+    179,
+    186
+  ],
+  "all_counter_values_and_both_carries_used": true,
+  "ordinary_memory_write_events_compared": 1543830,
+  "full_64K_all_30_register_cells_exact_ordered_writes_R_and_T_checked": true,
+  "formulas": {
+    "rows": "N=A if A!=0 else 256",
+    "M1": "24*N+1",
+    "T": "163*N+5",
+    "AF": "A=0, F=42h OR incoming Carry",
+    "alternate_AF": "last pixel OR result, flags of final SBC HL,RowBytes"
+  },
+  "disjoint_font_saved_buffer_code_RowBytes_and_external_return_required": true,
+  "repeated_destination_for_zero_RowBytes_included": true,
+  "IRQ_executed": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

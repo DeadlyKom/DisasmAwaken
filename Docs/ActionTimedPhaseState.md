@@ -1,5 +1,9 @@
 # State11, таймер и два фазовых шага
 
+ActionTimedPhaseConst.TimedLinkState равен 10h и выбирает
+[StepTimedLinkedOverlay](ActionTimedLinkedState.md). Этот переход
+выполняется при истечении таймера, а не на каждом фазовом шаге.
+
 Происхождение IX из таблицы диспетчера и адреса пяти локальных записей
 проверены в [разборе баз фазовых обработчиков](ActionWideVectorState.md#ix-прямых-фазовых-обработчиков-state04-и-state11).
 

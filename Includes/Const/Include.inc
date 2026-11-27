@@ -1065,7 +1065,7 @@ PlayerIndex     equ #1A                                                         
                 module ActionMissileCreateConst
 ActionSound     equ #EDA8                                                       ; поток канала A в ACTION банка 0
 LostText        equ #F248                                                       ; сообщение о потерянной цели, Controls банка 1
-InitialComp2    equ #0190                                                       ; третье входное слово, единицы ещё неизвестны
+InitialComp2    equ #0190                                                       ; третья компонента входа TransformVectorTransposed, 400 внутренних числовых единиц вектора 0, 0, 400
 FallbackParam   equ #000A                                                       ; EffectReserve при поле Fallback
 PreferredParam  equ #0032                                                       ; EffectReserve при поле Preferred
 ParamSelectBit  equ #03                                                         ; номер бита ReuseByte, выбирающего начальный EffectReserve ракеты
@@ -1345,12 +1345,14 @@ HalvedClass     equ #14                                                         
 
 
                 module ActionRecordScaleConst
+StackLoopEntry  equ #E59C                                                       ; вход PUSH HL по старшему байту адреса изменяемого JR в банке 0
 SkipBase        equ #0006                                                       ; из старшего байта заголовка получается смещение JR 6-e
 InitialValue    equ #00C8                                                       ; исходное слово перед цепью удвоений
                 endmodule
 
 
                 module ActionRecordUpdateConst
+LowByteEntry    equ #E5A5                                                       ; вход LD A,L по байту операнда LimitBias в банке 0
 LimitBias       equ #007D                                                       ; из старшего байта масштабированного HL получается граница B
 NearLimit       equ #0008                                                       ; исключённый предел нормализованных старших байтов в близкой области
 WarningArmed    equ #0080                                                       ; бит 7 разрешает однократный запрос после входа в близкую область
@@ -1412,9 +1414,9 @@ ClassLimit      equ #10                                                         
 
                 ; Числовые коды исходной цели Class09
                 module ActionClass9Const
-SpecialCode     equ #0D                                                         ; значение SavedStateCode, сохраняющее LinkedIndex
-DefaultCode     equ #01                                                         ; запись в StateCode в остальных случаях
-DefaultIndex    equ #FF                                                         ; исходная запись в LinkedIndex для обычной ветви
+ProximityState  equ #0D                                                         ; HandleSelectedRecordProximity, связь сохраняется
+WideVectorState equ #01                                                         ; StepSelectedWideVector, обычная ветвь класса 9 сбрасывает связь
+NoLinkIndex     equ #FF                                                         ; исходный сброс LinkedIndex в настройщиках связи
 FlagThreshold   equ #70                                                         ; порог сравнения R, влияющий только на выходные флаги
                 endmodule
 
@@ -1422,7 +1424,7 @@ FlagThreshold   equ #70                                                         
 
                 ; Исходный код записи при выборе связи класса 0
                 module ActionClass0Const
-RecordCode      equ #02                                                         ; запись в StateCode перед выбором либо после принятого результата
+LinkedState     equ #02                                                         ; HandleLinkedTargetState, состояние обработки связи
                 endmodule
 
 
@@ -1433,7 +1435,7 @@ RLimit          equ #E6                                                         
 WordLimit       equ #28                                                         ; верхняя исключённая граница нового L
 GateLimit       equ #50                                                         ; нижняя включённая граница StatusCode
 Class3          equ #03                                                         ; класс, запрещающий обновление
-RecordCode      equ #0B                                                         ; код StateCode целевой записи класса 18
+SpawnState      equ #0B                                                         ; SpawnPeriodicClass3Record, обработчик создания детей
                 endmodule
 
 
@@ -1689,7 +1691,7 @@ SelectedState   equ #06                                                         
 Phase1Step      equ #04                                                         ; шаг циклического OffsetPhase1
 Phase2Step      equ #02                                                         ; шаг циклического OffsetPhase2
 ReloadTimer     equ #46                                                         ; длительность следующего состояния, 70 обновлений
-NextState       equ #10                                                         ; исходный индекс следующего состояния
+TimedLinkState  equ #10                                                         ; StepTimedLinkedOverlay, таймер и связанный сегмент
                 endmodule
 
 
@@ -1814,7 +1816,7 @@ ModeByte        equ #9B83                                                       
 FirstExcluded   equ #05                                                         ; верхняя исключённая граница полного ClassCode
 RandomHigh      equ #41                                                         ; точное значение H нового слова потока 2
 RandomLowMin    equ #5A                                                         ; включённая нижняя граница L
-NextState       equ #0C                                                         ; исходный индекс следующего обработчика
+Class18Near     equ #0C                                                         ; HandleClass18Proximity, обработка близости класса #12
                 endmodule
 
 
@@ -1920,7 +1922,7 @@ RearPair        equ #44ED                                                       
 
                 ; Исходные параметры притягивания и байтового сбора, новые области не выделяются
                 module ActionTractorCollectConst
-PullStep        equ #32                                                         ; шаг компоненты 50, единицы не установлены
+PullStep        equ #32                                                         ; шаг компоненты XW/YW/ZW на 50 внутренних единиц слова
 NegativeStep    equ #FFCE                                                       ; отрицательный шаг для исходных ADD и SBC
 CloseAxes       equ #03                                                         ; все три старших байта должны быть 00 либо FF
 RequiredState   equ #04                                                         ; допускаемое StateCode захваченной записи
@@ -2039,6 +2041,46 @@ QuarterTurn     equ #40                                                         
                 module ModifiedCodeTemplateConst
 ZeroTarget      equ #0000                                                       ; исходное слово адреса до подготовки изменяемого продолжения
 TimedCallTarget equ #CDCD                                                       ; исходный адрес CALL вступления, Entry заменяет его до исполнения
+                endmodule
+
+                ; Подтверждённые коды таблицы действий BAR, память не выделяется
+                module ArchiveFighterAction
+Idle            equ #00                                                         ; стойка без движения
+WalkFwd         equ #01                                                         ; ходьба по направлению стороны бойца
+WalkBack        equ #02                                                         ; ходьба против направления стороны бойца
+JumpUp          equ #03                                                         ; прыжок без горизонтального смещения
+DuckEnter       equ #04                                                         ; вход в приседание
+DuckResume      equ #05                                                         ; возврат из нижнего блока к приседанию
+DuckExit        equ #06                                                         ; выход из приседания
+JumpFwd         equ #07                                                         ; прыжок по направлению стороны бойца
+JumpBack        equ #08                                                         ; прыжок против направления стороны бойца
+BlockStand      equ #09                                                         ; блок в стойке
+BlockExit       equ #0A                                                         ; выход из блока в стойке
+BlockDuck       equ #0B                                                         ; блок в приседании
+LowPunch        equ #0C                                                         ; нижний удар рукой
+HighPunch       equ #0D                                                         ; верхний удар рукой
+LowKick         equ #0E                                                         ; нижний удар ногой
+HighKick        equ #0F                                                         ; верхний удар ногой
+DuckLowKick     equ #10                                                         ; нижний удар ногой из приседания
+DuckHighKick    equ #11                                                         ; верхний удар ногой из приседания
+DuckHold        equ #12                                                         ; удержание приседания
+DuckPunch       equ #13                                                         ; удар рукой из приседания, оба запроса выбирают одну группу
+BackHighKick    equ #14                                                         ; верхний удар ногой из выполняющегося шага назад
+BackLowKick     equ #15                                                         ; нижний удар ногой из выполняющегося шага назад
+PunchRecover    equ #16                                                         ; общий возврат после двух ударов рукой к стойке
+ChainLow        equ #17                                                         ; продолжение после PunchRecover по запросу нижнего удара рукой
+ChainRecover    equ #18                                                         ; общий заключительный кадр ChainLow и ChainHigh
+ChainLowInit    equ #19                                                         ; переход от ChainRecover к LowPunch
+ChainHigh       equ #1A                                                         ; продолжение после PunchRecover по запросу верхнего удара рукой
+ChainHiInit     equ #1B                                                         ; переход от ChainRecover к HighPunch
+AirPunchUp      equ #1C                                                         ; удар рукой в прыжке без горизонтального смещения
+AirPunchFwd     equ #1D                                                         ; удар рукой в прыжке по направлению стороны
+AirPunchBack    equ #1E                                                         ; удар рукой в прыжке против направления стороны
+AirKickUp       equ #1F                                                         ; удар ногой в прыжке без горизонтального смещения
+AirKickFwd      equ #20                                                         ; удар ногой в прыжке по направлению стороны
+AirKickBack     equ #21                                                         ; удар ногой в прыжке против направления стороны
+TurnBegin       equ #22                                                         ; начальный кадр немедленного разворота
+TurnFinish      equ #23                                                         ; заключительный кадр, при подключении инвертирует бит 0 Side
                 endmodule
 
                 endif

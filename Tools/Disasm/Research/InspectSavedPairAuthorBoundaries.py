@@ -6,8 +6,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
-from ArchivedSourceInventory import ARCHIVE_SHA256, load_sources
+from ArchivedSourceInventory import ARCHIVE, ARCHIVE_SHA256, load_sources
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -51,6 +52,30 @@ def inspect():
                                      equipment_codes=values[:14], boundary_byte=values[14]))
     assert {(row['member'], row['slot']) for row in declarations} == {
         ('awk1.trd', 49), ('awk4.trd', 33), ('awk4.trd', 60), ('awk6.trd', 56)}
+    # Поиск полного текущего окружения и короткого машинного суффикса в распакованных членах ZIP.
+    station = entries[4]
+    pattern = disk[station['offset'] + 0x38F6:station['offset'] + 0x390A]
+    assert pattern == bytes.fromhex('ffffffffffffffffffffffffffff50ff64000000')
+    archive_members = []
+    with ZipFile(ARCHIVE) as archive:
+        for member in sorted(archive.namelist()):
+            if member.endswith('/'):
+                continue
+            raw = archive.read(member)
+            matches = []
+            for name, needle in (('current_20_byte_context', pattern),
+                                 ('current_4_byte_suffix', bytes.fromhex('50ff6400'))):
+                positions, start = [], 0
+                while True:
+                    position = raw.find(needle, start)
+                    if position < 0:
+                        break
+                    positions.append(position)
+                    start = position + 1
+                matches.append(dict(pattern=name, offsets=positions))
+            archive_members.append(dict(member=member, bytes=len(raw), sha256=sha256(raw).hexdigest(),
+                                        matches=matches))
+    assert archive_members and not any(item['offsets'] for member in archive_members for item in member['matches'])
     # Проверка физических экземпляров текущей пары и исходных ресурсов, SAVE5 отдельно сохраняет нулевое состояние.
     copies = []
     for slot, offset in [(4, 0x3904)] + [(slot, 0xC9) for slot in (11, 12, 13, 14, 15, 16)]:
@@ -73,6 +98,11 @@ def inspect():
                   recognized_text_sources_checked=len(sources), declarations=declarations,
                   current_physical_copies=copies, nonzero_pair_copies=6,
                   archived_equipment_code_count=14, archived_boundary_byte=128,
+                  raw_archive_context_search=dict(current_context_hex=pattern.hex(),
+                      short_suffix_hex='50ff6400', members=archive_members,
+                      whole_unzipped_members_including_free_sectors_scanned=True,
+                      embedded_compressed_or_encoded_payloads_decoded=False,
+                      machine_origin_of_current_pair_established=False),
                   current_50FF_pair_is_not_the_archived_80_initializer=True,
                   equality_of_current_and_archived_aggregate_layout_claimed=False,
                   alias_or_computed_current_consumers_excluded=False,

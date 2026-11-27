@@ -1,0 +1,2319 @@
+{
+  "passed": true,
+  "producer_sha256": "ba6e7b8addc9582e939aa653d66dab14a1efa335921ed8dd25cd611b186755fa",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "BAR_sha256": "5dc5677db4e6bfc55a554ae0d7ae8944a336a5ce5207190d35e1fe778b3df388",
+  "source_sha256": "aa68c7a1c45a7597d743c2cec59e1faba1c67cf9622d6f2a26d8bb467a22a6ac",
+  "current_symbols_sha256": "d6be38cb3b5bf5f720daa70c4652b05867a454da40bd4b7c69f4649be048222d",
+  "action_constants_source": "Includes/Const/Include.inc",
+  "action_constants_sha256": "bf1dd14cc272e2be14641878cdb39b6e4361f88e95e8252b0e8d793db01c23ee",
+  "input_rule_source_sha256": "9ae420f2370e181ee2743be133d9eaa7a34727bd77cff379bb6132c714ed33c4",
+  "symbolic_input_rule_actions": 46,
+  "named_action_code_operands": 20,
+  "action_code_source_sha256": {
+    "Source/ArchiveEngine/ApplyFighterAction.asm": "3325c158a7adc8ff862d0ef296c2c1f56d74e417ba92c5a06072d9d085351a13",
+    "Source/ArchiveEngine/RequestFighterTurn.asm": "76efc9d0dd2a68c73d5f16f4cba00f9f1142414d44f031adf9750475b131a6f3",
+    "Source/ArchiveEngine/ResumeWalkFwd.asm": "39eceb31773d24bda2a8f5ed4729722c9300964f178bcfb37873482d25bccd4e",
+    "Source/ArchiveEngine/ResumeWalkBack.asm": "06f9ea21c570048ae644b3714f373dd5aecbefbe37dd8833802c0b85969f207f"
+  },
+  "named_action_constants": 36,
+  "symbolic_NextAction_fields": 37,
+  "previous_symbols_reconstructed_sha256": "493b6e8e20ed6737a04a13cdd2c8f7a023b17b1c45d70fe3fe34c060e078c232",
+  "only_declared_names_changed_no_symbol_values_changed": true,
+  "renamed_count": 275,
+  "renames": [
+    {
+      "old": "Index03",
+      "new": "JumpUpPointer",
+      "offset": 6
+    },
+    {
+      "old": "Group01DC",
+      "new": "JumpUp",
+      "offset": 476
+    },
+    {
+      "old": "R01DC_00",
+      "new": "JumpUpStep00",
+      "offset": 480
+    },
+    {
+      "old": "R01DC_01",
+      "new": "JumpUpStep01",
+      "offset": 494
+    },
+    {
+      "old": "R01DC_02",
+      "new": "JumpUpStep02",
+      "offset": 508
+    },
+    {
+      "old": "R01DC_03",
+      "new": "JumpUpStep03",
+      "offset": 522
+    },
+    {
+      "old": "R01DC_04",
+      "new": "JumpUpStep04",
+      "offset": 536
+    },
+    {
+      "old": "R01DC_05",
+      "new": "JumpUpStep05",
+      "offset": 550
+    },
+    {
+      "old": "R01DC_06",
+      "new": "JumpUpStep06",
+      "offset": 564
+    },
+    {
+      "old": "R01DC_07",
+      "new": "JumpUpStep07",
+      "offset": 578
+    },
+    {
+      "old": "R01DC_08",
+      "new": "JumpUpStep08",
+      "offset": 592
+    },
+    {
+      "old": "R01DC_09",
+      "new": "JumpUpStep09",
+      "offset": 606
+    },
+    {
+      "old": "R01DC_10",
+      "new": "JumpUpStep10",
+      "offset": 620
+    },
+    {
+      "old": "R01DC_11",
+      "new": "JumpUpStep11",
+      "offset": 634
+    },
+    {
+      "old": "R01DC_12",
+      "new": "JumpUpStep12",
+      "offset": 648
+    },
+    {
+      "old": "R01DC_13",
+      "new": "JumpUpStep13",
+      "offset": 662
+    },
+    {
+      "old": "R01DC_14",
+      "new": "JumpUpStep14",
+      "offset": 676
+    },
+    {
+      "old": "R01DC_15",
+      "new": "JumpUpStep15",
+      "offset": 690
+    },
+    {
+      "old": "R01DC_16",
+      "new": "JumpUpStep16",
+      "offset": 704
+    },
+    {
+      "old": "Index00",
+      "new": "IdlePtr",
+      "offset": 0
+    },
+    {
+      "old": "Group0048",
+      "new": "Idle",
+      "offset": 72
+    },
+    {
+      "old": "R0048_00",
+      "new": "IdleStep00",
+      "offset": 76
+    },
+    {
+      "old": "R0048_01",
+      "new": "IdleStep01",
+      "offset": 90
+    },
+    {
+      "old": "R0048_02",
+      "new": "IdleStep02",
+      "offset": 104
+    },
+    {
+      "old": "R0048_03",
+      "new": "IdleStep03",
+      "offset": 118
+    },
+    {
+      "old": "R0048_04",
+      "new": "IdleStep04",
+      "offset": 132
+    },
+    {
+      "old": "R0048_05",
+      "new": "IdleStep05",
+      "offset": 146
+    },
+    {
+      "old": "R0048_06",
+      "new": "IdleStep06",
+      "offset": 160
+    },
+    {
+      "old": "R0048_07",
+      "new": "IdleStep07",
+      "offset": 174
+    },
+    {
+      "old": "R0048_08",
+      "new": "IdleStep08",
+      "offset": 188
+    },
+    {
+      "old": "R0048_09",
+      "new": "IdleStep09",
+      "offset": 202
+    },
+    {
+      "old": "Index01",
+      "new": "WalkFwdPtr",
+      "offset": 2
+    },
+    {
+      "old": "Group00D8",
+      "new": "WalkFwd",
+      "offset": 216
+    },
+    {
+      "old": "R00D8_00",
+      "new": "WalkFwdStep00",
+      "offset": 220
+    },
+    {
+      "old": "R00D8_01",
+      "new": "WalkFwdStep01",
+      "offset": 234
+    },
+    {
+      "old": "R00D8_02",
+      "new": "WalkFwdStep02",
+      "offset": 248
+    },
+    {
+      "old": "R00D8_03",
+      "new": "WalkFwdStep03",
+      "offset": 262
+    },
+    {
+      "old": "R00D8_04",
+      "new": "WalkFwdStep04",
+      "offset": 276
+    },
+    {
+      "old": "R00D8_05",
+      "new": "WalkFwdStep05",
+      "offset": 290
+    },
+    {
+      "old": "R00D8_06",
+      "new": "WalkFwdStep06",
+      "offset": 304
+    },
+    {
+      "old": "R00D8_07",
+      "new": "WalkFwdStep07",
+      "offset": 318
+    },
+    {
+      "old": "R00D8_08",
+      "new": "WalkFwdStep08",
+      "offset": 332
+    },
+    {
+      "old": "Index02",
+      "new": "WalkBackPtr",
+      "offset": 4
+    },
+    {
+      "old": "Group015A",
+      "new": "WalkBack",
+      "offset": 346
+    },
+    {
+      "old": "R015A_00",
+      "new": "WalkBackStep00",
+      "offset": 350
+    },
+    {
+      "old": "R015A_01",
+      "new": "WalkBackStep01",
+      "offset": 364
+    },
+    {
+      "old": "R015A_02",
+      "new": "WalkBackStep02",
+      "offset": 378
+    },
+    {
+      "old": "R015A_03",
+      "new": "WalkBackStep03",
+      "offset": 392
+    },
+    {
+      "old": "R015A_04",
+      "new": "WalkBackStep04",
+      "offset": 406
+    },
+    {
+      "old": "R015A_05",
+      "new": "WalkBackStep05",
+      "offset": 420
+    },
+    {
+      "old": "R015A_06",
+      "new": "WalkBackStep06",
+      "offset": 434
+    },
+    {
+      "old": "R015A_07",
+      "new": "WalkBackStep07",
+      "offset": 448
+    },
+    {
+      "old": "R015A_08",
+      "new": "WalkBackStep08",
+      "offset": 462
+    },
+    {
+      "old": "Index07",
+      "new": "JumpFwdPtr",
+      "offset": 14
+    },
+    {
+      "old": "Group0316",
+      "new": "JumpFwd",
+      "offset": 790
+    },
+    {
+      "old": "R0316_00",
+      "new": "JumpFwdStep00",
+      "offset": 794
+    },
+    {
+      "old": "R0316_01",
+      "new": "JumpFwdStep01",
+      "offset": 808
+    },
+    {
+      "old": "R0316_02",
+      "new": "JumpFwdStep02",
+      "offset": 822
+    },
+    {
+      "old": "R0316_03",
+      "new": "JumpFwdStep03",
+      "offset": 836
+    },
+    {
+      "old": "R0316_04",
+      "new": "JumpFwdStep04",
+      "offset": 850
+    },
+    {
+      "old": "R0316_05",
+      "new": "JumpFwdStep05",
+      "offset": 864
+    },
+    {
+      "old": "R0316_06",
+      "new": "JumpFwdStep06",
+      "offset": 878
+    },
+    {
+      "old": "R0316_07",
+      "new": "JumpFwdStep07",
+      "offset": 892
+    },
+    {
+      "old": "R0316_08",
+      "new": "JumpFwdStep08",
+      "offset": 906
+    },
+    {
+      "old": "R0316_09",
+      "new": "JumpFwdStep09",
+      "offset": 920
+    },
+    {
+      "old": "R0316_10",
+      "new": "JumpFwdStep10",
+      "offset": 934
+    },
+    {
+      "old": "R0316_11",
+      "new": "JumpFwdStep11",
+      "offset": 948
+    },
+    {
+      "old": "R0316_12",
+      "new": "JumpFwdStep12",
+      "offset": 962
+    },
+    {
+      "old": "Index08",
+      "new": "JumpBackPtr",
+      "offset": 16
+    },
+    {
+      "old": "Group03D0",
+      "new": "JumpBack",
+      "offset": 976
+    },
+    {
+      "old": "R03D0_00",
+      "new": "JumpBackStep00",
+      "offset": 980
+    },
+    {
+      "old": "R03D0_01",
+      "new": "JumpBackStep01",
+      "offset": 994
+    },
+    {
+      "old": "R03D0_02",
+      "new": "JumpBackStep02",
+      "offset": 1008
+    },
+    {
+      "old": "R03D0_03",
+      "new": "JumpBackStep03",
+      "offset": 1022
+    },
+    {
+      "old": "R03D0_04",
+      "new": "JumpBackStep04",
+      "offset": 1036
+    },
+    {
+      "old": "R03D0_05",
+      "new": "JumpBackStep05",
+      "offset": 1050
+    },
+    {
+      "old": "R03D0_06",
+      "new": "JumpBackStep06",
+      "offset": 1064
+    },
+    {
+      "old": "R03D0_07",
+      "new": "JumpBackStep07",
+      "offset": 1078
+    },
+    {
+      "old": "R03D0_08",
+      "new": "JumpBackStep08",
+      "offset": 1092
+    },
+    {
+      "old": "R03D0_09",
+      "new": "JumpBackStep09",
+      "offset": 1106
+    },
+    {
+      "old": "R03D0_10",
+      "new": "JumpBackStep10",
+      "offset": 1120
+    },
+    {
+      "old": "R03D0_11",
+      "new": "JumpBackStep11",
+      "offset": 1134
+    },
+    {
+      "old": "R03D0_12",
+      "new": "JumpBackStep12",
+      "offset": 1148
+    },
+    {
+      "old": "Index12",
+      "new": "LowPunchPtr",
+      "offset": 24
+    },
+    {
+      "old": "Group04EE",
+      "new": "LowPunch",
+      "offset": 1262
+    },
+    {
+      "old": "R04EE_00",
+      "new": "LowPunch00",
+      "offset": 1266
+    },
+    {
+      "old": "R04EE_01",
+      "new": "LowPunch01",
+      "offset": 1280
+    },
+    {
+      "old": "Index13",
+      "new": "HighPunchPtr",
+      "offset": 26
+    },
+    {
+      "old": "Group0520",
+      "new": "HighPunch",
+      "offset": 1312
+    },
+    {
+      "old": "R0520_00",
+      "new": "HighPunch00",
+      "offset": 1316
+    },
+    {
+      "old": "R0520_01",
+      "new": "HighPunch01",
+      "offset": 1330
+    },
+    {
+      "old": "Index14",
+      "new": "LowKickPtr",
+      "offset": 28
+    },
+    {
+      "old": "Group0540",
+      "new": "LowKick",
+      "offset": 1344
+    },
+    {
+      "old": "R0540_00",
+      "new": "LowKick00",
+      "offset": 1348
+    },
+    {
+      "old": "R0540_01",
+      "new": "LowKick01",
+      "offset": 1362
+    },
+    {
+      "old": "R0540_02",
+      "new": "LowKick02",
+      "offset": 1376
+    },
+    {
+      "old": "R0540_03",
+      "new": "LowKick03",
+      "offset": 1390
+    },
+    {
+      "old": "R0540_04",
+      "new": "LowKick04",
+      "offset": 1404
+    },
+    {
+      "old": "Index15",
+      "new": "HighKickPtr",
+      "offset": 30
+    },
+    {
+      "old": "Group058A",
+      "new": "HighKick",
+      "offset": 1418
+    },
+    {
+      "old": "R058A_00",
+      "new": "HighKick00",
+      "offset": 1422
+    },
+    {
+      "old": "R058A_01",
+      "new": "HighKick01",
+      "offset": 1436
+    },
+    {
+      "old": "R058A_02",
+      "new": "HighKick02",
+      "offset": 1450
+    },
+    {
+      "old": "R058A_03",
+      "new": "HighKick03",
+      "offset": 1464
+    },
+    {
+      "old": "R058A_04",
+      "new": "HighKick04",
+      "offset": 1478
+    },
+    {
+      "old": "Index22",
+      "new": "PunchRecPtr",
+      "offset": 44
+    },
+    {
+      "old": "Group050E",
+      "new": "PunchRecover",
+      "offset": 1294
+    },
+    {
+      "old": "R050E_00",
+      "new": "PunchRecover00",
+      "offset": 1298
+    },
+    {
+      "old": "Index04",
+      "new": "DuckEnterPtr",
+      "offset": 8
+    },
+    {
+      "old": "Group02CE",
+      "new": "DuckEnter",
+      "offset": 718
+    },
+    {
+      "old": "R02CE_00",
+      "new": "DuckEnter00",
+      "offset": 722
+    },
+    {
+      "old": "Index05",
+      "new": "DuckResumePtr",
+      "offset": 10
+    },
+    {
+      "old": "Group02E0",
+      "new": "DuckResume",
+      "offset": 736
+    },
+    {
+      "old": "R02E0_00",
+      "new": "DuckResume00",
+      "offset": 740
+    },
+    {
+      "old": "Index06",
+      "new": "DuckExitPtr",
+      "offset": 12
+    },
+    {
+      "old": "Group0304",
+      "new": "DuckExit",
+      "offset": 772
+    },
+    {
+      "old": "R0304_00",
+      "new": "DuckExit00",
+      "offset": 776
+    },
+    {
+      "old": "Index09",
+      "new": "BlockStandPtr",
+      "offset": 18
+    },
+    {
+      "old": "Group048A",
+      "new": "BlockStand",
+      "offset": 1162
+    },
+    {
+      "old": "R048A_00",
+      "new": "BlockStand00",
+      "offset": 1166
+    },
+    {
+      "old": "R048A_01",
+      "new": "BlockStand01",
+      "offset": 1180
+    },
+    {
+      "old": "Index10",
+      "new": "BlockExitPtr",
+      "offset": 20
+    },
+    {
+      "old": "Group04AA",
+      "new": "BlockExit",
+      "offset": 1194
+    },
+    {
+      "old": "R04AA_00",
+      "new": "BlockExit00",
+      "offset": 1198
+    },
+    {
+      "old": "Index11",
+      "new": "BlockDuckPtr",
+      "offset": 22
+    },
+    {
+      "old": "Group04BC",
+      "new": "BlockDuck",
+      "offset": 1212
+    },
+    {
+      "old": "R04BC_00",
+      "new": "BlockDuck00",
+      "offset": 1216
+    },
+    {
+      "old": "R04BC_01",
+      "new": "BlockDuck01",
+      "offset": 1230
+    },
+    {
+      "old": "Index18",
+      "new": "DuckHoldPtr",
+      "offset": 36
+    },
+    {
+      "old": "Group02F2",
+      "new": "DuckHold",
+      "offset": 754
+    },
+    {
+      "old": "R02F2_00",
+      "new": "DuckHold00",
+      "offset": 758
+    },
+    {
+      "old": "Index16",
+      "new": "DuckLowKickPtr",
+      "offset": 32
+    },
+    {
+      "old": "Group05D4",
+      "new": "DuckLowKick",
+      "offset": 1492
+    },
+    {
+      "old": "R05D4_00",
+      "new": "DuckLowKick00",
+      "offset": 1496
+    },
+    {
+      "old": "R05D4_01",
+      "new": "DuckLowKick01",
+      "offset": 1510
+    },
+    {
+      "old": "R05D4_02",
+      "new": "DuckLowKick02",
+      "offset": 1524
+    },
+    {
+      "old": "Index17",
+      "new": "DuckHiKickPtr",
+      "offset": 34
+    },
+    {
+      "old": "Group0602",
+      "new": "DuckHighKick",
+      "offset": 1538
+    },
+    {
+      "old": "R0602_00",
+      "new": "DuckHighKick00",
+      "offset": 1542
+    },
+    {
+      "old": "R0602_01",
+      "new": "DuckHighKick01",
+      "offset": 1556
+    },
+    {
+      "old": "R0602_02",
+      "new": "DuckHighKick02",
+      "offset": 1570
+    },
+    {
+      "old": "Index19",
+      "new": "DuckPunchPtr",
+      "offset": 38
+    },
+    {
+      "old": "Group0630",
+      "new": "DuckPunch",
+      "offset": 1584
+    },
+    {
+      "old": "R0630_00",
+      "new": "DuckPunch00",
+      "offset": 1588
+    },
+    {
+      "old": "R0630_01",
+      "new": "DuckPunch01",
+      "offset": 1602
+    },
+    {
+      "old": "R0630_02",
+      "new": "DuckPunch02",
+      "offset": 1616
+    },
+    {
+      "old": "Index28",
+      "new": "AirPunchUpPtr",
+      "offset": 56
+    },
+    {
+      "old": "Group0768",
+      "new": "AirPunchUp",
+      "offset": 1896
+    },
+    {
+      "old": "R0768_00",
+      "new": "AirPunchUp00",
+      "offset": 1900
+    },
+    {
+      "old": "R0768_01",
+      "new": "AirPunchUp01",
+      "offset": 1914
+    },
+    {
+      "old": "R0768_02",
+      "new": "AirPunchUp02",
+      "offset": 1928
+    },
+    {
+      "old": "R0768_03",
+      "new": "AirPunchUp03",
+      "offset": 1942
+    },
+    {
+      "old": "R0768_04",
+      "new": "AirPunchUp04",
+      "offset": 1956
+    },
+    {
+      "old": "R0768_05",
+      "new": "AirPunchUp05",
+      "offset": 1970
+    },
+    {
+      "old": "R0768_06",
+      "new": "AirPunchUp06",
+      "offset": 1984
+    },
+    {
+      "old": "R0768_07",
+      "new": "AirPunchUp07",
+      "offset": 1998
+    },
+    {
+      "old": "R0768_08",
+      "new": "AirPunchUp08",
+      "offset": 2012
+    },
+    {
+      "old": "R0768_09",
+      "new": "AirPunchUp09",
+      "offset": 2026
+    },
+    {
+      "old": "R0768_10",
+      "new": "AirPunchUp10",
+      "offset": 2040
+    },
+    {
+      "old": "R0768_11",
+      "new": "AirPunchUp11",
+      "offset": 2054
+    },
+    {
+      "old": "R0768_12",
+      "new": "AirPunchUp12",
+      "offset": 2068
+    },
+    {
+      "old": "R0768_13",
+      "new": "AirPunchUp13",
+      "offset": 2082
+    },
+    {
+      "old": "R0768_14",
+      "new": "AirPunchUp14",
+      "offset": 2096
+    },
+    {
+      "old": "R0768_15",
+      "new": "AirPunchUp15",
+      "offset": 2110
+    },
+    {
+      "old": "Index29",
+      "new": "AirPunchFwdPtr",
+      "offset": 58
+    },
+    {
+      "old": "Group084C",
+      "new": "AirPunchFwd",
+      "offset": 2124
+    },
+    {
+      "old": "R084C_00",
+      "new": "AirPunchFwd00",
+      "offset": 2128
+    },
+    {
+      "old": "R084C_01",
+      "new": "AirPunchFwd01",
+      "offset": 2142
+    },
+    {
+      "old": "R084C_02",
+      "new": "AirPunchFwd02",
+      "offset": 2156
+    },
+    {
+      "old": "R084C_03",
+      "new": "AirPunchFwd03",
+      "offset": 2170
+    },
+    {
+      "old": "R084C_04",
+      "new": "AirPunchFwd04",
+      "offset": 2184
+    },
+    {
+      "old": "R084C_05",
+      "new": "AirPunchFwd05",
+      "offset": 2198
+    },
+    {
+      "old": "R084C_06",
+      "new": "AirPunchFwd06",
+      "offset": 2212
+    },
+    {
+      "old": "R084C_07",
+      "new": "AirPunchFwd07",
+      "offset": 2226
+    },
+    {
+      "old": "R084C_08",
+      "new": "AirPunchFwd08",
+      "offset": 2240
+    },
+    {
+      "old": "R084C_09",
+      "new": "AirPunchFwd09",
+      "offset": 2254
+    },
+    {
+      "old": "R084C_10",
+      "new": "AirPunchFwd10",
+      "offset": 2268
+    },
+    {
+      "old": "R084C_11",
+      "new": "AirPunchFwd11",
+      "offset": 2282
+    },
+    {
+      "old": "Index30",
+      "new": "AirPunchBkPtr",
+      "offset": 60
+    },
+    {
+      "old": "Group08F8",
+      "new": "AirPunchBack",
+      "offset": 2296
+    },
+    {
+      "old": "R08F8_00",
+      "new": "AirPunchBack00",
+      "offset": 2300
+    },
+    {
+      "old": "R08F8_01",
+      "new": "AirPunchBack01",
+      "offset": 2314
+    },
+    {
+      "old": "R08F8_02",
+      "new": "AirPunchBack02",
+      "offset": 2328
+    },
+    {
+      "old": "R08F8_03",
+      "new": "AirPunchBack03",
+      "offset": 2342
+    },
+    {
+      "old": "R08F8_04",
+      "new": "AirPunchBack04",
+      "offset": 2356
+    },
+    {
+      "old": "R08F8_05",
+      "new": "AirPunchBack05",
+      "offset": 2370
+    },
+    {
+      "old": "R08F8_06",
+      "new": "AirPunchBack06",
+      "offset": 2384
+    },
+    {
+      "old": "R08F8_07",
+      "new": "AirPunchBack07",
+      "offset": 2398
+    },
+    {
+      "old": "R08F8_08",
+      "new": "AirPunchBack08",
+      "offset": 2412
+    },
+    {
+      "old": "R08F8_09",
+      "new": "AirPunchBack09",
+      "offset": 2426
+    },
+    {
+      "old": "R08F8_10",
+      "new": "AirPunchBack10",
+      "offset": 2440
+    },
+    {
+      "old": "R08F8_11",
+      "new": "AirPunchBack11",
+      "offset": 2454
+    },
+    {
+      "old": "Index31",
+      "new": "AirKickUpPtr",
+      "offset": 62
+    },
+    {
+      "old": "Group09A4",
+      "new": "AirKickUp",
+      "offset": 2468
+    },
+    {
+      "old": "R09A4_00",
+      "new": "AirKickUp00",
+      "offset": 2472
+    },
+    {
+      "old": "R09A4_01",
+      "new": "AirKickUp01",
+      "offset": 2486
+    },
+    {
+      "old": "R09A4_02",
+      "new": "AirKickUp02",
+      "offset": 2500
+    },
+    {
+      "old": "R09A4_03",
+      "new": "AirKickUp03",
+      "offset": 2514
+    },
+    {
+      "old": "R09A4_04",
+      "new": "AirKickUp04",
+      "offset": 2528
+    },
+    {
+      "old": "R09A4_05",
+      "new": "AirKickUp05",
+      "offset": 2542
+    },
+    {
+      "old": "R09A4_06",
+      "new": "AirKickUp06",
+      "offset": 2556
+    },
+    {
+      "old": "R09A4_07",
+      "new": "AirKickUp07",
+      "offset": 2570
+    },
+    {
+      "old": "R09A4_08",
+      "new": "AirKickUp08",
+      "offset": 2584
+    },
+    {
+      "old": "R09A4_09",
+      "new": "AirKickUp09",
+      "offset": 2598
+    },
+    {
+      "old": "R09A4_10",
+      "new": "AirKickUp10",
+      "offset": 2612
+    },
+    {
+      "old": "R09A4_11",
+      "new": "AirKickUp11",
+      "offset": 2626
+    },
+    {
+      "old": "R09A4_12",
+      "new": "AirKickUp12",
+      "offset": 2640
+    },
+    {
+      "old": "R09A4_13",
+      "new": "AirKickUp13",
+      "offset": 2654
+    },
+    {
+      "old": "R09A4_14",
+      "new": "AirKickUp14",
+      "offset": 2668
+    },
+    {
+      "old": "R09A4_15",
+      "new": "AirKickUp15",
+      "offset": 2682
+    },
+    {
+      "old": "Index32",
+      "new": "AirKickFwdPtr",
+      "offset": 64
+    },
+    {
+      "old": "Group0A88",
+      "new": "AirKickFwd",
+      "offset": 2696
+    },
+    {
+      "old": "R0A88_00",
+      "new": "AirKickFwd00",
+      "offset": 2700
+    },
+    {
+      "old": "R0A88_01",
+      "new": "AirKickFwd01",
+      "offset": 2714
+    },
+    {
+      "old": "R0A88_02",
+      "new": "AirKickFwd02",
+      "offset": 2728
+    },
+    {
+      "old": "R0A88_03",
+      "new": "AirKickFwd03",
+      "offset": 2742
+    },
+    {
+      "old": "R0A88_04",
+      "new": "AirKickFwd04",
+      "offset": 2756
+    },
+    {
+      "old": "R0A88_05",
+      "new": "AirKickFwd05",
+      "offset": 2770
+    },
+    {
+      "old": "R0A88_06",
+      "new": "AirKickFwd06",
+      "offset": 2784
+    },
+    {
+      "old": "R0A88_07",
+      "new": "AirKickFwd07",
+      "offset": 2798
+    },
+    {
+      "old": "R0A88_08",
+      "new": "AirKickFwd08",
+      "offset": 2812
+    },
+    {
+      "old": "R0A88_09",
+      "new": "AirKickFwd09",
+      "offset": 2826
+    },
+    {
+      "old": "R0A88_10",
+      "new": "AirKickFwd10",
+      "offset": 2840
+    },
+    {
+      "old": "R0A88_11",
+      "new": "AirKickFwd11",
+      "offset": 2854
+    },
+    {
+      "old": "Index33",
+      "new": "AirKickBackPtr",
+      "offset": 66
+    },
+    {
+      "old": "Group0B34",
+      "new": "AirKickBack",
+      "offset": 2868
+    },
+    {
+      "old": "R0B34_00",
+      "new": "AirKickBack00",
+      "offset": 2872
+    },
+    {
+      "old": "R0B34_01",
+      "new": "AirKickBack01",
+      "offset": 2886
+    },
+    {
+      "old": "R0B34_02",
+      "new": "AirKickBack02",
+      "offset": 2900
+    },
+    {
+      "old": "R0B34_03",
+      "new": "AirKickBack03",
+      "offset": 2914
+    },
+    {
+      "old": "R0B34_04",
+      "new": "AirKickBack04",
+      "offset": 2928
+    },
+    {
+      "old": "R0B34_05",
+      "new": "AirKickBack05",
+      "offset": 2942
+    },
+    {
+      "old": "R0B34_06",
+      "new": "AirKickBack06",
+      "offset": 2956
+    },
+    {
+      "old": "R0B34_07",
+      "new": "AirKickBack07",
+      "offset": 2970
+    },
+    {
+      "old": "R0B34_08",
+      "new": "AirKickBack08",
+      "offset": 2984
+    },
+    {
+      "old": "R0B34_09",
+      "new": "AirKickBack09",
+      "offset": 2998
+    },
+    {
+      "old": "R0B34_10",
+      "new": "AirKickBack10",
+      "offset": 3012
+    },
+    {
+      "old": "R0B34_11",
+      "new": "AirKickBack11",
+      "offset": 3026
+    },
+    {
+      "old": "Index20",
+      "new": "BackHiKickPtr",
+      "offset": 40
+    },
+    {
+      "old": "Group065E",
+      "new": "BackHighKick",
+      "offset": 1630
+    },
+    {
+      "old": "R065E_00",
+      "new": "BackHighKick00",
+      "offset": 1634
+    },
+    {
+      "old": "R065E_01",
+      "new": "BackHighKick01",
+      "offset": 1648
+    },
+    {
+      "old": "R065E_02",
+      "new": "BackHighKick02",
+      "offset": 1662
+    },
+    {
+      "old": "R065E_03",
+      "new": "BackHighKick03",
+      "offset": 1676
+    },
+    {
+      "old": "Index21",
+      "new": "BackLowKickPtr",
+      "offset": 42
+    },
+    {
+      "old": "Group069A",
+      "new": "BackLowKick",
+      "offset": 1690
+    },
+    {
+      "old": "R069A_00",
+      "new": "BackLowKick00",
+      "offset": 1694
+    },
+    {
+      "old": "R069A_01",
+      "new": "BackLowKick01",
+      "offset": 1708
+    },
+    {
+      "old": "R069A_02",
+      "new": "BackLowKick02",
+      "offset": 1722
+    },
+    {
+      "old": "R069A_03",
+      "new": "BackLowKick03",
+      "offset": 1736
+    },
+    {
+      "old": "Index23",
+      "new": "ChainLowPtr",
+      "offset": 46
+    },
+    {
+      "old": "Group06D6",
+      "new": "ChainLow",
+      "offset": 1750
+    },
+    {
+      "old": "R06D6_00",
+      "new": "ChainLow00",
+      "offset": 1754
+    },
+    {
+      "old": "R06D6_01",
+      "new": "ChainLow01",
+      "offset": 1768
+    },
+    {
+      "old": "R06D6_02",
+      "new": "ChainLow02",
+      "offset": 1782
+    },
+    {
+      "old": "Index24",
+      "new": "ChainRecPtr",
+      "offset": 48
+    },
+    {
+      "old": "Group0732",
+      "new": "ChainRecover",
+      "offset": 1842
+    },
+    {
+      "old": "R0732_00",
+      "new": "ChainRecover00",
+      "offset": 1846
+    },
+    {
+      "old": "Index25",
+      "new": "ChainLoInitPtr",
+      "offset": 50
+    },
+    {
+      "old": "Group0744",
+      "new": "ChainLowInit",
+      "offset": 1860
+    },
+    {
+      "old": "R0744_00",
+      "new": "ChainLowInit00",
+      "offset": 1864
+    },
+    {
+      "old": "Index26",
+      "new": "ChainHighPtr",
+      "offset": 52
+    },
+    {
+      "old": "Group0704",
+      "new": "ChainHigh",
+      "offset": 1796
+    },
+    {
+      "old": "R0704_00",
+      "new": "ChainHigh00",
+      "offset": 1800
+    },
+    {
+      "old": "R0704_01",
+      "new": "ChainHigh01",
+      "offset": 1814
+    },
+    {
+      "old": "R0704_02",
+      "new": "ChainHigh02",
+      "offset": 1828
+    },
+    {
+      "old": "Index27",
+      "new": "ChainHiInitPtr",
+      "offset": 54
+    },
+    {
+      "old": "Group0756",
+      "new": "ChainHiInit",
+      "offset": 1878
+    },
+    {
+      "old": "R0756_00",
+      "new": "ChainHiInit00",
+      "offset": 1882
+    },
+    {
+      "old": "Index34",
+      "new": "TurnBeginPtr",
+      "offset": 68
+    },
+    {
+      "old": "Group0BE0",
+      "new": "TurnBegin",
+      "offset": 3040
+    },
+    {
+      "old": "R0BE0_00",
+      "new": "TurnBegin00",
+      "offset": 3044
+    },
+    {
+      "old": "Index35",
+      "new": "TurnFinishPtr",
+      "offset": 70
+    },
+    {
+      "old": "Group0BF2",
+      "new": "TurnFinish",
+      "offset": 3058
+    },
+    {
+      "old": "R0BF2_00",
+      "new": "TurnFinish00",
+      "offset": 3062
+    }
+  ],
+  "primary_input": 1,
+  "extra_input": 0,
+  "action": 3,
+  "MoveX": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "MoveY": [
+    6,
+    8,
+    16,
+    41,
+    8,
+    7,
+    8,
+    2,
+    4,
+    -4,
+    -2,
+    -8,
+    -7,
+    -8,
+    -46,
+    -25,
+    0
+  ],
+  "accumulated_MoveY": [
+    6,
+    14,
+    30,
+    71,
+    79,
+    86,
+    94,
+    96,
+    100,
+    96,
+    94,
+    86,
+    79,
+    71,
+    25,
+    0,
+    0
+  ],
+  "original_BAR_bytes_preserved": true,
+  "related_sequences": [
+    {
+      "action": 0,
+      "primary_input": 0,
+      "name": "Idle",
+      "offset": 72,
+      "steps": 10,
+      "MoveX": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sum_MoveX": 0,
+      "sum_MoveY": 0
+    },
+    {
+      "action": 1,
+      "primary_input": 4,
+      "name": "WalkFwd",
+      "offset": 216,
+      "steps": 9,
+      "MoveX": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "MoveY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sum_MoveX": 9,
+      "sum_MoveY": 0
+    },
+    {
+      "action": 2,
+      "primary_input": 8,
+      "name": "WalkBack",
+      "offset": 346,
+      "steps": 9,
+      "MoveX": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "MoveY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sum_MoveX": -9,
+      "sum_MoveY": 0
+    },
+    {
+      "action": 7,
+      "primary_input": 5,
+      "name": "JumpFwd",
+      "offset": 790,
+      "steps": 13,
+      "MoveX": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "MoveY": [
+        10,
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "sum_MoveX": 13,
+      "sum_MoveY": 0
+    },
+    {
+      "action": 8,
+      "primary_input": 9,
+      "name": "JumpBack",
+      "offset": 976,
+      "steps": 13,
+      "MoveX": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "MoveY": [
+        10,
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "sum_MoveX": -13,
+      "sum_MoveY": 0
+    }
+  ],
+  "strike_sequences": [
+    {
+      "action": 12,
+      "extra_input": 1,
+      "name": "LowPunch",
+      "offset": 1262,
+      "steps": 2,
+      "next_action": 22,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 13,
+      "extra_input": 2,
+      "name": "HighPunch",
+      "offset": 1312,
+      "steps": 2,
+      "next_action": 22,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 14,
+      "extra_input": 4,
+      "name": "LowKick",
+      "offset": 1344,
+      "steps": 5,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 15,
+      "extra_input": 8,
+      "name": "HighKick",
+      "offset": 1418,
+      "steps": 5,
+      "next_action": 0,
+      "position_deltas_zero": true
+    }
+  ],
+  "posture_sequences": [
+    {
+      "action": 4,
+      "name": "DuckEnter",
+      "offset": 718,
+      "steps": 1,
+      "flags": 0,
+      "repeat": 0,
+      "next_action": 18,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 5,
+      "name": "DuckResume",
+      "offset": 736,
+      "steps": 1,
+      "flags": 0,
+      "repeat": 0,
+      "next_action": 18,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 6,
+      "name": "DuckExit",
+      "offset": 772,
+      "steps": 1,
+      "flags": 0,
+      "repeat": 0,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 9,
+      "name": "BlockStand",
+      "offset": 1162,
+      "steps": 2,
+      "flags": 64,
+      "repeat": 1,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 10,
+      "name": "BlockExit",
+      "offset": 1194,
+      "steps": 1,
+      "flags": 0,
+      "repeat": 0,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 11,
+      "name": "BlockDuck",
+      "offset": 1212,
+      "steps": 2,
+      "flags": 64,
+      "repeat": 1,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 18,
+      "name": "DuckHold",
+      "offset": 754,
+      "steps": 1,
+      "flags": 64,
+      "repeat": 0,
+      "next_action": 0,
+      "position_deltas_zero": true
+    }
+  ],
+  "contextual_strike_sequences": [
+    {
+      "action": 16,
+      "name": "DuckLowKick",
+      "pointer": "DuckLowKickPtr",
+      "origin_action": 18,
+      "primary_input": 2,
+      "extra_inputs": [
+        4
+      ],
+      "offset": 1492,
+      "steps": 3,
+      "next_action": 18,
+      "MoveX": [
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        0,
+        0,
+        0
+      ],
+      "preserved_frame_index": false
+    },
+    {
+      "action": 17,
+      "name": "DuckHighKick",
+      "pointer": "DuckHiKickPtr",
+      "origin_action": 18,
+      "primary_input": 2,
+      "extra_inputs": [
+        8
+      ],
+      "offset": 1538,
+      "steps": 3,
+      "next_action": 18,
+      "MoveX": [
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        0,
+        0,
+        0
+      ],
+      "preserved_frame_index": false
+    },
+    {
+      "action": 19,
+      "name": "DuckPunch",
+      "pointer": "DuckPunchPtr",
+      "origin_action": 18,
+      "primary_input": 2,
+      "extra_inputs": [
+        1,
+        2
+      ],
+      "offset": 1584,
+      "steps": 3,
+      "next_action": 18,
+      "MoveX": [
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        0,
+        0,
+        0
+      ],
+      "preserved_frame_index": false
+    },
+    {
+      "action": 28,
+      "name": "AirPunchUp",
+      "pointer": "AirPunchUpPtr",
+      "origin_action": 3,
+      "primary_input": 0,
+      "extra_inputs": [
+        1,
+        2
+      ],
+      "offset": 1896,
+      "steps": 16,
+      "next_action": 0,
+      "MoveX": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        8,
+        16,
+        41,
+        8,
+        7,
+        8,
+        2,
+        4,
+        -4,
+        -2,
+        -8,
+        -7,
+        -8,
+        -10,
+        -10,
+        -51
+      ],
+      "preserved_frame_index": true
+    },
+    {
+      "action": 29,
+      "name": "AirPunchFwd",
+      "pointer": "AirPunchFwdPtr",
+      "origin_action": 7,
+      "primary_input": 0,
+      "extra_inputs": [
+        1,
+        2
+      ],
+      "offset": 2124,
+      "steps": 12,
+      "next_action": 0,
+      "MoveX": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "MoveY": [
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "preserved_frame_index": true
+    },
+    {
+      "action": 30,
+      "name": "AirPunchBack",
+      "pointer": "AirPunchBkPtr",
+      "origin_action": 8,
+      "primary_input": 0,
+      "extra_inputs": [
+        1,
+        2
+      ],
+      "offset": 2296,
+      "steps": 12,
+      "next_action": 0,
+      "MoveX": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "MoveY": [
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "preserved_frame_index": true
+    },
+    {
+      "action": 31,
+      "name": "AirKickUp",
+      "pointer": "AirKickUpPtr",
+      "origin_action": 3,
+      "primary_input": 0,
+      "extra_inputs": [
+        4,
+        8
+      ],
+      "offset": 2468,
+      "steps": 16,
+      "next_action": 0,
+      "MoveX": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "MoveY": [
+        8,
+        16,
+        41,
+        8,
+        7,
+        8,
+        2,
+        4,
+        -4,
+        -2,
+        -8,
+        -7,
+        -8,
+        -10,
+        -10,
+        -51
+      ],
+      "preserved_frame_index": true
+    },
+    {
+      "action": 32,
+      "name": "AirKickFwd",
+      "pointer": "AirKickFwdPtr",
+      "origin_action": 7,
+      "primary_input": 0,
+      "extra_inputs": [
+        4,
+        8
+      ],
+      "offset": 2696,
+      "steps": 12,
+      "next_action": 0,
+      "MoveX": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "MoveY": [
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "preserved_frame_index": true
+    },
+    {
+      "action": 33,
+      "name": "AirKickBack",
+      "pointer": "AirKickBackPtr",
+      "origin_action": 8,
+      "primary_input": 0,
+      "extra_inputs": [
+        4,
+        8
+      ],
+      "offset": 2868,
+      "steps": 12,
+      "next_action": 0,
+      "MoveX": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "MoveY": [
+        53,
+        15,
+        15,
+        13,
+        9,
+        0,
+        -9,
+        -8,
+        -20,
+        -15,
+        -10,
+        -53
+      ],
+      "preserved_frame_index": true
+    }
+  ],
+  "linked_strike_and_turn_sequences": [
+    {
+      "action": 20,
+      "name": "BackHighKick",
+      "pointer": "BackHiKickPtr",
+      "origin_actions": [
+        2
+      ],
+      "primary_input": 8,
+      "extra_input": 8,
+      "offset": 1630,
+      "steps": 4,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 21,
+      "name": "BackLowKick",
+      "pointer": "BackLowKickPtr",
+      "origin_actions": [
+        2
+      ],
+      "primary_input": 8,
+      "extra_input": 4,
+      "offset": 1690,
+      "steps": 4,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 23,
+      "name": "ChainLow",
+      "pointer": "ChainLowPtr",
+      "origin_actions": [
+        22
+      ],
+      "primary_input": 0,
+      "extra_input": 1,
+      "offset": 1750,
+      "steps": 3,
+      "next_action": 24,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 24,
+      "name": "ChainRecover",
+      "pointer": "ChainRecPtr",
+      "origin_actions": [],
+      "primary_input": 0,
+      "extra_input": 0,
+      "offset": 1842,
+      "steps": 1,
+      "next_action": 0,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 25,
+      "name": "ChainLowInit",
+      "pointer": "ChainLoInitPtr",
+      "origin_actions": [
+        24
+      ],
+      "primary_input": 0,
+      "extra_input": 1,
+      "offset": 1860,
+      "steps": 1,
+      "next_action": 12,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 26,
+      "name": "ChainHigh",
+      "pointer": "ChainHighPtr",
+      "origin_actions": [
+        22
+      ],
+      "primary_input": 0,
+      "extra_input": 2,
+      "offset": 1796,
+      "steps": 3,
+      "next_action": 24,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 27,
+      "name": "ChainHiInit",
+      "pointer": "ChainHiInitPtr",
+      "origin_actions": [
+        24
+      ],
+      "primary_input": 0,
+      "extra_input": 2,
+      "offset": 1878,
+      "steps": 1,
+      "next_action": 13,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 34,
+      "name": "TurnBegin",
+      "pointer": "TurnBeginPtr",
+      "origin_actions": [],
+      "primary_input": 0,
+      "extra_input": 0,
+      "offset": 3040,
+      "steps": 1,
+      "next_action": 35,
+      "position_deltas_zero": true
+    },
+    {
+      "action": 35,
+      "name": "TurnFinish",
+      "pointer": "TurnFinishPtr",
+      "origin_actions": [],
+      "primary_input": 0,
+      "extra_input": 0,
+      "offset": 3058,
+      "steps": 1,
+      "next_action": 0,
+      "position_deltas_zero": true
+    }
+  ],
+  "all_36_indexed_action_names_established": true,
+  "punch_recovery": {
+    "action": 22,
+    "offset": 1294,
+    "steps": 1,
+    "ticks": 2,
+    "next_action": 0,
+    "position_deltas_zero": true,
+    "sources": [
+      12,
+      13
+    ],
+    "interruption_by_new_request_possible": true
+  },
+  "posture_input_edges": [
+    {
+      "source": 0,
+      "primary": 0,
+      "target": 0
+    },
+    {
+      "source": 0,
+      "primary": 2,
+      "target": 4
+    },
+    {
+      "source": 0,
+      "primary": 18,
+      "target": 9
+    },
+    {
+      "source": 18,
+      "primary": 2,
+      "target": 18
+    },
+    {
+      "source": 18,
+      "primary": 0,
+      "target": 6
+    },
+    {
+      "source": 18,
+      "primary": 16,
+      "target": 18
+    },
+    {
+      "source": 0,
+      "primary": 16,
+      "target": 9
+    },
+    {
+      "source": 9,
+      "primary": 16,
+      "target": 9
+    },
+    {
+      "source": 9,
+      "primary": 0,
+      "target": 10
+    },
+    {
+      "source": 9,
+      "primary": 2,
+      "target": 9
+    },
+    {
+      "source": 9,
+      "primary": 18,
+      "target": 4
+    },
+    {
+      "source": 18,
+      "primary": 18,
+      "target": 11
+    },
+    {
+      "source": 11,
+      "primary": 18,
+      "target": 11
+    },
+    {
+      "source": 11,
+      "primary": 2,
+      "target": 5
+    },
+    {
+      "source": 11,
+      "primary": 16,
+      "target": 6
+    },
+    {
+      "source": 11,
+      "primary": 0,
+      "target": 11
+    }
+  ],
+  "remaining_action_names_and_unknown_bits_resolved": false,
+  "assembler_symbol_output_recreated": false,
+  "assembly_executed": false,
+  "CPU_executed": false,
+  "native_execution": false
+}

@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "producer_sha256": "fbc60274e0ba5b6e72f48ad10da4fce11064a3df15223589630092f67d3b5899",
+  "facts_sha256": "439df048b5c7b5f2b0c65490b50f6ab23499dbe0d577f656f070e0eda7b466e2",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "registry_before_sha256": "f71d45e7b9eb0676e55ebd9c7285557ddf8254e3644b720e93821630f17c22f4",
+  "registry_after_sha256": "37a44e4e226e443973d394f08521c91d2b72df0f2a189681eef5aa072de9d4a8",
+  "record": {
+    "region": "Station",
+    "writer": 32330,
+    "target": 57670,
+    "target_instruction": 57669,
+    "size": 1,
+    "target_operation": "LD A,#00",
+    "path": "Source/Station/ResetShipPanelSelection.asm",
+    "target_region": "D3D",
+    "target_bank": 4,
+    "target_slot": 6,
+    "writer_bank": 5,
+    "writer_slot": 4,
+    "writer_offset": 8438,
+    "target_offset": 8518,
+    "target_path": "Source/D3D/SetupPreviewModel.asm"
+  },
+  "original_prefix": [
+    {
+      "address": 32324,
+      "operation": "LD A,#14",
+      "hex": "3e14",
+      "slot": 4,
+      "offset": 8432
+    },
+    {
+      "address": 32326,
+      "operation": "CALL #6396",
+      "hex": "cd9663",
+      "slot": 4,
+      "offset": 8434
+    },
+    {
+      "address": 32329,
+      "operation": "XOR A",
+      "hex": "af",
+      "slot": 4,
+      "offset": 8437
+    },
+    {
+      "address": 32330,
+      "operation": "LD (#E146),A",
+      "hex": "3246e1",
+      "slot": 4,
+      "offset": 8438
+    }
+  ],
+  "selector": [
+    {
+      "address": 25494,
+      "operation": "PUSH BC",
+      "hex": "c5",
+      "slot": 4,
+      "offset": 1602
+    },
+    {
+      "address": 25495,
+      "operation": "LD C,A",
+      "hex": "4f",
+      "slot": 4,
+      "offset": 1603
+    },
+    {
+      "address": 25496,
+      "operation": "LD A,(#6306)",
+      "hex": "3a0663",
+      "slot": 4,
+      "offset": 1604
+    },
+    {
+      "address": 25499,
+      "operation": "AND #F8",
+      "hex": "e6f8",
+      "slot": 4,
+      "offset": 1607
+    },
+    {
+      "address": 25501,
+      "operation": "OR C",
+      "hex": "b1",
+      "slot": 4,
+      "offset": 1609
+    },
+    {
+      "address": 25502,
+      "operation": "POP BC",
+      "hex": "c1",
+      "slot": 4,
+      "offset": 1610
+    },
+    {
+      "address": 25503,
+      "operation": "PUSH BC",
+      "hex": "c5",
+      "slot": 4,
+      "offset": 1611
+    },
+    {
+      "address": 25504,
+      "operation": "LD (#6306),A",
+      "hex": "320663",
+      "slot": 4,
+      "offset": 1612
+    },
+    {
+      "address": 25507,
+      "operation": "LD BC,#7FFD",
+      "hex": "01fd7f",
+      "slot": 4,
+      "offset": 1615
+    },
+    {
+      "address": 25510,
+      "operation": "OUT (C),A",
+      "hex": "ed79",
+      "slot": 4,
+      "offset": 1618
+    },
+    {
+      "address": 25512,
+      "operation": "POP BC",
+      "hex": "c1",
+      "slot": 4,
+      "offset": 1620
+    },
+    {
+      "address": 25513,
+      "operation": "RET",
+      "hex": "c9",
+      "slot": 4,
+      "offset": 1621
+    }
+  ],
+  "added": true,
+  "written": true,
+  "other_existing_records_identical": true,
+  "original_zero_written_to_bank4_operand": true,
+  "unlocked_paging_intact_stack_and_context_preserving_IRQ_required": true,
+  "game_source_or_original_disk_changed": false,
+  "CPU_execution": false,
+  "assembly_executed": false
+}

@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "producer_sha256": "2557e7724f6438b00a6a61eb5b6a3bc72d7ff0b4e916f8898ce2c7ebccc0db98",
+  "input_report_sha256": "b581a72b547a9556b420661d840b1d7ec4a3c35e9314a03b6ed2d6247e35692d",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "inspected_low_source_bits": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "preserved_semantic_bits": [
+    7,
+    0
+  ],
+  "proofs": [
+    {
+      "kind": "bit0",
+      "reader_PC": 54610,
+      "entry": 54614,
+      "states": 1,
+      "erasure_frontier": [
+        54614
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54637,
+      "entry": 54641,
+      "states": 1,
+      "erasure_frontier": [
+        54641
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54687,
+      "entry": 54691,
+      "states": 1,
+      "erasure_frontier": [
+        54691
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54737,
+      "entry": 54741,
+      "states": 1,
+      "erasure_frontier": [
+        54741
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54794,
+      "entry": 54798,
+      "states": 1,
+      "erasure_frontier": [
+        54798
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54847,
+      "entry": 54851,
+      "states": 1,
+      "erasure_frontier": [
+        54851
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54900,
+      "entry": 54904,
+      "states": 1,
+      "erasure_frontier": [
+        54904
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 54945,
+      "entry": 54949,
+      "states": 1,
+      "erasure_frontier": [
+        54949
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "bit0",
+      "reader_PC": 61281,
+      "entry": 61283,
+      "states": 11,
+      "erasure_frontier": [
+        61291,
+        61339
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "OR",
+      "reader_PC": 60987,
+      "entry": 60990,
+      "states": 15,
+      "erasure_frontier": [
+        61024,
+        61078
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "OR",
+      "reader_PC": 61033,
+      "entry": 61036,
+      "states": 15,
+      "erasure_frontier": [
+        61052,
+        61070,
+        61118
+      ],
+      "transport_store_PCs": []
+    },
+    {
+      "kind": "OR",
+      "reader_PC": 60744,
+      "entry": 60745,
+      "states": 5,
+      "erasure_frontier": [
+        60751
+      ],
+      "transport_store_PCs": [
+        60745
+      ]
+    }
+  ],
+  "bit0_paths": 9,
+  "OR_paths": 3,
+  "negative_controls_rejected": 2,
+  "indexed_BIT_single_instruction_CPU_cases": 4096,
+  "indexed_BIT_F35_from_pointer_high_in_model": true,
+  "simulator_sha256": "8f5e937c500986311032659542e594c9f991c569387ab22579ff842ba26f0349",
+  "register_initializer_sha256": "117aafb9b3b694432b2a32510ab7fd7c81fa27a6dbae7d7f6b8cc1330219ec31",
+  "branch_conditions_never_read_tainted_F": true,
+  "full_byte_store_ED49_is_explicit_transport": true,
+  "original_code_pointer_arguments_and_paired_other_state_required": true,
+  "IRQ_external_mutation_other_entry_paths_and_all_aliases_proved": false,
+  "pack_unpack_transport_and_memory_observation_exceptions_not_erased": true,
+  "global_unused_bits_proved": false,
+  "CPU_execution": true,
+  "CPU_scope": "4096 isolated original indexed BIT instructions; continuation influence analysis is static",
+  "assembly_executed": false,
+  "native_execution": false
+}

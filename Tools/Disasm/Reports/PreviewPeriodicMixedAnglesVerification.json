@@ -1,0 +1,668 @@
+{
+  "passed": true,
+  "producer_sha256": "38b86f3fe6f443149fd268579ca1b20f1184815e988c6554c4f5461c39a410f6",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "helper_sha256": {
+    "CheckPreviewPeriodicEngine.py": "5d5e8ad807a5e608fd70773ed506b446fc69054bda231565175aa559b8889db8",
+    "CheckPreviewMixedFrameFillDomain.py": "7e98065c1f618add9c9dfed564a09809f3932fa564dbedca2b60225a659e8bae",
+    "ProbePreviewPolygon.py": "13bffe1373c73ae752f5b4d194194124ebaa91ce3d504d3afbd51b2fbfa1ba3f",
+    "CheckRowHighlight.py": "b6e6a8273382123cbe9f8c7d3fd1815d4c7a14cc8d2738cab3c00c523a74532f",
+    "CheckStationIrqD3DBank.py": "dd86c902ff2bcf43299ef8deb0f7ebb154c9dee8996cb3429c2f86fdb7e5c6a6",
+    "InspectStationIm2Entry.py": "813454d5c7842717c4a3ae13901d8bc662e4d0e5b65e22ea1bea7019bff92158",
+    "CheckStationInterrupt.py": "a7a905272b863b295c4dc33719920504166b2afd30cad8e4d03797f18e113580",
+    "CheckPointerInputs.py": "7fb562bfbcb57b7d18f8c369600929cf34e59045337f3aedd70e89cd3f806c25"
+  },
+  "accelerator_binary_name": "csimulator.cp312-win_amd64.pyd",
+  "accelerator_binary_sha256": "8bcb1a00d3b2096b586a70e26c16b32a66ab9a089bf1a2bfe26424c4e9b30b0b",
+  "period": 71680,
+  "pulse": 32,
+  "initial_T": 3435,
+  "continuation": 30,
+  "acceptance_phase": 0,
+  "angle_states": 33024,
+  "joint_angle_header_states": 33025,
+  "profiles": [
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 0,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 200790,
+        "2": 209719,
+        "1": 206420,
+        "4": 29545
+      },
+      "IRQ_count_distribution": {
+        "2": 39943,
+        "3": 24494,
+        "4": 1613
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 1,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 198609,
+        "1": 124463,
+        "3": 234422,
+        "4": 14240
+      },
+      "IRQ_count_distribution": {
+        "3": 34271,
+        "2": 31247,
+        "4": 532
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 3,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 80670,
+        "3": 97707,
+        "2": 136175,
+        "4": 29613
+      },
+      "IRQ_count_distribution": {
+        "1": 39353,
+        "2": 26352,
+        "3": 345
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 2,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 90268,
+        "1": 126461,
+        "2": 269691,
+        "0": 63259,
+        "4": 14687
+      },
+      "IRQ_count_distribution": {
+        "1": 3770,
+        "2": 62279,
+        "3": 1
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 5,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 244645,
+        "4": 68650,
+        "3": 152959,
+        "2": 163449
+      },
+      "IRQ_count_distribution": {
+        "3": 37173,
+        "2": 28303,
+        "4": 574
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 4,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 302346,
+        "3": 266247,
+        "1": 160369,
+        "4": 42960,
+        "0": 60505
+      },
+      "IRQ_count_distribution": {
+        "3": 55914,
+        "4": 10136
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 0,
+      "model": 6,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 200790,
+        "2": 209719,
+        "1": 206420,
+        "4": 29545
+      },
+      "IRQ_count_distribution": {
+        "2": 39943,
+        "3": 24494,
+        "4": 1613
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 0,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 272296,
+        "0": 94389,
+        "2": 381615,
+        "3": 255910,
+        "4": 29026
+      },
+      "IRQ_count_distribution": {
+        "3": 38911,
+        "4": 24780,
+        "5": 2358,
+        "6": 1
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 1,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 120802,
+        "1": 144146,
+        "0": 92075,
+        "2": 185399,
+        "4": 14036
+      },
+      "IRQ_count_distribution": {
+        "2": 49733,
+        "3": 16317
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 2,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 203282,
+        "3": 136247,
+        "2": 174522,
+        "0": 60487,
+        "4": 13749
+      },
+      "IRQ_count_distribution": {
+        "2": 41681,
+        "3": 19890,
+        "4": 4474,
+        "5": 3,
+        "1": 2
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 0,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 200790,
+        "2": 209747,
+        "1": 207007,
+        "4": 29540
+      },
+      "IRQ_count_distribution": {
+        "2": 38959,
+        "3": 25018,
+        "4": 2073
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        128,
+        96
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "selector": 1,
+      "model": 3,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 241047,
+        "1": 260108,
+        "0": 181721,
+        "3": 174392,
+        "4": 9547
+      },
+      "IRQ_count_distribution": {
+        "4": 37049,
+        "5": 18958,
+        "3": 960,
+        "6": 9022,
+        "7": 61
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 2,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 90268,
+        "1": 126461,
+        "2": 269691,
+        "0": 63259,
+        "4": 14687
+      },
+      "IRQ_count_distribution": {
+        "1": 3507,
+        "2": 62542,
+        "3": 1
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 1,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 198614,
+        "1": 124463,
+        "3": 234421,
+        "4": 14242
+      },
+      "IRQ_count_distribution": {
+        "3": 34280,
+        "2": 31188,
+        "4": 582
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 3,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 80753,
+        "3": 97879,
+        "2": 136252,
+        "4": 29612
+      },
+      "IRQ_count_distribution": {
+        "1": 37816,
+        "2": 27217,
+        "3": 1017
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 4,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 302927,
+        "3": 266395,
+        "1": 160369,
+        "4": 42958,
+        "0": 60505
+      },
+      "IRQ_count_distribution": {
+        "3": 52745,
+        "4": 13305
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 5,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 245014,
+        "4": 69075,
+        "3": 152946,
+        "2": 163270
+      },
+      "IRQ_count_distribution": {
+        "3": 36178,
+        "2": 27214,
+        "4": 2658
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 0,
+      "model": 6,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 200790,
+        "2": 209747,
+        "1": 207007,
+        "4": 29540
+      },
+      "IRQ_count_distribution": {
+        "2": 38959,
+        "3": 25018,
+        "4": 2073
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 0,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 272630,
+        "0": 94389,
+        "2": 382145,
+        "3": 256047,
+        "4": 29026
+      },
+      "IRQ_count_distribution": {
+        "3": 37254,
+        "4": 23375,
+        "5": 5368,
+        "6": 53
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 1,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "3": 120813,
+        "1": 144204,
+        "0": 92075,
+        "2": 185497,
+        "4": 14064
+      },
+      "IRQ_count_distribution": {
+        "2": 48979,
+        "3": 17058,
+        "4": 13
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 2,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "1": 203445,
+        "3": 136449,
+        "2": 174225,
+        "0": 60511,
+        "4": 13623
+      },
+      "IRQ_count_distribution": {
+        "2": 41246,
+        "3": 17293,
+        "4": 7085,
+        "5": 424,
+        "1": 2
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    },
+    {
+      "passed": true,
+      "window": [
+        111,
+        71
+      ],
+      "origin": [
+        56,
+        64
+      ],
+      "selector": 1,
+      "model": 3,
+      "completed_frames": 66050,
+      "fresh_snapshot_controls": 3,
+      "fill_modes": {
+        "2": 219461,
+        "1": 239576,
+        "0": 160764,
+        "3": 160901,
+        "4": 7451
+      },
+      "IRQ_count_distribution": {
+        "4": 43385,
+        "5": 17900,
+        "3": 1682,
+        "6": 3073,
+        "7": 10
+      },
+      "all_observers_equal": true,
+      "all_bitmap_and_attributes_equal": true
+    }
+  ],
+  "completed_frames": 1453100,
+  "actual_station_IM2_executed": true,
+  "prepared_nonmusic_input_profile": true,
+  "all_clock_phases_covered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -403,7 +403,7 @@
     },
     {
       "report": "Tools/Disasm/Reports/PreviewPriceStackInspection.json",
-      "sha256": "337aba6e1bf59b96652d767b7d46a492580aae0b53b632b4890ab215ddeea7e5",
+      "sha256": "ce13903659f48cffe0641d857b91703b8a0983df9b2d1564bda1dd72e48ce764",
       "script": "Tools/Disasm/Research/InspectPreviewPriceStack.py",
       "added": [
         57541,
@@ -466,7 +466,7 @@
     },
     {
       "report": "Tools/Disasm/Reports/PreviewTextPrintStackInspection.json",
-      "sha256": "a4c45ee568941ed2fd418f345f2a3e5d6547df75de30170b077df0b36a802afe",
+      "sha256": "26f16efb4f5c7b0a75570aeb4079d7ef9257e3b715b487ce0a3bf3090b2608a0",
       "script": "Tools/Disasm/Research/InspectPreviewTextPrintStack.py",
       "added": [
         57684,

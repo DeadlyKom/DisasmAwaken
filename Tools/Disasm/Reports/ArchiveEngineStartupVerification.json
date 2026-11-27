@@ -69,6 +69,66 @@
     "halt_after_irqs": 5000,
     "halt_pc": 19075
   },
+  "vector_initialization_contract": {
+    "cases": 65536,
+    "all_A_F_byte_pairs": true,
+    "exact_registers_R_base_T_and_write_sequence": true,
+    "all_physical_RAM_checked_by_write_induction": true,
+    "M1": 530,
+    "base_T": 5503,
+    "RAM_writes": 260,
+    "own_stack_writes": 0,
+    "source_sha256": "b2eb7fd744057ad87d9329abf320692afefc6c80c8fd10bca8e84967ee7d32ee",
+    "producer_sha256": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d",
+    "asynchronous_IRQ_NMI_EI_boundary_acceptance_and_native_execution_not_exercised": true
+  },
+  "clear_contracts": [
+    {
+      "mode": 0,
+      "cases": 256,
+      "all_input_F_values": true,
+      "M1": 13854,
+      "base_T": 145356,
+      "temporary_depth": 4,
+      "RAM_writes": 6918,
+      "nonstack_writes": 6914,
+      "all_registers_R_T_exact_nonstack_writes_and_physical_RAM_except_frame_checked": true,
+      "original_ATM_ROM_bridge_executed": false,
+      "physical_extended_hardware_mapping_not_proved": true,
+      "source_sha256": "03726275573fa6668ff5aab3aca8208a210923fb46af4cd512d1ea21003996c2",
+      "producer_sha256": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d"
+    },
+    {
+      "mode": 1,
+      "cases": 256,
+      "all_input_F_values": true,
+      "M1": 13851,
+      "base_T": 145367,
+      "temporary_depth": 6,
+      "RAM_writes": 6920,
+      "nonstack_writes": 6914,
+      "all_registers_R_T_exact_nonstack_writes_and_physical_RAM_except_frame_checked": true,
+      "original_ATM_ROM_bridge_executed": false,
+      "physical_extended_hardware_mapping_not_proved": true,
+      "source_sha256": "03726275573fa6668ff5aab3aca8208a210923fb46af4cd512d1ea21003996c2",
+      "producer_sha256": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d"
+    },
+    {
+      "mode": 2,
+      "cases": 256,
+      "all_input_F_values": true,
+      "M1": 13862,
+      "base_T": 145465,
+      "temporary_depth": 10,
+      "RAM_writes": 6926,
+      "nonstack_writes": 6914,
+      "all_registers_R_T_exact_nonstack_writes_and_physical_RAM_except_frame_checked": true,
+      "original_ATM_ROM_bridge_executed": true,
+      "physical_extended_hardware_mapping_not_proved": true,
+      "source_sha256": "03726275573fa6668ff5aab3aca8208a210923fb46af4cd512d1ea21003996c2",
+      "producer_sha256": "b0a2a6f9984899665db244bb3ec2f4c2e6a06d44d2b9dc4148f496a7ea09ca8d"
+    }
+  ],
   "separate_transfer": {
     "entry": 16553,
     "destination": 23590,

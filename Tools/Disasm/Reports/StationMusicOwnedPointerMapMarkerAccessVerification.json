@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "cases": 48,
+  "original_CPU_steps": 51376,
+  "physical_banks": true,
+  "original_KARTA_loaded_in_bank1": true,
+  "positive_tail_CPU_read_probes": 96,
+  "positive_tail_CPU_write_probes": 96,
+  "marker_resource_reads": 0,
+  "marker_resource_writes": 0,
+  "all_768_resource_bytes_preserved": true,
+  "original_pages": [
+    16,
+    17
+  ],
+  "music_modes": [
+    129
+  ],
+  "blocked_values": [
+    0
+  ],
+  "pointer_owner_fixture": 1,
+  "music_81_branch_executed": true,
+  "hardware_PUSH_PC_supplied_explicitly": true,
+  "IM2_vector_or_IRQ_timing_executed": false,
+  "whole_game_or_all_resource_consumers_proved": false,
+  "assembly_executed": false,
+  "native_execution": false,
+  "original_music_initialize_executed": true,
+  "music_initialize_steps": 566,
+  "real_music_frame_calls": 48,
+  "music_frame_replaced": false,
+  "cached_mode_values": [
+    0,
+    129
+  ],
+  "observed_AY_ports": [
+    48893,
+    49149,
+    65533
+  ],
+  "each_case_starts_from_same_initialized_music_state": true,
+  "later_music_ticks_or_complete_composition_exhausted": false,
+  "owner_item_indices": [
+    11,
+    25
+  ],
+  "original_saved_geometry_activated_in_fixture": true,
+  "input_bits": [
+    1,
+    2
+  ],
+  "pointer_placements": [
+    "top",
+    "body",
+    "bottom"
+  ],
+  "pointer_shapes": {
+    "24832": 16,
+    "24576": 16,
+    "25088": 16
+  },
+  "original_hover_item_and_callback_checked": true,
+  "ordinary_top_and_bottom_shapes_executed": true,
+  "all_owner_items_exhausted": false,
+  "source_script_sha256": "a7a905272b863b295c4dc33719920504166b2afd30cad8e4d03797f18e113580",
+  "owner_and_music_executed_in_same_ISR": true,
+  "original_music_payload_sha256": "59eefb542a21b3bcaf9f68ab083186a1d08b7f223ff62877eef54805c0f5e6f8",
+  "foreground_hover_after_ISR_executed": false
+}

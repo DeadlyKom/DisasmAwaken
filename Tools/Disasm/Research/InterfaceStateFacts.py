@@ -7,13 +7,15 @@ DOCUMENTS = {("Station", a): ("InterfaceInput", "объединение вход
 LABELS = {}
 CONTRACTS = {
     ("Station", 0x9C43): (
-        ["байты #66EC, #6585, #66ED, #658A доступны для чтения"],
-        ["HL, DE и BC сохранены, A=(((#66EC OR #6585)<<1) OR #66ED OR #658A) AND #FF",
+        ["InputFlags.State.Action2 и MouseInput.State.Action2 доступны для чтения",
+         "InputFlags.State.Action1 и MouseInput.State.Action1 доступны для чтения"],
+        ["HL, DE и BC сохранены, A=(((InputFlags.State.Action2 OR MouseInput.State.Action2)<<1) OR InputFlags.State.Action1 OR MouseInput.State.Action1) AND #FF",
          "F соответствует OR A, Carry=0, H=0, N=0, Z=1 ровно при нулевом объединённом коде"],
         ["AF, R и два байта сохранённого BC на CPU-стеке"],
         ["альтернативные и индексные регистры, I и IFF сохраняются, SP восстанавливается",
          "состояние входных байтов не очищается, старший бит первой объединённой пары отбрасывается",
-         "физическое назначение отдельных входных разрядов этой формулой не доказывается"]),
+         "при флагах 0/1 Action2 формирует бит 1 результата, Action1 бит 0",
+         "полная байтовая формула действует и для остальных значений, проверки диапазона нет"]),
     ("Station", 0x9E97): (
         ["HL - произвольное сохраняемое значение, DE - индекс, BC сохраняется",
          "адрес (StationState.Items+16*DE+FInterfaceItem.Flags) AND #FFFF доступен для чтения"],
@@ -27,9 +29,9 @@ CONTRACTS = {
 }
 COMMENTS = {
     0x9C43: (["сохранение BC, временные B и C используются для объединения четырёх байтов"], None),
-    0x9C44: (["чтение первой пары источников для последующего сдвига на один разряд"], None),
+    0x9C44: (["чтение Action2 клавиатуры, джойстика и мыши для формирования бита 1"], None),
     0x9C4C: (["расчёт удвоенного OR первой пары, старший разряд теряется"], None),
-    0x9C4E: (["чтение второй пары источников, добавляемой без сдвига"], None),
+    0x9C4E: (["чтение Action1 клавиатуры, джойстика и мыши для формирования бита 0"], None),
     0x9C56: (["объединение прямой пары со сдвинутой, итоговые флаги относятся к этому OR"], None),
     0x9E97: (["сохранение HL, DE, BC перед адресацией записи по индексу DE"], None),
     0x9E9A: (["передача DE-индекса в GetItemFlags через HL"], None),
@@ -39,6 +41,13 @@ COMMENTS = {
 
 
 def name_operands(region, address, operation):
+    if region == "Station" and address == 0x9C43:
+        for literal, operand in (
+                ("#66EC", "@InputFlags.State + FInputFlags.Action2"),
+                ("#6585", "@MouseInput.State + FMouseInput.Action2"),
+                ("#66ED", "@InputFlags.State + FInputFlags.Action1"),
+                ("#658A", "@MouseInput.State + FMouseInput.Action1")):
+            operation = operation.replace(literal, operand)
     if (region, address) == ("Station", 0x9E97):
         operation = operation.replace("AND #01", "AND @InterfaceFlags.FrameBitMask")
     return operation

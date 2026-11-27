@@ -14,7 +14,7 @@ from PreviewEdgeRasterOracle import address
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def inspect():
+def inspect(*, read_domains=False, write=True):
     # Проверка исходного банкового образа и всех команд заливки до числового исследования.
     disk = (ROOT/'Tools/Disasm/Disk/original.trd').read_bytes()
     digest = hashlib.sha256(disk).hexdigest()
@@ -117,8 +117,21 @@ def inspect():
                                'Часть ранних развёрнутых входов недостижима при ширине 111, все 34 PC перечислены для полноты',
                                'Не доказывается нахождение всех пикселей в bitmap или правильность изображения',
                                'Не доказаны штатная достижимость предпосылок, все результаты клиппинга, сборка и нативная игра'])
-    (ROOT/'Tools/Disasm/Reports/PreviewPolygonWindowDomainInspection.json').write_text(
-        json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if read_domains:
+        # Проверка, что между чтением пикселя и его записью экранный BC не меняется.
+        read_store = {0xD202: 0xD206, 0xD261: 0xD265, 0xD276: 0xD279}
+        for first, last in read_store.items():
+            assert code[first]['operation'] == 'LD A,(BC)' and code[last]['operation'] == 'LD (BC),A'
+            for pc in sorted(pc for pc in code if first < pc < last):
+                assert code[pc]['operation'] in ('AND (HL)', 'OR (HL)', 'INC L', 'AND E', 'OR L')
+        result.update(producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            control_flow_sha256=hashlib.sha256((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes()).hexdigest(),
+            pixel_read_to_store={f'{pc:04X}': store for pc,store in read_store.items()},
+            pixel_read_address_domain_inclusive=[lower*256,upper*256+255],
+            no_BC_change_or_branch_between_pixel_read_and_store=True)
+    if write:
+        name = 'PreviewPolygonReadWindowDomainInspection.json' if read_domains else 'PreviewPolygonWindowDomainInspection.json'
+        (ROOT/'Tools/Disasm/Reports'/name).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return result
 
 

@@ -75,7 +75,7 @@ ModeByte        equ #9B83                                                       
 FirstExcluded   equ #05                                                         ; верхняя исключённая граница полного ClassCode
 RandomHigh      equ #41                                                         ; точное значение H нового слова потока 2
 RandomLowMin    equ #5A                                                         ; включённая нижняя граница L
-NextState       equ #0C                                                         ; исходный индекс следующего обработчика
+Class18Near     equ #0C                                                         ; HandleClass18Proximity, обработка близости класса #12
                 endmodule
 '''),)
 
@@ -92,7 +92,7 @@ def name_operands(region,function_address,operation):
                          ('CP #05','CP @ActionWideStateConst.FirstExcluded'),
                          ('CP #41','CP @ActionWideStateConst.RandomHigh'),
                          ('CP #5A','CP @ActionWideStateConst.RandomLowMin'),
-                         (', #0C',', @ActionWideStateConst.NextState'),
+                         (', #0C',', @ActionWideStateConst.Class18Near'),
                          ('#F0F8','@Action.PrepareObjectOffsetTransform.Entry')):
         operation=operation.replace(literal,name)
     return operation
