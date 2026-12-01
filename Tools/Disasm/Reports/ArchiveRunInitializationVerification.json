@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "producer_sha256": "a2e20082d0b565eac1b9891311097361f5197278137947f9ce94311c086ccbb9",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_RUN_sha256": "6177f09f1b723ce97e5722e395338bfb7f7b708dc5a699c2f6bdf72d1cc434c6",
+  "source_sha256": "a583ddbf3aa83f1260a2b211e1e07e991b8c9aa2fd40d330d47c5241ed63813c",
+  "const_source_sha256": "ff216917c7cd671e159eb994f121e706b2a9df3f8ecd65f9f6a22bb8b9ff77f0",
+  "cases": 72,
+  "profiles": [
+    {
+      "Current": 0,
+      "old_Selected": 0,
+      "cases": 8
+    },
+    {
+      "Current": 0,
+      "old_Selected": 1,
+      "cases": 8
+    },
+    {
+      "Current": 0,
+      "old_Selected": 2,
+      "cases": 8
+    },
+    {
+      "Current": 1,
+      "old_Selected": 0,
+      "cases": 8
+    },
+    {
+      "Current": 1,
+      "old_Selected": 1,
+      "cases": 8
+    },
+    {
+      "Current": 1,
+      "old_Selected": 2,
+      "cases": 8
+    },
+    {
+      "Current": 2,
+      "old_Selected": 0,
+      "cases": 8
+    },
+    {
+      "Current": 2,
+      "old_Selected": 1,
+      "cases": 8
+    },
+    {
+      "Current": 2,
+      "old_Selected": 2,
+      "cases": 8
+    }
+  ],
+  "input_LastKey_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "input_BlinkCounter_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "initial_R_values": [
+    0,
+    1,
+    2,
+    6,
+    14,
+    17,
+    18,
+    26,
+    29,
+    30,
+    31,
+    34,
+    35,
+    43,
+    46,
+    47,
+    55,
+    58,
+    60,
+    63,
+    64,
+    72,
+    75,
+    83,
+    84,
+    87,
+    89,
+    92,
+    100,
+    101,
+    104,
+    112,
+    113,
+    116,
+    117,
+    118,
+    121,
+    129,
+    130,
+    133,
+    141,
+    145,
+    146,
+    147,
+    150,
+    158,
+    162,
+    166,
+    170,
+    174,
+    175,
+    179,
+    183,
+    187,
+    191,
+    195,
+    199,
+    200,
+    203,
+    204,
+    208,
+    212,
+    216,
+    220,
+    224,
+    228,
+    229,
+    233,
+    237,
+    241,
+    245,
+    253
+  ],
+  "other_inputs_coupled_to_profile": true,
+  "boundary_PC": 24617,
+  "HALT_executed": false,
+  "IRQ_NMI_delivered": false,
+  "initializer_M1": 30190,
+  "initializer_ticks": 310208,
+  "final_F_values": [
+    168
+  ],
+  "all_registers_and_16_banks_compared": true,
+  "independent_screens_and_font_oracle": true,
+  "bytes_and_R_checked_per_instruction": true,
+  "ports_independently_predicted": true,
+  "observed_temporary_stack_interval": [
+    24564,
+    24576
+  ],
+  "temporary_stack_byte_values_independently_predicted": false,
+  "Current_LastKey_ModeCaption_MemoryMode_BlinkCounter_preservation_checked": true,
+  "reentry_fields_prepared_not_obtained_from_full_ROM_return": true,
+  "all_keyboard_frames_or_native_run_proved": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

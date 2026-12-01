@@ -1,0 +1,1978 @@
+{
+  "passed": true,
+  "producer_sha256": "9b7d13d47d6014cc30b8747d791b85684fb3e2259268d53dcd00244f9f399c0e",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "dependencies_sha256": {
+    "MapStackReadDomainsInspection": "c737040265a3f2c9d6c3fd47d68bb40cadbceb4d4ab618c3890100d8447d61d4",
+    "FirstMapStackCertificateInspection": "2316c449e2f4a1689ba14f450c6e9db8ed069a9b5b7021afc6384b621c3380cc",
+    "MapSeenFlagsWriteDomainInspection": "4a14bb1dc4adcb77f854e09c9d3365425a7a3af1a60a04310be0f37b71a759d8"
+  },
+  "targets": [
+    56889,
+    57145
+  ],
+  "stack_store_positions": 390,
+  "profiles": [
+    {
+      "root": 59009,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58033,
+        58052,
+        58087,
+        58092,
+        58189,
+        58194,
+        58266,
+        58271,
+        58384,
+        58389,
+        58750,
+        58817,
+        59009,
+        59010
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59016,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58033,
+        58052,
+        58087,
+        58092,
+        58189,
+        58194,
+        58266,
+        58271,
+        58384,
+        58389,
+        58750,
+        58817,
+        59016,
+        59017
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59023,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58266,
+        58271,
+        58384,
+        58389,
+        58482,
+        58501,
+        58533,
+        58538,
+        58634,
+        58639,
+        58750,
+        58817,
+        59023,
+        59024
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59030,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58266,
+        58271,
+        58384,
+        58389,
+        58482,
+        58501,
+        58533,
+        58538,
+        58634,
+        58639,
+        58750,
+        58817,
+        59030,
+        59031
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59037,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58209,
+        58228,
+        58266,
+        58271,
+        58384,
+        58389,
+        58750,
+        58817,
+        59037,
+        59038
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59044,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        58209,
+        58228,
+        58266,
+        58271,
+        58384,
+        58389,
+        58750,
+        58817,
+        59044,
+        59045
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 57283,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        57393,
+        57403,
+        57406,
+        57409,
+        57417,
+        57420,
+        57430,
+        57433,
+        57436,
+        57444,
+        57447,
+        57501,
+        57507,
+        57516,
+        57529,
+        57547,
+        57582,
+        57598,
+        57601,
+        57619,
+        57635,
+        57638,
+        57647,
+        57683,
+        57698,
+        57706,
+        57709,
+        57726,
+        57739,
+        57742,
+        57745,
+        57753,
+        57756,
+        57763,
+        57766,
+        57769,
+        57777,
+        57780,
+        57797,
+        57803,
+        57810,
+        57822,
+        57852,
+        57855,
+        57858,
+        57882,
+        57904,
+        57907,
+        57910,
+        57916,
+        57919,
+        57922,
+        57928,
+        57940,
+        57952,
+        57964,
+        58033,
+        58052,
+        58087,
+        58092,
+        58189,
+        58194,
+        58209,
+        58228,
+        58266,
+        58271,
+        58384,
+        58389,
+        58482,
+        58501,
+        58533,
+        58538,
+        58634,
+        58639,
+        58670,
+        58708,
+        58709,
+        58710,
+        58711,
+        58713,
+        58719,
+        58734,
+        58750,
+        58817,
+        58853,
+        58854,
+        58866,
+        58883,
+        58915,
+        58916,
+        58928,
+        58954,
+        58973,
+        59009,
+        59010,
+        59016,
+        59017,
+        59023,
+        59024,
+        59030,
+        59031,
+        59037,
+        59038,
+        59044,
+        59045
+      ],
+      "byte_offsets": [
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56903
+        ],
+        [
+          57146,
+          57159
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 49152,
+      "stop": 49316,
+      "scope": "Map",
+      "write_positions": [
+        49313,
+        57393,
+        57403,
+        57406,
+        57409,
+        57417,
+        57420,
+        57430,
+        57433,
+        57436,
+        57444,
+        57447,
+        57501,
+        57507,
+        57516,
+        57529,
+        57547,
+        57582,
+        57598,
+        57601,
+        57619,
+        57635,
+        57638,
+        57647,
+        57683,
+        57698,
+        57706,
+        57709,
+        57726,
+        57739,
+        57742,
+        57745,
+        57753,
+        57756,
+        57763,
+        57766,
+        57769,
+        57777,
+        57780,
+        57797,
+        57803,
+        57810,
+        57822,
+        57852,
+        57855,
+        57858,
+        57882,
+        57904,
+        57907,
+        57910,
+        57916,
+        57919,
+        57922,
+        57928,
+        57940,
+        57952,
+        57964,
+        58033,
+        58052,
+        58087,
+        58092,
+        58189,
+        58194,
+        58209,
+        58228,
+        58266,
+        58271,
+        58384,
+        58389,
+        58482,
+        58501,
+        58533,
+        58538,
+        58634,
+        58639,
+        58670,
+        58708,
+        58709,
+        58710,
+        58711,
+        58713,
+        58719,
+        58734,
+        58750,
+        58817,
+        58853,
+        58854,
+        58866,
+        58883,
+        58915,
+        58916,
+        58928,
+        58954,
+        58973,
+        59009,
+        59010,
+        59016,
+        59017,
+        59023,
+        59024,
+        59030,
+        59031,
+        59037,
+        59038,
+        59044,
+        59045
+      ],
+      "byte_offsets": [
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56905
+        ],
+        [
+          57146,
+          57161
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 49152,
+      "stop": 49523,
+      "scope": "Map",
+      "write_positions": [
+        49313,
+        49327,
+        49341,
+        49361,
+        49383,
+        49387,
+        49416,
+        49432,
+        49461,
+        49465,
+        49480,
+        49716,
+        49717,
+        49728,
+        53683,
+        53741,
+        53831,
+        53832,
+        53920,
+        53964,
+        53966,
+        54489,
+        54490,
+        54491,
+        54502,
+        54505,
+        54508,
+        54514,
+        54528,
+        54531,
+        54534,
+        54540,
+        54554,
+        54557,
+        54560,
+        54566,
+        54580,
+        54583,
+        54586,
+        54592,
+        54606,
+        54612,
+        54618,
+        54621,
+        54624,
+        54630,
+        54636,
+        54639,
+        54642,
+        54648,
+        54654,
+        54660,
+        54663,
+        54666,
+        54672,
+        54678,
+        54685,
+        54688,
+        54691,
+        54697,
+        54703,
+        54709,
+        54715,
+        54718,
+        54721,
+        54727,
+        54733,
+        54736,
+        54739,
+        54745,
+        54751,
+        54758,
+        54761,
+        54764,
+        54770,
+        54776,
+        54779,
+        54782,
+        54788,
+        54794,
+        54800,
+        54806,
+        54809,
+        54812,
+        54818,
+        54824,
+        54827,
+        54830,
+        54836,
+        54842,
+        54849,
+        54855,
+        54858,
+        54861,
+        54867,
+        54870,
+        54876,
+        54879,
+        54882,
+        54888,
+        54894,
+        54897,
+        54903,
+        54906,
+        54909,
+        54922,
+        54925,
+        54931,
+        54938,
+        54941,
+        54944,
+        54957,
+        54963,
+        54980,
+        54986,
+        54989,
+        54992,
+        54998,
+        55001,
+        55007,
+        55010,
+        55013,
+        55026,
+        55032,
+        55035,
+        55038,
+        55051,
+        55054,
+        55060,
+        55063,
+        55066,
+        55072,
+        55075,
+        55092,
+        55099,
+        55102,
+        55105,
+        55118,
+        55124,
+        55130,
+        55133,
+        55136,
+        55149,
+        55155,
+        55161,
+        55167,
+        55170,
+        55173,
+        55179,
+        55185,
+        55188,
+        55191,
+        55197,
+        55203,
+        55209,
+        55212,
+        55215,
+        55221,
+        55227,
+        55230,
+        55236,
+        55239,
+        55242,
+        55248,
+        55251,
+        55257,
+        55264,
+        55267,
+        55270,
+        55283,
+        55286,
+        55303,
+        55306,
+        55309,
+        55315,
+        55318,
+        55324,
+        55327,
+        55330,
+        55343,
+        55349,
+        55355,
+        55361,
+        55364,
+        55367,
+        55380,
+        55386,
+        55393,
+        55396,
+        55399,
+        55412,
+        55415,
+        55421,
+        55424,
+        55427,
+        55440,
+        55446,
+        55452,
+        55459,
+        55462,
+        55465,
+        55471,
+        55474,
+        55480,
+        55483,
+        55486,
+        55499,
+        55516,
+        55542,
+        55573,
+        55604,
+        55635,
+        55646,
+        55670,
+        55721,
+        55745,
+        55796,
+        55820,
+        55890,
+        55914,
+        56165,
+        57393,
+        57403,
+        57406,
+        57409,
+        57417,
+        57420,
+        57430,
+        57433,
+        57436,
+        57444,
+        57447,
+        57501,
+        57507,
+        57516,
+        57529,
+        57547,
+        57582,
+        57598,
+        57601,
+        57619,
+        57635,
+        57638,
+        57647,
+        57683,
+        57698,
+        57706,
+        57709,
+        57726,
+        57739,
+        57742,
+        57745,
+        57753,
+        57756,
+        57763,
+        57766,
+        57769,
+        57777,
+        57780,
+        57797,
+        57803,
+        57810,
+        57822,
+        57852,
+        57855,
+        57858,
+        57882,
+        57904,
+        57907,
+        57910,
+        57916,
+        57919,
+        57922,
+        57928,
+        57940,
+        57952,
+        57964,
+        58033,
+        58052,
+        58087,
+        58092,
+        58189,
+        58194,
+        58209,
+        58228,
+        58266,
+        58271,
+        58384,
+        58389,
+        58482,
+        58501,
+        58533,
+        58538,
+        58634,
+        58639,
+        58670,
+        58708,
+        58709,
+        58710,
+        58711,
+        58713,
+        58719,
+        58734,
+        58750,
+        58817,
+        58853,
+        58854,
+        58866,
+        58883,
+        58915,
+        58916,
+        58928,
+        58954,
+        58973,
+        59009,
+        59010,
+        59016,
+        59017,
+        59023,
+        59024,
+        59030,
+        59031,
+        59037,
+        59038,
+        59044,
+        59045
+      ],
+      "byte_offsets": [
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56913
+        ],
+        [
+          57146,
+          57169
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50405,
+      "stop": 50448,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 49957,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        49964,
+        49965,
+        49966
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 49971,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50024,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50191,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50250,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50250,
+        50251,
+        50252,
+        50261,
+        50269,
+        50277,
+        50285,
+        50293,
+        50309
+      ],
+      "byte_offsets": [
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56901
+        ],
+        [
+          57146,
+          57157
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50292,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50293,
+        50309
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50331,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50664,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50694,
+        50707,
+        50720,
+        50733,
+        50746,
+        50759,
+        50788
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50771,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50788
+      ],
+      "byte_offsets": [
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50807,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50822,
+        50883,
+        50902,
+        50912,
+        50931,
+        50941,
+        50960,
+        50970,
+        50989,
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50880,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50883,
+        50902,
+        50912,
+        50931,
+        50941,
+        50960,
+        50970,
+        50989,
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50909,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50912,
+        50931,
+        50941,
+        50960,
+        50970,
+        50989,
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50938,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50941,
+        50960,
+        50970,
+        50989,
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50967,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50970,
+        50989,
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50996,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        50999,
+        51018,
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51025,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        51028,
+        51047,
+        51250
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51054,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51073,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        51077,
+        51085,
+        51093,
+        51101,
+        51109,
+        51117,
+        51177
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51124,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        51177
+      ],
+      "byte_offsets": [
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51239,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        51250
+      ],
+      "byte_offsets": [
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51348,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51464,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51707,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 53443,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 57993,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59126,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59257,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59322,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [
+        56165,
+        59322,
+        59323,
+        59325,
+        59328,
+        59383,
+        59386,
+        59394,
+        59399,
+        59421,
+        59425
+      ],
+      "byte_offsets": [
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56903
+        ],
+        [
+          57146,
+          57159
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59448,
+      "stop": null,
+      "scope": "Map",
+      "write_positions": [],
+      "byte_offsets": [],
+      "forbidden_entry_SP_intervals": [],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51641,
+      "stop": null,
+      "scope": "Map_and_lower_Station",
+      "write_positions": [
+        51641,
+        51664,
+        51667,
+        51675
+      ],
+      "byte_offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 59051,
+      "stop": null,
+      "scope": "Map_and_lower_Station",
+      "write_positions": [
+        59058,
+        59085,
+        59102
+      ],
+      "byte_offsets": [
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ],
+      "SP_contract_summary_sites": [],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 50060,
+      "stop": null,
+      "scope": "Map_with_SP_contract_summaries",
+      "write_positions": [
+        50060,
+        50067,
+        50124
+      ],
+      "byte_offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ],
+      "SP_contract_summary_sites": [
+        {
+          "PC": 50067,
+          "original_operation": "CALL #C4E5",
+          "symbolic_summary": "JP #C396",
+          "callee": "Source/Map/BuildVisibleMapPoints.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        }
+      ],
+      "actual_entry_SP_not_established": true
+    },
+    {
+      "root": 51401,
+      "stop": null,
+      "scope": "Map_with_SP_contract_summaries",
+      "write_positions": [
+        51426,
+        51430,
+        51440,
+        51445
+      ],
+      "byte_offsets": [
+        -2,
+        -1
+      ],
+      "forbidden_entry_SP_intervals": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ],
+      "SP_contract_summary_sites": [
+        {
+          "PC": 51426,
+          "original_operation": "CALL #AE8D",
+          "symbolic_summary": "JP #C8E5",
+          "callee": "Source/Station/DrawGlyph.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        },
+        {
+          "PC": 51430,
+          "original_operation": "CALL #A9F3",
+          "symbolic_summary": "JP #C8E9",
+          "callee": "Source/Station/StepSignatureKey.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        },
+        {
+          "PC": 51440,
+          "original_operation": "CALL #AE8D",
+          "symbolic_summary": "JP #C8F3",
+          "callee": "Source/Station/DrawGlyph.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        },
+        {
+          "PC": 51445,
+          "original_operation": "CALL #AE8D",
+          "symbolic_summary": "JP #C8F8",
+          "callee": "Source/Station/DrawGlyph.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        },
+        {
+          "PC": 51461,
+          "original_operation": "JP #BC01",
+          "symbolic_summary": "RET",
+          "callee": "Source/Station/PrintWord.asm",
+          "normal_return_restores_SP_and_Map_window_required": true,
+          "callee_internal_reads_and_callbacks_not_expanded": true
+        }
+      ],
+      "actual_entry_SP_not_established": true
+    }
+  ],
+  "offset_patterns": [
+    {
+      "offsets": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56895
+        ],
+        [
+          57146,
+          57151
+        ]
+      ]
+    },
+    {
+      "offsets": [
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56903
+        ],
+        [
+          57146,
+          57159
+        ]
+      ]
+    },
+    {
+      "offsets": [
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56905
+        ],
+        [
+          57146,
+          57161
+        ]
+      ]
+    },
+    {
+      "offsets": [
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56913
+        ],
+        [
+          57146,
+          57169
+        ]
+      ]
+    },
+    {
+      "offsets": [],
+      "forbidden": []
+    },
+    {
+      "offsets": [
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56901
+        ],
+        [
+          57146,
+          57157
+        ]
+      ]
+    },
+    {
+      "offsets": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56893
+        ],
+        [
+          57146,
+          57149
+        ]
+      ]
+    },
+    {
+      "offsets": [
+        -2,
+        -1
+      ],
+      "forbidden": [
+        [
+          56890,
+          56891
+        ],
+        [
+          57146,
+          57147
+        ]
+      ]
+    }
+  ],
+  "full_16bit_SP_checks": 524288,
+  "union_of_profile_offsets": [
+    -24,
+    -1
+  ],
+  "conservative_forbidden_entry_SP_intervals": [
+    [
+      56890,
+      56913
+    ],
+    [
+      57146,
+      57169
+    ]
+  ],
+  "matched_first_map_entry": {
+    "stage": 4,
+    "name": "DrawMapScene",
+    "PC": 49152,
+    "SP": 24567,
+    "return_address": 28059
+  },
+  "first_map_own_stack_writes": [
+    24543,
+    24544,
+    24545,
+    24546,
+    24547,
+    24548,
+    24549,
+    24550,
+    24551,
+    24552,
+    24553,
+    24554,
+    24555,
+    24556,
+    24557,
+    24558,
+    24559,
+    24560,
+    24561,
+    24562,
+    24563,
+    24564,
+    24565,
+    24566
+  ],
+  "first_map_own_stack_writes_outside_both_targets": true,
+  "borrowed_sector_POP_read_interval": [
+    61950,
+    62975
+  ],
+  "all_390_positions_have_some_conditional_profile": true,
+  "profiles_cover_all_actual_call_chains_or_entry_SP_values": false,
+  "callee_summary_effects_require_preserved_SP_contracts": true,
+  "own_Map_stack_offsets_do_not_exhaust_non_Map_callee_data_writes": true,
+  "symbolic_walks_reexecuted": true,
+  "retained_CPU_origin_reexecuted": false,
+  "original_return_words_restore_operands_RasterStack_and_clip_tables_required": true,
+  "asynchronous_IRQ_NMI_external_writers_generated_code_other_phases_exhausted": false,
+  "global_unused_bits_or_authorial_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -27,7 +27,8 @@
                 ;   IXH сохраняет вход делителя, IXL равно числу отрицательных аргументов деления минус один по модулю 256
                 ;   IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
-                ;   HL, DE, BC, AF, AF', IX, R
+                ;   HL, DE, BC, AF, AF', IX, SP, R, два байта MapClipState.Output и MapClipWork.OutputSize
+                ;   RightProduct только на полном Entry, до шести временных байтов CPU-стека на Entry либо два на UseProduct
                 ; Note:
                 ;   обе фазы проверены отдельно, [изменяемые операнды](../../Docs/MapRuntimeProfiles.md)
                 ;   UseProduct находится сразу после трёхбайтового CALL и не пересчитывает произведение, оба входа используют обычный адрес возврата

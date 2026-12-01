@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "producer_sha256": "5a78a29a7ce66eef211c1808901211b7a9ba713f354403951c8c77556109a455",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_RUN_sha256": "6177f09f1b723ce97e5722e395338bfb7f7b708dc5a699c2f6bdf72d1cc434c6",
+  "source_sha256": {
+    "LoadStartFile": "de29413b6c057f87fc7d0204980ef34fb2656248b82056e544ee9a927baf7813",
+    "InvokeSelection": "0e956919990f927168be61763d3b27d22a22d8bdf082cfd980b587792a78ce51"
+  },
+  "direct_cases": 768,
+  "through_InvokeSelection_cases": 48,
+  "profiles": [
+    {
+      "through_InvokeSelection": false,
+      "mode": 0,
+      "M1": 35,
+      "ticks": 332,
+      "cases": 256
+    },
+    {
+      "through_InvokeSelection": false,
+      "mode": 1,
+      "M1": 35,
+      "ticks": 332,
+      "cases": 256
+    },
+    {
+      "through_InvokeSelection": false,
+      "mode": 2,
+      "M1": 35,
+      "ticks": 332,
+      "cases": 256
+    },
+    {
+      "through_InvokeSelection": true,
+      "mode": 0,
+      "M1": 61,
+      "ticks": 527,
+      "cases": 16
+    },
+    {
+      "through_InvokeSelection": true,
+      "mode": 1,
+      "M1": 61,
+      "ticks": 527,
+      "cases": 16
+    },
+    {
+      "through_InvokeSelection": true,
+      "mode": 2,
+      "M1": 61,
+      "ticks": 527,
+      "cases": 16
+    }
+  ],
+  "direct_all_initial_F_and_R_values_covered": true,
+  "initial_F_and_R_coupled": true,
+  "all_registers_and_all_banks_compared": true,
+  "compared_banks": 16,
+  "all_CPU_writes_predicted_without_stack_exclusion": true,
+  "own_bytes_and_R_checked_per_instruction": true,
+  "old_input_stack_word_preserved_but_not_consumed": true,
+  "Invoke_AfterCallback_not_executed": true,
+  "stop_PC": 15635,
+  "ROM_execution": false,
+  "IRQ_NMI_delivered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

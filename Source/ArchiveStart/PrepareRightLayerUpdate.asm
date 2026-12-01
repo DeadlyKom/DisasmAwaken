@@ -5,10 +5,14 @@
                 ; подготовка перерисовки для прежнего выбора правой стороны
                 ; In:
                 ;   в окне #C000 находится код START, селекторы обеих сторон находятся в своих пределах
+                ;   выполнены условия RedrawLayerSelection, рабочие операнды доступны, IRQ и NMI не вмешиваются
                 ; Out:
                 ;   старый вариант правой стороны обработан, вывод правой полосы временно отключён
                 ; Corrupt:
-                ;   HL, DE, BC, AF, AF', IX
+                ;   HL, DE, BC, AF, AF', IX, SP, R
+                ;   ArchiveStart.HandleBankFrame.SkipRight+1, операнды CoordSkipPatch и SourceSkipPatch в WriteLayerVariant
+                ;   OriginX, OriginY и VariantOffset в ArchiveStartLayerWork, BlendLayerTile.DestPatch, InvertPatch и BlendPatch
+                ;   ApplyOffsetTile.MaskOffsetPatch, ApplyLayerMasks.EndPairPatch, операнды трёх растровых слоёв и временный CPU-стек
                 ; -----------------------------------------
                 ; отключение правой полосы и выбор правой пары завершающих плиток
 Entry:          LD A, #01

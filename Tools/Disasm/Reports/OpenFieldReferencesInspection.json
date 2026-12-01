@@ -4,7 +4,7 @@
   "scanned_files": 2442,
   "structure_source_sha256": "d2932680dbe3de9101af624005c39917ec59e80687d52acb21bc85618ab0a704",
   "source_script_sha256": "c9138945be913bc5fdcc7427b21e970479c69de6090a35421d299b8fb1cec7e7",
-  "source_set_sha256": "2251a1d9bd598e3b2e17a5a1db6eeace73582324ac148c6520d99f120e934354",
+  "source_set_sha256": "a544f5b4eae44f66fcf83b77bce53b0cb6ac0d90a5db257fe7691b821f5195d5",
   "function_registry_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
   "fields_with_named_instruction_references": 10,
   "fields_without_named_instruction_references": 97,
@@ -856,7 +856,7 @@
       "instruction_references": [
         {
           "path": "Source/Map/RefreshSecondaryPointOrder.asm",
-          "line": 81,
+          "line": 82,
           "code": "LD A, (@StoredMapOrder.Entry.Layout)",
           "registered_functions": [
             {
@@ -868,7 +868,7 @@
         },
         {
           "path": "Source/Map/RefreshSecondaryPointOrder.asm",
-          "line": 84,
+          "line": 85,
           "code": "LD (@StoredMapOrder.Entry.Layout), A",
           "registered_functions": [
             {
@@ -880,7 +880,7 @@
         }
       ],
       "other_code_references": [],
-      "comment_reference_count": 7
+      "comment_reference_count": 8
     },
     {
       "path": "Includes/Structs/Include.inc",

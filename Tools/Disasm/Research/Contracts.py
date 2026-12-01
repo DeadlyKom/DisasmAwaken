@@ -3063,7 +3063,7 @@ CONTRACTS.update(ACTION_OBJECT_STATE_RETURN_ONLY_CONTRACTS)
 for _reset_refresh_address in (0xE666,0xE674):
     _reset_refresh_contract = CONTRACTS['Map',_reset_refresh_address]
     _reset_refresh_contract[0].append('IRQ не вмешиваются, CPU-стек доступен и не перекрывает исполняемый код')
-    _reset_refresh_contract[2][:] = [line+", R" for line in _reset_refresh_contract[2]]
+    _reset_refresh_contract[2][:] = [line+", R, MapState.RasterDown" for line in _reset_refresh_contract[2]]
     _reset_refresh_contract[3].insert(0,'R меняется за восемь M1, младшие семь битов увеличены на 8 по модулю 128, бит 7 сохранён, I, IM и IFF сохраняются')
 
 

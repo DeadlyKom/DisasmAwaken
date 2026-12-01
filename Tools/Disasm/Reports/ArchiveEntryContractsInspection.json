@@ -38,7 +38,7 @@
     {
       "path": "Source/ArchiveStart/ApplyEndMasks.asm",
       "entry": "ArchiveStart.ApplyEndMasks.Entry",
-      "source_sha256": "74cbf16ad68ed49d530142a1785a85ea4048a848409e8c1cb6b2cf7725867448",
+      "source_sha256": "dc153c654cd5f582c397b5bd0bc03834785060120146a206f7edf2c96f282801",
       "sections": {
         "In": true,
         "Out": true,
@@ -50,7 +50,7 @@
     {
       "path": "Source/ArchiveStart/ApplyLayerMasks.asm",
       "entry": "ArchiveStart.ApplyLayerMasks.Entry",
-      "source_sha256": "69295b77e6821077398fed0eaaf003e589ade3483b7a42cf1874c83921de1aac",
+      "source_sha256": "971010063622eed42cdfa164a8a4c57c3792f218b47014712837553f6a9c05f0",
       "sections": {
         "In": true,
         "Out": true,
@@ -62,7 +62,7 @@
     {
       "path": "Source/ArchiveStart/ApplyMaskTile.asm",
       "entry": "ArchiveStart.ApplyMaskTile.Entry",
-      "source_sha256": "0a1327e67e077634f269df4e0fe671d3d87a7960ce2098746fdeff7bb8356e98",
+      "source_sha256": "938c41892957f99aa2861c538b428c80a58528969fe9b14776db9e5c8aed559a",
       "sections": {
         "In": true,
         "Out": true,
@@ -74,7 +74,7 @@
     {
       "path": "Source/ArchiveStart/ApplyOffsetTile.asm",
       "entry": "ArchiveStart.ApplyOffsetTile.Entry",
-      "source_sha256": "f2567aab3e7814dba267e169e4a8d8c5284872205c6357bc27ca74017e72a3b5",
+      "source_sha256": "b04e840bf3853f8a4392c2da0cc8a8a3dbd2b46e7a67f3741acbbc29f8a78e68",
       "sections": {
         "In": true,
         "Out": true,
@@ -98,7 +98,7 @@
     {
       "path": "Source/ArchiveStart/BlendLayerTile.asm",
       "entry": "ArchiveStart.BlendLayerTile.Entry",
-      "source_sha256": "a614a028663a0440d408d4d8f5c5d4e9f189fc35e3efd6fed72ca566ca46363f",
+      "source_sha256": "314970a81eb464bcbac817684e9250384e368af111750df2baf75fdf54dbb27c",
       "sections": {
         "In": true,
         "Out": true,
@@ -110,7 +110,7 @@
     {
       "path": "Source/ArchiveStart/CalculateLayerOrigin.asm",
       "entry": "ArchiveStart.CalculateLayerOrigin.Entry",
-      "source_sha256": "3063dd9500e4aeea47c321e3212c7878e20f7f03e51600f6bd38a655f34ccabf",
+      "source_sha256": "40414e20c292fcb97b8f067412846f7c4d19e499d7e952f461d0a04c33b3c001",
       "sections": {
         "In": true,
         "Out": true,
@@ -146,7 +146,7 @@
     {
       "path": "Source/ArchiveStart/CopyLeftStrip.asm",
       "entry": "ArchiveStart.CopyLeftStrip.Entry",
-      "source_sha256": "ec12dca7321eecaf8785f69f8d5108ba6431d3748ddbfdd50fe9dfa2299b6cd7",
+      "source_sha256": "387ea71bab07830b98ff467ad3653d577a4397bc0c07f5aa05650837e08d7a12",
       "sections": {
         "In": true,
         "Out": true,
@@ -158,7 +158,7 @@
     {
       "path": "Source/ArchiveStart/CopyRightStrip.asm",
       "entry": "ArchiveStart.CopyRightStrip.Entry",
-      "source_sha256": "0d225f4c363eaeba860a049678816351ef91aa7b29c4b89596b31f300db912c7",
+      "source_sha256": "c9ec342d196467d30ba4878d64fb6c9d5058f36207ecf1fb0a67ca3712e2463f",
       "sections": {
         "In": true,
         "Out": true,
@@ -170,7 +170,7 @@
     {
       "path": "Source/ArchiveStart/CopyRouteDescriptor.asm",
       "entry": "ArchiveStart.CopyRouteDescriptor.Entry",
-      "source_sha256": "76ba186bae719c99907ee3de9f8e2cbe77b33910d0da067fb59ebd709b83da15",
+      "source_sha256": "2c090184807fd813cd789361b2283116f29261d8e168dc4d99924177217a93da",
       "sections": {
         "In": true,
         "Out": true,
@@ -374,7 +374,7 @@
     {
       "path": "Source/ArchiveStart/NextStripRow.asm",
       "entry": "ArchiveStart.NextStripRow.Entry",
-      "source_sha256": "6a6b8ca52f45f2f17e2c5d5e1eafa304c25596f9ebcb86d7a2c4d6977ab73d6a",
+      "source_sha256": "4fd1e0de283341d43d42cdfb06fb4bd692ef215f7fc7f128535b243b6ce931e4",
       "sections": {
         "In": true,
         "Out": true,
@@ -398,7 +398,7 @@
     {
       "path": "Source/ArchiveStart/PrepareLeftLayerUpdate.asm",
       "entry": "ArchiveStart.PrepareLeftLayerUpdate.Entry",
-      "source_sha256": "cc4782e7038a16717c9623d62ad925b785171b20e6cfc6039188a956fd1c2f20",
+      "source_sha256": "c062f3303455eec7f7d7e435b6611d27b69e5b13639534f5b79d697858068fd6",
       "sections": {
         "In": true,
         "Out": true,
@@ -410,7 +410,7 @@
     {
       "path": "Source/ArchiveStart/PrepareRightLayerUpdate.asm",
       "entry": "ArchiveStart.PrepareRightLayerUpdate.Entry",
-      "source_sha256": "de858bd27ccf0178cc9ed07c424d70f15f1a7058069e751270dce375fac461b3",
+      "source_sha256": "347dcf9ba6f6596d0159f86ca1a7e9a25216f63620d7fd3526baa2c2a780fb4f",
       "sections": {
         "In": true,
         "Out": true,
@@ -422,7 +422,7 @@
     {
       "path": "Source/ArchiveStart/RebuildLayerMasks.asm",
       "entry": "ArchiveStart.RebuildLayerMasks.Entry",
-      "source_sha256": "2b3fab1eafb6e551dea3d3e4cc6b936bcbb63643356e84b3910a28c3f0cfe8ea",
+      "source_sha256": "c135216a899a2b0dafed8240e1991f9c8c752f5a6fcc8d269660448bca0df10f",
       "sections": {
         "In": true,
         "Out": true,
@@ -434,7 +434,7 @@
     {
       "path": "Source/ArchiveStart/RedrawLayerSelection.asm",
       "entry": "ArchiveStart.RedrawLayerSelection.Entry",
-      "source_sha256": "753e507341e8949694d8f16cba91ba5306574a0ea6f0ae5cfc991d2fa4e65aa2",
+      "source_sha256": "6b95fc31901acde2f6ac055df98ab0aa71b1c76b85f801ca8648a520fa3100ed",
       "sections": {
         "In": true,
         "Out": true,
@@ -662,7 +662,7 @@
     {
       "path": "Source/ArchiveStart/WriteLayerVariant.asm",
       "entry": "ArchiveStart.WriteLayerVariant.Entry",
-      "source_sha256": "4a29faeed809ef28911c777b3b7fc460051a5093481f32c6ea040b015cf0fbeb",
+      "source_sha256": "edf5ecd5f8a8402d1ad5562dbfc138e037600ba81958305fecc5d6f90505abe7",
       "sections": {
         "In": true,
         "Out": true,
@@ -674,7 +674,7 @@
     {
       "path": "Source/ArchiveRun/ClearMarkerColumn.asm",
       "entry": "ArchiveRun.ClearMarkerColumn.Entry",
-      "source_sha256": "201b7e1a0751d083f1ebc164222869572d6fc04970593c7a39dac845f4f68af3",
+      "source_sha256": "ceb796ab9a590120c826291c9a6961cc8fb54e8ca0b6803df29827280e936fa9",
       "sections": {
         "In": true,
         "Out": true,
@@ -686,7 +686,7 @@
     {
       "path": "Source/ArchiveRun/ClearSelectedScreen.asm",
       "entry": "ArchiveRun.ClearSelectedScreen.Entry",
-      "source_sha256": "44fa2c44448b6281ffbbd68f35af94cb7586185edb7ef5b009c067ec4c4a0e80",
+      "source_sha256": "1d9da0722560d1226f66a2163269d05d09766f5829cac9526abb920935a61886",
       "sections": {
         "In": true,
         "Out": true,
@@ -698,7 +698,7 @@
     {
       "path": "Source/ArchiveRun/ClearSelectionMarker.asm",
       "entry": "ArchiveRun.ClearSelectionMarker.Entry",
-      "source_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0",
+      "source_sha256": "3348e8cc2b866306138b9105ed5a4045e0da867edb7c32ed4d0977a1b504cbbb",
       "sections": {
         "In": true,
         "Out": true,
@@ -710,7 +710,7 @@
     {
       "path": "Source/ArchiveRun/CopyScreen.asm",
       "entry": "ArchiveRun.CopyScreen.Entry",
-      "source_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7",
+      "source_sha256": "f826f07946070dc71d2a9cd1555020231eb5ff112ffa0462bdded4277aff7898",
       "sections": {
         "In": true,
         "Out": true,
@@ -722,7 +722,7 @@
     {
       "path": "Source/ArchiveRun/CycleMemoryMode.asm",
       "entry": "ArchiveRun.CycleMemoryMode.Entry",
-      "source_sha256": "a954d70fa4bcd7d5666b57c00a1b2aeea74105a47df96b9ce76ff7bce1d107b4",
+      "source_sha256": "154dcab4835384db093f58caabc1819a491ec2bcd08bca4e905b81cf2adb1daa",
       "sections": {
         "In": true,
         "Out": true,
@@ -734,7 +734,7 @@
     {
       "path": "Source/ArchiveRun/EnableMenuInterrupts.asm",
       "entry": "ArchiveRun.EnableMenuInterrupts.Entry",
-      "source_sha256": "0d61afdecb2422c2491ebb9531345bdf0a6c4968ae60d06eeb3982756800ba32",
+      "source_sha256": "e6ec9638140c4591384505f80a3f1534c06856d213c8a441277b6d499cd6e7d6",
       "sections": {
         "In": true,
         "Out": true,
@@ -746,7 +746,7 @@
     {
       "path": "Source/ArchiveRun/FindModeCaption.asm",
       "entry": "ArchiveRun.FindModeCaption.Entry",
-      "source_sha256": "77fc64ce3b6ceeaf7af9356699862c487e5507fab1f34b35187a9cfb46ad8cd6",
+      "source_sha256": "6bcb7ee0dda6f194e4a7bf7378251476b922fed7929cc524eae406716a945b84",
       "sections": {
         "In": true,
         "Out": true,
@@ -758,7 +758,7 @@
     {
       "path": "Source/ArchiveRun/FindSelectionMarker.asm",
       "entry": "ArchiveRun.FindSelectionMarker.Entry",
-      "source_sha256": "0473fe9dd3d2fa9289ca8db52e9669da36cc965c6ee28d020e7a85a4428fd3eb",
+      "source_sha256": "94b90c48d0eaa6558d9635e45499777b832193e70934d2d05ddf379a047173b7",
       "sections": {
         "In": true,
         "Out": true,
@@ -770,7 +770,7 @@
     {
       "path": "Source/ArchiveRun/FinishMenuText.asm",
       "entry": "ArchiveRun.FinishMenuText.Entry",
-      "source_sha256": "9aafaabdbaff8e4d210ae49f8a88ff0eb7d1336c99a980429bfc47ff4b7cae58",
+      "source_sha256": "0276c9dd6feb5ef62d697c5d84a7db7546256d4f7b9bf29e77b24bfda3d4f13d",
       "sections": {
         "In": true,
         "Out": true,
@@ -782,7 +782,7 @@
     {
       "path": "Source/ArchiveRun/InvokeSelection.asm",
       "entry": "ArchiveRun.InvokeSelection.Entry",
-      "source_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4",
+      "source_sha256": "0e956919990f927168be61763d3b27d22a22d8bdf082cfd980b587792a78ce51",
       "sections": {
         "In": true,
         "Out": true,
@@ -794,7 +794,7 @@
     {
       "path": "Source/ArchiveRun/LoadStartFile.asm",
       "entry": "ArchiveRun.LoadStartFile.Entry",
-      "source_sha256": "c761bbbdc46f9b4685976fe8cbe3493f583d618a60bbb0f0995641d276cca1f7",
+      "source_sha256": "de29413b6c057f87fc7d0204980ef34fb2656248b82056e544ee9a927baf7813",
       "sections": {
         "In": true,
         "Out": true,
@@ -818,7 +818,7 @@
     {
       "path": "Source/ArchiveRun/MoveSelectionDown.asm",
       "entry": "ArchiveRun.MoveSelectionDown.Entry",
-      "source_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd",
+      "source_sha256": "e43beb309b439d6533e6d5fbc691c4c795a5fa57e34b93ac7b2bf96417429eb4",
       "sections": {
         "In": true,
         "Out": true,
@@ -830,7 +830,7 @@
     {
       "path": "Source/ArchiveRun/MoveSelectionUp.asm",
       "entry": "ArchiveRun.MoveSelectionUp.Entry",
-      "source_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8",
+      "source_sha256": "7d9775e07dd8c6921c8c9b0b3c530c8f8c72437267f2a4179b26504c2e776420",
       "sections": {
         "In": true,
         "Out": true,
@@ -842,7 +842,7 @@
     {
       "path": "Source/ArchiveRun/NextBitmapRowDE.asm",
       "entry": "ArchiveRun.NextBitmapRowDE.Entry",
-      "source_sha256": "f948d798037a6347b06161cb7de276c4af6331f452839eebaec58ba50e940b43",
+      "source_sha256": "a2fc807947a7b7de50e584b4116720e38af3c8706112519985643233632c0bcd",
       "sections": {
         "In": true,
         "Out": true,
@@ -854,7 +854,7 @@
     {
       "path": "Source/ArchiveRun/NextBitmapRowHL.asm",
       "entry": "ArchiveRun.NextBitmapRowHL.Entry",
-      "source_sha256": "c6597c2097f1adb15d9080d2509b71f04f0e73a1b12021554485a50e7f744c62",
+      "source_sha256": "8cb41771a4c57fe19f8615163ae6e0530835444d114f526ff2fdaee11d512cee",
       "sections": {
         "In": true,
         "Out": true,
@@ -866,7 +866,7 @@
     {
       "path": "Source/ArchiveRun/PixelAddress.asm",
       "entry": "ArchiveRun.PixelAddress.Entry",
-      "source_sha256": "bbb05646fbd087d1b19bcbfdec3672a1d10c8e17a9d47c99eb8cb054dfa42830",
+      "source_sha256": "fe9481dbd2f9aa90126463c12279abe3828a53cf1ee7d3cdd9235e8739189276",
       "sections": {
         "In": true,
         "Out": true,
@@ -878,7 +878,7 @@
     {
       "path": "Source/ArchiveRun/PrevBitmapRowHL.asm",
       "entry": "ArchiveRun.PrevBitmapRowHL.Entry",
-      "source_sha256": "ea54155b52ff85326267279293c7cbde9a238a6f38f659a69df0b421b84e8861",
+      "source_sha256": "c6e4897eb0ec78a3786f3fe9d1c7151df49c759392ed39ac1cd31a2e53c5999b",
       "sections": {
         "In": true,
         "Out": true,
@@ -890,7 +890,7 @@
     {
       "path": "Source/ArchiveRun/RenderMenu.asm",
       "entry": "ArchiveRun.RenderMenu.Entry",
-      "source_sha256": "e4094fc44a1b3f814bfdbdc1d98180c00b9bad4b56179ceeaa48d8a3fc156129",
+      "source_sha256": "6248613e63b984b364a3feb47a24d6e97327bb5e8e5938d22503265f952280fb",
       "sections": {
         "In": true,
         "Out": true,
@@ -902,7 +902,7 @@
     {
       "path": "Source/ArchiveRun/RunMenu.asm",
       "entry": "ArchiveRun.RunMenu.Entry",
-      "source_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
+      "source_sha256": "a583ddbf3aa83f1260a2b211e1e07e991b8c9aa2fd40d330d47c5241ed63813c",
       "sections": {
         "In": true,
         "Out": true,
@@ -914,7 +914,7 @@
     {
       "path": "Source/ArchiveRun/SelectDrawingScreen.asm",
       "entry": "ArchiveRun.SelectDrawingScreen.Entry",
-      "source_sha256": "bcdf011858c1e748a090b1354c23a1804ac0925f5ccc4bbed4a4e4064add48c1",
+      "source_sha256": "1619cdc3c9a7eb367942c54267681031bbdaa408a715bfa1f1bcacd283138434",
       "sections": {
         "In": true,
         "Out": true,
@@ -926,7 +926,7 @@
     {
       "path": "Source/ArchiveRun/SetVisibleScreen.asm",
       "entry": "ArchiveRun.SetVisibleScreen.Entry",
-      "source_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4",
+      "source_sha256": "c2e35f2e66abd468d7fe82fb69a7e0097b4e32f1f494df9ab5325f82e9378946",
       "sections": {
         "In": true,
         "Out": true,
@@ -938,7 +938,7 @@
     {
       "path": "Source/ArchiveRun/ShowMainMenu.asm",
       "entry": "ArchiveRun.ShowMainMenu.Entry",
-      "source_sha256": "f44099bffe3c7fb8e8699feebd4223f40b774be72cbe62baebd51715ec57dfc2",
+      "source_sha256": "2f4659a33f9af613270a9aa2b77f4cae5432598c695bef0a359a7ebc2c37d266",
       "sections": {
         "In": true,
         "Out": true,
@@ -950,7 +950,7 @@
     {
       "path": "Source/ArchiveRun/ShowOptions.asm",
       "entry": "ArchiveRun.ShowOptions.Entry",
-      "source_sha256": "eb394c4c92c59ceb68e946ebdb94f4e05eef1e673628d206662f5f4295f21ea2",
+      "source_sha256": "7413824ea7fd6d22c574c36496f70178f748f2beb84491e6299dd7076215a6bb",
       "sections": {
         "In": true,
         "Out": true,
@@ -962,7 +962,7 @@
     {
       "path": "Source/ArchiveRun/ToggleSelectionMarker.asm",
       "entry": "ArchiveRun.ToggleSelectionMarker.Entry",
-      "source_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278",
+      "source_sha256": "04f8e16f40fd5de2ef3b3ce6cf2f02e088d4e81d925b726ea4398893cdfd7603",
       "sections": {
         "In": true,
         "Out": true,
@@ -974,7 +974,7 @@
     {
       "path": "Source/ArchiveRun/XorMarkerColumn.asm",
       "entry": "ArchiveRun.XorMarkerColumn.Entry",
-      "source_sha256": "135d47a53351999b4046db0d9b32ab7a209b8e2fb1b97b04aa7087e98507e52c",
+      "source_sha256": "779cdce6c864a2e93c6cad15b94ee5fe6e8bb7dda509302fe8d7835c7710cb58",
       "sections": {
         "In": true,
         "Out": true,
@@ -986,7 +986,7 @@
     {
       "path": "Source/ArchiveRun/XorMenuText.asm",
       "entry": "ArchiveRun.XorMenuText.Entry",
-      "source_sha256": "34dff69148bf5368479449bbbfcc5a450e7bf212d10c43551d952816a8bdd133",
+      "source_sha256": "04cb903bdadaa808eeeae11938ae5b24b8874f3fc979863d5db37d93674f8a89",
       "sections": {
         "In": true,
         "Out": true,
@@ -998,7 +998,7 @@
     {
       "path": "Source/ArchiveRun/XorModeCaption.asm",
       "entry": "ArchiveRun.XorModeCaption.Entry",
-      "source_sha256": "c579abb81c1624672c7d3473bbe3491f4e190f00a0d6235a4393ea23b1ce599f",
+      "source_sha256": "8a642275e13445c08813f6b89400ad93e1d9f411823b7fa3d81dcce25f028a45",
       "sections": {
         "In": true,
         "Out": true,
@@ -1466,7 +1466,7 @@
     {
       "path": "Source/ArchiveEngine/MoveFirstApartLeft.asm",
       "entry": "ArchiveEngine.MoveFirstApartLeft.Entry",
-      "source_sha256": "a5efbe643dfd277efbd173c07a0c924fbeb1b946c611b8929ffebb20bc6c2a2a",
+      "source_sha256": "b5badfac24357d0502d99bd0eacee1f15383320fa5230035de8759f4cee71eab",
       "sections": {
         "In": true,
         "Out": true,
@@ -1478,7 +1478,7 @@
     {
       "path": "Source/ArchiveEngine/MoveFirstApartRight.asm",
       "entry": "ArchiveEngine.MoveFirstApartRight.Entry",
-      "source_sha256": "1bd18e18d46b1c79545cde3ce8bee91779f3ef91729349b00dd95ef7e2c60036",
+      "source_sha256": "ad36add48dd165d47873941e6466b37d9aef8960693b07f9952b65d001d36579",
       "sections": {
         "In": true,
         "Out": true,
@@ -1490,7 +1490,7 @@
     {
       "path": "Source/ArchiveEngine/MoveSecondApartLeft.asm",
       "entry": "ArchiveEngine.MoveSecondApartLeft.Entry",
-      "source_sha256": "1691a4f2218a9ae7a715e3437d783121911d27e33ee18f615c453d8631aa7ca0",
+      "source_sha256": "b30c18ab43a94f579cbe73defb9a0fb60db20500582297a312cf07f54b517e45",
       "sections": {
         "In": true,
         "Out": true,
@@ -1502,7 +1502,7 @@
     {
       "path": "Source/ArchiveEngine/MoveSecondApartRight.asm",
       "entry": "ArchiveEngine.MoveSecondApartRight.Entry",
-      "source_sha256": "b05ea352d465aee04f3056467d63ef7d1c3d8ac77b90380bb06c6e60edc0a8c8",
+      "source_sha256": "898ca00836cb0dfcbb1391348d00813ff3d33e1590316e47bad86f4fd74b07d6",
       "sections": {
         "In": true,
         "Out": true,
@@ -1850,7 +1850,7 @@
     {
       "path": "Source/ArchiveEngine/UpdateTimer.asm",
       "entry": "ArchiveEngine.UpdateTimer.Entry",
-      "source_sha256": "4dcc4b7d6a9d5f895a700c21bbe7ec4c76e0ffea28c660b7fccc09d089ea5e78",
+      "source_sha256": "fdcd91aeab98c64819fc3f785c2133cf9b985b8650d7a6d80bf9c051d7413fb2",
       "sections": {
         "In": true,
         "Out": true,
@@ -1862,13 +1862,13 @@
   ],
   "direct_call_register_review": {
     "direct_named_CALL_sites": 226,
-    "register_gap_candidates": 42,
-    "reviewed_candidates": 42,
+    "register_gap_candidates": 23,
+    "reviewed_candidates": 23,
     "review_classes": {
       "reviewed_caller_PUSH_POP_HL": 3,
       "reviewed_ISR_saves_and_restores_both_register_sets": 3,
       "reviewed_primary_AF_preserved_through_alternative_AF": 3,
-      "nonreturning_caller_promises_no_register_preservation": 33
+      "nonreturning_caller_promises_no_register_preservation": 14
     },
     "unreviewed_candidates": [],
     "candidates": [
@@ -1877,13 +1877,13 @@
         "callee": "ArchiveStart.BlendLayerTile",
         "target_label": "Entry",
         "path": "Source/ArchiveStart/ApplyOffsetTile.asm",
-        "line": 29,
+        "line": 32,
         "extra_registers": [
           "HL"
         ],
         "review": "reviewed_caller_PUSH_POP_HL",
-        "caller_sha256": "f2567aab3e7814dba267e169e4a8d8c5284872205c6357bc27ca74017e72a3b5",
-        "callee_sha256": "a614a028663a0440d408d4d8f5c5d4e9f189fc35e3efd6fed72ca566ca46363f"
+        "caller_sha256": "b04e840bf3853f8a4392c2da0cc8a8a3dbd2b46e7a67f3741acbbc29f8a78e68",
+        "callee_sha256": "314970a81eb464bcbac817684e9250384e368af111750df2baf75fdf54dbb27c"
       },
       {
         "caller": "ArchiveStart.FrameInterrupt",
@@ -1943,335 +1943,33 @@
         ],
         "review": "reviewed_ISR_saves_and_restores_both_register_sets",
         "caller_sha256": "4fe79e248810045ab68fa8772a48c3a17eb8f00bc9b46cfa92425c8724efd6b0",
-        "callee_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278"
+        "callee_sha256": "04f8e16f40fd5de2ef3b3ce6cf2f02e088d4e81d925b726ea4398893cdfd7603"
       },
       {
         "caller": "ArchiveRun.MoveSelectionDown",
         "callee": "ArchiveRun.ClearSelectionMarker",
         "target_label": "Entry",
         "path": "Source/ArchiveRun/MoveSelectionDown.asm",
-        "line": 29,
+        "line": 34,
         "extra_registers": [
           "AF"
         ],
         "review": "reviewed_primary_AF_preserved_through_alternative_AF",
-        "caller_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd",
-        "callee_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0"
+        "caller_sha256": "e43beb309b439d6533e6d5fbc691c4c795a5fa57e34b93ac7b2bf96417429eb4",
+        "callee_sha256": "3348e8cc2b866306138b9105ed5a4045e0da867edb7c32ed4d0977a1b504cbbb"
       },
       {
         "caller": "ArchiveRun.MoveSelectionUp",
         "callee": "ArchiveRun.ClearSelectionMarker",
         "target_label": "Entry",
         "path": "Source/ArchiveRun/MoveSelectionUp.asm",
-        "line": 28,
+        "line": 33,
         "extra_registers": [
           "AF"
         ],
         "review": "reviewed_primary_AF_preserved_through_alternative_AF",
-        "caller_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8",
-        "callee_sha256": "9ff6c81de0312c737a2f2484381b960c33898ba87710ebb7eff391faa56807f0"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.SetVisibleScreen",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 21,
-        "extra_registers": [
-          "AF",
-          "BC"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.CopyScreen",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 23,
-        "extra_registers": [
-          "AF",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.SetVisibleScreen",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 25,
-        "extra_registers": [
-          "AF",
-          "BC"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.CopyScreen",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 27,
-        "extra_registers": [
-          "AF",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "552620061b63e8a8e8a5ce41b16755a7f08aeab111ac14809609c6f3b08ee4e7"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.RenderMenu",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 31,
-        "extra_registers": [
-          "AF",
-          "BC",
-          "DE",
-          "HL",
-          "IX"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "e4094fc44a1b3f814bfdbdc1d98180c00b9bad4b56179ceeaa48d8a3fc156129"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.ToggleSelectionMarker",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 32,
-        "extra_registers": [
-          "AF",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "d27965871fecaf516097bae5fb696238f0e66165c91cf4e906caecab900b4278"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.EnableMenuInterrupts",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 33,
-        "extra_registers": [
-          "AF",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "0d61afdecb2422c2491ebb9531345bdf0a6c4968ae60d06eeb3982756800ba32"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.SetVisibleScreen",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 39,
-        "extra_registers": [
-          "AF",
-          "BC"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "06575ac7456ed52402a33fb7813e234f212c0ddf9cd2f3bc876e3a57ef28eab4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionUp",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 52,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionDown",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 54,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.InvokeSelection",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 58,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL",
-          "IX"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.InvokeSelection",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 64,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL",
-          "IX"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionUp",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 70,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionUp",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 72,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionDown",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 78,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionDown",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 80,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.InvokeSelection",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 86,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL",
-          "IX"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "55b219aaf3738694dcc5a7a12965acac3b988add95ba4ece33157d4d0599d9d4"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionUp",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 97,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "e3d50f54c124dce0cfaec8910ee8e62de17910b953c55d0f23cab56b67e41ed8"
-      },
-      {
-        "caller": "ArchiveRun.RunMenu",
-        "callee": "ArchiveRun.MoveSelectionDown",
-        "target_label": "Entry",
-        "path": "Source/ArchiveRun/RunMenu.asm",
-        "line": 99,
-        "extra_registers": [
-          "AF'",
-          "BC",
-          "DE",
-          "HL"
-        ],
-        "review": "nonreturning_caller_promises_no_register_preservation",
-        "caller_sha256": "95a10601b08c0907e938a79d3a4c2f8d8f63f1142ef63967b43123296b6a7a9d",
-        "callee_sha256": "d8c93318e35986720c88089485e7a089dc5fd29d65b88daef5b445858e0059cd"
+        "caller_sha256": "7d9775e07dd8c6921c8c9b0b3c530c8f8c72437267f2a4179b26504c2e776420",
+        "callee_sha256": "3348e8cc2b866306138b9105ed5a4045e0da867edb7c32ed4d0977a1b504cbbb"
       },
       {
         "caller": "ArchiveEngine.Interrupt",
@@ -2300,7 +1998,7 @@
         ],
         "review": "nonreturning_caller_promises_no_register_preservation",
         "caller_sha256": "d501551ebb1a2b79a9580351680ac860589af9c0c77fea20856417faff000217",
-        "callee_sha256": "4dcc4b7d6a9d5f895a700c21bbe7ec4c76e0ffea28c660b7fccc09d089ea5e78"
+        "callee_sha256": "fdcd91aeab98c64819fc3f785c2133cf9b985b8650d7a6d80bf9c051d7413fb2"
       },
       {
         "caller": "ArchiveEngine.Interrupt",

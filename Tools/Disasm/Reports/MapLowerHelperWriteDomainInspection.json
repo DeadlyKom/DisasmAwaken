@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "producer_sha256": "25fbdd6fdb4a816021d60e6c36c1ad06c64c9be8759861ec355b4288d1832e17",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "glyph_producer_sha256": "c4230846c1802e35ab5ebd3721aed3aa0422d98ee4b17415203c4cd6eab65abc",
+  "glyph_pixel_report_sha256": "ca76b0661edc6886d7f2422999e090b70f881464a32debcd75ff0aa05c8db33f",
+  "glyph_setup_report_sha256": "7582b5de62101bc11fcad86dd1f923096ab1dbf4a318874c9f473503159b1656",
+  "direct_Map_external_edges": [
+    {
+      "PC": 51426,
+      "operation": "CALL #AE8D",
+      "target": 44685
+    },
+    {
+      "PC": 51430,
+      "operation": "CALL #A9F3",
+      "target": 43507
+    },
+    {
+      "PC": 51440,
+      "operation": "CALL #AE8D",
+      "target": 44685
+    },
+    {
+      "PC": 51445,
+      "operation": "CALL #AE8D",
+      "target": 44685
+    },
+    {
+      "PC": 51461,
+      "operation": "JP #BC01",
+      "target": 48129
+    },
+    {
+      "PC": 51675,
+      "operation": "CALL #A9F3",
+      "target": 43507
+    },
+    {
+      "PC": 59058,
+      "operation": "CALL #A390",
+      "target": 41872
+    }
+  ],
+  "lower_helpers": [
+    {
+      "root": 41872,
+      "name": "SkipLfRecords",
+      "visited_positions": 12,
+      "data_writes": [],
+      "stack_positions_not_given_address_domains": [
+        {
+          "PC": 41872,
+          "operation": "PUSH DE"
+        },
+        {
+          "PC": 41873,
+          "operation": "PUSH BC"
+        }
+      ],
+      "DrawGlyph_call_or_tail_sites": []
+    },
+    {
+      "root": 43507,
+      "name": "StepSignatureKey",
+      "visited_positions": 30,
+      "data_writes": [
+        {
+          "PC": 43536,
+          "operation": "LD (#631C),HL",
+          "destinations": [
+            25372,
+            25373
+          ]
+        },
+        {
+          "PC": 43539,
+          "operation": "LD (#631E),DE",
+          "destinations": [
+            25374,
+            25375
+          ]
+        }
+      ],
+      "stack_positions_not_given_address_domains": [
+        {
+          "PC": 43507,
+          "operation": "PUSH BC"
+        }
+      ],
+      "DrawGlyph_call_or_tail_sites": []
+    },
+    {
+      "root": 48129,
+      "name": "PrintWord",
+      "visited_positions": 143,
+      "data_writes": [],
+      "stack_positions_not_given_address_domains": [
+        {
+          "PC": 48129,
+          "operation": "PUSH HL"
+        },
+        {
+          "PC": 48130,
+          "operation": "PUSH DE"
+        },
+        {
+          "PC": 48132,
+          "operation": "PUSH AF"
+        },
+        {
+          "PC": 48150,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48173,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48196,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48219,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48226,
+          "operation": "CALL #BCAB"
+        },
+        {
+          "PC": 48299,
+          "operation": "PUSH HL"
+        },
+        {
+          "PC": 48300,
+          "operation": "PUSH DE"
+        },
+        {
+          "PC": 48320,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48346,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48371,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48379,
+          "operation": "CALL #AE8D"
+        },
+        {
+          "PC": 48287,
+          "operation": "CALL #AE8D"
+        }
+      ],
+      "DrawGlyph_call_or_tail_sites": [
+        48150,
+        48173,
+        48196,
+        48219,
+        48287,
+        48320,
+        48346,
+        48371,
+        48379
+      ]
+    }
+  ],
+  "fixed_lower_positions_physically_checked": 185,
+  "glyph_30_kernel_bodies_and_7_nonpixel_bodies_are_below_C000": true,
+  "nonpixel_data_addresses": [
+    25372,
+    25373,
+    25374,
+    25375,
+    25376,
+    44810,
+    44811
+  ],
+  "pixel_data_interval": [
+    16384,
+    22527
+  ],
+  "physical_KARTA_target_bank": 1,
+  "targets": [
+    56889,
+    57145
+  ],
+  "conditional_nonstack_writes_of_four_helpers_exclude_both_targets": true,
+  "glyph_address_proofs_reexecuted": true,
+  "glyph_prefix_CPU_setup_cases": 47360,
+  "full_DrawGlyph_CPU_run_in_this_check": false,
+  "required_glyph_assumptions": [
+    "Подготовка получает физические X=0..255 и Y=0..184 после проверок DrawGlyph",
+    "Префикс исходный, таблицы ULA и маршруты исходные и сохранны",
+    "Код, стек и DispatchTarget не меняются IRQ, NMI, повторным входом или внешними писателями",
+    "FGlyphFrame и обычный адрес возврата доступны и не перекрывают код, таблицы или защищённые данные"
+  ],
+  "alternate_KernelPrefix_JP_to_ReturnGlyph_can_only_remove_pixel_and_dispatch_writes": true,
+  "other_modified_KernelPrefix_or_dispatch_targets_covered": false,
+  "Map_indirect_branches_not_resolved_here": [
+    {
+      "PC": 54492,
+      "operation": "JP (HL)"
+    }
+  ],
+  "callee_stack_addresses_reads_ROM_IRQ_NMI_other_phases_exhausted": false,
+  "main_helpers_assumptions": [
+    "Original fixed lower Station code, intact returns and normal entry at the four named roots",
+    "DrawGlyph uses original ULA and route tables and its valid FGlyphFrame contract",
+    "No reentry, IRQ/NMI, external writers or changed opcodes outside documented operands"
+  ],
+  "global_unused_bits_or_authorial_purpose_proved": false,
+  "CPU_execution_scope": "existing glyph setup prefixes only, not complete KARTA execution",
+  "assembly_executed": false,
+  "native_execution": false
+}

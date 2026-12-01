@@ -5,10 +5,13 @@
                 ; обновление операндов растровых слоёв для прежнего варианта
                 ; In:
                 ;   AF - A, номер варианта 0..11, базовые координаты и пропуски пары уже записаны
+                ;   выполнены условия WriteLayerVariant и ApplyLayerMasks, исходные таблицы и слои доступны, IRQ и NMI не вмешиваются
                 ; Out:
                 ;   при разных селекторах записаны общие и завершающие плитки, при равных записана пара плиток и стёрта маска
                 ; Corrupt:
-                ;   HL, DE, BC, AF, AF', IX
+                ;   HL, DE, BC, AF, AF', IX, SP, R
+                ;   ArchiveStartLayerWork.VariantOffset, OriginX и OriginY, BlendLayerTile.DestPatch, InvertPatch и BlendPatch
+                ;   ApplyOffsetTile.MaskOffsetPatch, ApplyLayerMasks.EndPairPatch, операнды трёх растровых слоёв и временный CPU-стек
                 ; -----------------------------------------
                 ; вычисление смещения варианта как 256 × A / 2 + 256 × A / 4, то есть 192 × A
 Entry:          LD H, A

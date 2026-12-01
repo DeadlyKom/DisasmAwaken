@@ -18,7 +18,7 @@ from skoolkit.pagingtracer import SliceableMemory
 from skoolkit.simutils import IYh, IYl, PC, SP
 
 
-def inspect():
+def inspect(access_observer=None):
     reports = ROOT / 'Tools/Disasm/Reports'
     disk = (ROOT / 'Tools/Disasm/Disk/original.trd').read_bytes()
     manifest = json.loads((ROOT / 'Tools/Disasm/Disk/Manifest.json').read_bytes())
@@ -47,6 +47,9 @@ def inspect():
 
         def __getitem__(self, address):
             value = super().__getitem__(address)
+            if access_observer is not None and cpu_active and isinstance(address, int):
+                bank, offset = self.physical(address)
+                access_observer('read', frame, cpu.registers[PC], address, bank, value)
             if cpu_active and frame and isinstance(address, int):
                 bank, offset = self.physical(address)
                 if bank == 2 and 0x1B98 <= offset < 0x1BA1:
@@ -57,6 +60,8 @@ def inspect():
         def __setitem__(self, address, value):
             if cpu_active:
                 bank, offset = self.physical(address)
+                if access_observer is not None:
+                    access_observer('write', frame, cpu.registers[PC], address, bank, value)
                 eye = frame and bank == 2 and 0x1B98 <= offset < 0x1BA1
                 count = bank == 5 and offset == 0x288B
                 opcode = bank == 5 and offset == 0x3B60
@@ -118,6 +123,9 @@ def inspect():
         def execute(original=original):
             nonlocal cpu_active, expected_rotation
             pc = cpu.registers[PC]
+            if access_observer is not None:
+                bank, offset = memory.physical(pc)
+                access_observer('dispatch', frame, pc, pc, bank, memory[pc])
             if frame:
                 steps_by_frame[frame] += 1
                 assert steps_by_frame[frame] <= 3000000, ('frame instruction limit', frame, pc)

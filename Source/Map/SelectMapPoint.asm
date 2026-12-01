@@ -23,7 +23,8 @@
                 ;   все альтернативные регистры, IY, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ;   IX у найденной записи либо ограничителя по ReadStoredMapVariant, прочие побочные записи поиска сохранены
                 ; Corrupt:
-                ;   HL, DE, BC, AF, IX, R
+                ;   HL, DE, BC, AF, IX, SP, R, MapSelection.FirstWord, SecondWord и Variant
+                ;   MapViewState.OriginLow и OriginHigh, шесть временных байтов CPU-стека
                 ; Note:
                 ;   два PUSH и два POP защищают исходный ключ от рабочих регистров поиска
                 ;   последовательный вход CenterMapView не создаёт нового адреса возврата

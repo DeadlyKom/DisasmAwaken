@@ -25,11 +25,13 @@ NOTES=['код буквы относится к исходной CP866, диап
  'на числовой ветви собственный счёт равен 32 + 2*n M1, n=исходный вариант+1, включая 256 при FF',
  'дополнительно учитываются фактически исполненные StepSignatureKey, DrawGlyph и хвост PrintWord',
  'bit7 R сохранён, младшие 7 бит увеличены на полный счёт M1 по модулю 128']
-CONTRACTS={('Map',0xC8C9):(INPUTS,OUTPUTS,['HL, DE, BC, AF, R'],NOTES),
+CORRUPT=['HL, DE, BC, AF, SP, R, SignatureState.WorkKey и TextWindow.CursorX',
+ 'bitmap, GlyphState.DispatchTarget и временные слова CPU-стека']
+CONTRACTS={('Map',0xC8C9):(INPUTS,OUTPUTS,CORRUPT,NOTES),
  ('Map',0xC8C2):(
  ['MapSelection.FirstWord и SecondWord задают ключ, AF - A порядковый байт варианта',*INPUTS[1:]],
  ['перед последовательным PrintVariantLabel HL=MapSelection.FirstWord, DE=MapSelection.SecondWord, остальные регистры, кроме R, сохранены',
-  *OUTPUTS],['HL, DE, BC, AF, R'],['обёртка из двух LD не создаёт нового адреса возврата',
+  *OUTPUTS],CORRUPT,['обёртка из двух LD не создаёт нового адреса возврата',
   'собственные две команды обёртки добавляют 3 M1 к полному счёту PrintVariantLabel',*NOTES])}
 COMMENTS={
  0xC8C2:(['чтение первого и второго слов выбранного пункта перед последовательным выводом варианта'],None),

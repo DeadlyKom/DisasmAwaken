@@ -2,11 +2,11 @@
   "method": "static_source_audit_without_assembly",
   "documentation_link_targets": {
     "files_checked": 3198,
-    "local_links_checked": 24029,
+    "local_links_checked": 24086,
     "external_links_skipped": 44,
     "errors": [],
     "anchors_checked": true,
-    "markdown_anchor_links_checked": 1711,
+    "markdown_anchor_links_checked": 1717,
     "non_markdown_anchor_links_skipped": 0,
     "anchor_scope": "project_ATX_headings_with_duplicate_suffixes_and_explicit_HTML_ids_names",
     "scope": "included_asm_inc_and_all_Docs_markdown_simple_inline_links"
@@ -42,8 +42,8 @@
   "unlinked_functions": [],
   "missing_includes_or_resources": [],
   "missing_include_order": [],
-  "global_definitions": 74813,
-  "global_references": 19173,
+  "global_definitions": 74814,
+  "global_references": 19174,
   "unresolved_global_references": [],
   "duplicate_global_definitions": [],
   "global_reference_case_mismatches": [],
@@ -190,7 +190,7 @@
   "pending_by_region": {},
   "potential_continuations": 168,
   "ordered_fragments": 302,
-  "python_scripts_parsed": 3110,
+  "python_scripts_parsed": 3121,
   "python_duplicate_literal_keys": [],
   "totals": {},
   "numeric_control_contexts": [],
@@ -211,7 +211,7 @@
     "native_execution": false
   },
   "conditional_branch_comment_prefixes_checked": 4459,
-  "right_comment_columns_checked": 59368,
+  "right_comment_columns_checked": 59369,
   "physical_primitive_structure_fields_alignment_checked": 1590,
   "structure_fields_with_unresolved_annotations": [
     {

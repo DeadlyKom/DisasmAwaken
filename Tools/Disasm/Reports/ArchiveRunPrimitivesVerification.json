@@ -4,7 +4,68 @@
     "pixel_cases": 49152,
     "row_cases": 18432,
     "clear_writes": 6913,
+    "row_M1_and_T_states_checked": true,
+    "row_unaffected_registers_compared": true,
+    "next_row_M1_T_states": [
+      [
+        4,
+        26
+      ],
+      [
+        8,
+        46
+      ],
+      [
+        12,
+        65
+      ]
+    ],
+    "previous_row_M1_T_states": [
+      [
+        5,
+        32
+      ],
+      [
+        10,
+        64
+      ],
+      [
+        14,
+        83
+      ]
+    ],
     "clear_last_address": 56064
+  },
+  "address_contracts": {
+    "pixel_cases": 65536,
+    "selected_cases": 256,
+    "toggle_cases": 1024,
+    "visible_cases": 512,
+    "M1": {
+      "PixelAddress": 22,
+      "FindSelectionMarker": 37,
+      "ToggleSelectionMarker": 179,
+      "SetVisibleScreen": 14
+    },
+    "T_states": {
+      "PixelAddress": 109,
+      "FindSelectionMarker": 206,
+      "ToggleSelectionMarker": 1241,
+      "SetVisibleScreen": 84
+    },
+    "visible_single_RAM_write_and_port_checked": true,
+    "compared_banks": 16,
+    "toggle_initial_R_values": 256,
+    "toggle_final_BC": 253,
+    "full_register_state_compared": true,
+    "toggle_all_banks_compared": true,
+    "toggle_allowed_stack_bytes": [
+      24570,
+      24571,
+      24572,
+      24573
+    ],
+    "hardware_interrupt_delivery": false
   },
   "keyboard_and_blink": {
     "irq_blink_frames": 17,
@@ -12,6 +73,18 @@
     "previous_key_profiles": 4,
     "following_key_profiles": 4,
     "confirm_key_profiles": 3
+  },
+  "producer_sha256": "5934041270055420a3bc8158f7a76321da859f5a175f372fce2c1386ec5a1bfa",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_RUN_sha256": "db4e13c4403d6ff057c0cfdce4070257ff991947ca19b1978857fc1764d2e1bb",
+  "contract_source_sha256": {
+    "PixelAddress": "fe9481dbd2f9aa90126463c12279abe3828a53cf1ee7d3cdd9235e8739189276",
+    "FindSelectionMarker": "94b90c48d0eaa6558d9635e45499777b832193e70934d2d05ddf379a047173b7",
+    "ToggleSelectionMarker": "04f8e16f40fd5de2ef3b3ce6cf2f02e088d4e81d925b726ea4398893cdfd7603",
+    "NextBitmapRowHL": "8cb41771a4c57fe19f8615163ae6e0530835444d114f526ff2fdaee11d512cee",
+    "NextBitmapRowDE": "a2fc807947a7b7de50e584b4116720e38af3c8706112519985643233632c0bcd",
+    "PrevBitmapRowHL": "c6e4897eb0ec78a3786f3fe9d1c7151df49c759392ed39ac1cd31a2e53c5999b",
+    "SetVisibleScreen": "c2e35f2e66abd468d7fe82fb69a7e0097b4e32f1f494df9ab5325f82e9378946"
   },
   "assembly_executed": false,
   "native_execution": false

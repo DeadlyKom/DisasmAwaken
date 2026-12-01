@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 from InspectRenderHeaderAbsoluteAccesses import absolute_operand
+from CheckMapCharacterTextIdentity import constant_HL_candidates
+from InspectActionRecordByte11Accesses import constant_pair_candidates
 
 ROOT = Path(__file__).resolve().parents[3]
 TARGETS = set(range(0x98C0,0x98C6)) | set(range(0x9C42,0x9C48))
@@ -54,12 +56,33 @@ def inspect():
     for row in hits[1:]:
         assert row['operation'] == 'LD (#D8C1),A'
         row['context'] = 'D3D_LD_A_immediate_operand_in_bank4_if_original_page_selected'
+    # Поиск составленных адресов дополняет готовые словные операнды, включая начало перед телом.
+    functions_bytes = (folder/'Functions.json').read_bytes()
+    functions = json.loads(functions_bytes)
+    prefixes = {'HL':constant_HL_candidates(flow,functions,pointer_targets)}
+    prefixes.update({pair:constant_pair_candidates(flow,functions,pointer_targets,pair)
+                     for pair in ('DE','BC')})
+    assert all(not result['candidates'] for result in prefixes.values())
+    control_bytes = (folder/'ActionRecordByte11AccessesInspection.json').read_bytes()
+    control = json.loads(control_bytes)
+    adapter = Path(__file__).parent/'InspectActionRecordByte11Accesses.py'
+    assert control['passed'] and control['producer_sha256']==sha256(adapter.read_bytes()).hexdigest()
+    assert control['control_flow_sha256']==sha256(flow_bytes).hexdigest()
+    details = control['absolute_and_constant_field_address_inspection']
+    assert len(details['original_CPU_pair_controls'])==19
+    for name,digest in details['classifier_sha256'].items():
+        assert sha256((Path(__file__).parent/name).read_bytes()).hexdigest()==digest
     return dict(passed=True,producer_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         original_disk_sha256=manifest['sha256'],control_flow_sha256=sha256(flow_bytes).hexdigest(),
         decoder_source_sha256=sha256((Path(__file__).parent/'InspectRenderHeaderAbsoluteAccesses.py').read_bytes()).hexdigest(),
         original_instruction_positions_checked=checked, target_numeric_addresses=sorted(TARGETS),
         two_byte_overlaps_and_previous_byte_pointer_starts_checked=True,
         numeric_candidates=hits, other_original_explicit_memory_or_immediate_word_uses_found=False,
+        functions_sha256=sha256(functions_bytes).hexdigest(),
+        constant_pair_prefixes=prefixes,
+        constant_pair_adapter_sha256=sha256(adapter.read_bytes()).hexdigest(),
+        constant_pair_CPU_control_report_sha256=sha256(control_bytes).hexdigest(),
+        constant_pair_CPU_controls_reexecuted_here=False,
         actual_paging_at_all_D3D_entries_proved=False,
         indirect_block_stack_computed_and_bytewise_pointer_uses_exhausted=False,
         own_NEWS_algorithm_or_global_unusedness_proved=False,

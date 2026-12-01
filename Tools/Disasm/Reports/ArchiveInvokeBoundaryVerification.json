@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "producer_sha256": "f297d6869f9a30d1f2e204b60211736d72cdab9536bcdc63cba95ea4b5ac62fe",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "original_RUN_sha256": "6177f09f1b723ce97e5722e395338bfb7f7b708dc5a699c2f6bdf72d1cc434c6",
+  "source_sha256": "0e956919990f927168be61763d3b27d22a22d8bdf082cfd980b587792a78ce51",
+  "related_source_sha256": {
+    "RunMenu": "a583ddbf3aa83f1260a2b211e1e07e991b8c9aa2fd40d330d47c5241ed63813c",
+    "MoveSelectionUp": "7d9775e07dd8c6921c8c9b0b3c530c8f8c72437267f2a4179b26504c2e776420",
+    "ShowOptions": "7413824ea7fd6d22c574c36496f70178f748f2beb84491e6299dd7076215a6bb",
+    "ShowMainMenu": "2f4659a33f9af613270a9aa2b77f4cae5432598c695bef0a359a7ebc2c37d266",
+    "CycleMemoryMode": "154dcab4835384db093f58caabc1819a491ec2bcd08bca4e905b81cf2adb1daa"
+  },
+  "separate_child_oracle_report_sha256": {
+    "ArchiveRenderMenuVerification.json": "338466f4983f2c10067e75c3815d6a0bd04c72da96fd84fcada5e66f4e288d94",
+    "ArchiveModeCaptionVerification.json": "2b624d2c18b2ce1e595a7b86750be747e78c49fede51b05e5b39274cec40dfcd"
+  },
+  "held_cases": 256,
+  "dispatch_boundary_cases": 767,
+  "original_callback_return_cases": 720,
+  "own_M1": {
+    "held": 7,
+    "dispatch": 26,
+    "returning": 30
+  },
+  "own_T": {
+    "held": 55,
+    "dispatch": 195,
+    "returning": 229
+  },
+  "profiles": [
+    {
+      "callback": "ShowOptions",
+      "mode": 0,
+      "M1": 4665,
+      "ticks": 33235,
+      "cases": 80
+    },
+    {
+      "callback": "ShowOptions",
+      "mode": 1,
+      "M1": 4783,
+      "ticks": 34061,
+      "cases": 80
+    },
+    {
+      "callback": "ShowOptions",
+      "mode": 2,
+      "M1": 4783,
+      "ticks": 34061,
+      "cases": 80
+    },
+    {
+      "callback": "CycleMemoryMode",
+      "mode": 0,
+      "M1": 2439,
+      "ticks": 17318,
+      "cases": 80
+    },
+    {
+      "callback": "CycleMemoryMode",
+      "mode": 1,
+      "M1": 2557,
+      "ticks": 18144,
+      "cases": 80
+    },
+    {
+      "callback": "CycleMemoryMode",
+      "mode": 2,
+      "M1": 2440,
+      "ticks": 17317,
+      "cases": 80
+    },
+    {
+      "callback": "ShowMainMenu",
+      "mode": 0,
+      "M1": 4665,
+      "ticks": 33235,
+      "cases": 80
+    },
+    {
+      "callback": "ShowMainMenu",
+      "mode": 1,
+      "M1": 4783,
+      "ticks": 34061,
+      "cases": 80
+    },
+    {
+      "callback": "ShowMainMenu",
+      "mode": 2,
+      "M1": 4783,
+      "ticks": 34061,
+      "cases": 80
+    }
+  ],
+  "own_bytes_and_R_checked_per_instruction": true,
+  "six_own_stack_writes_independently_predicted": true,
+  "invalid_selection_controls_stop_before_handler_execution": true,
+  "callback_full_bitmap_oracle_in_this_check": false,
+  "callback_inherited_registers_compared_with_observed_return_boundary": true,
+  "Start_loader_execution_in_this_check": false,
+  "Visible_in_return_cases": 0,
+  "simultaneous_Zero_Enter_Space_frames": [
+    {
+      "frame": 1,
+      "LastKey_and_mode_at_invocation": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "handlers": [
+        25318,
+        25318,
+        25318
+      ],
+      "final_mode": 0,
+      "LastKey": 3
+    },
+    {
+      "frame": 2,
+      "LastKey_and_mode_at_invocation": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "handlers": [],
+      "final_mode": 0,
+      "LastKey": 3
+    }
+  ],
+  "direct_call_IRQ_delivery": false,
+  "keyboard_frame_IM2_interrupts_delivered": 2,
+  "NMI_delivered": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

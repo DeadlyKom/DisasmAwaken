@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "producer_sha256": "90800c5f232196f339ccd9afc8004c93a86a9748718e3307a696bf817c948520",
+  "producer_sha256": "2284d90e515f5ed540cdfd83f0d684de3f0d0b8ef9d2f5929101d44ca72aa6aa",
   "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
   "author_archive_sha256": "d3a9efb3b7d4dbd9a2c44f5ed4d43801723a2a9f6393e7266c7ebb57c6c3647b",
   "archived_source": "awk6.trd:LANG.a",
@@ -585,6 +585,23 @@
       "CPU_execution": false,
       "assembly_executed": false,
       "native_execution": false
+    },
+    "W_local_exit": {
+      "Text_PCs": [
+        49411,
+        49413,
+        49416
+      ],
+      "Station_PCs": [
+        32346,
+        32349,
+        32351,
+        32354
+      ],
+      "no_ship_RET_uses_restored_script_caller_frame": true,
+      "no_ship_branch_has_no_NextCommand_resume": true,
+      "ordinary_dispatch_preserved_SavedSP_and_call_frame_required": true,
+      "selected_ship_branch_loader_and_later_game_still_excluded": true
     },
     "direct_entry_other_streams_and_whole_game_excluded": false,
     "current_character_or_ABONS_slot_identity_proved": false

@@ -11,7 +11,7 @@
                 ; Out:
                 ;   AF - A=1, F сохраняется, HL'=0, D'=0, B'=#FF, RasterDown=1
                 ; Corrupt:
-                ;   AF, HL', DE', BC', R
+                ;   AF, HL', DE', BC', R, MapState.RasterDown
                 ; Note:
                 ;   R меняется за восемь M1, младшие семь битов увеличены на 8 по модулю 128, бит 7 сохранён, I, IM и IFF сохраняются
                 ;   основные HL, DE, BC, альтернативный AF', IX и IY сохраняются, E' и C' сохраняются

@@ -308,12 +308,28 @@ def check():
     assert not any(row['symbol'] == 'p' for row in command_proof['unary_literal_candidates'])
     assert command_proof['unchanged_literal_command_stream_and_original_entry_positions_required']
     assert command_proof['after_W_handoff_execution_excluded']
+    # Проверка W на локальной границе, возврат без корабля завершает вызов сценария.
+    flow = json.loads((ROOT/'Tools/Disasm/Reports/ControlFlow.json').read_bytes())
+    w_code = {row['address']:row for group in flow if group['name']=='Text'
+              for row in group['instructions']}
+    station_code = {row['address']:row for group in flow if group['name']=='Station'
+                    for row in group['instructions']}
+    assert [w_code[pc]['operation'] for pc in (0xC103,0xC105,0xC108)]==[
+        'LD A,#FF','LD (#9AB7),A','JP #7E5A']
+    assert [station_code[pc]['operation'] for pc in (0x7E5A,0x7E5D,0x7E5F,0x7E62)]==[
+        'LD A,(#9849)','CP #FF','JP NZ,#7E63','RET']
     active_p = dict(script_origin=script_span['origin'], script_length=len(script),
                     script_bytes_sha256=sha256(script).hexdigest(),
                     source_map_sha256=sha256(source_map_bytes).hexdigest(),
                     unary_p_literal_candidates=[],
                     literal_p_dispatch_from_original_MarketScript_excluded=True,
                     command_path_proof=command_proof,
+                    W_local_exit=dict(Text_PCs=[0xC103,0xC105,0xC108],
+                        Station_PCs=[0x7E5A,0x7E5D,0x7E5F,0x7E62],
+                        no_ship_RET_uses_restored_script_caller_frame=True,
+                        no_ship_branch_has_no_NextCommand_resume=True,
+                        ordinary_dispatch_preserved_SavedSP_and_call_frame_required=True,
+                        selected_ship_branch_loader_and_later_game_still_excluded=True),
                     direct_entry_other_streams_and_whole_game_excluded=False,
                     current_character_or_ABONS_slot_identity_proved=False)
     current_entries = inspect_script_entry_calls(disk,manifest,current)

@@ -1,0 +1,3936 @@
+{
+  "passed": true,
+  "producer_sha256": "3b92f89dfd442be6f46388b78af75c70ac35742eeb78922688da0cfef3f56670",
+  "original_disk_sha256": "55a11de202a5334547e39a6db42c945242a2a53559dc1cf601522219e3463f32",
+  "control_flow_sha256": "bdb1bb7776433553666916c6edd629f5744f519e1528f74f1e323128e541bea2",
+  "functions_sha256": "8cb81ed4b49d5fb15768571af8cfbfad7d00e7890a7a1282e3de80e99b86cfd4",
+  "source_map_sha256": "16b4f2155a434cc830993aa932053f0c4ff4c6f884475b8e6bd0cbfeffc7de78",
+  "layout_report_sha256": "57db8d2a673a2953a2178cde487c85b49470bc0e06ce8acd5ec8261f93f15ac3",
+  "layout_domain_proofs_reexecuted": true,
+  "original_Map_instructions_checked": 4636,
+  "phase": "original KARTA code with bank 1 selected",
+  "target": 56889,
+  "physical_bank": 1,
+  "initial_SeenFlags": 0,
+  "absolute_store_sites": 210,
+  "absolute_overlaps": [],
+  "paired_dispatch_high_byte": 57145,
+  "paired_high_byte_initial_value": 0,
+  "paired_high_byte_absolute_overlaps": [],
+  "paired_high_byte_indirect_block_writers_conditionally_excluded": 162,
+  "indirect_block_sites": 162,
+  "other_indirect_block_sites_excluded": [
+    {
+      "PC": 50318,
+      "function": "BuildMapSectorTable",
+      "interval": [
+        61952,
+        62975
+      ]
+    },
+    {
+      "PC": 50323,
+      "function": "BuildMapSectorTable",
+      "interval": [
+        61952,
+        62975
+      ]
+    },
+    {
+      "PC": 50358,
+      "function": "BuildMapScreenTables",
+      "interval": [
+        60928,
+        61951
+      ]
+    },
+    {
+      "PC": 50360,
+      "function": "BuildMapScreenTables",
+      "interval": [
+        60928,
+        61951
+      ]
+    },
+    {
+      "PC": 50389,
+      "function": "BuildMapScreenTables",
+      "interval": [
+        60928,
+        61951
+      ]
+    },
+    {
+      "PC": 50392,
+      "function": "BuildMapScreenTables",
+      "interval": [
+        60928,
+        61951
+      ]
+    },
+    {
+      "PC": 50480,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50483,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50491,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50493,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50531,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50534,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50542,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50544,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50581,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50586,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50594,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50596,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50611,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50641,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50646,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50654,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 50656,
+      "function": "BuildVisibleMapPoints",
+      "interval": [
+        62976,
+        63487
+      ]
+    },
+    {
+      "PC": 53696,
+      "function": "DrawMapPointChain",
+      "interval": [
+        63488,
+        63743
+      ]
+    },
+    {
+      "PC": 53706,
+      "function": "DrawMapPointChain",
+      "interval": [
+        63488,
+        63743
+      ]
+    },
+    {
+      "PC": 53717,
+      "function": "DrawMapPointChain",
+      "interval": [
+        63488,
+        63743
+      ]
+    },
+    {
+      "PC": 53727,
+      "function": "DrawMapPointChain",
+      "interval": [
+        63488,
+        63743
+      ]
+    },
+    {
+      "PC": 54398,
+      "function": "BuildMapPointOutcodes",
+      "interval": [
+        63488,
+        63743
+      ]
+    },
+    {
+      "PC": 55691,
+      "function": "AppendTopClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55694,
+      "function": "AppendTopClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55711,
+      "function": "AppendTopClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55713,
+      "function": "AppendTopClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55766,
+      "function": "AppendBottomClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55769,
+      "function": "AppendBottomClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55786,
+      "function": "AppendBottomClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55788,
+      "function": "AppendBottomClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55845,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55848,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55862,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55865,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55880,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55883,
+      "function": "AppendLeftClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55939,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55942,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55956,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55959,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55974,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 55977,
+      "function": "AppendRightClipIntersection",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 56144,
+      "function": "AppendSecondClipPoint",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 56146,
+      "function": "AppendSecondClipPoint",
+      "interval": [
+        63744,
+        63999
+      ]
+    },
+    {
+      "PC": 51482,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51488,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51492,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51496,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51500,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51504,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51508,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51512,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51516,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51520,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51524,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51528,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51532,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51536,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51540,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51544,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51548,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51552,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51556,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51560,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51564,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51568,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51572,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51576,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51580,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51584,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51588,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51592,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51596,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51600,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51604,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51608,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51617,
+      "function": "XorSelectionBand",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 49788,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49793,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49815,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49820,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49842,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49847,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49869,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49874,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49896,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49901,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49923,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49928,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49950,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 49955,
+      "function": "XorMapPointMarker",
+      "interval": [
+        16384,
+        34303
+      ]
+    },
+    {
+      "PC": 50842,
+      "function": "DrawVariantCluster",
+      "interval": [
+        16384,
+        26623
+      ]
+    },
+    {
+      "PC": 50847,
+      "function": "DrawVariantCluster",
+      "interval": [
+        16384,
+        26623
+      ]
+    },
+    {
+      "PC": 50852,
+      "function": "DrawVariantCluster",
+      "interval": [
+        16384,
+        26623
+      ]
+    },
+    {
+      "PC": 50857,
+      "function": "DrawVariantCluster",
+      "interval": [
+        16384,
+        26623
+      ]
+    },
+    {
+      "PC": 50872,
+      "function": "DrawVariantCluster",
+      "interval": [
+        16384,
+        26623
+      ]
+    },
+    {
+      "PC": 51280,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 51285,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 51307,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 51312,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 51334,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 51339,
+      "function": "XorVariantPhase",
+      "interval": [
+        16384,
+        25087
+      ]
+    },
+    {
+      "PC": 59064,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59073,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59090,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59107,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59120,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59124,
+      "function": "BuildSystemName",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59142,
+      "function": "AppendCompactDecimal",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59161,
+      "function": "AppendCompactDecimal",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 59166,
+      "function": "AppendCompactDecimal",
+      "interval": [
+        25344,
+        25599
+      ]
+    },
+    {
+      "PC": 49567,
+      "function": "DrawMapScene",
+      "interval": [
+        16384,
+        32767
+      ]
+    },
+    {
+      "PC": 49612,
+      "function": "DrawMapScene",
+      "interval": [
+        16384,
+        32767
+      ]
+    },
+    {
+      "PC": 49658,
+      "function": "DrawMapScene",
+      "interval": [
+        16384,
+        32767
+      ]
+    },
+    {
+      "PC": 49705,
+      "function": "DrawMapScene",
+      "interval": [
+        16384,
+        32767
+      ]
+    },
+    {
+      "PC": 54084,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54086,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54094,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54136,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54208,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54210,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54218,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 54260,
+      "function": "RasterizeMapLine",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58079,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58156,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58253,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58258,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58347,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58352,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58413,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58433,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58454,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58473,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58526,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 58602,
+      "function": "RasterizeArcEdges",
+      "interval": [
+        16384,
+        22527
+      ]
+    },
+    {
+      "PC": 51774,
+      "function": "RefreshSecondaryPointOrder",
+      "interval": [
+        39281,
+        39535
+      ]
+    }
+  ],
+  "conditional_SET_writers": [
+    {
+      "PC": 54525,
+      "bit": 0,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54517,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5365
+        },
+        {
+          "address": 54520,
+          "operation": "BIT 0,(HL)",
+          "hex": "cb46",
+          "slot": 7,
+          "offset": 5368
+        },
+        {
+          "address": 54522,
+          "operation": "JP NZ,#DAD1",
+          "hex": "c2d1da",
+          "slot": 7,
+          "offset": 5370
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54551,
+      "bit": 1,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54543,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5391
+        },
+        {
+          "address": 54546,
+          "operation": "BIT 1,(HL)",
+          "hex": "cb4e",
+          "slot": 7,
+          "offset": 5394
+        },
+        {
+          "address": 54548,
+          "operation": "JP NZ,#DAC6",
+          "hex": "c2c6da",
+          "slot": 7,
+          "offset": 5396
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54577,
+      "bit": 2,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54569,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5417
+        },
+        {
+          "address": 54572,
+          "operation": "BIT 2,(HL)",
+          "hex": "cb56",
+          "slot": 7,
+          "offset": 5420
+        },
+        {
+          "address": 54574,
+          "operation": "JP NZ,#DABB",
+          "hex": "c2bbda",
+          "slot": 7,
+          "offset": 5422
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54603,
+      "bit": 3,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54595,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5443
+        },
+        {
+          "address": 54598,
+          "operation": "BIT 3,(HL)",
+          "hex": "cb5e",
+          "slot": 7,
+          "offset": 5446
+        },
+        {
+          "address": 54600,
+          "operation": "JP NZ,#DAB0",
+          "hex": "c2b0da",
+          "slot": 7,
+          "offset": 5448
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54920,
+      "bit": 0,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54915,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5763
+        },
+        {
+          "address": 54918,
+          "operation": "BIT 0,(HL)",
+          "hex": "cb46",
+          "slot": 7,
+          "offset": 5766
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54955,
+      "bit": 0,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54950,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5798
+        },
+        {
+          "address": 54953,
+          "operation": "BIT 0,(HL)",
+          "hex": "cb46",
+          "slot": 7,
+          "offset": 5801
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 54977,
+      "bit": 0,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 54969,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5817
+        },
+        {
+          "address": 54972,
+          "operation": "BIT 0,(HL)",
+          "hex": "cb46",
+          "slot": 7,
+          "offset": 5820
+        },
+        {
+          "address": 54974,
+          "operation": "JP NZ,#DAD1",
+          "hex": "c2d1da",
+          "slot": 7,
+          "offset": 5822
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55024,
+      "bit": 0,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55019,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5867
+        },
+        {
+          "address": 55022,
+          "operation": "BIT 0,(HL)",
+          "hex": "cb46",
+          "slot": 7,
+          "offset": 5870
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55049,
+      "bit": 1,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55044,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5892
+        },
+        {
+          "address": 55047,
+          "operation": "BIT 1,(HL)",
+          "hex": "cb4e",
+          "slot": 7,
+          "offset": 5895
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55089,
+      "bit": 1,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55081,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5929
+        },
+        {
+          "address": 55084,
+          "operation": "BIT 1,(HL)",
+          "hex": "cb4e",
+          "slot": 7,
+          "offset": 5932
+        },
+        {
+          "address": 55086,
+          "operation": "JP NZ,#DAC6",
+          "hex": "c2c6da",
+          "slot": 7,
+          "offset": 5934
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55116,
+      "bit": 1,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55111,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5959
+        },
+        {
+          "address": 55114,
+          "operation": "BIT 1,(HL)",
+          "hex": "cb4e",
+          "slot": 7,
+          "offset": 5962
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55147,
+      "bit": 1,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55142,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 5990
+        },
+        {
+          "address": 55145,
+          "operation": "BIT 1,(HL)",
+          "hex": "cb4e",
+          "slot": 7,
+          "offset": 5993
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55281,
+      "bit": 2,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55276,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6124
+        },
+        {
+          "address": 55279,
+          "operation": "BIT 2,(HL)",
+          "hex": "cb56",
+          "slot": 7,
+          "offset": 6127
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55300,
+      "bit": 2,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55292,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6140
+        },
+        {
+          "address": 55295,
+          "operation": "BIT 2,(HL)",
+          "hex": "cb56",
+          "slot": 7,
+          "offset": 6143
+        },
+        {
+          "address": 55297,
+          "operation": "JP NZ,#DABB",
+          "hex": "c2bbda",
+          "slot": 7,
+          "offset": 6145
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55341,
+      "bit": 2,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55336,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6184
+        },
+        {
+          "address": 55339,
+          "operation": "BIT 2,(HL)",
+          "hex": "cb56",
+          "slot": 7,
+          "offset": 6187
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55378,
+      "bit": 2,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55373,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6221
+        },
+        {
+          "address": 55376,
+          "operation": "BIT 2,(HL)",
+          "hex": "cb56",
+          "slot": 7,
+          "offset": 6224
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55410,
+      "bit": 3,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55405,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6253
+        },
+        {
+          "address": 55408,
+          "operation": "BIT 3,(HL)",
+          "hex": "cb5e",
+          "slot": 7,
+          "offset": 6256
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55438,
+      "bit": 3,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55433,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6281
+        },
+        {
+          "address": 55436,
+          "operation": "BIT 3,(HL)",
+          "hex": "cb5e",
+          "slot": 7,
+          "offset": 6284
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55497,
+      "bit": 3,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55492,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6340
+        },
+        {
+          "address": 55495,
+          "operation": "BIT 3,(HL)",
+          "hex": "cb5e",
+          "slot": 7,
+          "offset": 6343
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "PC": 55513,
+      "bit": 3,
+      "target": 56889,
+      "prefix": [
+        {
+          "address": 55505,
+          "operation": "LD HL,#DE39",
+          "hex": "2139de",
+          "slot": 7,
+          "offset": 6353
+        },
+        {
+          "address": 55508,
+          "operation": "BIT 3,(HL)",
+          "hex": "cb5e",
+          "slot": 7,
+          "offset": 6356
+        },
+        {
+          "address": 55510,
+          "operation": "JP NZ,#DAB0",
+          "hex": "c2b0da",
+          "slot": 7,
+          "offset": 6358
+        }
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    }
+  ],
+  "closure_cases": 4096,
+  "conditional_nonstack_effect": "SeenFlags_after=SeenFlags_before OR subset_of_0F",
+  "conditional_initial_zero_upper_nibble_remains_zero": true,
+  "conditional_index_39_ROM_target_upper_bound": [
+    0,
+    15
+  ],
+  "all_16_ROM_targets_reachable_proved": false,
+  "all_16_masks_geometrically_reachable_proved": false,
+  "stack_or_other_store_sites_not_excluded": [
+    {
+      "PC": 49313,
+      "kind": "implicit_stack",
+      "operation": "CALL #DFC3"
+    },
+    {
+      "PC": 49327,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49341,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49361,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49383,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49387,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49416,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49432,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49461,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49465,
+      "kind": "implicit_stack",
+      "operation": "CALL #C231"
+    },
+    {
+      "PC": 49480,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#D1AC"
+    },
+    {
+      "PC": 49716,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49717,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 49728,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49964,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 49965,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 49966,
+      "kind": "implicit_stack",
+      "operation": "CALL #C40F"
+    },
+    {
+      "PC": 50060,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 50067,
+      "kind": "implicit_stack",
+      "operation": "CALL #C4E5"
+    },
+    {
+      "PC": 50124,
+      "kind": "implicit_stack",
+      "operation": "CALL #C368"
+    },
+    {
+      "PC": 50250,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 50251,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 50252,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 50261,
+      "kind": "implicit_stack",
+      "operation": "CALL #C474"
+    },
+    {
+      "PC": 50269,
+      "kind": "implicit_stack",
+      "operation": "CALL #C474"
+    },
+    {
+      "PC": 50277,
+      "kind": "implicit_stack",
+      "operation": "CALL #C474"
+    },
+    {
+      "PC": 50285,
+      "kind": "implicit_stack",
+      "operation": "CALL #C474"
+    },
+    {
+      "PC": 50293,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 50309,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 50694,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50707,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50720,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50733,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50746,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50759,
+      "kind": "implicit_stack",
+      "operation": "CALL #C653"
+    },
+    {
+      "PC": 50788,
+      "kind": "implicit_stack",
+      "operation": "CALL #C368"
+    },
+    {
+      "PC": 50822,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 50883,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 50902,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 50912,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 50931,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 50941,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 50960,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 50970,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 50989,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 50999,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 51018,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 51028,
+      "kind": "implicit_stack",
+      "operation": "CALL #C76E"
+    },
+    {
+      "PC": 51047,
+      "kind": "implicit_stack",
+      "operation": "CALL #C827"
+    },
+    {
+      "PC": 51077,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51085,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51093,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51101,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51109,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51117,
+      "kind": "implicit_stack",
+      "operation": "CALL #C7B4"
+    },
+    {
+      "PC": 51177,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 51250,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 51426,
+      "kind": "implicit_stack",
+      "operation": "CALL #AE8D"
+    },
+    {
+      "PC": 51430,
+      "kind": "implicit_stack",
+      "operation": "CALL #A9F3"
+    },
+    {
+      "PC": 51440,
+      "kind": "implicit_stack",
+      "operation": "CALL #AE8D"
+    },
+    {
+      "PC": 51445,
+      "kind": "implicit_stack",
+      "operation": "CALL #AE8D"
+    },
+    {
+      "PC": 51641,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 51664,
+      "kind": "implicit_stack",
+      "operation": "CALL #E779"
+    },
+    {
+      "PC": 51667,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 51675,
+      "kind": "implicit_stack",
+      "operation": "CALL #A9F3"
+    },
+    {
+      "PC": 53683,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 53741,
+      "kind": "implicit_stack",
+      "operation": "CALL #D430"
+    },
+    {
+      "PC": 53831,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 53832,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 53920,
+      "kind": "implicit_stack",
+      "operation": "CALL #D2EE"
+    },
+    {
+      "PC": 53964,
+      "kind": "implicit_stack",
+      "operation": "PUSH IX"
+    },
+    {
+      "PC": 53966,
+      "kind": "implicit_stack",
+      "operation": "CALL #D48B"
+    },
+    {
+      "PC": 54489,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 54490,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 54491,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 54502,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54505,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54508,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54514,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54528,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54531,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54534,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 54540,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54554,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54557,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54560,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 54566,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 54580,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54583,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54586,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 54592,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 54606,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA52"
+    },
+    {
+      "PC": 54612,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA52"
+    },
+    {
+      "PC": 54618,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54621,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54624,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54630,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54636,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54639,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54642,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54648,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAD1"
+    },
+    {
+      "PC": 54654,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54660,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54663,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54666,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 54672,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54678,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB2C"
+    },
+    {
+      "PC": 54685,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54688,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54691,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 54697,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54703,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F4"
+    },
+    {
+      "PC": 54709,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F4"
+    },
+    {
+      "PC": 54715,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54718,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54721,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 54727,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 54733,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54736,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54739,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 54745,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 54751,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB2C"
+    },
+    {
+      "PC": 54758,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54761,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54764,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 54770,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 54776,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54779,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54782,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 54788,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAB0"
+    },
+    {
+      "PC": 54794,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 54800,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9A9"
+    },
+    {
+      "PC": 54806,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54809,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54812,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54818,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54824,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54827,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54830,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 54836,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54842,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB37"
+    },
+    {
+      "PC": 54849,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9A9"
+    },
+    {
+      "PC": 54855,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54858,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54861,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54867,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54870,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54876,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54879,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 54882,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 54888,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAC6"
+    },
+    {
+      "PC": 54894,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54897,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 54903,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54906,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54909,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54922,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAD1"
+    },
+    {
+      "PC": 54925,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 54931,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB2C"
+    },
+    {
+      "PC": 54938,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54941,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54944,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54957,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAD1"
+    },
+    {
+      "PC": 54963,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 54980,
+      "kind": "implicit_stack",
+      "operation": "CALL #D6B9"
+    },
+    {
+      "PC": 54986,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 54989,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 54992,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 54998,
+      "kind": "implicit_stack",
+      "operation": "CALL #D6B9"
+    },
+    {
+      "PC": 55001,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 55007,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55010,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55013,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB18"
+    },
+    {
+      "PC": 55026,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAD1"
+    },
+    {
+      "PC": 55032,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55035,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55038,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 55051,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAC6"
+    },
+    {
+      "PC": 55054,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 55060,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55063,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55066,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 55072,
+      "kind": "implicit_stack",
+      "operation": "CALL #D729"
+    },
+    {
+      "PC": 55075,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 55092,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB37"
+    },
+    {
+      "PC": 55099,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55102,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55105,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 55118,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAC6"
+    },
+    {
+      "PC": 55124,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9AC"
+    },
+    {
+      "PC": 55130,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55133,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55136,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB04"
+    },
+    {
+      "PC": 55149,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAC6"
+    },
+    {
+      "PC": 55155,
+      "kind": "implicit_stack",
+      "operation": "CALL #D729"
+    },
+    {
+      "PC": 55161,
+      "kind": "implicit_stack",
+      "operation": "CALL #D95E"
+    },
+    {
+      "PC": 55167,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55170,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55173,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55179,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55185,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55188,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55191,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55197,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55203,
+      "kind": "implicit_stack",
+      "operation": "CALL #D95E"
+    },
+    {
+      "PC": 55209,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55212,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55215,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55221,
+      "kind": "implicit_stack",
+      "operation": "CALL #DABB"
+    },
+    {
+      "PC": 55227,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55230,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55236,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55239,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55242,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55248,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55251,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55257,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB37"
+    },
+    {
+      "PC": 55264,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55267,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55270,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55283,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DABB"
+    },
+    {
+      "PC": 55286,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 55303,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55306,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55309,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55315,
+      "kind": "implicit_stack",
+      "operation": "CALL #D7FC"
+    },
+    {
+      "PC": 55318,
+      "kind": "implicit_stack",
+      "operation": "CALL #DA55"
+    },
+    {
+      "PC": 55324,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55327,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55330,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55343,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DABB"
+    },
+    {
+      "PC": 55349,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55355,
+      "kind": "implicit_stack",
+      "operation": "CALL #D7FC"
+    },
+    {
+      "PC": 55361,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55364,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55367,
+      "kind": "implicit_stack",
+      "operation": "CALL #DAF0"
+    },
+    {
+      "PC": 55380,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DABB"
+    },
+    {
+      "PC": 55386,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB37"
+    },
+    {
+      "PC": 55393,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55396,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55399,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55412,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAB0"
+    },
+    {
+      "PC": 55415,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55421,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55424,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55427,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55440,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAB0"
+    },
+    {
+      "PC": 55446,
+      "kind": "implicit_stack",
+      "operation": "CALL #D9F7"
+    },
+    {
+      "PC": 55452,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB2C"
+    },
+    {
+      "PC": 55459,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55462,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55465,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55471,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8D1"
+    },
+    {
+      "PC": 55474,
+      "kind": "implicit_stack",
+      "operation": "CALL #D961"
+    },
+    {
+      "PC": 55480,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55483,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55486,
+      "kind": "implicit_stack",
+      "operation": "CALL #DADC"
+    },
+    {
+      "PC": 55499,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#DAB0"
+    },
+    {
+      "PC": 55516,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8D1"
+    },
+    {
+      "PC": 55542,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 55573,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 55604,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 55635,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 55646,
+      "kind": "implicit_stack",
+      "operation": "CALL #D8E2"
+    },
+    {
+      "PC": 55670,
+      "kind": "implicit_stack",
+      "operation": "CALL #DCFB"
+    },
+    {
+      "PC": 55721,
+      "kind": "implicit_stack",
+      "operation": "CALL #D901"
+    },
+    {
+      "PC": 55745,
+      "kind": "implicit_stack",
+      "operation": "CALL #DCFB"
+    },
+    {
+      "PC": 55796,
+      "kind": "implicit_stack",
+      "operation": "CALL #D920"
+    },
+    {
+      "PC": 55820,
+      "kind": "implicit_stack",
+      "operation": "CALL #DCFB"
+    },
+    {
+      "PC": 55890,
+      "kind": "implicit_stack",
+      "operation": "CALL #D93F"
+    },
+    {
+      "PC": 55914,
+      "kind": "implicit_stack",
+      "operation": "CALL #DCFB"
+    },
+    {
+      "PC": 56165,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 57393,
+      "kind": "implicit_stack",
+      "operation": "CALL #E554"
+    },
+    {
+      "PC": 57403,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5E3"
+    },
+    {
+      "PC": 57406,
+      "kind": "implicit_stack",
+      "operation": "CALL #E299"
+    },
+    {
+      "PC": 57409,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5D8"
+    },
+    {
+      "PC": 57417,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E696"
+    },
+    {
+      "PC": 57420,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E688"
+    },
+    {
+      "PC": 57430,
+      "kind": "implicit_stack",
+      "operation": "CALL #E621"
+    },
+    {
+      "PC": 57433,
+      "kind": "implicit_stack",
+      "operation": "CALL #E299"
+    },
+    {
+      "PC": 57436,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5D8"
+    },
+    {
+      "PC": 57444,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E68F"
+    },
+    {
+      "PC": 57447,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E681"
+    },
+    {
+      "PC": 57501,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57507,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57516,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57529,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57547,
+      "kind": "implicit_stack",
+      "operation": "CALL #E554"
+    },
+    {
+      "PC": 57582,
+      "kind": "implicit_stack",
+      "operation": "CALL #E514"
+    },
+    {
+      "PC": 57598,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E681"
+    },
+    {
+      "PC": 57601,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E688"
+    },
+    {
+      "PC": 57619,
+      "kind": "implicit_stack",
+      "operation": "CALL #E52E"
+    },
+    {
+      "PC": 57635,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E68F"
+    },
+    {
+      "PC": 57638,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E696"
+    },
+    {
+      "PC": 57647,
+      "kind": "implicit_stack",
+      "operation": "CALL #E554"
+    },
+    {
+      "PC": 57683,
+      "kind": "implicit_stack",
+      "operation": "CALL #E514"
+    },
+    {
+      "PC": 57698,
+      "kind": "implicit_stack",
+      "operation": "CALL #E52E"
+    },
+    {
+      "PC": 57706,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E69D"
+    },
+    {
+      "PC": 57709,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E6A4"
+    },
+    {
+      "PC": 57726,
+      "kind": "implicit_stack",
+      "operation": "CALL #E554"
+    },
+    {
+      "PC": 57739,
+      "kind": "implicit_stack",
+      "operation": "CALL #E621"
+    },
+    {
+      "PC": 57742,
+      "kind": "implicit_stack",
+      "operation": "CALL #E299"
+    },
+    {
+      "PC": 57745,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5D8"
+    },
+    {
+      "PC": 57753,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E68F"
+    },
+    {
+      "PC": 57756,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E681"
+    },
+    {
+      "PC": 57763,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5E3"
+    },
+    {
+      "PC": 57766,
+      "kind": "implicit_stack",
+      "operation": "CALL #E299"
+    },
+    {
+      "PC": 57769,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5D8"
+    },
+    {
+      "PC": 57777,
+      "kind": "implicit_stack",
+      "operation": "CALL Z,#E696"
+    },
+    {
+      "PC": 57780,
+      "kind": "implicit_stack",
+      "operation": "CALL NZ,#E688"
+    },
+    {
+      "PC": 57797,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57803,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57810,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57822,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 57852,
+      "kind": "implicit_stack",
+      "operation": "CALL #E208"
+    },
+    {
+      "PC": 57855,
+      "kind": "implicit_stack",
+      "operation": "CALL #E6A4"
+    },
+    {
+      "PC": 57858,
+      "kind": "implicit_stack",
+      "operation": "CALL #E208"
+    },
+    {
+      "PC": 57882,
+      "kind": "implicit_stack",
+      "operation": "CALL #E514"
+    },
+    {
+      "PC": 57904,
+      "kind": "implicit_stack",
+      "operation": "CALL #E248"
+    },
+    {
+      "PC": 57907,
+      "kind": "implicit_stack",
+      "operation": "CALL #E681"
+    },
+    {
+      "PC": 57910,
+      "kind": "implicit_stack",
+      "operation": "CALL #E248"
+    },
+    {
+      "PC": 57916,
+      "kind": "implicit_stack",
+      "operation": "CALL #E260"
+    },
+    {
+      "PC": 57919,
+      "kind": "implicit_stack",
+      "operation": "CALL #E68F"
+    },
+    {
+      "PC": 57922,
+      "kind": "implicit_stack",
+      "operation": "CALL #E260"
+    },
+    {
+      "PC": 57928,
+      "kind": "implicit_stack",
+      "operation": "CALL #E278"
+    },
+    {
+      "PC": 57940,
+      "kind": "implicit_stack",
+      "operation": "CALL #E514"
+    },
+    {
+      "PC": 57952,
+      "kind": "implicit_stack",
+      "operation": "CALL #E278"
+    },
+    {
+      "PC": 57964,
+      "kind": "implicit_stack",
+      "operation": "CALL #E52E"
+    },
+    {
+      "PC": 58033,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58052,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58087,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58092,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58189,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58194,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58209,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58228,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58266,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58271,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58384,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58389,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58482,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58501,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58533,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58538,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58634,
+      "kind": "implicit_stack",
+      "operation": "CALL #E57E"
+    },
+    {
+      "PC": 58639,
+      "kind": "implicit_stack",
+      "operation": "CALL #E5AC"
+    },
+    {
+      "PC": 58670,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 58708,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58709,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 58710,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58711,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 58713,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 58719,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 58734,
+      "kind": "implicit_stack",
+      "operation": "CALL #E65D"
+    },
+    {
+      "PC": 58750,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58817,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58853,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 58854,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58866,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58883,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58915,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 58916,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58928,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 58954,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 58973,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 59009,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59010,
+      "kind": "implicit_stack",
+      "operation": "CALL #E666"
+    },
+    {
+      "PC": 59016,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59017,
+      "kind": "implicit_stack",
+      "operation": "CALL #E674"
+    },
+    {
+      "PC": 59023,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59024,
+      "kind": "implicit_stack",
+      "operation": "CALL #E666"
+    },
+    {
+      "PC": 59030,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59031,
+      "kind": "implicit_stack",
+      "operation": "CALL #E674"
+    },
+    {
+      "PC": 59037,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59038,
+      "kind": "implicit_stack",
+      "operation": "CALL #E666"
+    },
+    {
+      "PC": 59044,
+      "kind": "implicit_stack",
+      "operation": "PUSH AF"
+    },
+    {
+      "PC": 59045,
+      "kind": "implicit_stack",
+      "operation": "CALL #E674"
+    },
+    {
+      "PC": 59058,
+      "kind": "implicit_stack",
+      "operation": "CALL #A390"
+    },
+    {
+      "PC": 59085,
+      "kind": "implicit_stack",
+      "operation": "CALL #E6F6"
+    },
+    {
+      "PC": 59102,
+      "kind": "implicit_stack",
+      "operation": "CALL #E6F6"
+    },
+    {
+      "PC": 59322,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 59323,
+      "kind": "implicit_stack",
+      "operation": "PUSH IX"
+    },
+    {
+      "PC": 59325,
+      "kind": "implicit_stack",
+      "operation": "PUSH IY"
+    },
+    {
+      "PC": 59328,
+      "kind": "implicit_stack",
+      "operation": "PUSH HL"
+    },
+    {
+      "PC": 59383,
+      "kind": "implicit_stack",
+      "operation": "PUSH BC"
+    },
+    {
+      "PC": 59386,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 59394,
+      "kind": "implicit_stack",
+      "operation": "PUSH DE"
+    },
+    {
+      "PC": 59399,
+      "kind": "implicit_stack",
+      "operation": "CALL #DB63"
+    },
+    {
+      "PC": 59421,
+      "kind": "implicit_stack",
+      "operation": "CALL #DCFB"
+    },
+    {
+      "PC": 59425,
+      "kind": "implicit_stack",
+      "operation": "CALL #E838"
+    }
+  ],
+  "external_stack_overwrite_ROM_reload_IRQ_NMI_other_phases_generated_code_exhausted": false,
+  "original_domain_assumptions": [
+    {
+      "function": "BuildMapSectorTable",
+      "destination_interval": [
+        61952,
+        62975
+      ],
+      "assumptions": [
+        "Original quadrant caller loads HL=F200,F300,F500,F400 with L=0",
+        "Generator works in the other EXX set, output H stays unchanged, only L advances",
+        "Original code, correct EXX context and stack remain intact, no intervening IRQ"
+      ]
+    },
+    {
+      "function": "BuildMapScreenTables",
+      "destination_interval": [
+        60928,
+        61951
+      ],
+      "assumptions": [
+        "Normal entry and original loops, row pointer pages EE/EF and column pages F0/F1",
+        "INC L wraps inside each page, original H and L remain intact across loop bodies"
+      ]
+    },
+    {
+      "function": "BuildVisibleMapPoints",
+      "destination_interval": [
+        62976,
+        63487
+      ],
+      "assumptions": [
+        "Normal entry initializes output HL=F600 before EXX, output pointer context is preserved",
+        "Four accepted-point bodies restore output HL after SP-2 calculation and keep H=F6",
+        "Pointer stores and final terminator temporarily use H=F7, byte L wraps without carry",
+        "HALT wakeup, stack, original code and EXX context are valid, no register corruption by IRQ"
+      ]
+    },
+    {
+      "function": "DrawMapPointChain",
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "assumptions": [
+        "Normal entry masks N with 0F, N=0 or 1 returns before stores, other counts are 2..15",
+        "DE starts F800, each iteration writes four bytes and advances DE five times",
+        "EX AF preserves iteration count, original code and working registers remain intact"
+      ]
+    },
+    {
+      "function": "BuildMapPointOutcodes",
+      "destination_interval": [
+        63488,
+        63743
+      ],
+      "assumptions": [
+        "Normal entry initializes H=F8, coordinate and code cursor changes use only L",
+        "EXX restores the output register set after reading the header, code and registers remain intact"
+      ]
+    },
+    {
+      "function": "MapClipCases",
+      "destination_interval": [
+        56832,
+        57087
+      ],
+      "assumptions": [
+        "Each SET is reached through its checked LD HL,DE39 and non-modifying BIT/JP tests",
+        "A taken conditional jump leaves the prefix, arbitrary entries after LD HL are excluded"
+      ]
+    },
+    {
+      "function": "AppendTopClipIntersection",
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendBottomClipIntersection",
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendLeftClipIntersection",
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendRightClipIntersection",
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "AppendSecondClipPoint",
+      "destination_interval": [
+        63744,
+        63999
+      ],
+      "assumptions": [
+        "Each pair executes its immediate LD H,F9 prefix, byte L may have any value",
+        "INC L keeps H unchanged even at L=FF, no intervening corruption of pointer or code"
+      ]
+    },
+    {
+      "function": "XorSelectionBand",
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Normal entry uses bitmap address Y=0..184 and byte column 0..31, width B=0..31",
+        "WidthSkip is 4*(31-B), selects an aligned unrolled entry, edge flags may have any value",
+        "All body pointer changes use L, saved C restores row start before screen-row step",
+        "Eight original row iterations, no reentry or interfering modification of code and registers"
+      ]
+    },
+    {
+      "function": "XorMapPointMarker",
+      "destination_interval": [
+        16384,
+        34303
+      ],
+      "assumptions": [
+        "Station tables were generated by the checked boot loop, map row tables by BuildMapScreenTables",
+        "Original generated RowHigh values are 40..7F, adding the column does not propagate carry into D",
+        "Seven original row bodies and byte INC E, no corruption of prepared tables, code or registers",
+        "This broad range excludes Layout but does not prove that out-of-screen drawing is safe"
+      ]
+    },
+    {
+      "function": "DrawVariantCluster",
+      "destination_interval": [
+        16384,
+        26623
+      ],
+      "assumptions": [
+        "Original station RowHigh values are 40..5F, initial four INC H and four row increments add at most eight",
+        "Only SUB 08 can reduce that high byte, all indices and low-byte values may vary",
+        "Normal checked prefix and original tables, live pointer and code remain intact"
+      ]
+    },
+    {
+      "function": "XorVariantPhase",
+      "destination_interval": [
+        16384,
+        25087
+      ],
+      "assumptions": [
+        "Original station RowHigh values are 40..5F, each of two row changes increments H at most once",
+        "Second column uses INC L, no carry into H, row restoration uses DEC L",
+        "Source computation and EX DE,HL preserve raster DE until the checked exchange",
+        "Normal checked prefix and original tables, live pointers and code remain intact"
+      ]
+    },
+    {
+      "function": "BuildSystemName",
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "assumptions": [
+        "Normal entry selects one of the 16 original LF-terminated prefixes, SkipLfRecords Separator=LF",
+        "DE starts 630B, prefix length is at most 7, two decimal groups write at most 3 each, five other bytes",
+        "Original EXX register context, helper contracts, source strings and stack remain intact",
+        "Full write envelope is 630B..631C, last LF is written without further INC DE"
+      ]
+    },
+    {
+      "function": "AppendCompactDecimal",
+      "destination_interval": [
+        25344,
+        25599
+      ],
+      "assumptions": [
+        "Called from the two checked BuildSystemName call sites with its bounded buffer cursor",
+        "Any input byte writes 1..3 digits and increments DE exactly once per byte",
+        "Arbitrary external or indirect callers with another DE are not excluded"
+      ]
+    },
+    {
+      "function": "DrawMapScene",
+      "destination_interval": [
+        16384,
+        32767
+      ],
+      "assumptions": [
+        "Checked point-drawing prefixes use the original generated MapScreenTables",
+        "D is loaded from RowHigh in page EE, range 40..7F, ADD of low bytes changes only E",
+        "Mask lookup in page F1 affects the pixel value, not DE, no row step occurs before the store",
+        "Table preparation, register context and original prefix remain intact, no interfering IRQ",
+        "Other callees and stack writes of the scene are not excluded by these four point stores"
+      ]
+    },
+    {
+      "function": "RasterizeMapLine",
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Original generated map tables map both endpoints and every intermediate coordinate into bitmap",
+        "Normal entry orders endpoints by increasing Y, Bresenham steps stay between endpoints",
+        "MaskOffset=20 with Mode=38B1/38A9, or MaskOffset=28 with Mode=30A1, original mask tables",
+        "Patched pixel opcode is OR C, XOR C or AND C, byte-cross opcode is the matching JR C/NC",
+        "Only byte L changes at horizontal crossings, checked screen-row steps preserve bitmap within the coordinate contract",
+        "Code, prepared tables and working registers remain intact, arbitrary coordinates or corrupted modes not covered"
+      ]
+    },
+    {
+      "function": "RasterizeArcEdges",
+      "destination_interval": [
+        16384,
+        22527
+      ],
+      "assumptions": [
+        "Six checked roots use their documented raster EXX context, CloseBothTails receives it in the alternate set",
+        "Initial edge addresses are bitmap, both edge columns stay in the same normalized raster row",
+        "UpperRow and LowerRow encode valid top/bottom rows with 0<=top<bottom<=192",
+        "Horizontal clipping keeps both edges in their row, previous step exits before leaving top, next exits on bottom",
+        "Closing JR opcodes are 30 or 38, all other code and helper EXX contracts remain intact",
+        "Special return frame, RasterStack and ordinary PUSH/POP pairs remain valid, no IRQ or external corruption",
+        "Call-return edges conservatively include normal helper return, nonlocal exits produce no later raster stores here"
+      ]
+    }
+  ],
+  "offset_loop_assumptions": [
+    "Normal entry through CA37 and original contiguous prefix through CA44",
+    "B, HL, opcode and stack remain intact, no intervening IRQ or external writer"
+  ],
+  "global_unused_bits_or_authorial_purpose_proved": false,
+  "CPU_execution": false,
+  "assembly_executed": false,
+  "native_execution": false
+}

@@ -22,7 +22,8 @@
                 ;   BC и AF на числовой ветви соответствуют PrintWord, при полном успешном выводе BC=10, AF=0045
                 ;   все альтернативные и индексные регистры, I и IFF сохранены, SP обычного возврата равен входному SP+2
                 ; Corrupt:
-                ;   HL, DE, BC, AF, R
+                ;   HL, DE, BC, AF, SP, R, SignatureState.WorkKey и TextWindow.CursorX
+                ;   bitmap, GlyphState.DispatchTarget и временные слова CPU-стека
                 ; Note:
                 ;   обёртка из двух LD не создаёт нового адреса возврата
                 ;   собственные две команды обёртки добавляют 3 M1 к полному счёту PrintVariantLabel

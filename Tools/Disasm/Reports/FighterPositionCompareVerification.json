@@ -201,9 +201,5 @@
   "full_position_movement_side_request_register_cartesian_space_exhausted": false,
   "IRQ_executed": false,
   "assembly_executed": false,
-  "native_execution": false,
-  "post_model_comment_and_operand_name_refresh_source_byte_comparison": [
-    1325,
-    653
-  ]
+  "native_execution": false
 }

@@ -5,10 +5,15 @@
                 ; пересчёт масок в трёх слоях после обновления маршрута
                 ; In:
                 ;   HL - слой, в котором следует восстановить видимую маску, начало сетки уже вычислено
+                ;   выполнены условия ApplyLayerMasks и ApplyEndMasks, источники и целевые слои доступны, IRQ и NMI не вмешиваются
                 ; Out:
                 ;   стирающие маски применены к трём слоям, основной растр маски объединён через OR с выбранным слоем
+                ;   BlendPatch содержит OR (HL), InvertPatch содержит NOP, MaskOffsetPatch=0, DestPatch содержит входной HL
+                ;   координаты OriginX/OriginY и VariantOffset сохранены, страница не переключается
                 ; Corrupt:
-                ;   HL, DE, BC, AF, AF', IX
+                ;   HL, DE, BC, AF, AF', IX, SP, R
+                ;   BlendLayerTile.DestPatch, BlendPatch и InvertPatch, ApplyOffsetTile.MaskOffsetPatch
+                ;   операнды трёх растровых слоёв и временные слова CPU-стека
                 ; -----------------------------------------
                 ; сохранение выделенного слоя и настройка стирания второй группой масок
 Entry:          PUSH HL
